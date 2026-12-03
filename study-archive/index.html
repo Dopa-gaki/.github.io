@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<title>地球惑星科学と物理数学</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:system-ui,sans-serif;max-width:740px;margin:7vh auto;padding:24px;color:#202124;background:#fafafa;line-height:1.7}
+h1{font-size:26px;line-height:1.4;margin:0 0 16px}h2{font-size:19px;line-height:1.5;margin:0 0 10px}
+p{margin:8px 0 16px}form,.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+input,button,a.action{font:inherit;border:1px solid #999;border-radius:8px;padding:10px 14px}
+input{min-width:0;max-width:100%;background:transparent;color:inherit}
+button{background:#263e55;color:white;cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}
+a.action{display:inline-block;color:#263e55;text-decoration:none}
+article{padding:20px 0;border-top:1px solid #bcbcbc}
+#status{min-height:1.7em;margin:8px 0}
+[hidden]{display:none!important}
+#lock{margin-top:16px}
+@media(prefers-color-scheme:dark){body{background:#18191a;color:#eee}a.action{color:#b8d7ff}article{border-color:#555}}
+</style>
+</head>
+<body>
+<main>
+<h1>地球惑星科学と物理数学</h1>
+<form id="unlock">
+<label for="pw">パスワード</label>
+<input id="pw" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" required>
+<button id="submit" type="submit">開く</button>
+</form>
+<p id="status" role="status" aria-live="polite"></p>
+<section aria-label="資料一覧">
+<article>
+<h2>1 : 積分の収束性</h2>
+<div class="actions" id="actions1" hidden>
+<a class="action" id="view1" target="_blank" rel="noopener noreferrer">PDFを開く</a>
+<a class="action" id="pdf1" download="physical_mathematics_1.pdf">PDFを保存</a>
+<a class="action" id="tex1" download="physical_mathematics_1.tex">LaTeXソースを保存</a>
+</div>
+</article>
+<article>
+<h2>2 : デルタ関数の性質</h2>
+<div class="actions" id="actions2" hidden>
+<a class="action" id="view2" target="_blank" rel="noopener noreferrer">PDFを開く</a>
+<a class="action" id="pdf2" download="physical_mathematics_2.pdf">PDFを保存</a>
+<a class="action" id="tex2" download="physical_mathematics_2.tex">LaTeXソースを保存</a>
+</div>
+</article>
+</section>
+<button type="button" id="lock" hidden>閉じる</button>
+</main>
+<script>
+"use strict";
+const get=id=>document.getElementById(id);
+const volumes=[
+ {id:1,path:"./integral-convergence/index.html"},
+ {id:2,path:"./delta-function/index.html"}
+];
+let urls=[];
+function clearLinks(){
+ urls.forEach(u=>URL.revokeObjectURL(u));urls=[];
+ for(const {id} of volumes){
+  for(const key of ["view","pdf","tex"])get(key+id).removeAttribute("href");
+  get("actions"+id).hidden=true;
+ }
+}
+function lock(){
+ clearLinks();get("lock").hidden=true;get("unlock").hidden=false;
+ get("pw").value="";get("status").textContent="";
+}
+async function loadVolume(volume,material){
+ const response=await fetch(volume.path,{cache:"no-store",credentials:"same-origin"});
+ if(!response.ok)throw new Error("fetch");
+ const doc=new DOMParser().parseFromString(await response.text(),"text/html");
+ const cipher=doc.querySelector('script[type="application/octet-stream"]#cipher');
+ if(!cipher)throw new Error("cipher");
+ const data=Uint8Array.from(atob(cipher.textContent.replace(/\s/g,"")),c=>c.charCodeAt(0));
+ if(data.length<48)throw new Error("length");
+ const key=await crypto.subtle.deriveKey({name:"PBKDF2",salt:data.slice(0,16),iterations:600000,hash:"SHA-256"},material,{name:"AES-GCM",length:256},false,["decrypt"]);
+ const plain=await crypto.subtle.decrypt({name:"AES-GCM",iv:data.slice(16,28)},key,data.slice(28));
+ const n=new DataView(plain).getUint32(0);
+ if(n<5||n>=plain.byteLength-4)throw new Error("data");
+ const pdf=plain.slice(4,4+n),tex=plain.slice(4+n);
+ if(new TextDecoder().decode(pdf.slice(0,5))!=="%PDF-")throw new Error("pdf");
+ return {id:volume.id,pdf,tex};
+}
+get("lock").addEventListener("click",lock);
+get("unlock").addEventListener("submit",async e=>{
+ e.preventDefault();get("submit").disabled=true;get("status").textContent="確認中…";
+ clearLinks();
+ try{
+  const material=await crypto.subtle.importKey("raw",new TextEncoder().encode(get("pw").value),"PBKDF2",false,["deriveKey"]);
+  get("pw").value="";
+  const results=await Promise.all(volumes.map(v=>loadVolume(v,material)));
+  for(const {id,pdf,tex} of results){
+   const p=URL.createObjectURL(new Blob([pdf],{type:"application/pdf"}));urls.push(p);
+   const t=URL.createObjectURL(new Blob([tex],{type:"application/x-tex"}));urls.push(t);
+   get("view"+id).href=p;get("pdf"+id).href=p;get("tex"+id).href=t;
+   get("actions"+id).hidden=false;
+  }
+  get("unlock").hidden=true;get("lock").hidden=false;get("status").textContent="";
+ }catch(err){
+  clearLinks();
+  get("status").textContent=err.message==="fetch"||err.message==="cipher"?"資料を取得できませんでした．再度お試しください．":"パスワードが正しくないか，復号できませんでした．";
+ }finally{get("pw").value="";get("submit").disabled=false;}
+});
+window.addEventListener("pagehide",e=>{if(!e.persisted)clearLinks();});
+</script>
+</body>
+</html>
