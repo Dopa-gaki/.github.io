@@ -37,6 +37,8 @@ assert segments and segments[-1]["text"]
 assert len([s for s in segments if s["id"]]) >= 40
 digest = hashlib.sha256(json.dumps(segments, ensure_ascii=False).encode()).hexdigest()[:16]
 marks = []
+paragraphs = []
+current_id = None
 sample_rate = 48000
 count = 0
 with wave.open(str(out / "audio.wav"), "wb") as w:
@@ -45,7 +47,9 @@ with wave.open(str(out / "audio.wav"), "wb") as w:
     w.setframerate(sample_rate)
     for item in segments:
         if item["id"]:
-            marks.append({"id": item["id"], "title": item["text"], "time": round(count / sample_rate, 3)})
+            current_id = item["id"]
+            marks.append({"id": current_id, "title": item["text"], "time": round(count / sample_rate, 3)})
+        paragraphs.append({"id": current_id, "text": item["text"], "time": round(count / sample_rate, 3)})
         # Small sentence chunks avoid excessive synthesis memory use.
         for sentence in re.findall(r"[^。．！？!?]+[。．！？!?]*|[。．！？!?]+", item["text"]):
             if not sentence.strip():
@@ -63,6 +67,6 @@ name = "audiobook-" + digest + ".m4a"
 subprocess.run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-i", str(out / "audio.wav"), "-c:a", "aac", "-b:a", "48k", "-movflags", "+faststart", str(out / name)], check=True)
 (out / "audio.wav").unlink()
 assert (out / name).stat().st_size > 100000
-manifest = {"version": digest, "file": name, "duration": round(count / sample_rate, 3), "chapters": marks}
+manifest = {"version": digest, "file": name, "duration": round(count / sample_rate, 3), "chapters": marks, "paragraphs": paragraphs, "html_version": re.search(r"HTML版 v1\.\d+", soup.get_text()).group(0)}
 (out / "chapters.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
 print(json.dumps({"file": name, "duration": manifest["duration"], "markers": len(marks), "bytes": (out / name).stat().st_size}))
