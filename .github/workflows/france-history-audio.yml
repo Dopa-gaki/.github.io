@@ -9,6 +9,7 @@ on:
       - 'france-history/build-audio.py'
 permissions:
   contents: write
+  pages: write
 concurrency:
   group: france-history-audio
   cancel-in-progress: false
@@ -54,3 +55,41 @@ jobs:
             git commit -m "Publish audiobook timestamp index"
             git push origin HEAD:refs/heads/france-history-audio
           fi
+      - name: Publish browser-compatible audio on the Pages source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          src=$(find france-history/audio-build -maxdepth 1 -name 'audiobook-*.m4a' -print -quit)
+          test -n "$src"
+          ffmpeg -y -hide_banner -loglevel error -i "$src" -c:a libmp3lame -b:a 40k -ar 24000 -ac 1 "$RUNNER_TEMP/audiobook.mp3"
+          cp france-history/audio-build/chapters.json "$RUNNER_TEMP/pages-chapters.json"
+          python - <<'PY'
+          import os,json,pathlib
+          p=pathlib.Path(os.environ["RUNNER_TEMP"])/"pages-chapters.json"
+          d=json.loads(p.read_text())
+          d["pages_file"]="audiobook.mp3"
+          p.write_text(json.dumps(d,ensure_ascii=False),encoding="utf-8")
+          PY
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git worktree add --detach "$RUNNER_TEMP/pages-audio-$attempt" FETCH_HEAD
+            cd "$RUNNER_TEMP/pages-audio-$attempt"
+            mkdir -p france-history/audio
+            if test -f france-history/audio/chapters.json && python -c 'import json,sys; a,b=map(lambda p:json.load(open(p)),sys.argv[1:]);sys.exit(a.get("file")!=b.get("file") or a.get("pages_file")!="audiobook.mp3")' france-history/audio/chapters.json "$RUNNER_TEMP/pages-chapters.json" && test -s france-history/audio/audiobook.mp3; then
+              echo "Matching audio already published."
+              break
+            fi
+            cp "$RUNNER_TEMP/audiobook.mp3" france-history/audio/audiobook.mp3
+            cp "$RUNNER_TEMP/pages-chapters.json" france-history/audio/chapters.json
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add france-history/audio/audiobook.mp3 france-history/audio/chapters.json
+            git commit -m "Publish browser-streamable France history MP3"
+            if git push origin HEAD:main; then
+              gh api --method POST "repos/${GITHUB_REPOSITORY}/pages/builds" || echo "Pages build request unavailable; next main push will publish the assets."
+              break
+            fi
+            cd "$GITHUB_WORKSPACE"
+            test "$attempt" != 3
+          done
