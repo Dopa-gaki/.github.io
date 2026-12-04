@@ -1,0 +1,39 @@
+name: France history audiobook
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'france-history/index.html'
+      - '.github/workflows/france-history-audio.yml'
+      - 'france-history/build-audio.py'
+permissions:
+  contents: write
+concurrency:
+  group: france-history-audio
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install audio synthesis
+        run: |
+          python -m pip install pyopenjtalk-plus==0.4.1.post10 beautifulsoup4
+          sudo apt-get update -qq
+          sudo apt-get install -y ffmpeg
+      - name: Generate a single continuous audio track
+        run: python france-history/build-audio.py
+      - name: Publish audio as dedicated release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag=france-history-audio
+          gh release view "$tag" >/dev/null 2>&1 || gh release create "$tag" --title "現代フランス史 音声版" --notes "Automatically synthesized audiobook of the public HTML text." --prerelease --target main
+          gh release upload "$tag" france-history/audio-build/audiobook.m4a france-history/audio-build/chapters.json --clobber
