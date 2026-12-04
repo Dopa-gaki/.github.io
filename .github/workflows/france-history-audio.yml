@@ -36,4 +36,21 @@ jobs:
         run: |
           tag=france-history-audio
           gh release view "$tag" >/dev/null 2>&1 || gh release create "$tag" --title "現代フランス史 音声版" --notes "Automatically synthesized audiobook of the public HTML text." --prerelease --target main
-          gh release upload "$tag" france-history/audio-build/audiobook.m4a france-history/audio-build/chapters.json --clobber
+          gh release upload "$tag" france-history/audio-build/audiobook-*.m4a --clobber
+          # Publish the timestamp index only after the corresponding audio is uploaded.
+          cp france-history/audio-build/chapters.json "$RUNNER_TEMP/chapters.json"
+          if git fetch origin refs/heads/france-history-audio; then
+            git worktree add --detach "$RUNNER_TEMP/audio-index" FETCH_HEAD
+          else
+            git worktree add --detach "$RUNNER_TEMP/audio-index" HEAD
+            git -C "$RUNNER_TEMP/audio-index" switch --orphan france-history-audio
+          fi
+          cd "$RUNNER_TEMP/audio-index"
+          cp "$RUNNER_TEMP/chapters.json" chapters.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add chapters.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish audiobook timestamp index"
+            git push origin HEAD:refs/heads/france-history-audio
+          fi
