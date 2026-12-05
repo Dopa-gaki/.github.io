@@ -3455,16 +3455,14 @@ function dsoSetPhoto(kind,p,imageData,loadedImage=null){
 // For host DSOs, a high-resolution optical color cutout is normally much
 // more legible than the DSS2 photographic-plate composite. DSS2 remains the
 // all-sky fallback. IR, H-alpha and monochrome maps require explicit selection.
-const dsoHostViewChoices=new Map();
-function dsoHostViews(p){
- if(!p.coords)return [];
- if(dsoSearchNorm(p['DSO名'])==='m87')return [{id:'close',fov:.35},{id:'wide',fov:.80}];
+// Every host image uses a single overview field. Keep the catalogue major
+// axis inside the cutout with margin, including the largest nearby galaxies.
+function dsoHostView(p){
+ if(!p.coords)return null;
  const angular=dsoAngularSize(p),extent=angular&&Number.isFinite(angular.major)?angular.major/60*1.42:0;
- const wide=Math.min(11,Math.max(.085,Number(p.coords.fov)||0,extent));
- const close=Math.max(.05,wide*.5);
- return [{id:'wide',fov:wide},{id:'close',fov:close}];
+ const preferred=dsoSearchNorm(p['DSO名'])==='m87'?.35:(Number(p.coords.fov)||0);
+ return {id:'wide',fov:Math.max(.085,preferred,extent)};
 }
-function dsoHostView(p){const views=dsoHostViews(p);return views.find(v=>v.id===dsoHostViewChoices.get(p.index))||views[0]||null;}
 function dsoHostPhotoCandidates(p,mode='auto'){
  const c=p.coords;if(!c)return [];
  const fov=dsoHostView(p).fov;
@@ -3964,7 +3962,7 @@ function renderDSODetails(){
  const source=notes['追加出典URL']||'';
  const extraSurvey=dsoNameSurveys[p['DSO名']]||dsoResearchSurveys[p['調査・文献群']]||null;
  const astrobin='https://www.astrobin.com/search/?q='+encodeURIComponent(astrobinDSOQuery(p['DSO名'],p['別名']));
- const card=(kind,label)=>'<div class="dso-image-card" id="'+(kind==='host'?'dsoHostCard':'dsoPNCard')+'"><h3>'+escapeHTML(label)+'</h3><div class="dso-photo-toolbar"><label for="dsoSurvey_'+kind+'">'+escapeHTML(dsoT('dsoPhotoSurveyLabel'))+'</label><select class="dso-image-survey" id="dsoSurvey_'+kind+'" aria-label="'+escapeHTML(label+' — '+dsoT('dsoPhotoSurveyLabel'))+'">'+$('photoSurvey').innerHTML+(kind==='host'?'<option value="legacy">Legacy Surveys（光学カラー）</option><option value="sdss">SDSS（光学カラー）</option>':'')+'</select>'+(kind==='host'&&dsoHostViews(p).length?'<label for="dsoHostView">'+(lang==='ja'?'視野':'Field of view')+'</label><select id="dsoHostView">'+dsoHostViews(p).map(v=>'<option value="'+v.id+'">'+(v.id==='close'?(lang==='ja'?'拡大':'Close-up'):(lang==='ja'?'全体・周辺':'Wide field'))+' · '+v.fov.toFixed(2)+'°</option>').join('')+'</select>':'')+'</div><div class="dso-image-viewport"><img alt="" decoding="async" fetchpriority="high"><span class="dso-image-message">'+escapeHTML(dsoT('dsoPhotoLoading'))+'</span></div><div class="dso-image-source"></div>'+'<div class="dso-photo-actions">'+'<a class="dso-image-link" href="#" target="_blank" rel="noopener noreferrer" hidden>'+escapeHTML(dsoT('dsoPhotoSource'))+' ↗</a><button type="button" class="dso-image-retry" hidden>'+escapeHTML(dsoT('dsoPhotoRetry'))+'</button></div></div>';
+ const card=(kind,label)=>'<div class="dso-image-card" id="'+(kind==='host'?'dsoHostCard':'dsoPNCard')+'"><h3>'+escapeHTML(label)+'</h3><div class="dso-photo-toolbar"><label for="dsoSurvey_'+kind+'">'+escapeHTML(dsoT('dsoPhotoSurveyLabel'))+'</label><select class="dso-image-survey" id="dsoSurvey_'+kind+'" aria-label="'+escapeHTML(label+' — '+dsoT('dsoPhotoSurveyLabel'))+'">'+$('photoSurvey').innerHTML+(kind==='host'?'<option value="legacy">Legacy Surveys（光学カラー）</option><option value="sdss">SDSS（光学カラー）</option>':'')+'</select>'+'</div><div class="dso-image-viewport"><img alt="" decoding="async" fetchpriority="high"><span class="dso-image-message">'+escapeHTML(dsoT('dsoPhotoLoading'))+'</span></div><div class="dso-image-source"></div>'+'<div class="dso-photo-actions">'+'<a class="dso-image-link" href="#" target="_blank" rel="noopener noreferrer" hidden>'+escapeHTML(dsoT('dsoPhotoSource'))+' ↗</a><button type="button" class="dso-image-retry" hidden>'+escapeHTML(dsoT('dsoPhotoRetry'))+'</button></div></div>';
  $('dsoDetails').innerHTML=
  '<h3 class="dso-details-title">'+escapeHTML(dsoVal(p['DSO名'],DSO_NAME_EN))+'</h3>'+
  (p['別名']?'<p class="dso-details-alias">'+escapeHTML(dsoVal(p['別名'],DSO_ALIAS_EN))+'</p>':'')+
@@ -3997,7 +3995,6 @@ function renderDSODetails(){
  for(const kind of ['host']){
   const card=$(kind==='host'?'dsoHostCard':'dsoPNCard');
   card.querySelector('button').addEventListener('click',()=>dsoLoadImage(p,kind,true));
-  const view=card.querySelector('#dsoHostView');if(view){view.value=dsoHostView(p).id;view.addEventListener('change',()=>{dsoHostViewChoices.set(p.index,view.value);dsoLoadImage(p,'host',false);});}
   const select=card.querySelector('.dso-image-survey');
   select.value=dsoSurveyPreference[kind]||'auto';
   if(kind==='host'){const opt=select.querySelector('[value=legacy]');if(opt)opt.textContent=lang==='ja'?'Legacy Surveys（光学カラー）':'Legacy Surveys (optical color)';const sd=select.querySelector('[value=sdss]');if(sd)sd.textContent=lang==='ja'?'SDSS（光学カラー）':'SDSS (optical color)';}
