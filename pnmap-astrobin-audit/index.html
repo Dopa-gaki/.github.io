@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PNmap AstroBin 検索検証台帳</title>
+<style>body{font:16px/1.7 system-ui,sans-serif;max-width:52rem;margin:2rem auto;padding:0 1.2rem;color:#172b40}h1,h2{line-height:1.2}a{color:#165388}td,th{text-align:left;padding:.3rem .55rem;border-bottom:1px solid #d5e1ea}table{border-collapse:collapse}</style>
+</head>
+<body>
+<h1>PNmap AstroBin 検索検証台帳</h1>
+<p>2026年12月6日（日本時間）。元のコードは <a href="https://github.com/Dopa-gaki/.github.io/commit/b31013c99246d322d983f72c90a68318ab0c6091">b31013c</a>。全10,345件について、PNmap のリンク生成を実行し、旧検索語と採用語、比較候補を記録した。</p>
+<ul><li><a href="objects.csv" download>対象台帳 CSV（DSO 123件、PN 4,723件、DSO 内の個別 PN 5,499件）</a></li>
+<li><a href="attempts.csv" download>AstroBin での試行記録 CSV</a></li></ul>
+<h2>AstroBin 上の確認範囲</h2>
+<p>ブラウザで旧形式のリンクに M1-67 を渡すと、条件欄が <code>Subjects: M 1</code> になった。写真のリクエストは Cloudflare に拒否され、再読み込み後も拒否された。検索一覧の件数、順位、サムネイルの適合率は全件未確認。空欄は未計測を示し、0件や写真なしの判定に使わない。</p>
+<p>公開写真の一部は外部検索索引に掲載されたタイトルや登録天体で確認した。例えば M1-67 の登録天体名 <a href="https://app.astrobin.com/i/azwq2h">Sh2-80</a> と <a href="https://app.astrobin.com/i/378537?r=0">Pease 1 の撮影例</a> がある。この確認から AstroBin 内の検索順位は判断できない。M1-67 は現行の3種別の収録対象に含まれず、検索仕様の確認用として試行記録に記載した。</p>
+<h2>リンクの変更</h2>
+<ul>
+<li>旧 PN リンクは代表名と別名から Minkowski、Messier、NGC、IC などの優先順で1語句を選んだ。旧 DSO リンクは主名と別名から Messier、NGC、IC の順で選んだ。旧個別 PN リンクは研究内識別子を銀河系の別名索引に照合した。</li>
+<li>PN の略称と符号を含む PN G 番号には必要に応じて引用符を付けた。メシエ番号と混同される Minkowski 名は省略しない。M1-67 の別名を含む場合は登録名 Sh2-80 を選ぶ。引用符と複数語の AND 検索は AstroBin の公開資料を参照した。<a href="https://welcome.astrobin.com/blog/introducing-the-new-astrobin-search-experience">検索仕様</a> · <a href="https://welcome.astrobin.com/features/advanced-search">無料検索の仕様</a></li>
+<li>DSO の LMC、SMC、WLM は索引で見られる英語名を使用し、NGC 1380B は同定された別名 NGC 1382 を使用する。<a href="https://github.com/mattiaverga/OpenNGC/blob/master/database_files/NGC.csv">OpenNGC</a> · <a href="https://app.astrobin.com/i/ieokbp">NGC 1382 の登録例</a></li>
+<li>M32 の C2、C6、C15 は旧リンクでそれぞれ NGC 40、NGC 6543、NGC 6826 を検索した。個別 PN の検索では銀河系 PN 別名への自動照合を外し、天体を特定できる名称が確認されていない場合は案内を表示する。母天体の検索ボタンは引き続き使える。</li>
+</ul>
+<h2>続きの検証</h2>
+<p><code>objects.csv</code> の「未検証」から順に、採用語・旧検索語・比較候補を同じ利用条件のブラウザで試す。検索結果の件数は AstroBin が表示する場合に記録する。上位の写真はタイトル、登録天体、サムネイルを照合し、確認数と適合数を <code>attempts.csv</code> に対象キー・検索語ごとに追記する。0件、評価不能、既知の写真を検索で見つけられない場合は区別して記録する。他の候補を続けて試すときは、サービスの制限に従う。</p>
+<p><a href="../">PNmap に戻る</a></p>
+</body>
+</html>

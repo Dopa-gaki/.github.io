@@ -508,27 +508,71 @@ function clarifyMinkowskiName(value){
  const match=name.match(/^(?:PN\s+)?M\s*([1-4])\s*[-‐‑–—−]\s*0*(\d{1,3})$/i);
  return match?'Minkowski '+Number(match[1])+'-'+Number(match[2]):name;
 }
-// AstroBin searches a single designation, not a slash-joined alias list.
-// Preserve catalog designations that contain a compact slash (e.g. IC 5148/50).
-function astrobinPNQuery(name, aliases=[]){
- // Search a single meaningful designation: AstroBin free-text joins terms with AND.
- // The search terms below have identifiable AstroBin image examples; don't concatenate aliases.
- const parts=[name,...(Array.isArray(aliases)?aliases:[])].filter(Boolean)
-   .flatMap(v=>String(v).split(/\s+\/\s+/)).map(v=>v.trim()).filter(Boolean);
- const normalize=v=>clarifyMinkowskiName(v).replace(/[‐‑‒–—−]/g,'-').replace(/\s+/g,' ').trim();
- const terms=[...new Set(parts.map(normalize))];
- const known=terms.find(v=>/^Pease\s*1$/i.test(v)||/^Ps\s*1$/i.test(v));
- if(known)return 'Pease 1'; // AstroBin image IDs 378537, 365646, vl4ibd.
- // Prioritize unambiguous, conventional published names over HASH-only technical IDs.
- const patterns=[/^Minkowski\s+\d+-\d+$/i,/^M\s*\d{1,2}\s*$/i,/^NGC\s*\d+[A-Z]?$/i,/^IC\s*\d+[A-Z]?$/i,/^Abell\s+\d+$/i,/^Sh\s*2-\d+$/i,/^Hen\s*2-\d+$/i,/^Jn\s*\d+$/i,/^K\s*\d+$/i];
- for(const re of patterns){const found=terms.find(v=>re.test(v));if(found)return found;}
- return terms[0]||'';
+// Overrides use catalogue identities rather than translated display names.
+const astrobinPNOverrides=new Map([
+ ['065.0-27.3','"Pease 1"']
+]);
+const astrobinDSOOverrides=new Map([
+ ['LMC','"Large Magellanic Cloud"'],
+ ['SMC','"Small Magellanic Cloud"'],
+ ['WLM','"Wolf-Lundmark-Melotte"'],
+ ['NGC 1380B','NGC 1382']
+]);
+const astrobinIndividualOverrides=new Map([
+ ['M15|Pease 1 / K 648','"Pease 1"']
+]);
+function astrobinName(value){
+ return String(value||'').normalize('NFKC').replace(/[‐‑‒–—−]/g,'-').replace(/\s+/g,' ').trim();
 }
-function astrobinDSOQuery(name, aliases=''){
- const items=[String(name||''),String(aliases||'')].flatMap(v=>v.split(/\s+\/\s+|\s*[,，;；]\s*/)).map(v=>v.trim()).filter(Boolean);
- // Do not construct a combined AND query. For e.g. Messier objects use the compact catalog name.
- const found=items.find(v=>/^M\s*\d{1,3}$/i.test(v))||items.find(v=>/^NGC\s*\d+[A-Z]?$/i.test(v))||items.find(v=>/^IC\s*\d+[A-Z]?$/i.test(v));
- return found||items[0]||String(name||'').trim();
+function astrobinPhrase(name){
+ return '"'+name.replace(/"/g,'')+'"';
+}
+function astrobinSearchURL(query){
+ return 'https://www.astrobin.com/search/?q='+encodeURIComponent(query);
+}
+function astrobinPNQuery(p){
+ const id=p.hashMatchedAs||p.id;
+ const override=astrobinPNOverrides.get(id);
+ if(override)return override;
+ const parts=[primaryPNName(p),...p.aliases].flatMap(v=>String(v||'').split(/\s+\/\s+/));
+ const terms=[...new Set(parts.map(v=>clarifyMinkowskiName(astrobinName(v))).filter(Boolean))];
+ // The legacy search link interprets M1-67 as Messier 1. AstroBin image
+ // azwq2h identifies the nebula as Sh2-80 in its registered objects.
+ if(terms.some(v=>/^(?:Minkowski 1-67|Sh\s*2-80|WR\s*-?\s*124)$/i.test(v)))return 'Sh2-80';
+ const minkowski=terms.find(v=>/^Minkowski \d+-\d+$/i.test(v));
+ if(minkowski)return astrobinPhrase(minkowski);
+ for(const pattern of [/^M\s*(?:27|57|76|97)$/i,/^NGC\s*\d+[A-Z]?$/i,/^IC\s*\d+[A-Z]?$/i,
+   /^Abell \d+$/i,/^Sh\s*2-\d+$/i,/^Hen\s*2-\d+$/i,/^Jn\s*\d+$/i,/^K\s*\d+$/i]){
+  const known=terms.find(v=>pattern.test(v));
+  if(known)return known;
+ }
+ const fallback=terms[0]||'';
+ if(!fallback||/^(?:PN\s*G|PNG)\s*\d|^[A-Z]{0,2}\s*\d{1,3}$/i.test(fallback))return astrobinPhrase('PN G'+id);
+ return fallback;
+}
+function astrobinDSOQuery(p){
+ const name=p['DSO名'];
+ const override=astrobinDSOOverrides.get(name);
+ if(override)return override;
+ const items=[name,p['別名']].flatMap(v=>String(v||'').split(/\s+\/\s+|\s*[,，;；]\s*/)).map(v=>v.trim()).filter(Boolean);
+ return items.find(v=>/^M\s*\d{1,3}$/i.test(v))||items.find(v=>/^NGC\s*\d+[A-Z]?$/i.test(v))||
+   items.find(v=>/^IC\s*\d+[A-Z]?$/i.test(v))||astrobinName(items[0]);
+}
+function astrobinIndividualPNQuery(host,pn){
+ const override=astrobinIndividualOverrides.get(host['DSO名']+'|'+pn.name);
+ if(override)return override;
+ const names=[pn.nameEn,pn.name].flatMap(v=>String(v||'').split(/\s+\/\s+/)).map(astrobinName);
+ for(const name of names){
+  if(/^(?:NGC|IC)\s*\d+[A-Z]?$/i.test(name))return name;
+  if(/^Sh\s*2-\d+$/i.test(name))return name;
+  if(/^(?:GJJC|JaFu|BoBn|StWr|Wray|Hen|He|Ka (?:LMC|SMC)|SMP (?:LMC|SMC)|PN\s*G)\s*[\d.+-]+$/i.test(name)||
+     /^(?:IPHASX?|PHR|BMP|F3D) J\d{4,8}(?:\.\d+)?[+-]\d{4,8}(?:\.\d+)?$/i.test(name)){
+   return astrobinPhrase(name.replace(/^He 2-/i,'Hen 2-'));
+  }
+ }
+ // Local IDs such as M32 C6 and PHANGS-MUSE PN001 are reused.
+ // They must not resolve through the Galactic alias index or the host name alone.
+ return '';
 }
 function primaryPNName(p){
  if(p.id==='065.0-27.3')return 'Pease 1'; // HASH: Ps 1; M15: Pease 1 / K 648.
@@ -2041,7 +2085,7 @@ const preferred=primaryPNName(p), featured=(p.commonNames||[]).filter(a=>lang===
 
 // Never send abbreviated Minkowski names (e.g., M 1-4) to AstroBin:
 // the search service can mistake them for Messier M1 (the Crab Nebula).
-const searchUrl='https://www.astrobin.com/search/?q='+encodeURIComponent(astrobinPNQuery(preferred,p.aliases));
+const searchUrl=astrobinSearchURL(astrobinPNQuery(p));
 renderObservation(p);
 const photoAstrobin=$('photoAstrobin');photoAstrobin.href=searchUrl;photoAstrobin.textContent=tr('astrobin')+' ↗';photoAstrobin.style.display='inline-block';
 const fields=[[tr('detailAngular'),Number.isFinite(p.major)?arcLabel(p.major)+(Number.isFinite(p.minor)?' × '+arcLabel(p.minor):''):p.theta?arcLabel(2*p.theta):'–'],[tr('detailDistance'),Number.isFinite(p.d)?rnd(p.d,3)+' kpc<br><span class="small">(+'+rnd(p.distE,3)+' / −'+rnd(p.diste,3)+' kpc)</span>':(lang==='ja'?'–（HASHに距離データなし）':'– (distance not available in HASH)')],[tr('detailSurface'),rnd(logHbetaSurfaceBrightness(p),2)+'<br><span class="small">erg s⁻¹ cm⁻² arcsec⁻²（log₁₀）</span>'],[tr('detailHbeta'),rnd(p.M,2)],[tr('detailPosition'),rnd(p.x,3)+' / '+rnd(p.y,3)+' / '+rnd(p.z,3)+' kpc'],[lang==='ja'?'赤経・赤緯（J2000）':'RA / Dec (J2000)',
@@ -3801,16 +3845,16 @@ function dsoRefreshPN(p){
  const pn=dsoSelectedRecord(p),picker=$('dsoPNSelect');if(picker){picker.value=String(dsoSelectedPN.get(p.index)||0)}
  const search=$('dsoSelectedPNAstrobin');
  if(search){
-  search.hidden=!pn;
-  if(pn){
-   const matched=dsoPNMatch(pn),name=matched?primaryPNName(matched):((pn.nameEn||pn.name)||'');
-   // Explicit object designations are preferable to a host-only query.
-   // Exact quoting stops a bare M 1 / host name from dominating a sparse result set.
-   const term=astrobinPNQuery(name,matched?.aliases||[pn.name,pn.nameEn]);
-   search.href='https://www.astrobin.com/search/?q='+encodeURIComponent(term);
+  const term=pn?astrobinIndividualPNQuery(p,pn):'';
+  search.hidden=!term;
+  if(term){
+   search.href=astrobinSearchURL(term);
    search.textContent=lang==='ja'?'AstroBinで検索（PN） ↗':'Search AstroBin (PN) ↗';
-   search.title=lang==='ja'?'選択中のPN名で検索します．該当する写真が無い場合もあります．':'Search the selected PN designation; there may be no matching images.';
-  }
+   search.title=term;
+  }else search.removeAttribute('href');
+  const note=$('dsoPNAstrobinNote');
+  note.hidden=!pn||!!term;
+  note.textContent=note.hidden?'':(lang==='ja'?'この PN を特定できる AstroBin 検索名は未確認です。':'A distinct AstroBin search name for this PN has not been established.');
  }
  const imaging=$('dsoAskGPTImaging'),science=$('dsoAskGPTScience');
  if(imaging)imaging.href='https://chatgpt.com/?q='+encodeURIComponent(dsoConsultationPrompt(p,{site:{...obsPlace},setups:equipments.map(e=>({...e}))}));
@@ -4065,19 +4109,19 @@ function renderDSODetails(){
  const summary=notes['追加で確認した個別PN識別子']||'';
  const source=notes['追加出典URL']||'';
  const extraSurvey=dsoNameSurveys[p['DSO名']]||dsoResearchSurveys[p['調査・文献群']]||null;
- const astrobin='https://www.astrobin.com/search/?q='+encodeURIComponent(astrobinDSOQuery(p['DSO名'],p['別名']));
+ const astrobin=astrobinSearchURL(astrobinDSOQuery(p));
  const card=(kind,label)=>'<div class="dso-image-card" id="'+(kind==='host'?'dsoHostCard':'dsoPNCard')+'"><h3>'+escapeHTML(label)+'</h3><div class="dso-photo-toolbar"><label for="dsoSurvey_'+kind+'">'+escapeHTML(dsoT('dsoPhotoSurveyLabel'))+'</label><select class="dso-image-survey" id="dsoSurvey_'+kind+'" aria-label="'+escapeHTML(label+' — '+dsoT('dsoPhotoSurveyLabel'))+'">'+['auto',...new Set(dsoHostPhotoCandidates(p).map(candidate=>candidate.key))].map(key=>'<option value="'+key+'">'+escapeHTML(dsoOverviewHiPS[key]?.label||({auto:lang==='ja'?'自動':'Auto','dss-color':'DSS2 color','dss-red':'DSS2 red',panstarrs:'Pan-STARRS DR1',legacy:'Legacy Surveys',sdss:'SDSS'})[key])+'</option>').join('')+'</select>'+'</div><div class="dso-image-viewport"><img alt="" decoding="async" fetchpriority="high"><span class="dso-image-message">'+escapeHTML(dsoT('dsoPhotoLoading'))+'</span></div><div class="dso-image-source"></div>'+'<div class="dso-photo-actions">'+'<a class="dso-image-link" href="#" target="_blank" rel="noopener noreferrer" hidden>'+escapeHTML(dsoT('dsoPhotoSource'))+' ↗</a><button type="button" class="dso-image-retry" hidden>'+escapeHTML(dsoT('dsoPhotoRetry'))+'</button></div></div>';
  $('dsoDetails').innerHTML=
  '<h3 class="dso-details-title">'+escapeHTML(dsoVal(p['DSO名'],DSO_NAME_EN))+'</h3>'+
  (p['別名']?'<p class="dso-details-alias">'+escapeHTML(dsoVal(p['別名'],DSO_ALIAS_EN))+'</p>':'')+
  
  '<div class="dso-photos">'+card('host',dsoT('dsoOverallImage'))+'</div>'+
- '<div class="photo-primary-actions dso-save-actions"><a class="astrobin-link photo-astrobin" id="dsoPhotoAstrobin" href="'+astrobin+'" target="_blank" rel="noopener noreferrer">'+escapeHTML(lang==='ja'?'AstroBinで検索（DSO） ↗':'Search AstroBin (DSO) ↗')+'</a><a class="astrobin-link photo-astrobin" id="dsoSelectedPNAstrobin" href="https://www.astrobin.com/search/" target="_blank" rel="noopener noreferrer" hidden></a><button id="dsoSaveSelected" type="button" aria-pressed="false">＋ リストに追加</button><button id="dsoSelectedAltitude" type="button" aria-controls="pnAltPanel" '+(p.coords&&Number.isFinite(p.coords.ra)&&Number.isFinite(p.coords.dec)?'':'disabled')+'>'+escapeHTML(lang==='ja'?'高度曲線':'Altitude curve')+'</button></div><span id="dsoSaveStatus" role="status"></span>'+ 
+ '<div class="photo-primary-actions dso-save-actions"><a class="astrobin-link photo-astrobin" id="dsoPhotoAstrobin" href="'+astrobin+'" target="_blank" rel="noopener noreferrer">'+escapeHTML(lang==='ja'?'AstroBinで検索（DSO） ↗':'Search AstroBin (DSO) ↗')+'</a><a class="astrobin-link photo-astrobin" id="dsoSelectedPNAstrobin" target="_blank" rel="noopener noreferrer" hidden></a><button id="dsoSaveSelected" type="button" aria-pressed="false">＋ リストに追加</button><button id="dsoSelectedAltitude" type="button" aria-controls="pnAltPanel" '+(p.coords&&Number.isFinite(p.coords.ra)&&Number.isFinite(p.coords.dec)?'':'disabled')+'>'+escapeHTML(lang==='ja'?'高度曲線':'Altitude curve')+'</button></div><span id="dsoSaveStatus" role="status"></span>'+
  '<div class="gpt-consult"><a id="dsoAskGPTImaging" class="gpt-consult-link" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">'+escapeHTML(lang==='ja'?'GPTに撮影相談 ↗':'Ask GPT for imaging advice ↗')+'</a><a id="dsoAskGPTScience" class="gpt-consult-link" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">'+escapeHTML(lang==='ja'?'GPTに科学的解説を依頼 ↗':'Ask GPT for scientific background ↗')+'</a></div>'+
  '<div class="dso-pn-picker"><label for="dsoPNSelect">'+escapeHTML(dsoT('dsoPNSelect'))+' ('+pnList.length+')</label>'+
  (pnList.length?'<select id="dsoPNSelect">'+pnList.map((v,i)=>'<option value="'+i+'">'+escapeHTML(dsoPNPickerText(v))+'</option>').join('')+'</select>':
   '<div class="dso-pn-specific">'+escapeHTML(dsoT('dsoNoIndividual'))+'</div>')+
- '<div id="dsoPNInfo" class="dso-pn-specific"></div></div>'+
+ '<p id="dsoPNAstrobinNote" class="small" hidden></p><div id="dsoPNInfo" class="dso-pn-specific"></div></div>'+
  '<dl class="dso-details-grid">'+sub(dsoTr('dsoType'),dsoCompactTypeLabel(p))+sub(dsoT('dsoRADEC'),p.coords?(p.coords.raString+' / '+p.coords.decString):dsoT('dsoNotLocated'))+(dsoAngularSize(p)?sub(lang==='ja'?'視直径':'Angular size',dsoAngularSize(p).major.toFixed(1)+'′'+(dsoAngularSize(p).minorMeasured?' × '+dsoAngularSize(p).minor.toFixed(1)+'′':'')):'')+'</dl>'+
   '<section class="dso-observing pn-observe"><h3>'+escapeHTML(tr('obsTitle'))+'</h3>'+
   '<div class="obs-location-heading"><span>'+escapeHTML(tr('obsPlace'))+'</span><div class="obs-place-actions"><button type="button" class="obs-geolocate" id="dsoObsLocate">'+(lang==='ja'?'現在地を取得':'Use current location')+'</button><button type="button" class="obs-reset" id="dsoObsReset">'+escapeHTML(tr('obsReset'))+'</button></div></div>'+
