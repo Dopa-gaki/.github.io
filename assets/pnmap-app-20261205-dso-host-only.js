@@ -3413,27 +3413,35 @@ function dsoAbortImage(kind){
  if(task.pendingTimer)clearTimeout(task.pendingTimer);
  dsoActivePhotoTasks[kind]=null;
 }
-function dsoImagePixelCheck(image,candidate,strictCenter=false){
- if(image.naturalWidth<64||image.naturalHeight<64)return 'small';
- const transparentPossible=/\b(?:png|gif|webp)\b/i.test(new URL(candidate.url,location.href).searchParams.get('format')||'')||['iphas','shassa','name-iphas','name-shassa'].includes(candidate.key)||/\.(?:png|gif|webp)(?:[?#]|$)/i.test(candidate.url);
+function dsoImagePixelCheck(image){
+ if(image.naturalWidth<256||image.naturalHeight<256)return 'small';
  try{
-  const canvas=document.createElement('canvas');canvas.width=96;canvas.height=96;
-  const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.drawImage(image,0,0,96,96);
-  const rgba=ctx.getImageData(0,0,96,96).data;
-  let opaque=0,centerMissing=0,centerTotal=0,min=255,max=0;
-  for(let y=0;y<96;y++)for(let x=0;x<96;x++){
-   const i=4*(96*y+x),a=rgba[i+3],r=rgba[i],g=rgba[i+1],b=rgba[i+2];
-   if(a>8){opaque++;const l=(r+g+b)/3;min=Math.min(min,l);max=Math.max(max,l);}
-   if(x>=24&&x<72&&y>=24&&y<72){centerTotal++;if(a<=8||(r===0&&g===0&&b===0))centerMissing++;}
+  const side=128,canvas=document.createElement('canvas');canvas.width=canvas.height=side;
+  const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.drawImage(image,0,0,side,side);
+  const rgba=ctx.getImageData(0,0,side,side).data;
+  let opaque=0,missing=0,centerMissing=0,min=255,max=0;
+  for(let y=0;y<side;y++)for(let x=0;x<side;x++){
+   const i=4*(side*y+x),a=rgba[i+3],r=rgba[i],g=rgba[i+1],b=rgba[i+2];
+   if(a>240){opaque++;const l=(r+g+b)/3;min=Math.min(min,l);max=Math.max(max,l);}
+   if(a<=240||((r===0&&g===0&&b===0)||(r===255&&g===255&&b===255))){
+    missing++;
+    if(x>=side/4&&x<side*3/4&&y>=side/4&&y<side*3/4)centerMissing++;
+   }
   }
-  if(opaque<1)return 'transparent';
-  if(max-min<1)return 'blank';
-  if(strictCenter&&(opaque<96*96*.65||centerMissing>centerTotal*.25))return 'center-gap';
+  if(!opaque)return 'transparent';
+  if(max-min<2)return 'blank';
+  if(opaque<side*side*.99||missing>side*side*.12||centerMissing>side*side*.025)return 'coverage-gap';
   return '';
- }catch(e){return transparentPossible?'unverified-alpha':'';}
+ }catch(e){return 'unverified';}
 }
-function dsoImageReason(reason){const reasons={transparent:['全面透明（観測範囲外など）','Fully transparent (e.g. outside coverage)'],blank:['一様な空画像','Uniform blank image'],small:['無効な小画像','Invalid small image'], 'center-gap':['中心付近の欠損が大きい','Large central coverage gaps'],'unverified-alpha':['透明度を検証できない','Transparency could not be verified'],network:['取得できない','Unavailable'],coverage:['選択した視野・座標では取得候補がない','No candidate for the selected field or position']};return (reasons[reason]||reasons.network)[lang==='ja'?0:1];}
-function dsoImageSourceLabel(candidate){return candidate.label+(candidate.fov?' · '+candidate.fov.toFixed(2)+'°':'');}
+function dsoImageReason(reason){
+ const reasons={transparent:['全面透明','Fully transparent'],blank:['一様な空画像','Uniform blank image'],small:['解像度不足','Insufficient resolution'],'coverage-gap':['観測範囲の欠損','Incomplete survey coverage'],unverified:['画素を確認できない','Pixels could not be verified'],network:['取得できない','Unavailable'],coverage:['この視野・座標では取得候補がない','No candidate for this field or position']};
+ return (reasons[reason]||reasons.network)[lang==='ja'?0:1];
+}
+function dsoImageSourceLabel(candidate){
+ const arcmin=candidate.fov*60;
+ return candidate.label+' · '+(candidate.fov>=1?candidate.fov.toFixed(2)+'°':arcmin.toFixed(1)+'′');
+}
 function dsoSetPhoto(kind,p,imageData,loadedImage=null){
  const card=$(kind==='host'?'dsoHostCard':'dsoPNCard');if(!card)return;
  const oldPic=card.querySelector('.dso-image-viewport img'),viewport=card.querySelector('.dso-image-viewport'),msg=card.querySelector('.dso-image-message'),src=card.querySelector('.dso-image-source'),retry=card.querySelector('.dso-image-retry'),link=card.querySelector('.dso-image-link');
@@ -3450,69 +3458,171 @@ function dsoSetPhoto(kind,p,imageData,loadedImage=null){
  }else{oldPic.removeAttribute('src');oldPic.alt='';msg.textContent=dsoT('dsoPhotoLoading');src.textContent='';link.hidden=true;retry.hidden=true}
 }
 
-// The overview requires an angular extent appropriate to the HOST, not the small PN.
-// Use validated CDS HiPS2FITS endpoints (primary + mirror) plus an independent MAST DSS fallback.
-// For host DSOs, a high-resolution optical color cutout is normally much
-// more legible than the DSS2 photographic-plate composite. DSS2 remains the
-// all-sky fallback. IR, H-alpha and monochrome maps require explicit selection.
-// Every host image uses a single overview field. Keep the catalogue major
-// axis inside the cutout with margin, including the largest nearby galaxies.
+// Image framing can differ from the catalogue position and observing-tool field.
+const dsoOverviewProfiles = {
+ "Andrews–Lindsay 1": {"fov": 0.16, "surveys": ["sky", "dss-color"]},
+ "ESO 358-G050": {"surveys": ["legacy", "dss-color"]},
+ "FCC 119": {"surveys": ["des", "dss-color"]},
+ "FCC 182": {"surveys": ["des", "dss-color"]},
+ "Fornax dSph": {"fov": 1.2, "surveys": ["dss-red"]},
+ "IC 10": {"surveys": ["panstarrs", "dss-color"]},
+ "IC 1613": {"fov": 0.62, "surveys": ["legacy", "dss-color"]},
+ "IC 1963": {"surveys": ["legacy", "sky", "dss-color"]},
+ "IC 342": {"surveys": ["panstarrs", "dss-color"]},
+ "IC 5332": {"surveys": ["dss-color", "sky"]},
+ "LMC": {"fov": 15.5, "surveys": ["dss-color"]},
+ "Leo A": {"surveys": ["panstarrs", "dss-color"]},
+ "M100": {"surveys": ["sdss", "dss-color"]},
+ "M101": {"surveys": ["dss-color", "panstarrs"]},
+ "M104": {"surveys": ["sdss", "dss-color"]},
+ "M105": {"fov": 0.22, "surveys": ["dss-color", "panstarrs"]},
+ "M106": {"surveys": ["sdss", "dss-color"]},
+ "M110": {"fov": 0.55, "surveys": ["dss-color", "panstarrs"]},
+ "M15": {"fov": 0.3, "surveys": ["dss-color", "panstarrs"]},
+ "M22": {"fov": 0.4, "surveys": ["sky", "dss-color"]},
+ "M31": {"fov": 4.3, "surveys": ["dss-color", "dss-red"]},
+ "M32": {"surveys": ["dss-color", "panstarrs"]},
+ "M33": {"fov": 1.7, "surveys": ["dss-color", "panstarrs"]},
+ "M37": {"fov": 0.42, "surveys": ["panstarrs", "dss-color"]},
+ "M49": {"surveys": ["legacy", "dss-color"]},
+ "M51": {"fov": 0.45, "surveys": ["dss-color", "sdss"]},
+ "M60": {"fov": 0.28, "surveys": ["sdss", "dss-color"]},
+ "M61": {"surveys": ["dss-color", "legacy"]},
+ "M66": {"fov": 0.4, "surveys": ["sdss", "dss-color"]},
+ "M74": {"surveys": ["dss-color", "sdss"]},
+ "M81": {"surveys": ["dss-color", "sdss"]},
+ "M83": {"surveys": ["dss-color"]},
+ "M84": {"fov": 0.25, "surveys": ["sdss", "dss-color"]},
+ "M85": {"surveys": ["sdss", "dss-color"]},
+ "M86": {"surveys": ["sdss", "dss-color"]},
+ "M87": {"fov": 0.38, "surveys": ["dss-color", "sdss"]},
+ "M89": {"fov": 0.26, "surveys": ["dss-color", "panstarrs"]},
+ "M94": {"surveys": ["sdss", "dss-color"]},
+ "M95": {"surveys": ["sdss", "dss-color"]},
+ "M96": {"surveys": ["dss-color"]},
+ "M99": {"surveys": ["legacy", "dss-color", "sdss"]},
+ "NGC 1023": {"surveys": ["dss-color", "panstarrs"]},
+ "NGC 1087": {"ra": 41.6048333, "dec": -0.4986389, "surveys": ["legacy", "dss-color", "sdss"]},
+ "NGC 1300": {"surveys": ["dss-color", "panstarrs"]},
+ "NGC 1365": {"surveys": ["dss-color", "sky"]},
+ "NGC 1373": {"ra": 53.7467083, "dec": -35.1711111, "surveys": ["dss-color"]},
+ "NGC 1380A": {"ra": 54.1979167, "dec": -34.7397222, "surveys": ["dss-color", "sky"]},
+ "NGC 1380B": {"ra": 54.2873333, "dec": -35.1950278, "surveys": ["dss-color", "sky"]},
+ "NGC 1385": {"surveys": ["dss-color", "panstarrs"]},
+ "NGC 1419": {"surveys": ["dss-color", "des"]},
+ "NGC 1460": {"fov": 0.075, "surveys": ["sky"]},
+ "NGC 147": {"surveys": ["dss-color", "panstarrs"]},
+ "NGC 1566": {"surveys": ["dss-color", "sky"]},
+ "NGC 1672": {"surveys": ["dss-color", "sky"]},
+ "NGC 185": {"surveys": ["dss-color", "panstarrs"]},
+ "NGC 2403": {"surveys": ["dss-color", "sdss"]},
+ "NGC 2768": {"surveys": ["sdss", "dss-color"]},
+ "NGC 2818A": {"fov": 0.25, "surveys": ["decaps", "sky", "dss-color"]},
+ "NGC 2835": {"surveys": ["dss-color", "panstarrs"]},
+ "NGC 3109": {"surveys": ["dss-color", "panstarrs"]},
+ "NGC 3377": {"fov": 0.18, "surveys": ["sdss", "dss-color"]},
+ "NGC 3384": {"surveys": ["sdss", "dss-color"]},
+ "NGC 3489": {"surveys": ["sdss", "dss-color", "panstarrs"]},
+ "NGC 3608": {"surveys": ["sdss", "dss-color"]},
+ "NGC 3923": {"surveys": ["dss-color", "panstarrs"]},
+ "NGC 4278": {"surveys": ["legacy", "sdss", "dss-color"]},
+ "NGC 4339": {"surveys": ["sdss", "dss-color"]},
+ "NGC 4365": {"surveys": ["sdss", "dss-color"]},
+ "NGC 4473": {"surveys": ["sdss", "dss-color", "legacy"]},
+ "NGC 4494": {"surveys": ["legacy", "sdss", "dss-color"]},
+ "NGC 4535": {"surveys": ["dss-color", "sdss", "panstarrs"]},
+ "NGC 4564": {"surveys": ["legacy", "sdss", "dss-color"]},
+ "NGC 4565": {"surveys": ["legacy", "dss-color", "sdss"]},
+ "NGC 4636": {"surveys": ["sdss", "dss-color"]},
+ "NGC 4697": {"surveys": ["sdss", "dss-color"]},
+ "NGC 5102": {"surveys": ["dss-red"]},
+ "NGC 5068": {"surveys": ["dss-color", "sky"]},
+ "NGC 5128": {"fov": 0.88},
+ "NGC 55": {"fov": 1.06},
+ "NGC 584": {"surveys": ["sdss", "dss-color", "legacy"]},
+ "NGC 5846": {"surveys": ["sdss", "dss-color"]},
+ "NGC 5866": {"surveys": ["sdss", "dss-color"]},
+ "NGC 6067": {"fov": 0.34, "surveys": ["sky", "dss-color"]},
+ "NGC 6441": {"surveys": ["dss-red"]},
+ "NGC 6822": {"fov": 0.62, "surveys": ["dss-color", "sky"]},
+ "NGC 6946": {"surveys": ["dss-color"]},
+ "NGC 7457": {"surveys": ["sdss", "dss-color"]},
+ "NGC 7496": {"surveys": ["dss-color", "sky"]},
+ "NGC 7793": {"surveys": ["dss-color"]},
+ "NGC 891": {"surveys": ["panstarrs", "dss-color"]},
+ "Palomar 6": {"surveys": ["sky", "panstarrs", "dss-color"]},
+ "Pegasus dIrr": {"surveys": ["panstarrs", "dss-color"]},
+ "SMC": {"fov": 4.9, "surveys": ["dss-color", "dss-red"]},
+ "Sagittarius dSph": {"fov": 12, "unavailable": true},
+ "Sextans A": {"surveys": ["dss-color", "panstarrs"]},
+ "Sextans B": {"surveys": ["dss-color"]},
+ "Trumpler 25": {"fov": 0.32, "ra": 261.1208333, "dec": -39.0133333, "surveys": ["dss-color", "sky"]},
+ "WLM": {"surveys": ["dss-color", "sky"]}
+};
 function dsoHostView(p){
  if(!p.coords)return null;
- const angular=dsoAngularSize(p),extent=angular&&Number.isFinite(angular.major)?angular.major/60*1.42:0;
- const preferred=dsoSearchNorm(p['DSO名'])==='m87'?.35:(Number(p.coords.fov)||0);
- return {id:'wide',fov:Math.max(.085,preferred,extent)};
+ const angular=dsoAngularSize(p),profile=dsoOverviewProfiles[p['DSO名']];
+ if(!angular&&!profile?.fov)return null;
+ const extent=Math.max(angular?.major||0,Number(dsoCatalogAngularSizes[p['DSO名']]?.major)||0)/60;
+ const fov=Math.max(.045,profile?.fov??extent*1.75,extent*1.42);
+ if(fov>=180)return null;
+ return {ra:profile?.ra??p.coords.ra,dec:profile?.dec??p.coords.dec,fov,surveys:profile?.surveys,unavailable:profile?.unavailable};
 }
+const dsoOverviewHiPS={
+ sky:{id:'CDS/P/Skymapper/DR4/color',label:'SkyMapper DR4 optical color',credit:'SkyMapper / ANU / CDS'},
+ decaps:{id:'CDS/P/DECaPS/DR2/color',label:'DECaPS DR2 optical color',credit:'DECaPS / NOIRLab / CDS'},
+ des:{id:'NOAO/P/DES/DR1/LIneA-color',label:'DES DR1 optical color',credit:'Dark Energy Survey / LIneA / CDS'}
+};
 function dsoHostPhotoCandidates(p,mode='auto'){
- const c=p.coords;if(!c)return [];
- const fov=dsoHostView(p).fov;
- const size=fov<=.8?768:(fov<=2.2?640:512);
- const result=[],seen=new Set();
- function add(candidate){if(candidate&&!seen.has(candidate.url)){seen.add(candidate.url);result.push({...candidate,fov})}}
+ const view=dsoHostView(p);
+ if(!view||view.unavailable)return [];
+ const {ra,dec,fov,surveys:reviewed=['dss-color']}=view;
+ const size=fov<=5?960:1024;
+ const candidates=[];
  function hips(key,server,label){
-  const def=photoSurveyDefs[key];if(!def)return;
-  const url=new URL(photoHiPSUrl({ra:c.ra,dec:c.dec,major:0,theta:0},key,server,size));
-  url.searchParams.set('fov',fov.toFixed(5));
-  add({key,label:label||def.label,url:url.toString(),credit:def.credit,source:server});
+  const def=dsoOverviewHiPS[key]||photoSurveyDefs[key];
+  const params=new URLSearchParams({hips:def.id,width:String(size),height:String(size),projection:'TAN',fov:fov.toFixed(5),ra:ra.toFixed(7),dec:dec.toFixed(7),coordsys:'icrs',format:'jpg'});
+  const url=new URL(server+'?'+params);
+  candidates.push({key,label,url:url.toString(),credit:def.credit,source:server,fov:Number(url.searchParams.get('fov'))});
  }
- function legacy(){
-  if(c.dec<-34.5||c.dec>85||fov>1.45)return;
-  const layer=c.dec>=32.375?'ls-dr9-north':'ls-dr10-south';
-  const q=new URLSearchParams({ra:c.ra.toFixed(7),dec:c.dec.toFixed(7),layer,pixscale:Math.max(.262,3600*fov/size).toFixed(3),size:String(size)});
-  add({key:'legacy',label:layer==='ls-dr9-north'?'Legacy Surveys DR9 North':'Legacy Surveys DR10 South',url:LEGACY_CUTOUT+'?'+q,credit:'DESI Legacy Imaging Surveys / NOIRLab',source:'https://www.legacysurvey.org/viewer'});
+ function scaled(key,label,endpoint,credit,scaleName,minScale,params){
+  const scale=Math.max(minScale,3600*fov/size).toFixed(3);
+  const q=new URLSearchParams({ra:ra.toFixed(7),dec:dec.toFixed(7),[scaleName]:scale,...params});
+  const actualFov=2*Math.atan(size*Number(scale)*Math.PI/(3600*360))*180/Math.PI;
+  candidates.push({key,label,url:endpoint+'?'+q,credit,source:endpoint,fov:actualFov});
  }
- function sdss(){
-  if(c.dec<-12||c.dec>70||fov>0.65)return;
-  const q=new URLSearchParams({ra:c.ra.toFixed(7),dec:c.dec.toFixed(7),scale:Math.max(.396,3600*fov/size).toFixed(3),width:String(size),height:String(size)});
-  add({key:'sdss',label:'SDSS optical color',url:SDSS_CUTOUT+'?'+q,credit:'Sloan Digital Sky Survey',source:'https://skyserver.sdss.org/'});
- }
- function pan(){if(c.dec>=-30&&fov<=3.5)hips('panstarrs',DSS_SERVICE,'Pan-STARRS DR1 optical color')}
- function dss(){hips('dss-color',DSS_SERVICE,'DSS2 color');hips('dss-color',DSS_MIRROR,'DSS2 color (mirror)')}
- function mono(){hips('dss-red',DSS_SERVICE,'DSS2 red')}
- const request=()=>{
-  if(mode==='legacy')legacy();
-  else if(mode==='sdss')sdss();
-  else if(mode==='panstarrs')pan();
-  else if(mode==='dss-color')dss();
-  else if(mode==='dss-red')mono();
-  else if(photoSurveyDefs[mode]){hips(mode,DSS_SERVICE);hips(mode,DSS_MIRROR)}
+ const surveys={
+  'dss-color':()=>{
+   hips('dss-color',DSS_SERVICE,'DSS2 color');
+   hips('dss-color',DSS_MIRROR,'DSS2 color (mirror)');
+  },
+  'dss-red':()=>{
+   hips('dss-red',DSS_SERVICE,'DSS2 red');
+   hips('dss-red',DSS_MIRROR,'DSS2 red (mirror)');
+  },
+  sky:()=>hips('sky',DSS_SERVICE,dsoOverviewHiPS.sky.label),
+  decaps:()=>hips('decaps',DSS_SERVICE,dsoOverviewHiPS.decaps.label),
+  des:()=>hips('des',DSS_SERVICE,dsoOverviewHiPS.des.label),
+  panstarrs:()=>{if(dec>=-30&&fov<=3.5)hips('panstarrs',DSS_SERVICE,'Pan-STARRS DR1 optical color');},
+  legacy:()=>{
+   if(dec < -34.5||dec>85||fov>1.45)return;
+   const north=dec>=32.375;
+   scaled('legacy',north?'Legacy Surveys DR9 North':'Legacy Surveys DR10 South',LEGACY_CUTOUT,
+    'DESI Legacy Imaging Surveys / NOIRLab','pixscale',.262,{layer:north?'ls-dr9-north':'ls-dr10-south',size});
+  },
+  sdss:()=>{
+   if(dec < -12||dec>70||fov>.65)return;
+   scaled('sdss','SDSS optical color',SDSS_CUTOUT,'Sloan Digital Sky Survey','scale',.396,{width:size,height:size});
+  }
  };
- if(mode!=='auto')request();
- // Compact hosts benefit from high-resolution optical mosaics. Very wide
- // footprints often reveal chip gaps / survey borders; prefer all-sky DSS2.
- // Legacy stays opt-in because some cutouts contain visible tile artifacts.
- if(['m87','m31'].includes(dsoSearchNorm(p['DSO名']))){dss();pan();sdss();}
- else if(fov<=.9){sdss();pan();dss();}
- else if(fov<=2.0){pan();dss();}
- else{dss();pan();}
- mono();
- return result;
+ for(const survey of new Set([mode,...reviewed]))if(reviewed.includes(survey))surveys[survey]();
+ return candidates;
 }
 function dsoPhotoCandidates(p,kind,pn,mode='auto'){
  const c=kind==='host'?p.coords:dsoPNCoords(pn);
  const match=kind==='pn'?dsoPNMatch(pn):null;
  const label=String(p['DSO名']||'').trim();
- if(kind==='host'&&c)return dsoHostPhotoCandidates(p,mode);
+ if(kind==='host')return dsoHostPhotoCandidates(p,mode);
  if(!c){
   // No invented PN coordinates. Host-only name search remains available for
   // catalogued NGC/IC identifiers, with selected survey first and fallback.
@@ -3563,7 +3673,7 @@ function dsoPhotoCandidates(p,kind,pn,mode='auto'){
 }
 
 const dsoRetryRound=new Map();
-const DSO_PHOTO_SKIP_KEY='pnmap_dso_skipped_photo_sources_v1_';
+const DSO_PHOTO_SKIP_KEY='pnmap_dso_skipped_photo_sources_v2_';
 const dsoPhotoSkipMemory=new Map();
 function dsoPhotoSkipList(key){
  if(dsoPhotoSkipMemory.has(key))return dsoPhotoSkipMemory.get(key);
@@ -3578,9 +3688,9 @@ function dsoLoadImage(p,kind,force=false){
  dsoAbortImage(kind);
  if(kind!=='host')return;
  const pn=kind==='pn'?dsoSelectedRecord(p):null;
- const mode=dsoSurveyPreference[kind]||'auto';
+ const card=$('dsoHostCard');if(!card)return;
+ const mode=card.querySelector('.dso-image-survey').value||'auto';
  const key=dsoImageKey(p,kind,pn)+':'+mode+(kind==='host'?':'+(dsoHostView(p)?.fov.toFixed(5)||'unknown'):'');
- const card=$(kind==='host'?'dsoHostCard':'dsoPNCard');if(!card)return;
  const msg=card.querySelector('.dso-image-message');
  const retry=card.querySelector('.dso-image-retry');
  const src=card.querySelector('.dso-image-source');
@@ -3588,7 +3698,7 @@ function dsoLoadImage(p,kind,force=false){
  const match=kind==='pn'?dsoPNMatch(pn):null;
  if(!force){
   const cached=dsoPhotographs.get(key);
-  if(cached?.image?.complete&&!dsoImagePixelCheck(cached.image,cached.candidate,kind==='host'&&mode==='auto')){dsoSetPhoto(kind,p,cached,cached.image);return;}
+  if(cached?.image?.complete&&!dsoImagePixelCheck(cached.image)){dsoSetPhoto(kind,p,cached,cached.image);return;}
   if(cached)dsoPhotographs.delete(key);
  }
  dsoSetPhoto(kind,p,null);
@@ -3610,14 +3720,9 @@ function dsoLoadImage(p,kind,force=false){
   candidates.splice(0,candidates.length,...remaining);
  }
  if(!candidates.length){
-  msg.textContent=kind==='pn'?dsoT('dsoPNUnresolved'):dsoT('dsoPhotoMissing');
+  msg.textContent=lang==='ja'?'天体全体を確認できる可視光画像がありません。':'No visible-light image showing the entire object is available.';
   retry.hidden=true;return;
  }
- const cacheKey='pnmap_dso_success_v10_optical_'+key;
- if(!force&&mode==='auto'&&!['m87','m31'].includes(dsoSearchNorm(p['DSO名']))){try{
-  const preference=localStorage.getItem(cacheKey);
-  if(preference){const index=candidates.findIndex(c=>c.key+'|'+c.source===preference);if(index>0)candidates.unshift(candidates.splice(index,1)[0]);}
- }catch(e){}}
  if(force&&!(kind==='host'&&mode==='auto')){
   const current=dsoPhotographs.get(key)?.candidate?.key;
   if(current){const other=candidates.filter(c=>c.key!==current);const same=candidates.filter(c=>c.key===current);if(other.length)candidates.splice(0,candidates.length,...other,...same);}
@@ -3641,10 +3746,9 @@ function dsoLoadImage(p,kind,force=false){
   if(task.pendingTimer){clearTimeout(task.pendingTimer);task.pendingTimer=null;}
   dsoActivePhotoTasks[kind]=null;
   const failedRequested=task.failures.find(f=>f.key===mode||f.key==='name-'+mode);
-  const reason=mode!=='auto'&&candidate.key!==mode&&candidate.key!=='name-'+mode?(failedRequested?.reason||'coverage'):(mode==='auto'?task.failures.find(f=>['transparent','blank','center-gap','unverified-alpha'].includes(f.reason))?.reason:null);
+  const reason=mode!=='auto'&&candidate.key!==mode&&candidate.key!=='name-'+mode?(failedRequested?.reason||'coverage'):(mode==='auto'?task.failures.find(f=>['transparent','blank','coverage-gap','unverified'].includes(f.reason))?.reason:null);
   const result={candidate,url,image:loadedImage,reason};dsoPhotographs.set(key,result);
   if(dsoPhotographs.size>32)dsoPhotographs.delete(dsoPhotographs.keys().next().value);
-  try{localStorage.setItem(cacheKey,candidate.key+'|'+candidate.source);}catch(e){}
   // A DSO PN cutout can have a different field of view from the main PN list; keep caches separate.
   // Display this already-decoded Image node, not a second network request.
   dsoSetPhoto(kind,p,result,loadedImage);
@@ -3671,8 +3775,8 @@ function dsoLoadImage(p,kind,force=false){
   if(task.cancelled||task.done||task.started>=candidates.length)return;
   const candidate=candidates[task.started++];
   const image=new Image();const req={image,timer:null,done:false};
-  // CDS cutouts support pixel inspection through CORS. For transparent-format surveys, never accept an unreadable image.
-  if(candidate.url.startsWith(DSS_SERVICE)||candidate.url.startsWith(DSS_MIRROR))image.crossOrigin='anonymous';
+  // Inspect every survey through CORS before showing the cutout.
+  image.crossOrigin='anonymous';
   task.requests.add(req);task.active++;progress();
   const failed=(reason='network')=>{
    if(task.cancelled||task.done||req.done)return;
@@ -3685,7 +3789,7 @@ function dsoLoadImage(p,kind,force=false){
   image.onerror=failed;
   image.onload=()=>{
    if(task.cancelled||task.done||req.done)return;
-   const invalid=dsoImagePixelCheck(image,candidate,kind==='host'&&mode==='auto');
+   const invalid=dsoImagePixelCheck(image);
    if(invalid){failed(invalid);return;}
    pnImageAttempt(candidate,true);complete(candidate,image.src,image);
   };
@@ -3962,7 +4066,7 @@ function renderDSODetails(){
  const source=notes['追加出典URL']||'';
  const extraSurvey=dsoNameSurveys[p['DSO名']]||dsoResearchSurveys[p['調査・文献群']]||null;
  const astrobin='https://www.astrobin.com/search/?q='+encodeURIComponent(astrobinDSOQuery(p['DSO名'],p['別名']));
- const card=(kind,label)=>'<div class="dso-image-card" id="'+(kind==='host'?'dsoHostCard':'dsoPNCard')+'"><h3>'+escapeHTML(label)+'</h3><div class="dso-photo-toolbar"><label for="dsoSurvey_'+kind+'">'+escapeHTML(dsoT('dsoPhotoSurveyLabel'))+'</label><select class="dso-image-survey" id="dsoSurvey_'+kind+'" aria-label="'+escapeHTML(label+' — '+dsoT('dsoPhotoSurveyLabel'))+'">'+$('photoSurvey').innerHTML+(kind==='host'?'<option value="legacy">Legacy Surveys（光学カラー）</option><option value="sdss">SDSS（光学カラー）</option>':'')+'</select>'+'</div><div class="dso-image-viewport"><img alt="" decoding="async" fetchpriority="high"><span class="dso-image-message">'+escapeHTML(dsoT('dsoPhotoLoading'))+'</span></div><div class="dso-image-source"></div>'+'<div class="dso-photo-actions">'+'<a class="dso-image-link" href="#" target="_blank" rel="noopener noreferrer" hidden>'+escapeHTML(dsoT('dsoPhotoSource'))+' ↗</a><button type="button" class="dso-image-retry" hidden>'+escapeHTML(dsoT('dsoPhotoRetry'))+'</button></div></div>';
+ const card=(kind,label)=>'<div class="dso-image-card" id="'+(kind==='host'?'dsoHostCard':'dsoPNCard')+'"><h3>'+escapeHTML(label)+'</h3><div class="dso-photo-toolbar"><label for="dsoSurvey_'+kind+'">'+escapeHTML(dsoT('dsoPhotoSurveyLabel'))+'</label><select class="dso-image-survey" id="dsoSurvey_'+kind+'" aria-label="'+escapeHTML(label+' — '+dsoT('dsoPhotoSurveyLabel'))+'">'+['auto',...new Set(dsoHostPhotoCandidates(p).map(candidate=>candidate.key))].map(key=>'<option value="'+key+'">'+escapeHTML(dsoOverviewHiPS[key]?.label||({auto:lang==='ja'?'自動':'Auto','dss-color':'DSS2 color','dss-red':'DSS2 red',panstarrs:'Pan-STARRS DR1',legacy:'Legacy Surveys',sdss:'SDSS'})[key])+'</option>').join('')+'</select>'+'</div><div class="dso-image-viewport"><img alt="" decoding="async" fetchpriority="high"><span class="dso-image-message">'+escapeHTML(dsoT('dsoPhotoLoading'))+'</span></div><div class="dso-image-source"></div>'+'<div class="dso-photo-actions">'+'<a class="dso-image-link" href="#" target="_blank" rel="noopener noreferrer" hidden>'+escapeHTML(dsoT('dsoPhotoSource'))+' ↗</a><button type="button" class="dso-image-retry" hidden>'+escapeHTML(dsoT('dsoPhotoRetry'))+'</button></div></div>';
  $('dsoDetails').innerHTML=
  '<h3 class="dso-details-title">'+escapeHTML(dsoVal(p['DSO名'],DSO_NAME_EN))+'</h3>'+
  (p['別名']?'<p class="dso-details-alias">'+escapeHTML(dsoVal(p['別名'],DSO_ALIAS_EN))+'</p>':'')+
@@ -3997,6 +4101,7 @@ function renderDSODetails(){
   card.querySelector('button').addEventListener('click',()=>dsoLoadImage(p,kind,true));
   const select=card.querySelector('.dso-image-survey');
   select.value=dsoSurveyPreference[kind]||'auto';
+  if(!select.value)select.value='auto';
   if(kind==='host'){const opt=select.querySelector('[value=legacy]');if(opt)opt.textContent=lang==='ja'?'Legacy Surveys（光学カラー）':'Legacy Surveys (optical color)';const sd=select.querySelector('[value=sdss]');if(sd)sd.textContent=lang==='ja'?'SDSS（光学カラー）':'SDSS (optical color)';}
   select.addEventListener('change',()=>{
    dsoSurveyPreference[kind]=select.value;
