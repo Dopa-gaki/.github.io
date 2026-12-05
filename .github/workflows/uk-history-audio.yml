@@ -16,7 +16,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
         with:
@@ -26,9 +26,25 @@ jobs:
           python-version: '3.11'
       - name: Install audio synthesis
         run: |
-          python -m pip install pyopenjtalk-plus==0.4.1.post10 beautifulsoup4
+          python -m pip install beautifulsoup4
           sudo apt-get update -qq
           sudo apt-get install -y ffmpeg
+      - name: Restore synthesized sentence cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/history-audio-nemo/uk-history
+          key: nemo-uk-history-${{ hashFiles('uk-history/index.html', 'uk-history/build-audio.py') }}
+          restore-keys: |
+            nemo-uk-history-
+      - name: Start VOICEVOX Nemo
+        run: |
+          docker run -d --name history-nemo -p 127.0.0.1:50021:50021 voicevox/voicevox_nemo_engine:cpu-latest
+          for attempt in $(seq 1 120); do
+            if curl -fsS http://127.0.0.1:50021/version; then exit 0; fi
+            sleep 2
+          done
+          docker logs history-nemo
+          exit 1
       - name: Generate a single continuous audio track
         run: python uk-history/build-audio.py
       - name: Publish audio as dedicated release assets
@@ -36,7 +52,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           tag=uk-history-audio
-          gh release view "$tag" >/dev/null 2>&1 || gh release create "$tag" --title "現代イギリス史 音声版" --notes "Automatically synthesized audiobook of the public HTML text." --prerelease --target main
+          gh release view "$tag" >/dev/null 2>&1 || gh release create "$tag" --title "現代イギリス史 音声版" --notes "Automatically synthesized audiobook of the public HTML text. Voice: VOICEVOX Nemo." --prerelease --target main
           gh release upload "$tag" uk-history/audio-build/audiobook-*.m4a --clobber
           # Publish the timestamp index only after the corresponding audio is uploaded.
           cp uk-history/audio-build/chapters.json "$RUNNER_TEMP/chapters.json"
@@ -62,7 +78,7 @@ jobs:
           set -eu
           src=$(find uk-history/audio-build -maxdepth 1 -name 'audiobook-*.m4a' -print -quit)
           test -n "$src"
-          ffmpeg -y -hide_banner -loglevel error -i "$src" -c:a libmp3lame -b:a 40k -ar 24000 -ac 1 "$RUNNER_TEMP/audiobook.mp3"
+          ffmpeg -y -hide_banner -loglevel error -i "$src" -c:a libmp3lame -b:a 64k -ar 24000 -ac 1 "$RUNNER_TEMP/audiobook.mp3"
           cp uk-history/audio-build/chapters.json "$RUNNER_TEMP/pages-chapters.json"
           python - <<'PY'
           import os,json,pathlib
