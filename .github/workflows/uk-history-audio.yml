@@ -41,13 +41,16 @@ jobs:
       - name: Install audio synthesis
         run: |
           python -m pip install beautifulsoup4
-          sudo apt-get update -qq
-          sudo apt-get install -y ffmpeg
+          if ! command -v ffmpeg >/dev/null 2>&1; then
+            sudo apt-get update -qq
+            sudo apt-get install -y ffmpeg
+          fi
       - name: Restore synthesized sentence cache
-        uses: actions/cache@v4
+        id: sentence-cache
+        uses: actions/cache/restore@v4
         with:
           path: ~/.cache/history-audio-nemo/uk-history
-          key: nemo-uk-history-${{ matrix.voice }}-${{ hashFiles('uk-history/index.html', 'uk-history/build-audio.py') }}
+          key: nemo-uk-history-${{ matrix.voice }}-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: |
             nemo-uk-history-${{ matrix.voice }}-
       - name: Start VOICEVOX Nemo
@@ -68,6 +71,12 @@ jobs:
           exit 1
       - name: Generate a single continuous audio track
         run: python uk-history/build-audio.py
+      - name: Save synthesized sentences even after a failed build
+        if: ${{ always() && !cancelled() }}
+        uses: actions/cache/save@v4
+        with:
+          path: ~/.cache/history-audio-nemo/uk-history
+          key: ${{ steps.sentence-cache.outputs.cache-primary-key }}
       - name: Publish audio as dedicated release assets
         env:
           GH_TOKEN: ${{ github.token }}
