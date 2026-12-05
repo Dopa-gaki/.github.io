@@ -44,7 +44,9 @@ import urllib.parse
 import urllib.request
 
 NEMO = "http://127.0.0.1:50021"
-SPEAKER = 10002  # VOICEVOX Nemo, male voice 3, normal
+VOICE_KEY = os.environ.get("HISTORY_VOICE", "male3")
+VOICES = {"male3": (10002, "男声3"), "female1": (10005, "女声1")}
+SPEAKER, VOICE_NAME = VOICES[VOICE_KEY]
 CREDIT = "VOICEVOX Nemo"
 VOICE_SETTINGS = {"speedScale": 0.95, "pitchScale": 0.0, "intonationScale": 1.05,
                   "volumeScale": 1.0, "prePhonemeLength": 0.08,
@@ -160,6 +162,6 @@ name = "audiobook-" + digest + ".m4a"
 subprocess.run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-i", str(out / "audio.wav"), "-c:a", "aac", "-b:a", "64k", "-metadata", "comment=" + CREDIT, "-movflags", "+faststart", str(out / name)], check=True)
 (out / "audio.wav").unlink()
 assert (out / name).stat().st_size > 100000
-manifest = {"version": digest, "voice": CREDIT + "・男声3", "engine_version": engine_version, "file": name, "duration": round(count / sample_rate, 3), "chapters": marks, "paragraphs": paragraphs, "html_version": re.search(r"HTML版 v1\.\d+", soup.get_text()).group(0)}
+manifest = {"version": digest, "voice": CREDIT + "・" + VOICE_NAME, "voice_key": VOICE_KEY, "engine_version": engine_version, "file": name, "duration": round(count / sample_rate, 3), "chapters": marks, "paragraphs": paragraphs, "html_version": re.search(r"HTML版 v1\.\d+", soup.get_text()).group(0)}
 (out / "chapters.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
 print(json.dumps({"file": name, "duration": manifest["duration"], "markers": len(marks), "bytes": (out / name).stat().st_size}))
