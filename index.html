@@ -217,8 +217,8 @@ aside{background:transparent;border:0;padding:0;gap:12px}
 /* Usable three-column catalog controls, unobtrusive saved list and observer links */
 .catalog-buttons{grid-template-columns:repeat(3,minmax(0,1fr))!important}
 .catalog-buttons button{font-size:11px;padding:8px 2px!important;min-height:52px}
-#saveSelectedPN{margin:10px 0 0;padding:8px 12px;background:#224767;border:1px solid #5e91b5;font-size:12px}
-#saveSelectedPN:disabled{opacity:.45;cursor:default}
+#saveSelectedPN,#pnSelectedAltitude,#dsoSelectedAltitude{margin:10px 0 0;padding:8px 12px;background:#224767;border:1px solid #5e91b5;border-radius:7px;color:#f0f9ff;font-size:12px;cursor:pointer;min-height:35px}
+#saveSelectedPN:disabled,#pnSelectedAltitude:disabled,#dsoSelectedAltitude:disabled{opacity:.45;cursor:default}
 #saveSelectionStatus{display:block;font-size:11px;color:#a6cfeb;margin-top:4px}
 .saved-pn-section{margin-top:20px;padding-top:14px;border-top:1px solid #34506b}
 .saved-pn-section h3{font-size:14px;margin:0 0 6px}
@@ -784,7 +784,6 @@ html[lang="ja"] .pn-legend-en,html[lang="en"] .pn-legend-ja{display:none!importa
 </style>
 <!-- PNmap 2026-11-10 ChatA 435 integration: 4 new host DSOs, legacy M94 alias audit, saved DSO list. -->
 <!-- Research metadata updated from ChatA_followup_audit_20261110; original 5434 PN and DSO list parity preserved. -->
-
 <style id="pnmap-astrobin-button-row-20261116">
 /* The host and selected-PN links share the same appearance and action row.
    Do not show the selected-PN link when no individually located PN is selected. */
@@ -813,7 +812,6 @@ html[lang="ja"] .pn-legend-en,html[lang="en"] .pn-legend-ja{display:none!importa
 .dso-pn-picker select{white-space:normal;}
 .dso-pn-picker label{font-weight:730;}
 </style>
-
 <style id="dso-parity-compact-20261110">
 /* The DSO inspector follows the same hierarchy as the PN inspector. */
 .dso-inspector>h2{font-size:16px;line-height:1.35;margin:1px 0 8px;font-weight:750}
@@ -864,14 +862,13 @@ html[lang="ja"] .pn-legend-en,html[lang="en"] .pn-legend-ja{display:none!importa
 #rankRecommend[aria-pressed="true"]{background:#287aaf;border-color:#c6edff;box-shadow:inset 0 0 0 1px #99d8fa}
 .pn-list-panel .pn-list-largest .rank-head{flex-wrap:wrap}
 .pn-list-panel .pn-list-largest .rank-head select{flex:1 1 195px;width:auto;max-width:none}
-#rankPrevious,#rankFirst{background:#172d46;border:1px solid #467395;color:#c5e6ff;padding:7px 11px;font-size:12px;border-radius:7px}
-.rank-window-nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:7px 0 13px}
-.rank-window-nav[hidden]{display:none!important}
-.rank-window-nav .rank-window-label{font-size:11px;color:#a8cce3;flex:1 1 135px}
 .rank-selected-filtered{background:#18334c;border:1px solid #6394b4;padding:11px 12px;border-radius:8px;margin:6px 0 12px;line-height:1.6;font-size:12px}
 .rank-selected-filtered[hidden]{display:none!important}
 .rank-selected-filtered strong{display:block;color:#eef9ff;font-size:13px}
 .pn-list-panel .ranked-measure{line-height:1.55;white-space:normal}
+/* Imaging opportunities: measured qualifying time first, model-dependent comparison below. */
+.pn-list-rows .ranked-measure-primary{font-size:13px;font-weight:700;color:#e2f7ff;line-height:1.4}
+.pn-list-rows .ranked-measure-detail{display:block;font-size:11px;font-weight:400;color:#a9c4d8;line-height:1.5;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
 #rankHoverHelp,#mapOperationHelp{display:none!important}
 </style>
 <style id="pnmap-multi-altitude-20261117">
@@ -899,7 +896,7 @@ html[lang="ja"] .pn-legend-en,html[lang="en"] .pn-legend-ja{display:none!importa
 
 #pnAltPanel .alt-plot{width:100%;max-height:310px;overflow:auto;background:#071425;border:1px solid #344f69;border-radius:7px}
 #pnAltPanel svg{width:100%;height:auto;min-width:530px;display:block;touch-action:pan-y}
-#pnAltPanel .alt-legend{display:flex;gap:7px 13px;flex-wrap:wrap;margin:10px 0 0}
+#pnAltPanel .alt-legend{display:flex;flex-flow:row nowrap;align-items:center;gap:8px;overflow-x:auto;overflow-y:hidden;max-width:100%;min-width:0;margin:10px 0 0;padding:3px 2px 7px;scrollbar-width:thin;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
 #pnAltPanel .alt-item{display:inline-flex;align-items:center;gap:6px;font-size:12px;max-width:100%}
 #pnAltPanel .alt-item .alt-swatch{width:17px;height:3px;flex-shrink:0;border-radius:3px}
 #pnAltPanel .alt-item button{padding:1px 5px;border:1px solid #476684;border-radius:4px;background:#182f46;color:#d9edfb;font-size:13px}
@@ -907,6 +904,22 @@ html[lang="ja"] .pn-legend-en,html[lang="en"] .pn-legend-ja{display:none!importa
 #pnAltPanel .alt-hint{font-size:11px;color:#9cbbd2;line-height:1.45;margin:4px 0 0}
 #pnAltPanel .alt-empty{font-size:12px;color:#b9d5e9;padding:20px 5px}
 @media(max-width:550px){#pnAltPanel{width:calc(100vw - 16px);padding:10px;max-height:68vh}#myDSOList #dsoAltToggle,#myPNList #pnAltToggle{position:static!important;min-width:0;padding:9px 8px}#pnAltPanel .alt-head h2{font-size:14px}}
+</style>
+<style id="pnmap-observing-night-20261124">
+.pn-night-chooser{padding:11px 12px 10px;margin:8px 0 13px;border:1px solid #507b9d;border-radius:9px;background:#132b42}
+.pn-night-heading{display:flex;align-items:center;justify-content:space-between;gap:9px;margin-bottom:8px}
+.pn-night-heading strong{font-size:14px;color:#f0f8ff}
+.pn-night-heading button,.pn-rank-night-summary button{font-size:12px;min-height:30px;padding:4px 10px;color:#e6f5ff;background:#1a4a6b;border:1px solid #5689ac;border-radius:6px;cursor:pointer}
+.pn-night-date-row{display:grid;grid-template-columns:36px minmax(0,1fr) 36px;gap:7px;align-items:stretch}
+.pn-night-date-row button{font-size:22px;min-height:40px;border:1px solid #557d9b;border-radius:6px;background:#1c3e59;color:#fff;cursor:pointer}
+.pn-night-date-row input{width:100%;min-width:0;box-sizing:border-box;min-height:40px;padding:5px 8px;border-radius:6px;border:1px solid #6c92af;background:#091d2e;color:#fff;font-size:14px;color-scheme:dark}
+.pn-night-criteria{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:9px}
+.pn-night-criteria label{display:flex;flex-direction:column;gap:3px;font-size:11px;color:#bcd8e9;min-width:0}
+.pn-night-criteria select{width:100%;min-width:0;height:36px;box-sizing:border-box;border:1px solid #5b88a8;border-radius:6px;background:#091d2e;color:#e8f4ff;font-size:13px;padding:3px 5px;color-scheme:dark}
+.pn-night-summary{margin-top:7px;font-size:11px;line-height:1.4;color:#bed6e8;font-variant-numeric:tabular-nums}
+.pn-rank-night-summary{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 8px;font-size:12px;color:#dceffe;padding:5px 0 9px;font-variant-numeric:tabular-nums}
+.pn-rank-night-summary[hidden]{display:none}
+.pn-night-chooser button:focus-visible,.pn-rank-night-summary button:focus-visible{outline:2px solid #ffdb85;outline-offset:2px}
 </style>
 <style id="pnmap-mobile-refinement-20261118">
 /* Compact phone layout: controls are in document flow and never occlude the map. */
@@ -969,9 +982,8 @@ body[data-pn-layout="mobile"] .pn-mobile-tabs button{min-height:42px}
  body[data-pn-layout="mobile"] #chartpanel .point-style-panel{grid-template-columns:1fr;gap:5px}
 }
 </style>
-
 <style id="pnmap-alt-visibility-20261118">
-#pnAltPanel .alt-visibility{display:inline-flex;align-items:center;gap:7px;font:inherit;font-size:12px;padding:5px 8px;border:1px solid #476684;border-radius:7px;background:#182f46;color:#e5f3ff;cursor:pointer;max-width:100%;min-height:32px}
+#pnAltPanel .alt-visibility{display:inline-flex;align-items:center;flex:0 0 auto;gap:7px;font:inherit;font-size:12px;padding:5px 8px;margin:0;border:1px solid #476684;border-radius:7px;background:#182f46;color:#e5f3ff;cursor:pointer;max-width:min(230px,78vw);min-height:32px;white-space:nowrap}
 #pnAltPanel .alt-visibility.alt-hidden{opacity:.68}
 #pnAltPanel .alt-visibility.alt-hidden .alt-swatch{background:#7890a6!important}
 #pnAltPanel .alt-visibility:focus-within{outline:2px solid #a4dcff;outline-offset:2px}
@@ -993,7 +1005,6 @@ body[data-pn-layout="mobile"] #chartpanel .projection-toggle button{
 #pnAltPanel #pnAltExportPNG{min-height:32px}
 @media(max-width:395px){#pnAltPanel .alt-head{gap:5px}#pnAltPanel .alt-head button{padding:5px 7px}}
 </style>
-
 <style id="pnmap-cursor-consistency">
 /* Standard interaction cursors: clickable controls use the hand pointer. */
 button:not(:disabled), input[type="button"]:not(:disabled), input[type="submit"]:not(:disabled),
@@ -1008,19 +1019,104 @@ input[type="reset"]:disabled, [role="button"][aria-disabled="true"] { cursor:not
 #pnAltPanel .alt-head.dragging { cursor:grabbing; }
 #pnAltPanel .alt-head button { cursor:pointer; }
 </style>
+<style id="pnmap-keyboard-focus">
+/* PNmap keyboard accessibility: consistent, visible focus without pointer-click rings. */
+:where(button,a,input,select,textarea,[role="button"],[tabindex]):focus-visible{
+ outline:2px solid #91d9ff!important;outline-offset:3px!important;
+}
+:where(button,a,[role="button"]):focus:not(:focus-visible){outline:none;}
+@media (forced-colors:active){
+ :where(button,a,input,select,textarea,[role="button"],[tabindex]):focus-visible{outline:2px solid Highlight!important;}
+}
+
+@media (prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:0.01ms!important;animation-iteration-count:1!important;transition-duration:0.01ms!important;scroll-behavior:auto!important;}
+}
+</style>
+<style id="pnmap-mobile-observing-20261121">
+@media(max-width:600px){
+ #pnAltPanel{width:calc(100vw - 12px);max-height:calc(100dvh - 12px);padding:10px}
+ #pnAltPanel .alt-plot{overflow-x:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y}
+ #pnAltPanel .alt-plot svg{touch-action:pan-x pan-y}
+ #pnAltPanel .alt-head button{min-height:42px;min-width:42px;padding:5px}
+ #pnAltPanel .alt-controls{gap:7px}
+ #pnAltPanel .alt-controls select,#pnAltPanel .alt-controls input,#pnAltPanel .alt-controls button{min-height:40px;font-size:13px}
+ #pnAltPanel .alt-controls label{margin:0}
+}
+</style>
+<style id="pnmap-offline-photo-tools-css">.pn-photo-offline-tools{margin:5px 9px 8px;color:#b9d1e4;font-size:11px}
+.pn-photo-offline-tools summary{cursor:pointer;width:max-content}.pn-offline-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:6px 0}
+.pn-offline-actions button{min-height:34px}.pn-photo-offline-tools small{display:inline;font-size:10px}.pn-photo-offline-tools a{font-size:10px;color:#85cbf9;margin-left:7px}
+</style>
+
+<style id="pnmap-alt-controls-one-row-20261125">
+/* The date, altitude threshold, Moon avoidance and basic exports share one compact row. */
+#pnAltPanel{width:min(1000px,calc(100vw - 24px))}
+#pnAltPanel .alt-controls{
+ display:flex;flex-flow:row nowrap;align-items:center;gap:10px;
+ width:100%;min-width:0;overflow-x:auto;overflow-y:hidden;
+ padding:4px 0 8px;margin:10px 0 6px;
+ scrollbar-width:thin;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;
+}
+#pnAltPanel .alt-controls>label{
+ display:inline-flex;align-items:center;flex:0 0 auto;gap:8px;
+ min-height:44px;height:44px;margin:0;white-space:nowrap;line-height:1.25;
+}
+#pnAltPanel .alt-controls>label>span{white-space:nowrap}
+#pnAltPanel .alt-controls>label>input,
+#pnAltPanel .alt-controls>label>select,
+#pnAltPanel .alt-controls>button{
+ box-sizing:border-box;height:44px;min-height:44px;max-height:44px;
+ margin:0;flex:0 0 auto;white-space:nowrap;line-height:normal;
+}
+#pnAltPanel .alt-controls>label>input[type="date"]{width:166px;min-width:166px}
+/* The global `select { width:100% }` would size each dropdown to the entire
+   flex-label width, causing it to overflow onto the adjacent control. */
+#pnAltPanel .alt-controls>label>select{
+ width:112px;min-width:112px;max-width:112px;flex:0 0 112px;
+ padding:7px 9px;
+}
+/* Date remains a fixed-size, non-shrinking field inside its own label. */
+#pnAltPanel .alt-controls>label>input[type="date"]{flex:0 0 166px}
+#pnAltPanel .alt-controls>label{width:max-content;min-width:max-content}
+#pnAltPanel .alt-controls>button{flex:0 0 auto}
+#pnAltPanel .alt-controls>button{padding:7px 12px}
+@media(max-width:600px){
+ #pnAltPanel .alt-controls{gap:8px}
+ #pnAltPanel .alt-controls>label>input,
+ #pnAltPanel .alt-controls>label>select,
+ #pnAltPanel .alt-controls>button{height:44px;min-height:44px;max-height:44px}
+}
+</style>
+<style id="pnmap-dso-controls-parity-20261125">
+#dsoConditionsScroll .pn-night-chooser{margin-top:8px}
+#dsoConditionsScroll>label[data-dso-l10n="kindTitle"],
+#dsoConditionsScroll>label[data-dso-l10n="catalogTitle"]{display:block;margin-top:13px}
+#dsoConditionsScroll>select#dsoFilterCategory,
+#dsoConditionsScroll>select#dsoFilterCatalog{box-sizing:border-box;width:100%;max-width:100%;min-height:38px}
+#dsoConditionsScroll .dso-extra-filters{margin-top:11px}
+</style>
 </head><body>
 <style id="pnmap-share-style">
-/* Share menu restored from the GitHub layout, without publication-only analytics. */
+/* One accessible menu for real web share intents; URL copy is a separate primary action. */
 .pnmap-share{position:relative;flex:0 0 auto}
 #pnmapShareButton{min-height:37px;padding:6px 10px;font-size:12px;background:#1b324b;border:1px solid #50738f;border-radius:8px;white-space:nowrap}
 #pnmapShareButton:hover{background:#254e6f}
-#pnmapShareButton:focus-visible,#pnmapShareMenu button:focus-visible{outline:2px solid #a7ddff;outline-offset:2px}
-#pnmapShareMenu{position:absolute;top:calc(100% + 6px);right:0;z-index:150;min-width:148px;max-height:70vh;overflow-y:auto;background:#14263b;border:1px solid #496d8a;border-radius:9px;padding:5px;box-shadow:0 8px 22px #0009}
-#pnmapShareMenu[hidden],#pnmapShareMenu [hidden]{display:none!important}
-#pnmapShareMenu button{display:block;width:100%;margin:0;border:0;border-radius:5px;background:none;text-align:left;padding:8px 10px;font-size:12px;color:#f0f8ff}
-#pnmapShareMenu button:hover{background:#294b6c}
-#pnmapShareStatus{position:absolute;top:calc(100% + 6px);right:0;max-width:min(300px,calc(100vw - 24px));min-width:160px;white-space:normal;background:#14263b;padding:5px 7px;border-radius:5px;font-size:11px;color:#d5eaff;pointer-events:none;z-index:151}
+#pnmapShareButton:focus-visible,#pnmapShareMenu [role="menuitem"]:focus-visible,#pnmapShareCopyFallback :focus-visible{outline:2px solid #a7ddff;outline-offset:2px}
+#pnmapShareMenu{position:absolute;top:calc(100% + 6px);right:0;z-index:150;width:min(288px,calc(100vw - 24px));max-height:min(68dvh,520px);overflow-y:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;background:#14263b;border:1px solid #496d8a;border-radius:9px;padding:7px;box-shadow:0 8px 22px #0009}
+#pnmapShareMenu[hidden],#pnmapShareCopyFallback[hidden]{display:none!important}
+#pnmapShareMenu [role="menuitem"]{display:flex;align-items:center;justify-content:center;min-height:38px;margin:0;border:0;border-radius:6px;background:#203c56;text-align:center;padding:8px 6px;font:inherit;font-size:12px;line-height:1.3;color:#f0f8ff;text-decoration:none;cursor:pointer}
+#pnmapShareMenu [role="menuitem"]:hover{background:#315b7b}
+#pnmapShareMenu .pnmap-share-copy{grid-column:1 / -1;background:#246b9d;font-weight:750}
+#pnmapShareMenu .pnmap-share-copy:hover{background:#307fb5}
+#pnmapShareStatus{position:absolute;top:calc(100% + 6px);right:0;max-width:min(300px,calc(100vw - 24px));min-width:160px;white-space:normal;background:#14263b;padding:6px 9px;border:1px solid #496d8a;border-radius:7px;font-size:11px;color:#d5eaff;pointer-events:none;z-index:151}
 #pnmapShareStatus:empty{display:none}
+#pnmapShareMenu .pnmap-local-share-notice{grid-column:1/-1;margin:0;padding:7px 9px;border-bottom:1px solid #496d8a;color:#d5eaff;font-size:12px;line-height:1.4;white-space:normal}
+#pnmapShareCopyFallback{position:absolute;top:calc(100% + 6px);right:0;z-index:152;width:min(300px,calc(100vw - 24px));background:#14263b;border:1px solid #496d8a;border-radius:9px;padding:10px;box-shadow:0 8px 22px #0009}
+#pnmapShareCopyFallback label{margin:0 0 7px;font-size:11px;color:#d5eaff}
+#pnmapShareCopyFallback .pnmap-share-manual-row{display:flex;gap:5px;align-items:center}
+#pnmapShareManualUrl{min-width:0;width:100%;border:1px solid #6388a9;border-radius:5px;background:#0a182a;color:#e9f6ff;padding:7px;font:inherit;font-size:12px}
+#pnmapShareManualClose{flex:0 0 auto;padding:5px 10px;min-height:34px}
 @media(max-width:950px){
  body[data-pn-layout="mobile"] .headline{display:grid;grid-template-columns:minmax(0,1fr) auto auto;column-gap:6px;row-gap:8px;align-items:center;justify-content:end}
  body[data-pn-layout="mobile"] .headline h1{grid-column:1 / 3;grid-row:1;margin:0;min-width:0}
@@ -1048,122 +1144,110 @@ body[data-pn-layout="mobile"] .headline>.pnmap-share>#pnmapShareButton{
 .headline>.pnmap-share>#pnmapShareButton{border:0;border-radius:6px;padding:6px 11px;background:#2473ad;color:#fff}
 </style>
 <header><div class="headline"><h1 data-i18n="title">惑星状星雲3Dマップ</h1>
-<div class="pn-device-toggle" role="group" aria-label="画面レイアウト / Display layout">
-<button type="button" id="pnLayoutDesktop" class="active" aria-pressed="true">PC版</button><button type="button" id="pnLayoutMobile" aria-pressed="false">スマホ版</button></div>
+<div aria-label="画面レイアウト / Display layout" class="pn-device-toggle" role="group">
+<button aria-pressed="true" class="active" id="pnLayoutDesktop" type="button">PC版</button><button aria-pressed="false" id="pnLayoutMobile" type="button">スマホ版</button></div>
 <div aria-label="Language" class="lang-buttons" role="group"><button aria-pressed="true" class="active" id="langJa" type="button">日本語</button><button aria-pressed="false" id="langEn" type="button">English</button></div>
-<div class="pnmap-share" role="group" aria-label="PNmap share">
- <button type="button" id="pnmapShareButton" aria-expanded="false" aria-controls="pnmapShareMenu" aria-haspopup="true">共有</button>
- <div id="pnmapShareMenu" hidden aria-label="Share PNmap">
-  <button type="button" data-share="x">X</button>
-  <button type="button" data-share="facebook">Facebook</button>
-  <button type="button" data-share="instagram">Instagram · URL</button>
-  <button type="button" data-share="whatsapp">WhatsApp</button>
-  <button type="button" data-share="youtube">YouTube · URL</button>
-  <button type="button" data-share="tiktok">TikTok · URL</button>
-  <button type="button" data-share="wechat">WeChat · URL</button>
-  <button type="button" data-share="telegram">Telegram</button>
-  <button type="button" data-share="snapchat">Snapchat · URL</button>
-  <button type="button" data-share="pinterest">Pinterest</button>
-  <button type="button" data-share="reddit">Reddit</button>
-  <button type="button" data-share="threads">Threads</button>
-  <button type="button" data-share="linkedin">LinkedIn</button>
-  <button type="button" data-share="line">LINE</button>
-  <button type="button" data-share="tumblr">Tumblr</button>
-  <button type="button" data-share="bluesky">Bluesky</button>
-  <button type="button" data-share="mastodon">Mastodon · URL</button>
-  <button type="button" data-share="copy" data-share-i18n="copy">URLをコピー</button>
- </div>
- <span id="pnmapShareStatus" role="status" aria-live="polite"></span>
+<div aria-label="PNmap share" class="pnmap-share" role="group">
+<button aria-controls="pnmapShareMenu" aria-expanded="false" aria-haspopup="menu" id="pnmapShareButton" type="button">共有</button>
+<div aria-label="共有先" hidden="" id="pnmapShareMenu" role="menu">
+<button data-share="native" hidden="" role="menuitem" type="button">端末で共有</button>
+<button class="pnmap-share-copy" data-share="copy" data-share-i18n="copy" role="menuitem" type="button">URLをコピー</button>
+<a data-share="x" rel="noopener noreferrer" role="menuitem" target="_blank">X</a>
+<a data-share="line" rel="noopener noreferrer" role="menuitem" target="_blank">LINE</a>
+<a data-share="bluesky" rel="noopener noreferrer" role="menuitem" target="_blank">Bluesky</a>
+<a data-share="threads" rel="noopener noreferrer" role="menuitem" target="_blank">Threads</a>
+<a data-share="facebook" rel="noopener noreferrer" role="menuitem" target="_blank">Facebook</a>
+<a data-share="whatsapp" rel="noopener noreferrer" role="menuitem" target="_blank">WhatsApp</a>
+<a data-share="telegram" rel="noopener noreferrer" role="menuitem" target="_blank">Telegram</a>
+<a data-share="reddit" rel="noopener noreferrer" role="menuitem" target="_blank">Reddit</a>
+<a data-share="linkedin" rel="noopener noreferrer" role="menuitem" target="_blank">LinkedIn</a>
+<a data-share="tumblr" rel="noopener noreferrer" role="menuitem" target="_blank">Tumblr</a>
+<a data-share="pinterest" rel="noopener noreferrer" role="menuitem" target="_blank">Pinterest</a>
+</div>
+<div hidden="" id="pnmapShareCopyFallback" role="group">
+<label for="pnmapShareManualUrl" id="pnmapShareManualLabel">URLを選択してコピーしてください</label>
+<div class="pnmap-share-manual-row"><input aria-labelledby="pnmapShareManualLabel" id="pnmapShareManualUrl" readonly="" type="text"/><button aria-label="閉じる" id="pnmapShareManualClose" type="button">×</button></div>
+</div>
+<span aria-atomic="true" aria-live="polite" id="pnmapShareStatus" role="status"></span>
 </div></div></header>
-<script id="dsoIndividualEmbedded" type="application/json"></script>
-<script src="assets/pnmap-dsoIndividualEmbedded-01.js"></script>
-<script src="assets/pnmap-dsoIndividualEmbedded-02.js"></script>
-<script src="assets/pnmap-dsoIndividualEmbedded-03.js"></script>
-<script src="assets/pnmap-dsoIndividualEmbedded-04.js"></script>
-<script src="assets/pnmap-dsoIndividualEmbedded-05.js"></script>
-<script src="assets/pnmap-dsoIndividualEmbedded-06.js"></script>
-<script src="assets/pnmap-dsoIndividualEmbedded-07.js"></script>
-<script src="assets/pnmap-dsoIndividualEmbedded-08.js"></script>
-<script src="assets/pnmap-dsoIndividualEmbedded-09.js"></script>
-<script src="assets/pnmap-dsoIndividualEmbedded-10.js"></script>
-<script src="assets/pnmap-dsoIndividualEmbedded-11.js"></script>
-<script src="assets/pnmap-dsoIndividualEmbedded-12.js"></script>
-<script src="assets/pnmap-dsoIndividualEmbedded-13.js"></script><script id="dsoNotesEmbedded" type="application/json"></script>
-<script src="assets/pnmap-dsoNotesEmbedded-01.js"></script><script id="dsoMapEmbedded" type="application/json"></script>
-<script src="assets/pnmap-dsoMapEmbedded-01.js"></script><script id="dsoEmbedded" type="application/json"></script>
-<script src="assets/pnmap-dsoEmbedded-01.js"></script>
+<script id="pnBundledImageData" type="application/json">{}</script>
+<script id="dsoIndividualEmbedded" type="application/json"></script><script src="assets/pnmap-dsoIndividualEmbedded-01.js" data-pnmap-data></script><script src="assets/pnmap-dsoIndividualEmbedded-02.js" data-pnmap-data></script><script src="assets/pnmap-dsoIndividualEmbedded-03.js" data-pnmap-data></script><script src="assets/pnmap-dsoIndividualEmbedded-04.js" data-pnmap-data></script><script src="assets/pnmap-dsoIndividualEmbedded-05.js" data-pnmap-data></script><script src="assets/pnmap-dsoIndividualEmbedded-06.js" data-pnmap-data></script><script src="assets/pnmap-dsoIndividualEmbedded-07.js" data-pnmap-data></script><script src="assets/pnmap-dsoIndividualEmbedded-08.js" data-pnmap-data></script><script src="assets/pnmap-dsoIndividualEmbedded-09.js" data-pnmap-data></script><script src="assets/pnmap-dsoIndividualEmbedded-10.js" data-pnmap-data></script><script src="assets/pnmap-dsoIndividualEmbedded-11.js" data-pnmap-data></script><script src="assets/pnmap-dsoIndividualEmbedded-12.js" data-pnmap-data></script><script src="assets/pnmap-dsoIndividualEmbedded-13.js" data-pnmap-data></script><script id="dsoNotesEmbedded" type="application/json"></script><script src="assets/pnmap-dsoNotesEmbedded-01.js" data-pnmap-data></script><script id="dsoMapEmbedded" type="application/json"></script><script src="assets/pnmap-dsoMapEmbedded-01.js" data-pnmap-data></script><script id="dsoEmbedded" type="application/json"></script><script src="assets/pnmap-dsoEmbedded-01.js" data-pnmap-data></script>
 <main><div class="map-column"><section id="chartpanel">
-<div id="galacticClassLegend" class="hash-status-panel" hidden aria-label="銀河系HASH PN分類の表示切替">
- <div class="hash-panel-title">HASH PN <span id="galHashSelectedCounter">843 / 843</span></div>
- <label><input id="galHashT" type="checkbox" checked> <span class="dot true"></span><span data-i18n="hashTrueLabel">True（確定）</span> <b id="galCountT">841</b></label>
- <label><input id="galHashL" type="checkbox" checked> <span class="dot likely"></span><span data-i18n="hashLikelyLabel">Likely（有力）</span> <b id="galCountL">2</b></label>
- </div>
-<div id="dsoClassLegend" class="pn-class-legend dso-class-legend" hidden aria-label="DSOの色の凡例">
- <div class="pn-legend-ja"><div class="pn-legend-keys"><span><i class="pn-dot" style="background:#a4c2da"></i>DSO</span></div></div>
- <div class="pn-legend-en"><div class="pn-legend-keys"><span><i class="pn-dot" style="background:#a4c2da"></i>DSO</span></div></div>
+<div aria-label="銀河系HASH PN分類の表示切替" class="hash-status-panel" hidden="" id="galacticClassLegend">
+<div class="hash-panel-title">HASH PN <span id="galHashSelectedCounter">843 / 843</span></div>
+<label><input checked="" id="galHashT" type="checkbox"/> <span class="dot true"></span><span data-i18n="hashTrueLabel">True（確定）</span> <b id="galCountT">841</b></label>
+<label><input checked="" id="galHashL" type="checkbox"/> <span class="dot likely"></span><span data-i18n="hashLikelyLabel">Likely（有力）</span> <b id="galCountL">2</b></label>
+</div>
+<div aria-label="DSOの色の凡例" class="pn-class-legend dso-class-legend" hidden="" id="dsoClassLegend">
+<div class="pn-legend-ja"><div class="pn-legend-keys"><span><i class="pn-dot" style="background:#a4c2da"></i>DSO</span></div></div>
+<div class="pn-legend-en"><div class="pn-legend-keys"><span><i class="pn-dot" style="background:#a4c2da"></i>DSO</span></div></div>
 </div>
 <div class="ribbon" data-i18n="ribbon">太陽系中心 · 843天体 · オフライン3D</div>
-<div class="projection-toggle" role="group" aria-label="マップ表示モード"><button type="button" id="modeSky" aria-pressed="false" data-i18n="modeSky">天球モード</button><button type="button" id="mode3D" class="active" aria-pressed="true" data-i18n="mode3D">銀河系モード</button><button type="button" id="modeList" aria-pressed="false" data-i18n="modeList">一覧モード</button><button type="button" id="modeDSO" aria-pressed="false" data-i18n="modeDSO">DSOモード</button></div>
-<div id="pointStylePanel" class="point-style-panel" role="group" aria-label="点の明度・サイズ / Point brightness and size"><label data-i18n="brightnessTitle" for="bright">点の明度・サイズ</label><select id="bright"><option data-i18n="brightSurface" value="surface">平均Hβ表面輝度</option><option data-i18n="brightDiameter" value="diameter">視直径</option><option data-i18n="brightAltitude" value="altitude">南中高度</option><option data-i18n="brightUniform" value="uniform">一律</option></select></div>
-<div class="sky-view-panel" id="skyViewPanel" hidden role="group" aria-label="天球の視点"><button id="skyViewOutside" type="button" class="active" aria-pressed="true">外側から</button><button id="skyViewInside" type="button" aria-pressed="false">内側から</button></div>
-<div class="sky-layer-panel" id="skyLayerPanel" hidden><label><input type="checkbox" id="showConstLines" checked><span data-i18n="constLines">星座線</span></label><label><input type="checkbox" id="showConstBounds" checked><span data-i18n="constBounds">星座境界</span></label><label><input type="checkbox" id="showConstNames" checked><span data-i18n="constNames">星座名</span></label></div>
-<span class="sky-data-status" id="skyDataStatus" hidden></span>
-<button type="button" class="sky-retry" id="skyRetry" hidden title="Stellarium Modernの星座線を再取得 / Reload Stellarium Modern lines">星座データ再取得</button>
+<div aria-label="マップ表示モード" class="projection-toggle" role="group"><button aria-pressed="false" data-i18n="modeSky" id="modeSky" type="button">天球モード</button><button aria-pressed="true" class="active" data-i18n="mode3D" id="mode3D" type="button">銀河系モード</button><button aria-pressed="false" data-i18n="modeList" id="modeList" type="button">一覧モード</button><button aria-pressed="false" data-i18n="modeDSO" id="modeDSO" type="button">DSOモード</button></div>
+<div aria-label="点の明度・サイズ / Point brightness and size" class="point-style-panel" id="pointStylePanel" role="group"><label data-i18n="brightnessTitle" for="bright">点の明度・サイズ</label><select id="bright"><option data-i18n="brightSurface" value="surface">平均Hβ表面輝度</option><option data-i18n="brightDiameter" value="diameter">視直径</option><option data-i18n="brightAltitude" value="altitude">南中高度</option><option data-i18n="brightUniform" value="uniform">一律</option></select></div>
+<div aria-label="天球の視点" class="sky-view-panel" hidden="" id="skyViewPanel" role="group"><button aria-pressed="true" class="active" id="skyViewOutside" type="button">外側から</button><button aria-pressed="false" id="skyViewInside" type="button">内側から</button></div>
+<div class="sky-layer-panel" hidden="" id="skyLayerPanel"><label><input checked="" id="showConstLines" type="checkbox"/><span data-i18n="constLines">星座線</span></label><label><input checked="" id="showConstBounds" type="checkbox"/><span data-i18n="constBounds">星座境界</span></label><label><input checked="" id="showConstNames" type="checkbox"/><span data-i18n="constNames">星座名</span></label></div>
+<span class="sky-data-status" hidden="" id="skyDataStatus"></span>
+<button class="sky-retry" hidden="" id="skyRetry" title="Stellarium Modernの星座線を再取得 / Reload Stellarium Modern lines" type="button">星座データ再取得</button>
 <canvas aria-label="回転操作できる銀河系内PNの三次元散布図" id="plot"></canvas>
-<div id="dsoListPanel" class="dso-list-panel" role="region" aria-label="PNが報告されたDSOの一覧" hidden>
-  <div class="dso-panel-header"><h2 data-i18n="dsoHeading">PNが報告されたDSO</h2><span id="dsoCount">123 / 123</span></div>
-  <div class="dso-list-controls">
-    <input type="search" id="dsoSearch" aria-label="DSOを検索" placeholder="銀河・星団名で検索" />
-    <select id="dsoCategory" aria-label="DSOの種類で絞り込み">
-      <option value="" data-i18n="dsoAllTypes">すべての種類</option>
-      <option value="銀河系内の星団" data-i18n="dsoMWCluster">銀河系内の星団（9）</option>
-      <option value="銀河系外の銀河" data-i18n="dsoGalaxy">銀河（114）</option>
-    </select>
-  </div>
-  <button id="dsoFoldButton" type="button" class="dso-fold-button" aria-expanded="false">▼ <span data-i18n="dsoShowList">天体一覧を開く</span></button><div id="dsoRows" class="dso-rows" aria-live="polite" hidden></div><p id="dsoMapCoverage" class="dso-coverage"></p>
+<div aria-label="PNが報告されたDSOの一覧" class="dso-list-panel" hidden="" id="dsoListPanel" role="region">
+<div class="dso-panel-header"><h2 data-i18n="dsoHeading">PNが報告されたDSO</h2><span id="dsoCount">123 / 123</span></div>
+<div class="dso-list-controls">
+<input aria-label="DSOを検索" id="dsoSearch" placeholder="銀河・星団名で検索" type="search">
+<select aria-label="DSOの種類で絞り込み" id="dsoCategory">
+<option data-i18n="dsoAllTypes" value="">すべての種類</option>
+<option data-i18n="dsoMWCluster" value="銀河系内の星団">銀河系内の星団（9）</option>
+<option data-i18n="dsoGalaxy" value="銀河系外の銀河">銀河（114）</option>
+</select>
+</input></div>
+<button aria-expanded="false" class="dso-fold-button" hidden="" style="display:none!important" id="dsoFoldButton" type="button">▼ <span data-i18n="dsoShowList">天体一覧を開く</span></button><div aria-live="polite" class="dso-rows" hidden="" id="dsoRows"></div><p class="dso-coverage" id="dsoMapCoverage"></p>
 </div>
-<div id="pnListPanel" class="pn-list-panel" role="region" aria-label="惑星状星雲の全件一覧" hidden>
-<div class="largest pn-list-largest"><div class="rank-head"><select id="rankSort" aria-label="惑星状星雲の並べ替え"><option value="diameter" data-i18n="rankDiameter">視直径が大きい順</option><option value="brightness" data-i18n="rankBrightness">Hβ表面輝度が高い順</option><option value="altitude" data-i18n="rankAltitude">南中高度が高い順</option><option value="newmoon" data-i18n="rankNewmoon">次の新月期が近い順</option><option value="name" data-i18n="rankName">名前順</option></select><button type="button" id="rankRecommend" aria-pressed="false">おすすめ</button></div><p class="rank-hover-help" id="rankHoverHelp" hidden></p><div class="rank-window-nav" id="rankWindowNav" hidden><button type="button" id="rankPrevious">前の36件</button><button type="button" id="rankFirst">先頭へ</button><span class="rank-window-label" id="rankWindowLabel"></span></div><div id="rankSelectedFiltered" class="rank-selected-filtered" role="status" hidden></div><div id="ranked" class="pn-list-rows" aria-live="polite"></div><div id="rankLoadStatus" class="pn-rank-load" role="status" aria-live="polite"></div></div>
+<div aria-label="惑星状星雲の全件一覧" class="pn-list-panel" hidden="" id="pnListPanel" role="region">
+<div class="largest pn-list-largest"><div class="rank-head"><select aria-label="惑星状星雲の並べ替え" id="rankSort"><option data-i18n="rankDiameter" value="diameter">視直径が大きい順</option><option data-i18n="rankBrightness" value="brightness">Hβ表面輝度が高い順</option><option data-i18n="rankAltitude" value="altitude">南中高度が高い順</option><option data-i18n="rankNewmoon" value="newmoon">次の新月期が近い順</option><option value="tonight">指定日の撮影機会（概算）</option><option data-i18n="rankName" value="name">名前順</option></select><button aria-pressed="false" id="rankRecommend" type="button">おすすめ</button></div><div class="pn-rank-night-summary" id="pnRankNightSummary" hidden><span id="pnRankNightDate"></span><button type="button" id="pnRankNightEdit">日付を変更</button></div><p class="rank-hover-help" hidden="" id="rankHoverHelp"></p><div class="rank-selected-filtered" hidden="" id="rankSelectedFiltered" role="status"></div><div aria-live="polite" class="pn-list-rows" id="ranked"></div><div aria-live="polite" class="pn-rank-load" id="rankLoadStatus" role="status"></div></div>
 </div>
-<details id="galaxyControls" class="galaxy-control-panel" open><summary id="galaxyControlLabel" aria-label="銀河系の表示操作 / Galactic controls"><span class="sr-only">銀河系の操作</span><span aria-hidden="true" class="galaxy-summary-icon">表示設定</span></summary><div class="galaxy-control-body"><div class="options"><button data-i18n="zoomClose" id="close" type="button">太陽系中心から ±0.5 kpc</button><button data-i18n="zoomNear" id="near" type="button">太陽系中心から ±4 kpc</button><button data-i18n="zoomWide" id="wide" type="button">銀河中心を含む ±12 kpc</button></div>
+<details class="galaxy-control-panel" id="galaxyControls" open=""><summary aria-label="銀河系の表示操作 / Galactic controls" id="galaxyControlLabel"><span class="sr-only">銀河系の操作</span><span aria-hidden="true" class="galaxy-summary-icon">表示設定</span></summary><div class="galaxy-control-body"><div class="options"><button data-i18n="zoomClose" id="close" type="button">太陽系中心から ±0.5 kpc</button><button data-i18n="zoomNear" id="near" type="button">太陽系中心から ±4 kpc</button><button data-i18n="zoomWide" id="wide" type="button">銀河中心を含む ±12 kpc</button></div>
 <div class="options"><button data-i18n="view3D" id="iso">3D視点</button><button data-i18n="viewTop" id="top">銀河面を上から</button><button data-i18n="viewSide" id="side">銀河面を横から</button></div>
-<label class="check"><input checked="" id="rings" type="checkbox"/><span data-i18n="rings">距離リングを表示</span></label>
-
-</div></details><div id="galaxyDefaults" hidden aria-hidden="true">
-<span id="maxDistText"></span><input id="maxDist" type="range" min="1" max="30" step="1" value="30" />
-<span id="maxErrText"></span><input id="maxErr" type="range" min="10" max="100" step="5" value="100" />
-<span id="rangeText"></span><input id="range" type="range" min="0" max="1000" step="1" value="641" />
-</div><div id="hashStatusPanel" class="hash-status-panel" aria-label="HASH PN classification">
- <div class="hash-panel-title">HASH PN <span id="hashSelectedCounter">4,692 / 4,692</span></div>
- <label><input id="hashT" type="checkbox" checked> <span class="dot true"></span><span data-i18n="hashTrueLabel">True（確定）</span> <b>3,358</b></label>
- <label><input id="hashL" type="checkbox" checked> <span class="dot likely"></span><span data-i18n="hashLikelyLabel">Likely（有力）</span> <b>459</b></label>
- <label><input id="hashP" type="checkbox" checked> <span class="dot possible"></span><span data-i18n="hashPossibleLabel">Possible（候補）</span> <b>875</b></label>
-</div></section><div id="galacticFocusMessage" class="galactic-focus-note" role="status"></div><div id="mapOperationHelp" class="map-operation-help" hidden></div></div>
-<aside id="pnMobilePanels" data-mobile-panel="conditions">
-<nav id="pnMobileTabs" class="pn-mobile-tabs" role="tablist" aria-label="表示パネルの切替 / Select information panel">
-<button type="button" id="pnMobileInfo" role="tab" aria-controls="pnInspectorScroll" aria-selected="false" tabindex="-1">天体情報</button>
-<button type="button" id="pnMobileConditions" role="tab" aria-controls="pnConditionsScroll" aria-selected="true" tabindex="0">表示条件</button>
+<label class="check"><input checked="" id="rings" type="checkbox"><span data-i18n="rings">距離リングを表示</span></input></label>
+</div></details><div aria-hidden="true" hidden="" id="galaxyDefaults">
+<span id="maxDistText"></span><input id="maxDist" max="30" min="1" step="1" type="range" value="30">
+<span id="maxErrText"></span><input id="maxErr" max="100" min="10" step="5" type="range" value="100">
+<span id="rangeText"></span><input id="range" max="1000" min="0" step="1" type="range" value="641">
+</input></input></input></div><div aria-label="HASH PN classification" class="hash-status-panel" id="hashStatusPanel">
+<div class="hash-panel-title">HASH PN <span id="hashSelectedCounter">4,692 / 4,692</span></div>
+<label><input checked="" id="hashT" type="checkbox"/> <span class="dot true"></span><span data-i18n="hashTrueLabel">True（確定）</span> <b>3,358</b></label>
+<label><input checked="" id="hashL" type="checkbox"/> <span class="dot likely"></span><span data-i18n="hashLikelyLabel">Likely（有力）</span> <b>459</b></label>
+<label><input checked="" id="hashP" type="checkbox"/> <span class="dot possible"></span><span data-i18n="hashPossibleLabel">Possible（候補）</span> <b>875</b></label>
+</div></section><div class="galactic-focus-note" id="galacticFocusMessage" role="status"></div><div class="map-operation-help" hidden="" id="mapOperationHelp"></div></div>
+<aside data-mobile-panel="conditions" id="pnMobilePanels">
+<nav aria-label="表示パネルの切替 / Select information panel" class="pn-mobile-tabs" id="pnMobileTabs" role="tablist">
+<button aria-controls="pnInspectorScroll" aria-selected="false" id="pnMobileInfo" role="tab" tabindex="-1" type="button">天体情報</button>
+<button aria-controls="pnConditionsScroll" aria-selected="true" id="pnMobileConditions" role="tab" tabindex="0" type="button">表示条件</button>
 </nav>
-<div id="dsoInspector" class="pn-scroll-frame dso-inspector" role="region" aria-label="選択した銀河・星団の情報" tabindex="0" hidden>
-  <h2 data-i18n="dsoDetailsHeading">選択した銀河・星団</h2>
-  <div id="dsoDetails" aria-live="polite"></div>
+<div aria-label="選択した銀河・星団の情報" class="pn-scroll-frame dso-inspector" hidden="" id="dsoInspector" role="region" tabindex="0">
+<h2 data-i18n="dsoDetailsHeading">選択した銀河・星団</h2>
+<div aria-live="polite" id="dsoDetails"></div>
 </div>
 <div aria-label="選択したPNの写真と情報 / Selected PN details" class="pn-scroll-frame pn-inspector-scroll" id="pnInspectorScroll" role="region" tabindex="0">
 <section aria-live="polite" class="photo-box"><div class="photo-head"><h2 data-i18n="photoHeading">選択したPNの画像</h2><button id="photoSwitch" title="専門写真と全天サーベイ画像を切り替える" type="button">DSS2に切替</button></div>
-<div class="photo-toolbar" aria-label="画像サーベイの選択">
- <label for="photoSurvey" data-i18n="photoSurveyLabel">画像ソース</label><select id="photoSurvey" aria-label="画像ソース">
- <option value="auto">自動</option>
- <option value="dss-color">DSS2 カラー</option>
- <option value="dss-red">DSS2 赤色</option>
- <option value="panstarrs">Pan-STARRS（北天）</option>
- <option value="2mass">2MASS 近赤外</option>
- <option value="allwise">AllWISE 赤外（全天）</option>
- <option value="dss-blue">DSS2 青色</option>
- <option value="iphas">IPHAS Hα（北天銀河面）</option>
- <option value="shassa">SHASSA Hα（低解像度）</option>
- </select><button id="photoRetry" type="button">再取得</button></div>
-<div class="photo-frame"><img alt="選択した惑星状星雲のサーベイ画像" id="photoImage"/><div class="photo-message" data-i18n="photoInstruction" id="photoMessage">点をクリック，またはShiftを押しながらホバーしてください．</div></div>
-<div class="photo-caption"><div data-i18n="choosePN" id="photoTitle">天体を選択してください</div><div data-i18n="photoMethod" id="photoCredit">天体写真，またはDSS2の観測画像を表示します．</div><div class="photo-links"><a data-i18n="photoSource" href="https://archive.stsci.edu/cgi-bin/dss_form" id="photoSource" rel="noopener noreferrer" target="_blank" style="display:none">観測画像の提供元</a></div><div class="photo-primary-actions"><a class="astrobin-link photo-astrobin" href="https://www.astrobin.com/search/" id="photoAstrobin" rel="noopener noreferrer" style="display:none" target="_blank">AstroBinで写真を検索 ↗</a><button data-i18n="addToList" disabled="" id="saveSelectedPN" type="button">＋リストに追加</button></div><span id="saveSelectionStatus" role="status"></span><div class="gpt-consult"><a id="askGPT" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer" aria-disabled="true" class="gpt-consult-link disabled">GPTに撮影相談 ↗</a><a id="askGPTScience" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer" aria-disabled="true" class="gpt-consult-link disabled">GPTに科学的解説を依頼 ↗</a></div><span id="askGPTStatus" class="gpt-consult-note" role="status"></span></div><div class="pn-info" data-i18n="selectHint" id="focus">地図の点をクリックして，惑星状星雲を選択してください．Shift＋ホバーでも選択できます．</div><section aria-label="Planning observing opportunities" class="pn-observe" id="obsPlanner">
+<div aria-label="画像サーベイの選択" class="photo-toolbar">
+<label data-i18n="photoSurveyLabel" for="photoSurvey">画像ソース</label><select aria-label="画像ソース" id="photoSurvey">
+<option value="auto">自動</option>
+<option value="dss-color">DSS2 カラー</option>
+<option value="dss-red">DSS2 赤色</option>
+<option value="panstarrs">Pan-STARRS（北天）</option>
+<option value="2mass">2MASS 近赤外</option>
+<option value="allwise">AllWISE 赤外（全天）</option>
+<option value="dss-blue">DSS2 青色</option>
+<option value="iphas">IPHAS Hα（北天銀河面）</option>
+<option value="shassa">SHASSA Hα（低解像度）</option>
+</select><button id="photoRetry" type="button">再取得</button></div>
+<details class="pn-photo-offline-tools"><summary data-i18n="offlinePhotoTools">オフライン写真</summary>
+<div class="pn-offline-actions"><button id="pnOfflineDownload" type="button" data-i18n="offlinePhotoSave">写真を内蔵したHTMLを保存</button>
+<span id="pnOfflineStatus" role="status" aria-live="polite"></span></div>
+<small data-i18n="offlinePhotoInfo">代表8天体．オンラインで取得できた写真をHTML内に保存します．</small>
+<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></details>
+<div class="photo-frame"><img alt="選択した惑星状星雲のサーベイ画像" decoding="async" fetchpriority="high" id="photoImage"/><div class="photo-message" data-i18n="photoInstruction" id="photoMessage">点をクリック，またはShiftを押しながらホバーしてください．</div></div>
+<div class="photo-caption"><div data-i18n="choosePN" id="photoTitle">天体を選択してください</div><div data-i18n="photoMethod" id="photoCredit">天体写真，またはDSS2の観測画像を表示します．</div><div class="photo-links"><a data-i18n="photoSource" href="https://archive.stsci.edu/cgi-bin/dss_form" id="photoSource" rel="noopener noreferrer" style="display:none" target="_blank">観測画像の提供元</a></div><div class="photo-primary-actions"><a class="astrobin-link photo-astrobin" href="https://www.astrobin.com/search/" id="photoAstrobin" rel="noopener noreferrer" style="display:none" target="_blank">AstroBinで写真を検索 ↗</a><button data-i18n="addToList" disabled="" id="saveSelectedPN" type="button">＋リストに追加</button><button disabled="" id="pnSelectedAltitude" type="button" aria-controls="pnAltPanel">高度曲線</button></div><span id="saveSelectionStatus" role="status"></span><div class="gpt-consult"><a aria-disabled="true" class="gpt-consult-link disabled" href="https://chatgpt.com/" id="askGPT" rel="noopener noreferrer" target="_blank">GPTに撮影相談 ↗</a><a aria-disabled="true" class="gpt-consult-link disabled" href="https://chatgpt.com/" id="askGPTScience" rel="noopener noreferrer" target="_blank">GPTに科学的解説を依頼 ↗</a></div><span class="gpt-consult-note" id="askGPTStatus" role="status"></span></div><div class="pn-info" data-i18n="selectHint" id="focus">地図の点をクリックして，惑星状星雲を選択してください．Shift＋ホバーでも選択できます．</div><section aria-label="Planning observing opportunities" class="pn-observe" id="obsPlanner">
 <h3 data-i18n="obsTitle">観測に適した時期</h3>
 <div class="obs-location-heading"><span data-i18n="obsPlace">観測地点（初期値：札幌市天文台）</span><div class="obs-place-actions"><button class="obs-geolocate" id="obsLocate" type="button">現在地を取得</button><button class="obs-reset" data-i18n="obsReset" id="obsReset" type="button">天文台に戻す</button></div></div>
 <div class="obs-inputs">
@@ -1175,28 +1259,31 @@ body[data-pn-layout="mobile"] .headline>.pnmap-share>#pnmapShareButton{
 <a href="https://lightpollutionmap.app/?lat=43.04528&amp;lng=141.35244&amp;zoom=10" id="obsLightLink" rel="noopener noreferrer" target="_blank">光害マップ ↗</a>
 </div>
 <div aria-live="polite" class="obs-result" id="obsResult"><p class="muted" data-i18n="obsSelect">PNを選択すると，観測に適した新月期が表示されます．</p></div>
-
 </section></section>
 <section class="pn-pixels" hidden="" id="pnPixels">
 <h3 data-i18n="pixelTitle">登録機材での大きさ</h3>
-
 <div id="pnPixelResults"></div>
 </section>
 <details class="equipment-editor" id="equipmentEditor"><summary data-i18n="equipmentManager">撮影機材の登録・編集</summary>
-
 <div id="equipmentRows"></div>
 <div class="equipment-actions"><button data-i18n="addEquipment" id="addEquipment" type="button">＋機材を追加</button><button data-i18n="resetEquipment" id="resetEquipment" type="button">初期設定に戻す</button><button data-i18n="exportEquipment" id="exportEquipment" type="button">設定を保存</button><button data-i18n="importEquipment" id="importEquipment" type="button">設定を読み込む</button><input accept=".json,application/json" hidden="" id="importEquipmentFile" type="file"/></div>
 </details>
 </div>
 <div aria-label="表示条件 / Display settings" class="pn-scroll-frame pn-conditions-scroll" id="pnConditionsScroll" role="region" tabindex="0">
 <div class="conditions-head">
-  <h2 data-i18n="conditions">表示条件</h2>
-  <div class="conditions-actions" role="group" aria-label="表示条件の保存・復元">
-    <button type="button" id="applyFavoriteFilters" data-i18n="applyFavoriteFilters" title="お気に入りの条件を適用">★ お気に入り設定</button>
-    <button type="button" id="saveFavoriteFilters" data-i18n="saveFavoriteFilters" title="現在の表示条件をお気に入りに保存">保存</button>
-    <button type="button" id="resetDisplayFilters" data-i18n="resetDisplayFilters" title="表示条件を初期値に戻す">リセット</button>
-  </div>
-</div><div id="filterPresetStatus" class="filter-preset-status" role="status" aria-live="polite"></div>
+<h2 data-i18n="conditions">表示条件</h2>
+<div aria-label="表示条件の保存・復元" class="conditions-actions" role="group">
+<button data-i18n="applyFavoriteFilters" id="applyFavoriteFilters" title="お気に入りの条件を適用" type="button">★ お気に入り設定</button>
+<button data-i18n="saveFavoriteFilters" id="saveFavoriteFilters" title="現在の表示条件をお気に入りに保存" type="button">保存</button>
+<button data-i18n="resetDisplayFilters" id="resetDisplayFilters" title="表示条件を初期値に戻す" type="button">リセット</button>
+</div>
+</div><div aria-live="polite" class="filter-preset-status" id="filterPresetStatus" role="status"></div>
+<section class="pn-night-chooser" id="pnObsNightChooser" aria-labelledby="pnObsNightTitle">
+ <div class="pn-night-heading"><strong id="pnObsNightTitle">観測日</strong><button type="button" id="pnObsNightToday">自動設定</button></div>
+ <div class="pn-night-date-row"><button type="button" id="pnObsNightPrev" aria-label="前の日">‹</button><input id="pnObsNightDate" type="date" aria-label="観測する日の夕方の日付"/><button type="button" id="pnObsNightNext" aria-label="次の日">›</button></div>
+ <div class="pn-night-criteria"><label><span id="pnObsNightMinAltLabel">最低高度</span><select id="pnObsNightMinAlt"><option value="20">20°</option><option value="30">30°</option><option value="40">40°</option><option value="50">50°</option></select></label><label><span id="pnObsNightMoonLabel">月離角（地平線上）</span><select id="pnObsNightMoon"><option value="off">条件なし</option><option value="30">30°</option><option value="45">45°</option><option value="60">60°</option></select></label></div>
+ <div class="pn-night-summary" id="pnObsNightSummary" role="status"></div>
+</section>
 <div class="stats"><div class="stat"><strong id="shown">76</strong><span data-i18n="shown">表示中のPN</span></div></div>
 <label data-i18n="angularTitle">視直径（下限～上限）</label>
 <div aria-label="視直径の上下限を1本のバーで設定" class="dual-range" role="group">
@@ -1213,7 +1300,6 @@ body[data-pn-layout="mobile"] .headline>.pnmap-share>#pnmapShareButton{
 <input aria-label="平均Hβ表面輝度の上限" id="sbHigh" max="-10" min="-18" step="0.1" type="range" value="-10"/>
 </div>
 <div class="filter-dual-info"><strong id="sbRangeText">−18.0 ～ −10.0</strong><span data-i18n="sbHint">大きい値（−12など）ほど明るい．V等級ではありません．</span></div>
-
 <label data-i18n="altFilterTitle">南中高度（下限～上限）</label>
 <div aria-label="南中高度の範囲" class="dual-range" role="group">
 <div class="slider-track"></div><div class="slider-fill" id="altFill"></div>
@@ -1252,12 +1338,9 @@ body[data-pn-layout="mobile"] .headline>.pnmap-share>#pnmapShareButton{
 <button data-cat="Pa" type="button">Pa</button>
 <button data-cat="IPHASX" type="button">IPHASX</button>
 </div>
-<label data-i18n="searchTitle" for="search">名称・別名・PN G番号で検索</label><input id="search" placeholder="例：Abell 21 / PK 205+14.1 / NGC 7662 / HASH 739" type="search"/>
-
-
+<label data-i18n="searchTitle" for="search">名称・別名・PN G番号で検索</label><input aria-label="惑星状星雲を検索" id="search" placeholder="例：Abell 21 / PK 205+14.1 / NGC 7662 / HASH 739" type="search"/>
 <section aria-label="My planetary nebulae list" class="saved-pn-section" id="myPNList">
-<div class="saved-list-heading"><h3><span data-i18n="myListTitle">選択したPNのリスト</span> <span id="savedCount">0</span></h3><button id="pnSavedClear" class="saved-list-clear" type="button" disabled>クリア</button></div>
-
+<div class="saved-list-heading"><h3><span data-i18n="myListTitle">選択したPNのリスト</span> <span id="savedCount">0</span></h3><button class="saved-list-clear" disabled="" id="pnSavedClear" type="button">クリア</button></div>
 <div class="saved-items" id="savedItems"></div>
 <label data-i18n="savedExportTitle" for="savedExportFormat">このリストを出力</label>
 <div class="export-actions"><select aria-label="Saved list export format" id="savedExportFormat"><option data-i18n="exportSol" value="sol">Stellarium観測リスト（.sol）</option><option data-i18n="exportCSV" value="csv">Excel用CSV（.csv）</option><option data-i18n="exportXLSX" value="xlsx">Excelブック（.xlsx）</option></select><button data-i18n="exportButton" id="savedExportBtn" type="button">出力</button></div>
@@ -1274,77 +1357,82 @@ body[data-pn-layout="mobile"] .headline>.pnmap-share>#pnmapShareButton{
 </div>
 <p class="controls-note" id="exportStatus" role="status"></p>
 </section></div>
-
-<div id="dsoConditionsScroll" class="pn-scroll-frame dso-conditions-scroll" role="region" aria-label="DSO表示条件" tabindex="0" hidden>
- <div class="conditions-head">
-  <h2 data-dso-l10n="title">表示条件</h2>
-  <div class="conditions-actions">
-   <button type="button" id="dsoFiltersFavorite" data-dso-l10n="favorite">★ お気に入り設定</button>
-   <button type="button" id="dsoFiltersSave" data-dso-l10n="save">保存</button>
-   <button type="button" id="dsoFiltersReset" data-dso-l10n="reset">リセット</button>
-  </div>
- </div>
- <div id="dsoFiltersMessage" class="filter-preset-status" role="status" aria-live="polite"></div>
- <div class="stats"><div class="stat"><strong id="dsoFilterCount">123 / 123</strong><span data-dso-l10n="shown">表示中のDSO</span></div></div>
- <label data-dso-l10n="sizeTitle">DSOの長径（下限～上限）</label>
- <div class="dual-range" role="group" aria-label="DSO長径の範囲（分角）"><div class="slider-track"></div><div class="slider-fill" id="dsoDiamFill"></div>
-  <input type="range" id="dsoDiamLow" min="0" max="650" step="1" value="0" aria-label="DSO長径の下限（分角）" />
-  <input type="range" id="dsoDiamHigh" min="0" max="650" step="1" value="650" aria-label="DSO長径の上限（分角）" />
- </div>
- <div class="rangelimits"><span>0′</span><span>650′</span></div>
- <div class="filter-dual-info"><strong id="dsoDiamRange">0′ ～ 650′</strong><span data-dso-l10n="sizeHint">視直径未登録のDSOは全範囲選択時だけ含まれます．</span></div>
- <label data-dso-l10n="altTitle">南中高度（下限～上限）</label>
- <div class="dual-range" role="group" aria-label="DSO南中高度の範囲"><div class="slider-track"></div><div class="slider-fill" id="dsoAltFill"></div>
-  <input type="range" id="dsoAltLow" min="-90" max="90" step="1" value="-90" aria-label="南中高度の下限" />
-  <input type="range" id="dsoAltHigh" min="-90" max="90" step="1" value="90" aria-label="南中高度の上限" />
- </div>
- <div class="filter-dual-info"><strong id="dsoAltRange">−90° ～ +90°</strong><span data-dso-l10n="altHint">共通の観測地（初期値：札幌）を使用．</span></div>
- <label data-dso-l10n="moonTitle">次に適した新月期（今からの月数）</label>
- <div class="dual-range" role="group" aria-label="DSOの新月期までの月数"><div class="slider-track"></div><div class="slider-fill" id="dsoMoonFill"></div>
-  <input type="range" id="dsoMoonLow" min="0" max="14" step="1" value="0" aria-label="新月期までの月数の下限" />
-  <input type="range" id="dsoMoonHigh" min="0" max="14" step="1" value="14" aria-label="新月期までの月数の上限" />
- </div>
- <div class="filter-dual-info"><strong id="dsoMoonRange">0 ～ 14か月後</strong><span data-dso-l10n="moonHint">0～14か月で新月期の条件を解除．</span></div>
- <label for="dsoFilterConstellation" data-dso-l10n="constellationTitle">星座</label><select id="dsoFilterConstellation"><option value="">すべての星座</option></select>
-<details id="dsoAdditionalFilters" class="dso-extra-filters"><summary data-dso-l10n="extraFilters">その他の条件</summary> <label for="dsoFilterCategory" data-dso-l10n="kindTitle">DSOの種類</label>
- <select id="dsoFilterCategory">
-  <option value="" data-dso-l10n="kindAll">すべての種類</option>
-  <option value="銀河系内の星団" data-dso-l10n="kindMW">銀河系内の星団</option>
-  <option value="銀河系外の銀河" data-dso-l10n="kindGalaxy">銀河系外の銀河</option>
- </select>
- <label for="dsoFilterCatalog" data-dso-l10n="catalogTitle">主名称のカタログ</label>
- <select id="dsoFilterCatalog">
-  <option value="" data-dso-l10n="catalogAll">すべてのカタログ</option>
-  <option value="M">Messier</option>
-  <option value="NGC">NGC</option>
-  <option value="IC">IC</option>
-  <option value="other" data-dso-l10n="catalogOther">その他</option>
- </select>
- <label for="dsoFilterPNStatus" data-dso-l10n="pnTitle">個別PNの登録状況</label>
- <select id="dsoFilterPNStatus">
-  <option value="" data-dso-l10n="pnAll">すべてのDSO</option>
-  <option value="registered" data-dso-l10n="pnYes">個別PN座標あり</option>
-  <option value="missing" data-dso-l10n="pnNo">個別PN座標未登録</option>
- </select>
- </details>
- <label for="dsoFilterSearch" data-dso-l10n="searchTitle">銀河・星団名，惑星状星雲の名前で検索</label>
- <input type="search" id="dsoFilterSearch" placeholder="例：M31 / NGC 891 / Fornax" autocomplete="off" />
- <section class="saved-pn-section dso-saved-section" id="myDSOList" aria-label="My selected DSO list">
- <div class="saved-list-heading"><h3><span data-dso-saved-l10n="title">選択した銀河・星団のリスト</span> <span id="dsoSavedCount">0</span></h3><button id="dsoSavedClear" class="saved-list-clear" type="button" data-dso-saved-l10n="clear" disabled>クリア</button></div>
- 
- <div id="dsoSavedItems" class="saved-items" aria-live="polite"></div>
- <label data-dso-saved-l10n="exportTitle" for="dsoSavedExportFormat">このリストを出力</label>
- <div class="export-actions"><select aria-label="Saved DSO list export format" id="dsoSavedExportFormat">
-  <option data-i18n="exportSol" value="sol">Stellarium観測リスト（.sol）</option>
-  <option data-i18n="exportCSV" value="csv">Excel用CSV（.csv）</option>
-  <option data-i18n="exportXLSX" value="xlsx">Excelブック（.xlsx）</option>
- </select><button type="button" id="dsoSavedExport" data-dso-saved-l10n="export">出力</button></div>
- <p id="dsoSavedStatus" class="controls-note dso-saved-status" role="status"></p>
+<div aria-label="DSO表示条件" class="pn-scroll-frame dso-conditions-scroll" hidden="" id="dsoConditionsScroll" role="region" tabindex="0">
+<div class="conditions-head">
+<h2 data-dso-l10n="title">表示条件</h2>
+<div class="conditions-actions">
+<button data-dso-l10n="favorite" id="dsoFiltersFavorite" type="button">★ お気に入り設定</button>
+<button data-dso-l10n="save" id="dsoFiltersSave" type="button">保存</button>
+<button data-dso-l10n="reset" id="dsoFiltersReset" type="button">リセット</button>
+</div>
+</div>
+<div aria-live="polite" class="filter-preset-status" id="dsoFiltersMessage" role="status"></div>
+<label data-dso-l10n="searchTitle" for="dsoFilterSearch">銀河・星団名，惑星状星雲の名前で検索</label>
+<input autocomplete="off" id="dsoFilterSearch" placeholder="例：M31 / NGC 891 / Pease 1" type="search"/>
+<section class="pn-night-chooser" id="dsoObsNightChooser" aria-labelledby="dsoObsNightTitle">
+ <div class="pn-night-heading"><strong id="dsoObsNightTitle">観測日（夕方の日付）</strong><button type="button" id="dsoObsNightToday">自動設定に戻す</button></div>
+ <div class="pn-night-date-row"><button type="button" id="dsoObsNightPrev" aria-label="前の日">‹</button><input id="dsoObsNightDate" type="date" aria-label="観測日（夕方の日付）"/><button type="button" id="dsoObsNightNext" aria-label="次の日">›</button></div>
+ <div class="pn-night-criteria"><label><span id="dsoObsNightMinAltLabel">最低高度</span><select id="dsoObsNightMinAlt"><option value="20">20°</option><option value="30">30°</option><option value="40">40°</option><option value="50">50°</option></select></label><label><span id="dsoObsNightMoonLabel">月離角（地平線上）</span><select id="dsoObsNightMoon"><option value="off">条件なし</option><option value="30">30°</option><option value="45">45°</option><option value="60">60°</option></select></label></div>
+ <div class="pn-night-summary" id="dsoObsNightSummary" role="status"></div>
 </section>
- <section class="export-panel" aria-label="Filtered DSO CSV export">
-  <label data-dso-l10n="exportTitle">現在表示中のDSOをすべて出力</label>
-  <div class="export-actions"><select id="dsoExportFormat" aria-label="Export format"><option data-i18n="exportSol" value="sol">Stellarium観測リスト（.sol）</option><option data-i18n="exportCSV" value="csv">Excel用CSV（.csv）</option><option data-i18n="exportXLSX" value="xlsx">Excelブック（.xlsx）</option></select><button type="button" id="dsoExportFiltered" data-dso-l10n="export">出力</button></div><p id="dsoExportFilteredStatus" class="controls-note" role="status"></p>
- </section>
+<div class="stats"><div class="stat"><strong id="dsoFilterCount">123 / 123</strong><span data-dso-l10n="shown">表示中のDSO</span></div></div>
+<label data-dso-l10n="sizeTitle">DSOの長径（下限～上限）</label>
+<div aria-label="DSO長径の範囲（分角）" class="dual-range" role="group"><div class="slider-track"></div><div class="slider-fill" id="dsoDiamFill"></div>
+<input aria-label="DSO長径の下限（分角）" id="dsoDiamLow" max="650" min="0" step="1" type="range" value="0"/>
+<input aria-label="DSO長径の上限（分角）" id="dsoDiamHigh" max="650" min="0" step="1" type="range" value="650"/>
+</div>
+<div class="rangelimits"><span>0′</span><span>650′</span></div>
+<div class="filter-dual-info"><strong id="dsoDiamRange">0′ ～ 650′</strong><span data-dso-l10n="sizeHint">視直径未登録のDSOは全範囲選択時だけ含まれます．</span></div>
+<label data-dso-l10n="altTitle">南中高度（下限～上限）</label>
+<div aria-label="DSO南中高度の範囲" class="dual-range" role="group"><div class="slider-track"></div><div class="slider-fill" id="dsoAltFill"></div>
+<input aria-label="南中高度の下限" id="dsoAltLow" max="90" min="-90" step="1" type="range" value="-90"/>
+<input aria-label="南中高度の上限" id="dsoAltHigh" max="90" min="-90" step="1" type="range" value="90"/>
+</div>
+<div class="filter-dual-info"><strong id="dsoAltRange">−90° ～ +90°</strong><span data-dso-l10n="altHint">共通の観測地（初期値：札幌）を使用．</span></div>
+<label data-dso-l10n="moonTitle">次に適した新月期（今からの月数）</label>
+<div aria-label="DSOの新月期までの月数" class="dual-range" role="group"><div class="slider-track"></div><div class="slider-fill" id="dsoMoonFill"></div>
+<input aria-label="新月期までの月数の下限" id="dsoMoonLow" max="14" min="0" step="1" type="range" value="0"/>
+<input aria-label="新月期までの月数の上限" id="dsoMoonHigh" max="14" min="0" step="1" type="range" value="14"/>
+</div>
+<div class="filter-dual-info"><strong id="dsoMoonRange">0 ～ 14か月後</strong><span data-dso-l10n="moonHint">0～14か月で新月期の条件を解除．</span></div>
+<label data-dso-l10n="constellationTitle" for="dsoFilterConstellation">星座</label><select id="dsoFilterConstellation"><option value="">すべての星座</option></select>
+<label data-dso-l10n="kindTitle" for="dsoFilterCategory">DSOの種類</label>
+<select id="dsoFilterCategory">
+<option data-dso-l10n="kindAll" value="">すべての種類</option>
+<option data-dso-l10n="kindMW" value="銀河系内の星団">銀河系内の星団</option>
+<option data-dso-l10n="kindGalaxy" value="銀河系外の銀河">銀河系外の銀河</option>
+</select>
+<label data-dso-l10n="catalogTitle" for="dsoFilterCatalog">主名称のカタログ</label>
+<select id="dsoFilterCatalog">
+<option data-dso-l10n="catalogAll" value="">すべてのカタログ</option>
+<option value="M">Messier</option>
+<option value="NGC">NGC</option>
+<option value="IC">IC</option>
+<option data-dso-l10n="catalogOther" value="other">その他</option>
+</select>
+<details class="dso-extra-filters" id="dsoAdditionalFilters"><summary data-dso-l10n="extraFilters">その他の条件</summary>
+<label data-dso-l10n="pnTitle" for="dsoFilterPNStatus">個別PNの登録状況</label>
+<select id="dsoFilterPNStatus">
+<option data-dso-l10n="pnAll" value="">すべてのDSO</option>
+<option data-dso-l10n="pnYes" value="registered">個別PN座標あり</option>
+<option data-dso-l10n="pnNo" value="missing">個別PN座標未登録</option>
+</select>
+</details>
+<section aria-label="My selected DSO list" class="saved-pn-section dso-saved-section" id="myDSOList">
+<div class="saved-list-heading"><h3><span data-dso-saved-l10n="title">選択した銀河・星団のリスト</span> <span id="dsoSavedCount">0</span></h3><button class="saved-list-clear" data-dso-saved-l10n="clear" disabled="" id="dsoSavedClear" type="button">クリア</button></div>
+<div aria-live="polite" class="saved-items" id="dsoSavedItems"></div>
+<label data-dso-saved-l10n="exportTitle" for="dsoSavedExportFormat">このリストを出力</label>
+<div class="export-actions"><select aria-label="Saved DSO list export format" id="dsoSavedExportFormat">
+<option data-i18n="exportSol" value="sol">Stellarium観測リスト（.sol）</option>
+<option data-i18n="exportCSV" value="csv">Excel用CSV（.csv）</option>
+<option data-i18n="exportXLSX" value="xlsx">Excelブック（.xlsx）</option>
+</select><button data-dso-saved-l10n="export" id="dsoSavedExport" type="button">出力</button></div>
+<p class="controls-note dso-saved-status" id="dsoSavedStatus" role="status"></p>
+</section>
+<section aria-label="Filtered DSO CSV export" class="export-panel">
+<label data-dso-l10n="exportTitle">現在表示中のDSOをすべて出力</label>
+<div class="export-actions"><select aria-label="Export format" id="dsoExportFormat"><option data-i18n="exportSol" value="sol">Stellarium観測リスト（.sol）</option><option data-i18n="exportCSV" value="csv">Excel用CSV（.csv）</option><option data-i18n="exportXLSX" value="xlsx">Excelブック（.xlsx）</option></select><button data-dso-l10n="export" id="dsoExportFiltered" type="button">出力</button></div><p class="controls-note" id="dsoExportFilteredStatus" role="status"></p>
+</section>
 </div>
 </aside></main>
 <section class="note"><div class="note-inner"><b data-i18n="dataNotes">データと注意事項</b>
@@ -1353,98 +1441,207 @@ body[data-pn-layout="mobile"] .headline>.pnmap-share>#pnmapShareButton{
 <p><b>別名：</b>HASH・Strasbourg–ESO・SIMBADの対応を取り込んでいます．一意に確認できない名称や分類・座標が食い違う候補は保留しており，すべての別名の網羅は保証しません．</p>
 <p><b>値と観測：</b>距離・視直径・平均Hβ表面輝度・観測時期は原表や計算に基づく目安です．Hβ表面輝度はV等級ではありません．</p>
 <p><b>通信：</b>収録データの検索・地図・書き出しは基本的にオフラインで動きます．画像サーベイ・外部星座データの初回取得にはインターネットが必要です．画像に星雲が見えない場合もあります．</p>
-<p><a href="https://vizier.cds.unistra.fr/viz-bin/VizieR-3?-source=V%2F163%2Fpnmain" target="_blank" rel="noopener noreferrer">HASH原表</a> ／ <a href="https://doi.org/10.1051/0004-6361/202347519" target="_blank" rel="noopener noreferrer">距離データ：Bucciarelli &amp; Stanghellini（2023，Table 3）</a></p>
+<p><a href="https://vizier.cds.unistra.fr/viz-bin/VizieR-3?-source=V%2F163%2Fpnmain" rel="noopener noreferrer" target="_blank">HASH原表</a> ／ <a href="https://doi.org/10.1051/0004-6361/202347519" rel="noopener noreferrer" target="_blank">距離データ：Bucciarelli &amp; Stanghellini（2023，Table 3）</a></p>
 </div>
 <div class="note-en" style="display:none">
 <p><b>Coverage:</b> 4,692 HASH True (3,358), Likely (459), and Possible (875) objects in sky mode; 843 objects with statistical distance estimates from Bucciarelli &amp; Stanghellini (2023, <i>Astronomy &amp; Astrophysics</i> 680, A104, Table 3) in Galactic 3D mode.</p>
 <p><b>Names:</b> HASH, Strasbourg–ESO and SIMBAD cross-identifiers are included. Ambiguous, conflicting or unverified identifiers are withheld; exhaustive alias coverage is not guaranteed.</p>
 <p><b>Estimates:</b> Distances, angular diameters, mean Hβ surface brightness and observing windows are indicative. Hβ surface brightness is not V-band magnitude, and visibility depends on observing conditions.</p>
-<p><b>Connectivity:</b> Embedded catalogue search and plotting work offline. Live surveys and first-time constellation data fetches require internet access.</p>
-<p><a href="https://vizier.cds.unistra.fr/viz-bin/VizieR-3?-source=V%2F163%2Fpnmain" target="_blank" rel="noopener noreferrer">HASH</a> / <a href="https://doi.org/10.1051/0004-6361/202347519" target="_blank" rel="noopener noreferrer">Distance catalog: Bucciarelli &amp; Stanghellini (2023), Table 3</a></p>
+<p><b>Connectivity:</b> Embedded catalogue search and plotting work offline. M57 and NGC 7293 are bundled for immediate offline use. Six other famous PNe can be cached online and embedded in a downloaded offline HTML copy; live surveys still require internet.</p>
+<p><a href="https://vizier.cds.unistra.fr/viz-bin/VizieR-3?-source=V%2F163%2Fpnmain" rel="noopener noreferrer" target="_blank">HASH</a> / <a href="https://doi.org/10.1051/0004-6361/202347519" rel="noopener noreferrer" target="_blank">Distance catalog: Bucciarelli &amp; Stanghellini (2023), Table 3</a></p>
 </div></div></section>
-<script id="embedded" type="application/json"></script>
-<script src="assets/pnmap-embedded-01.js"></script>
-<script id="hashEmbedded" type="application/json"></script>
-<script src="assets/pnmap-hashEmbedded-01.js"></script>
-<script src="assets/pnmap-hashEmbedded-02.js"></script>
-<script src="assets/pnmap-app-20261120-062022.js"></script><div hidden="" id="fovTooltip" role="tooltip"></div><div hidden="" id="newMoonTooltip" role="tooltip" aria-live="off"></div><script id="pnmap-share-controls">
+<script id="embedded" type="application/json"></script><script src="assets/pnmap-embedded-01.js" data-pnmap-data></script>
+<script id="hashEmbedded" type="application/json"></script><script src="assets/pnmap-hashEmbedded-01.js" data-pnmap-data></script><script src="assets/pnmap-hashEmbedded-02.js" data-pnmap-data></script>
+<script src="assets/pnmap-app-20261205-list-thumbnail-sync.js" data-pnmap-app></script><div hidden="" id="fovTooltip" role="tooltip"></div><div aria-live="off" hidden="" id="newMoonTooltip" role="tooltip"></div><script id="pnmap-share-controls">
 (function(){
  'use strict';
- // Always share the live site, rather than a file:// URL of this working HTML.
+ // A local file always shares the public PNmap URL, not its file:// location.
  const publishedUrl='https://dopa-gaki.github.io/.github.io/';
  const button=document.getElementById('pnmapShareButton');
  const menu=document.getElementById('pnmapShareMenu');
  const status=document.getElementById('pnmapShareStatus');
- if(!button||!menu||!status)return;
+ const fallback=document.getElementById('pnmapShareCopyFallback');
+ const manual=document.getElementById('pnmapShareManualUrl');
+ const manualLabel=document.getElementById('pnmapShareManualLabel');
+ const manualClose=document.getElementById('pnmapShareManualClose');
+ if(!button||!menu||!status||!fallback||!manual||!manualLabel||!manualClose)return;
  const isEnglish=()=>document.documentElement.lang==='en';
  const loc=(ja,en)=>isEnglish()?en:ja;
- const setStatus=text=>{status.textContent=text};
- const close=()=>{menu.hidden=true;button.setAttribute('aria-expanded','false')};
- const updateLabel=()=>{button.textContent=loc('共有','Share');menu.setAttribute('aria-label',loc('共有先','Share PNmap'));const copyBtn=menu.querySelector('[data-share-i18n="copy"]');if(copyBtn)copyBtn.textContent=loc('URLをコピー','Copy URL');};
- async function copyPublishedUrl(){
-  const link=publishedUrl+(isEnglish()?'?lang=en':'?lang=ja');
-  try{
-   if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(link);return true;}
-  }catch(_err){}
-  const area=document.createElement('textarea');
-  area.value=link;
-  area.setAttribute('readonly','');
-  area.style.cssText='position:fixed;left:-9999px;top:0;opacity:0;';
-  document.body.appendChild(area);
-  area.focus();area.select();
-  let success=false;
-  try{success=document.execCommand('copy')}catch(_err){}
-  area.remove();return success;
+ const shareUrl=()=>publishedUrl+'?lang='+(isEnglish()?'en':'ja');
+ // A local single-file build cannot be shared through a published-site URL.
+ // Keep this warning inside the menu (rather than in an expiring toast).
+ const localShareNotice=document.createElement('p');
+ if(location.protocol==='file:'){
+  localShareNotice.className='pnmap-local-share-notice';
+  localShareNotice.setAttribute('role','note');
+  menu.insertBefore(localShareNotice,menu.firstChild);
  }
- async function shareTo(platform){
-  const title=loc('PNmap｜惑星状星雲マップ','PNmap — Planetary Nebula Sky Map');
-  const message=loc('PNmapで惑星状星雲を探そう。天球・銀河系マップと観測支援機能を利用できます。','Explore planetary nebulae with PNmap: sky maps, Galactic views, and observing tools.');
-  const shareUrl=publishedUrl+(isEnglish()?'?lang=en':'?lang=ja');
-  const enc=encodeURIComponent;
-  if(platform==='copy'){
-   setStatus(await copyPublishedUrl()?loc('URLをコピーしました','URL copied'):loc('URLをコピーできませんでした','Could not copy URL'));
-   return;
-  }
-  // These services do not expose a reliable generic web link-posting intent.
-  // Copy the live URL instead of sending users to an unrelated upload/login page.
-  const copyOnly=['instagram','youtube','tiktok','wechat','snapchat','mastodon'];
-  if(copyOnly.includes(platform)){
-   const copied=await copyPublishedUrl();
-   const label={instagram:'Instagram',youtube:'YouTube',tiktok:'TikTok',wechat:'WeChat',snapchat:'Snapchat',mastodon:'Mastodon'}[platform];
-   setStatus(copied?loc(label+'用にURLをコピーしました．アプリで貼り付けてください', 'URL copied for '+label+'. Paste it in the app'):loc('URLをコピーできませんでした','Could not copy URL'));
-   return;
-  }
-  const targets={
-   x:'https://twitter.com/intent/tweet?text='+enc(message)+'&url='+enc(shareUrl),
-   facebook:'https://www.facebook.com/sharer/sharer.php?u='+enc(shareUrl),
-   whatsapp:'https://api.whatsapp.com/send?text='+enc(message+' '+shareUrl),
-   telegram:'https://t.me/share/url?url='+enc(shareUrl)+'&text='+enc(message),
-   pinterest:'https://www.pinterest.com/pin/create/button/?url='+enc(shareUrl)+'&description='+enc(message),
-   reddit:'https://www.reddit.com/submit?url='+enc(shareUrl)+'&title='+enc(title),
-   threads:'https://www.threads.net/intent/post?text='+enc(message+' '+shareUrl),
-   linkedin:'https://www.linkedin.com/sharing/share-offsite/?url='+enc(shareUrl),
-   line:'https://social-plugins.line.me/lineit/share?url='+enc(shareUrl),
-   tumblr:'https://www.tumblr.com/widgets/share/tool?canonicalUrl='+enc(shareUrl)+'&title='+enc(title),
-   bluesky:'https://bsky.app/intent/compose?text='+enc(message+' '+shareUrl)
-  };
-  if(targets[platform]){
-   const win=window.open(targets[platform],'_blank','noopener,noreferrer,width=740,height=650');
-   // Browser popup-blocker status is not universally reliable with noopener.
-   if(!win&&platform==='pinterest')setStatus(loc('Pinterestでの共有には画像を求められる場合があります','Pinterest may require an image for a Pin'));
-  }
- }
- updateLabel();
- document.querySelectorAll('#langJa,#langEn').forEach(b=>b.addEventListener('click',updateLabel));
- button.addEventListener('click',e=>{
-  e.stopPropagation();
-  const open=menu.hidden;
-  menu.hidden=!open;
-  button.setAttribute('aria-expanded',String(open));
+
+ const nativeButton=menu.querySelector('[data-share="native"]');
+ const items=()=>Array.from(menu.querySelectorAll('[role="menuitem"]:not([hidden])')).filter(el=>el.getClientRects().length>0);
+ let noticeToken=0;
+ const setStatus=text=>{
+  ++noticeToken;
+  status.textContent=text;
+  if(text){const token=noticeToken;setTimeout(()=>{if(token===noticeToken)status.textContent='';},5500);}
+ };
+ function hideManual(){fallback.hidden=true;}
+ function close(returnFocus=false){menu.hidden=true;button.setAttribute('aria-expanded','false');if(returnFocus)button.focus();}
+ function open(firstFocus=false,last=false){
+  hideManual();
   setStatus('');
+  menu.hidden=false;button.setAttribute('aria-expanded','true');
+  if(firstFocus){const visible=items();(last?visible[visible.length-1]:visible[0])?.focus();}
+ }
+ function update(){
+  if(location.protocol==='file:')localShareNotice.textContent=loc('共有リンクは公開済みPNmapを開きます．このHTMLの変更内容は含まれません．','Sharing opens the published PNmap. Changes in this local HTML are not included.');
+  const url=shareUrl(),enc=encodeURIComponent;
+  const title=loc('PNmap｜惑星状星雲マップ','PNmap — Planetary Nebula Sky Map');
+  const message=loc('PNmap：惑星状星雲の天球・銀河系マップと観測支援ツール','PNmap: planetary nebula sky maps, Galactic views and observing tools');
+  const destinations={
+   x:'https://twitter.com/intent/tweet?text='+enc(message)+'&url='+enc(url),
+   facebook:'https://www.facebook.com/sharer/sharer.php?u='+enc(url),
+   whatsapp:'https://api.whatsapp.com/send?text='+enc(message+' '+url),
+   telegram:'https://t.me/share/url?url='+enc(url)+'&text='+enc(message),
+   pinterest:'https://www.pinterest.com/pin/create/button/?url='+enc(url)+'&description='+enc(message),
+   reddit:'https://www.reddit.com/submit?url='+enc(url)+'&title='+enc(title),
+   threads:'https://www.threads.net/intent/post?text='+enc(message+' '+url),
+   linkedin:'https://www.linkedin.com/sharing/share-offsite/?url='+enc(url),
+   line:'https://social-plugins.line.me/lineit/share?url='+enc(url),
+   tumblr:'https://www.tumblr.com/widgets/share/tool?canonicalUrl='+enc(url)+'&title='+enc(title),
+   bluesky:'https://bsky.app/intent/compose?text='+enc(message+' '+url)
+  };
+  for(const link of menu.querySelectorAll('a[data-share]'))link.href=destinations[link.dataset.share]||url;
+  try{nativeButton.hidden=typeof navigator.share!=='function'||(typeof navigator.canShare==='function'&&!navigator.canShare({url}));}
+  catch(_err){nativeButton.hidden=typeof navigator.share!=='function';}
+  nativeButton.textContent=loc('端末で共有','Share via device');
+  button.textContent=(location.protocol==='file:'?loc('公開版を共有','Share published version'):loc('共有','Share'));
+  button.setAttribute('aria-label',location.protocol==='file:'?loc('公開済みPNmapのURLを共有（このローカル版ではありません）','Share the published PNmap URL, not this local version'):loc('PNmapを共有','Share PNmap'));
+  menu.setAttribute('aria-label',loc('共有先','Share destinations'));
+  menu.querySelector('[data-share="copy"]').textContent=loc('URLをコピー','Copy URL');
+  manualLabel.textContent=loc('自動コピーできませんでした．URLを選択してコピーしてください','Automatic copy failed. Select and copy the URL');
+  manualClose.setAttribute('aria-label',loc('閉じる','Close'));
+  if(!fallback.hidden)manual.value=url;
+ }
+ async function copyUrl(){
+  const url=shareUrl();
+  let copied=false;
+  try{
+   if(navigator.clipboard&&navigator.clipboard.writeText){await navigator.clipboard.writeText(url);copied=true;}
+  }catch(_err){}
+  if(!copied){
+   // Legacy browser / local file: try the supported copy command without a plugin.
+   const previous=document.activeElement;
+   const temporary=document.createElement('textarea');
+   temporary.value=url;temporary.readOnly=true;
+   temporary.style.cssText='position:fixed;left:-9999px;top:0;opacity:0;';
+   document.body.appendChild(temporary);temporary.focus();temporary.select();
+   try{copied=!!document.execCommand('copy');}catch(_err){}
+   temporary.remove();
+   if(previous&&document.contains(previous))previous.focus();
+  }
+  close();
+  if(copied){hideManual();button.focus();setStatus(loc('URLをコピーしました','URL copied'));}
+  else{setStatus('');fallback.hidden=false;manual.value=url;manual.focus();manual.select();}
+ }
+ update();
+ // Other parts of PNmap can switch language programmatically, not just via JA/EN clicks.
+ new MutationObserver(()=>{
+  update();
+  // A status message in the previous language must not remain after language switching.
+  if(status.textContent)setStatus('');
+ }).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+ button.addEventListener('click',e=>{e.stopPropagation();if(menu.hidden)open(e.detail===0);else close(e.detail===0);});
+ button.addEventListener('keydown',e=>{
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+   e.preventDefault();open(true,e.key==='ArrowUp');
+  }
  });
- document.addEventListener('click',e=>{if(!menu.hidden&&!menu.contains(e.target)&&e.target!==button)close()});
- document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){close();button.focus()}});
- menu.querySelectorAll('[data-share]').forEach(b=>b.addEventListener('click',()=>{close();void shareTo(b.dataset.share)}));
+ menu.addEventListener('keydown',e=>{
+  if(!['ArrowDown','ArrowUp','Home','End'].includes(e.key))return;
+  e.preventDefault();
+  const visible=items();
+  const i=visible.indexOf(document.activeElement);
+  if(!visible.length){close(true);return;}
+  const next=e.key==='Home'?0:e.key==='End'?visible.length-1:e.key==='ArrowUp'?(i-1+visible.length)%visible.length:(i+1)%visible.length;
+  visible[next]?.focus();
+ });
+ nativeButton.addEventListener('click',async()=>{
+  if(typeof navigator.share!=='function')return;
+  const title=loc('PNmap｜惑星状星雲マップ','PNmap — Planetary Nebula Sky Map');
+  try{await navigator.share({title,url:shareUrl()});close(true);}
+  catch(err){close(true);if(err?.name!=='AbortError')setStatus(loc('端末で共有できませんでした','Device sharing unavailable'));}
+ });
+ menu.querySelector('[data-share="copy"]').addEventListener('click',()=>{void copyUrl();});
+ for(const link of menu.querySelectorAll('a[data-share]'))link.addEventListener('click',event=>{
+  // Avoid opening an unusable sharing tab while the device is offline.
+  if(navigator.onLine===false){
+   event.preventDefault();
+   close(true);
+   setStatus(loc('オフラインです．URLをコピーして後で共有できます','Offline. Copy the URL to share later.'));
+   return;
+  }
+  // External destinations open in a new tab: restore keyboard focus to the share trigger.
+  close(true);
+ });
+ // Preserve the menu state if network connectivity changes while it is open.
+ window.addEventListener('offline',()=>{
+  // Keep the menu open: the copy action works offline and must remain reachable.
+  if(!menu.hidden){setStatus(loc('オフラインです．URLをコピーして後で共有できます','Offline. Copy the URL to share later.'));}
+ });
+ // When switching browser tabs or opening a native share sheet, discard stale menus.
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)close();});
+ manual.addEventListener('focus',()=>manual.select());
+ manual.addEventListener('click',()=>manual.select());
+ manualClose.addEventListener('click',()=>{hideManual();button.focus();});
+
+ // Keep search accessibility labels synchronized with the current UI language.
+ const updateSearchLabels=()=>{
+  const english=document.documentElement.lang.toLowerCase().startsWith('en');
+  const pn=document.getElementById('search');
+  const dso=document.getElementById('dsoSearch');
+  if(pn)pn.setAttribute('aria-label',english?'Search planetary nebulae':'惑星状星雲を検索');
+  if(dso)dso.setAttribute('aria-label',english?'Search deep-sky objects':'DSOを検索');
+ };
+ updateSearchLabels();
+ new MutationObserver(updateSearchLabels).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+ // Quick search: / focuses the search field of the currently visible map mode.
+ // Never intercept typing, shortcuts with modifiers, or open modal dialogs.
+ for(const id of ['search','dsoSearch']){
+  const field=document.getElementById(id);
+  if(field)field.setAttribute('aria-keyshortcuts','/');
+ }
+ document.addEventListener('keydown',event=>{
+  if(event.key!=='/'||event.repeat||event.defaultPrevented||event.ctrlKey||event.metaKey||event.altKey||event.shiftKey||event.isComposing)return;
+  // Keep keyboard focus inside the share menu and manual-copy panel.
+  if(!menu.hidden||!fallback.hidden)return;
+  const target=event.target;
+  if(target?.closest?.('input,textarea,select,[contenteditable="true"],[role="textbox"]'))return;
+  // Do not steal the shortcut from an active dialog, including custom dialogs
+  // whose visibility is controlled by an ancestor rather than [hidden] itself.
+  const activeModal=Array.from(document.querySelectorAll('dialog[open], [aria-modal="true"]')).some(el=>{
+   if(el.closest('[hidden],[inert]'))return false;
+   const style=getComputedStyle(el);
+   return style.display!=='none'&&style.visibility!=='hidden'&&el.getClientRects().length>0;
+  });
+  if(activeModal)return;
+  // A visible field must not be inside a hidden or inert parent. Prefer the
+  // currently visible DSO search in DSO mode, rather than relying on DOM order.
+  const candidates=['dsoSearch','search'].map(id=>document.getElementById(id));
+  const field=candidates.find(el=>el&&!el.disabled&&!el.closest('[hidden],[inert]')&&el.getClientRects().length&&getComputedStyle(el).visibility!=='hidden');
+  if(!field)return;
+  event.preventDefault();field.focus();field.select?.();
+ });
+
+ document.addEventListener('pointerdown',e=>{
+  if(!button.contains(e.target)&&!menu.contains(e.target))close();
+  if(!fallback.contains(e.target)&&!button.contains(e.target)&&!menu.contains(e.target))hideManual();
+ });
+ document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&(!menu.hidden||!fallback.hidden)){
+   e.preventDefault();e.stopImmediatePropagation();close();hideManual();button.focus();
+  }else if(e.key==='Tab'&&!menu.hidden){close();}
+ });
 })();
 </script>
 </body></html>
