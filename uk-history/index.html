@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ja"><head><meta name="robots" content="noindex, nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>現代イギリス史</title><meta name="description" content="2016年7月以降のイギリス現代史"><style>
+:root{color-scheme:light dark;--paper:#f9f7f2;--ink:#242c34;--muted:#68727b;--line:#dad7d0;--accent:#234e72;--side:#efede7}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:2rem}body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Serif JP","Yu Mincho","Hiragino Mincho ProN",serif;line-height:1.95;overflow-wrap:anywhere}a{color:var(--accent);text-underline-offset:3px}aside{position:fixed;inset:0 auto 0 0;width:280px;overflow:auto;background:var(--side);padding:28px 22px;border-right:1px solid var(--line);font-family:system-ui,sans-serif;font-size:13px}aside strong{display:block;font-size:17px;line-height:1.5}aside small{color:var(--muted)}nav{display:grid;gap:8px;margin:24px 0}nav a{text-decoration:none;line-height:1.5;padding:7px 0;border-bottom:1px solid var(--line)}nav a:hover{text-decoration:underline}main{margin-left:280px}article{max-width:880px;margin:auto;padding:64px 50px 100px}h1{font-size:clamp(2rem,4vw,3.2rem);letter-spacing:.09em;margin:0;line-height:1.4;color:var(--accent)}.subtitle{font-size:1.15rem;margin:.5rem 0 1.5rem;line-height:1.7}h2{font-size:1.55rem;margin:3.5rem 0 1.3rem;padding-top:.8rem;border-top:2px solid var(--accent);line-height:1.55}h3{font-size:1.15rem;margin:2rem 0 .6rem;line-height:1.65}p{margin:.8rem 0;text-align:justify}p.reference{font-size:.9rem;padding-left:2em;text-indent:-2em;line-height:1.65;scroll-margin-top:1rem}p.reference:target{outline:2px solid var(--accent);outline-offset:4px}p.toc-entry{text-align:left;margin:.35em 0}.cite{font-family:system-ui,sans-serif;font-size:.83em;white-space:normal}.cite a{text-decoration:none}.table-wrap{overflow-x:auto;margin:1.2em 0 2em}table{border-collapse:collapse;width:100%;font-size:.9rem;font-variant-numeric:tabular-nums}th,td{padding:.5em .75em;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{background:var(--side);border-top:2px solid var(--accent)}.table-caption{font-size:.85em;color:var(--muted);caption-side:top;text-align:left;padding:.4em 0 .7em;line-height:1.6}.table-source{font-size:.85em;color:var(--muted)}.toc-section{padding-left:1.4em;font-size:.92em}.meta{font-family:system-ui,sans-serif;color:var(--muted);font-size:12px;margin-bottom:30px}button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--paper);color:var(--ink);padding:7px 12px;border-radius:5px}footer{margin-top:3rem;border-top:1px solid var(--line);font-size:.8rem;color:var(--muted)}@media(prefers-color-scheme:dark){:root{--paper:#191e24;--ink:#e2e5e9;--muted:#a3acb6;--line:#424b54;--accent:#a0c3e6;--side:#232b32}}@media(max-width:800px){aside{position:static;width:auto;border-right:0;border-bottom:1px solid var(--line);padding:16px 22px}nav{grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin:12px 0}main{margin:0}article{padding:32px 22px 64px}p{text-align:left}}@media print{aside,button{display:none}main{margin:0}article{padding:0;max-width:none}body{background:white;color:black}h2,h3{break-after:avoid}table{break-inside:avoid}a{color:black}}
+
+/* Chapter and section read-aloud controls */
+#tts-player{font-family:system-ui,sans-serif;border:1px solid var(--line);border-radius:10px;background:var(--paper);padding:12px;margin:1.25rem 0;color:var(--ink);line-height:1.5;font-size:14px}
+#tts-player[hidden]{display:none}#tts-player strong{font-size:15px}
+#tts-player .tts-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:7px}
+#tts-player label{font-size:12px;color:var(--muted)}#tts-player select{font:inherit;font-size:16px;min-width:0;max-width:100%;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:5px;padding:6px}
+#tts-target{flex:1 1 220px;width:100%}#tts-player button{font-size:13px;line-height:1.4;min-height:38px;padding:6px 10px}
+#tts-player button:disabled{opacity:.45;cursor:default}#tts-play{background:var(--accent);color:var(--paper);border-color:var(--accent)}
+#tts-status{font-size:12px;line-height:1.5;margin:6px 0 0;text-align:left;color:var(--muted);overflow-wrap:anywhere}
+#tts-progress{width:100%;height:5px;display:block;margin-top:7px;accent-color:var(--accent)}
+.tts-heading-button{font-family:system-ui,sans-serif;font-size:11px;vertical-align:middle;white-space:nowrap;margin-left:.7em;padding:4px 8px;color:var(--accent);min-height:32px}
+.tts-current{outline:1px solid var(--accent);outline-offset:4px;border-radius:3px;scroll-margin-bottom:220px}
+#tts-player.tts-docked{position:fixed;left:calc(280px + 12px);right:12px;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:1000;max-width:856px;margin:0 auto;max-height:50dvh;overflow:auto;box-shadow:0 4px 22px #0003}
+#tts-close{display:none}#tts-player.tts-docked #tts-close{display:inline-block}body.tts-open article{padding-bottom:310px}
+@media(max-width:800px){#tts-player.tts-docked{left:8px;right:8px}#tts-player button{min-height:40px}.tts-heading-button{font-size:11px;margin-left:.5em}}
+@media print{#tts-player,.tts-heading-button{display:none!important}.tts-current{outline:none}body.tts-open article{padding-bottom:0}}
+
+.tts-heading-actions{margin:-.25rem 0 .7rem;text-align:left}
+.tts-heading-actions .tts-heading-button{display:inline-flex;align-items:center;min-height:40px;padding:6px 12px;margin:0;border:1px solid var(--accent);border-radius:6px;background:var(--paper);color:var(--accent);text-decoration:none;font-size:13px;line-height:1.4}
+.tts-heading-actions .tts-heading-button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+#tts-player{scroll-margin-top:12px}
+@media print{.tts-heading-actions,#tts-player{display:none!important}}
+</style></head><body><aside><strong>現代イギリス史</strong><small>HTML版 v1.0 · 2026.12.05</small><nav><a href="#tts-player">▶ 音声読み上げ</a><a href="#intro">序　対象と歴史的背景</a><a href="#may">第1章　メイ政権とEU離脱交渉（2016–2019年）</a><a href="#johnson">第2章　ジョンソン政権と離脱の実現（2019–2022年）</a><a href="#truss-sunak">第3章　トラス・スナク政権と保守党の後退（2022–2024年）</a><a href="#starmer">第4章　労働党への政権交代（2024–2026年）</a><a href="#burnham">第5章　バーナム政権の発足（2026年）</a><a href="#economy">第6章　経済・社会と連合王国の構造変動</a><a href="#foreign">第7章　欧州と世界における英国</a><a href="#conclusion">終章　離脱後の政治秩序</a><a href="#chronology">主要年表</a><a href="#references">参考文献・史料</a></nav><button onclick="window.print()">印刷 / PDF保存</button></aside><main><article><div class="meta">学術概説　/　継続改訂版</div><h1>現代イギリス史</h1><p class="subtitle">EU離脱と政治・社会の再編<br>2016年7月13日から2026年12月まで</p><section id="tts-player" aria-label="音声読み上げ">
+<strong>音声読み上げ</strong>
+<div class="tts-row"><label for="tts-target">章・節</label><select id="tts-target"><option value="intro">序　対象と歴史的背景</option><option value="may">第1章　メイ政権とEU離脱交渉（2016–2019年）</option><option value="johnson">第2章　ジョンソン政権と離脱の実現（2019–2022年）</option><option value="truss-sunak">第3章　トラス・スナク政権と保守党の後退（2022–2024年）</option><option value="starmer">第4章　労働党への政権交代（2024–2026年）</option><option value="burnham">第5章　バーナム政権の発足（2026年）</option><option value="economy">第6章　経済・社会と連合王国の構造変動</option><option value="foreign">第7章　欧州と世界における英国</option><option value="conclusion">終章　離脱後の政治秩序</option></select></div>
+<div class="tts-row"><button id="tts-play" type="button" disabled>▶ 再生</button><button id="tts-pause" type="button" disabled>一時停止</button><button id="tts-stop" type="button" disabled>停止</button><button id="tts-prev" type="button" disabled>前の区間</button><button id="tts-next" type="button" disabled>次の区間</button></div>
+<div class="tts-row"><label for="tts-rate">速度</label><select id="tts-rate"><option value="0.75">0.75倍</option><option value="0.9">0.9倍</option><option value="1" selected>1倍</option><option value="1.1">1.1倍</option><option value="1.25">1.25倍</option><option value="1.5">1.5倍</option><option value="1.75">1.75倍</option><option value="2">2倍</option></select><button id="tts-restore" type="button" disabled>前回の続き</button><button id="tts-close" type="button">閉じる</button></div>
+<progress id="tts-progress" value="0" max="1" aria-label="読み上げ区間の進捗"></progress>
+<p id="tts-status" role="status" aria-live="polite">読み上げ機能を準備しています．再生が有効にならない場合はSafariで開き直してください．</p><noscript><p>読み上げにはJavaScriptが必要です．Safariで開き，JavaScriptを有効にしてください．</p></noscript>
+<small>選択した章・節から終章まで自動で読み進めます．章全体を読んだ場合は次の章へ進みます．引用番号・表・巻末資料は省略します．通常再生は端末の音声を使用します．</small>
+</section><h2 id="toc">目次</h2><p class="toc-entry"><a href="#intro">序　対象と歴史的背景</a></p><p class="toc-entry"><a href="#may">第1章　メイ政権とEU離脱交渉（2016–2019年）</a></p><p class="toc-entry"><a href="#johnson">第2章　ジョンソン政権と離脱の実現（2019–2022年）</a></p><p class="toc-entry"><a href="#truss-sunak">第3章　トラス・スナク政権と保守党の後退（2022–2024年）</a></p><p class="toc-entry"><a href="#starmer">第4章　労働党への政権交代（2024–2026年）</a></p><p class="toc-entry"><a href="#burnham">第5章　バーナム政権の発足（2026年）</a></p><p class="toc-entry"><a href="#economy">第6章　経済・社会と連合王国の構造変動</a></p><p class="toc-entry"><a href="#foreign">第7章　欧州と世界における英国</a></p><p class="toc-entry"><a href="#conclusion">終章　離脱後の政治秩序</a></p><p class="toc-entry"><a href="#chronology">付録　主要年表</a></p><h2 id="intro">序　対象と歴史的背景</h2><div class="tts-heading-actions"><a class="tts-heading-button" data-tts-target="intro" href="#tts-player">▶ 読み上げ</a></div><p>2016年6月のEU離脱国民投票を受け，デーヴィッド・キャメロン首相は辞任を表明した．本書は後任のテリーザ・メイが就任した2016年7月13日を起点とし，離脱交渉から労働党政権への交代までを扱う<span class="cite">［<a href="#ref-1">1</a>，<a href="#ref-2">2</a>］</span>．</p><p>イギリスはイングランド，スコットランド，ウェールズ，北アイルランドからなる連合王国である．議院内閣制のもとで政府は下院の信任に依存する．下院選挙は原則として各選挙区で最多得票の候補者一人を選ぶため，全国得票率と議席率は一致しない．</p>
+<h2 id="may">第1章　メイ政権とEU離脱交渉（2016–2019年）</h2><div class="tts-heading-actions"><a class="tts-heading-button" data-tts-target="may" href="#tts-player">▶ 読み上げ</a></div><p>2017年3月，メイ政権はEU条約第50条に基づき離脱を正式に通知した．同年6月の総選挙で保守党は単独過半数を失い，北アイルランドの民主統一党の協力を得て政権を維持した．交渉を進めるための選挙がかえって政府の議会基盤を弱めた<span class="cite">［<a href="#ref-1">1</a>］</span>．</p><p>離脱交渉の中心には，EUとの通商関係とアイルランド島の国境問題があった．北アイルランドとアイルランド共和国の間に厳格な国境管理を復活させず，かつ英国がEUの関税制度から離脱するという二つの目的の両立が難しかった．2018年に合意した離脱協定案は2019年に下院で繰り返し否決され，離脱期限は延長された．メイは同年7月に首相を退任した<span class="cite">［<a href="#ref-1">1</a>，<a href="#ref-2">2</a>］</span>．</p>
+<h2 id="johnson">第2章　ジョンソン政権と離脱の実現（2019–2022年）</h2><div class="tts-heading-actions"><a class="tts-heading-button" data-tts-target="johnson" href="#tts-player">▶ 読み上げ</a></div><p>ボリス・ジョンソンは離脱協定を改め，2019年12月の総選挙で保守党は365議席を得た．議会多数派の確保によって離脱協定の国内法制化が進み，2020年1月31日に英国はEUを離脱した．同年末には移行期間が終了し，単一市場と関税同盟からも離れた<span class="cite">［<a href="#ref-1">1</a>，<a href="#ref-3">3</a>］</span>．</p><p>離脱後の英国とEUは自由貿易関係を維持したが，単一市場への参加とは異なり，規制や通関の手続が必要になった．北アイルランドには独自の取り決めが設けられ，英国国内の物品移動と連合王国の一体性をめぐる対立が続いた<span class="cite">［<a href="#ref-1">1</a>］</span>．</p><p>2020年からの新型コロナウイルス感染症の流行は，離脱直後の政府に新たな危機対応を迫った．感染対策と経済活動の維持をめぐる政策判断に加え，政府関係者の規則違反をめぐる問題が政権への信頼を損なった．ジョンソンは2022年に退任した<span class="cite">［<a href="#ref-2">2</a>］</span>．</p>
+<h2 id="truss-sunak">第3章　トラス・スナク政権と保守党の後退（2022–2024年）</h2><div class="tts-heading-actions"><a class="tts-heading-button" data-tts-target="truss-sunak" href="#tts-player">▶ 読み上げ</a></div><p>2022年9月にリズ・トラスが首相となったが，大規模な減税構想に対する金融市場の反応を受けて政策の撤回を迫られ，同年10月にリシ・スナクへ交代した．同年にはエリザベス2世が死去し，チャールズ3世が即位した<span class="cite">［<a href="#ref-2">2</a>］</span>．</p><p>スナク政権は財政の安定化と物価高への対応を課題とした．2023年のウィンザー枠組みは北アイルランドをめぐる英国・EU間の対立を緩和するための制度調整であった．しかし，生活費の上昇や公共サービスへの不満が続くなか，2024年の総選挙で保守党は121議席に後退した<span class="cite">［<a href="#ref-3">3</a>］</span>．</p>
+<h2 id="starmer">第4章　労働党への政権交代（2024–2026年）</h2><div class="tts-heading-actions"><a class="tts-heading-button" data-tts-target="starmer" href="#tts-player">▶ 読み上げ</a></div><p>2024年7月4日の総選挙で労働党は411議席を獲得し，14年間の保守党主導政権が終わった．自由民主党は72議席，スコットランド国民党は9議席，リフォームUKは5議席を得た．翌日，キア・スターマーが首相に就任した<span class="cite">［<a href="#ref-3">3</a>，<a href="#ref-4">4</a>］</span>．</p><p>スターマー政権は経済成長と公共サービスの改善を掲げた．外交ではEUへの再加盟ではなく協力関係の再構築を進め，2025年5月の英EU首脳会議で安全保障・防衛協力の枠組みと通商上の障壁を減らすための協議方針をまとめた<span class="cite">［<a href="#ref-5">5</a>，<a href="#ref-6">6</a>］</span>．</p><p>しかし低成長や生活費の問題，政権運営への批判が続いた．2026年5月の地方選挙での労働党の不振を経て，スターマーは6月に辞任の意向を表明した<span class="cite">［<a href="#ref-7">7</a>］</span>．</p>
+<h2 id="burnham">第5章　バーナム政権の発足（2026年）</h2><div class="tts-heading-actions"><a class="tts-heading-button" data-tts-target="burnham" href="#tts-player">▶ 読み上げ</a></div><p>グレーター・マンチェスター市長を務めたアンディ・バーナムは2026年6月の補欠選挙で下院に復帰し，7月16日に労働党党首となった．7月20日にスターマーの後任として首相に就任した<span class="cite">［<a href="#ref-8">8</a>］</span>．</p><p>新政権は生活費の抑制，産業振興，地方への権限移譲，公共サービスの再編を課題として掲げた．2025年と2026年のイングランド地方選挙でリフォームUKが伸長したことは，保守党と労働党を中心とした政党間競争の変化を示している<span class="cite">［<a href="#ref-7">7</a>］</span>．</p>
+<h2 id="economy">第6章　経済・社会と連合王国の構造変動</h2><div class="tts-heading-actions"><a class="tts-heading-button" data-tts-target="economy" href="#tts-player">▶ 読み上げ</a></div><p>この時期の経済政策を理解するには，EU離脱に伴う通商制度の変更，感染症危機，ウクライナ戦争後のエネルギー価格上昇を区別する必要がある．生活費と公共サービスをめぐる問題は2024年の政権交代後も政治の主要争点となった<span class="cite">［<a href="#ref-7">7</a>］</span>．</p><p>北アイルランドの国境問題は，離脱が外交・通商政策だけでなく連合王国の統治制度にも関わることを示した．スコットランドの独立問題や地方分権についても，中央政府と各地域の政治的関係を検討する必要がある．</p>
+<h2 id="foreign">第7章　欧州と世界における英国</h2><div class="tts-heading-actions"><a class="tts-heading-button" data-tts-target="foreign" href="#tts-player">▶ 読み上げ</a></div><p>EU離脱は欧州との安全保障協力からの離脱を意味しない．英国はNATO加盟国として欧州防衛に関与し，ロシアのウクライナ侵攻後もウクライナ支援を継続した．2025年の英EU首脳会議は，EU非加盟国としての英国とEUの協力を制度化する試みであった<span class="cite">［<a href="#ref-5">5</a>，<a href="#ref-6">6</a>，<a href="#ref-7">7</a>］</span>．</p>
+<h2 id="conclusion">終章　離脱後の政治秩序</h2><div class="tts-heading-actions"><a class="tts-heading-button" data-tts-target="conclusion" href="#tts-player">▶ 読み上げ</a></div><p>2016年以降の政治は，EU離脱を実現するための議会多数派の形成から，離脱後の経済・社会政策をめぐる政党間競争へと重点を移した．2024年の政権交代と2026年の首相交代は，離脱の実現だけではその後の統治上の課題が解消されなかったことを示す．</p><h3 id="prime-ministers">付録　歴代首相</h3><div class="table-wrap" id="table-1"><table><caption class="table-caption">表1　首相の交代</caption><thead><tr><th>就任年月</th><th>首相</th><th>政党</th></tr></thead><tbody><tr><td>2016.07</td><td>テリーザ・メイ</td><td>保守党</td></tr><tr><td>2019.07</td><td>ボリス・ジョンソン</td><td>保守党</td></tr><tr><td>2022.09</td><td>リズ・トラス</td><td>保守党</td></tr><tr><td>2022.10</td><td>リシ・スナク</td><td>保守党</td></tr><tr><td>2024.07</td><td>キア・スターマー</td><td>労働党</td></tr><tr><td>2026.07</td><td>アンディ・バーナム</td><td>労働党</td></tr></tbody></table></div><h3 id="chronology">付録　主要年表</h3><div class="table-wrap" id="table-2"><table><caption class="table-caption">表2　主要年表</caption><thead><tr><th>年月</th><th>出来事</th><th>関連章</th></tr></thead><tbody><tr><td>2016.07</td><td>メイ首相就任</td><td><a href="#may">第1章</a></td></tr><tr><td>2017.03</td><td>EU離脱正式通知</td><td><a href="#may">第1章</a></td></tr><tr><td>2017.06</td><td>総選挙，保守党が単独過半数を失う</td><td><a href="#may">第1章</a></td></tr><tr><td>2019.07</td><td>ジョンソン首相就任</td><td><a href="#johnson">第2章</a></td></tr><tr><td>2019.12</td><td>総選挙，保守党が多数を確保</td><td><a href="#johnson">第2章</a></td></tr><tr><td>2020.01</td><td>EU離脱</td><td><a href="#johnson">第2章</a></td></tr><tr><td>2020.12</td><td>移行期間終了</td><td><a href="#johnson">第2章</a></td></tr><tr><td>2022.09</td><td>トラス首相就任，チャールズ3世即位</td><td><a href="#truss-sunak">第3章</a></td></tr><tr><td>2022.10</td><td>スナク首相就任</td><td><a href="#truss-sunak">第3章</a></td></tr><tr><td>2023</td><td>ウィンザー枠組み</td><td><a href="#truss-sunak">第3章</a></td></tr><tr><td>2024.07</td><td>労働党勝利，スターマー首相就任</td><td><a href="#starmer">第4章</a></td></tr><tr><td>2025.05</td><td>英EU首脳会議</td><td><a href="#starmer">第4章</a></td></tr><tr><td>2026.07</td><td>バーナム首相就任</td><td><a href="#burnham">第5章</a></td></tr></tbody></table></div><h2 id="references">参考文献・史料</h2><p class="reference" id="ref-1">[1] House of Commons Library. Brexit timeline. <a href="https://commonslibrary.parliament.uk/research-briefings/cbp-7960/">原資料</a></p><p class="reference" id="ref-2">[2] UK Government. Past Prime Ministers. <a href="https://www.gov.uk/government/history/past-prime-ministers?c=1945">原資料</a></p><p class="reference" id="ref-3">[3] House of Commons Library. General election 2024 results. <a href="https://commonslibrary.parliament.uk/research-briefings/CBP-10009/">原資料</a></p><p class="reference" id="ref-4">[4] UK Government. Sir Keir Starmer. <a href="https://www.gov.uk/government/people/keir-starmer">原資料</a></p><p class="reference" id="ref-5">[5] House of Commons Library. UK-EU summit (2025). <a href="https://commonslibrary.parliament.uk/research-briefings/cdp-2025-0108/">原資料</a></p><p class="reference" id="ref-6">[6] European Parliament. The United Kingdom. <a href="https://www.europarl.europa.eu/factsheets/en/sheet/216/das-vereinigte-konigreich">原資料</a></p><p class="reference" id="ref-7">[7] Congressional Research Service. United Kingdom (2026年12月2日). <a href="https://www.everycrsreport.com/files/2026-12-02_R49527_40b35259d68dce6b760b623d9386932d70c760f0.html">原資料</a></p><p class="reference" id="ref-8">[8] UK Government. Prime Minister. <a href="https://www.gov.uk/government/ministers/prime-minister">原資料</a></p><h2 id="revisions">改訂記録</h2><p>v1.0（2026年12月5日）：初版作成．</p><footer>継続改訂版</footer></article></main><script id="history-read-aloud">
+try {
+(function installReader(core,doc,win){
+  const panel=doc.getElementById("tts-player"),select=doc.getElementById("tts-target"),status=doc.getElementById("tts-status");
+  if(!panel||!select||!status)return;
+  if(!("speechSynthesis" in win)||!win.SpeechSynthesisUtterance){status.textContent="このブラウザはページ内読み上げに対応していません．端末の画面読み上げをご利用ください．";panel.hidden=false;return}
+  const synth=win.speechSynthesis;
+  const el=id=>doc.getElementById(id);
+  const play=el("tts-play"),pause=el("tts-pause"),stop=el("tts-stop"),previous=el("tts-prev"),next=el("tts-next"),rate=el("tts-rate"),restore=el("tts-restore"),close=el("tts-close"),progress=el("tts-progress");
+  const headings=Array.from(doc.querySelectorAll("article > h2[id], article > h3[id]"));
+  const allowed=new Map();let group=null,chapter=false;
+  select.textContent="";
+  for(const heading of headings){
+    if(heading.tagName==="H2"){
+      chapter=/^(序|第\d+章|終章)/.test(core.readText(heading));
+      if(!chapter){group=null;continue}
+      group=doc.createElement("optgroup");group.label=core.readText(heading);select.appendChild(group);
+    }else if(!chapter||!/^(\d+\.\d+)[　\s]/.test(core.readText(heading)))continue;
+    const label=core.readText(heading);allowed.set(heading.id,heading);
+    const opt=doc.createElement("option");opt.value=heading.id;opt.textContent=(heading.tagName==="H2"?"章全体：":"")+label;group.appendChild(opt);
+    let b=doc.querySelector('.tts-heading-button[data-tts-target="'+heading.id+'"]');
+    if(!b){
+      const actions=doc.createElement("div");actions.className="tts-heading-actions";
+      b=doc.createElement("a");b.href="#tts-player";b.className="tts-heading-button";b.dataset.ttsTarget=heading.id;b.textContent="▶ 読み上げ";b.setAttribute("aria-label",label+"を読み上げる");
+      actions.appendChild(b);heading.insertAdjacentElement("afterend",actions);
+    }
+    b.addEventListener("click",event=>{event.preventDefault();start(heading.id,0)});
+  }
+  const key="uk-history-tts-v1";let saved=null;
+  try{saved=JSON.parse(win.localStorage.getItem(key)||"null");if(saved&&[0.75,0.9,1,1.1,1.25,1.5,1.75,2].includes(Number(saved.rate)))rate.value=String(saved.rate)}catch(_){}
+  let units=[],target="",index=0,token=0,mode="idle",active=null,highlight=null,hash="";
+  function followReading(node){
+    if(!node||doc.hidden||!node.getBoundingClientRect)return;
+    const rect=node.getBoundingClientRect();
+    const viewport=win.visualViewport;
+    const top=(viewport?viewport.offsetTop:0)+16;
+    const bottom=Math.min(viewport?viewport.offsetTop+viewport.height:win.innerHeight,panel.classList.contains("tts-docked")?panel.getBoundingClientRect().top:win.innerHeight)-16;
+    if(bottom<=top)return;
+    if(rect.top<top||rect.bottom>bottom){
+      const dest=top+Math.max(0,(bottom-top-Math.min(rect.height,bottom-top))/3);
+      const behavior=win.matchMedia&&win.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth";
+      win.scrollBy({top:rect.top-dest,behavior});
+    }
+  }
+  function setHighlight(node){const changed=node!==highlight;if(highlight)highlight.classList.remove("tts-current");highlight=node||null;if(highlight){highlight.classList.add("tts-current");if(changed)followReading(highlight)}}
+  function save(){if(!target||!units.length)return; saved={id:target,index:Math.min(index,units.length-1),signature:hash,rate:Number(rate.value)};try{win.localStorage.setItem(key,JSON.stringify(saved))}catch(_){}restore.disabled=false}
+  function render(message){
+    const loaded=!!units.length;
+    play.textContent=mode==="paused"?"▶ 再開":"▶ 再生";
+    play.disabled=mode==="playing"||mode==="starting";
+    pause.disabled=mode!=="playing"&&mode!=="starting";
+    stop.disabled=!loaded;
+    previous.disabled=!loaded||index<=0;
+    next.disabled=!loaded||(index>=units.length-1&&!nextTarget(target));
+    progress.max=Math.max(1,units.length);progress.value=mode==="done"?units.length:loaded?index+1:0;
+    const label=target&&allowed.has(target)?core.readText(allowed.get(target)):"";
+    status.textContent=message||(loaded?`${label}｜${Math.min(index+1,units.length)}/${units.length} 区間`:"章・節を選択して再生してください．");
+  }
+  function cancel(){token++;active=null;synth.cancel()}
+  function pauseAudio(){const a=el("tts-audio");if(a&&!a.paused)a.pause()}
+  function nextTarget(id){
+    const list=Array.from(allowed.values()),pos=list.findIndex(h=>h.id===id);
+    if(pos<0)return null;
+    const current=list[pos];
+    // A whole chapter already includes its sections; do not read them again.
+    const following=current.tagName==="H2"?list.slice(pos+1).find(h=>h.tagName==="H2"):list[pos+1];
+    return following?following.id:null;
+  }
+  function speak(){
+    if(index>=units.length){
+      const following=nextTarget(target);
+      if(following){load(following,0);speak();return}
+      mode="done";setHighlight(null);render("終章までの読み上げが終了しました．");try{win.localStorage.removeItem(key)}catch(_){}saved=null;restore.disabled=true;return
+    }
+    const current=++token;const u=new win.SpeechSynthesisUtterance(units[index].text);active=u;
+    u.lang="ja-JP";u.rate=Number(rate.value)||1;
+    const voices=synth.getVoices();const voice=voices.find(v=>/^ja[-_]JP$/i.test(v.lang))||voices.find(v=>/^ja/i.test(v.lang));if(voice)u.voice=voice;
+    mode="starting";setHighlight(units[index].el);save();render();
+    u.onstart=()=>{if(current!==token)return;mode="playing";render();followReading(highlight)};
+    u.onend=()=>{if(current!==token)return;active=null;index++;speak()};
+    u.onerror=e=>{if(current!==token)return;active=null;mode="paused";save();render("読み上げが中断されました．再開をタップしてください．"+(e.error?"（"+e.error+"）":""))};
+    try{synth.speak(u)}catch(_){mode="paused";render("音声を開始できませんでした．Safariで再開してください．")}
+  }
+  function open(){panel.classList.add("tts-docked");doc.body.classList.add("tts-open")}
+  function load(id,at=0,expected=null){
+    const heading=allowed.get(id);if(!heading)return false;
+    units=core.collect(heading);target=id;hash=core.signature(units);index=expected&&expected!==hash?0:Math.max(0,Math.min(at,units.length-1));select.value=id;return true;
+  }
+  function start(id,at=0,expected=null){
+    if(!allowed.has(id))return;
+    pauseAudio();cancel();if(load(id,at,expected)){open();speak()}
+  }
+  play.addEventListener("click",()=>{if(mode==="paused"&&target===select.value){pauseAudio();cancel();speak()}else start(select.value,0)});
+  pause.addEventListener("click",()=>{cancel();mode="paused";save();render("一時停止中．再開すると現在の区間の先頭から読み上げます．")});
+  stop.addEventListener("click",()=>{cancel();mode="idle";setHighlight(null);save();render("停止しました．再生で選択範囲の最初から読み上げます．")});
+  close.addEventListener("click",()=>{if(mode==="playing"||mode==="starting"){cancel();mode="paused";save();render("一時停止中．")}panel.classList.remove("tts-docked");doc.body.classList.remove("tts-open")});
+  function jump(delta){if(!units.length)return;const running=mode==="playing"||mode==="starting";cancel();
+    const following=delta>0&&index>=units.length-1?nextTarget(target):null;
+    if(following)load(following,0);else index=Math.max(0,Math.min(index+delta,units.length-1));
+    save();if(running)speak();else{mode="paused";setHighlight(units[index].el);render("選択区間を変更しました．再開で読み上げます．")}
+  }
+  previous.addEventListener("click",()=>jump(-1));next.addEventListener("click",()=>jump(1));
+  rate.addEventListener("change",()=>{if(mode==="playing"||mode==="starting"){cancel();speak()}else save()});
+  select.addEventListener("change",()=>{cancel();units=[];target="";index=0;mode="idle";setHighlight(null);render()});
+  restore.addEventListener("click",()=>{if(saved&&allowed.has(saved.id))start(saved.id,saved.index,saved.signature)});
+  restore.disabled=!(saved&&allowed.has(saved.id));
+  if(saved&&allowed.has(saved.id))select.value=saved.id;
+  doc.addEventListener("visibilitychange",()=>{if(!doc.hidden&&(mode==="playing"||mode==="starting"))followReading(highlight)});
+  win.addEventListener("pagehide",()=>{if(mode==="playing"||mode==="starting"||mode==="paused")save();cancel()});
+  panel.hidden=false;panel.dataset.ready="true";render();
+})((function readerCore(){
+  function splitText(text){
+    const clean=text.replace(/\s+/g," ").trim();
+    const sentences=clean.match(/[^。．！？!?]+[。．！？!?]*|[。．！？!?]+/g)||[];
+    const chunks=[];
+    let buf="";
+    for(const sentence of sentences){
+      if(buf.length+sentence.length>150 && buf){chunks.push(buf);buf=""}
+      if(sentence.length>180){for(let i=0;i<sentence.length;i+=150)chunks.push(sentence.slice(i,i+150))}
+      else buf+=sentence;
+    }
+    if(buf)chunks.push(buf);
+    return chunks.filter(s=>s.trim());
+  }
+  function readText(el){
+    const copy=el.cloneNode(true);
+    copy.querySelectorAll(".cite,.tts-heading-button,button,script,style,[aria-hidden='true']").forEach(x=>x.remove());
+    return copy.textContent.replace(/［\d+(?:[，,–\-]\d+)*］/g,"").trim();
+  }
+  function collect(heading){
+    const units=[];
+    function add(el){for(const text of splitText(readText(el)))units.push({text,el})}
+    add(heading);
+    for(let el=heading.nextElementSibling;el;el=el.nextElementSibling){
+      if(el.matches("footer,h2")||(el.matches("h3")&&(heading.tagName==="H3"||!/^\d+\.\d+[　\s]/.test(readText(el)))))break;
+      if(el.matches("h3,p")&&!el.matches(".reference,.toc-entry,.table-source,.table-caption"))add(el);
+    }
+    return units;
+  }
+  function signature(units){
+    let x=2166136261;for(const u of units){for(const ch of u.text){x=Math.imul(x^ch.codePointAt(0),16777619)}x=Math.imul(x^10,16777619)}
+    return (x>>>0).toString(36);
+  }
+  return {splitText,collect,signature,readText};
+})(),document,window);
+} catch (error) {
+  const status=document.getElementById("tts-status");
+  if(status)status.textContent="読み上げ機能の初期化に失敗しました．Safariで再読み込みしてください．";
+  console.error("Read-aloud initialization:",error);
+}
+</script></body></html>
