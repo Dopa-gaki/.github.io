@@ -2768,7 +2768,7 @@ const pnOverviewProfiles={
  944:{"fov":0.102,"size":896,"surveys":["sky"]},
  965:{"fov":0.015,"size":896,"surveys":["release","hst-ha"],"darkBackground":["hst-ha"],"releases":[{"label":"Hubble WFPC2 · [O III] / Hα / [N II]","credit":"NASA, ESA, and The Hubble Heritage Team (STScI/AURA) · CC BY 4.0","field":"0.56′ × 0.56′","source":"https://esahubble.org/images/opo0733e/","url":"https://cdn.esahubble.org/archives/images/large/opo0733e.jpg"}]},
  971:{"fov":0.33408,"size":896,"surveys":[]},
- 973:{"fov":0.51333,"size":896,"surveys":[]},
+ 973:{"fov":0.51333,"size":896,"surveys":[],"starFieldSurveys":["sky","dss-red","dss-color"]},
  988:{"fov":0.325,"size":896,"surveys":["legacy","dss-color"]},
  990:{"fov":0.032,"size":896,"surveys":["release","sky"],"releases":[{"label":"Hubble WFPC2 · [O III] / Hα / [N II]","credit":"NASA/ESA and The Hubble Heritage Team (STScI/AURA) · CC BY 4.0","source":"https://esahubble.org/images/opo0214a/","url":"https://cdn.esahubble.org/archives/images/screen/opo0214a.jpg","field":"2.37′ × 1.55′"}]},
  1004:{"fov":0.015,"size":896,"surveys":["release","sky"],"releases":[{"label":"Hubble WFPC2 · optical and near infrared","credit":"ESA, ESO and NASA · CC BY 4.0","field":"","source":"https://esahubble.org/images/heic0412c/","url":"https://cdn.esahubble.org/archives/images/large/heic0412c.jpg"}]},
@@ -2811,7 +2811,7 @@ const pnOverviewProfiles={
  3034:{"fov":0.24542,"size":896,"surveys":[]},
  3238:{"fov":0.52111,"size":896,"surveys":[]},
  4111:{"fov":0.0055,"size":896,"surveys":["release"],"releases":[{"label":"HST Hα · asinh","credit":"NASA / ESA / HST / CDS · F656N/F657N · asinh stretch and crop","field":"≈13.3″ × 13.3″","source":"https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FHST%2FHalpha&width=896&height=896&projection=TAN&fov=0.005500&ra=264.7390500&dec=-18.2932700&coordsys=icrs&format=fits","url":"assets/pnmap-hen2-260-ha.jpg"}],"ra":264.73905323,"dec":-18.29327921},
- 4113:{"fov":0.021,"size":896,"surveys":[]},
+ 4113:{"fov":0.021,"size":896,"surveys":[],"starFieldFov":0.3,"starFieldSurveys":["dss-red","dss-color","panstarrs"]},
  4120:{"fov":0.005,"size":896,"surveys":["release","hst-ha"],"limited":true,"darkBackground":["hst-ha"],"releases":[{"label":"Hubble ACS · F606W / F814W","credit":"ESA/Hubble & NASA · CC BY 4.0 · cropped from the original image","field":"≈11.8″ × 11.8″","source":"https://esahubble.org/images/potw1107a/","url":"assets/pnmap-pease1-acs.jpg"}]},
  4412:{"fov":0.84,"size":896,"surveys":["nsns-o","nsns-ohs"],"limited":true},
  4413:{"fov":0.93333,"size":896,"surveys":["nsns-ha","nsns-ohs"],"limited":true},
@@ -2922,6 +2922,7 @@ function pnOverviewCandidates(p,mode='auto',surveyOnly=false){
  const profile=pnOverviewProfile(p),view=pnOverviewView(p);
  const reviewed=profile?.surveys??[];
  const fieldSurveys=profile?.starFieldSurveys??['dss-color','panstarrs','dss-red'];
+ const fieldFov=Math.max(view.fov,.02,profile?.starFieldFov??0);
  const candidates=[];
  if(!profile&&mode==='auto'&&!surveyOnly){
   const preview=pnOfflineFeaturedCandidate(p);
@@ -2939,7 +2940,7 @@ function pnOverviewCandidates(p,mode='auto',surveyOnly=false){
   }
   const verified=reviewed.includes(key);
   // Give compact targets a recognizable surrounding field while keeping manual framing.
-  const candidateView=!verified&&key!==mode&&view.fov<.02?{...view,fov:.02}:view;
+  const candidateView=!verified&&key!==mode?{...view,fov:fieldFov}:view;
   const candidate=pnOverviewSurveyCandidate(candidateView,key);
   if(!candidate)continue;
   const review={verified,starField:!verified,limited:verified&&!!(profile?.limited||profile?.limitedSurveys?.includes(key))};
