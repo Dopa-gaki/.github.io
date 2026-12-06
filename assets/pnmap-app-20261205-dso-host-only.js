@@ -2324,13 +2324,13 @@ if(currentPN){
  $('photoSwitch').textContent=showSurvey?tr('photoSwitchToFeature'):tr('photoSwitchToSurvey');$('photoSource').textContent=tr('photoOpen');
  const title=primaryPNName(currentPN);
  $('photoTitle').textContent=title+(title==='PN G'+currentPN.id?'':(lang==='ja'?'（PN G'+currentPN.id+'）':' (PN G'+currentPN.id+')'));
- const info=$('photoCredit');if(info.dataset.key){const ref={key:info.dataset.key,label:info.dataset.label||'',credit:info.dataset.credit,fov:info.dataset.fov,field:info.dataset.field,limited:info.dataset.limited==='true',verified:info.dataset.verified==='true'};info.textContent=pnOverviewCaption(ref);}
+ const info=$('photoCredit');if(info.dataset.key){const ref={key:info.dataset.key,label:info.dataset.label||'',credit:info.dataset.credit,fov:info.dataset.fov,field:info.dataset.field,limited:info.dataset.limited==='true',verified:info.dataset.verified==='true',starField:info.dataset.starField==='true'};info.textContent=pnOverviewCaption(ref);}
  else if(info.dataset.result){info.textContent=pnOverviewUnavailable(info.dataset.result);$('photoMessage').textContent=info.textContent;}
  else if($('photoImage').style.display==='none'&&$('pnDetailDecodedCanvas')?.style.display!=='block'){
   info.textContent=lang==='ja'?'全天サーベイから自動取得中…':'Fetching sky-survey images…';
   $('photoMessage').textContent=lang==='ja'?'観測画像を検索しています…':'Loading sky-survey imagery…';
  }
- $('photoImage').alt=lang==='ja'?'PN G'+currentPN.id+'：観測画像':'Observed image of PN G'+currentPN.id;
+ setPNOverviewAlt(currentPN,info.dataset.starField==='true');
 }else{renderObservation(null)}
 if(typeof projectionMode!=='undefined')updateProjectionUI();schedule()}
 
@@ -2729,6 +2729,7 @@ const pnOverviewProfiles={
  676:{"fov":0.082,"size":896,"surveys":["panstarrs"]},
  681:{"fov":0.14,"size":896,"surveys":["sdss","legacy"]},
  683:{"fov":0.48222,"size":896,"surveys":["nsns-o","nsns-ohs"]},
+ 684:{"fov":0.5,"size":896,"surveys":["nsns-ha","nsns-o","nsns-ohs"],"limited":true},
  690:{"fov":3.2,"size":896,"surveys":["nsns-ohs"]},
  692:{"fov":0.58,"size":896,"surveys":["nsns-ohs"]},
  697:{"fov":0.31192,"size":896,"surveys":["nsns-ha","nsns-ohs","dss-red"]},
@@ -2791,6 +2792,7 @@ const pnOverviewProfiles={
  1321:{"fov":0.0048,"size":896,"surveys":[]},
  2368:{"fov":0.4275,"size":896,"surveys":[]},
  2445:{"fov":0.92,"size":896,"surveys":["nsns-ha"],"limited":true},
+ 2511:{"fov":0.48,"size":896,"surveys":["nsns-ha","nsns-ohs"],"limited":true},
  2513:{"fov":0.54444,"size":896,"surveys":["nsns-o"],"limited":true},
  2522:{"fov":0.52,"size":896,"surveys":["nsns-ohs"]},
  2551:{"fov":0.31825,"size":896,"surveys":[]},
@@ -2798,10 +2800,14 @@ const pnOverviewProfiles={
  2571:{"fov":0.54211,"size":896,"surveys":[]},
  2590:{"fov":0.58,"size":896,"surveys":[]},
  2594:{"fov":0.56,"size":896,"surveys":[]},
+ 2598:{"fov":0.36,"size":896,"surveys":[]},
+ 2705:{"fov":0.344,"size":896,"surveys":[]},
  2732:{"fov":0.25096,"size":896,"surveys":["shs"],"limited":true},
  2763:{"fov":0.24938,"size":896,"surveys":[]},
  2842:{"fov":0.31983,"size":896,"surveys":[]},
  2931:{"fov":0.26521,"size":896,"surveys":[]},
+ 2938:{"fov":0.51333,"size":896,"surveys":[]},
+ 2968:{"fov":0.57333,"size":896,"surveys":[],"starFieldSurveys":["sky","dss-color","dss-red"]},
  3034:{"fov":0.24542,"size":896,"surveys":[]},
  3238:{"fov":0.52111,"size":896,"surveys":[]},
  4111:{"fov":0.0055,"size":896,"surveys":["release"],"releases":[{"label":"HST Hα · asinh","credit":"NASA / ESA / HST / CDS · F656N/F657N · asinh stretch and crop","field":"≈13.3″ × 13.3″","source":"https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FHST%2FHalpha&width=896&height=896&projection=TAN&fov=0.005500&ra=264.7390500&dec=-18.2932700&coordsys=icrs&format=fits","url":"assets/pnmap-hen2-260-ha.jpg"}],"ra":264.73905323,"dec":-18.29327921},
@@ -2813,12 +2819,14 @@ const pnOverviewProfiles={
  4531:{"fov":1.7,"size":896,"surveys":[]},
  8748:{"fov":1.1,"size":896,"surveys":["nsns-ha","nsns-ohs"],"limited":true},
  8749:{"fov":0.8,"size":896,"surveys":[]},
+ 8750:{"fov":0.55,"size":896,"surveys":[]},
  8752:{"fov":0.67333,"size":896,"surveys":["nsns-o","nsns-ohs"],"limited":true},
  8753:{"fov":2.35,"size":896,"surveys":[]},
  8757:{"fov":1.4,"size":896,"surveys":[]},
  8758:{"fov":1.2,"size":896,"surveys":[]},
  8759:{"fov":1.2,"size":896,"surveys":[]},
  15572:{"fov":0.27867,"size":896,"surveys":["nsns-o","nsns-ohs"]},
+ 15660:{"fov":0.32193,"size":896,"surveys":[]},
  17483:{"fov":1.0,"size":896,"surveys":[]},
  17484:{"fov":0.84,"size":896,"surveys":["nsns-o","nsns-ohs"],"limited":true},
  17485:{"fov":6.5,"size":896,"surveys":[]},
@@ -2831,6 +2839,9 @@ const pnOverviewProfiles={
  17511:{"fov":2.4,"size":896,"surveys":[]},
  17512:{"fov":2.4,"size":896,"surveys":[]},
  17541:{"fov":0.3325,"size":896,"surveys":["nsns-o","nsns-ohs"]},
+ 17598:{"fov":0.56,"size":896,"surveys":[]},
+ 18013:{"fov":0.36,"size":896,"surveys":[]},
+ 18034:{"fov":0.52,"size":896,"surveys":[],"starFieldSurveys":["panstarrs","dss-color","dss-red"]},
  23344:{"fov":0.285,"size":896,"surveys":[]},
  23359:{"fov":0.0048,"size":896,"surveys":[]},
  23436:{"fov":0.41563,"size":896,"surveys":["nsns-o","nsns-ohs"],"limited":true},
@@ -2840,11 +2851,18 @@ const pnOverviewProfiles={
  32238:{"fov":0.6,"size":896,"surveys":[]},
  32249:{"fov":0.35625,"size":896,"surveys":[]},
  32280:{"fov":0.35625,"size":896,"surveys":["nsns-o","nsns-ohs"],"limited":true},
+ 32286:{"fov":0.36,"size":896,"surveys":["nsns-ha","nsns-o","nsns-ohs"],"limited":true},
  32403:{"fov":0.7,"size":896,"surveys":["nsns-ha","nsns-ohs"]},
+ 32557:{"fov":0.44,"size":896,"surveys":[]},
  32580:{"fov":0.51333,"size":896,"surveys":["vphas-ha","nsns-ha"],"limited":true},
+ 32788:{"fov":0.48,"size":896,"surveys":["nsns-ha","nsns-ohs"],"limited":true},
+ 32826:{"fov":0.4,"size":896,"surveys":["nsns-o","nsns-ohs"],"limited":true},
+ 33427:{"fov":0.52,"size":896,"surveys":["nsns-o","nsns-ohs"],"limited":true},
  33460:{"fov":0.56,"size":896,"surveys":["nsns-ohs","nsns-o"],"limited":true},
  33594:{"fov":1.2,"size":896,"surveys":["release","dss-blue"],"limited":true,"releases":[{"label":"DSS2 Blue · inverted contrast","credit":"STScI Digitized Sky Survey 2 / CDS · inverted and contrast adjusted","field":"1.20° × 1.20°","source":"https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fblue&width=896&height=896&projection=TAN&fov=1.200000&ra=91.7110000&dec=54.9733500&coordsys=icrs&format=jpg","url":"assets/pnmap-ber1-dss2-blue.jpg"}]},
+ 33644:{"fov":0.4,"size":896,"surveys":[]},
  33847:{"fov":0.26125,"size":896,"surveys":[]},
+ 33924:{"fov":0.57333,"size":896,"surveys":["nsns-o","nsns-ohs"],"limited":true},
  34304:{"fov":0.6,"size":896,"surveys":[]}
 };
 const pnOverviewSurveys={
@@ -2903,7 +2921,7 @@ function pnOverviewSurveyCandidate(view,key,server=DSS_SERVICE){
 function pnOverviewCandidates(p,mode='auto',surveyOnly=false){
  const profile=pnOverviewProfile(p),view=pnOverviewView(p);
  const reviewed=profile?.surveys??[];
- const automatic=profile?reviewed:['dss-color','panstarrs','dss-red'];
+ const fieldSurveys=profile?.starFieldSurveys??['dss-color','panstarrs','dss-red'];
  const candidates=[];
  if(!profile&&mode==='auto'&&!surveyOnly){
   const preview=pnOfflineFeaturedCandidate(p);
@@ -2911,7 +2929,7 @@ function pnOverviewCandidates(p,mode='auto',surveyOnly=false){
   const featured=featuredImages[p.id];
   if(featured?.url)candidates.push({...featured,key:'featured',label:'天体写真'});
  }
- for(const key of new Set([mode,...automatic])){
+ for(const key of new Set([mode,...reviewed,...fieldSurveys])){
   if(key==='auto')continue;
   if(key==='release'){
    for(const release of profile.releases){
@@ -2919,34 +2937,41 @@ function pnOverviewCandidates(p,mode='auto',surveyOnly=false){
    }
    continue;
   }
-  const candidate=pnOverviewSurveyCandidate(view,key);
+  const verified=reviewed.includes(key);
+  // Give compact targets a recognizable surrounding field while keeping manual framing.
+  const candidateView=!verified&&key!==mode&&view.fov<.02?{...view,fov:.02}:view;
+  const candidate=pnOverviewSurveyCandidate(candidateView,key);
   if(!candidate)continue;
-  const review={verified:reviewed.includes(key),limited:!!(profile?.limited||profile?.limitedSurveys?.includes(key))};
+  const review={verified,starField:!verified,limited:verified&&!!(profile?.limited||profile?.limitedSurveys?.includes(key))};
   // These visually reviewed fields have dark sky across the frame. The alpha
   // and center checks still exclude blank cutouts or large coverage gaps.
   if(profile?.darkBackground?.includes(key))candidate.darkBackground=true;
   candidates.push({...candidate,...review});
   if(key==='dss-color'||key==='dss-red'){
-   candidates.push({...pnOverviewSurveyCandidate(view,key,DSS_MIRROR),...review});
+   candidates.push({...pnOverviewSurveyCandidate(candidateView,key,DSS_MIRROR),...review});
   }
  }
  return candidates;
 }
-function pnOverviewStatus(p){
- return pnOverviewProfile(p)?.surveys.length===0?'not-detected':'';
-}
 function pnOverviewUnavailable(status){
  if(status==='offline')return lang==='ja'?'オフラインです。接続が戻ると画像を再取得します。':'Offline. The image will retry after reconnection.';
- if(status==='not-detected')return lang==='ja'?'比較画像では星雲全体の形態を識別できませんでした。':'The full nebula could not be identified in the compared images.';
  if(status==='invalid')return lang==='ja'?'取得した画像は空白または観測範囲の欠損があります。':'The retrieved images are blank or have missing coverage.';
  return lang==='ja'?'画像を取得できませんでした。':'Could not retrieve the image.';
+}
+function setPNOverviewAlt(p,starField){
+ const name='PN G'+p.id;
+ const label=starField?(lang==='ja'?name+' 周辺の星野':'Star field around '+name):
+  (lang==='ja'?name+'：観測画像':'Observed image of '+name);
+ $('photoImage').alt=label;
+ $('pnDetailDecodedCanvas')?.setAttribute('aria-label',label);
 }
 function pnOverviewCaption(candidate){
  const credit=formatPhotoAttribution(candidate.credit,candidate);
  const field=Number(candidate.fov);
  const view=candidate.field||(field>0?(field>=1?field.toFixed(2)+'°':field>=1/60?(field*60).toFixed(2)+'′':(field*3600).toFixed(1)+'″'):
   (lang==='ja'?'取得視野未公表':'Field of view unavailable'));
- const review=!candidate.verified?(lang==='ja'?' · 星雲の写りは未確認':' · Nebula visibility unverified'):
+ const review=candidate.starField?(lang==='ja'?' · 星野画像（星雲の形態は未確認）':' · Star field (nebula morphology unverified)'):
+  !candidate.verified?(lang==='ja'?' · 星雲の写りは未確認':' · Nebula visibility unverified'):
   (candidate.limited?(lang==='ja'?' · 淡い外縁・細部の判別に制約あり':' · Limits on faint structures or detail'):'');
  return credit+' · '+view+review;
 }
@@ -3021,7 +3046,6 @@ function pnDisplayDecodedPhoto(id,url,provided){
   // Canvas can DISPLAY a CORS-restricted image even though it cannot export
   // its pixels; no second network request is made.
   ctx.drawImage(source,0,0,canvas.width,canvas.height);
-  canvas.setAttribute('aria-label',lang==='ja'?'選択した惑星状星雲の観測画像':'Observed image of the selected planetary nebula');
   canvas.style.display='block';
   pnRememberDecodedPhoto(id,url,source);
   return true;
@@ -3104,7 +3128,7 @@ function updatePhoto(p,forceSurvey=false,skipShared=false){
  cancelPhotoLoads();
  detailPhotoLoadingID=null;
  if(priorDetailID)notifyPNSharedPhoto(priorDetailID,{type:'cancel'});
- const img=$('photoImage'),msg=$('photoMessage');img.onerror=null;delete $('photoCredit').dataset.key;delete $('photoCredit').dataset.result;
+ const img=$('photoImage'),msg=$('photoMessage');img.onerror=null;delete $('photoCredit').dataset.key;delete $('photoCredit').dataset.result;delete $('photoCredit').dataset.starField;
  const curated=!pnOverviewProfile(p)&&featuredImages[p.id];
  $('photoSwitch').style.display=curated&&mode==='auto'?'inline-block':'none';
  $('photoSwitch').textContent=forceSurvey?tr('photoSwitchToFeature'):tr('photoSwitchToSurvey');
@@ -3135,7 +3159,7 @@ function updatePhoto(p,forceSurvey=false,skipShared=false){
   if(offlineInterrupted||navigator.onLine===false)reconnectFailedPhotoID=String(p.id);
   if(detailPhotoLoadingID===String(p.id))detailPhotoLoadingID=null;
   notifyPNSharedPhoto(p.id,{type:'failure'});
-  const status=mode==='auto'&&pnOverviewStatus(p)?pnOverviewStatus(p):(invalidImage?'invalid':'failed');
+  const status=invalidImage?'invalid':'failed';
   const disconnected=offlineInterrupted||navigator.onLine===false;
   $('photoCredit').dataset.result=disconnected?'offline':status;
   $('photoCredit').textContent=disconnected?(lang==='ja'?'オフライン':'Offline'):pnOverviewUnavailable(status);
@@ -3172,11 +3196,12 @@ function updatePhoto(p,forceSurvey=false,skipShared=false){
    updatePhoto(p,forceSurvey);
   };
   if(!reused){img.src=url;img.style.display='block';}
-  img.alt=lang==='ja'?'PN G'+p.id+'：'+localizedSurveyLabel(candidate)+'の実観測画像':'Observed image of PN G'+p.id+' ('+localizedSurveyLabel(candidate)+')';
+  setPNOverviewAlt(p,candidate.starField);
   msg.style.display='none';
   $('photoCredit').dataset.key=candidate.key;$('photoCredit').dataset.label=candidate.label;$('photoCredit').dataset.credit=candidate.credit;
   $('photoCredit').dataset.fov=candidate.fov||'';$('photoCredit').dataset.field=candidate.field||'';
   $('photoCredit').dataset.verified=String(!!candidate.verified);$('photoCredit').dataset.limited=String(!!candidate.limited);
+  $('photoCredit').dataset.starField=String(!!candidate.starField);
   $('photoCredit').textContent=pnOverviewCaption(candidate);
   $('photoSource').href=candidate.source||url;
   $('photoSource').style.display='inline-block';
@@ -3233,7 +3258,7 @@ function updatePhoto(p,forceSurvey=false,skipShared=false){
   },PHOTO_STAGGER);
  }
  // The existing offline package remains available for disconnected use.
- if(mode==='auto'&&!forceSurvey&&navigator.onLine===false){
+ if(mode==='auto'&&!forceSurvey&&navigator.onLine===false&&!pnOverviewProfile(p)){
   const preview=pnOfflineFeaturedCandidate(p);
   if(preview){finish(preview,preview.url,true);return;}
  }
@@ -4941,7 +4966,9 @@ function showRankingPhoto(job,record,loadedImage=null){
  }else if(job.img.src!==record.url)job.img.src=record.url;
  job.img.title=pnOverviewCaption(record.candidate);
  job.thumb.classList.remove('loading','failed','queued');job.thumb.classList.add('ready');
- const msg=job.thumb.querySelector('.ranked-photo-status');if(msg)msg.textContent='';
+ job.thumb.classList.toggle('star-field',!!record.candidate.starField);
+ const msg=job.thumb.querySelector('.ranked-photo-status');
+ if(msg)msg.textContent=record.candidate.starField?(lang==='ja'?'星野画像':'Star field'):'';
 }
 function markRankingFailed(job){
  if(job.done||job.cancelled)return;
@@ -4950,10 +4977,10 @@ function markRankingFailed(job){
  if(job.unsubscribe){job.unsubscribe();job.unsubscribe=null}
  job.waitingDetail=false;
  job.thumb.classList.remove('loading','queued','ready');job.thumb.classList.add('failed');
- const status=pnOverviewStatus(job.p)||(job.invalidImage?'invalid':'failed');
+ const status=job.invalidImage?'invalid':'failed';
  const msg=job.thumb.querySelector('.ranked-photo-status');
  if(msg){
-  const text={'not-detected':['形態未確認','Shape unverified'],invalid:['画像欠損','Incomplete image'],failed:['取得失敗','Unavailable']};
+  const text={invalid:['画像欠損','Incomplete image'],failed:['取得失敗','Unavailable']};
   msg.textContent=text[status][lang==='ja'?0:1];msg.title=pnOverviewUnavailable(status);
  }
  notifyPNSharedPhoto(job.p.id,{type:'failure'});
