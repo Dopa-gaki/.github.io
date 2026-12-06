@@ -2668,37 +2668,55 @@ const pnOverviewProfiles={
  104:{"fov":0.09,"size":896,"surveys":["dss-color","sky"]},
  152:{"fov":0.014,"size":896,"surveys":[]},
  353:{"fov":0.014,"size":896,"surveys":[]},
+ 378:{"fov":0.034,"size":896,"surveys":["release"],"releases":[{"label":"Hubble WFPC2 · Hβ / [O III] / V / Hα","credit":"ESA/Hubble & NASA · CC BY 4.0","field":"0.52′ × 0.53′","source":"https://esahubble.org/images/potw1034a/","url":"https://cdn.esahubble.org/archives/images/large/potw1034a.jpg"}],"ra":273.0263333,"dec":6.8536333},
  384:{"fov":0.76,"size":896,"surveys":["dss-color"]},
  388:{"fov":0.09,"size":896,"surveys":[]},
+ 406:{"fov":0.155,"size":896,"surveys":["iphas","panstarrs"]},
+ 411:{"fov":0.067,"size":896,"surveys":["release"],"limited":true,"releases":[{"label":"Hubble WFPC2 · [O II] / [O III]","credit":"Robert Rubin and Christopher Ortiz (NASA/ESA Ames Research Center), Patrick Harrington and Nancy Jo Lame (University of Maryland), Reginald Dufour (Rice University), and NASA/ESA · CC BY 4.0","field":"0.88′ × 1.01′","source":"https://esahubble.org/images/opo9836f/","url":"https://cdn.esahubble.org/archives/images/large/opo9836f.jpg"}]},
  432:{"fov":0.085,"size":896,"surveys":["legacy","panstarrs","dss-color"]},
+ 468:{"fov":0.027,"size":896,"surveys":["release"],"releases":[{"label":"Hubble · visible-light composite","credit":"NASA, ESA, A. Hajian (University of Waterloo), H. Bond (Pennsylvania State University), and B. Balick (University of Washington); Processing: Gladys Kober (NASA/Catholic University of America)","field":"≈34″ × 32″","source":"https://science.nasa.gov/missions/hubble/hubbles-view-of-planetary-nebula-reveals-complex-structure/","url":"https://science.nasa.gov/wp-content/uploads/2023/04/hubble_ngc6891_display-jpg.webp"}]},
  501:{"fov":0.42,"size":896,"surveys":["nsns-ha"]},
- 509:{"fov":0.13,"size":896,"surveys":["release"],"release":{"label":"Hubble WFC3 + Large Binocular Telescope","credit":"NASA, ESA, C. Robert O’Dell (Vanderbilt University), and David Thompson (LBTO) · CC BY 4.0","source":"https://esahubble.org/images/heic1310b/","url":"https://cdn.esahubble.org/archives/images/screen/heic1310b.jpg","field":"4.62′ × 4.29′"},"ra":283.3967083,"dec":33.0291806},
+ 504:{"fov":0.063,"size":896,"surveys":["panstarrs"],"limited":true},
+ 509:{"fov":0.13,"size":896,"surveys":["release"],"ra":283.3967083,"dec":33.0291806,"releases":[{"label":"Hubble WFC3 + Large Binocular Telescope","credit":"NASA, ESA, C. Robert O’Dell (Vanderbilt University), and David Thompson (LBTO) · CC BY 4.0","source":"https://esahubble.org/images/heic1310b/","url":"https://cdn.esahubble.org/archives/images/screen/heic1310b.jpg","field":"4.62′ × 4.29′"}]},
  519:{"fov":0.068,"size":896,"surveys":["dss-color","panstarrs","legacy"]},
  540:{"fov":0.38,"size":896,"surveys":["nsns-ohs"]},
+ 559:{"fov":0.125,"size":896,"surveys":["nsns-ohs","panstarrs"]},
  562:{"fov":0.012,"size":896,"surveys":[]},
- 568:{"fov":0.016,"size":896,"surveys":["hst-ha"],"limited":true},
+ 563:{"fov":0.082,"size":896,"surveys":["panstarrs","dss-color"],"limited":true},
+ 568:{"fov":0.016,"size":896,"surveys":["hst-ha"],"limited":true,"darkBackground":["hst-ha"]},
  586:{"fov":0.068,"size":896,"surveys":["panstarrs","dss-color"],"limited":true},
- 595:{"fov":0.16,"size":896,"surveys":["nsns-ha","nsns-ohs"],"limited":true},
+ 595:{"fov":0.16,"size":896,"surveys":["release","nsns-ha","nsns-ohs"],"limitedSurveys":["nsns-ha","nsns-ohs"],"releases":[{"label":"Nordic Optical Telescope · [O III] / [N II]","credit":"Nordic Optical Telescope and Romano Corradi (Isaac Newton Group of Telescopes, Spain) · CC BY 4.0","field":"6.40′ × 6.40′","source":"https://esahubble.org/images/heic0414b/","url":"https://cdn.esahubble.org/archives/images/screen/heic0414b.jpg"}],"ra":269.64025,"dec":66.6334639},
+ 616:{"fov":0.086,"size":896,"surveys":["panstarrs","dss-color"],"limited":true},
+ 623:{"fov":0.07,"size":896,"surveys":["panstarrs"],"limited":true},
  639:{"fov":0.19,"size":896,"surveys":["dss-color","panstarrs"]},
+ 642:{"fov":0.086,"size":896,"surveys":["panstarrs"],"limited":true},
  654:{"fov":0.4,"size":896,"surveys":["nsns-ha","nsns-ohs"]},
  662:{"fov":0.15,"size":896,"surveys":["panstarrs","sdss","dss-color"]},
  669:{"fov":0.41,"size":896,"surveys":["nsns-o","nsns-ohs"],"limited":true},
+ 676:{"fov":0.082,"size":896,"surveys":["panstarrs"]},
  681:{"fov":0.14,"size":896,"surveys":["sdss","legacy"]},
  690:{"fov":3.2,"size":896,"surveys":["nsns-ohs"]},
  692:{"fov":0.58,"size":896,"surveys":["nsns-ohs"]},
  698:{"fov":0.14,"size":896,"surveys":["dss-color"]},
+ 725:{"fov":0.049,"size":896,"surveys":["panstarrs"],"limited":true},
  730:{"fov":0.072,"size":896,"surveys":["legacy"],"limited":true},
  739:{"fov":0.37,"size":896,"surveys":["nsns-ha"]},
+ 741:{"fov":0.052,"size":896,"surveys":["legacy","panstarrs"]},
+ 742:{"fov":0.1,"size":896,"surveys":["legacy","nsns-ohs","panstarrs"]},
  752:{"fov":0.065,"size":896,"surveys":[]},
  753:{"fov":0.39,"size":896,"surveys":["nsns-ohs"]},
  761:{"fov":0.44,"size":896,"surveys":["nsns-ha","nsns-ohs"]},
+ 775:{"fov":0.1,"size":896,"surveys":["panstarrs","nsns-ha"],"limited":true},
+ 780:{"fov":0.07,"size":896,"surveys":["vphas-color","vphas-ha","panstarrs"],"darkBackground":["vphas-ha"]},
  786:{"fov":0.15,"size":896,"surveys":["sdss","dss-color"]},
  824:{"fov":0.53,"size":896,"surveys":[]},
  826:{"fov":0.044,"size":896,"surveys":["decaps","sky"]},
+ 840:{"fov":0.095,"size":896,"surveys":["release"],"releases":[{"label":"JWST NIRCam · near infrared","credit":"NASA, ESA, CSA, STScI, and the Webb ERO Production Team · CC BY 4.0","field":"2.42′ × 2.25′","source":"https://esawebb.org/images/weic2207b/","url":"https://cdn.esawebb.org/archives/images/screen/weic2207b.jpg"},{"label":"JWST NIRCam + MIRI · H₂ / PAH","credit":"NASA, ESA, CSA, STScI, O. De Marco (Macquarie University), J. DePasquale (STScI) · CC BY 4.0","field":"2.50′ × 2.49′","source":"https://esawebb.org/images/southernring3/","url":"https://cdn.esawebb.org/archives/images/screen/southernring3.jpg"}],"ra":151.7570417,"dec":-40.4364333},
  944:{"fov":0.102,"size":896,"surveys":["sky"]},
- 990:{"fov":0.032,"size":896,"surveys":["release","sky"],"release":{"label":"Hubble WFPC2 · [O III] / Hα / [N II]","credit":"NASA/ESA and The Hubble Heritage Team (STScI/AURA) · CC BY 4.0","source":"https://esahubble.org/images/opo0214a/","url":"https://cdn.esahubble.org/archives/images/screen/opo0214a.jpg","field":"2.37′ × 1.55′"}},
+ 990:{"fov":0.032,"size":896,"surveys":["release","sky"],"releases":[{"label":"Hubble WFPC2 · [O III] / Hα / [N II]","credit":"NASA/ESA and The Hubble Heritage Team (STScI/AURA) · CC BY 4.0","source":"https://esahubble.org/images/opo0214a/","url":"https://cdn.esahubble.org/archives/images/screen/opo0214a.jpg","field":"2.37′ × 1.55′"}]},
  1082:{"fov":0.3,"size":896,"surveys":["nsns-ohs"]},
  1144:{"fov":0.2,"size":896,"surveys":["vphas-color","shs"]},
+ 1274:{"fov":0.082,"size":896,"surveys":["vphas-ha","vphas-color","sky"],"darkBackground":["vphas-ha"]},
  2445:{"fov":0.92,"size":896,"surveys":["nsns-ha"],"limited":true},
  2522:{"fov":0.52,"size":896,"surveys":["nsns-ohs"]},
  4113:{"fov":0.018,"size":896,"surveys":[]},
@@ -2771,15 +2789,17 @@ function pnOverviewCandidates(p,mode='auto',surveyOnly=false){
  for(const key of new Set([mode,...automatic])){
   if(key==='auto')continue;
   if(key==='release'){
-   candidates.push({...profile.release,key,verified:true});
+   for(const release of profile.releases){
+    candidates.push({...release,key,verified:true,limited:!!profile.limited});
+   }
    continue;
   }
   const candidate=pnOverviewSurveyCandidate(view,key);
   if(!candidate)continue;
-  const review={verified:reviewed.includes(key),limited:!!profile?.limited};
-  // Some vetted HST exposures have a physically dark background without a
-  // coverage mask. Keep the normal black-pixel threshold for other cutouts.
-  if(review.verified&&key==='hst-ha')candidate.darkBackground=true;
+  const review={verified:reviewed.includes(key),limited:!!(profile?.limited||profile?.limitedSurveys?.includes(key))};
+  // These visually reviewed fields have dark sky across the frame. The alpha
+  // and center checks still exclude blank cutouts or large coverage gaps.
+  if(profile?.darkBackground?.includes(key))candidate.darkBackground=true;
   candidates.push({...candidate,...review});
   if(key==='dss-color'||key==='dss-red'){
    candidates.push({...pnOverviewSurveyCandidate(view,key,DSS_MIRROR),...review});
