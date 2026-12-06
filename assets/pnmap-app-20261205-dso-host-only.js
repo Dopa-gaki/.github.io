@@ -431,7 +431,19 @@ const PHOTO_OPTION_TEXT={
  allwise:['AllWISE 赤外（全天）','AllWISE Mid-IR (all sky)'],
  'dss-blue':['DSS2 青色','DSS2 Blue'],
  iphas:['IPHAS Hα（北天銀河面）','IPHAS Hα (northern Galactic plane)'],
- shassa:['SHASSA Hα（低解像度）','SHASSA Hα (low resolution)']
+ shassa:['SHASSA Hα（低解像度）','SHASSA Hα (low resolution)'],
+ shs:['SHS Hα','SHS Hα'],
+ 'vphas-ha':['VPHAS+ DR4 Hα','VPHAS+ DR4 Hα'],
+ 'vphas-color':['VPHAS+ DR4 カラー','VPHAS+ DR4 Color'],
+ 'hst-ha':['HST Hα','HST Hα'],
+ 'nsns-ohs':['NSNS DR0.2 [O III] / Hα / [S II]','NSNS DR0.2 [O III] / Hα / [S II]'],
+ 'nsns-o':['NSNS DR0.2 [O III]','NSNS DR0.2 [O III]'],
+ 'nsns-ha':['NSNS DR0.2 Hα','NSNS DR0.2 Hα'],
+ finkbeiner:['Finkbeiner Hα 合成','Finkbeiner Hα composite'],
+ decaps:['DECaPS DR2 カラー','DECaPS DR2 Color'],
+ sky:['SkyMapper DR4 カラー','SkyMapper DR4 Color'],
+ legacy:['Legacy Surveys','Legacy Surveys'],
+ sdss:['SDSS カラー','SDSS Color']
 };
 function localizedSurveyLabel(candidate){
  if(candidate.key==='featured')return lang==='ja'?'天体写真':'Curated astrophotograph';
@@ -439,7 +451,7 @@ function localizedSurveyLabel(candidate){
  if(candidate.key==='offlineFeatured')return lang==='ja'?'オフライン保存画像':'Offline saved preview';
  if(candidate.key==='mast')return lang==='ja'?'MAST / DSS2 赤色':'MAST / DSS2 Red';
  const item=PHOTO_OPTION_TEXT[candidate.key];
- const base=item?item[lang==='ja'?0:1]:candidate.label;
+ const base=['legacy','sdss'].includes(candidate.key)?candidate.label:(item?item[lang==='ja'?0:1]:candidate.label);
  const backup=String(candidate.label||'').includes('予備');
  return base+(backup?(lang==='ja'?'（予備）':' (backup)'):'');
 }
@@ -2312,7 +2324,8 @@ if(currentPN){
  $('photoSwitch').textContent=showSurvey?tr('photoSwitchToFeature'):tr('photoSwitchToSurvey');$('photoSource').textContent=tr('photoOpen');
  const title=primaryPNName(currentPN);
  $('photoTitle').textContent=title+(title==='PN G'+currentPN.id?'':(lang==='ja'?'（PN G'+currentPN.id+'）':' (PN G'+currentPN.id+')'));
- const info=$('photoCredit');if(info.dataset.key){const ref={key:info.dataset.key,label:info.dataset.label||''};info.textContent=formatPhotoAttribution(info.dataset.credit,ref);}
+ const info=$('photoCredit');if(info.dataset.key){const ref={key:info.dataset.key,label:info.dataset.label||'',credit:info.dataset.credit,fov:info.dataset.fov,field:info.dataset.field,limited:info.dataset.limited==='true',verified:info.dataset.verified==='true'};info.textContent=pnOverviewCaption(ref);}
+ else if(info.dataset.result){info.textContent=pnOverviewUnavailable(info.dataset.result);$('photoMessage').textContent=info.textContent;}
  else if($('photoImage').style.display==='none'&&$('pnDetailDecodedCanvas')?.style.display!=='block'){
   info.textContent=lang==='ja'?'全天サーベイから自動取得中…':'Fetching sky-survey images…';
   $('photoMessage').textContent=lang==='ja'?'観測画像を検索しています…':'Loading sky-survey imagery…';
@@ -2329,8 +2342,7 @@ const MAST_DSS='https://archive.stsci.edu/cgi-bin/dss_search';
 const LEGACY_CUTOUT='https://www.legacysurvey.org/viewer/jpeg-cutout';
 const SDSS_CUTOUT='https://skyserver.sdss.org/dr18/SkyServerWS/ImgCutout/getjpeg';
 const PHOTO_PREF='pnmap_survey_choice_v3';
-const PHOTO_CACHE='pnmap_last_success_v3_';
-const PHOTO_STAGGER=2300, PHOTO_TIMEOUT=23000, PHOTO_CONCURRENCY=3;
+const PHOTO_STAGGER=2300, PHOTO_TIMEOUT=23000, PHOTO_CONCURRENCY=1;
 let currentPN=null, photoSeq=0, showSurvey=false, activePhotoLoads=[];
 const photoSurveyDefs={
  'dss-color':{id:'CDS/P/DSS2/color',label:'DSS2 カラー',credit:'CDS / Digitized Sky Survey 2',ext:'jpg'},
@@ -2649,6 +2661,171 @@ function photoCandidates(p,mode,forceSurvey,size=420){
  if(Number(p.dec)>-30)add('panstarrs',DSS_SERVICE,'Pan-STARRS');
  return items;
 }
+// Pinned overview settings are keyed by the numeric HASH ID, including
+// historical PN G positions that cross-match to the same HASH object.
+const pnOverviewProfiles={
+ 102:{"fov":0.012,"size":896,"surveys":[]},
+ 104:{"fov":0.09,"size":896,"surveys":["dss-color","sky"]},
+ 152:{"fov":0.014,"size":896,"surveys":[]},
+ 353:{"fov":0.014,"size":896,"surveys":[]},
+ 384:{"fov":0.76,"size":896,"surveys":["dss-color"]},
+ 388:{"fov":0.09,"size":896,"surveys":[]},
+ 432:{"fov":0.085,"size":896,"surveys":["legacy","panstarrs","dss-color"]},
+ 501:{"fov":0.42,"size":896,"surveys":["nsns-ha"]},
+ 509:{"fov":0.13,"size":896,"surveys":["release"],"release":{"label":"Hubble WFC3 + Large Binocular Telescope","credit":"NASA, ESA, C. Robert O’Dell (Vanderbilt University), and David Thompson (LBTO) · CC BY 4.0","source":"https://esahubble.org/images/heic1310b/","url":"https://cdn.esahubble.org/archives/images/screen/heic1310b.jpg","field":"4.62′ × 4.29′"},"ra":283.3967083,"dec":33.0291806},
+ 519:{"fov":0.068,"size":896,"surveys":["dss-color","panstarrs","legacy"]},
+ 540:{"fov":0.38,"size":896,"surveys":["nsns-ohs"]},
+ 562:{"fov":0.012,"size":896,"surveys":[]},
+ 568:{"fov":0.016,"size":896,"surveys":["hst-ha"],"limited":true},
+ 586:{"fov":0.068,"size":896,"surveys":["panstarrs","dss-color"],"limited":true},
+ 595:{"fov":0.16,"size":896,"surveys":["nsns-ha","nsns-ohs"],"limited":true},
+ 639:{"fov":0.19,"size":896,"surveys":["dss-color","panstarrs"]},
+ 654:{"fov":0.4,"size":896,"surveys":["nsns-ha","nsns-ohs"]},
+ 662:{"fov":0.15,"size":896,"surveys":["panstarrs","sdss","dss-color"]},
+ 669:{"fov":0.41,"size":896,"surveys":["nsns-o","nsns-ohs"],"limited":true},
+ 681:{"fov":0.14,"size":896,"surveys":["sdss","legacy"]},
+ 690:{"fov":3.2,"size":896,"surveys":["nsns-ohs"]},
+ 692:{"fov":0.58,"size":896,"surveys":["nsns-ohs"]},
+ 698:{"fov":0.14,"size":896,"surveys":["dss-color"]},
+ 730:{"fov":0.072,"size":896,"surveys":["legacy"],"limited":true},
+ 739:{"fov":0.37,"size":896,"surveys":["nsns-ha"]},
+ 752:{"fov":0.065,"size":896,"surveys":[]},
+ 753:{"fov":0.39,"size":896,"surveys":["nsns-ohs"]},
+ 761:{"fov":0.44,"size":896,"surveys":["nsns-ha","nsns-ohs"]},
+ 786:{"fov":0.15,"size":896,"surveys":["sdss","dss-color"]},
+ 824:{"fov":0.53,"size":896,"surveys":[]},
+ 826:{"fov":0.044,"size":896,"surveys":["decaps","sky"]},
+ 944:{"fov":0.102,"size":896,"surveys":["sky"]},
+ 990:{"fov":0.032,"size":896,"surveys":["release","sky"],"release":{"label":"Hubble WFPC2 · [O III] / Hα / [N II]","credit":"NASA/ESA and The Hubble Heritage Team (STScI/AURA) · CC BY 4.0","source":"https://esahubble.org/images/opo0214a/","url":"https://cdn.esahubble.org/archives/images/screen/opo0214a.jpg","field":"2.37′ × 1.55′"}},
+ 1082:{"fov":0.3,"size":896,"surveys":["nsns-ohs"]},
+ 1144:{"fov":0.2,"size":896,"surveys":["vphas-color","shs"]},
+ 2445:{"fov":0.92,"size":896,"surveys":["nsns-ha"],"limited":true},
+ 2522:{"fov":0.52,"size":896,"surveys":["nsns-ohs"]},
+ 4113:{"fov":0.018,"size":896,"surveys":[]},
+ 4120:{"fov":0.025,"size":896,"surveys":[]}
+};
+const pnOverviewSurveys={
+ shs:{id:'CDS/P/SHS',credit:'SuperCOSMOS Hα Survey / CDS',ext:'png'},
+ 'vphas-ha':{id:'CDS/P/VPHAS/DR4/Halpha',credit:'VPHAS+ collaboration / ESO Science Archive / CDS · CC BY 4.0',source:'https://doi.org/10.18727/archive/65',ext:'png'},
+ 'vphas-color':{id:'CDS/P/VPHAS/DR4/color',credit:'VPHAS+ collaboration / ESO Science Archive / CDS · CC BY 4.0',source:'https://doi.org/10.18727/archive/65',ext:'png'},
+ 'hst-ha':{id:'CDS/P/HST/Halpha',credit:'NASA / ESA / HST / CDS · F656N/F657N',ext:'png'},
+ 'nsns-ohs':{id:'simg.de/P/NSNS/DR0_2/ohs8',credit:'Stefan Ziegenbalg / NSNS · CC BY-NC-SA 4.0',ext:'png',source:'https://www.simg.de/nebulae3/dr0_2/'},
+ 'nsns-o':{id:'simg.de/P/NSNS/DR0_2/oiii8',credit:'Stefan Ziegenbalg / NSNS · CC BY-NC-SA 4.0',ext:'png',source:'https://www.simg.de/nebulae3/dr0_2/'},
+ 'nsns-ha':{id:'simg.de/P/NSNS/DR0_2/halpha8',credit:'Stefan Ziegenbalg / NSNS · CC BY-NC-SA 4.0',ext:'png',source:'https://www.simg.de/nebulae3/dr0_2/'},
+
+ finkbeiner:{id:'CDS/P/Finkbeiner',credit:'D. P. Finkbeiner / CDS',ext:'png'},
+ decaps:{id:'CDS/P/DECaPS/DR2/color',credit:'DECaPS / NOIRLab / CDS',ext:'jpg'},
+ sky:{id:'CDS/P/Skymapper/DR4/color',credit:'SkyMapper / ANU / CDS',ext:'jpg'}
+};
+function pnOverviewProfile(p){return pnOverviewProfiles[p.hashId];}
+function pnOverviewView(p){
+ const profile=pnOverviewProfile(p),catalog=hashById.get(p.hashMatchedAs)||p;
+ const diameter=Math.max(0,Number(catalog.major)||0,Number(catalog.minor)||0,2*(Number(catalog.theta)||0));
+ return {
+  ra:profile?.ra??catalog.ra,dec:profile?.dec??catalog.dec,
+  fov:profile?.fov??(diameter?Math.max(.012,diameter*2.6/3600):.08),
+  size:profile?.size??640,processing:profile?.processing
+ };
+}
+function pnOverviewSurveyCandidate(view,key,server=DSS_SERVICE){
+ const {ra,dec,fov,size,processing}=view;
+ if(!Number.isFinite(ra)||!Number.isFinite(dec))return null;
+ if(key==='legacy'||key==='sdss'){
+  if(key==='legacy'&&(dec < -34.7||dec>85||fov>1.45))return null;
+  if(key==='sdss'&&(dec < -12||dec>75||fov>.65))return null;
+  const legacy=key==='legacy',north=dec>=32.375;
+  const scale=Math.max(legacy ? .262 : .396,3600*fov/size).toFixed(4);
+  const q=new URLSearchParams({ra:ra.toFixed(7),dec:dec.toFixed(7)});
+  if(legacy){
+   q.set('layer',north?'ls-dr9-north':'ls-dr10-south');q.set('pixscale',scale);q.set('size',String(size));
+  }else{q.set('scale',scale);q.set('width',String(size));q.set('height',String(size));}
+  const endpoint=legacy?LEGACY_CUTOUT:SDSS_CUTOUT;
+  const label=legacy?(north?'Legacy Surveys DR9 North':'Legacy Surveys DR10 South'):'SDSS DR18';
+  const actualField=2*Math.atan(size*Number(scale)*Math.PI/(3600*360))*180/Math.PI;
+  return {key,label,url:endpoint+'?'+q,credit:legacy?'DESI Legacy Imaging Surveys / NOIRLab':'Sloan Digital Sky Survey',
+   source:legacy?'https://www.legacysurvey.org/viewer':'https://skyserver.sdss.org/',fov:actualField,inspect:true};
+ }
+ const item=pnOverviewSurveys[key]||photoSurveyDefs[key];
+ if(!item||(key==='panstarrs'&&dec < -30))return null;
+ const q=new URLSearchParams({hips:item.id,width:String(size),height:String(size),projection:'TAN',
+  fov:fov.toFixed(6),ra:ra.toFixed(7),dec:dec.toFixed(7),coordsys:'icrs',format:item.ext});
+ for(const name of ['min_cut','max_cut','stretch']){
+  if(processing?.[key]?.[name]!==undefined)q.set(name,String(processing[key][name]));
+ }
+ const label=(item.label||PHOTO_OPTION_TEXT[key][1])+(server===DSS_MIRROR?'（予備）':'');
+ return {key,label,url:server+'?'+q,credit:item.credit,
+  source:item.source||server+'?'+q,
+  fov:Number(q.get('fov')),inspect:true};
+}
+function pnOverviewCandidates(p,mode='auto',surveyOnly=false){
+ const profile=pnOverviewProfile(p),view=pnOverviewView(p);
+ const reviewed=profile?.surveys??[];
+ const automatic=profile?reviewed:['dss-color','panstarrs','dss-red'];
+ const candidates=[];
+ if(!profile&&mode==='auto'&&!surveyOnly){
+  const preview=pnOfflineFeaturedCandidate(p);
+  if(preview)candidates.push(preview);
+  const featured=featuredImages[p.id];
+  if(featured?.url)candidates.push({...featured,key:'featured',label:'天体写真'});
+ }
+ for(const key of new Set([mode,...automatic])){
+  if(key==='auto')continue;
+  if(key==='release'){
+   candidates.push({...profile.release,key,verified:true});
+   continue;
+  }
+  const candidate=pnOverviewSurveyCandidate(view,key);
+  if(!candidate)continue;
+  const review={verified:reviewed.includes(key),limited:!!profile?.limited};
+  // Some vetted HST exposures have a physically dark background without a
+  // coverage mask. Keep the normal black-pixel threshold for other cutouts.
+  if(review.verified&&key==='hst-ha')candidate.darkBackground=true;
+  candidates.push({...candidate,...review});
+  if(key==='dss-color'||key==='dss-red'){
+   candidates.push({...pnOverviewSurveyCandidate(view,key,DSS_MIRROR),...review});
+  }
+ }
+ return candidates;
+}
+function pnOverviewStatus(p){
+ return pnOverviewProfile(p)?.surveys.length===0?'not-detected':'';
+}
+function pnOverviewUnavailable(status){
+ if(status==='offline')return lang==='ja'?'オフラインです。接続が戻ると画像を再取得します。':'Offline. The image will retry after reconnection.';
+ if(status==='not-detected')return lang==='ja'?'比較画像では星雲全体の形態を識別できませんでした。':'The full nebula could not be identified in the compared images.';
+ if(status==='invalid')return lang==='ja'?'取得した画像は空白または観測範囲の欠損があります。':'The retrieved images are blank or have missing coverage.';
+ return lang==='ja'?'画像を取得できませんでした。':'Could not retrieve the image.';
+}
+function pnOverviewCaption(candidate){
+ const credit=formatPhotoAttribution(candidate.credit,candidate);
+ const field=Number(candidate.fov);
+ const view=candidate.field||(field>0?(field>=1?field.toFixed(2)+'°':field>=1/60?(field*60).toFixed(2)+'′':(field*3600).toFixed(1)+'″'):
+  (lang==='ja'?'取得視野未公表':'Field of view unavailable'));
+ const review=!candidate.verified?(lang==='ja'?' · 星雲の写りは未確認':' · Nebula visibility unverified'):
+  (candidate.limited?(lang==='ja'?' · 淡い外縁・細部の判別に制約あり':' · Limits on faint structures or detail'):'');
+ return credit+' · '+view+review;
+}
+function pnOverviewPixelsValid(image,candidate){
+ if(!candidate.inspect)return image.naturalWidth>=64&&image.naturalHeight>=64;
+ if(image.naturalWidth<256||image.naturalHeight<256)return false;
+ try{
+  const size=96, canvas=document.createElement('canvas');canvas.width=canvas.height=size;
+  const ctx=canvas.getContext('2d',{willReadFrequently:true});ctx.drawImage(image,0,0,size,size);
+  const pixels=ctx.getImageData(0,0,size,size).data;
+  let alpha=0,flat=0,centerFlat=0,min=255,max=0;
+  for(let y=0;y<size;y++)for(let x=0;x<size;x++){
+   const i=(y*size+x)*4,r=pixels[i],g=pixels[i+1],b=pixels[i+2],a=pixels[i+3];
+   if(a<240)alpha++;
+   const intensity=(r+g+b)/3;min=Math.min(min,intensity);max=Math.max(max,intensity);
+   if((r===0&&g===0&&b===0)||(r===255&&g===255&&b===255)){
+    flat++;
+    if(x>=24&&x<72&&y>=24&&y<72)centerFlat++;
+   }
+  }
+  const maxFlat=candidate.darkBackground ? .94 : .45;
+  return alpha<size*size*.02&&flat<size*size*maxFlat&&centerFlat<48*48*.70&&max-min>=3;
+ }catch(e){return false;}
+}
 // Reuse decoded image pixels, not just URLs: a provider with Cache-Control: no-store
 // may retransmit the same file if the list and detail view assign its URL twice.
 // Keep this small: the whole ranking may have thousands of images.
@@ -2722,10 +2899,10 @@ function notifyPNSharedPhoto(id,event){
 function storePNSharedPhoto(p,candidate,url,loadedImage=null){
  if(loadedImage)pnRememberDecodedPhoto(p.id,url,loadedImage);
  const result={candidate,url};pnSharedPhotos.set(String(p.id),result);
- // If a previous thumbnail attempt failed, a later successful detail image rescues that row too.
+ // Keep the automatic thumbnail in sync when the inspector recovers through another source.
  const rowJob=rankPhotoJobs.find(j=>String(j.p.id)===String(p.id)&&!j.cancelled&&j.thumb.isConnected);
- if(rowJob&&(rowJob.thumb.classList.contains('failed')||!rowJob.done)){
-  rowJob.done=false;showRankingPhoto(rowJob,result);
+ if(rowJob&&(!rowJob.done||rowJob.img.src!==url||rowJob.thumb.classList.contains('failed'))){
+  rowJob.done=false;showRankingPhoto(rowJob,result,loadedImage);
  }
  notifyPNSharedPhoto(p.id,{type:'success',result});
 }
@@ -2766,7 +2943,7 @@ window.addEventListener('online',()=>{
   reconnectFailedPhotoID=null;
   updatePhoto(currentPN,showSurvey);
 });
-function updatePhoto(p,forceSurvey=false,skipShared=false,preferListThumbnail=false){
+function updatePhoto(p,forceSurvey=false,skipShared=false){
   clearDetailOfflineListener();
   reconnectFailedPhotoID=null;
  if(!p)return;
@@ -2775,16 +2952,15 @@ function updatePhoto(p,forceSurvey=false,skipShared=false,preferListThumbnail=fa
  clearDetailPhotoWait();
  currentPN=p;showSurvey=forceSurvey;
  const mode=$('photoSurvey').value||'auto';
- const listThumbPreferred=preferListThumbnail&&projectionMode==='list'&&!forceSurvey;
  const displayFailureKey=String(p.id)+'|'+mode+'|'+(forceSurvey?'survey':'default');
  const excludedDisplayURLs=pnDetailDisplayFailures.get(displayFailureKey);
- const attempts=photoCandidates(p,mode,forceSurvey).filter(x=>!excludedDisplayURLs?.has(x.url));
+ const attempts=pnOverviewCandidates(p,mode,forceSurvey).filter(x=>!excludedDisplayURLs?.has(x.url));
  const seq=++photoSeq;
  cancelPhotoLoads();
  detailPhotoLoadingID=null;
  if(priorDetailID)notifyPNSharedPhoto(priorDetailID,{type:'cancel'});
- const img=$('photoImage'),msg=$('photoMessage');img.onerror=null;delete $('photoCredit').dataset.key;
- const curated=featuredImages[p.id];
+ const img=$('photoImage'),msg=$('photoMessage');img.onerror=null;delete $('photoCredit').dataset.key;delete $('photoCredit').dataset.result;
+ const curated=!pnOverviewProfile(p)&&featuredImages[p.id];
  $('photoSwitch').style.display=curated&&mode==='auto'?'inline-block':'none';
  $('photoSwitch').textContent=forceSurvey?tr('photoSwitchToFeature'):tr('photoSwitchToSurvey');
  $('photoTitle').textContent=primaryPNName(p)+(primaryPNName(p)==='PN G'+p.id?'':(lang==='ja'?'（PN G'+p.id+'）':' (PN G'+p.id+')'));
@@ -2793,19 +2969,7 @@ function updatePhoto(p,forceSurvey=false,skipShared=false,preferListThumbnail=fa
  msg.style.display='block';msg.textContent=lang==='ja'?'観測画像を検索しています…':'Loading sky-survey imagery…';
  $('photoCredit').textContent=lang==='ja'?'全天サーベイから自動取得中…':'Fetching all-sky survey images…';
  $('photoSource').style.display='none';
- const cacheKey=PHOTO_CACHE+p.id+'_'+mode+(forceSurvey?'_survey':'');
- // Never let a stale remote URL displace a bundled/offline image.
- // Persist only remote successes: large data URIs belong in the dedicated image cache.
- try{
-  const cached=localStorage.getItem(cacheKey);
-  if(cached?.startsWith('data:'))localStorage.removeItem(cacheKey);
-  if(cached&&!cached.startsWith('data:')){
-   const n=attempts.findIndex(x=>x.url===cached);
-   const localFirst=attempts[0]&&['embeddedFeatured','offlineFeatured'].includes(attempts[0].key);
-   if(n>0&&!localFirst)attempts.unshift(attempts.splice(n,1)[0]);
-  }
- }catch(e){}
- let launched=0,inflight=0,done=false,pollTimer=null,offlineInterrupted=false;
+ let launched=0,inflight=0,done=false,pollTimer=null,offlineInterrupted=false,invalidImage=false;
  function stopPolling(){if(pollTimer){clearInterval(pollTimer);pollTimer=null}}
  function failAll(){
   if(done||seq!==photoSeq)return;
@@ -2826,10 +2990,13 @@ function updatePhoto(p,forceSurvey=false,skipShared=false,preferListThumbnail=fa
   if(offlineInterrupted||navigator.onLine===false)reconnectFailedPhotoID=String(p.id);
   if(detailPhotoLoadingID===String(p.id))detailPhotoLoadingID=null;
   notifyPNSharedPhoto(p.id,{type:'failure'});
-  $('photoCredit').textContent=(offlineInterrupted||navigator.onLine===false)?(lang==='ja'?'オフライン':'Offline'):(lang==='ja'?'配信元に接続できませんでした':'Image services unavailable');
+  const status=mode==='auto'&&pnOverviewStatus(p)?pnOverviewStatus(p):(invalidImage?'invalid':'failed');
+  const disconnected=offlineInterrupted||navigator.onLine===false;
+  $('photoCredit').dataset.result=disconnected?'offline':status;
+  $('photoCredit').textContent=disconnected?(lang==='ja'?'オフライン':'Offline'):pnOverviewUnavailable(status);
   $('photoSource').style.display='none';
   msg.style.display='block';
-  msg.textContent=(offlineInterrupted||navigator.onLine===false)?(lang==='ja'?'オフラインです．接続が戻ると画像を再取得します．':'Offline. The image will retry after reconnection.'):(lang==='ja'?'画像サービスに接続できませんでした．「再取得」をお試しください．':'Image services unavailable. Please try Reload.');
+  msg.textContent=pnOverviewUnavailable(disconnected?'offline':status);
  }
  function finish(candidate,url,fromShared=false,loadedImage=null){
   if(done||seq!==photoSeq)return;
@@ -2857,24 +3024,25 @@ function updatePhoto(p,forceSurvey=false,skipShared=false,preferListThumbnail=fa
    let failed=pnDetailDisplayFailures.get(displayFailureKey);
    if(!failed){failed=new Set();pnDetailDisplayFailures.set(displayFailureKey,failed);}
    failed.add(url);
-   try{if(localStorage.getItem(cacheKey)===url)localStorage.removeItem(cacheKey);}catch(e){}
    updatePhoto(p,forceSurvey);
   };
   if(!reused){img.src=url;img.style.display='block';}
   img.alt=lang==='ja'?'PN G'+p.id+'：'+localizedSurveyLabel(candidate)+'の実観測画像':'Observed image of PN G'+p.id+' ('+localizedSurveyLabel(candidate)+')';
   msg.style.display='none';
   $('photoCredit').dataset.key=candidate.key;$('photoCredit').dataset.label=candidate.label;$('photoCredit').dataset.credit=candidate.credit;
-  $('photoCredit').textContent=formatPhotoAttribution(candidate.credit,candidate);
+  $('photoCredit').dataset.fov=candidate.fov||'';$('photoCredit').dataset.field=candidate.field||'';
+  $('photoCredit').dataset.verified=String(!!candidate.verified);$('photoCredit').dataset.limited=String(!!candidate.limited);
+  $('photoCredit').textContent=pnOverviewCaption(candidate);
   $('photoSource').href=candidate.source||url;
   $('photoSource').style.display='inline-block';
   $('photoSource').textContent=lang==='ja'?'画像の提供元':'Image source';
-  if(!String(url).startsWith('data:')){try{localStorage.setItem(cacheKey,url)}catch(e){}}
   if(!fromShared&&mode==='auto'&&!forceSurvey)storePNSharedPhoto(p,candidate,url,loadedImage);
  }
  function launchOne(){
   if(done||seq!==photoSeq||inflight>=PHOTO_CONCURRENCY||launched>=attempts.length)return;
   const candidate=attempts[launched++];inflight++;
-  const image=new Image();const state={image,timer:null};activePhotoLoads.push(state);
+  const image=new Image();if(candidate.inspect)image.crossOrigin='anonymous';
+  const state={image,timer:null};activePhotoLoads.push(state);
   let finished=false;
   function bad(){
    if(finished)return;finished=true;
@@ -2887,15 +3055,17 @@ function updatePhoto(p,forceSurvey=false,skipShared=false,preferListThumbnail=fa
    if(activeIndex!==-1)activePhotoLoads.splice(activeIndex,1);
    inflight--;
    if(!done&&seq===photoSeq)pnImageAttempt(candidate,false);
-   // A previously successful URL may expire or become unavailable. Do not
-   // prioritize the same failed URL again on the next visit.
-   try{if(localStorage.getItem(cacheKey)===candidate.url)localStorage.removeItem(cacheKey);}catch(e){}
    if(done||seq!==photoSeq)return;
    if(launched<attempts.length)launchOne();
    else if(inflight===0)failAll();
   }
   state.timer=setTimeout(bad,PHOTO_TIMEOUT);
-  image.onload=()=>{if(finished)return;finished=true;if(state.timer)clearTimeout(state.timer);state.timer=null;inflight--;pnImageAttempt(candidate,true);finish(candidate,image.src,false,image)};
+  image.onload=()=>{
+   if(finished||seq!==photoSeq)return;
+   if(!pnOverviewPixelsValid(image,candidate)){invalidImage=true;bad();return;}
+   finished=true;clearTimeout(state.timer);state.timer=null;inflight--;
+   pnImageAttempt(candidate,true);finish(candidate,image.src,false,image);
+  };
   image.onerror=bad;
   image.src=candidate.url;
  }
@@ -2917,13 +3087,13 @@ function updatePhoto(p,forceSurvey=false,skipShared=false,preferListThumbnail=fa
    else if(launched>=attempts.length && inflight===0)failAll();
   },PHOTO_STAGGER);
  }
- // Show a previously saved famous-PN preview immediately, even while offline.
- if(!skipShared&&(mode==='auto'||listThumbPreferred)&&!forceSurvey){
-  const savedPreview=pnOfflineFeaturedCandidate(p);
-  if(savedPreview&&!excludedDisplayURLs?.has(savedPreview.url)){finish(savedPreview,savedPreview.url,true);return;}
+ // The existing offline package remains available for disconnected use.
+ if(mode==='auto'&&!forceSurvey&&navigator.onLine===false){
+  const preview=pnOfflineFeaturedCandidate(p);
+  if(preview){finish(preview,preview.url,true);return;}
  }
- // In automatic mode, reuse a thumbnail already retrieved by the list.
- if(!skipShared&&(mode==='auto'||listThumbPreferred)&&!forceSurvey){
+ // A shared thumbnail must use the same automatic selection as the inspector.
+ if(!skipShared&&mode==='auto'&&!forceSurvey){
   const shared=pnSharedPhotos.get(String(p.id));
   if(shared&&!excludedDisplayURLs?.has(shared.url)){finish(shared.candidate,shared.url,true);return}
   // A list job is already fetching this object: share its result instead of duplicating requests.
@@ -2957,8 +3127,6 @@ $('photoSurvey').addEventListener('change',()=>{
 });
 $('photoRetry').addEventListener('click',()=>{
  if(!currentPN)return;
- const mode=$('photoSurvey').value||'auto';
- try{localStorage.removeItem(PHOTO_CACHE+currentPN.id+'_'+mode+(showSurvey?'_survey':''))}catch(e){}
  // Explicit reload requests a fresh transfer. Normal selection continues to
  // reuse decoded list pixels without making another network request.
  updatePhoto(currentPN,showSurvey,true);
@@ -2970,7 +3138,7 @@ function schedule(){if(needsDraw)return;needsDraw=true;requestAnimationFrame(()=
 function line(a,b,color,lw=1,dash=[]){ctx.strokeStyle=color;ctx.lineWidth=lw;ctx.setLineDash(dash);ctx.beginPath();ctx.moveTo(a.sx,a.sy);ctx.lineTo(b.sx,b.sy);ctx.stroke();ctx.setLineDash([])}
 function ring(radius,t){ctx.strokeStyle='rgba(122,150,179,.22)';ctx.lineWidth=1;ctx.beginPath();for(let i=0;i<=180;i++){let v=i/180*Math.PI*2,q=t({x:radius*Math.cos(v),y:radius*Math.sin(v),z:0});if(i===0)ctx.moveTo(q.sx,q.sy);else ctx.lineTo(q.sx,q.sy)}ctx.stroke()}
 function label(text,p,color,dx=6,dy=-6){ctx.fillStyle=color;ctx.font='12px system-ui, sans-serif';ctx.fillText(text,p.sx+dx,p.sy+dy)}
-function showPN(p,preferListThumbnail=false){hideFovTooltip();if(typeof isMobileLayout==='function'&&isMobileLayout())setPNMobilePanel('info');if(!currentPN||currentPN.id!==p.id)updatePhoto(p,false,false,preferListThumbnail);renderPNInfo(p)}
+function showPN(p){hideFovTooltip();if(typeof isMobileLayout==='function'&&isMobileLayout())setPNMobilePanel('info');if(!currentPN||currentPN.id!==p.id)updatePhoto(p);renderPNInfo(p)}
 // IAU constellation boundaries from the Roman (1987) tabulation (B1875).
 // Entries: lower RA hour, upper RA hour, lower declination, IAU code.
 const PNMAP_IAU_ROMAN87='0 24 88 UMi;8 14.5 86.5 UMi;21 23 86.1667 UMi;18 21 86 UMi;0 8 85 Cep;9.1667 10.6667 82 Cam;0 5 80 Cep;10.6667 14.5 80 Cam;17.5 18 80 UMi;20.1667 21 80 Dra;0 3.5083 77 Cep;11.5 13.5833 77 Cam;16.5333 17.5 75 UMi;20.1667 20.6667 75 Cep;7.9667 9.1667 73.5 Cam;9.1667 11.3333 73.5 Dra;13 16.5333 70 UMi;3.1 3.4167 68 Cas;20.4167 20.6667 67 Dra;11.3333 12 66.5 Dra;0 0.3333 66 Cep;14 15.6667 66 UMi;23.5833 24 66 Cep;12 13.5 64 Dra;13.5 14.4167 63 Dra;23.1667 23.5833 63 Cep;6.1 7 62 Cam;20 20.4167 61.5 Dra;20.5367 20.6 60.9167 Cep;7 7.9667 60 Cam;7.9667 8.4167 60 UMa;19.7667 20 59.5 Dra;20 20.5367 59.5 Cep;22.8667 23.1667 59.0833 Cep;0 2.4333 58.5 Cas;19.4167 19.7667 58 Dra;1.7 1.9083 57.5 Cas;2.4333 3.1 57 Cas;3.1 3.1667 57 Cam;22.3167 22.8667 56.25 Cep;5 6.1 56 Cam;14.0333 14.4167 55.5 UMa;14.4167 19.4167 55.5 Dra;3.1667 3.3333 55 Cam;22.1333 22.3167 55 Cep;20.6 21.9667 54.8333 Cep;0 1.7 54 Cas;6.1 6.5 54 Lyn;12.0833 13.5 53 UMa;15.25 15.75 53 Dra;21.9667 22.1333 52.75 Cep;3.3333 5 52.5 Cam;22.8667 23.3333 52.5 Cas;15.75 17 51.5 Dra;2.0417 2.5167 50.5 Per;17 18.2333 50.5 Dra;0 1.3667 50 Cas;1.3667 1.6667 50 Per;6.5 6.8 50 Lyn;23.3333 24 50 Cas;13.5 14.0333 48.5 UMa;0 1.1167 48 Cas;23.5833 24 48 Cas;18.175 18.2333 47.5 Her;18.2333 19.0833 47.5 Dra;19.0833 19.1667 47.5 Cyg;1.6667 2.0417 47 Per;8.4167 9.1667 47 UMa;0.1667 0.8667 46 Cas;12 12.0833 45 UMa;6.8 7.3667 44.5 Lyn;21.9083 21.9667 44 Cyg;21.875 21.9083 43.75 Cyg;19.1667 19.4 43.5 Cyg;9.1667 10.1667 42 UMa;10.1667 10.7833 40 UMa;15.4333 15.75 40 Boo;15.75 16.3333 40 Her;9.25 9.5833 39.75 Lyn;0 2.5167 36.75 And;2.5167 2.5667 36.75 Per;19.3583 19.4 36.5 Lyr;4.5 4.6917 36 Per;21.7333 21.875 36 Cyg;21.875 22 36 Lac;6.5333 7.3667 35.5 Aur;7.3667 7.75 35.5 Lyn;0 2 35 And;22 22.8167 35 Lac;22.8167 22.8667 34.5 Lac;22.8667 23.5 34.5 And;2.5667 2.7167 34 Per;10.7833 11 34 UMa;12 12.3333 34 CVn;7.75 9.25 33.5 Lyn;9.25 9.8833 33.5 LMi;0.7167 1.4083 33 And;15.1833 15.4333 33 Boo;23.5 23.75 32.0833 And;12.3333 13.25 32 CVn;23.75 24 31.3333 And;13.9583 14.0333 30.75 CVn;2.4167 2.7167 30.6667 Tri;2.7167 4.5 30.6667 Per;4.5 4.75 30 Aur;18.175 19.3583 30 Lyr;11 12 29 UMa;19.6667 20.9167 29 Cyg;4.75 5.8833 28.5 Aur;9.8833 10.5 28.5 LMi;13.25 13.9583 28.5 CVn;0 0.0667 28 And;1.4083 1.6667 28 Tri;5.8833 6.5333 28 Aur;7.8833 8 28 Gem;20.9167 21.7333 28 Cyg;19.2583 19.6667 27.5 Cyg;1.9167 2.4167 27.25 Tri;16.1667 16.3333 27 CrB;15.0833 15.1833 26 Boo;15.1833 16.1667 26 CrB;18.3667 18.8667 26 Lyr;10.75 11 25.5 LMi;18.8667 19.2583 25.5 Lyr;1.6667 1.9167 25 Tri;0.7167 0.85 23.75 Psc;10.5 10.75 23.5 LMi;21.25 21.4167 23.5 Vul;5.7 5.8833 22.8333 Tau;0.0667 0.1417 22 And;15.9167 16.0333 22 Ser;5.8833 6.2167 21.5 Gem;19.8333 20.25 21.25 Vul;18.8667 19.25 21.0833 Vul;0.1417 0.85 21 And;20.25 20.5667 20.5 Vul;7.8083 7.8833 20 Gem;20.5667 21.25 19.5 Vul;19.25 19.8333 19.1667 Vul;3.2833 3.3667 19 Ari;18.8667 19 18.5 Sge;5.7 5.7667 18 Ori;6.2167 6.3083 17.5 Gem;19 19.8333 16.1667 Sge;4.9667 5.3333 16 Tau;15.9167 16.0833 16 Her;19.8333 20.25 15.75 Sge;4.6167 4.9667 15.5 Tau;5.3333 5.6 15.5 Tau;12.8333 13.5 15 Com;17.25 18.25 14.3333 Her;11.8667 12.8333 14 Com;7.5 7.8083 13.5 Gem;16.75 17.25 12.8333 Her;0 0.1417 12.5 Peg;5.6 5.7667 12.5 Tau;7 7.5 12.5 Gem;21.1167 21.3333 12.5 Peg;6.3083 6.9333 12 Gem;18.25 18.8667 12 Her;20.875 21.05 11.8333 Del;21.05 21.1167 11.8333 Peg;11.5167 11.8667 11 Leo;6.2417 6.3083 10 Ori;6.9333 7 10 Gem;7.8083 7.925 10 Cnc;23.8333 24 10 Peg;1.6667 3.2833 9.9167 Ari;20.1417 20.3 8.5 Del;13.5 15.0833 8 Boo;22.75 23.8333 7.5 Peg;7.925 9.25 7 Cnc;9.25 10.75 7 Leo;18.25 18.6622 6.25 Oph;18.6622 18.8667 6.25 Aql;20.8333 20.875 6 Del;7 7.0167 5.5 CMi;18.25 18.425 4.5 Ser;16.0833 16.75 4 Her;18.25 18.425 3 Oph;21.4667 21.6667 2.75 Peg;0 2 2 Psc;18.5833 18.8667 2 Ser;20.3 20.8333 2 Del;20.8333 21.3333 2 Equ;21.3333 21.4667 2 Peg;22 22.75 2 Peg;21.6667 22 1.75 Peg;7.0167 7.2 1.5 CMi;3.5833 4.6167 0 Tau;4.6167 4.6667 0 Ori;7.2 8.0833 0 CMi;14.6667 15.0833 0 Vir;17.8333 18.25 0 Oph;2.65 3.2833 -1.75 Cet;3.2833 3.5833 -1.75 Tau;15.0833 16.2667 -3.25 Ser;4.6667 5.0833 -4 Ori;5.8333 6.2417 -4 Ori;17.8333 17.9667 -4 Ser;18.25 18.5833 -4 Ser;18.5833 18.8667 -4 Aql;22.75 23.8333 -4 Psc;10.75 11.5167 -6 Leo;11.5167 11.8333 -6 Vir;0 0.3333 -7 Psc;23.8333 24 -7 Psc;14.25 14.6667 -8 Vir;15.9167 16.2667 -8 Oph;20 20.5333 -9 Aql;21.3333 21.8667 -9 Aqr;17.1667 17.9667 -10 Oph;5.8333 8.0833 -11 Mon;4.9167 5.0833 -11 Eri;5.0833 5.8333 -11 Ori;8.0833 8.3667 -11 Hya;9.5833 10.75 -11 Sex;11.8333 12.8333 -11 Vir;17.5833 17.6667 -11.6667 Oph;18.8667 20 -12.0333 Aql;4.8333 4.9167 -14.5 Eri;20.5333 21.3333 -15 Aqr;17.1667 18.25 -16 Ser;18.25 18.8667 -16 Sct;8.3667 8.5833 -17 Hya;16.2667 16.375 -18.25 Oph;8.5833 9.0833 -19 Hya;10.75 10.8333 -19 Crt;16.2667 16.375 -19.25 Sco;15.6667 15.9167 -20 Lib;12.5833 12.8333 -22 Crv;12.8333 14.25 -22 Vir;9.0833 9.75 -24 Hya;1.6667 2.65 -24.3833 Cet;2.65 3.75 -24.3833 Eri;10.8333 11.8333 -24.5 Crt;11.8333 12.5833 -24.5 Crv;14.25 14.9167 -24.5 Lib;16.2667 16.75 -24.5833 Oph;0 1.6667 -25.5 Cet;21.3333 21.8667 -25.5 Cap;21.8667 23.8333 -25.5 Aqr;23.8333 24 -25.5 Cet;9.75 10.25 -26.5 Hya;4.7 4.8333 -27.25 Eri;4.8333 6.1167 -27.25 Lep;20 21.3333 -28 Cap;10.25 10.5833 -29.1667 Hya;12.5833 14.9167 -29.5 Hya;14.9167 15.6667 -29.5 Lib;15.6667 16 -29.5 Sco;4.5833 4.7 -30 Eri;16.75 17.6 -30 Oph;17.6 17.8333 -30 Sgr;10.5833 10.8333 -31.1667 Hya;6.1167 7.3667 -33 CMa;12.25 12.5833 -33 Hya;10.8333 12.25 -35 Hya;3.5 3.75 -36 For;8.3667 9.3667 -36.75 Pyx;4.2667 4.5833 -37 Eri;17.8333 19.1667 -37 Sgr;21.3333 23 -37 PsA;23 23.3333 -37 Scl;3 3.5 -39.5833 For;9.3667 11 -39.75 Ant;0 1.6667 -40 Scl;1.6667 3 -40 For;3.8667 4.2667 -40 Eri;23.3333 24 -40 Scl;14.1667 14.9167 -42 Cen;15.6667 16 -42 Lup;16 16.4208 -42 Sco;4.8333 5 -43 Cae;5 6.5833 -43 Col;8 8.3667 -43 Pup;3.4167 3.8667 -44 Eri;16.4208 17.8333 -45.5 Sco;17.8333 19.1667 -45.5 CrA;19.1667 20.3333 -45.5 Sgr;20.3333 21.3333 -45.5 Mic;3 3.4167 -46 Eri;4.5 4.8333 -46.5 Cae;15.3333 15.6667 -48 Lup;0 2.3333 -48.1667 Phe;2.6667 3 -49 Eri;4.0833 4.2667 -49 Hor;4.2667 4.5 -49 Cae;21.3333 22 -50 Gru;6 8 -50.75 Pup;8 8.1667 -50.75 Vel;2.4167 2.6667 -51 Eri;3.8333 4.0833 -51 Hor;0 1.8333 -51.5 Phe;6 6.1667 -52.5 Car;8.1667 8.45 -53 Vel;3.5 3.8333 -53.1667 Hor;3.8333 4 -53.1667 Dor;0 1.5833 -53.5 Phe;2.1667 2.4167 -54 Eri;4.5 5 -54 Pic;15.05 15.3333 -54 Lup;8.45 8.8333 -54.5 Vel;6.1667 6.5 -55 Car;11.8333 12.8333 -55 Cen;14.1667 15.05 -55 Lup;15.05 15.3333 -55 Nor;4 4.3333 -56.5 Dor;8.8333 11 -56.5 Vel;11 11.25 -56.5 Cen;17.5 18 -57 Ara;18 20.3333 -57 Tel;22 23.3333 -57 Gru;3.2 3.5 -57.5 Hor;5 5.5 -57.5 Pic;6.5 6.8333 -58 Car;0 1.3333 -58.5 Phe;1.3333 2.1667 -58.5 Eri;23.3333 24 -58.5 Phe;4.3333 4.5833 -59 Dor;15.3333 16.4208 -60 Nor;20.3333 21.3333 -60 Ind;5.5 6 -61 Pic;15.1667 15.3333 -61 Cir;16.4208 16.5833 -61 Ara;14.9167 15.1667 -63.5833 Cir;16.5833 16.75 -63.5833 Ara;6 6.8333 -64 Pic;6.8333 9.0333 -64 Car;11.25 11.8333 -64 Cen;11.8333 12.8333 -64 Cru;12.8333 14.5333 -64 Cen;13.5 13.6667 -65 Cir;16.75 16.8333 -65 Ara;2.1667 3.2 -67.5 Hor;3.2 4.5833 -67.5 Ret;14.75 14.9167 -67.5 Cir;16.8333 17.5 -67.5 Ara;17.5 18 -67.5 Pav;22 23.3333 -67.5 Tuc;4.5833 6.5833 -70 Dor;13.6667 14.75 -70 Cir;14.75 17 -70 TrA;0 1.3333 -75 Tuc;3.5 4.5833 -75 Hyi;6.5833 9.0333 -75 Vol;9.0333 11.25 -75 Car;11.25 13.6667 -75 Mus;18 21.3333 -75 Pav;21.3333 23.3333 -75 Ind;23.3333 24 -75 Tuc;0.75 1.3333 -76 Tuc;0 3.5 -82.5 Hyi;7.6667 13.6667 -82.5 Cha;13.6667 18 -82.5 Aps;3.5 7.6667 -85 Men;0 24 -90 Oct'.split(';').map(x=>{const a=x.split(' ');return [+a[0],+a[1],+a[2],a[3]]});
@@ -4596,9 +4764,8 @@ $('mode3D').addEventListener('click',()=>{centerCurrentPNInProjection('3d');proj
  for(const [id,k] of [['hashT','T'],['hashL','L'],['hashP','P']])$(id).addEventListener('change',()=>{hashStatusOn[k]=$(id).checked;schedule()});
  for(const [id,k] of [['galHashT','T'],['galHashL','L']])$(id).addEventListener('change',()=>{galacticStatusOn[k]=$(id).checked;schedule()});for(const id of ['showConstLines','showConstBounds','showConstNames'])$(id).addEventListener('change',schedule);
 
-// Ranking thumbnails and detailed photos share photoCandidates(), its survey order,
-// independent MAST/CDS fallbacks and 23-second per-request timeout.
-// At most five active list requests, two per object; a chosen PN shares its image with the detail pane.
+// Ranking thumbnails and detailed photos share pnOverviewCandidates(), its survey order,
+// and fallbacks. The inspector can reuse the result without issuing another request.
 let rankListSignature='';
 let rankPhotoJobs=[];
 let rankPhotoActive=0;
@@ -4627,10 +4794,9 @@ function showRankingPhoto(job,record,loadedImage=null){
   job.img.replaceWith(decoded);job.img=decoded;
   pnRememberDecodedPhoto(job.p.id,record.url,decoded);
  }else if(job.img.src!==record.url)job.img.src=record.url;
- job.img.title=record.candidate.credit+' · '+record.candidate.label;
+ job.img.title=pnOverviewCaption(record.candidate);
  job.thumb.classList.remove('loading','failed','queued');job.thumb.classList.add('ready');
  const msg=job.thumb.querySelector('.ranked-photo-status');if(msg)msg.textContent='';
- try{localStorage.setItem('pnmap_rank_photo_success_v1_'+job.p.id,record.candidate.key+'|'+record.candidate.source)}catch(e){}
 }
 function markRankingFailed(job){
  if(job.done||job.cancelled)return;
@@ -4639,7 +4805,12 @@ function markRankingFailed(job){
  if(job.unsubscribe){job.unsubscribe();job.unsubscribe=null}
  job.waitingDetail=false;
  job.thumb.classList.remove('loading','queued','ready');job.thumb.classList.add('failed');
- const msg=job.thumb.querySelector('.ranked-photo-status');if(msg)msg.textContent=lang==='ja'?'取得失敗':'Unavailable';
+ const status=pnOverviewStatus(job.p)||(job.invalidImage?'invalid':'failed');
+ const msg=job.thumb.querySelector('.ranked-photo-status');
+ if(msg){
+  const text={'not-detected':['形態未確認','Shape unverified'],invalid:['画像欠損','Incomplete image'],failed:['取得失敗','Unavailable']};
+  msg.textContent=text[status][lang==='ja'?0:1];msg.title=pnOverviewUnavailable(status);
+ }
  notifyPNSharedPhoto(job.p.id,{type:'failure'});
 }
 function stopRankingPhotos(){
@@ -4673,7 +4844,7 @@ function pumpRankingPhotos(){
   job.lastStart=Date.now();job.active++;rankPhotoActive++;
   job.thumb.classList.remove('queued');job.thumb.classList.add('loading');
   const msg=job.thumb.querySelector('.ranked-photo-status');if(msg)msg.textContent=lang==='ja'?'取得中…':'Loading…';
-  const image=new Image();
+  const image=new Image();if(candidate.inspect)image.crossOrigin='anonymous';
   const req={image,timer:null,closed:false};job.requests.add(req);
   const finishRequest=(abort=false)=>{
    if(req.closed)return false;
@@ -4692,6 +4863,7 @@ function pumpRankingPhotos(){
   req.timer=setTimeout(fail,PHOTO_TIMEOUT);
   image.onerror=fail;
   image.onload=()=>{
+   if(!pnOverviewPixelsValid(image,candidate)){job.invalidImage=true;fail();return;}
    if(!finishRequest())return;
    if(!job.cancelled&&!job.done&&job.img.isConnected){
     pnImageAttempt(candidate,true);
@@ -4714,13 +4886,10 @@ function startRankingThumbnails(data,host,append=false){
  const offset=rankPhotoJobs.length;
  const added=imgs.map((img,i)=>{
   const p=data[i].p,thumb=img.closest('.ranked-thumbnail');
-  const candidates=photoCandidates(p,'auto',false);
-  try{
-   const prev=localStorage.getItem('pnmap_rank_photo_success_v1_'+p.id);
-   if(prev){const idx=candidates.findIndex(x=>x.key+'|'+x.source===prev);if(idx>0)candidates.unshift(candidates.splice(idx,1)[0]);}
-  }catch(e){}
+  const candidates=pnOverviewCandidates(p);
   const job={order:offset+i,p,img,thumb,candidates,next:0,active:0,lastStart:0,done:false,cancelled:false,waitingDetail:false,unsubscribe:null,requests:new Set()};
   thumb.classList.add('queued');thumb.classList.remove('loading','failed','ready');
+  if(!candidates.length){markRankingFailed(job);return job;}
   const shared=pnSharedPhotos.get(String(p.id));
   if(shared){showRankingPhoto(job,shared);return job;}
   if(detailPhotoLoadingID===String(p.id)&&$('photoSurvey').value==='auto'&&!showSurvey){
@@ -4742,13 +4911,12 @@ function startRankingThumbnails(data,host,append=false){
 }
 function retryRankingPhoto(pnID){
  const job=rankPhotoJobs.find(j=>String(j.p.id)===String(pnID));
- if(!job||job.cancelled)return;
+ if(!job||job.cancelled||!job.candidates.length)return;
  if(job.unsubscribe){job.unsubscribe();job.unsubscribe=null}
  pnSharedPhotos.delete(String(pnID));
  for(const key of pnDecodedPhotoLRU.keys())if(key.startsWith(String(pnID)+'|'))pnDecodedPhotoLRU.delete(key);
- try{localStorage.removeItem('pnmap_rank_photo_success_v1_'+pnID)}catch(e){}
  for(const req of [...job.requests]){if(req.closed)continue;req.closed=true;clearTimeout(req.timer);req.image.onload=null;req.image.onerror=null;req.image.src='';job.requests.delete(req);rankPhotoActive--;}
- job.done=false;job.next=0;job.active=0;job.lastStart=0;job.waitingDetail=false;
+ job.done=false;job.next=0;job.active=0;job.lastStart=0;job.waitingDetail=false;job.invalidImage=false;
  job.thumb.classList.remove('failed','loading','ready');job.thumb.classList.add('queued');
  job.img.removeAttribute('src');
  const msg=job.thumb.querySelector('.ranked-photo-status');if(msg)msg.textContent=lang==='ja'?'取得待機中':'Queued';
@@ -4782,7 +4950,7 @@ function insertRankingRows(batch,offset,prepend=false){
  const rows=prepend?allRows.slice(0,batch.length):allRows.slice(-batch.length);
  rows.forEach((row,i)=>{
   const p=batch[i].p;
-  const selectRow=()=>{$('rankSelectedFiltered').hidden=true;selected=p.id;showPN(p,true);schedule();};
+  const selectRow=()=>{$('rankSelectedFiltered').hidden=true;selected=p.id;showPN(p);schedule();};
   row.addEventListener('click',selectRow);
   row.addEventListener('pointerenter',e=>{if(e.shiftKey)selectRow()});
   row.addEventListener('pointermove',e=>{if(e.shiftKey&&(!currentPN||currentPN.id!==p.id))selectRow()});
@@ -5137,7 +5305,7 @@ canvas.addEventListener('pointerleave',()=>{mouseOverCanvas=false;if(!drag)canva
   if(e.key==='Shift'&&projectionMode==='list'){
    const row=document.querySelector('.pn-list-rows .ranked-row:hover');
    const p=row&&hashAll.find(v=>v.id===row.dataset.png);
-   if(p&&(!currentPN||currentPN.id!==p.id)){selected=p.id;showPN(p,true);schedule();}
+   if(p&&(!currentPN||currentPN.id!==p.id)){selected=p.id;showPN(p);schedule();}
   }
  });
 // If Shift is pressed while the mouse is already resting on a dot, preview it immediately.

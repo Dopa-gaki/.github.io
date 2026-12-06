@@ -425,7 +425,7 @@ body[data-pn-layout="mobile"] .photo-primary-actions{gap:8px}
 .pn-list-rows .ranked-name{font-size:14px;font-weight:750;overflow-wrap:anywhere;line-height:1.35}
 .pn-list-rows .ranked-measure{font-size:12px;color:#b9d2e9;line-height:1.45;font-variant-numeric:tabular-nums}
 .pn-list-rows .ranked-thumbnail{width:102px;height:83px;display:grid;place-items:center;overflow:hidden;border-radius:7px;background:#08182a;border:1px solid #37536b;gap:4px}
-.pn-list-rows .ranked-thumbnail img{width:100%;height:100%;display:block;object-fit:cover;background:#0b1b2f}
+.pn-list-rows .ranked-thumbnail img{width:100%;height:100%;display:block;object-fit:contain;background:#0b1b2f}
 .pn-list-rows .ranked-thumbnail .ranked-photo-status{display:none;color:#adc5d9;font-size:11px;text-align:center;line-height:1.4;padding:0 4px}
 .pn-list-rows .ranked-thumbnail.loading img,.pn-list-rows .ranked-thumbnail.failed img{display:none}
 .pn-list-rows .ranked-thumbnail.loading .ranked-photo-status,.pn-list-rows .ranked-thumbnail.failed .ranked-photo-status{display:block}
@@ -1241,6 +1241,18 @@ body[data-pn-layout="mobile"] .headline>.pnmap-share>#pnmapShareButton{
 <option value="dss-blue">DSS2 青色</option>
 <option value="iphas">IPHAS Hα（北天銀河面）</option>
 <option value="shassa">SHASSA Hα（低解像度）</option>
+<option value="shs">SHS Hα</option>
+<option value="vphas-ha">VPHAS+ DR4 Hα</option>
+<option value="vphas-color">VPHAS+ DR4 カラー</option>
+<option value="hst-ha">HST Hα</option>
+<option value="nsns-ohs">NSNS DR0.2 [O III] / Hα / [S II]</option>
+<option value="nsns-o">NSNS DR0.2 [O III]</option>
+<option value="nsns-ha">NSNS DR0.2 Hα</option>
+<option value="finkbeiner">Finkbeiner Hα 合成</option>
+<option value="decaps">DECaPS DR2 カラー</option>
+<option value="sky">SkyMapper DR4 カラー</option>
+<option value="legacy">Legacy Surveys</option>
+<option value="sdss">SDSS カラー</option>
 </select><button id="photoRetry" type="button">再取得</button></div>
 <details class="pn-photo-offline-tools"><summary data-i18n="offlinePhotoTools">オフライン写真</summary>
 <div class="pn-offline-actions"><button id="pnOfflineDownload" type="button" data-i18n="offlinePhotoSave">写真を内蔵したHTMLを保存</button>
@@ -1453,7 +1465,7 @@ body[data-pn-layout="mobile"] .headline>.pnmap-share>#pnmapShareButton{
 </div></div></section>
 <script id="embedded" type="application/json"></script><script src="assets/pnmap-embedded-01.js" data-pnmap-data></script>
 <script id="hashEmbedded" type="application/json"></script><script src="assets/pnmap-hashEmbedded-01.js" data-pnmap-data></script><script src="assets/pnmap-hashEmbedded-02.js" data-pnmap-data></script>
-<script src="assets/pnmap-app-20261205-dso-host-only.js?v=20261206-astrobin-results1" data-pnmap-app></script><div hidden="" id="fovTooltip" role="tooltip"></div><div aria-live="off" hidden="" id="newMoonTooltip" role="tooltip"></div><script id="pnmap-share-controls">
+<script src="assets/pnmap-app-20261205-dso-host-only.js?v=20261206-pn-overviews" data-pnmap-app></script><div hidden="" id="fovTooltip" role="tooltip"></div><div aria-live="off" hidden="" id="newMoonTooltip" role="tooltip"></div><script id="pnmap-share-controls">
 (function(){
  'use strict';
  // A local file always shares the public PNmap URL, not its file:// location.
