@@ -4866,6 +4866,8 @@ function selectDSO(index,focus=false,pnIndex=null){
  schedule();
  if(focus&&typeof isMobileLayout==='function'&&isMobileLayout())$('dsoInspector').scrollIntoView({block:'start',behavior:'smooth'});
 }
+// Selected hosts with documented amateur observations of an individual PN, not merely the host.
+const dsoAmateurPNHosts=new Set(['M15','M22','M37','NGC 2818A']);
 function drawDSOSky(){
  // Render the same celestial globe, graticule, constellations, and gestures as sky mode.
  drawSky([]);
@@ -4879,7 +4881,7 @@ function drawDSOSky(){
  }
  for(const p of dsoMapPoints){
   const isSelected=p.index===dsoSelectedIndex;
-  const color='#a4c2da'; // All DSO host types share one marker color.
+  const color=dsoAmateurPNHosts.has(p.row['DSO名'])?'#ffad66':'#a4c2da';
   ctx.beginPath();ctx.arc(p.sx,p.sy,isSelected?6:4.5,0,2*Math.PI);ctx.fillStyle=color;ctx.fill();
   ctx.strokeStyle='#08192a';ctx.lineWidth=1;ctx.stroke();
   if(isSelected){ctx.beginPath();ctx.arc(p.sx,p.sy,11,0,2*Math.PI);ctx.strokeStyle='#fff0a1';ctx.lineWidth=2;ctx.stroke();}
