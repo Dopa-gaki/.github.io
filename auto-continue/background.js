@@ -88,7 +88,8 @@ async function pageAction(message,expected,handoffNonce,allowPreparedDraft=false
  // control with composer-specific semantics. Never select arbitrary editors.
  const editable=e=>visible(e)&&!e.closest('[inert], [aria-hidden="true"], [role="dialog"], [data-message-author-role]')&&!e.disabled&&!e.readOnly&&(e.tagName==='TEXTAREA'||e.isContentEditable)&&e.getAttribute('aria-disabled')!=='true';
  const unique=els=>[...new Set(els)].filter(editable).filter((e,i,a)=>!a.some(other=>other!==e&&other.contains(e)));
- const known=unique(document.querySelectorAll('#prompt-textarea, #prompt-textarea [contenteditable="true"], #prompt-textarea textarea, [data-testid="prompt-textarea"], [data-testid="prompt-textarea"] [contenteditable="true"], [data-testid="prompt-textarea"] textarea'));
+ const knownEditors=()=>unique(document.querySelectorAll('#prompt-textarea, #prompt-textarea [contenteditable="true"], #prompt-textarea textarea, [data-testid="prompt-textarea"], [data-testid="prompt-textarea"] [contenteditable="true"], [data-testid="prompt-textarea"] textarea'));
+ const known=knownEditors();
  if(known.length>1)return {status:'ambiguous-editor'};
  let editor=known[0];
  if(!editor){
@@ -125,7 +126,20 @@ async function pageAction(message,expected,handoffNonce,allowPreparedDraft=false
   return {matched:false,reason:empty()?'empty':'text-mismatch',observed:raw===null?v.length:normalized(raw).length};
  };
  const diagnostic=(stage,reason)=>({stage,reason,expected:target.length,observed:editor.isConnected?compare().observed:null});
- const matches=()=>editor.isConnected&&compare().matched;
+ const matches=()=>editor.isConnected&&editable(editor)&&compare().matched;
+ // A framework render may replace the composer node after insertion. Rebind
+ // only to a unique, explicitly identified composer with the exact same text.
+ // Never insert again, select a generic fallback, or adopt a changed draft.
+ let rebound=false;
+ function refreshEditor(){
+  if(location.origin!=='https://chatgpt.com'||location.pathname.replace(/\/$/,'')!==(new URL(expected)).pathname.replace(/\/$/,''))return false;
+  if(editor.isConnected)return matches();
+  const candidates=knownEditors();if(candidates.length!==1||!candidates[0].isConnected)return false;
+  const old=editor;editor=candidates[0];
+  if(!matches()){editor=old;return false;}
+  rebound=true;return true;
+ }
+ const reboundDiagnostic=()=>rebound?diagnostic('before-click','editor-rebound'):null;
  let ownDraft=false;
  // Existing drafts are never overwritten. Reuse only a verified same-tab
  // pre-click attempt explicitly authorized by the background lease.
@@ -140,11 +154,10 @@ async function pageAction(message,expected,handoffNonce,allowPreparedDraft=false
  let settled=false;
  for(let i=0;i<=16;i++){
   const st=pageStatus();if(st)return {...st,beforeSend:true};
-  if(!editor.isConnected)return preClick('insert-uncertain','settle','editor-replaced');
-  if(matches()){settled=true;break;}
+  if(refreshEditor()){settled=true;break;}
   if(i<16)await new Promise(r=>setTimeout(r,250));
  }
- if(!settled)return preClick(empty()?'insert-empty':'insert-uncertain','settle',compare().reason);
+ if(!settled)return preClick(editor.isConnected&&empty()?'insert-empty':'insert-uncertain','settle',editor.isConnected?compare().reason:'editor-replaced');
  // The composer may update asynchronously after the input event. Never click an
  // ambiguous, hidden, disabled, voice or stop control. Do not retry submission.
  const findSend=()=>{
@@ -157,7 +170,10 @@ async function pageAction(message,expected,handoffNonce,allowPreparedDraft=false
  let send=null,reason='send-missing';
  for(let i=0;i<=32;i++){
   const st=pageStatus();if(st)return st.status==='busy'?{status:'send-uncertain'}:{...st,beforeSend:true};
-  if(!editor.isConnected||!matches())return preClick('insert-uncertain','button-wait',editor.isConnected?'text-mismatch':'editor-replaced');
+  if(!refreshEditor()){
+   if(i<32){await new Promise(r=>setTimeout(r,250));continue;}
+   return preClick('insert-uncertain','button-wait',editor.isConnected?'text-mismatch':'editor-replaced');
+  }
   const found=findSend();
   if(found.count>1)return {status:'send-ambiguous'};
   if(found.send){send=found.send;break;}
@@ -166,10 +182,12 @@ async function pageAction(message,expected,handoffNonce,allowPreparedDraft=false
  }
  if(!send)return preClick(reason,'button-wait',reason);
  if(location.origin!=='https://chatgpt.com'||location.pathname.replace(/\/$/,'')!==(new URL(expected)).pathname.replace(/\/$/,''))return {status:'wrong-page'};
- if(!matches()||!send.isConnected||send.disabled||send.getAttribute('aria-disabled')==='true')return preClick('insert-uncertain','before-click','editor-or-button-changed');
+ const finalStatus=pageStatus();if(finalStatus)return {...finalStatus,beforeSend:true};
+ if(!refreshEditor()||findSend().send!==send||!send.isConnected||send.disabled||send.getAttribute('aria-disabled')==='true')return preClick('insert-uncertain','before-click','editor-or-button-changed');
+ const verifiedDiagnostic=reboundDiagnostic();
  send.click();
  await new Promise(r=>setTimeout(r,700));
- if(!handoffNonce){const st=pageStatus();if(st&&st.status!=='busy')return st;return {status:value().trim()?'send-uncertain':'submitted'};}
+ if(!handoffNonce){const st=pageStatus();if(st&&st.status!=='busy')return st;return {status:value().trim()?'send-uncertain':'submitted',inputDiagnostic:verifiedDiagnostic};}
  // A receipt proves only a local submission operation and composer reset.
  // No chat messages are read. If the UI cannot be confirmed, never resend.
  for(let i=0;i<20;i++){
@@ -178,7 +196,7 @@ async function pageAction(message,expected,handoffNonce,allowPreparedDraft=false
   if(reset||st?.status==='busy'){
    const path=location.pathname;const u=location.origin==='https://chatgpt.com'&&/^\/c\/[a-z0-9-]+\/?$/i.test(path)?location.origin+path.replace(/\/$/,''):null;
    if(location.origin!=='https://chatgpt.com'||(path!=='/'&&!u))return {status:'send-uncertain'};
-   return {status:'submitted',receipt:{nonce:handoffNonce,from:'home',reset:true,url:u}};
+   return {status:'submitted',receipt:{nonce:handoffNonce,from:'home',reset:true,url:u},inputDiagnostic:verifiedDiagnostic};
   }
   await new Promise(r=>setTimeout(r,250));
  }
