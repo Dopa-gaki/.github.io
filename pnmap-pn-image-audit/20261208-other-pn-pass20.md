@@ -1,0 +1,72 @@
+# Other PN pass 20 — 2026-12-08 JST
+
+67 new HASH T/L query subjects (15–14 arcsec). Latest catalogue, app and HANDOFF fetched. Candidate ID rows checked against priority 1–12, other 1–19 and small/large/recommended records. Individual exact-name web queries submitted; counts {"biblio":27,"queryOnly":31,"lead":9}. QueryOnly is not completed review. No direct image visually verified, qualifying adoption, or licensed failed retrieval. Ou 6 original photographer and AstroBin pages opened; reuse unverified. Indexed PDF excerpts treated as discovery leads only, not PDF analysis. No app/cache changes; actual AstroBin search UI, public display, regression tests not run.
+
+## Per-target results
+- 1183 | H 1-52 | 15 | biblio | https://deepskycorner.ch/catalogs.en.php?cat=PNG&const=CrA — Exact PNG and aliases
+- 1218 | SB 48 | 15 | biblio | https://www.casualcosmologist.com/astroimagenew-object-list/m7 — Listed in M7 field; no individual portrait verified
+- 2070 | PHR J1733-2647 | 15 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 2077 | PHR J1734-2644 | 15 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 2160 | PHR J1733-2407 | 15 | biblio | https://academic.oup.com/mnras/article/506/4/5223/6322834 — K2 exact-name row
+- 2169 | PHR J1835-3135 | 15 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 2285 | PHR J1841-2716 | 15 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 2291 | PHR J1755-2118 | 15 | biblio | https://www.researchgate.net/publication/45902760_A_catalog_of_mipsgal_disk_and_ring_sources — MIPSGAL exact-name row
+- 2341 | PTB 35 | 15 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 2371 | PHR J1757-1230 | 15 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 2406 | PHR J1844-1226 | 15 | biblio | https://www.academia.edu/13854559/The_H%CE%B1_surface_brightness_radius_relation_a_robust_statistical_distance_indicator_for_planetary_nebulae — Exact-name row
+- 2441 | PHR J1844-0603 | 15 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 2450 | PHR J1838-0417 | 15 | biblio | https://planetarynebulae.net/EN/tableau_spectres.php?class=3 — Spectroscopy listing; external classification differs
+- 2485 | Te 7 | 15 | lead | https://academic.oup.com/mnras/article/479/3/3759/5037956 — UWISH2 imaging table; indexed H-alpha discovery figure; no color image or reuse verified
+- 2494 | PHR J1903-0027 | 15 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 2535 | PHR J0705-1419 | 15 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 2620 | PHR J0914-5232 | 15 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 2720 | PHR J1157-6312 | 15 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 2726 | PHR J1203-6403 | 15 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 2910 | MPA J1559-5552 | 15 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 2914 | MPA J1602-5603b | 15 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 2932 | PHR J1617-5445 | 15 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 3023 | PHR J1653-4143 | 15 | lead | https://academic.oup.com/mnras/article/506/2/2232/6274685 — Radio detection, indexed ASKAP montage; no suitable optical portrait verified
+- 3028 | MPA J1654-4041 | 15 | lead | https://academic.oup.com/mnras/article/502/1/60/6070634 — Radio figure lead, no verified multiband portrait
+- 3083 | PPA J1710-3434 | 15 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 3086 | PHR J1735-3759 | 15 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 3110 | PHR J1711-3210 | 15 | biblio | https://simbad.idia.ac.za/simbad/sim-id?Ident=%403878024&Name=PHR+J1711-3210&submit=submit — Exact object
+- 3153 | PHR J1751-3531 | 15 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 3172 | PHR J1716-3002 | 15 | biblio | https://www.researchgate.net/publication/335854116_Properties_of_central_stars_of_planetary_nebulae_with_distances_in_Gaia_DR2 — Exact Gaia table row
+- 3191 | PHR J1753-3428 | 15 | biblio | https://simbad.idia.ac.za/simbad/sim-id?Ident=%403878230&Name=PN+G356.0-04.2&submit=submit — Exact alias
+- 3208 | PPA J1754-3358 | 15 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 3241 | PPA J1734-2954 | 15 | biblio | https://academic.oup.com/view-large/284225644 — K2 row
+- 3261 | PHR J1751-3059 | 15 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 3289 | PHR J1731-2709 | 15 | biblio | https://simbad.idia.ac.za/simbad/sim-id?Ident=%403878102&Name=PN+G359.8%2B03.5&submit=submit — Exact alias, candidate classification
+- 4224 | JaSt 87 | 15 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 4297 | TYC 6850-2332-1 | 15 | biblio | https://simbad.cfa.harvard.edu/simbad/sim-basic?Ident=270.44000+%09-27.87447++&submit=SIMBAD+search — Exact stellar name row, PN identity not resolved
+- 4819 | PM 1-305 | 15 | biblio | https://academic.oup.com/mnras/article/520/1/773/6759436 — Exact HASH row in spectroscopy paper
+- 4979 | WRAY 16-197 | 15 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 4999 | WRAY 16-251 | 15 | lead | https://academic.oup.com/mnras/article/506/2/2232/6274685 — Exact radio survey row, indexed 400 arcsec radio panel; no color optical portrait
+- 8496 | IPHASX J185640.0-003804 | 15 | lead | https://academic.oup.com/mnras/article/508/2/1599/6373477 — Deep IPHAS image atlas exact row 39; no individual panel/rights checked
+- 31867 | SP 1754-2827 | 15 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 32459 | Pa J1906.9+0413 | 15 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 32904 | SP 1729-2906 | 15 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 8597 | Ou 6 | 14.9 | lead | https://www.imagingdeepspace.com/momi-6 — Peter Goodhew H-alpha/OIII/RGB 35h45m, field radius 0.355 deg, centered between MoMi 6 and Ou 6; exact AstroBin page https://app.astrobin.com/i/q142qz?r=0 opened but no individual license established. PNnet https://planetarynebulae.net/EN/page_np.php?id=171 confirms HASH 8597 and IPHASX J200353.5+352250; separate N. Outters SHO copyrighted, site reserves rights. No direct image viewed, not adopted.
+- 319 | Pe 1-17 | 14.7 | lead | https://research.iac.es/proyecto/PNgroup/pn/pages/es/morphological-pn-catalog.php — IAC single [N II] imaging; no verified multiband portrait
+- 8505 | IPHASX J190319.0+142524 | 14.6 | biblio | https://www.researchgate.net/publication/263582551_First_release_of_the_IPHAS_catalogue_of_new_extended_planetary_nebulae — Exact atlas row 47; individual panel not verified
+- 187 | Al 1 | 14.5 | biblio | https://doi.org/10.1088/0004-637X/716/1/857 — Exact PNG spectroscopy table
+- 2087 | K 6-35 | 14.5 | lead | https://simbad.idia.ac.za/simbad/sim-id?Ident=%402421267&Name=PN+K++6-35&submit=submit — Exact object and indexed optical morphology figure lead arXiv:0910.5803; individual figure not inspected
+- 2135 | PPA J1755-2739 | 14.5 | biblio | https://simbad.idia.ac.za/simbad/sim-id?Ident=%403878244&Name=PN+G002.2-01.2&submit=submit — Exact alias
+- 2156 | PHR J1744-2545 | 14.5 | biblio | https://academic.oup.com/mnras/article/506/4/5223/6322834 — K2 table row
+- 1214 | SB 46 | 14.4 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 2102 | PHR J1737-2559 | 14.4 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 4253 | IRAS 18073-1839 | 14.3 | biblio | https://simbad.idia.ac.za/simbad/sim-id?Ident=%402549796&Name=PN+G011.7%2B00.2&submit=submit — Exact alias
+- 8568 | IPHASX J194510.6+270930 | 14.3 | biblio | https://simbad.idia.ac.za/simbad/sim-id?Ident=%4010060394&Name=PN+G062.9%2B01.3&submit=submit — Exact IPHAS and UWISH2 aliases
+- 170 | KFL 13 | 14.2 | biblio | https://simbad.idia.ac.za/simbad/sim-id?Ident=%402500372&Name=PN+KFL+++13&submit=submit — Exact identity
+- 1024 | KoRe 1 | 14.2 | biblio | https://www.researchgate.net/publication/2229762_Optical_Coordinates_of_Southern_Planetary_Nebulae — Exact PNG and position
+- 4148 | WRAY 15-1624 | 14.1 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 9 | JaSt 93 | 14 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 15 | JaSt 69 | 14 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 149 | Hen 2-418 | 14 | biblio | https://simbad.idia.ac.za/simbad/sim-id?Ident=%402475891&Name=WRAY+16-417&submit=submit — Exact alias
+- 350 | LSA 1 | 14 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 791 | Y-C 2-5 | 14 | biblio | https://simbad.idia.ac.za/simbad/sim-id?Ident=%401053860&Name=PN+Y-C++2-5&submit=submit — Exact object
+- 821 | Vo 3 | 14 | lead | https://academic.oup.com/mnras/article/553/1/stag1980/8943805 — H-alpha atlas reports 64x19 arcsec extent; individual image unverified
+- 1112 | H 1-6 | 14 | biblio | https://www.youreyesinspace.com/deep-sky/h-1-6 — Exact PNG
+- 1141 | H 2-14 | 14 | biblio | https://simbad.idia.ac.za/simbad/sim-id?Ident=%402334141&Name=PN+H++2-14&submit=submit — Exact object; unrelated M 2-14 HST image excluded
+- 1171 | H 1-38 | 14 | biblio | https://simbad.idia.ac.za/simbad/sim-id?Ident=%402349046&Name=PN+H++1-38&submit=submit — Exact object
+- 1185 | Th 3-4 | 14 | biblio | https://doi.org/10.1093/MNRAS/STX1907 — Exact PNG abundance table
