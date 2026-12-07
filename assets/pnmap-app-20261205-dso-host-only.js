@@ -2669,6 +2669,7 @@ function photoCandidates(p,mode,forceSurvey,size=420){
 // Pinned overview settings are keyed by the numeric HASH ID, including
 // historical PN G positions that cross-match to the same HASH object.
 const pnOverviewProfiles={
+ 1052:{"fov":0.04,"size":896,"surveys":["release","dss-color","panstarrs"],"releases":[{"label":"Hubble WFPC2 · [O III]/Hα/[N II]/[S II]","credit":"NASA, ESA and the Hubble Heritage Team (STScI/AURA) · CC BY 4.0","source":"https://esahubble.org/images/heic0101a/","url":"https://cdn.esahubble.org/archives/images/large/heic0101a.jpg","field":"1.78′ × 1.17′"}]},
  896:{"fov":0.11,"size":896,"surveys":["release","dss-color","panstarrs"],"releases":[{"label":"ESO VLT/FORS2 · [O II]/[O III]/Hα+[N II]","credit":"ESO/H. Boffin · CC BY 4.0","source":"https://www.eso.org/public/images/eso1244a/","url":"https://cdn.eso.org/images/large/eso1244a.jpg","field":"5.77′ × 2.47′"}]},
  567:{"fov":0.05,"size":896,"surveys":["release","dss-color","panstarrs"],"releases":[{"label":"Hubble WFPC2 · 2025 reprocessing · [O III]/Hα/[N II]","credit":"ESA/Hubble & NASA, K. Noll · CC BY 4.0","source":"https://esahubble.org/images/potw2514a/","url":"https://cdn.esahubble.org/archives/images/large/potw2514a.jpg","field":"1.49′ × 1.41′"}]},
  1034:{"fov":0.06,"size":896,"surveys":["release","dss-color","panstarrs"],"releases":[{"label":"ESO NTT/EFOSC2 · B/V/R + [O III]/Hα","credit":"ESO · CC BY 4.0","source":"https://www.eso.org/public/images/potw1131a/","url":"https://cdn.eso.org/images/large/potw1131a.jpg","field":"3.41′ × 3.41′"}]},
