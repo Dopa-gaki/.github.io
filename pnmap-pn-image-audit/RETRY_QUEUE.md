@@ -2,7 +2,7 @@
 
 2026-12-08 作成。ユーザーの指示：全PNの初回検討終了後のみ再取得を実施する。初回検討中は台帳への記録のみ。ライセンス不明、既知の画質不適合、単なる未発見は対象外。個別画像の対象・撮影者・許諾範囲・画像品質を再取得時にも再確認する。
 
-## 待機中（13候補、うち条件付き候補を含む）
+## 待機中（14候補、うち条件付き候補を含む）
 
 | HASH ID | 天体 | 候補・根拠 | 取得失敗理由 | 状態・条件 |
 |---|---|---|---|---|
@@ -20,5 +20,7 @@
 
 | 653 | K 3-90 | Manchado, Guerrero, Stanghellini, Serra-Ricart (1996), IAC morphological catalog; [IAC原典の出典明記条件](https://research.iac.es/proyecto/nebu/cgi-bin/nebulo.pl)、[転載版の目視確認](https://www.pnebulae.net/Gallery/img/68962ff91fa74.jpg) | 公式検索フォームから個別原画像URLを取得できず、コンテナDNS失敗 | 条件付き待機。公式原画像の取得、緑色の殻・ノイズ・解像度・既存画像比較を確認。第三者転載版の無許諾直リンクはしない |
 | 673 | K 3-94 | 同IACカタログ、[出典明記条件](https://research.iac.es/proyecto/nebu/cgi-bin/nebulo.pl)、[転載版の目視確認](https://www.pnebulae.net/Gallery/img/68962ff92690c.jpg) | 公式個別原画像URLを取得できず、コンテナDNS失敗 | 条件付き待機。楕円殻・外縁と原寸解像度・旧画像比較を検証。第三者転載版の無許諾直リンクはしない |
+
+| 323 | K 4-8 | Solomon Hendrix、CC BY 2.0、[Astrobasics個別ライセンス記録](https://astrobasics.de/galerie/kataloge/sonstige/)（Kohoutek 4-8、PN G025.3-04.6、PK 025-04.1） | 作者原画像URLをFlickr・Commons等の検索で特定できず、直接取得未達 | 条件付き待機。第三者記録の許諾と原画像の同一性、実画像の形態・画質、HASH表記025.4-04.6との座標照合を確認してから採用。全PN初回検討終了後のみ |
 
 過去台帳の初回遡及抽出はmanual small 1–3、priority 1–12、other 1、manual widefield、large 2–3の関連行を確認した範囲。large 4–5やさらに古い監査の完全な遡及照合は未完。すでに低解像度版を採用済みで原寸だけ取得不能だった候補はこの台帳には含めない。再取得試行0。
