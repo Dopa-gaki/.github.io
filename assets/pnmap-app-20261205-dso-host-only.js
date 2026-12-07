@@ -2664,6 +2664,7 @@ function photoCandidates(p,mode,forceSurvey,size=420){
 // Pinned overview settings are keyed by the numeric HASH ID, including
 // historical PN G positions that cross-match to the same HASH object.
 const pnOverviewProfiles={
+ 297:{"fov":0.21811111111111112,"size":896,"surveys":["release","dss-color","panstarrs"],"releases":[{"label":"152 mm refractors · LRGB / Hα","credit":"Peter Goodhew · CC BY-NC-SA 4.0","source":"https://www.imagingdeepspace.com/abell-45","url":"https://cdn1.artcltn.com/storage/31639/01a016ad-2000-7377-9afb-a30f7599af86/abell45-v2_orig.jpg?w=1080","field":"37.54′ × 25.07′"}]},
  855:{"fov":0.04947222222222222,"size":896,"surveys":["release","dss-color","panstarrs"],"releases":[{"label":"VLT FORS2 · B / V / R / [O III]","credit":"ESO · CC BY 4.0","source":"https://www.eso.org/public/images/eso2012a/","url":"https://cdn.eso.org/images/screen/eso2012a.jpg","field":"7.21′ × 7.26′"}]},
  493:{"fov":0.11122222222222224,"size":896,"surveys":["release","dss-color","panstarrs"],"releases":[{"label":"La Cañada 0.41m · dual-band color","credit":"Juan Lacruz · CC BY 4.0","source":"https://commons.wikimedia.org/wiki/File:Abell_72_2025-08-25.png","url":"https://upload.wikimedia.org/wikipedia/commons/3/3d/Abell_72_2025-08-25.png"}]},
  2356:{"fov":0.11844444444444445,"size":896,"surveys":["release","dss-color","panstarrs"],"releases":[{"label":"SMARTS 0.9m · g / r / i / Hα / [O III]","credit":"CTIO/NOIRLab/NSF/AURA; image processing T. A. Rector, M. Zamani & D. de Martin · CC BY 4.0","source":"https://www.astropix.org/image/noirlab/iotw2121a","url":"https://www.astropix.org/archive/noirlab/iotw2121a/noirlab_iotw2121a_1024.jpg","field":"12.2′ × 13.2′"}]},
@@ -2694,7 +2695,7 @@ const pnOverviewProfiles={
  229:{"fov":0.0048,"size":896,"surveys":["release"],"limited":true,"releases":[{"label":"HST Hα · asinh","credit":"NASA / ESA / HST / CDS · F656N/F657N · asinh stretch and crop","field":"≈11.6″ × 11.6″","source":"https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FHST%2FHalpha&width=896&height=896&projection=TAN&fov=0.004800&ra=278.4776400&dec=-22.6448300&coordsys=icrs&format=fits","url":"assets/pnmap-ic4732-ha.jpg"}],"ra":278.47774158,"dec":-22.64473089},
  231:{"fov":0.015,"size":896,"surveys":["release"],"limited":true,"releases":[{"label":"Hubble WFPC2 · V / I","credit":"Howard Bond (ST ScI) and NASA/ESA · CC BY 4.0","field":"0.35′ × 0.37′","source":"https://esahubble.org/images/opo9738c17/","url":"https://cdn.esahubble.org/archives/images/large/opo9738c17.jpg"}]},
  289:{"fov":0.0055,"size":896,"surveys":["release"],"releases":[{"label":"HST Hα · asinh","credit":"NASA / ESA / HST / CDS · F656N/F657N · asinh stretch and crop","field":"≈13.3″ × 13.3″","source":"https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FHST%2FHalpha&width=896&height=896&projection=TAN&fov=0.005500&ra=281.4796700&dec=-14.4605300&coordsys=icrs&format=fits","url":"assets/pnmap-m1-61-ha.jpg"}],"ra":281.47967951,"dec":-14.4604901},
- 294:{"fov":0.247,"size":896,"surveys":["panstarrs","dss-red"]},
+ 294:{"fov":0.247,"size":896,"surveys":["release","panstarrs","dss-red"],"releases":[{"label":"152 mm refractors · LRGB / Hα / [O III]","credit":"Peter Goodhew · CC BY-NC-SA 4.0","source":"https://www.imagingdeepspace.com/abell-66","url":"https://cdn1.artcltn.com/storage/31639/01a016ad-2000-7377-9afb-a30f7599af86/abell66_orig.jpg?w=1080","field":"34.38′ × 22.64′"}]},
  325:{"fov":0.01784,"size":896,"surveys":["release"],"releases":[{"label":"Hubble WFPC2 · optical composite","credit":"ESA/Hubble & NASA · Acknowledgement: Judy Schmidt (geckzilla.com) · CC BY 4.0","field":"0.54′ × 0.55′","source":"https://esahubble.org/images/potw1531a/","url":"https://cdn.esahubble.org/archives/images/large/potw1531a.jpg"}]},
  339:{"fov":0.0055,"size":896,"surveys":["release"],"releases":[{"label":"HST Hα · asinh","credit":"NASA / ESA / HST / CDS · F656N/F657N · asinh stretch and crop","field":"≈13.3″ × 13.3″","source":"https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FHST%2FHalpha&width=896&height=896&projection=TAN&fov=0.005500&ra=276.6668700&dec=-2.7159300&coordsys=icrs&format=fits","url":"assets/pnmap-m2-43-ha.jpg"}],"ra":276.66672559,"dec":-2.7160497},
  353:{"fov":0.018,"size":896,"surveys":[]},
@@ -2849,7 +2850,7 @@ const pnOverviewProfiles={
  8757:{"fov":1.4,"size":896,"surveys":[]},
  8758:{"fov":1.2,"size":896,"surveys":[]},
  8759:{"fov":1.2,"size":896,"surveys":[]},
- 15572:{"fov":0.27867,"size":896,"surveys":["nsns-o","nsns-ohs"]},
+ 15572:{"fov":0.27867,"size":896,"surveys":["release","nsns-o","nsns-ohs"],"releases":[{"label":"152 mm refractors · RGB / Hα / [O III]","credit":"Peter Goodhew · CC BY-NC-SA 4.0","source":"https://www.imagingdeepspace.com/kn-63","url":"https://cdn1.artcltn.com/storage/31639/01a016ad-2000-7377-9afb-a30f7599af86/kn63-v2_orig.jpg?w=1080","field":"32.74′ × 20.14′"}]},
  15650:{"fov":0.32,"size":896,"surveys":[]},
  15660:{"fov":0.32193,"size":896,"surveys":[]},
  17483:{"fov":1.0,"size":896,"surveys":[]},
@@ -2892,7 +2893,7 @@ const pnOverviewProfiles={
  32890:{"fov":0.32,"size":896,"surveys":["nsns-o","nsns-ohs"],"limited":true},
  33427:{"fov":0.52,"size":896,"surveys":["nsns-o","nsns-ohs"],"limited":true},
  33460:{"fov":0.56,"size":896,"surveys":["nsns-ohs","nsns-o"],"limited":true},
- 33480:{"fov":0.276,"size":896,"surveys":["nsns-o","nsns-ohs"],"limited":true},
+ 33480:{"fov":0.276,"size":896,"surveys":["release","nsns-o","nsns-ohs"],"limitedSurveys":["nsns-o","nsns-ohs"],"releases":[{"label":"152 mm refractors · LRGB / Hα / [O III]","credit":"Peter Goodhew; image processing Marcel Drechsler · CC BY-NC-SA 4.0","source":"https://www.imagingdeepspace.com/stdr-140","url":"https://cdn1.artcltn.com/storage/31639/01a016ad-2000-7377-9afb-a30f7599af86/stdr-140_orig.jpg?w=1080","field":"37.61′ × 25.12′"}]},
  33561:{"fov":0.32,"size":896,"surveys":[]},
  33594:{"fov":1.2,"size":896,"surveys":["release","dss-blue"],"limited":true,"releases":[{"label":"DSS2 Blue · inverted contrast","credit":"STScI Digitized Sky Survey 2 / CDS · inverted and contrast adjusted","field":"1.20° × 1.20°","source":"https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fblue&width=896&height=896&projection=TAN&fov=1.200000&ra=91.7110000&dec=54.9733500&coordsys=icrs&format=jpg","url":"assets/pnmap-ber1-dss2-blue.jpg"}]},
  33644:{"fov":0.4,"size":896,"surveys":[]},
