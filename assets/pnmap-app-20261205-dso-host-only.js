@@ -2669,6 +2669,8 @@ function photoCandidates(p,mode,forceSurvey,size=420){
 // Pinned overview settings are keyed by the numeric HASH ID, including
 // historical PN G positions that cross-match to the same HASH object.
 const pnOverviewProfiles={
+ 796:{"fov":0.025,"size":896,"surveys":["release","dss-color","panstarrs"],"releases":[{"label":"Hubble WFPC2 · V / I","credit":"ESA/Hubble & NASA; acknowledgements: Luca Limatola, Budeanu Cosmin Mirel · CC BY 4.0","source":"https://esahubble.org/images/potw1339a/","url":"https://cdn.esahubble.org/archives/images/screen/potw1339a.jpg","field":"0.56′ × 0.57′"}],"limited":true},
+ 636:{"fov":0.025,"size":896,"surveys":["release","dss-color","panstarrs"],"releases":[{"label":"Hubble WFPC2 · [N II] / V / [O III]","credit":"Judy Schmidt · CC BY 2.0","source":"https://commons.wikimedia.org/wiki/File:IC_1454.jpg","url":"https://upload.wikimedia.org/wikipedia/commons/e/ec/IC_1454.jpg"}],"limited":true},
  444:{"fov":0.02888888888888889,"size":896,"surveys":["release","dss-color","panstarrs"],"releases":[{"label":"VLT FORS2 · [O III] / Hα","credit":"ESO · CC BY 4.0","source":"https://eso.org/public/images/eso1505b/","url":"https://cdn.eso.org/images/screen/eso1505b.jpg","field":"4.79′ × 3.85′"}]},
  671:{"fov":0.03322222222222222,"size":896,"surveys":["release","dss-color","panstarrs"],"releases":[{"label":"Hubble WFPC2 · optical color","credit":"ESA/Hubble & NASA; acknowledgement: Serge Meunier · CC BY 4.0","source":"https://esahubble.org/images/potw1327a/","url":"https://cdn.esahubble.org/archives/images/screen/potw1327a.jpg","field":"1.23′ × 1.23′"}]},
  1142:{"fov":0.03437777777777778,"size":896,"surveys":["release","dss-color","panstarrs"],"releases":[{"label":"RCOS 24-inch · Hα / [S II] / [O III]","credit":"Adam Block (Ngc1535) · CC BY-SA 4.0","source":"https://commons.wikimedia.org/wiki/File:NGC_6337_The_Ghostly_Cheerio_Planetary_Nebula.jpg","url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/NGC_6337_The_Ghostly_Cheerio_Planetary_Nebula.jpg/960px-NGC_6337_The_Ghostly_Cheerio_Planetary_Nebula.jpg"}]},
@@ -2754,7 +2756,7 @@ const pnOverviewProfiles={
  613:{"fov":0.28025,"size":896,"surveys":["release","dss-blue"],"releases":[{"label":"Mayall 4m / Mosaic I · Hα / [O III]","credit":"T. A. Rector / University of Alaska Anchorage, H. Schweiker / WIYN and NOIRLab / NSF / AURA · CC BY 4.0","field":"13.4′ × 13.4′","source":"https://www.astropix.org/image/noirlab/noao-jones1","url":"assets/pnmap-jones1-mosaic.jpg"}],"ra":353.9750764,"dec":30.4749113},
  616:{"fov":0.086,"size":896,"surveys":["panstarrs","dss-color"],"limited":true},
  621:{"fov":0.65,"size":896,"surveys":["nsns-ha"],"limited":true},
- 623:{"fov":0.07,"size":896,"surveys":["panstarrs"],"limited":true},
+ 623:{"fov":0.07,"size":896,"surveys":["release","panstarrs"],"limited":true,"releases":[{"label":"Hubble WFPC2 · [O III] / V / [N II]","credit":"ESA/Hubble & NASA · CC BY 4.0","source":"https://esahubble.org/images/potw1250a/","url":"https://cdn.esahubble.org/archives/images/screen/potw1250a.jpg","field":"0.60′ × 0.61′"}]},
  630:{"fov":0.4,"size":896,"surveys":["release"],"releases":[{"label":"Mayall 4m / Mosaic I · Hα / [O III]","credit":"T. A. Rector / University of Alaska Anchorage, H. Schweiker / WIYN and NOIRLab / NSF / AURA · CC BY 4.0","field":"14.8′ × 8.3′","source":"https://www.astropix.org/image/noirlab/noao-kjpn8","url":"assets/pnmap-kjpn8-mosaic.jpg"}]},
  639:{"fov":0.19,"size":896,"surveys":["dss-color","panstarrs"]},
  642:{"fov":0.086,"size":896,"surveys":["release","panstarrs"],"limited":true,"releases":[{"label":"WIYN 3.5m · B / V / R","credit":"WIYN/NOIRLab/NSF · CC BY 4.0","source":"https://commons.wikimedia.org/wiki/File:NGC40_-_Noao-ngc40w.jpg","url":"https://storage.noirlab.edu/media/archives/images/screen/noao-ngc40w.jpg"}]},
@@ -2778,7 +2780,7 @@ const pnOverviewProfiles={
  728:{"fov":0.72,"size":896,"surveys":["nsns-ha"],"limited":true},
  730:{"fov":0.072,"size":896,"surveys":["release","legacy"],"releases":[{"label":"Hubble · optical color","credit":"NASA, ESA, Andrew Fruchter (STScI), and the ERO team (STScI + ST-ECF) · CC BY 4.0","source":"https://esahubble.org/images/heic9910a/","url":"https://cdn.esahubble.org/archives/images/screen/heic9910a.jpg"}],"limitedSurveys":["legacy"]},
  739:{"fov":0.37,"size":896,"surveys":["release","nsns-ha"],"releases":[{"label":"Mayall 4m / Mosaic I · Hα / [O III]","credit":"T. A. Rector/University of Alaska Anchorage and H. Schweiker/NOIRLab/NSF/AURA and NOIRLab/NSF/AURA · CC BY 4.0","source":"https://www.astropix.org/image/noirlab/noaoann09008a","url":"https://www.astropix.org/archive/noirlab/noaoann09008a/noirlab_noaoann09008a_1024.jpg","field":"36.0′ × 35.9′"}]},
- 741:{"fov":0.052,"size":896,"surveys":["legacy","panstarrs"]},
+ 741:{"fov":0.052,"size":896,"surveys":["release","legacy","panstarrs"],"releases":[{"label":"KPNO · optical color","credit":"KPNO/NOIRLab/NSF/AURA/Adam Block · CC BY 4.0","source":"https://commons.wikimedia.org/wiki/File:NGC_1535_(noao-n1535block).jpg","url":"https://storage.noirlab.edu/media/archives/images/screen/noao-n1535block.jpg"}]},
  742:{"fov":0.1,"size":896,"surveys":["legacy","nsns-ohs","panstarrs"]},
  744:{"fov":0.25133,"size":896,"surveys":["nsns-o","nsns-ohs"],"limited":true},
  745:{"fov":0.27313,"size":896,"surveys":["nsns-ha","nsns-ohs"]},
