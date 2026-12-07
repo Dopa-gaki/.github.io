@@ -73,7 +73,7 @@ let pendingTick=false;
 let queue=Promise.resolve();
 const serialized=fn=>{const task=queue.then(fn);queue=task.catch(console.error);return task;};
 // Inspect only the composer and explicit status/alert UI, never assistant messages.
-async function pageAction(message,expected,handoffNonce,allowPreparedDraft=false,verifyOnly=false,markerVersion=0,allowStaleDraft=false,protectedNonces=[]){
+async function pageAction(message,expected,handoffNonce,allowPreparedDraft=false,verifyOnly=false,markerVersion=0,allowOverwrite=false){
  if(location.origin!=='https://chatgpt.com'||location.pathname.replace(/\/$/,'')!==(new URL(expected)).pathname.replace(/\/$/,''))return {status:'wrong-page'};
  const visible=e=>!!e&&e.getClientRects().length>0;
  const pageStatus=()=>{
@@ -131,25 +131,19 @@ async function pageAction(message,expected,handoffNonce,allowPreparedDraft=false
   }return walk(root);
  }
  // Use the per-transition nonce as an envelope, never a global or job-name ID.
- // Ignore whitespace only for the integrity check; the submitted text is unchanged.
+ // Identify a handoff by its unique start and end markers.
  const marked=markerVersion===1&&!!handoffNonce;
  if(marked&&!/^[a-f0-9-]{36}$/i.test(handoffNonce))return {status:'wrong-page',beforeSend:true};
  const head='[[AC-HANDOFF-START:'+handoffNonce+']]';
  const tail='[[AC-HANDOFF-END:'+handoffNonce+']]';
  const compact=t=>String(t??'').replace(/\s+/gu,'');
- const fingerprint=t=>{let h=14695981039346656037n;for(const c of t)h=BigInt.asUintN(64,(h^BigInt(c.codePointAt(0)))*1099511628211n);return h;};
- const body=marked?compact(message):'';
- const bodyHash=marked?fingerprint(body):null;
  const payload=marked?head+'\n\n'+message+'\n\n'+tail:message;
  const target=normalized(payload);
  function checkMarker(text){
   const v=compact(text);
-  if(!v.startsWith(head)||!v.endsWith(tail))return {matched:false,reason:'marker-mismatch',observed:v.length};
   const b=v.slice(head.length,v.length-tail.length);
-  if(b.includes('[[AC-HANDOFF-START:')||b.includes('[[AC-HANDOFF-END:'))return {matched:false,reason:'marker-duplicate',observed:v.length};
-  if(b.length!==body.length)return {matched:false,reason:'marker-length-mismatch',observed:v.length};
-  if(fingerprint(b)!==bodyHash)return {matched:false,reason:'marker-checksum-mismatch',observed:v.length};
-  return {matched:true,reason:'marker-match',observed:v.length};
+  const matched=v.startsWith(head)&&v.endsWith(tail)&&b.length>0&&!/\[\[AC-HANDOFF-(?:START|END):/i.test(b);
+  return {matched,reason:matched?'marker-match':'marker-mismatch',observed:v.length};
  }
  const empty=()=>!normalized(value())&&(editor.tagName==='TEXTAREA'||!normalized(editor.textContent));
  const compare=()=>{
@@ -162,7 +156,7 @@ async function pageAction(message,expected,handoffNonce,allowPreparedDraft=false
  const diagnostic=(stage,reason)=>({stage,reason,expected:marked?compact(payload).length:target.length,observed:editor.isConnected?compare().observed:null});
  const matches=()=>editor.isConnected&&editable(editor)&&compare().matched;
  // A framework render may replace the composer node after insertion. Rebind
- // only to a unique, explicitly identified composer with the exact same text.
+ // only to a unique, explicitly identified composer with matching evidence.
  // Never insert again, select a generic fallback, or adopt a changed draft.
  let rebound=false;
  function refreshEditor(){
@@ -175,33 +169,22 @@ async function pageAction(message,expected,handoffNonce,allowPreparedDraft=false
   if(!matches()){editor=old;return false;}
   rebound=true;return true;
  }
- function staleDraftToken(text,message,currentNonce,protectedNonces=[]){
- const compact=t=>String(t??'').replace(/\s+/gu,'');const v=compact(text);
- const m=v.match(/^\[\[AC-HANDOFF-START:([a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12})\]\]([\s\S]*)\[\[AC-HANDOFF-END:\1\]\]$/i);
- if(!m||m[1].toLowerCase()===String(currentNonce).toLowerCase()||protectedNonces.some(n=>String(n).toLowerCase()===m[1].toLowerCase()))return null;
- if(m[2].includes('[[AC-HANDOFF-START:')||m[2].includes('[[AC-HANDOFF-END:')||m[2]!==compact(message))return null;
- return m[1];
-}
  let replacedStale=false;
  const reboundDiagnostic=()=>marked?diagnostic('before-click',replacedStale?'stale-draft-replaced':rebound?'marker-rebound':'marker-match'):rebound?diagnostic('before-click','editor-rebound'):null;
  let ownDraft=false;
- // Replace only stale marked text whose body matches this job on its owned home tab.
- const oldToken=()=>{
-  if(!marked||!allowStaleDraft||document.hasFocus()||location.origin!=='https://chatgpt.com'||location.pathname!=='/'||!editor.isConnected)return null;
-  const candidates=knownEditors();if(candidates.length!==1||candidates[0]!==editor)return null;
-  const rendered=staleDraftToken(value(),message,handoffNonce,protectedNonces);if(rendered)return rendered;
-  const raw=editor.tagName==='TEXTAREA'?null:structuralText(editor);
-  return raw===null?null:staleDraftToken(raw,message,handoffNonce,protectedNonces);
+ // Overwrite only the new, owned, untouched home-tab composer, before a send.
+ const canOverwrite=()=>{
+  if(!marked||!allowOverwrite||document.hasFocus()||location.origin!=='https://chatgpt.com'||location.pathname!=='/'||!editor.isConnected)return false;
+  const candidates=knownEditors();return candidates.length===1&&candidates[0]===editor;
  };
  const changedDraft=()=>({status:'draft',beforeSend:true,inputDiagnostic:diagnostic('existing-draft','stale-draft-changed')});
  if(!empty()){
-  if(handoffNonce&&allowPreparedDraft&&matches()){ownDraft=true;}
+  if(handoffNonce&&(allowPreparedDraft||canOverwrite())&&matches()){ownDraft=true;}
   else{
-   const stale=oldToken();
-   if(!stale)return {status:'draft',beforeSend:true,inputDiagnostic:diagnostic('existing-draft',marked&&!matches()?compare().reason:allowPreparedDraft?'unmatched-or-unverified':matches()?'unowned-matching-draft':'unowned-draft')};
-   // Select only the verified editor. Do not delete separately.
+   if(!canOverwrite())return {status:'draft',beforeSend:true,inputDiagnostic:diagnostic('existing-draft',marked&&!matches()?compare().reason:'unowned-draft')};
    editor.focus();
-   if(oldToken()!==stale||pageStatus())return changedDraft();
+   const beforeSelection=pageStatus();if(beforeSelection)return {...beforeSelection,beforeSend:true};
+   if(!canOverwrite())return changedDraft();
    if(editor.tagName==='TEXTAREA'){
     editor.setSelectionRange(0,editor.value.length);
     if(editor.selectionStart!==0||editor.selectionEnd!==editor.value.length)return changedDraft();
@@ -209,17 +192,17 @@ async function pageAction(message,expected,handoffNonce,allowPreparedDraft=false
     const selection=window.getSelection();if(!selection)return changedDraft();
     const range=document.createRange();range.selectNodeContents(editor);
     selection.removeAllRanges();selection.addRange(range);
-    if(selection.rangeCount!==1||!editor.contains(selection.getRangeAt(0).startContainer)||!editor.contains(selection.getRangeAt(0).endContainer))return changedDraft();
+    if(selection.rangeCount!==1||selection.getRangeAt(0).compareBoundaryPoints(0,range)!==0||selection.getRangeAt(0).compareBoundaryPoints(2,range)!==0)return changedDraft();
    }
    const alert=pageStatus();if(alert)return {...alert,beforeSend:true};
-   if(oldToken()!==stale)return changedDraft();
+   if(!canOverwrite())return changedDraft();
    document.execCommand('insertText',false,payload);ownDraft=true;replacedStale=true;
   }
  }else{
   editor.focus();document.execCommand('insertText',false,payload);ownDraft=!!handoffNonce;
  }
  // Ownership records the attempted insertion, not the lifetime of a DOM node.
- // A later attempt still requires the same untouched tab/lease and full text match.
+ // A later attempt still requires the same untouched tab/lease and marker match.
  const preClick=(status,stage,reason)=>({status,beforeSend:true,draftAttempted:ownDraft,inputDiagnostic:diagnostic(stage,reason)});
  // Wait for asynchronous editor updates; never accept a disconnected editor.
  let settled=false;
@@ -355,9 +338,8 @@ async function tick(){if(running)return;running=true;try{
   j.enabled=false;j.status='送信処理中（中断時は手動確認）';recordTiming(j,'attempt');await save(s.jobs,false);const operationStarted=Date.now();
   const draftLease=j.transition==='new'?await leaseFor(j):null;
   const allowPreparedDraft=owned(j,tab,draftLease)&&draftLease.preClickDraft===true;
-  const allowStaleDraft=j.transition==='new'&&owned(j,tab,draftLease)&&draftLease.markerVersion===1&&!draftLease.receipt&&!j.handoffSubmitted&&!j.handoffInteracted&&!tab.active&&route(tab.url).kind==='home';
-  const protectedNonces=s.jobs.filter(x=>x.id!==j.id&&x.handoffNonce).map(x=>x.handoffNonce);
-  let result;try{result=(await chrome.scripting.executeScript({target:{tabId:tab.id},func:pageAction,args:[j.transition==='new'?j.handoff:j.message,j.transition==='new'?'https://chatgpt.com/':j.url,j.transition==='new'?j.handoffNonce:null,allowPreparedDraft,false,draftLease?.markerVersion===1?1:0,allowStaleDraft,protectedNonces]}))[0]?.result}catch(e){recordTiming(j,'script-error',Date.now(),Date.now()-operationStarted);j.status='操作失敗：'+String(e.message||e)+'（手動確認が必要）';await save(s.jobs,false);continue;}
+  const allowOverwrite=j.transition==='new'&&owned(j,tab,draftLease)&&draftLease.markerVersion===1&&!draftLease.receipt&&!j.handoffSubmitted&&!j.handoffInteracted&&!tab.active&&route(tab.url).kind==='home';
+  let result;try{result=(await chrome.scripting.executeScript({target:{tabId:tab.id},func:pageAction,args:[j.transition==='new'?j.handoff:j.message,j.transition==='new'?'https://chatgpt.com/':j.url,j.transition==='new'?j.handoffNonce:null,allowPreparedDraft,false,draftLease?.markerVersion===1?1:0,allowOverwrite]}))[0]?.result}catch(e){recordTiming(j,'script-error',Date.now(),Date.now()-operationStarted);j.status='操作失敗：'+String(e.message||e)+'（手動確認が必要）';await save(s.jobs,false);continue;}
   const st=result?.status;recordTiming(j,st,Date.now(),Date.now()-operationStarted,result?.inputDiagnostic);
   if(j.transition==='new'&&result?.beforeSend===true&&result.draftAttempted===true&&owned(j,tab,draftLease)){
    await chrome.storage.session.set({[leaseKey(j.id)]:{...draftLease,preClickDraft:true}});
