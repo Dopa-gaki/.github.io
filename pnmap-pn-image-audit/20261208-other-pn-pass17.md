@@ -1,0 +1,58 @@
+# Other PN pass 17 — 2026-12-08 JST
+
+53 new HASH T/L query subjects (18–17 arcsec). Catalogue and existing overview profiles fetched. ID rows checked against other 1–16 and priority 1–12, with conservative ID mention checks against small/manual large/recommended records. Hen 2-55 (886) and TaWe 2 (517) searched during this pass but excluded from new count because of earlier search/ID mentions; row-level reconciliation pending. Individual exact-name queries actually submitted. Counts {"biblio":14,"queryOnly":30,"lead":9}. QueryOnly is not completed review. No direct image visually verified, adoption or eligible failed retrieval. No app/cache changes. Indexed PDF excerpts are leads only, not PDF analysis. No actual AstroBin UI, public display or regression testing.
+
+## Per-target results
+- 2081 | MPA J1739-2702 | 18 | biblio | https://simbad.idia.ac.za/simbad/sim-id?Ident=%404700949&Name=MPA+J1739-2702&submit=submit — SIMBAD identity
+- 2124 | PPA J1800-2826 | 18 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 2146 | PPA J1726-2325 | 18 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 2165 | PHR J1737-2435 | 18 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 2187 | PHR J1748-2515 | 18 | biblio | https://simbad.idia.ac.za/simbad/sim-id?Ident=%403878204&Name=PN+G003.4%2B01.4&submit=submit — Exact alias
+- 2191 | MPA J1805-2721 | 18 | biblio | https://go-astronomy.com/planetary-nebulae.php — Exact catalogue row
+- 2257 | PHR J1746-2150 | 18 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 2296 | PHR J1747-1957 | 18 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 2435 | PHR J1826-0435 | 18 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 2735 | PHR J1214-6454 | 18 | biblio | https://go-astronomy.com/constellations.php?Name=Musca — Catalogue row; external classification possible
+- 2779 | PHR J1324-6448 | 18 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 2854 | PHR J1504-6113 | 18 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 2935 | PHR J1548-4903 | 18 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 2939 | Wray 17-75 | 18 | biblio | https://simbad.cds.unistra.fr/simbad/sim-id?Ident=Wray+17-75 — SIMBAD identity and MASH image/spectrum reference; no portrait verified
+- 2976 | MPA J1700-5136 | 18 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 3005 | PM 1-112 | 18 | biblio | https://simbad.cfa.harvard.edu/simbad/sim-id?Ident=PN+PM++1-11%2A&Name=PN+PM++1-11%2A&NbIdent=wild&submit=submit — Exact catalogue alias IRAS 16311-4311
+- 3021 | PHR J1634-3848 | 18 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 3093 | PHR J1736-3659 | 18 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 3106 | MPA J1729-3513 | 18 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 3221 | Terz N 5 | 18 | biblio | https://www.academia.edu/72421229/Binary_Central_Stars_of_Planetary_Nebulae_Identified_With_Kepler_K2 — Exact K2 catalogue row
+- 3267 | MPA J1732-2806 | 18 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 4239 | JaSt 2-18 | 18 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 5467 | PBOZ 33 | 18 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 5673 | MGE001.0098-02.0666 | 18 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 10002 | Te 6 | 18 | lead | https://academic.oup.com/mnras/article/470/3/3707/3869624?searchresult=1 — H2 narrowband imaging lead; article access failed; color composite and rights not verified
+- 23356 | Kn 73 | 18 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 23399 | Pa 124 | 18 | biblio | https://planetarynebulae.net/EN/tableau_spectres.php?class=1 — Spectroscopy entry
+- 23409 | Pa 134 | 18 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 23454 | Pa 50 | 18 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 23478 | Pa 83 | 18 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 31874 | SP 1757-3103 | 18 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 32204 | Ra Objet 2 | 18 | biblio | https://planetarynebulae.net/EN/page_np_resultat.php?id=390 — Exact designation and coordinates
+- 32311 | St 22 | 18 | lead | https://planetarynebulae.net/FR/page_np.php?id=454 — SHS H-alpha listing, no verified color portrait
+- 32602 | StDr 53 | 18 | lead | https://planetarynebulae.net/EN/page_np.php?id=851 — Exact PNG; spectroscopy and survey images listed, no individual color portrait verified
+- 33559 | StDr 166 | 18 | lead | https://planetarynebulae.net/EN/page_np.php?id=1083 — Exact PNG; SHO RGB credited to R. Hess, individual copyright marked and site all rights reserved; no reuse permission or direct image review
+- 33641 | Br 3 | 18 | lead | https://planetarynebulae.net/FR/page_np.php?id=1151 — Object page with spectroscopic listing; image rights and quality unverified
+- 34323 | Ek 16 | 18 | lead | https://planetarynebulae.net/EN/page_np.php?id=1293 — Exact object page; no direct portrait or license verified
+- 1226 | H 1-51 | 17.7 | biblio | https://www.youreyesinspace.com/deep-sky/h-1-51 — Object catalogue page
+- 1319 | H 2-36 | 17.7 | lead | https://simbad.idia.ac.za/simbad/sim-ref?bibcode=1989IAUS..131..462L&simbo=on — CCD imaging reference, no direct color image
+- 2316 | PHR J1811-2123 | 17.5 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 4801 | AGP 1 | 17.5 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 10879 | Kn 14 | 17.5 | biblio | https://planetarynebulae.net/EN/tableau_spectres.php?class=8 — Exact spectroscopy row
+- 11248 | PHR J1746-1855 | 17.5 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 31823 | CTIOJ175401.23-343958.7 | 17.5 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 3223 | PHR J1733-3029 | 17.4 | biblio | https://simbad.idia.ac.za/simbad/sim-id?Ident=%403878114&Name=PN+G357.3%2B01.3&submit=submit — Exact alias, MIPSGAL identification
+- 8586 | IPHASX J195836.4+292314 | 17.4 | biblio | https://www.researchgate.net/publication/389427724_Prospects_for_Systematic_Planetary_Nebulae_Detection_with_the_Census_of_the_Local_Universe_Narrowband_Survey — Exact table row, faint source
+- 15659 | IPHASX J191651.6+065608 | 17.3 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 827 | Wray 17-18 | 17.2 | lead | https://doi.org/10.1051/0004-6361/201527199 — Monochromatic atlas; unrelated/conflicting identity in amateur forum, no verified color portrait
+- 612 | KLSS 2-6 | 17 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 1053 | Hen 2-164 | 17 | biblio | https://citeseerx.ist.psu.edu/document?doi=7f05af1fca835c6c4f2f1a8a680d5f5c3b47b176&repid=rep1&type=pdf#page=35 — Indexed Halpha flux table excerpt only
+- 1079 | MeWe 1-9 | 17 | lead | https://simbad.idia.ac.za/simbad/sim-ref?bibcode=1999A%26AS..135..487R — Narrowband Halpha and OIII imaging reference, no verified color composite
+- 1223 | Th 3-3 | 17 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 1307 | Hen 3-1863 | 17 | queryOnly | Name query submitted; no individually attributable result reviewed.
