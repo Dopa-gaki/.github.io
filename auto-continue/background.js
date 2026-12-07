@@ -26,6 +26,7 @@ function schedulePreSendWait(j,st,now){
  return true;
 }
 const invalidTabs=new Set();
+const viewedTabs=new Set();
 const leaseKey=id=>'handoffLease:'+id;
 async function leaseFor(j){return (await chrome.storage.session.get(leaseKey(j.id)))[leaseKey(j.id)];}
 function owned(j,tab,lease){return !!(tab&&lease&&j.handoffNonce&&lease.version===LEASE_VERSION&&lease.nonce===j.handoffNonce&&lease.tabId===tab.id&&j.handoffTabId===tab.id&&j.tabId===tab.id&&!invalidTabs.has(tab.id));}
@@ -35,14 +36,16 @@ function transitionDecision(j,tab,jobs,now,lease){
  if(lease.version!==LEASE_VERSION)return {kind:'manual',reason:'引き継ぎセッションの版が一致しません'};
  if(!j.handoffNonce||lease.nonce!==j.handoffNonce)return {kind:'manual',reason:'引き継ぎ識別子が一致しません'};
  if(lease.tabId!==tab.id||j.handoffTabId!==tab.id||j.tabId!==tab.id)return {kind:'manual',reason:'引き継ぎ専用タブIDが一致しません'};
- if(j.handoffInteracted||tab.active)return {kind:'manual',reason:'引き継ぎタブが操作されたため手動確認が必要'};
- if(invalidTabs.has(tab.id))return {kind:'manual',reason:'引き継ぎタブの操作・置換・終了を検出：手動確認が必要'};
+ if(invalidTabs.has(tab.id))return {kind:'manual',reason:'引き継ぎタブの置換・終了を検出：手動確認が必要'};
  const current=route(tab.url), pending=tab.pendingUrl?route(tab.pendingUrl):null;
  const deadline=j.handoffDeadline||now;
  const known=u=>!u||jobs.some(y=>y.url===u)||(j.handoffKnownUrls||[]).includes(u);
  const receipt=lease.receipt;
  const validReceipt=j.transition==='await-url'&&j.handoffSubmitted===true&&now<deadline&&receipt?.nonce===j.handoffNonce&&receipt?.from==='home'&&Number.isFinite(receipt.at)&&receipt.at===j.handoffSentAt;
  const awaitingClick=validReceipt&&receipt.clicked===true;
+ // Viewing is harmless after the click. Once a candidate is observed, do not follow a different chat.
+ const pinned=receipt?.observedURL||receipt?.url;
+ if(validReceipt&&pinned&&((current.kind==='chat'&&current.url!==pinned)||(pending?.kind==='chat'&&pending.url!==pinned)))return {kind:'manual',reason:'確認中の新規URLから別チャットへの移動を検出'};
  if(pending?.kind==='other'||current.kind==='other')return {kind:'manual',reason:'ChatGPT以外のページへの移動を検出'};
  if(pending?.kind==='chat'&&known(pending.url))return {kind:'manual',reason:'既知チャットへの移動を検出（移動先）'};
  if(current.kind==='chat'&&known(current.url))return {kind:'manual',reason:'既知チャットへの移動を検出（現在のURL）'};
@@ -52,6 +55,7 @@ function transitionDecision(j,tab,jobs,now,lease){
  if(current.kind==='unknown')return now<deadline?{kind:'wait',reason:'引き継ぎ先URLの準備待ち'}:{kind:'manual',reason:'引き継ぎ先URL未確定'};
 
  if(current.kind==='home'){
+  if(j.transition==='new'&&tab.active)return now<deadline?{kind:'wait',reason:'引き継ぎ先閲覧中：送信前待機'}:{kind:'manual',reason:'送信前の準備期限を超過'};
   if(validReceipt&&receipt.clicked===true&&receipt.reset!==true)return {kind:'verify',url:'https://chatgpt.com/'};
   return j.transition==='new'&&now<deadline?{kind:'prepare'}:now<deadline?{kind:'wait',reason:'新規URL確定待ち（再送信なし）'}:{kind:'manual',reason:'新規チャットURL未確認'};
  }
@@ -109,6 +113,7 @@ async function pageAction(message,expected,handoffNonce,allowPreparedDraft=false
  return null;
  };
  const initial=pageStatus();if(initial)return {...initial,beforeSend:!verifyOnly};
+ if(handoffNonce&&!verifyOnly&&document.hasFocus())return {status:'busy',beforeSend:true};
  // Composer selection: prefer explicit identifiers, then a unique editable
  // control with composer-specific semantics. Never select arbitrary editors.
  const editable=e=>visible(e)&&!e.closest('[inert], [aria-hidden="true"], [role="dialog"], [data-message-author-role]')&&!e.disabled&&!e.readOnly&&(e.tagName==='TEXTAREA'||e.isContentEditable)&&e.getAttribute('aria-disabled')!=='true';
@@ -262,6 +267,7 @@ async function pageAction(message,expected,handoffNonce,allowPreparedDraft=false
  if(!send)return preClick(reason,'button-wait',reason);
  if(location.origin!=='https://chatgpt.com'||location.pathname.replace(/\/$/,'')!==(new URL(expected)).pathname.replace(/\/$/,''))return {status:'wrong-page'};
  const finalStatus=pageStatus();if(finalStatus)return {...finalStatus,beforeSend:true};
+ if(handoffNonce&&document.hasFocus())return preClick('busy','before-click','busy-before-click');
  if(!refreshEditor()||findSend().send!==send||!send.isConnected||send.disabled||send.getAttribute('aria-disabled')==='true')return preClick('insert-uncertain','before-click','editor-or-button-changed');
  const verifiedDiagnostic=reboundDiagnostic();
  send.click();
@@ -323,7 +329,9 @@ async function tick(){if(running)return;running=true;try{
    if(d.kind==='wait'){j.next=Date.now()+60000;j.waitTab=true;j.status=d.reason;recordTiming(j,'handoff-wait');await save(s.jobs,false);continue;}
    if(d.kind==='manual'){j.enabled=false;j.waitTab=false;j.handoffCandidate=d.candidate||null;j.status=d.reason+'（引き継ぎを確認）';recordTiming(j,'handoff-manual');await save(s.jobs,false);continue;}
    if(d.kind==='verify'){
-    // Only the same leased, untouched tab may be checked; this path never sends.
+    // Read-only verification may continue while the tab is viewed. Pin the first new URL.
+    const candidate=chatURL(d.url);
+    if(candidate){const lease=await leaseFor(j);if(!owned(j,tab,lease)||!lease.receipt){j.enabled=false;j.waitTab=false;j.status='送信記録の確認に失敗：手動確認';await save(s.jobs,false);continue;}if(!lease.receipt.observedURL)await chrome.storage.session.set({[leaseKey(j.id)]:{...lease,receipt:{...lease.receipt,observedURL:candidate}}});}
     let check;try{check=(await chrome.scripting.executeScript({target:{tabId:tab.id},func:pageAction,args:['',d.url,null,false,true]}))[0]?.result;}catch{}
     const st=check?.status;
     if(st==='limit'||st==='temporary-restriction'){
@@ -363,7 +371,7 @@ async function tick(){if(running)return;running=true;try{
   j.enabled=false;j.status='送信処理中（中断時は手動確認）';recordTiming(j,'attempt');await save(s.jobs,false);const operationStarted=Date.now();
   const draftLease=j.transition==='new'?await leaseFor(j):null;
   const allowPreparedDraft=owned(j,tab,draftLease)&&draftLease.preClickDraft===true;
-  const allowOverwrite=j.transition==='new'&&owned(j,tab,draftLease)&&draftLease.markerVersion===1&&!draftLease.receipt&&!j.handoffSubmitted&&!j.handoffInteracted&&!tab.active&&route(tab.url).kind==='home';
+  const allowOverwrite=j.transition==='new'&&owned(j,tab,draftLease)&&draftLease.markerVersion===1&&!draftLease.receipt&&!j.handoffSubmitted&&!j.handoffInteracted&&!viewedTabs.has(tab.id)&&!tab.active&&route(tab.url).kind==='home';
   let result;try{result=(await chrome.scripting.executeScript({target:{tabId:tab.id},func:pageAction,args:[j.transition==='new'?j.handoff:j.message,j.transition==='new'?'https://chatgpt.com/':j.url,j.transition==='new'?j.handoffNonce:null,allowPreparedDraft,false,draftLease?.markerVersion===1?1:0,allowOverwrite]}))[0]?.result}catch(e){recordTiming(j,'script-error',Date.now(),Date.now()-operationStarted);j.status='操作失敗：'+String(e.message||e)+'（手動確認が必要）';await save(s.jobs,false);continue;}
   const st=result?.status;recordTiming(j,st,Date.now(),Date.now()-operationStarted,result?.inputDiagnostic);
   if(j.transition==='new'&&result?.beforeSend===true&&result.draftAttempted===true&&owned(j,tab,draftLease)){
@@ -403,8 +411,8 @@ function requestTick(){
  serialized(async()=>{pendingTick=false;await tick();}).catch(console.error);
 }
 chrome.tabs.onUpdated.addListener((id,change)=>{if(change.status!=='complete'&&!change.url)return;serialized(async()=>{const s=await get();if(s.paused)return;let changed=false;for(const j of s.jobs){if(j.enabled&&j.waitTab&&j.tabId===id){j.next=Date.now();j.waitTab=false;changed=true;}}if(changed){await save(s.jobs,false);requestTick();}}).catch(console.error);});
-// User activation of a transition tab makes a subsequent URL change ambiguous.
-chrome.tabs.onActivated.addListener(({tabId})=>{invalidTabs.add(tabId);serialized(async()=>{const s=await get();let changed=false;for(const j of s.jobs){if(j.transition&&j.tabId===tabId&&!j.handoffInteracted){j.handoffInteracted=true;changed=true;}}if(changed)await save(s.jobs,false);}).catch(console.error);});
+// Activation alone is not invalidation. Before sending, prevent draft replacement in a viewed tab.
+chrome.tabs.onActivated.addListener(({tabId})=>{viewedTabs.add(tabId);serialized(async()=>{const s=await get();let changed=false;for(const j of s.jobs){if(j.transition==='new'&&j.tabId===tabId&&!j.handoffInteracted){j.handoffInteracted=true;changed=true;}}if(changed)await save(s.jobs,false);}).catch(console.error);});
 chrome.tabs.onRemoved.addListener(id=>invalidTabs.add(id));
 chrome.tabs.onReplaced.addListener((added,removed)=>{invalidTabs.add(removed);invalidTabs.add(added);});
 // Old-version transition metadata is not sufficient proof of tab ownership.
