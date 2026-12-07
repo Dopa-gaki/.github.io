@@ -30,16 +30,18 @@
 
 - 小型pass2：新規検索27、採用1（Fe 6 / HASH 657）、候補10、未発見16。小型pass1–2の初回検索累計56。小型カラー登録暫定68/3053、未登録2985（未検討と同義ではない）。大型30/88維持。詳細 20261208-manual-small-pn-pass2.md。公開ブラウザ表示未確認。
 
+- 小型pass3：新規検索31、採用2（Kn 50 / HASH 4371、Abell 80 / HASH 606）、候補不採用17、未発見12。小型pass1–3累計87検索。旧登録68を現行HASHと画像設定で再集計確認、更新後70/3053、未登録2983。原画像目視確認済み、利用許諾は第三者台帳に基づく。公開ブラウザ表示未確認。詳細 20261208-manual-small-pn-pass3.md。
+
 ## 次回着手
 - おすすめ22天体は完了扱い。再点検を通常の作業に含めない。
 - 最新アプリの pnOverviewProfiles と classic/featured 画像設定、および既存パス台帳を照合して未処理の小型PNを長径順に抽出。
-- 小型pass2の27 IDを含む全過去の手動台帳・予備調査4件・おすすめ22件・登録済み画像を除外し、次の未検討天体を抽出する。
+- 小型pass3を含む全過去の手動台帳・予備調査4件・おすすめ22件・登録済み画像を除外し、次の未検討天体を抽出する。
 - 予備調査済み4件（639,8355,8550,551）も除外する。
 - 廃止：既存の候補・未発見・おすすめを再検討する方針。明示的な個別修正指示がない限り再検索しない。
 
 ## 保存先・最新取得
 - リポジトリ Dopa-gaki/.github.io、main。
-- ルート index.html が読み込むアプリを確認する。現時点 assets/pnmap-app-20261205-dso-host-only.js?v=20261208-small-pn-color16、アプリ blob c9ec72ed3681a4b0cb4b0e64bdae205098fb50a2。
+- ルート index.html が読み込むアプリを確認する。現時点 assets/pnmap-app-20261205-dso-host-only.js?v=20261208-small-pn-color17、アプリ blob be17d279ebfc3b3fbd21999cd2b7b472a0062ada。
 - カタログ assets/pnmap-hashEmbedded-01.js、assets/pnmap-hashEmbedded-02.js。画像設定 pnOverviewProfiles 等。記録 pnmap-pn-image-audit/（本ファイルを含む）。
 - 毎回 main から最新版を取得し、他の変更を上書きしない。新規チャットは最初に本ファイルと最新パス台帳を読む。
 
