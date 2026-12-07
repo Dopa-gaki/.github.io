@@ -73,7 +73,7 @@ let pendingTick=false;
 let queue=Promise.resolve();
 const serialized=fn=>{const task=queue.then(fn);queue=task.catch(console.error);return task;};
 // Inspect only the composer and explicit status/alert UI, never assistant messages.
-async function pageAction(message,expected,handoffNonce,allowPreparedDraft=false,verifyOnly=false){
+async function pageAction(message,expected,handoffNonce,allowPreparedDraft=false,verifyOnly=false,markerVersion=0){
  if(location.origin!=='https://chatgpt.com'||location.pathname.replace(/\/$/,'')!==(new URL(expected)).pathname.replace(/\/$/,''))return {status:'wrong-page'};
  const visible=e=>!!e&&e.getClientRects().length>0;
  const pageStatus=()=>{
@@ -130,15 +130,36 @@ async function pageAction(message,expected,handoffNonce,allowPreparedDraft=false
    let out='';for(const child of node.childNodes){const part=walk(child);if(part===null)return null;const block=['P','DIV'].includes(child.tagName);out+=(block?'\n':'')+part+(block?'\n':'');}return out;
   }return walk(root);
  }
- const target=normalized(message);
+ // Use the per-transition nonce as an envelope, never a global or job-name ID.
+ // Ignore whitespace only for the integrity check; the submitted text is unchanged.
+ const marked=markerVersion===1&&!!handoffNonce;
+ if(marked&&!/^[a-f0-9-]{36}$/i.test(handoffNonce))return {status:'wrong-page',beforeSend:true};
+ const head='[[AC-HANDOFF-START:'+handoffNonce+']]';
+ const tail='[[AC-HANDOFF-END:'+handoffNonce+']]';
+ const compact=t=>String(t??'').replace(/\s+/gu,'');
+ const fingerprint=t=>{let h=14695981039346656037n;for(const c of t)h=BigInt.asUintN(64,(h^BigInt(c.codePointAt(0)))*1099511628211n);return h;};
+ const body=marked?compact(message):'';
+ const bodyHash=marked?fingerprint(body):null;
+ const payload=marked?head+'\n\n'+message+'\n\n'+tail:message;
+ const target=normalized(payload);
+ function checkMarker(text){
+  const v=compact(text);
+  if(!v.startsWith(head)||!v.endsWith(tail))return {matched:false,reason:'marker-mismatch',observed:v.length};
+  const b=v.slice(head.length,v.length-tail.length);
+  if(b.includes('[[AC-HANDOFF-START:')||b.includes('[[AC-HANDOFF-END:'))return {matched:false,reason:'marker-duplicate',observed:v.length};
+  if(b.length!==body.length)return {matched:false,reason:'marker-length-mismatch',observed:v.length};
+  if(fingerprint(b)!==bodyHash)return {matched:false,reason:'marker-checksum-mismatch',observed:v.length};
+  return {matched:true,reason:'marker-match',observed:v.length};
+ }
  const empty=()=>!normalized(value())&&(editor.tagName==='TEXTAREA'||!normalized(editor.textContent));
  const compare=()=>{
+  if(marked){const first=checkMarker(value());if(first.matched)return first;const raw=editor.tagName==='TEXTAREA'?null:structuralText(editor);if(raw!==null){const second=checkMarker(raw);if(second.matched||first.reason==='marker-mismatch'&&second.reason!=='marker-mismatch')return second;}return first;}
   const v=normalized(value());if(v===target)return {matched:true,reason:'rendered-match',observed:v.length};
   const raw=editor.tagName==='TEXTAREA'?null:structuralText(editor);
   if(raw!==null&&normalized(raw)===target)return {matched:true,reason:'paragraph-match',observed:target.length};
   return {matched:false,reason:empty()?'empty':'text-mismatch',observed:raw===null?v.length:normalized(raw).length};
  };
- const diagnostic=(stage,reason)=>({stage,reason,expected:target.length,observed:editor.isConnected?compare().observed:null});
+ const diagnostic=(stage,reason)=>({stage,reason,expected:marked?compact(payload).length:target.length,observed:editor.isConnected?compare().observed:null});
  const matches=()=>editor.isConnected&&editable(editor)&&compare().matched;
  // A framework render may replace the composer node after insertion. Rebind
  // only to a unique, explicitly identified composer with the exact same text.
@@ -146,13 +167,15 @@ async function pageAction(message,expected,handoffNonce,allowPreparedDraft=false
  let rebound=false;
  function refreshEditor(){
   if(location.origin!=='https://chatgpt.com'||location.pathname.replace(/\/$/,'')!==(new URL(expected)).pathname.replace(/\/$/,''))return false;
-  if(editor.isConnected)return matches();
-  const candidates=knownEditors();if(candidates.length!==1||!candidates[0].isConnected)return false;
+  const candidates=knownEditors();
+  if(candidates.length>1)return false;
+  if(editor.isConnected&&(!candidates.length||candidates[0]===editor))return matches();
+  if(candidates.length!==1||!candidates[0].isConnected)return false;
   const old=editor;editor=candidates[0];
   if(!matches()){editor=old;return false;}
   rebound=true;return true;
  }
- const reboundDiagnostic=()=>rebound?diagnostic('before-click','editor-rebound'):null;
+ const reboundDiagnostic=()=>marked?diagnostic('before-click',rebound?'marker-rebound':'marker-match'):rebound?diagnostic('before-click','editor-rebound'):null;
  let ownDraft=false;
  // Existing drafts are never overwritten. Reuse only a verified same-tab
  // pre-click attempt explicitly authorized by the background lease.
@@ -160,7 +183,7 @@ async function pageAction(message,expected,handoffNonce,allowPreparedDraft=false
   if(!handoffNonce||!allowPreparedDraft||!matches())return {status:'draft',beforeSend:true,inputDiagnostic:diagnostic('existing-draft',allowPreparedDraft?'unmatched-or-unverified':matches()?'unowned-matching-draft':'unowned-draft')};
   ownDraft=true;
  }else{
-  editor.focus();document.execCommand('insertText',false,message);ownDraft=!!handoffNonce;
+  editor.focus();document.execCommand('insertText',false,payload);ownDraft=!!handoffNonce;
  }
  // Ownership records the attempted insertion, not the lifetime of a DOM node.
  // A later attempt still requires the same untouched tab/lease and full text match.
@@ -241,7 +264,7 @@ async function startQueuedHandoff(j,jobs){
  // Persist a safe stop marker before creating a tab; a crash cannot retry blindly.
  j.handoffStartedAt=started;j.enabled=false;j.transition='new';j.waitTab=false;j.status='専用タブ作成中（中断時は手動確認）';recordTiming(j,'handoff-start',started,wait);await save(jobs,false);
  if((await get()).paused){j.enabled=true;delete j.transition;delete j.handoffStartedAt;j.status='引き継ぎ順番待ち（制限・停止中）';await save(jobs,false);return;}
- const t=await chrome.tabs.create({url:'https://chatgpt.com/',active:false});j.tabId=t.id;j.handoffTabId=t.id;j.handoffKnownUrls=[...new Set([...known,...jobs.map(y=>y.url)])];j.handoffNonce=crypto.randomUUID();await chrome.storage.session.set({[leaseKey(j.id)]:{version:LEASE_VERSION,nonce:j.handoffNonce,tabId:t.id}});j.handoffSubmitted=false;j.handoffInteracted=false;j.handoffDeadline=Date.now()+300000;j.waitTab=true;j.enabled=true;j.next=Date.now()+60000;j.status='会話長上限：新規チャット準備中';delete j.handoffQueuedAt;await save(jobs,false);
+ const t=await chrome.tabs.create({url:'https://chatgpt.com/',active:false});j.tabId=t.id;j.handoffTabId=t.id;j.handoffKnownUrls=[...new Set([...known,...jobs.map(y=>y.url)])];j.handoffNonce=crypto.randomUUID();await chrome.storage.session.set({[leaseKey(j.id)]:{version:LEASE_VERSION,nonce:j.handoffNonce,tabId:t.id,markerVersion:1}});j.handoffSubmitted=false;j.handoffInteracted=false;j.handoffDeadline=Date.now()+300000;j.waitTab=true;j.enabled=true;j.next=Date.now()+60000;j.status='会話長上限：新規チャット準備中';delete j.handoffQueuedAt;await save(jobs,false);
 }
 async function tick(){if(running)return;running=true;try{
  const s=await get();if(s.paused)return;const now=Date.now();
@@ -299,7 +322,7 @@ async function tick(){if(running)return;running=true;try{
   j.enabled=false;j.status='送信処理中（中断時は手動確認）';recordTiming(j,'attempt');await save(s.jobs,false);const operationStarted=Date.now();
   const draftLease=j.transition==='new'?await leaseFor(j):null;
   const allowPreparedDraft=owned(j,tab,draftLease)&&draftLease.preClickDraft===true;
-  let result;try{result=(await chrome.scripting.executeScript({target:{tabId:tab.id},func:pageAction,args:[j.transition==='new'?j.handoff:j.message,j.transition==='new'?'https://chatgpt.com/':j.url,j.transition==='new'?j.handoffNonce:null,allowPreparedDraft]}))[0]?.result}catch(e){recordTiming(j,'script-error',Date.now(),Date.now()-operationStarted);j.status='操作失敗：'+String(e.message||e)+'（手動確認が必要）';await save(s.jobs,false);continue;}
+  let result;try{result=(await chrome.scripting.executeScript({target:{tabId:tab.id},func:pageAction,args:[j.transition==='new'?j.handoff:j.message,j.transition==='new'?'https://chatgpt.com/':j.url,j.transition==='new'?j.handoffNonce:null,allowPreparedDraft,false,draftLease?.markerVersion===1?1:0]}))[0]?.result}catch(e){recordTiming(j,'script-error',Date.now(),Date.now()-operationStarted);j.status='操作失敗：'+String(e.message||e)+'（手動確認が必要）';await save(s.jobs,false);continue;}
   const st=result?.status;recordTiming(j,st,Date.now(),Date.now()-operationStarted,result?.inputDiagnostic);
   if(j.transition==='new'&&result?.beforeSend===true&&result.draftAttempted===true&&owned(j,tab,draftLease)){
    await chrome.storage.session.set({[leaseKey(j.id)]:{...draftLease,preClickDraft:true}});
