@@ -1,0 +1,114 @@
+# Other PN pass 11 — 2026-12-08 JST
+
+106 fresh HASH T/L query subjects (33–29 arcsec); previous small 1–3, priority 1–12, recommended and other 1–10 ID lists checked; four 33″ ties excluded. Catalogue and release profiles fetched from main. Individual and grouped exact-name searches actually submitted. Counts {"lead":20,"biblio":25,"queryOnly":61}. Search excerpts only for PDFs, no PDF page/figure review claimed. One direct JPEG visually inspected (H 3-75); no image met all conditions for adoption. No app/cache changes. Conditional H 3-75 original retrieval deferred, not retry now. No actual AstroBin search UI, public browser, old survey comparison or full JS test.
+
+## Per-target results
+- 1065 | Hen 2-169 | 33 | lead | https://astroimages.bine-und-franz.de/en/bilder/planetarische-nebel/ ; https://www.hansonastronomy.com/jaws ; named in photographer galleries, individual permission and framing unverified.
+- 2094 | PHR J1759-2915 | 33 | biblio | https://www.drdjones.net/bcspn/
+- 2246 | PHR J1737-2126 | 33 | queryOnly | Name/PNG submitted in exact-name or grouped query; no attributable result reviewed; not complete review.
+- 2453 | PHR J1823-0214 | 33 | queryOnly | Name/PNG submitted in exact-name or grouped query; no attributable result reviewed; not complete review.
+- 2481 | PHR J1845+0021 | 33 | queryOnly | Name/PNG submitted in exact-name or grouped query; no attributable result reviewed; not complete review.
+- 2766 | PHR J1300-5621 | 33 | queryOnly | Name/PNG submitted in exact-name or grouped query; no attributable result reviewed; not complete review.
+- 2786 | PHR J1326-6103 | 33 | queryOnly | Name/PNG submitted in exact-name or grouped query; no attributable result reviewed; not complete review.
+- 2798 | PHR J1335-6015 | 33 | biblio | https://go-astronomy.com/planetary-nebulae.php
+- 2899 | BMP J1533-5319 | 33 | queryOnly | Name/PNG submitted in exact-name or grouped query; no attributable result reviewed; not complete review.
+- 3012 | MeWe 2-5 | 33 | biblio | https://arxiv.org/abs/astro-ph/0405586
+- 3051 | PHR J1651-3621 | 33 | queryOnly | Name/PNG submitted in exact-name or grouped query; no attributable result reviewed; not complete review.
+- 3128 | PHR J1734-3426 | 33 | biblio | https://simbad.idia.ac.za/simbad/sim-id?Ident=%403878116&Name=PN+G354.0-00.8&submit=submit
+- 3243 | PHR J1753-3228 | 33 | queryOnly | Name/PNG submitted in exact-name or grouped query; no attributable result reviewed; not complete review.
+- 4194 | JaSt 45 | 33 | queryOnly | Name/PNG submitted in exact-name or grouped query; no attributable result reviewed; not complete review.
+- 4299 | MPA J1802-2807 | 33 | queryOnly | Name/PNG submitted in exact-name or grouped query; no attributable result reviewed; not complete review.
+- 4391 | PHR J1757-1711 | 33 | queryOnly | Name/PNG submitted in exact-name or grouped query; no attributable result reviewed; not complete review.
+- 4811 | WOW 1 | 33 | queryOnly | Name/PNG submitted in exact-name or grouped query; no attributable result reviewed; not complete review.
+- 5415 | [GKF2010] MN102 | 33 | biblio | https://academic.oup.com/mnras/article/405/2/1047/1181332
+- 15806 | Ou 5 | 33 | lead | https://academic.oup.com/mnras/article/545/3/staf2195/8377275 ; indexed three-colour ALFOSC-NOT Fig.3(a) lead; article open/find failed, individual figure license and actual image unverified.
+- 23446 | Pa 42 | 33 | queryOnly | Name/PNG submitted in exact-name or grouped query; no attributable result reviewed; not complete review.
+- 32391 | Alba-1 | 33 | queryOnly | Name/PNG submitted in exact-name or grouped query; no attributable result reviewed; not complete review.
+- 868 | Hen 2-48 | 32.6 | lead | https://www.pnebulae.net/scheda.php?id=763 ; image listing, direct image and license unverified.
+- 3156 | PHR J1710-2946 | 32.4 | queryOnly | Name/PNG submitted in exact-name or grouped query; no attributable result reviewed; not complete review.
+- 4190 | JaSt 2-4 | 32.2 | biblio | https://pmc.ncbi.nlm.nih.gov/articles/PMC9444993/ ; indexed binary-central-star study.
+- 241 | DeHt 10 | 32 | lead | https://planetarynebulae.net/tableau_spectres/DeHt_10_fiche.pdf ; search excerpt PanSTARRS survey; PDF not inspected.
+- 356 | HaTr 10 | 32 | lead | https://iopscience.iop.org/article/10.1086/316423/pdf ; indexed monochromatic four-panel figure, not inspected; no standalone color portrait confirmed.
+- 497 | Hen 1-5 | 32 | lead | https://astrobasics.de/galerie/kataloge/sonstige/ ; WikiSky snapshot, not independent dedicated portrait.
+- 2093 | PHR J1811-3042 | 32 | biblio | https://simbad.idia.ac.za/simbad/sim-id?Ident=%403878350&Name=PN+G001.2-05.6&submit=submit
+- 2190 | PHR J1743-2431 | 32 | queryOnly | Name/PNG submitted in exact-name or grouped query; no attributable result reviewed; not complete review.
+- 2195 | PHR J1803-2702 | 32 | queryOnly | Name/PNG submitted in exact-name or grouped query; no attributable result reviewed; not complete review.
+- 2265 | PHR J1813-2505 | 32 | queryOnly | Name/PNG submitted in exact-name or grouped query; no attributable result reviewed; not complete review.
+- 2320 | PHR J1811-2100 | 32 | queryOnly | Name/PNG submitted in exact-name or grouped query; no attributable result reviewed; not complete review.
+- 2565 | PHR J0726-2858 | 32 | biblio | https://simbad.idia.ac.za/simbad/sim-id?Ident=%403877725&Name=PN+G242.5-05.9&submit=submit
+- 2566 | PHR J0732-2825 | 32 | biblio | https://simbad.idia.ac.za/simbad/sim-id?Ident=%403877729&Name=PN+G242.6-04.4&submit=submit
+- 2856 | PHR J1440-5350 | 32 | queryOnly | Name/PNG submitted in exact-name or grouped query; no attributable result reviewed; not complete review.
+- 2915 | MPA J1602-5543 | 32 | biblio | https://simbad.idia.ac.za/simbad/sim-id?Ident=%404700771&Name=PN+G327.5-02.2&submit=submit
+- 8528 | IRAS 19086+0603 | 32 | lead | https://doi.org/10.1051/0004-6361/202556899 ; radio contours on optical background, standalone color portrait unverified.
+- 8535 | IPHASX J191716.4+033447 | 32 | biblio | https://simbad.idia.ac.za/simbad/sim-ref?bibcode=2023RAA....23d5006A&simbo=on
+- 15554 | Pa 18 | 32 | queryOnly | Name/PNG submitted in exact-name or grouped query; no attributable result reviewed; not complete review.
+- 22850 | RaMul 2 | 32 | biblio | https://doi.org/10.1051/0004-6361/202449227
+- 23455 | Pa 51 | 32 | queryOnly | Name/PNG submitted in exact-name or grouped query; no attributable result reviewed; not complete review.
+- 1108 | SuWt 3 | 31.9 | queryOnly | Name/PNG submitted in exact-name or grouped query; no attributable result reviewed; not complete review.
+- 4133 | Hen 2-82 | 31.8 | lead | https://www.pnebulae.net/scheda.php?id=791 ; image listing, rights unverified.
+- 1257 | Terz N 21 | 31.5 | queryOnly | Name/PNG submitted in exact-name or grouped query; no attributable result reviewed; not complete review.
+- 723 | H 3-75 | 31 | lead | https://www.imagingdeepspace.com/h-3-75 ; https://cdn1.artcltn.com/storage/31639/01a016ad-2000-7377-9afb-a30f7599af86/h3-75-crop-v2_orig.jpg?w=1080 ; direct JPEG visually inspected, blue core and halo occupying about 8% of image width; 36.9 h LRGB/Ha/OIII, matching PNG. Third-party individual CC BY-NC-SA 4.0 listing https://astrobasics.de/galerie/kataloge/sonstige/ ; linked original https://telescopius.com/pictures/view/73459/PK/193-9.1/planetary-nebula/by-petergoodhew inaccessible, larger AstroBin https://www.astrobin.com/full/wl98fn/F/?mod=&real= inaccessible. Conditional retrieval queue: require same image and license verification, adequate full-res crop. Not adopted.
+- 1262 | Terz N 8 | 31 | queryOnly | Name/PNG submitted in exact-name or grouped query; no attributable result reviewed; not complete review.
+- 2080 | PPA J1810-3104 | 31 | queryOnly | Name/PNG submitted in exact-name or grouped query; no attributable result reviewed; not complete review.
+- 2122 | PHR J1803-2848 | 31 | queryOnly | Name/PNG submitted in exact-name or grouped query; no attributable result reviewed; not complete review.
+- 2157 | PHR J1732-2408 | 31 | queryOnly | Name/PNG submitted in exact-name or grouped query; no attributable result reviewed; not complete review.
+- 2418 | PHR J1834-0824 | 31 | queryOnly | Name/PNG submitted in exact-name or grouped query; no attributable result reviewed; not complete review.
+- 2731 | PHR J1212-6407 | 31 | biblio | https://simbad.idia.ac.za/simbad/sim-id?Ident=%403877840&Name=PN+G298.6-01.5&submit=submit
+- 2810 | PHR J1413-6454 | 31 | queryOnly | Name/PNG submitted in exact-name or grouped query; no attributable result reviewed; not complete review.
+- 2824 | PHR J1420-5933 | 31 | queryOnly | Name/PNG submitted in exact-name or grouped query; no attributable result reviewed; not complete review.
+- 2841 | PHR J1447-6127 | 31 | biblio | https://go-astronomy.com/constellations.php?Name=Circinus
+- 2919 | PHR J1552-5254 | 31 | queryOnly | Name/PNG submitted in exact-name or grouped query; no attributable result reviewed; not complete review.
+- 4331 | Kn 37 | 31 | biblio | https://www.pnebulae.net/scheda.php?id=1233 ; spectroscopy excerpt.
+- 8469 | IPHASX J062937.8+065220 | 31 | lead | https://academic.oup.com/mnras/article/508/2/1599/6373477 ; narrowband imaging catalogue, no independent portrait verified.
+- 15662 | IPHASX J200041.5+283023 | 31 | queryOnly | Name/PNG submitted in exact-name or grouped query; no attributable result reviewed; not complete review.
+- 31919 | PN G173.7-09.2 | 31 | lead | https://www.pnebulae.net/scheda.php?id=1313 ; Kn 133 alias, matching PNG, individual image rights unverified.
+- 33288 | PNG002.96-01.45 | 31 | queryOnly | Name/PNG submitted in exact-name or grouped query; no attributable result reviewed; not complete review.
+- 1064 | K 1-31 | 30.8 | queryOnly | Name/PNG submitted in exact-name or grouped query; no attributable result reviewed; not complete review.
+- 10061 | IPHASX J193740.4+203547 | 30.7 | lead | https://planetarynebulae.net/FR/page_np.php?id=254 ; spectroscopy and alias, image rights not verified.
+- 1216 | SB 47 | 30.6 | queryOnly | Name/PNG submitted in exact-name or grouped query; no attributable result reviewed; not complete review.
+- 15661 | IPHASX J195343.7+202635 | 30.6 | queryOnly | Name/PNG submitted in exact-name or grouped query; no attributable result reviewed; not complete review.
+- 2358 | PHR J1825-1839 | 30.5 | queryOnly | Name/PNG submitted in exact-name or grouped query; no attributable result reviewed; not complete review.
+- 8608 | IPHASX J215842.3+533003 | 30.5 | queryOnly | Name/PNG submitted in exact-name or grouped query; no attributable result reviewed; not complete review.
+- 900 | LoTr 4 | 30.4 | lead | https://academic.oup.com/mnras/article/440/2/1345/1019195 ; scientific montage; standalone optical color image unverified.
+- 8583 | IPHASX J195400.8+315554 | 30.3 | queryOnly | Name/PNG submitted in exact-name or grouped query; no attributable result reviewed; not complete review.
+- 1179 | Wray 16-411 | 30 | lead | https://doi.org/10.1051/0004-6361/201527199 ; monochromatic atlas, no optical color portrait.
+- 2227 | PHR J1733-2151 | 30 | queryOnly | Name/PNG submitted in exact-name or grouped query; no attributable result reviewed; not complete review.
+- 2228 | BMP J1749-2356 | 30 | biblio | https://pure.manchester.ac.uk/ws/portalfiles/portal/156333157/FULL_TEXT.PDF ; indexed catalogue entry, not read.
+- 2267 | PHR J1815-2513 | 30 | queryOnly | Name/PNG submitted in exact-name or grouped query; no attributable result reviewed; not complete review.
+- 2302 | PTB 26 | 30 | queryOnly | Name/PNG submitted in exact-name or grouped query; no attributable result reviewed; not complete review.
+- 2374 | PHR J1824-1505 | 30 | biblio | https://simbad.idia.ac.za/simbad/sim-id?Ident=%403878393&Name=PN+G016.4-00.9&submit=submit
+- 2431 | PHR J1911-1049 | 30 | queryOnly | Name/PNG submitted in exact-name or grouped query; no attributable result reviewed; not complete review.
+- 2526 | BMP J0715-0826 | 30 | queryOnly | Name/PNG submitted in exact-name or grouped query; no attributable result reviewed; not complete review.
+- 2601 | PHR J0911-4205 | 30 | biblio | https://simbad.idia.ac.za/simbad/sim-id?Ident=%403877767&Name=PN+G265.4%2B04.2&submit=submit
+- 2605 | PHR J0840-4842 | 30 | biblio | https://simbad.idia.ac.za/simbad/sim-id?Ident=%403877754&Name=PN+G266.8-04.2&submit=submit
+- 3002 | PHR J1721-5122 | 30 | queryOnly | Name/PNG submitted in exact-name or grouped query; no attributable result reviewed; not complete review.
+- 3135 | PHR J1712-3049 | 30 | queryOnly | Name/PNG submitted in exact-name or grouped query; no attributable result reviewed; not complete review.
+- 9644 | IPHASX J022045.0+631134 | 30 | lead | https://academic.oup.com/mnras/article/508/2/1599/6373477 ; narrowband catalogue, individual color image unverified.
+- 11092 | PHR J0844-4407 | 30 | queryOnly | Name/PNG submitted in exact-name or grouped query; no attributable result reviewed; not complete review.
+- 15802 | Fe 4 | 30 | lead | https://www.astroscu.unam.mx/apn6/PROCEEDINGS/A1_Acker.pdf ; discovery figure indexed, not inspected, license unknown.
+- 22849 | Ga 1 | 30 | queryOnly | Name/PNG submitted in exact-name or grouped query; no attributable result reviewed; not complete review.
+- 23333 | Kn 110 | 30 | lead | https://www.pnebulae.net/scheda.php?id=1292 ; image listing, license unknown.
+- 23432 | Pa 157 | 30 | biblio | https://doi.org/10.1051/0004-6361/202451591
+- 23444 | Pa 39 | 30 | queryOnly | Name/PNG submitted in exact-name or grouped query; no attributable result reviewed; not complete review.
+- 32235 | Dr 32 | 30 | queryOnly | Name/PNG submitted in exact-name or grouped query; no attributable result reviewed; not complete review.
+- 32326 | St 37 | 30 | biblio | https://planetarynebulae.net/images/St_37_fiche.pdf ; indexed spectroscopy.
+- 33603 | PaMor 2 | 30 | biblio | https://planetarynebulae.net/EN/page_np_nonpubliees.php
+- 33722 | HorFulEvReb 1 | 30 | lead | https://mayflower-hyperboloid-62nw.squarespace.com/blog/horfulevreb-1 ; https://planetarynebulae.net/EN/page_np.php?id=1191 ; discovery image lead, rights unverified.
+- 33875 | Sl 5 | 30 | queryOnly | Name/PNG submitted in exact-name or grouped query; no attributable result reviewed; not complete review.
+- 33886 | TelCom 1 | 30 | lead | https://astrotelesco.com/discoveries ; https://app.astrobin.com/i/5tlo04?r=H ; creator pages opened, 65h05m integration, target named, paired field; individual license and direct image not verified.
+- 33894 | DeGaPe 85 | 30 | queryOnly | Name/PNG submitted in exact-name or grouped query; no attributable result reviewed; not complete review.
+- 2617 | PHR J0855-5310 | 29.9 | queryOnly | Name/PNG submitted in exact-name or grouped query; no attributable result reviewed; not complete review.
+- 15667 | IPHASX J212151.8+473301 | 29.9 | queryOnly | Name/PNG submitted in exact-name or grouped query; no attributable result reviewed; not complete review.
+- 22858 | Pa 34 | 29.5 | lead | https://planetarynebulae.net/tableau_spectres/Ra_11_Pa_34_fiche.pdf ; indexed DSS Red, PDF not inspected.
+- 10 | SB 1 | 29.4 | queryOnly | Name/PNG submitted in exact-name or grouped query; no attributable result reviewed; not complete review.
+- 4130 | Hf 4 | 29.1 | biblio | https://www.youreyesinspace.com/deep-sky/hf-4
+- 2347 | PHR J1757-1556 | 29 | biblio | https://simbad.idia.ac.za/simbad/sim-id?Ident=%402562955&Name=PTB+17&submit=submit
+- 2362 | PHR J1808-1506 | 29 | queryOnly | Name/PNG submitted in exact-name or grouped query; no attributable result reviewed; not complete review.
+- 2645 | PHR J1010-5146 | 29 | queryOnly | Name/PNG submitted in exact-name or grouped query; no attributable result reviewed; not complete review.
+- 2825 | PHR J1416-5809 | 29 | queryOnly | Name/PNG submitted in exact-name or grouped query; no attributable result reviewed; not complete review.
+- 4344 | Kn 3 | 29 | queryOnly | Name/PNG submitted in exact-name or grouped query; no attributable result reviewed; not complete review.
+- 4382 | Kn 21 | 29 | queryOnly | Name/PNG submitted in exact-name or grouped query; no attributable result reviewed; not complete review.
+- 8539 | IPHASX J192146.7+172055 | 29 | biblio | https://simbad.idia.ac.za/simbad/sim-id?Ident=%4010060390&Name=PN+G051.7%2B01.3&submit=submit
+
+## Counts and next
+106 query subjects, 45 attributable results, 61 query-only. Cumulative small manual query subjects 973+106=1079. Provisional unsubmitted queue 2012→1906 by arithmetic only; query-only backlog passes 7–11 246+61=307. Ledger representative images unchanged 143 (113 small, 30 large); previous direct estimate 142 unreconciled. Next remaining 29″ ties; do not declare initial review complete until query-only backlog is resolved. No retry phase before first-pass completion.
