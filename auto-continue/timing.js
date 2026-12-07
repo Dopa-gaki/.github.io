@@ -1,3 +1,17 @@
+// Compare only user-supplied local configuration, not chat content.
+function duplicateHandoff(jobs,job,id){const key=String(job.handoff||'').replace(/\s+/gu,' ').trim();return !!key&&jobs.some(y=>y.id!==id&&String(y.handoff||'').replace(/\s+/gu,' ').trim()===key);}
+// Classify the latest saved status, not historical errors or chat content.
+function jobWarnings(j,s,now=Date.now()){
+ const reasons=[];const status=String(j.status||'');
+ if(duplicateHandoff(s.jobs||[],j,j.id))reasons.push('別ジョブと同一の引き継ぎ指示');
+ if(s.paused&&s.pauseKind==='restriction'&&j.enabled)reasons.push('サービス側の制限により保留');
+ if(!j.enabled&&status!=='手動停止'){
+  const inFlight=/^(?:送信処理中|専用タブ作成中)/.test(status);
+  if(!inFlight||!Number.isFinite(j.timing?.log?.at(-1)?.at)||now-j.timing.log.at(-1).at>120000)reasons.push(status||'異常停止・要確認');
+ }else if(j.enabled&&/^(?:入力欄の準備待ち|入力できなかったため待機|入力未確認|下書き保持|送信ボタン準備待ち|送信ボタン無効)/.test(status))reasons.push(status);
+ if(j.enabled&&j.transition&&j.handoffCandidate)reasons.push('引き継ぎ先の確認が必要');
+ return [...new Set(reasons)];
+}
 // Local timing metadata only; never read or export chat content, URLs or prompts.
 const TIMING_LOG_LIMIT=300;
 const TIMING_MAX_MINUTES=180;
