@@ -1,0 +1,74 @@
+# Other PN pass 19 — 2026-12-08 JST
+
+69 new HASH T/L query subjects (16–15 arcsec). Latest catalogue, app and HANDOFF fetched; candidate HASH ID rows checked against other 1–18, priority 1–12 and manual small/large/recommended records. Individual and OR-grouped exact-name web searches actually submitted. Counts {"queryOnly":41,"biblio":19,"lead":9}. QueryOnly is not completed review. No direct image visually verified, no qualifying adoption or licensed failed retrieval. SADR 4 gallery and St 3-1 individual copyright/field metadata checked on source HTML; other indexed PDF snippets are discovery leads only, not PDF analysis. No app/cache changes; no actual AstroBin search UI, public display, regression tests.
+
+## Per-target results
+- 2056 | MPA J1754-2957 | 16 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 2059 | PHR J1738-2746 | 16 | biblio | https://www.academia.edu/24850400/A_Catalog_of_Mipsgal_Disk_and_Ring_Sources — Indexed exact-name catalogue row
+- 2071 | PHR J1725-2534 | 16 | biblio | https://academic.oup.com/mnras/article/506/4/5223/6322834 — K2 table
+- 2109 | PHR J1809-2952 | 16 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 2117 | PPA J1803-2855 | 16 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 2120 | PHR J1744-2624 | 16 | biblio | https://simbad.idia.ac.za/simbad/sim-id?Ident=%402494901&Name=JaSt+50&submit=submit — Exact alias JaSt 50
+- 2133 | PPA J1800-2818 | 16 | biblio | https://simbad.idia.ac.za/simbad/sim-id?Ident=%403878279&Name=PPA+J1800-2818&submit=submit — SIMBAD
+- 2150 | PHR J1804-2833 | 16 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 2170 | PHR J1808-2835 | 16 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 2188 | PHR J1737-2341 | 16 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 2243 | PHR J1805-2520 | 16 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 2264 | PPA J1818-2541 | 16 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 2270 | PHR J1818-2531 | 16 | biblio | https://pure.manchester.ac.uk/ws/portalfiles/portal/156333157/FULL_TEXT.PDF#page=180 — Indexed catalogue excerpt only
+- 2299 | PPA J1819-2405 | 16 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 2375 | PHR J1809-1300 | 16 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 2386 | MPA J1818-1224 | 16 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 2409 | PHR J1818-0902 | 16 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 2491 | PHR J1917-0240 | 16 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 2504 | PHR J1921+0136 | 16 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 2606 | MPA J0843-4821 | 16 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 2733 | PHR J1213-6344 | 16 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 2896 | PHR J1548-5629 | 16 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 2901 | BMP J1509-4707 | 16 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 3010 | MPA J1632-4220 | 16 | biblio | https://simbad.cfa.harvard.edu/simbad/sim-id?Ident=%402313800&Name=IRAS+16290-4214&submit=submit — Exact alias, MASH-II imaging reference
+- 3019 | MPA J1706-4434 | 16 | lead | https://academic.oup.com/mnras/article/506/2/2232/6274685 — Radio survey table; indexed conference montage in https://indico.ict.inaf.it/event/2535/contributions/16684/attachments/7530/15528/OurGalaxy_cbordiu.pdf#page=16; individual image and rights unverified
+- 3026 | PHR J1707-4309 | 16 | biblio | https://openaccess.inaf.it/bitstream/20.500.12386/29876/1/riggi21.pdf#page=30 — Indexed exact-name table only
+- 3030 | MPA J1723-4419 | 16 | biblio | https://www.researchgate.net/publication/341565459_Catalogue_of_central_stars_of_planetary_nebulae_Expanded_edition — Exact catalogue row
+- 3107 | PPA J1746-3725 | 16 | biblio | https://go-astronomy.com/planetary-nebulae.php — Exact catalogue row
+- 3147 | PHR J1712-3021 | 16 | lead | https://www.pnebulae.net/scheda.php?id=593 — Search result associates name with K 6-22; identity and image unverified
+- 3188 | Terz N 7 | 16 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 3202 | MPA J1747-3326 | 16 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 3278 | MPA J1730-2726 | 16 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 3288 | PHR J1805-3140 | 16 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 4121 | K 3-73 | 16 | lead | https://academic.oup.com/mnras/article/553/1/stag1980/8943805 — H-alpha atlas entry, drawing lead https://www.czsky.eu/constellation/Cyg/info; no multiband portrait verified
+- 4163 | Terz N 67 | 16 | biblio | https://doi.org/10.1093/mnras/stv1516 — Exact diameter table and SIMBAD
+- 4446 | JaSt 11 | 16 | biblio | https://www.researchgate.net/publication/361206172_A_new_statistical_distance_scale_for_planetary_nebulae_based_on_Gaia_EDR3 — Exact catalogue row
+- 4769 | PM 1-246 | 16 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 5509 | MGE 000.9363+01.3962 | 16 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 5623 | MB 4001 | 16 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 10881 | Kn 20 | 16 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 15560 | Pa 23 | 16 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 23313 | LDu 31 | 16 | lead | https://planetarynebulae.net/EN/page_np.php?id=115 — Object page opened; survey images and spectroscopy listed; site all rights reserved; no individual image checked
+- 23357 | Kn 74 | 16 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 31899 | CTIOJ181057.79-271822.5 | 16 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 34302 | SADR 4 | 16 | lead | https://planetarynebulae.net/EN/page_np.php?id=1283 — Object page opened; H-alpha/[O III] by G. Coulon, DECaPS DR2 gallery label, site rights reserved; no image viewed or license verified
+- 1062 | Hen 3-1312 | 15.9 | biblio | https://www.aanda.org/articles/aa/pdf/2004/03/aa3913.pdf#page=1 — Indexed spectroscopy paper; post-AGB binary classification issue, no portrait verified
+- 2359 | PHR J1832-1914 | 15.8 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 2765 | PHR J1257-6216 | 15.7 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 1167 | SB 38 | 15.6 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 2114 | PPA J1759-2834 | 15.6 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 4254 | SB 52 | 15.6 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 933 | Wray 16-120 | 15.5 | biblio | https://www.deepskycorner.ch/catalogs.en.php?cat=PNG&const=Cru — Exact PNG and ESO 131-15 alias
+- 2258 | PPA J1807-2439 | 15.5 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 2289 | PHR J1752-2102 | 15.5 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 2866 | PHR J1532-6203 | 15.5 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 17328 | Ra 1 | 15.5 | biblio | https://planetarynebulae.net/EN/page_np_resultat.php?id=231 — Exact PNG catalogue row
+- 32020 | Pre 46 | 15.5 | lead | https://skyhuntblog.wordpress.com/planetary-nebulae/my-planetary-nebula-candidates/ — Discoverer page candidate listing; PNnet survey page opened, no verified portrait/license
+- 32050 | Rai 1 | 15.5 | biblio | https://planetarynebulae.net/EN/page_np_resultat.php?id=301 — Exact PNG catalogue row
+- 8533 | IPHASX J191445.1+133219 | 15.4 | lead | https://academic.oup.com/mnras/article/508/2/1599/6373477 — Exact atlas row; article open failed; individual panel/rights unverified
+- 2382 | SB 24 | 15.3 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 24 | Terz N 41 | 15.2 | biblio | https://www.academia.edu/72421229/Binary_Central_Stars_of_Planetary_Nebulae_Identified_With_Kepler_K2 — Exact K2 row
+- 1323 | KFL 3 | 15.2 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 10013 | IPHASX J191727.0+082036 | 15.2 | biblio | https://www.researchgate.net/publication/263582551_First_release_of_the_IPHAS_catalogue_of_new_extended_planetary_nebulae — Exact atlas row; individual portrait not confirmed
+- 2639 | PHR J0943-5358 | 15.1 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 2797 | PHR J1341-6427 | 15.1 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 336 | Vy 1-4 | 15 | biblio | https://simbad.idia.ac.za/simbad/sim-id?Ident=%402613902&Name=PN+Vy++1-4&submit=submit — Exact object; Vy 1-1 images excluded
+- 414 | PM 1-276 | 15 | lead | https://arxiv.org/pdf/2012.02716#page=33 — Indexed panel (d) exact PNG; no PDF image analysis, direct panel and rights unverified
+- 544 | Sa 4-1 | 15 | biblio | https://simbad.idia.ac.za/simbad/sim-id?Ident=%40372185&Name=PN+Sa++4-1&submit=submit — Exact SIMBAD object
+- 759 | St 3-1 | 15 | lead | https://astrobasics.de/galerie/kataloge/sonstige/ — Individual entry opened: WikiSky snapshot copyright, listed FOV 7.2 × 5.4 arcsec smaller than target; no direct image or reuse permission verified
