@@ -2388,7 +2388,7 @@ const PN_FEATURED_EMBEDDED={
 // Bundled images (including user-exported images) are preferred over network sources.
 // The six additional photos below are externally sourced until a user saves an offline package.
 const PN_FEATURED_OFFLINE_KEY='pnmap_famous_photo_preview_v3_';
-function pnFeaturedOfflineKey(id){return PN_FEATURED_OFFLINE_KEY+(id==='148.4+57.0'?'m97-v2_':'')+id;}
+function pnFeaturedOfflineKey(id){return PN_FEATURED_OFFLINE_KEY+(id==='148.4+57.0'?'m97-v3_':'')+id;}
 // Keep successfully fetched previews in memory even when localStorage is unavailable.
 const pnRuntimeThumbnailCache=new Map();
 const PN_FEATURED_OFFLINE_SPECS={"060.8-03.6":{"name":"M27","urls":["https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/M27_-_Noao-m27.jpg/360px-M27_-_Noao-m27.jpg","https://storage.noirlab.edu/media/archives/images/screen/noao-m27.jpg"],"source":"https://commons.wikimedia.org/wiki/File:M27_-_Noao-m27.jpg","credit":"REU program / NOIRLab / NSF / AURA · CC BY 4.0 · reduced preview"},"130.9-10.5":{"name":"M76","urls":["https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/Little_Dumbbell_Nebula_M76.jpg/360px-Little_Dumbbell_Nebula_M76.jpg","https://cdn.esahubble.org/archives/images/screen/heic2408a.jpg"],"source":"https://esahubble.org/images/heic2408a/","credit":"NASA / ESA / STScI / A. Pagan (STScI) · CC BY 4.0 · reduced preview"},"148.4+57.0":{"name":"M97","urls":["https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/The_Owl_Nebula_M97_Goran_Nilsson_%26_The_Liverpool_Telescope.jpg/1280px-The_Owl_Nebula_M97_Goran_Nilsson_%26_The_Liverpool_Telescope.jpg","https://upload.wikimedia.org/wikipedia/commons/1/10/The_Owl_Nebula_M97_Goran_Nilsson_%26_The_Liverpool_Telescope.jpg"],"source":"https://commons.wikimedia.org/wiki/File:The_Owl_Nebula_M97_Goran_Nilsson_%26_The_Liverpool_Telescope.jpg","credit":"Göran Nilsson & The Liverpool Telescope · CC BY-SA 4.0"},"118.8-74.7":{"name":"NGC 246","urls":["https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/Skull_Nebula_NGC_246_(gemini0603a).jpg/360px-Skull_Nebula_NGC_246_(gemini0603a).jpg","https://storage.noirlab.edu/media/archives/images/screen/gemini0603a.jpg"],"source":"https://noirlab.edu/public/images/gemini0603a/","credit":"International Gemini Observatory / NOIRLab / NSF / AURA · CC BY 4.0 · reduced preview"},"205.1+14.2":{"name":"Abell 21","urls":["https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/ESO_Very_Large_Telescope_images_the_Medusa_Nebula.jpg/360px-ESO_Very_Large_Telescope_images_the_Medusa_Nebula.jpg","https://cdn.eso.org/images/screen/eso1520a.jpg"],"source":"https://www.eso.org/public/images/eso1520a/","credit":"ESO · CC BY 4.0 · reduced preview"},"093.4+05.4":{"name":"NGC 7008","urls":["https://upload.wikimedia.org/wikipedia/commons/thumb/e/ed/NGC_7008_(noao-n7008starkey).jpg/360px-NGC_7008_(noao-n7008starkey).jpg","https://storage.noirlab.edu/media/archives/images/screen/noao-n7008starkey.jpg"],"source":"https://commons.wikimedia.org/wiki/File:NGC_7008_(noao-n7008starkey).jpg","credit":"KPNO / NOIRLab / NSF / AURA / Donn & Aaron Starkey / Adam Block · CC BY 4.0 · reduced preview"}};
@@ -2644,10 +2644,12 @@ function photoCandidates(p,mode,forceSurvey,size=420){
   items.push({key,label:(label||item.label),url,credit:item.credit,source:server});
  }
  function addPair(key){add(key,DSS_SERVICE,photoSurveyDefs[key].label);add(key,DSS_MIRROR,photoSurveyDefs[key].label+'（予備）');}
- const localFeatured=mode==='auto'&&!forceSurvey?pnOfflineFeaturedCandidate(p):null;
+ const preferM97=mode==='auto'&&!forceSurvey&&pnIsM97(p);
+ if(preferM97)for(const candidate of pnM97Portraits()){items.push(candidate);keys.add(candidate.url);}
+ const localFeatured=mode==='auto'&&!forceSurvey&&!preferM97?pnOfflineFeaturedCandidate(p):null;
  if(localFeatured){items.push(localFeatured);keys.add(localFeatured.url);}
  const featured=featuredImages[p.id];
- if(mode==='auto' && featured && !forceSurvey && featured.url){items.push({key:'featured',label:'天体写真',...featured});keys.add(featured.url);}
+ if(mode==='auto' && featured && !forceSurvey && featured.url&&!keys.has(featured.url)){items.push({key:'featured',label:'天体写真',...featured});keys.add(featured.url);}
  // The selected survey is preferred, but partial coverage must never prevent all-sky fallback.
  if(mode!=='auto' && photoSurveyDefs[mode])addPair(mode);
  if(mode==='auto')add('dss-color',DSS_SERVICE,'DSS2 カラー');
@@ -2959,6 +2961,9 @@ function pnOverviewSurveyCandidate(view,key,server=DSS_SERVICE){
 }
 const pnClassicColorIDs=new Set(['036.1-57.1','060.8-03.6','093.4+05.4','118.8-74.7','130.9-10.5','148.4+57.0','205.1+14.2']);
 function pnPreferClassicColor(p){return pnClassicColorIDs.has(p.id);}
+// M97 must use the current licensed portrait before any saved preview.
+function pnIsM97(p){return p?.id==='148.4+57.0'||p?.hashMatchedAs==='148.4+57.0'||Number(p?.hashId)===681;}
+function pnM97Portraits(){const spec=PN_FEATURED_OFFLINE_SPECS['148.4+57.0'];return spec.urls.map(url=>({key:'featured',label:'Liverpool Telescope · HαRGB',url,source:spec.source,credit:spec.credit,verified:true}));}
 function pnOverviewCandidates(p,mode='auto',surveyOnly=false){
  const profile=pnOverviewProfile(p),view=pnOverviewView(p);
  const reviewed=profile?.surveys??[];
@@ -2967,7 +2972,9 @@ function pnOverviewCandidates(p,mode='auto',surveyOnly=false){
  const candidates=[];
  // Keep the former full-nebula color portraits for popular targets.
  // Reviewed survey cutouts remain available as fallback and by manual survey selection.
- if((!profile||pnPreferClassicColor(p))&&mode==='auto'&&!surveyOnly){
+ if(pnIsM97(p)&&mode==='auto'&&!surveyOnly&&navigator.onLine!==false){
+  candidates.push(...pnM97Portraits());
+ }else if((!profile||pnPreferClassicColor(p))&&mode==='auto'&&!surveyOnly){
   const preview=pnOfflineFeaturedCandidate(p);
   if(preview)candidates.push(preview);
   const featured=featuredImages[p.id];

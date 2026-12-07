@@ -23,6 +23,8 @@
 
 - M97（HASH 681、208秒角、PN G148.4+57.0）の代表画像改善指示を受け、旧KPNO画像をLiverpool Telescope HαRGB（Göran Nilsson、CC BY-SA 4.0）へ差し替え。既存登録の改善1、新規登録0。現行58/3053は不変。詳細は 20261208-manual-m97.md。旧プレビューの再利用を防止するためM97のみキャッシュキー変更。
 
+- M97再修正：ユーザーから表示が変わらないとの報告。前回Pagesデプロイ成功を確認。現行の直接画像2URLを再取得・目視確認し、オンライン自動表示の先頭に1280px版、次に原寸版を固定。保存済みプレビューをオンラインM97では先行させない。HASH ID/PNG両方で同定。サーベイ選択と他天体は維持。公開URLは https://dopa-gaki.github.io/.github.io/ 。ブラウザ実画面の検証は未達。
+
 ## 次回着手
 - 最新アプリの pnOverviewProfiles と classic/featured 画像設定、および既存パス台帳を照合して未処理の小型PNを長径順に抽出。
 - 候補（登録済み・精査済みを除外してから作業）：HASH 639 NGC 246、8355 IPHASX J055711.7+282322、8550 IPHASX J193009.3+192129、31916 Pa 163、2834 PHR J1510-6754、787 KLSS 1-8、657 IPHASX J015624.9+652830、655 We 2-5、783 HaWe 9、2404 MPA J1858-1430、2788 PHR J1327-6032、681 NGC 3587、2700 PHR J1133-5721、390 Abell 56、2557 BMP J0700-2607、551 Abell 61、2921 PHR J1533-4824、2978 PHR J1602-4127。
@@ -31,7 +33,7 @@
 
 ## 保存先・最新取得
 - リポジトリ Dopa-gaki/.github.io、main。
-- ルート index.html が読み込むアプリを確認する。現時点 assets/pnmap-app-20261205-dso-host-only.js?v=20261208-m97-color13、アプリ blob 3fba2850d999dc0731ee3d9588469f6f802cfe38。
+- ルート index.html が読み込むアプリを確認する。現時点 assets/pnmap-app-20261205-dso-host-only.js?v=20261208-m97-color14、アプリ blob 4ea72020d53dd9bd0bc80b3f1c245d48a32aa6aa。
 - カタログ assets/pnmap-hashEmbedded-01.js、assets/pnmap-hashEmbedded-02.js。画像設定 pnOverviewProfiles 等。記録 pnmap-pn-image-audit/（本ファイルを含む）。
 - 毎回 main から最新版を取得し、他の変更を上書きしない。新規チャットは最初に本ファイルと最新パス台帳を読む。
 
