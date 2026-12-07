@@ -1,0 +1,113 @@
+# Other PN pass 7 — 2026-12-08 JST
+
+105 HASH T/L new initial search subjects (84–61.4 arcsec), grouped exact-name and individual searches. Candidate extraction used current catalogue, previous handoff, prior audit ID lists and current dedicated release profiles; no complete alias-based UI crossmatch. Search-result limits mean OR queries may return nothing individually attributable to some terms; queryOnly is not full review. Counts: {"adopted":3,"lead":22,"biblio":15,"queryOnly":65}. Only adopted images directly visually checked. All 105 have search attempts logged; queryOnly remains separately identified for targeted follow-up, not marked fully reviewed. No already-reviewed image re-investigated. No actual AstroBin UI searches, no original survey pixel comparison. No new eligible retrieval-failure candidate confirmed (RETRY_QUEUE 8 unchanged).
+
+## Per-target results
+- 31968 | Dr 2 | 84 | queryOnly | Exact-name term submitted in individual or OR query; no individually attributable returned result reviewed. Not full audit; keep query-only status separate.
+- 32364 | StDr 11 | 84 | lead | https://planetarynebulae.net/EN/page_np.php?id=721 ; object-specific catalogue images, rights not verified.
+- 32591 | StDr 42 | 84 | lead | https://planetarynebulae.net/EN/page_np.php?id=840 ; Hα observation; no multiband portrait verified.
+- 33597 | Sl 4 | 84 | lead | https://planetarynebulae.net/EN/page_np.php?id=1116 ; catalogue image, reuse unknown.
+- 2575 | PHR J0843-2514 | 83.5 | lead | https://www.mdpi.com/2075-4434/10/1/32 ; HASH screenshot figure lead, not verified as standalone portrait.
+- 2760 | PHR J1250-6346 | 83 | biblio | SIMBAD
+- 3079 | Wray 16-287 | 83 | queryOnly | Exact-name term submitted in individual or OR query; no individually attributable returned result reviewed. Not full audit; keep query-only status separate.
+- 33001 | PNG000.36+00.97 | 83 | queryOnly | Exact-name term submitted in individual or OR query; no individually attributable returned result reviewed. Not full audit; keep query-only status separate.
+- 4426 | WeSb 6 | 82 | queryOnly | Exact-name term submitted in individual or OR query; no individually attributable returned result reviewed. Not full audit; keep query-only status separate.
+- 23466 | PHR1454-5648 | 82 | lead | https://www.pnebulae.net/scheda.php?id=1373 ; Pa 63 alias, image lead; reuse unknown.
+- 2626 | PHR J0940-5042 | 81 | biblio | SIMBAD
+- 2514 | PHR J0723+0036 | 80 | biblio | SIMBAD
+- 2690 | PHR J1124-5711 | 80 | biblio | SIMBAD bibliography
+- 4369 | Kn 31 | 80 | lead | https://www.imagingdeepspace.com/kn-31 ; dedicated photography, rights not verified.
+- 2657 | PHR J1001-6152 | 79 | biblio | SIMBAD
+- 4362 | Kn 25 | 79 | queryOnly | Exact-name term submitted in individual or OR query; no individually attributable returned result reviewed. Not full audit; keep query-only status separate.
+- 2821 | PHR J1414-5857 | 78 | queryOnly | Exact-name term submitted in individual or OR query; no individually attributable returned result reviewed. Not full audit; keep query-only status separate.
+- 3057 | MPA J1715-3903 | 78 | biblio | SIMBAD
+- 33848 | SFO 1 | 78 | queryOnly | Exact-name term submitted in individual or OR query; no individually attributable returned result reviewed. Not full audit; keep query-only status separate.
+- 4255 | SB 3 | 77.4 | queryOnly | Exact-name term submitted in individual or OR query; no individually attributable returned result reviewed. Not full audit; keep query-only status separate.
+- 911 | Lo 6 | 77 | queryOnly | Exact-name term submitted in individual or OR query; no individually attributable returned result reviewed. Not full audit; keep query-only status separate.
+- 3138 | Sab 41 | 77 | lead | https://doi.org/10.1051/0004-6361/200912176 ; scientific grayscale imaging lead.
+- 2177 | PHR J1759-2712 | 76 | queryOnly | Exact-name term submitted in individual or OR query; no individually attributable returned result reviewed. Not full audit; keep query-only status separate.
+- 2502 | BMP J1917+0200 | 76 | queryOnly | Exact-name term submitted in individual or OR query; no individually attributable returned result reviewed. Not full audit; keep query-only status separate.
+- 2742 | PHR J1224-6023 | 76 | queryOnly | Exact-name term submitted in individual or OR query; no individually attributable returned result reviewed. Not full audit; keep query-only status separate.
+- 10956 | Ou 2 | 76 | lead | https://www.cloudynights.com/forums/topic/941013-bortle-8-sh2-173-and-pn-ou2-6hrs-fra400/ ; secondary object, rights unknown.
+- 1125 | Lo 13 | 75 | queryOnly | Exact-name term submitted in individual or OR query; no individually attributable returned result reviewed. Not full audit; keep query-only status separate.
+- 2768 | PHR J1309-6457 | 75 | queryOnly | Exact-name term submitted in individual or OR query; no individually attributable returned result reviewed. Not full audit; keep query-only status separate.
+- 10896 | Kn 58 | 75 | biblio | https://www.astromerk.de/beobachtungsprojekte/276-planetarische-nebel-von-september-bis-november.html ; observing notes
+- 34282 | Ster 1 | 75 | biblio | https://planetarynebulae.net/FR/page_np.php?id=1262 ; catalogue
+- 884 | Wray 17-40 | 74 | queryOnly | Exact-name term submitted in individual or OR query; no individually attributable returned result reviewed. Not full audit; keep query-only status separate.
+- 2845 | PHR J1454-6146 | 74 | queryOnly | Exact-name term submitted in individual or OR query; no individually attributable returned result reviewed. Not full audit; keep query-only status separate.
+- 4356 | Kn 19 | 74 | lead | https://www.imagingdeepspace.com/kn-19 ; dedicated color photo, rights unverified.
+- 8211 | IPHASX J194240.5+275109 | 74 | queryOnly | Exact-name term submitted in individual or OR query; no individually attributable returned result reviewed. Not full audit; keep query-only status separate.
+- 23452 | Pa 48 | 74 | queryOnly | Exact-name term submitted in individual or OR query; no individually attributable returned result reviewed. Not full audit; keep query-only status separate.
+- 712 | Pu 1 | 73 | biblio | https://youreyesinspace.com/deep-sky/pu-1 ; catalogue
+- 4338 | HoCr 1 | 73 | lead | https://www.imagingdeepspace.com/hocr1 ; dedicated photography, rights unverified.
+- 722 | KLSS 1-5 | 72 | queryOnly | Exact-name term submitted in individual or OR query; no individually attributable returned result reviewed. Not full audit; keep query-only status separate.
+- 1034 | Sp 1 | 72 | adopted | ESO NTT/EFOSC2; https://www.eso.org/public/images/potw1131a/ ; https://cdn.eso.org/images/large/potw1131a.jpg ; original 1702×1702, field 3.41′ square, B/V/R/[O III]/Hα, ESO. Screen and large JPEG visually inspected, entire circular ring and central star. CC BY 4.0 https://www.eso.org/public/outreach/copyright/.
+- 2263 | PHR J1753-2234 | 72 | queryOnly | Exact-name term submitted in individual or OR query; no individually attributable returned result reviewed. Not full audit; keep query-only status separate.
+- 2666 | PHR J1050-5547 | 72 | queryOnly | Exact-name term submitted in individual or OR query; no individually attributable returned result reviewed. Not full audit; keep query-only status separate.
+- 15564 | Pa 27 | 72 | lead | https://stargazerslounge.com/topic/448065-veil-nebula-%E2%80%93-the-cygnus-loop-in-hoo/ ; secondary object, rights unknown.
+- 32290 | Dr 33 | 72 | lead | https://planetarynebulae.net/EN/page_np.php?id=676 ; image lead, rights unknown.
+- 33637 | StDr 167 | 72 | lead | https://planetarynebulae.net/EN/page_np.php?id=1135 ; catalogue lead, rights unknown.
+- 33887 | Br 15 | 72 | lead | https://planetarynebulae.net/EN/page_np.php?id=1243 ; catalogue image, rights unknown.
+- 567 | K 4-55 | 71 | adopted | ESA/Hubble 2025-04-07 reprocessing; https://esahubble.org/images/potw2514a/ ; https://cdn.esahubble.org/archives/images/large/potw2514a.jpg ; original 2943×2791, field 1.49′×1.41′; [O III]/Hα/[N II], ESA/Hubble & NASA, K. Noll. Screen and large JPEG visually inspected, clear concentric shell and diffuse outer structures. CC BY 4.0 policy https://esahubble.org/copyright/.
+- 2656 | BMP J1003-6114 | 71 | queryOnly | Exact-name term submitted in individual or OR query; no individually attributable returned result reviewed. Not full audit; keep query-only status separate.
+- 3011 | PHR J1646-4402 | 71 | queryOnly | Exact-name term submitted in individual or OR query; no individually attributable returned result reviewed. Not full audit; keep query-only status separate.
+- 23354 | Kn 71 | 71 | queryOnly | Exact-name term submitted in individual or OR query; no individually attributable returned result reviewed. Not full audit; keep query-only status separate.
+- 4262 | SB 10 | 70.8 | queryOnly | Exact-name term submitted in individual or OR query; no individually attributable returned result reviewed. Not full audit; keep query-only status separate.
+- 925 | HaTr 1 | 70 | queryOnly | Exact-name term submitted in individual or OR query; no individually attributable returned result reviewed. Not full audit; keep query-only status separate.
+- 941 | ESO 40-11 | 70 | queryOnly | Exact-name term submitted in individual or OR query; no individually attributable returned result reviewed. Not full audit; keep query-only status separate.
+- 3058 | MPA J1729-4043 | 70 | queryOnly | Exact-name term submitted in individual or OR query; no individually attributable returned result reviewed. Not full audit; keep query-only status separate.
+- 3062 | PHR J1710-3732 | 70 | queryOnly | Exact-name term submitted in individual or OR query; no individually attributable returned result reviewed. Not full audit; keep query-only status separate.
+- 4291 | MPA 1758-2841 | 70 | queryOnly | Exact-name term submitted in individual or OR query; no individually attributable returned result reviewed. Not full audit; keep query-only status separate.
+- 4339 | Ri 1 | 70 | lead | https://www.cloudynights.com/forums/topic/991854-first-time-color-images-of-three-very-small-and-faint-planetary-nebulae/ ; color photo lead, rights unknown.
+- 4503 | PM 1-333 | 70 | lead | https://deepskyhosting.com/CDWfdP6 ; photography Evgeniy Osharov, rights unknown.
+- 4560 | WHI B0717-07 | 70 | queryOnly | Exact-name term submitted in individual or OR query; no individually attributable returned result reviewed. Not full audit; keep query-only status separate.
+- 8467 | IPHASX J060412.2+190031 | 70 | queryOnly | Exact-name term submitted in individual or OR query; no individually attributable returned result reviewed. Not full audit; keep query-only status separate.
+- 23293 | Ra 30 | 70 | biblio | https://planetarynebulae.net/FR/page_np.php?id=260 ; catalogue
+- 1123 | MeWe 1-11 | 69 | biblio | MeWe 1-10 and 1-11 scientific literature
+- 2245 | PHR J1811-2557 | 69 | queryOnly | Exact-name term submitted in individual or OR query; no individually attributable returned result reviewed. Not full audit; keep query-only status separate.
+- 2373 | PHR J1828-1549 | 69 | biblio | SIMBAD
+- 2681 | PHR J1107-5855 | 69 | queryOnly | Exact-name term submitted in individual or OR query; no individually attributable returned result reviewed. Not full audit; keep query-only status separate.
+- 4395 | PTB 21 | 69 | queryOnly | Exact-name term submitted in individual or OR query; no individually attributable returned result reviewed. Not full audit; keep query-only status separate.
+- 4259 | SB 8 | 68.6 | queryOnly | Exact-name term submitted in individual or OR query; no individually attributable returned result reviewed. Not full audit; keep query-only status separate.
+- 4419 | IPHASX J194533.6+210808 | 68.5 | queryOnly | Exact-name term submitted in individual or OR query; no individually attributable returned result reviewed. Not full audit; keep query-only status separate.
+- 4427 | Fe 1 | 68.2 | lead | https://www.imagingdeepspace.com/fe-1 ; color photo, paired field, rights unknown.
+- 2632 | PHR0924-5506 | 68 | lead | https://doi.org/10.1051/0004-6361/201527199 ; monochromatic scientific atlas.
+- 10877 | Kn 8 | 68 | queryOnly | Exact-name term submitted in individual or OR query; no individually attributable returned result reviewed. Not full audit; keep query-only status separate.
+- 23363 | Kn 80 | 68 | queryOnly | Exact-name term submitted in individual or OR query; no individually attributable returned result reviewed. Not full audit; keep query-only status separate.
+- 984 | WRAY 17-68 | 67 | queryOnly | Exact-name term submitted in individual or OR query; no individually attributable returned result reviewed. Not full audit; keep query-only status separate.
+- 2520 | PHR J0701-0749 | 67 | lead | https://www.starscapeimaging.com/StDr44/StDr44.html ; secondary object, rights unknown.
+- 2687 | PHR J1104-6200 | 67 | queryOnly | Exact-name term submitted in individual or OR query; no individually attributable returned result reviewed. Not full audit; keep query-only status separate.
+- 2990 | PHR J1629-4505 | 67 | queryOnly | Exact-name term submitted in individual or OR query; no individually attributable returned result reviewed. Not full audit; keep query-only status separate.
+- 23352 | Kn 69 | 67 | queryOnly | Exact-name term submitted in individual or OR query; no individually attributable returned result reviewed. Not full audit; keep query-only status separate.
+- 2500 | MPA J1911+0027 | 66 | queryOnly | Exact-name term submitted in individual or OR query; no individually attributable returned result reviewed. Not full audit; keep query-only status separate.
+- 2517 | MPA J0713-0405 | 66 | queryOnly | Exact-name term submitted in individual or OR query; no individually attributable returned result reviewed. Not full audit; keep query-only status separate.
+- 2664 | PHR J1025-6115 | 66 | biblio | SIMBAD
+- 2902 | vBe 2 | 66 | queryOnly | Exact-name term submitted in individual or OR query; no individually attributable returned result reviewed. Not full audit; keep query-only status separate.
+- 32595 | StDr 46 | 66 | queryOnly | Exact-name term submitted in individual or OR query; no individually attributable returned result reviewed. Not full audit; keep query-only status separate.
+- 33773 | HuBesPer 1 | 66 | lead | https://planetarynebulae.net/EN/page_np.php?id=1203 ; object-specific catalogue lead.
+- 1086 | Lo 11 | 65.7 | biblio | https://www.youreyesinspace.com/deep-sky/lo-11 ; catalogue
+- 667 | WeBo 1 | 65 | lead | https://www.planetary.org/space-images/webo-1-a-strange-planetary-nebula ; Adam Block, explicit permission request required; not approved.
+- 914 | Hf 69 | 65 | lead | https://www.astrobin.com/qrs5uv/0/?mod=inverted&nc=all&no-redirect=&view=table ; secondary object, rights unknown.
+- 935 | VBRC 4 | 65 | queryOnly | Exact-name term submitted in individual or OR query; no individually attributable returned result reviewed. Not full audit; keep query-only status separate.
+- 2569 | PHR J0753-2803 | 65 | queryOnly | Exact-name term submitted in individual or OR query; no individually attributable returned result reviewed. Not full audit; keep query-only status separate.
+- 2851 | PHR J1447-5838 | 65 | queryOnly | Exact-name term submitted in individual or OR query; no individually attributable returned result reviewed. Not full audit; keep query-only status separate.
+- 3164 | MPA J1719-3043 | 65 | queryOnly | Exact-name term submitted in individual or OR query; no individually attributable returned result reviewed. Not full audit; keep query-only status separate.
+- 4353 | Kn 10 | 65 | queryOnly | Exact-name term submitted in individual or OR query; no individually attributable returned result reviewed. Not full audit; keep query-only status separate.
+- 11244 | PHR J1744-1038 | 65 | queryOnly | Exact-name term submitted in individual or OR query; no individually attributable returned result reviewed. Not full audit; keep query-only status separate.
+- 924 | K 1-23 | 64.3 | queryOnly | Exact-name term submitted in individual or OR query; no individually attributable returned result reviewed. Not full audit; keep query-only status separate.
+- 332 | K 4-5 | 64 | queryOnly | Exact-name term submitted in individual or OR query; no individually attributable returned result reviewed. Not full audit; keep query-only status separate.
+- 2987 | PHR J1657-4933 | 64 | queryOnly | Exact-name term submitted in individual or OR query; no individually attributable returned result reviewed. Not full audit; keep query-only status separate.
+- 15656 | IPHASX J190503.1+034225 | 64 | queryOnly | Exact-name term submitted in individual or OR query; no individually attributable returned result reviewed. Not full audit; keep query-only status separate.
+- 23351 | Kn 68 | 64 | queryOnly | Exact-name term submitted in individual or OR query; no individually attributable returned result reviewed. Not full audit; keep query-only status separate.
+- 32489 | StDr 30 | 64 | queryOnly | Exact-name term submitted in individual or OR query; no individually attributable returned result reviewed. Not full audit; keep query-only status separate.
+- 5275 | IPHASX J190512.4+161347 | 63 | queryOnly | Exact-name term submitted in individual or OR query; no individually attributable returned result reviewed. Not full audit; keep query-only status separate.
+- 32131 | DeGaPe Objet 3 | 63 | queryOnly | Exact-name term submitted in individual or OR query; no individually attributable returned result reviewed. Not full audit; keep query-only status separate.
+- 773 | K 1-10 | 62 | queryOnly | Exact-name term submitted in individual or OR query; no individually attributable returned result reviewed. Not full audit; keep query-only status separate.
+- 1309 | Hb 5 | 62 | adopted | Hubble WFPC2 1997; https://science.nasa.gov/asset/hubble/two-lobed-planetary-nebula-hubble-5/ ; https://cdn.esahubble.org/archives/images/large/opo9738f.jpg ; 629×535 original, both bright lobes visible. ESA/Hubble indexed official source https://esahubble.org/images/opo9738f/ (page open failed, direct JPEG succeeded; NASA source independently confirms dimensions and identification). ESA/Hubble indexed credit Bruce Balick (University of Washington), Vincent Icke (Leiden University, The Netherlands), Garrelt Mellema (Stockholm University), and NASA/ESA. CC BY 4.0 general policy; limited flag because small original and faint exterior not fully verified.
+- 2903 | FP J1554-5651 | 62 | queryOnly | Exact-name term submitted in individual or OR query; no individually attributable returned result reviewed. Not full audit; keep query-only status separate.
+- 2989 | PHR J1632-4549 | 62 | queryOnly | Exact-name term submitted in individual or OR query; no individually attributable returned result reviewed. Not full audit; keep query-only status separate.
+- 1075 | MeWe 1-10 | 61.6 | biblio | MeWe 1-10 and 1-11 scientific literature
+- 2813 | Wray 17-64 | 61.4 | queryOnly | Exact-name term submitted in individual or OR query; no individually attributable returned result reviewed. Not full audit; keep query-only status separate.
+
+## Changes and verification
+3 new dedicated release profiles added; no previous dedicated profile on these IDs. No other JS changes, standard survey fallbacks preserved. App commit 9b9c247c14802630fc8f57fc2c8810bfdb1d8580 and index cache commit c3b53b9043e0c882e0a9690eab7cd6a332ede1b4, exact main re-fetch matches. Public browser and full syntax/regression test not performed. Historical ledger 138+3=141 (small 111, large 30); direct estimate 137+3=140 remains unreconciled. Prior small manual search-subject cumulative 554+105=659 (includes grouped query-only subjects, not completed reviews). Previous provisional initial-search queue 2431→2326 by arithmetic only; 65 from this batch have no individual result reviewed, do not infer completed audit. Next fresh queue after 61.4 arcsec, and keep query-only cases distinct from fully reviewed subjects. No retry phase before all PN initial examination is complete.
