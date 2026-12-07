@@ -64,6 +64,13 @@ function transitionDecision(j,tab,jobs,now,lease){
  if(j.transition==='await-url'&&j.handoffSubmitted===true)return {kind:'manual',reason:'送信記録とURLの厳密な照合ができません',candidate:current.url};
  return {kind:'manual',reason:'送信記録と新規URLを関連付けられないため停止'};
 }
+// Manual recovery uses tab metadata and one explicit user review, not a lost lease.
+function recoveryURL(j,tab,jobs){
+ if(!['new','await-url'].includes(j.transition)||j.enabled||!Number.isInteger(j.handoffTabId)||j.handoffTabId!==j.tabId||tab?.id!==j.tabId||tab.status!=='complete')return null;
+ const u=chatURL(tab.url);
+ if(!u||u===j.url||(tab.pendingUrl&&chatURL(tab.pendingUrl)!==u)||jobs.some(y=>y.url===u)||(j.handoffKnownUrls||[]).includes(u))return null;
+ return u;
+}
 function clearTransition(j){for(const k of ['handoffQueuedAt','handoffStartedAt','transition','handoffDeadline','handoffSubmitted','handoffTabId','handoffKnownUrls','handoffCandidate','handoffInteracted','handoffNonce','handoffSentAt'])delete j[k];}
 async function dropLease(j){await chrome.storage.session.remove(leaseKey(j.id));}
 async function ensureAlarm(){if(!await chrome.alarms.get('tick'))await chrome.alarms.create('tick',{periodInMinutes:1});}
@@ -429,15 +436,15 @@ chrome.runtime.onMessage.addListener((m,sender,respond)=>{
    await dropLease(j);recordTiming(j,'handoff-cancel',Date.now(),handoffElapsed(j));clearTransition(j);j.enabled=false;j.tabId=null;j.waitTab=false;j.status='移行を取り消しました：旧URLを維持（編集で正しいURLを指定できます）';
   }
   else if(m.action==='confirm-handoff'){
-   if(!['new','await-url'].includes(j.transition)||j.enabled)throw Error('停止中の引き継ぎジョブのみ確認できます');
-   const u=chatURL(m.url);if(!u||u===j.url||m.reviewed!==true)throw Error('引き継ぎ先の内容を確認し、正しい新しいURLを入力してください');
-   if(s.jobs.some(y=>y.url===u)||(j.handoffKnownUrls||[]).includes(u))throw Error('既知の会話への引き継ぎはできません');
-   const lease=await leaseFor(j);let tab;try{tab=await chrome.tabs.get(j.handoffTabId)}catch{}
-   // Manual verification still cannot use an arbitrary URL or an arbitrary tab.
-   // Opening the dedicated tab for review invalidates automation, not its recorded creation identity.
-   if(!lease||lease.version!==LEASE_VERSION||!j.handoffNonce||lease.nonce!==j.handoffNonce||lease.tabId!==j.handoffTabId||tab?.id!==j.tabId||chatURL(tab?.url)!==u||tab.status!=='complete'||tab.pendingUrl&&chatURL(tab.pendingUrl)!==u)throw Error('専用タブとURLが一致しません。移行を取り消し、編集で正しいURLを指定してください');
-   await dropLease(j);recordTiming(j,'handoff-confirm',Date.now(),handoffElapsed(j));j.url=u;j.tabId=tab.id;clearTransition(j);j.waitTab=false;j.readyRetries=0;
-   j.enabled=false;j.next=Date.now()+effectiveInterval(j)*60000;j.status='手動確認済み：新規URL登録（再開待ち）';
+   if(m.reviewed!==true)throw Error('引き継ぎ先の作業が正しいことを確認してください');
+   let tab;try{tab=await chrome.tabs.get(j.handoffTabId)}catch{}
+   const u=recoveryURL(j,tab,s.jobs);
+   if(!u||u!==chatURL(m.url))throw Error('引き継ぎ先のURLが未確定または変更されています。再確認してください');
+   const sentAt=j.handoffSentAt;
+   recordTiming(j,'handoff-confirm',Date.now(),handoffElapsed(j));j.url=u;j.tabId=tab.id;clearTransition(j);j.waitTab=false;j.readyRetries=0;
+   if(Number.isFinite(sentAt))j.last=sentAt;
+   j.enabled=true;j.next=Date.now()+effectiveInterval(j)*60000;j.status=(await get()).paused?'新規URL登録済み：全体停止・制限解除待ち':'新規URL登録済み：通常運転再開';
+   await chrome.storage.local.set({jobs:s.jobs});await dropLease(j);await ensureAlarm();return {ok:true};
   }
   else if(m.action==='edit'){
    const x=m.job;const url=chatURL(x?.url);
