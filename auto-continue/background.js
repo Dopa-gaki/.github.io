@@ -30,11 +30,16 @@ const leaseKey=id=>'handoffLease:'+id;
 async function leaseFor(j){return (await chrome.storage.session.get(leaseKey(j.id)))[leaseKey(j.id)];}
 function owned(j,tab,lease){return !!(tab&&lease&&j.handoffNonce&&lease.version===LEASE_VERSION&&lease.nonce===j.handoffNonce&&lease.tabId===tab.id&&j.handoffTabId===tab.id&&j.tabId===tab.id&&!invalidTabs.has(tab.id));}
 function transitionDecision(j,tab,jobs,now,lease){
- if(!owned(j,tab,lease))return {kind:'manual',reason:'作成元を確認できない引き継ぎタブ：誤登録防止のため停止'};
+ if(!tab)return {kind:'manual',reason:'引き継ぎ専用タブが見つかりません'};
+ if(!lease)return {kind:'manual',reason:'引き継ぎセッション記録がありません'};
+ if(lease.version!==LEASE_VERSION)return {kind:'manual',reason:'引き継ぎセッションの版が一致しません'};
+ if(!j.handoffNonce||lease.nonce!==j.handoffNonce)return {kind:'manual',reason:'引き継ぎ識別子が一致しません'};
+ if(lease.tabId!==tab.id||j.handoffTabId!==tab.id||j.tabId!==tab.id)return {kind:'manual',reason:'引き継ぎ専用タブIDが一致しません'};
+ if(j.handoffInteracted||tab.active)return {kind:'manual',reason:'引き継ぎタブが操作されたため手動確認が必要'};
+ if(invalidTabs.has(tab.id))return {kind:'manual',reason:'引き継ぎタブの操作・置換・終了を検出：手動確認が必要'};
  const current=route(tab.url), pending=tab.pendingUrl?route(tab.pendingUrl):null;
  const deadline=j.handoffDeadline||now;
  const known=u=>!u||jobs.some(y=>y.url===u)||(j.handoffKnownUrls||[]).includes(u);
- if(j.handoffInteracted||tab.active)return {kind:'manual',reason:'引き継ぎタブが操作されたため手動確認が必要'};
  const receipt=lease.receipt;
  const validReceipt=j.transition==='await-url'&&j.handoffSubmitted===true&&now<deadline&&receipt?.nonce===j.handoffNonce&&receipt?.from==='home'&&Number.isFinite(receipt.at)&&receipt.at===j.handoffSentAt;
  const awaitingClick=validReceipt&&receipt.clicked===true;
