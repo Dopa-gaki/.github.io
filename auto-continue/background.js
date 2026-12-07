@@ -30,6 +30,8 @@ const viewedTabs=new Set();
 const leaseKey=id=>'handoffLease:'+id;
 async function leaseFor(j){return (await chrome.storage.session.get(leaseKey(j.id)))[leaseKey(j.id)];}
 function owned(j,tab,lease){return !!(tab&&lease&&j.handoffNonce&&lease.version===LEASE_VERSION&&lease.nonce===j.handoffNonce&&lease.tabId===tab.id&&j.handoffTabId===tab.id&&j.tabId===tab.id&&!invalidTabs.has(tab.id));}
+// A loading flag can persist after the composer has become usable. Only probe a stable, leased new home tab.
+function loadingHome(j,tab,now){return !!(j.transition==='new'&&!j.handoffSubmitted&&tab?.status==='loading'&&!tab.active&&now<(j.handoffDeadline||0)&&route(tab.url).kind==='home'&&(!tab.pendingUrl||route(tab.pendingUrl).kind==='home'));}
 function transitionDecision(j,tab,jobs,now,lease){
  if(!tab)return {kind:'manual',reason:'引き継ぎ専用タブが見つかりません'};
  if(!lease)return {kind:'manual',reason:'引き継ぎセッション記録がありません'};
@@ -51,7 +53,7 @@ function transitionDecision(j,tab,jobs,now,lease){
  if(current.kind==='chat'&&known(current.url))return {kind:'manual',reason:'既知チャットへの移動を検出（現在のURL）'};
  const intermediate=[current,pending].find(x=>x?.kind==='same-origin-other');
  if(intermediate)return awaitingClick?{kind:'wait',reason:'送信操作済み：URL確定待ち（再送信なし） '+intermediate.path}:{kind:'manual',reason:'対象外のChatGPTページ：'+intermediate.path};
- if(tab.status!=='complete'||(pending&&pending.kind!=='unknown'&&(current.kind!==pending.kind||current.url!==pending.url)))return now<deadline?{kind:'wait',reason:'引き継ぎタブの読み込み中'}:{kind:'manual',reason:'引き継ぎタブの読み込み未完了'};
+ if((tab.status!=='complete'&&!loadingHome(j,tab,now))||(pending&&pending.kind!=='unknown'&&(current.kind!==pending.kind||current.url!==pending.url)))return now<deadline?{kind:'wait',reason:'引き継ぎタブの読み込み中'}:{kind:'manual',reason:'引き継ぎタブの読み込み未完了'};
  if(current.kind==='unknown')return now<deadline?{kind:'wait',reason:'引き継ぎ先URLの準備待ち'}:{kind:'manual',reason:'引き継ぎ先URL未確定'};
 
  if(current.kind==='home'){
@@ -95,7 +97,7 @@ let pendingTick=false;
 let queue=Promise.resolve();
 const serialized=fn=>{const task=queue.then(fn);queue=task.catch(console.error);return task;};
 // Inspect only the composer and explicit status/alert UI, never assistant messages.
-async function pageAction(message,expected,handoffNonce,allowPreparedDraft=false,verifyOnly=false,markerVersion=0,allowOverwrite=false){
+async function pageAction(message,expected,handoffNonce,allowPreparedDraft=false,verifyOnly=false,markerVersion=0,allowOverwrite=false,loadingProbe=false){
  if(location.origin!=='https://chatgpt.com'||location.pathname.replace(/\/$/,'')!==(new URL(expected)).pathname.replace(/\/$/,''))return {status:'wrong-page'};
  const visible=e=>!!e&&e.getClientRects().length>0;
  const pageStatus=()=>{
@@ -113,6 +115,7 @@ async function pageAction(message,expected,handoffNonce,allowPreparedDraft=false
  return null;
  };
  const initial=pageStatus();if(initial)return {...initial,beforeSend:!verifyOnly};
+ if(loadingProbe&&document.readyState==='loading')return {status:'handoff-loading',beforeSend:true};
  if(handoffNonce&&!verifyOnly&&document.hasFocus())return {status:'busy',beforeSend:true};
  // Composer selection: prefer explicit identifiers, then a unique editable
  // control with composer-specific semantics. Never select arbitrary editors.
@@ -139,7 +142,7 @@ async function pageAction(message,expected,handoffNonce,allowPreparedDraft=false
  const candidates=composerCandidates();
  if(candidates.length>1)return {status:'ambiguous-editor'};
  let editor=candidates[0];
- if(!editor)return {status:'no-editor',detail:'対応する編集可能な入力欄が見つかりません'};
+ if(!editor)return {status:loadingProbe?'handoff-loading':'no-editor',beforeSend:true,detail:'対応する編集可能な入力欄が見つかりません'};
  const value=()=>editor.tagName==='TEXTAREA'?editor.value:(editor.innerText??editor.textContent??'');
  const normalized=t=>String(t??'').replace(/\r\n?/g,'\n').replace(/\s+/gu,' ').trim();
  // Compare plain paragraph structure too, when the editor contains only simple
@@ -364,7 +367,8 @@ async function tick(){if(running)return;running=true;try{
   }else if(!tab||chatURL(tab.url)!==j.url){
    const tabs=await chrome.tabs.query({url:'https://chatgpt.com/*'});tab=tabs.find(t=>chatURL(t.url)===j.url);if(!tab){tab=await chrome.tabs.create({url:j.url,active:false});j.tabId=tab.id;j.next=Date.now()+60000;j.waitTab=true;j.status='タブ準備中';recordTiming(j,'tab-created');await save(s.jobs,false);continue;}j.tabId=tab.id;
   }
-  if(tab.status!=='complete'){j.next=Date.now()+60000;j.waitTab=true;j.status='タブ読み込み中';recordTiming(j,'tab-loading');await save(s.jobs,false);continue;}
+  const loadingProbe=loadingHome(j,tab,Date.now());
+  if(tab.status!=='complete'&&!loadingProbe){j.next=Date.now()+60000;j.waitTab=true;j.status='タブ読み込み中';recordTiming(j,'tab-loading');await save(s.jobs,false);continue;}
   if((await get()).paused)return;
   j.waitTab=false;
   // Persist an in-flight stop marker before any click: after crashes, never retry blindly.
@@ -372,7 +376,7 @@ async function tick(){if(running)return;running=true;try{
   const draftLease=j.transition==='new'?await leaseFor(j):null;
   const allowPreparedDraft=owned(j,tab,draftLease)&&draftLease.preClickDraft===true;
   const allowOverwrite=j.transition==='new'&&owned(j,tab,draftLease)&&draftLease.markerVersion===1&&!draftLease.receipt&&!j.handoffSubmitted&&!j.handoffInteracted&&!viewedTabs.has(tab.id)&&!tab.active&&route(tab.url).kind==='home';
-  let result;try{result=(await chrome.scripting.executeScript({target:{tabId:tab.id},func:pageAction,args:[j.transition==='new'?j.handoff:j.message,j.transition==='new'?'https://chatgpt.com/':j.url,j.transition==='new'?j.handoffNonce:null,allowPreparedDraft,false,draftLease?.markerVersion===1?1:0,allowOverwrite]}))[0]?.result}catch(e){recordTiming(j,'script-error',Date.now(),Date.now()-operationStarted);j.status='操作失敗：'+String(e.message||e)+'（手動確認が必要）';await save(s.jobs,false);continue;}
+  let result;try{result=(await chrome.scripting.executeScript({target:{tabId:tab.id},func:pageAction,args:[j.transition==='new'?j.handoff:j.message,j.transition==='new'?'https://chatgpt.com/':j.url,j.transition==='new'?j.handoffNonce:null,allowPreparedDraft,false,draftLease?.markerVersion===1?1:0,allowOverwrite,loadingProbe]}))[0]?.result}catch(e){recordTiming(j,'script-error',Date.now(),Date.now()-operationStarted);j.status='操作失敗：'+String(e.message||e)+'（手動確認が必要）';await save(s.jobs,false);continue;}
   const st=result?.status;recordTiming(j,st,Date.now(),Date.now()-operationStarted,result?.inputDiagnostic);
   if(j.transition==='new'&&result?.beforeSend===true&&result.draftAttempted===true&&owned(j,tab,draftLease)){
    await chrome.storage.session.set({[leaseKey(j.id)]:{...draftLease,preClickDraft:true}});
@@ -397,6 +401,7 @@ async function tick(){if(running)return;running=true;try{
     j.handoffSentAt=Date.now();await chrome.storage.session.set({[leaseKey(j.id)]:{...lease,preClickDraft:false,receipt:{...receipt,at:j.handoffSentAt}}});
     j.transition='await-url';j.handoffSubmitted=true;j.handoffDeadline=Date.now()+300000;j.waitTab=true;j.next=Date.now();j.status='引き継ぎ送信操作完了：新規URL確定待ち';
    }await save(s.jobs,false);continue;}
+  if(st==='handoff-loading'&&j.transition==='new'&&result.beforeSend===true){j.enabled=true;j.waitTab=true;j.next=Date.now()+60000;j.status='引き継ぎ入力欄の準備待ち（未送信）';await save(s.jobs,false);continue;}
   if(st==='busy'){j.enabled=true;j.waitTab=false;j.next=Date.now()+60000;if(j.transition==='new'&&!j.handoffSubmitted)j.handoffDeadline=j.next+300000;j.status='回答中：延期';await save(s.jobs,false);continue;}
   if(schedulePreSendWait(j,st,Date.now())){await save(s.jobs,false);continue;}
   j.status='停止：'+({ 'no-editor':'入力欄が見つかりません', 'ambiguous-editor':'入力欄の候補が複数あります（誤送信防止）', 'draft':'下書きがあります', 'unknown-alert':'未確認の警告画面', 'wrong-page':'対象と異なるページ', 'insert-uncertain':'入力を確認できません', 'send-unavailable':'送信ボタンが利用できません', 'send-missing':'入力後8秒待っても送信ボタンを認識できません（下書きを確認）', 'send-disabled':'入力後8秒待っても送信ボタンが有効になりません（下書きを確認）', 'send-ambiguous':'送信ボタン候補が複数あります（誤送信防止）', 'send-uncertain':'送信結果を確認できません'}[st]||st||'unknown')+'（手動確認）';await save(s.jobs,false);
