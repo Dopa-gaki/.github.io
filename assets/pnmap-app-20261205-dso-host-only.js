@@ -2864,7 +2864,7 @@ const pnOverviewProfiles={
  17510:{"fov":1.53333,"size":896,"surveys":[]},
  17511:{"fov":2.4,"size":896,"surveys":[]},
  17512:{"fov":2.4,"size":896,"surveys":[]},
- 17541:{"fov":0.3325,"size":896,"surveys":["nsns-o","nsns-ohs"]},
+ 17541:{"fov":0.3325,"size":896,"surveys":["release","nsns-o","nsns-ohs"],"releases":[{"label":"Celestron CPC 800 · LRGB / Hα / [O III]","credit":"Boris Chausov (Boris_US5WU) · CC BY-NC-SA 4.0","source":"https://deepskyhosting.com/LNCMrhG","url":"https://s3.deepskyhosting.com/img/p/1000/89331627978085.jpg","field":"47.98′ × 38.37′"}]},
  17542:{"fov":0.24,"size":896,"surveys":["nsns-o","nsns-ohs"],"limited":true},
  17566:{"fov":0.312,"size":896,"surveys":[]},
  17568:{"fov":0.32,"size":896,"surveys":[]},
