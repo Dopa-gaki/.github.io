@@ -157,12 +157,14 @@ async function pageAction(message,expected,handoffNonce,allowPreparedDraft=false
  // Existing drafts are never overwritten. Reuse only a verified same-tab
  // pre-click attempt explicitly authorized by the background lease.
  if(!empty()){
-  if(!handoffNonce||!allowPreparedDraft||!matches())return {status:'draft',inputDiagnostic:diagnostic('existing-draft',allowPreparedDraft?'unmatched-or-unverified':'unowned-draft')};
+  if(!handoffNonce||!allowPreparedDraft||!matches())return {status:'draft',beforeSend:true,inputDiagnostic:diagnostic('existing-draft',allowPreparedDraft?'unmatched-or-unverified':matches()?'unowned-matching-draft':'unowned-draft')};
   ownDraft=true;
  }else{
   editor.focus();document.execCommand('insertText',false,message);ownDraft=!!handoffNonce;
  }
- const preClick=(status,stage,reason)=>({status,beforeSend:true,draftAttempted:ownDraft&&editor.isConnected&&!empty(),inputDiagnostic:diagnostic(stage,reason)});
+ // Ownership records the attempted insertion, not the lifetime of a DOM node.
+ // A later attempt still requires the same untouched tab/lease and full text match.
+ const preClick=(status,stage,reason)=>({status,beforeSend:true,draftAttempted:ownDraft,inputDiagnostic:diagnostic(stage,reason)});
  // Wait for asynchronous editor updates; never accept a disconnected editor.
  let settled=false;
  for(let i=0;i<=16;i++){
