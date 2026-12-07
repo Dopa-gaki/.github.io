@@ -1,0 +1,108 @@
+# Other PN pass 9 — 2026-12-08 JST
+
+100 fresh HASH T/L subjects (48–40 arcsec), exact-name search terms submitted individually and in OR groups; excluded existing dedicated release profiles and previously recorded IDs, checked prior small 1–3, priority 1–12, recommended and other 1–8 audit records. Search results are not equivalent to complete image review; queryOnly is separately tracked. Counts {"adopted":1,"lead":23,"biblio":29,"queryOnly":47}. Two official direct JPEGs visually checked (Mz 3 and Mz 2); only Mz 3 adopted. No actual AstroBin UI, old survey pixel comparison, public browser or JS syntax/regression tests. No new qualifying retrieval-failure case; retry queue remains 8.
+
+## Results
+- 8232 | IPHASX J201058.0+284455 | 48 | biblio | https://academic.oup.com/mnras/article/520/1/773/6759436?searchresult=1 ; spectroscopy catalogue, HASH 8232.
+- 32024 | Pre 50 | 48 | lead | https://skyhuntblog.wordpress.com/planetary-nebulae/my-planetary-nebula-candidates/ ; combined OIII+Halpha from APO Team shown in discovery comparison; copyright credited, no individual reuse verified.
+- 32250 | StDr 12 | 48 | lead | https://planetarynebulae.net/EN/page_np.php?id=722 ; observation catalogue; separate StDr Objet 12 is not the same object.
+- 33558 | StDr 165 | 48 | lead | https://planetarynebulae.net/EN/page_np.php?id=1082 ; observation catalogue; no reusable portrait verified.
+- 985 | Hen 2-116 | 47.9 | lead | https://www.pnebulae.net/scheda.php?id=818 ; image listing, reuse and quality unverified.
+- 1052 | Mz 3 | 47.8 | adopted | ESA/Hubble official heic0101a (2001-02-01), https://esahubble.org/images/heic0101a/ ; direct large JPEG https://cdn.esahubble.org/archives/images/large/heic0101a.jpg opened and visually inspected. Original 1072×708 px, field 1.78′×1.17′, WFPC2 [O III]/Hα/[N II]/[S II]. Bright bilateral lobes plus extended filaments visible; some faint material approaches frame edges. NASA, ESA and the Hubble Heritage Team (STScI/AURA), CC BY 4.0 per https://esahubble.org/copyright/. No existing release profile or featured entry; add, preserve survey fallbacks.
+- 2411 | PHR J1826-0953 | 47.6 | biblio | https://simbad.idia.ac.za/simbad/sim-id?Ident=%403878401&Name=PN+G021.2%2B00.9&submit=submit
+- 3072 | PHR J1740-3949 | 47.5 | queryOnly | Exact-name term in individual or OR query; no individually attributable returned result reviewed. Not a completed review.
+- 2095 | PHR J1803-2947 | 47 | queryOnly | Exact-name term in individual or OR query; no individually attributable returned result reviewed. Not a completed review.
+- 2301 | BMP J1738-1808 | 47 | queryOnly | Exact-name term in individual or OR query; no individually attributable returned result reviewed. Not a completed review.
+- 2479 | PHR J1855-0116 | 47 | queryOnly | Exact-name term in individual or OR query; no individually attributable returned result reviewed. Not a completed review.
+- 2611 | PHR J0918-4454 | 47 | biblio | https://simbad.idia.ac.za/simbad/sim-id?Ident=%403877770&Name=PN+G268.2%2B03.1&submit=submit
+- 2964 | PHR J1736-5736 | 47 | biblio | https://go-astronomy.com/constellations.php?Name=Ara
+- 2991 | PHR J1702-4943 | 47 | biblio | https://go-astronomy.com/planetary-nebulae.php
+- 2997 | PHR J1624-4252 | 47 | queryOnly | Exact-name term in individual or OR query; no individually attributable returned result reviewed. Not a completed review.
+- 3129 | PHR J1712-3114 | 47 | biblio | https://academic.oup.com/view-large/284225644
+- 3184 | PHR J1753-3443 | 47 | biblio | https://simbad.idia.ac.za/simbad/sim-id?Ident=%402368927&Name=PN+K++6-32&submit=submit
+- 4351 | Kn 5 | 47 | queryOnly | Exact-name term in individual or OR query; no individually attributable returned result reviewed. Not a completed review.
+- 8560 | IPHASX J193718.6+202102 | 47 | lead | https://www.imagingdeepspace.com/iphasx-j1937186202102 ; identified amateur image; individual reuse unverified. https://www.frontiersin.org/journals/astronomy-and-space-sciences/articles/10.3389/fspas.2022.897904/full ; Figure 1A NOT [N II]/Hα/[O III] composite is a panel in a two-object figure; caption checked, independent panel not obtained or visually checked, no adoption.
+- 2641 | PHR J0930-5716 | 46.5 | queryOnly | Exact-name term in individual or OR query; no individually attributable returned result reviewed. Not a completed review.
+- 4354 | Pa 6 | 46.3 | queryOnly | Exact-name term in individual or OR query; no individually attributable returned result reviewed. Not a completed review.
+- 8536 | IPHASX J191716.5+181518 | 46.1 | queryOnly | Exact-name term in individual or OR query; no individually attributable returned result reviewed. Not a completed review.
+- 1035 | Mz 2 | 46 | lead | https://esahubble.org/images/potw1540a/ ; https://cdn.esahubble.org/archives/images/large/potw1540a.jpg ; ESA/Hubble & NASA, acknowledgement Serge Meunier, CC BY 4.0. Direct JPEG 670×668 visually checked. Blue curved main ring is clear, but field only 33.6″×33.6″ vs HASH major 46″ and faint structures extend to edges. Do not adopt as full portrait; image obtained so not a retrieval-failure case.
+- 1192 | Terz N 140 | 46 | biblio | https://simbad.harvard.edu/simbad/sim-id?Ident=Terz+N+140
+- 2155 | PPA J1733-2415 | 46 | queryOnly | Exact-name term in individual or OR query; no individually attributable returned result reviewed. Not a completed review.
+- 2947 | PHR J1642-5501 | 46 | queryOnly | Exact-name term in individual or OR query; no individually attributable returned result reviewed. Not a completed review.
+- 3214 | PHR J1717-2845 | 46 | queryOnly | Exact-name term in individual or OR query; no individually attributable returned result reviewed. Not a completed review.
+- 31921 | PrKn 1 | 46 | lead | https://skyhuntblog.wordpress.com/planetary-nebulae/my-planetary-nebula-candidates/ ; discovery lead; no individual image permission verified.
+- 31931 | Pre 43 | 46 | lead | https://planetarynebulae.net/EN/page_np.php?id=217 ; catalogue image lead, rights not verified.
+- 32980 | PHR J1435-4925 | 46 | queryOnly | Exact-name term in individual or OR query; no individually attributable returned result reviewed. Not a completed review.
+- 1249 | SB 51 | 45.6 | queryOnly | Exact-name term in individual or OR query; no individually attributable returned result reviewed. Not a completed review.
+- 2694 | PHR J1105-6436 | 45.6 | biblio | https://simbad.idia.ac.za/simbad/sim-id?Ident=%403877810&Name=PN+G291.9-04.0&submit=submit
+- 256 | We 4-5 | 45 | queryOnly | Exact-name term in individual or OR query; no individually attributable returned result reviewed. Not a completed review.
+- 859 | Hen 2-32 | 45 | lead | https://www.pnebulae.net/scheda.php?id=749 ; image listing, rights not verified.
+- 1291 | SaWe 2 | 45 | biblio | https://www.eonet.ne.jp/~tsumura/deepsky/planetarynebula/planetarynebula.htm
+- 2439 | PHR J1851-0732 | 45 | queryOnly | Exact-name term in individual or OR query; no individually attributable returned result reviewed. Not a completed review.
+- 2683 | PHR J1107-5857 | 45 | queryOnly | Exact-name term in individual or OR query; no individually attributable returned result reviewed. Not a completed review.
+- 3149 | PHR J1726-3221 | 45 | biblio | https://simbad.idia.ac.za/simbad/sim-id?Ident=%403878081&Name=PN+G354.8%2B01.6&submit=submit
+- 3212 | Terz N 23 | 45 | biblio | https://simbad.idia.ac.za/simbad/sim-id?Ident=%402384962&Name=PN+RPZM+++36&submit=submit
+- 33510 | BMP J1732-3817 | 45 | queryOnly | Exact-name term in individual or OR query; no individually attributable returned result reviewed. Not a completed review.
+- 2996 | PHR J1611-4038 | 44.2 | queryOnly | Exact-name term in individual or OR query; no individually attributable returned result reviewed. Not a completed review.
+- 785 | K 1-12 | 44.1 | biblio | https://youreyesinspace.com/deep-sky/k-1-12 ; catalogue; visual drawing is not a photograph.
+- 2230 | PHR J1735-2146 | 44 | queryOnly | Exact-name term in individual or OR query; no individually attributable returned result reviewed. Not a completed review.
+- 2330 | PHR J1824-2144 | 44 | queryOnly | Exact-name term in individual or OR query; no individually attributable returned result reviewed. Not a completed review.
+- 2460 | PHR J1848-0435 | 44 | biblio | https://simbad.idia.ac.za/simbad/sim-id?Ident=%403878443&Name=PHR+J1848-0435&submit=submit
+- 2545 | PHR J0727-1707 | 44 | biblio | https://simbad.idia.ac.za/simbad/sim-id?Ident=%403877726&Name=PHR+J0727-1707&submit=submit
+- 2582 | BMP J0816-3150 | 44 | lead | https://planetarynebulae.net/EN/tableau_spectres.php?class=4 ; observation/spectroscopy listing, no suitable portrait verified.
+- 2740 | PHR J1217-6443 | 44 | queryOnly | Exact-name term in individual or OR query; no individually attributable returned result reviewed. Not a completed review.
+- 2863 | PHR J1451-5432 | 44 | queryOnly | Exact-name term in individual or OR query; no individually attributable returned result reviewed. Not a completed review.
+- 3009 | PHR J1724-4930 | 44 | queryOnly | Exact-name term in individual or OR query; no individually attributable returned result reviewed. Not a completed review.
+- 3220 | BMP J1800-3407 | 44 | biblio | Binary-central-star catalogue search excerpt.
+- 4174 | Th 3-34 | 44 | biblio | https://simbad.idia.ac.za/simbad/sim-id?Ident=%402384476&Name=PN+Th++3-34&submit=submit
+- 987 | ESO 135-04 | 43.6 | biblio | https://www.deepsky.ch/catalogs.de.php?cat=PNG&const=Cir ; PN G318.4-03.0, Zo 1.
+- 2151 | PHR J1801-2809 | 43 | queryOnly | Exact-name term in individual or OR query; no individually attributable returned result reviewed. Not a completed review.
+- 23451 | Pa 47 | 43 | queryOnly | Exact-name term in individual or OR query; no individually attributable returned result reviewed. Not a completed review.
+- 4298 | MPA 1802-2803 | 42.8 | queryOnly | Exact-name term in individual or OR query; no individually attributable returned result reviewed. Not a completed review.
+- 2593 | PHR J0840-3801 | 42.5 | biblio | https://simbad.idia.ac.za/simbad/sim-id?Ident=%403877756&Name=PHR+J0840-3801&submit=submit
+- 358 | WeSb 4 | 42 | lead | https://doi.org/10.1088/0004-6256/135/6/2199 ; narrowband science image lead, not verified multiband portrait.
+- 640 | BV 5-1 | 42 | lead | https://www.pnebulae.net/scheda.php?id=1133 ; https://deepskycorner.ch/obj/bv1.en.php ; image/science leads; individual rights unverified.
+- 982 | LoTr 10 | 42 | lead | https://www.pnebulae.net/scheda.php?id=1182 ; image listing, no verified license.
+- 1057 | HaTr 6 | 42 | queryOnly | Exact-name term in individual or OR query; no individually attributable returned result reviewed. Not a completed review.
+- 1206 | SB 43 | 42 | queryOnly | Exact-name term in individual or OR query; no individually attributable returned result reviewed. Not a completed review.
+- 2390 | PHR J1832-1326 | 42 | queryOnly | Exact-name term in individual or OR query; no individually attributable returned result reviewed. Not a completed review.
+- 2649 | PHR J0933-6121 | 42 | biblio | https://simbad.idia.ac.za/simbad/sim-id?Ident=%403877778&Name=PN+G281.3-07.1&submit=submit
+- 2689 | PHR J1134-5243 | 42 | biblio | https://simbad.idia.ac.za/simbad/sim-id?Ident=%4011678810&Name=PHR+J1134-5243&submit=submit
+- 2736 | PHR J1218-6245 | 42 | biblio | https://simbad.idia.ac.za/simbad/sim-id?Ident=%403877848&Name=PHR+J1218-6245&submit=submit
+- 2784 | PHR J1337-6908 | 42 | queryOnly | Exact-name term in individual or OR query; no individually attributable returned result reviewed. Not a completed review.
+- 3120 | PHR J1745-3609 | 42 | queryOnly | Exact-name term in individual or OR query; no individually attributable returned result reviewed. Not a completed review.
+- 4137 | HaTr 3 | 42 | queryOnly | Exact-name term in individual or OR query; no individually attributable returned result reviewed. Not a completed review.
+- 5464 | AGP 2 | 42 | queryOnly | Exact-name term in individual or OR query; no individually attributable returned result reviewed. Not a completed review.
+- 8581 | IPHASX J195221.6+315859 | 42 | lead | https://academic.oup.com/mnras/article/508/2/1599/6373477 ; IPHAS narrowband science catalogue, not verified standalone portrait.
+- 10889 | KnFe 1 | 42 | lead | https://planetarynebulae.net/EN/page_np.php?id=93 ; observation catalogue, reuse unverified.
+- 15563 | Pa 24 | 42 | queryOnly | Exact-name term in individual or OR query; no individually attributable returned result reviewed. Not a completed review.
+- 32030 | Pre 56 | 42 | lead | https://skyhuntblog.wordpress.com/planetary-nebulae/my-planetary-nebula-candidates/ ; DECaPS discovery image, survey extract.
+- 32322 | St 33 | 42 | lead | https://planetarynebulae.net/EN/page_np.php?id=488 ; SHS Hα and spectroscopy, no qualifying color portrait.
+- 32333 | St 45 | 42 | lead | https://planetarynebulae.net/EN/page_np.php?id=545 ; observation catalogue, reuse unverified.
+- 33450 | StDr 127 | 42 | lead | https://planetarynebulae.net/EN/page_np.php?id=1004 ; observation catalogue, reuse unverified.
+- 34301 | SADR 3 | 42 | lead | https://planetarynebulae.net/FR/page_np.php?id=1282 ; Hα/OIII observations, individual composite/permission unverified.
+- 34322 | PaEl 4 | 42 | lead | https://www.imagingdeepspace.com/pael-4 ; high-resolution image lead, secondary object in wide field, license unverified.
+- 845 | Lo 4 | 41.6 | queryOnly | Exact-name term in individual or OR query; no individually attributable returned result reviewed. Not a completed review.
+- 3258 | PHR J1814-3340 | 41.6 | queryOnly | Exact-name term in individual or OR query; no individually attributable returned result reviewed. Not a completed review.
+- 952 | Hen 2-105 | 41.5 | lead | https://www.pnebulae.net/scheda.php?id=808 ; image listing, rights unverified.
+- 2623 | PHR J0908-5522 | 41.5 | biblio | https://simbad.idia.ac.za/simbad/sim-id?Ident=%403877766&Name=PN+G274.7-05.2&submit=submit
+- 735 | We 1-4 | 41.4 | queryOnly | Exact-name term in individual or OR query; no individually attributable returned result reviewed. Not a completed review.
+- 8537 | IPHASX J191840.4+073131 | 41.2 | queryOnly | Exact-name term in individual or OR query; no individually attributable returned result reviewed. Not a completed review.
+- 865 | KLSS 1-12 | 41 | queryOnly | Exact-name term in individual or OR query; no individually attributable returned result reviewed. Not a completed review.
+- 2438 | PHR J1901-0855 | 41 | queryOnly | Exact-name term in individual or OR query; no individually attributable returned result reviewed. Not a completed review.
+- 2448 | PHR J1835-0429 | 41 | biblio | https://simbad.cds.unistra.fr/simbad/sim-id?Ident=%402627625&Name=GN+18.32.5&submit=submit ; SIMBAD reflection-nebula classification differs; no catalogue change.
+- 2867 | BMP J1457-5413 | 41 | queryOnly | Exact-name term in individual or OR query; no individually attributable returned result reviewed. Not a completed review.
+- 3179 | PHR J1718-3019 | 41 | biblio | https://academic.oup.com/mnras/article/506/4/5223/6322834
+- 3279 | JaSt 2-7 | 41 | queryOnly | Exact-name term in individual or OR query; no individually attributable returned result reviewed. Not a completed review.
+- 4288 | MPA1755-2906 | 41 | biblio | OGLE-IV catalogue search excerpt.
+- 33374 | PNG358.27-04.39 | 41 | queryOnly | Exact-name term in individual or OR query; no individually attributable returned result reviewed. Not a completed review.
+- 2505 | PHR J1928+0253 | 40.6 | queryOnly | Exact-name term in individual or OR query; no individually attributable returned result reviewed. Not a completed review.
+- 516 | Hen 1-6 | 40.5 | biblio | https://simbad.idia.ac.za/simbad/sim-id?Ident=%402828381&Name=Hen+1-6&submit=submit
+- 788 | Sa 2-21 | 40.3 | lead | https://academic.oup.com/mnras/article/342/3/823/964876 ; science morphology/kinematics imagery, not verified color portrait.
+- 854 | NeVe 3-1 | 40 | biblio | https://simbad.cds.unistra.fr/simbad/sim-id?Ident=%403062115&Name=NeVe+3-1&submit=submit
+- 2317 | PHR J1816-2152 | 40 | queryOnly | Exact-name term in individual or OR query; no individually attributable returned result reviewed. Not a completed review.
+- 2321 | PHR J1824-2226 | 40 | queryOnly | Exact-name term in individual or OR query; no individually attributable returned result reviewed. Not a completed review.
+- 2508 | PHR J0650+0013 | 40 | biblio | https://www.nature.com/articles/s41598-026-42163-1 ; central-star study.
+
+## Changes and verification
+Added Mz 3 release entry, preserving standard survey fallback. App commit 37577ffcb09cacf7ada12814b74e3ed9be287837; index commit a1e4df4e69849775224a54fb86dae900c2db092a. Both re-fetched exact content match. Historical representative-image ledger 142+1=143 (small 113, large 30); prior direct estimate 141+1=142, discrepancy not independently reconciled. Small manual search-subject cumulative 768+100=868, provisional unsubmitted small queue 2217→2117 by arithmetic only; individual-result confirmation this pass 53; query-only backlog from passes 7–9 126+47=173. Next remaining 40″ ties, starting PHR J0646-1235 if not previously examined. Resolve query-only backlog before declaring initial review complete, then eligible failed retrievals only.
