@@ -1,0 +1,63 @@
+# Other PN pass 14 — 2026-12-08 JST
+
+58 fresh HASH T/L query subjects (23–21.3 arcsec). Main catalog and release profiles fetched; prior small 1–3, priority 1–12, other 1–13, recommended and large manual records checked for ID mentions. Conservative incidental matches excluded: 127,3251,159,2075,4411,2906,4252,2718,3201,2985,2440,1026. Individual and OR-grouped searches actually submitted. Counts {"lead":17,"biblio":18,"queryOnly":22,"inspected":1}. One direct JPEG viewed (Pu 2); all rights reserved. No new qualifying replacement or licensed failed retrieval. No app/cache edits. PDF indexed excerpts are leads only, not PDF analysis. No actual AstroBin search UI/public display/JS regression tests. queryOnly is not a completed review.
+
+## Per-target results
+- 1103 | Pe 1-8 | 23 | lead | https://doi.org/10.1051/0004-6361/201527199 — Monochromatic atlas listing; no color portrait verified
+- 2063 | PHR J1718-2441 | 23 | biblio | https://academic.oup.com/mnras/article/506/4/5223/6322834 — Binary-star catalogue
+- 2092 | JaSt 2-20 | 23 | queryOnly | Exact-name query submitted; no individually attributable result reviewed.
+- 2238 | PHR J1747-2311 | 23 | biblio | https://simbad.cfa.harvard.edu/simbad/sim-basic?Ident=266.83920+%09-23.23929++&submit=SIMBAD+search — SIMBAD object row
+- 2261 | CGMW 4-1723 | 23 | biblio | https://www.drdjones.net/bcspn/ — Binary-star list
+- 2266 | PHR J1821-2601 | 23 | biblio | https://pure.manchester.ac.uk/ws/portalfiles/portal/156333157/FULL_TEXT.PDF#page=180 — Indexed catalogue excerpt only
+- 2298 | PHR J1748-2009 | 23 | queryOnly | Exact-name query submitted; no individually attributable result reviewed.
+- 2340 | PHR J1745-1453 | 23 | biblio | https://go-astronomy.com/constellations.php?Name=Serpens — Catalogue row
+- 2971 | PHR J1637-4957 | 23 | biblio | https://simbad.idia.ac.za/simbad/sim-ref?bibcode=2006MNRAS.373...79P&simbo=on — SIMBAD object row
+- 4360 | Te 8 | 23 | lead | https://academic.oup.com/mnras/article/508/2/1599/6373477 — PNG 081.0−03.9 matches IPHASX J205527.2+390359 in deep atlas; individual color panel and rights unverified
+- 23412 | Pa 137 | 23 | biblio | https://planetarynebulae.net/EN/tableau_spectres.php?class=3 — Spectroscopy listing; external classification may differ
+- 23459 | Pa 55 | 23 | queryOnly | Exact-name query submitted; no individually attributable result reviewed.
+- 738 | K 3-72 | 22.9 | lead | https://www.pnebulae.net/scheda.php?id=497 — IAC atlas credit; outer lobes reach 60 arcsec per page, image rights/quality unverified
+- 1155 | SB 34 | 22.8 | queryOnly | Exact-name query submitted; no individually attributable result reviewed.
+- 4325 | KLSS 2-3 | 22.8 | lead | https://academic.oup.com/mnras/article/553/1/stag1980/8943805 — H-alpha atlas row only
+- 8493 | IPHASX J185342.6-003628 | 22.8 | lead | https://doi.org/10.1093/mnras/stu1404 — IPHAS catalogue row and color composite survey lead; individual figure/rights unverified
+- 8545 | IPHASX J192436.3+154402 | 22.6 | biblio | https://simbad.idia.ac.za/simbad/sim-id?Ident=%4010060389&Name=PN+G050.6%2B00.0&submit=submit — SIMBAD alias
+- 15651 | IPHASX J185225.0+080843 | 22.4 | lead | https://doi.org/10.1088/1538-3873/adb4a0 — CLU undetected grade D source; IPHAS catalog has composite-image lead, individual panel and rights unverified
+- 1153 | SB 33 | 22.2 | biblio | https://simbad.idia.ac.za/simbad/sim-id?Ident=%401277105&Name=SB++33&submit=submit — SIMBAD object
+- 1210 | SB 45 | 22.2 | queryOnly | Exact-name query submitted; no individually attributable result reviewed.
+- 2937 | PHR J1555-5014 | 22.2 | queryOnly | Exact-name query submitted; no individually attributable result reviewed.
+- 8478 | IPHASX J184030.1-003822 | 22.2 | lead | https://doi.org/10.1088/1538-3873/adb4a0 — Grade C faint CLU source; not a verified portrait
+- 4135 | Hen 2-103 | 22.1 | lead | https://www.pnebulae.net/scheda.php?id=807 — Object image listing; license/image unverified
+- 8577 | IPHASX J194940.9+261521 | 22.1 | lead | https://academic.oup.com/mnras/article/508/2/1599/6373477 — Deep multiband atlas row 116 and 2014 IPHAS gallery lead; article access/individual figure rights unverified
+- 8612 | IPHASX J234403.8+603242 | 22.1 | lead | https://www.universomagico.net/2026/05/pn-g1147-012-por-jerry-yesavage.html — Jerry Yesavage / AstroBin credited in search result; source page inaccessible, original license not established
+- 524 | Hen 1-4 | 22 | lead | https://www.pnebulae.net/galleryimmagine.php?id=1194 — Object gallery; image and license unverified
+- 646 | We 1-1 | 22 | biblio | https://simbad.idia.ac.za/simbad/sim-id?Ident=%40203897&Name=PN+G121.6%2B03.5&submit=submit — SIMBAD object
+- 707 | Pu 2 | 22 | inspected | https://www.astroworldcreations.com/image-details/sh2-232 — Direct 750x750 RGB/H-alpha crop visually checked, red ring ~11% of width. Original page all rights reserved, no permission to republish. Do not adopt; not a licensed failed retrieval. AstroBin link exists but individual rights not checked.
+- 830 | Hen 2-7 | 22 | lead | https://academic.oup.com/mnras/article/484/3/3251/5298494?searchresult=1 — Six separate emission-line maps; DSS2 forum lead, no qualifying portrait verified
+- 895 | Hf 48 | 22 | lead | https://academic.oup.com/mnras/article/553/1/stag1980/8943805 — H-alpha atlas reports 80x19 arcsec; extent exceeds catalog diameter; image not checked
+- 922 | Po 1 | 22 | lead | https://iopscience.iop.org/article/10.1086/316554/pdf#page=10 — Indexed H-alpha figure caption only; monochrome lead
+- 2106 | MPA J1743-2636 | 22 | queryOnly | Exact-name query submitted; no individually attributable result reviewed.
+- 2121 | PHR J1726-2351 | 22 | queryOnly | Exact-name query submitted; no individually attributable result reviewed.
+- 2143 | PHR J1815-2957 | 22 | queryOnly | Exact-name query submitted; no individually attributable result reviewed.
+- 2196 | PHR J1805-2723 | 22 | queryOnly | Exact-name query submitted; no individually attributable result reviewed.
+- 2200 | PHR J1743-2424 | 22 | queryOnly | Exact-name query submitted; no individually attributable result reviewed.
+- 2276 | PHR J1820-2510 | 22 | queryOnly | Exact-name query submitted; no individually attributable result reviewed.
+- 2297 | PHR J1852-2749 | 22 | biblio | https://academic.oup.com/mnras/article/506/4/5223/6322834 — Binary-star catalogue
+- 2344 | PHR J1801-1701 | 22 | queryOnly | Exact-name query submitted; no individually attributable result reviewed.
+- 2756 | PHR J1244-6601 | 22 | biblio | https://go-astronomy.com/constellations.php?Name=Musca — Catalogue row
+- 2799 | PHR J1333-5744 | 22 | queryOnly | Exact-name query submitted; no individually attributable result reviewed.
+- 3047 | PHR J1750-4438 | 22 | queryOnly | Exact-name query submitted; no individually attributable result reviewed.
+- 3187 | PHR J1719-3003 | 22 | biblio | https://go-astronomy.com/planetary-nebulae.php — Catalogue row
+- 3203 | PHR J1718-2914 | 22 | queryOnly | Exact-name query submitted; no individually attributable result reviewed.
+- 3273 | BMP J1807-3215 | 22 | biblio | https://pure.manchester.ac.uk/ws/portalfiles/portal/156333157/FULL_TEXT.PDF#page=181 — Indexed catalogue excerpt
+- 3277 | MPA J1759-3116 | 22 | queryOnly | Exact-name query submitted; no individually attributable result reviewed.
+- 4136 | HeFa 1 | 22 | biblio | https://simbad.idia.ac.za/simbad/sim-id?Ident=%403460241&Name=PN+G329.5-02.2&submit=submit — SIMBAD alias
+- 4228 | JaSt 2-12 | 22 | queryOnly | Exact-name query submitted; no individually attributable result reviewed.
+- 4286 | JaSt 72 | 22 | queryOnly | Exact-name query submitted; no individually attributable result reviewed.
+- 4367 | KTC 1 | 22 | biblio | https://academic.oup.com/mnras/article/520/1/773/6759436 — Spectroscopic confirmation row
+- 8442 | IPHASX J000021.4+572207 | 22 | lead | https://doi.org/10.1093/mnras/stu1404 — IPHAS catalogue row; individual figure not verified
+- 23343 | Kn 120 | 22 | lead | https://www.pnebulae.net/scheda.php?id=1302 — Object image listing; rights/image unverified
+- 23464 | Pa 61 | 22 | queryOnly | Exact-name query submitted; no individually attributable result reviewed.
+- 3218 | PHR J1756-3342 | 21.6 | biblio | https://simbad.idia.ac.za/simbad/sim-id?Ident=%403878250&Name=PHR+J1756-3342&submit=submit — SIMBAD object
+- 3292 | MPA J1752-2953 | 21.5 | queryOnly | Exact-name query submitted; no individually attributable result reviewed.
+- 4250 | PN PM 1-206 | 21.5 | queryOnly | Exact-name query submitted; no individually attributable result reviewed.
+- 32728 | Kn J1731.8-2143 | 21.5 | biblio | https://planetarynebulae.net/EN/page_np.php?id=1196 — Observation site header mentions 2026-05-18 spectroscopy; not individual photograph
+- 797 | PRTM 1 | 21.3 | lead | https://doi.org/10.1051/0004-6361/201527199 — Monochromatic atlas; optical/IR survey figure search lead not verified
