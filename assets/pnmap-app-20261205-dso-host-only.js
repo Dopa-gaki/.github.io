@@ -2874,7 +2874,7 @@ const pnOverviewProfiles={
  23344:{"fov":0.285,"size":896,"surveys":[]},
  23359:{"fov":0.0048,"size":896,"surveys":[]},
  23436:{"fov":0.41563,"size":896,"surveys":["nsns-o","nsns-ohs"],"limited":true},
- 31188:{"fov":0.35229,"size":896,"surveys":[]},
+ 31188:{"fov":0.35229,"size":896,"surveys":["release"],"releases":[{"label":"127ED f/9 · optical color, M37 wide field","credit":"Giuseppe Donatiello · CC0 1.0","source":"https://commons.wikimedia.org/wiki/File:Messier_37_and_the_planetary_nebula_PNG_177.5%2B03_(54038616401).jpg","url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/Messier_37_and_the_planetary_nebula_PNG_177.5%2B03_%2854038616401%29.jpg/960px-Messier_37_and_the_planetary_nebula_PNG_177.5%2B03_%2854038616401%29.jpg","field":"60′ × 60′"}],"limited":true},
  31779:{"fov":0.27075,"size":896,"surveys":[]},
  31915:{"fov":0.38,"size":896,"surveys":["nsns-ha","nsns-ohs","nsns-o"]},
  32238:{"fov":0.6,"size":896,"surveys":[]},
