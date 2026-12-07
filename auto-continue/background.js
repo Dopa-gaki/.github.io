@@ -96,6 +96,15 @@ async function pageAction(message,expected,handoffNonce,allowPreparedDraft=false
  const editable=e=>visible(e)&&!e.closest('[inert], [aria-hidden="true"], [role="dialog"], [data-message-author-role]')&&!e.disabled&&!e.readOnly&&(e.tagName==='TEXTAREA'||e.isContentEditable)&&e.getAttribute('aria-disabled')!=='true';
  const unique=els=>[...new Set(els)].filter(editable).filter((e,i,a)=>!a.some(other=>other!==e&&other.contains(e)));
  const knownEditors=()=>unique(document.querySelectorAll('#prompt-textarea, #prompt-textarea [contenteditable="true"], #prompt-textarea textarea, [data-testid="prompt-textarea"], [data-testid="prompt-textarea"] [contenteditable="true"], [data-testid="prompt-textarea"] textarea'));
+ // Share the existing bounded composer discovery between initial selection and rebind.
+ const composerCandidates=()=>{
+  const explicit=knownEditors();if(explicit.length)return explicit;
+  return unique(document.querySelectorAll('textarea, [contenteditable="true"], [contenteditable="plaintext-only"]')).filter(e=>{
+   const hint=[e.getAttribute('placeholder'),e.getAttribute('data-placeholder'),e.getAttribute('aria-label'),e.getAttribute('aria-placeholder')].filter(Boolean).join(' ');
+   const form=e.closest('form, [data-testid="composer"], [data-testid="composer-container"], [data-testid="composer-root"]');
+   return /ChatGPT\s*に聞く|ChatGPT\s*に質問|Ask ChatGPT|Message ChatGPT|Ask anything|何でも聞いて/i.test(hint)||!!form?.querySelector('button[data-testid="send-button"], button#composer-submit-button, button[data-testid="voice-mode-button"]');
+  });
+ };
  const known=knownEditors();
  // Read-only confirmation: no focus, insertion, click, or message inspection.
  if(verifyOnly){
@@ -103,17 +112,10 @@ async function pageAction(message,expected,handoffNonce,allowPreparedDraft=false
   const e=known[0];const v=e.tagName==='TEXTAREA'?e.value:(e.innerText??e.textContent??'');
   return {status:!String(v??'').trim()&&(e.tagName==='TEXTAREA'||!String(e.textContent??'').trim())?'verify-empty':'verify-wait'};
  }
- if(known.length>1)return {status:'ambiguous-editor'};
- let editor=known[0];
- if(!editor){
-  const candidates=unique(document.querySelectorAll('textarea, [contenteditable="true"], [contenteditable="plaintext-only"]')).filter(e=>{
-   const hint=[e.getAttribute('placeholder'),e.getAttribute('data-placeholder'),e.getAttribute('aria-label'),e.getAttribute('aria-placeholder')].filter(Boolean).join(' ');
-   const form=e.closest('form, [data-testid="composer"], [data-testid="composer-container"], [data-testid="composer-root"]');
-   return /ChatGPT\s*に聞く|ChatGPT\s*に質問|Ask ChatGPT|Message ChatGPT|Ask anything|何でも聞いて/i.test(hint)||!!form?.querySelector('button[data-testid="send-button"], button#composer-submit-button, button[data-testid="voice-mode-button"]');
-  });
-  if(candidates.length>1)return {status:'ambiguous-editor'};
-  editor=candidates[0];
- }
+
+ const candidates=composerCandidates();
+ if(candidates.length>1)return {status:'ambiguous-editor'};
+ let editor=candidates[0];
  if(!editor)return {status:'no-editor',detail:'対応する編集可能な入力欄が見つかりません'};
  const value=()=>editor.tagName==='TEXTAREA'?editor.value:(editor.innerText??editor.textContent??'');
  const normalized=t=>String(t??'').replace(/\r\n?/g,'\n').replace(/\s+/gu,' ').trim();
@@ -156,16 +158,16 @@ async function pageAction(message,expected,handoffNonce,allowPreparedDraft=false
  const diagnostic=(stage,reason)=>({stage,reason,expected:marked?compact(payload).length:target.length,observed:editor.isConnected?compare().observed:null});
  const matches=()=>editor.isConnected&&editable(editor)&&compare().matched;
  // A framework render may replace the composer node after insertion. Rebind
- // only to a unique, explicitly identified composer with matching evidence.
- // Never insert again, select a generic fallback, or adopt a changed draft.
+ // only to a unique composer found by the same bounded discovery as initial selection.
+ // Never insert again during rebind or adopt a draft without matching evidence.
  let rebound=false;
  let refreshFailure=null;
  function refreshEditor(){
   refreshFailure=null;
   if(location.origin!=='https://chatgpt.com'||location.pathname.replace(/\/$/,'')!==(new URL(expected)).pathname.replace(/\/$/,'')){refreshFailure={reason:'editor-page-changed',observed:null};return false;}
-  const candidates=knownEditors();
+  const candidates=composerCandidates();
   if(candidates.length>1){refreshFailure={reason:'editor-multiple',observed:null};return false;}
-  if(editor.isConnected&&(!candidates.length||candidates[0]===editor)){
+  if(editor.isConnected&&candidates.length===1&&candidates[0]===editor){
    if(matches())return true;
    refreshFailure=editable(editor)?compare():{reason:'editor-not-editable',observed:null};return false;
   }
