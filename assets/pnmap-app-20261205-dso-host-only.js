@@ -2938,16 +2938,27 @@ function pnOverviewSurveyCandidate(view,key,server=DSS_SERVICE){
   source:item.source||server+'?'+q,
   fov:Number(q.get('fov')),inspect:true};
 }
+const pnClassicColorIDs=new Set(['036.1-57.1','060.8-03.6','093.4+05.4','118.8-74.7','130.9-10.5','148.4+57.0','205.1+14.2']);
+function pnPreferClassicColor(p){return pnClassicColorIDs.has(p.id);}
 function pnOverviewCandidates(p,mode='auto',surveyOnly=false){
  const profile=pnOverviewProfile(p),view=pnOverviewView(p);
  const reviewed=profile?.surveys??[];
  const fieldSurveys=profile?.starFieldSurveys??['dss-color','panstarrs','dss-red'];
  const fieldFov=Math.max(view.fov,.02,profile?.starFieldFov??0);
  const candidates=[];
- if(!profile&&mode==='auto'&&!surveyOnly){
+ // Keep the former full-nebula color portraits for popular targets.
+ // Reviewed survey cutouts remain available as fallback and by manual survey selection.
+ if((!profile||pnPreferClassicColor(p))&&mode==='auto'&&!surveyOnly){
   const preview=pnOfflineFeaturedCandidate(p);
   if(preview)candidates.push(preview);
   const featured=featuredImages[p.id];
+  if(pnPreferClassicColor(p)){
+   const spec=PN_FEATURED_OFFLINE_SPECS[p.id];
+   // Prefer the public observatory color image over legacy third-party URLs.
+   if(spec)for(const url of [...spec.urls].reverse()){
+    candidates.push({key:'featured',label:'天体写真',url,source:spec.source,credit:spec.credit});
+   }
+  }
   if(featured?.url)candidates.push({...featured,key:'featured',label:'天体写真'});
  }
  for(const key of new Set([mode,...reviewed,...fieldSurveys])){
@@ -3150,7 +3161,7 @@ function updatePhoto(p,forceSurvey=false,skipShared=false){
  detailPhotoLoadingID=null;
  if(priorDetailID)notifyPNSharedPhoto(priorDetailID,{type:'cancel'});
  const img=$('photoImage'),msg=$('photoMessage');img.onerror=null;delete $('photoCredit').dataset.key;delete $('photoCredit').dataset.result;delete $('photoCredit').dataset.starField;
- const curated=!pnOverviewProfile(p)&&featuredImages[p.id];
+ const curated=(!pnOverviewProfile(p)||pnPreferClassicColor(p))&&featuredImages[p.id];
  $('photoSwitch').style.display=curated&&mode==='auto'?'inline-block':'none';
  $('photoSwitch').textContent=forceSurvey?tr('photoSwitchToFeature'):tr('photoSwitchToSurvey');
  $('photoTitle').textContent=primaryPNName(p)+(primaryPNName(p)==='PN G'+p.id?'':(lang==='ja'?'（PN G'+p.id+'）':' (PN G'+p.id+')'));
@@ -3279,7 +3290,7 @@ function updatePhoto(p,forceSurvey=false,skipShared=false){
   },PHOTO_STAGGER);
  }
  // The existing offline package remains available for disconnected use.
- if(mode==='auto'&&!forceSurvey&&navigator.onLine===false&&!pnOverviewProfile(p)){
+ if(mode==='auto'&&!forceSurvey&&navigator.onLine===false&&(!pnOverviewProfile(p)||pnPreferClassicColor(p))){
   const preview=pnOfflineFeaturedCandidate(p);
   if(preview){finish(preview,preview.url,true);return;}
  }
