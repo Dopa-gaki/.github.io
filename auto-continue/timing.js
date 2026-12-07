@@ -1,0 +1,23 @@
+// Local timing metadata only; never read or export chat content, URLs or prompts.
+const TIMING_LOG_LIMIT=300;
+const TIMING_MAX_MINUTES=180;
+function intervalFloor(j){return Number.isInteger(j.interval)&&j.interval>=1?j.interval:30;}
+function effectiveInterval(j){const base=intervalFloor(j);const n=j.timing?.minutes;return j.adaptive===false||!Number.isFinite(n)?base:Math.max(base,Math.min(Math.max(base,TIMING_MAX_MINUTES),Math.ceil(n)));}
+function timingState(j){if(!j.timing||typeof j.timing!=='object')j.timing={};const t=j.timing;t.minutes=effectiveInterval(j);if(!Array.isArray(t.log))t.log=[];return t;}
+function resetTiming(j,resetLearned=false){const t=timingState(j);t.cycle=false;t.busyAt=0;t.clean=0;if(resetLearned){t.minutes=intervalFloor(j);t.samples=0;}return t;}
+const TIMING_EVENTS=new Set('attempt submitted busy no-editor insert-empty insert-uncertain draft send-missing send-disabled ambiguous-editor send-ambiguous send-uncertain send-unavailable unknown-alert wrong-page limit temporary-restriction context script-error unknown tab-created tab-loading handoff-wait handoff-manual handoff-adopt handoff-start manual-run settings resume stop restriction-resume handoff-cancel handoff-confirm adaptive-on adaptive-off'.split(' '));
+function recordTiming(j,event,now=Date.now(),operationMs=null){
+ event=TIMING_EVENTS.has(event)?event:'unknown';const before=effectiveInterval(j);const t=timingState(j);const phase=j.transition?'handoff':'regular';const base=intervalFloor(j);const max=Math.max(base,TIMING_MAX_MINUTES);const age=Number.isFinite(j.last)&&now>=j.last?Math.round((now-j.last)/1000):null;
+ const eligible=j.adaptive!==false&&phase==='regular'&&t.cycle===true&&age!==null&&age>=Math.max(0,(before-1)*60)&&age<=(max+5)*60;
+ if(event==='busy'){
+  if(eligible)t.busyAt=Math.max(t.busyAt||0,age);else resetTiming(j);
+ }else if(event==='submitted'){
+  if(eligible&&t.busyAt>0){t.minutes=Math.min(max,Math.max(before,Math.ceil(t.busyAt/60)+2));t.samples=(t.samples||0)+1;t.clean=0;}
+  else if(eligible&&age<=(before+3)*60){t.samples=(t.samples||0)+1;t.clean=(t.clean||0)+1;if(t.clean>=5){t.minutes=Math.max(base,Math.floor(before*0.8));t.clean=0;}}
+  else t.clean=0;
+  t.busyAt=0;t.cycle=phase==='regular'&&j.adaptive!==false;
+ }else if(event!=='attempt')resetTiming(j);
+ const after=effectiveInterval(j);t.log.push({at:now,event,phase,base,before,after,elapsedSec:age,operationMs:Number.isFinite(operationMs)?Math.max(0,Math.round(operationMs)):null});if(t.log.length>TIMING_LOG_LIMIT)t.log.splice(0,t.log.length-TIMING_LOG_LIMIT);
+ return after;
+}
+function timingCsv(j){const rows=[['timestamp_iso','event','phase','configured_min_minutes','interval_before_minutes','interval_after_minutes','seconds_since_previous_submission','operation_ms']];for(const e of j.timing?.log||[])rows.push([new Date(e.at).toISOString(),e.event,e.phase,e.base,e.before,e.after,e.elapsedSec??'',e.operationMs??'']);return '\ufeff'+rows.map(r=>r.join(',')).join('\r\n')+'\r\n';}
