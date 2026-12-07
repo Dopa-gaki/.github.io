@@ -66,7 +66,7 @@ let pendingTick=false;
 let queue=Promise.resolve();
 const serialized=fn=>{const task=queue.then(fn);queue=task.catch(console.error);return task;};
 // Inspect only the composer and explicit status/alert UI, never assistant messages.
-async function pageAction(message,expected,handoffNonce){
+async function pageAction(message,expected,handoffNonce,allowPreparedDraft=false){
  if(location.origin!=='https://chatgpt.com'||location.pathname.replace(/\/$/,'')!==(new URL(expected)).pathname.replace(/\/$/,''))return {status:'wrong-page'};
  const visible=e=>!!e&&e.getClientRects().length>0;
  const pageStatus=()=>{
@@ -102,21 +102,49 @@ async function pageAction(message,expected,handoffNonce){
  }
  if(!editor)return {status:'no-editor',detail:'対応する編集可能な入力欄が見つかりません'};
  const value=()=>editor.tagName==='TEXTAREA'?editor.value:(editor.innerText??editor.textContent??'');
- // Browser contenteditable represents paragraph breaks differently from plain text.
  const normalized=t=>String(t??'').replace(/\r\n?/g,'\n').replace(/\s+/gu,' ').trim();
- const matches=()=>normalized(value())===normalized(message);
- if(value().trim())return {status:'draft'};
- editor.focus();
- const inserted=document.execCommand('insertText',false,message);
- if(!matches()){
-  // No send action has been performed. Retry only when the original editor
-  // is still connected and demonstrably empty after a short settling period.
-  await new Promise(r=>setTimeout(r,500));
-  const st=pageStatus();if(st)return {...st,beforeSend:true};
-  if(!editor.isConnected)return {status:'insert-uncertain'};
-  if(!value().trim())return {status:'insert-empty'};
-  if(!matches())return {status:'insert-uncertain'};
+ // Compare plain paragraph structure too, when the editor contains only simple
+ // text blocks. Background tabs can expose different innerText line breaks.
+ function structuralText(root){
+  function walk(node){
+   if(node.nodeType===3)return node.nodeValue||'';
+   if(node.nodeType!==1)return null;
+   if(node!==root&&(node.hidden||node.getAttribute('aria-hidden')==='true'||node.getAttribute('contenteditable')==='false'))return null;
+   if(node!==root&& !['P','DIV','BR','SPAN'].includes(node.tagName))return null;
+   if(node!==root){const style=getComputedStyle(node);if(style.display==='none'||style.visibility==='hidden'||style.visibility==='collapse')return null;}
+   if(node.tagName==='BR')return '\n';
+   let out='';for(const child of node.childNodes){const part=walk(child);if(part===null)return null;const block=['P','DIV'].includes(child.tagName);out+=(block?'\n':'')+part+(block?'\n':'');}return out;
+  }return walk(root);
  }
+ const target=normalized(message);
+ const empty=()=>!normalized(value())&&(editor.tagName==='TEXTAREA'||!normalized(editor.textContent));
+ const compare=()=>{
+  const v=normalized(value());if(v===target)return {matched:true,reason:'rendered-match',observed:v.length};
+  const raw=editor.tagName==='TEXTAREA'?null:structuralText(editor);
+  if(raw!==null&&normalized(raw)===target)return {matched:true,reason:'paragraph-match',observed:target.length};
+  return {matched:false,reason:empty()?'empty':'text-mismatch',observed:raw===null?v.length:normalized(raw).length};
+ };
+ const diagnostic=(stage,reason)=>({stage,reason,expected:target.length,observed:editor.isConnected?compare().observed:null});
+ const matches=()=>editor.isConnected&&compare().matched;
+ let ownDraft=false;
+ // Existing drafts are never overwritten. Reuse only a verified same-tab
+ // pre-click attempt explicitly authorized by the background lease.
+ if(!empty()){
+  if(!handoffNonce||!allowPreparedDraft||!matches())return {status:'draft',inputDiagnostic:diagnostic('existing-draft',allowPreparedDraft?'unmatched-or-unverified':'unowned-draft')};
+  ownDraft=true;
+ }else{
+  editor.focus();document.execCommand('insertText',false,message);ownDraft=!!handoffNonce;
+ }
+ const preClick=(status,stage,reason)=>({status,beforeSend:true,draftAttempted:ownDraft&&editor.isConnected&&!empty(),inputDiagnostic:diagnostic(stage,reason)});
+ // Wait for asynchronous editor updates; never accept a disconnected editor.
+ let settled=false;
+ for(let i=0;i<=16;i++){
+  const st=pageStatus();if(st)return {...st,beforeSend:true};
+  if(!editor.isConnected)return preClick('insert-uncertain','settle','editor-replaced');
+  if(matches()){settled=true;break;}
+  if(i<16)await new Promise(r=>setTimeout(r,250));
+ }
+ if(!settled)return preClick(empty()?'insert-empty':'insert-uncertain','settle',compare().reason);
  // The composer may update asynchronously after the input event. Never click an
  // ambiguous, hidden, disabled, voice or stop control. Do not retry submission.
  const findSend=()=>{
@@ -129,15 +157,16 @@ async function pageAction(message,expected,handoffNonce){
  let send=null,reason='send-missing';
  for(let i=0;i<=32;i++){
   const st=pageStatus();if(st)return st.status==='busy'?{status:'send-uncertain'}:{...st,beforeSend:true};
-  if(!editor.isConnected||!matches())return {status:'insert-uncertain'};
+  if(!editor.isConnected||!matches())return preClick('insert-uncertain','button-wait',editor.isConnected?'text-mismatch':'editor-replaced');
   const found=findSend();
   if(found.count>1)return {status:'send-ambiguous'};
   if(found.send){send=found.send;break;}
   reason=found.count?'send-disabled':'send-missing';
   if(i<32)await new Promise(r=>setTimeout(r,250));
  }
- if(!send)return {status:reason};
+ if(!send)return preClick(reason,'button-wait',reason);
  if(location.origin!=='https://chatgpt.com'||location.pathname.replace(/\/$/,'')!==(new URL(expected)).pathname.replace(/\/$/,''))return {status:'wrong-page'};
+ if(!matches()||!send.isConnected||send.disabled||send.getAttribute('aria-disabled')==='true')return preClick('insert-uncertain','before-click','editor-or-button-changed');
  send.click();
  await new Promise(r=>setTimeout(r,700));
  if(!handoffNonce){const st=pageStatus();if(st&&st.status!=='busy')return st;return {status:value().trim()?'send-uncertain':'submitted'};}
@@ -225,8 +254,13 @@ async function tick(){if(running)return;running=true;try{
   j.waitTab=false;
   // Persist an in-flight stop marker before any click: after crashes, never retry blindly.
   j.enabled=false;j.status='送信処理中（中断時は手動確認）';recordTiming(j,'attempt');await save(s.jobs,false);const operationStarted=Date.now();
-  let result;try{result=(await chrome.scripting.executeScript({target:{tabId:tab.id},func:pageAction,args:[j.transition==='new'?j.handoff:j.message,j.transition==='new'?'https://chatgpt.com/':j.url,j.transition==='new'?j.handoffNonce:null]}))[0]?.result}catch(e){recordTiming(j,'script-error',Date.now(),Date.now()-operationStarted);j.status='操作失敗：'+String(e.message||e)+'（手動確認が必要）';await save(s.jobs,false);continue;}
-  const st=result?.status;recordTiming(j,st,Date.now(),Date.now()-operationStarted);
+  const draftLease=j.transition==='new'?await leaseFor(j):null;
+  const allowPreparedDraft=owned(j,tab,draftLease)&&draftLease.preClickDraft===true;
+  let result;try{result=(await chrome.scripting.executeScript({target:{tabId:tab.id},func:pageAction,args:[j.transition==='new'?j.handoff:j.message,j.transition==='new'?'https://chatgpt.com/':j.url,j.transition==='new'?j.handoffNonce:null,allowPreparedDraft]}))[0]?.result}catch(e){recordTiming(j,'script-error',Date.now(),Date.now()-operationStarted);j.status='操作失敗：'+String(e.message||e)+'（手動確認が必要）';await save(s.jobs,false);continue;}
+  const st=result?.status;recordTiming(j,st,Date.now(),Date.now()-operationStarted,result?.inputDiagnostic);
+  if(j.transition==='new'&&result?.beforeSend===true&&result.draftAttempted===true&&owned(j,tab,draftLease)){
+   await chrome.storage.session.set({[leaseKey(j.id)]:{...draftLease,preClickDraft:true}});
+  }
   if(st==='limit'||st==='temporary-restriction'){
    const reason=st==='limit'?'利用上限を検出':'一時的な読み込み制限を検出（適用範囲不明）';
    applyRestrictionHold(j,result,reason);
@@ -238,7 +272,7 @@ async function tick(){if(running)return;running=true;try{
   if(st==='submitted'){j.readyRetries=0;j.enabled=true;j.last=Date.now();j.next=j.last+effectiveInterval(j)*60000;j.status='送信操作完了（応答・実作業は未検証）';if(j.transition==='new'){
     const lease=await leaseFor(j);const receipt=result?.receipt;
     if(!owned(j,tab,lease)||receipt?.nonce!==j.handoffNonce||receipt.from!=='home'||receipt.reset!==true){j.enabled=false;j.waitTab=false;j.status='引き継ぎ送信の証跡不足：手動確認';await save(s.jobs,false);continue;}
-    j.handoffSentAt=Date.now();await chrome.storage.session.set({[leaseKey(j.id)]:{...lease,receipt:{...receipt,at:j.handoffSentAt}}});
+    j.handoffSentAt=Date.now();await chrome.storage.session.set({[leaseKey(j.id)]:{...lease,preClickDraft:false,receipt:{...receipt,at:j.handoffSentAt}}});
     j.transition='await-url';j.handoffSubmitted=true;j.handoffDeadline=Date.now()+300000;j.waitTab=true;j.next=Date.now();j.status='引き継ぎ送信操作完了：新規URL確定待ち';
    }await save(s.jobs,false);continue;}
   if(st==='busy'){j.enabled=true;j.waitTab=false;j.next=Date.now()+60000;if(j.transition==='new'&&!j.handoffSubmitted)j.handoffDeadline=j.next+300000;j.status='回答中：延期';await save(s.jobs,false);continue;}
