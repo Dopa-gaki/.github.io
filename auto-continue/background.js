@@ -73,7 +73,7 @@ let pendingTick=false;
 let queue=Promise.resolve();
 const serialized=fn=>{const task=queue.then(fn);queue=task.catch(console.error);return task;};
 // Inspect only the composer and explicit status/alert UI, never assistant messages.
-async function pageAction(message,expected,handoffNonce,allowPreparedDraft=false,verifyOnly=false,markerVersion=0){
+async function pageAction(message,expected,handoffNonce,allowPreparedDraft=false,verifyOnly=false,markerVersion=0,allowStaleDraft=false,protectedNonces=[]){
  if(location.origin!=='https://chatgpt.com'||location.pathname.replace(/\/$/,'')!==(new URL(expected)).pathname.replace(/\/$/,''))return {status:'wrong-page'};
  const visible=e=>!!e&&e.getClientRects().length>0;
  const pageStatus=()=>{
@@ -175,13 +175,46 @@ async function pageAction(message,expected,handoffNonce,allowPreparedDraft=false
   if(!matches()){editor=old;return false;}
   rebound=true;return true;
  }
- const reboundDiagnostic=()=>marked?diagnostic('before-click',rebound?'marker-rebound':'marker-match'):rebound?diagnostic('before-click','editor-rebound'):null;
+ function staleDraftToken(text,message,currentNonce,protectedNonces=[]){
+ const compact=t=>String(t??'').replace(/\s+/gu,'');const v=compact(text);
+ const m=v.match(/^\[\[AC-HANDOFF-START:([a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12})\]\]([\s\S]*)\[\[AC-HANDOFF-END:\1\]\]$/i);
+ if(!m||m[1].toLowerCase()===String(currentNonce).toLowerCase()||protectedNonces.some(n=>String(n).toLowerCase()===m[1].toLowerCase()))return null;
+ if(m[2].includes('[[AC-HANDOFF-START:')||m[2].includes('[[AC-HANDOFF-END:')||m[2]!==compact(message))return null;
+ return m[1];
+}
+ let replacedStale=false;
+ const reboundDiagnostic=()=>marked?diagnostic('before-click',replacedStale?'stale-draft-replaced':rebound?'marker-rebound':'marker-match'):rebound?diagnostic('before-click','editor-rebound'):null;
  let ownDraft=false;
- // Existing drafts are never overwritten. Reuse only a verified same-tab
- // pre-click attempt explicitly authorized by the background lease.
+ // Replace only stale marked text whose body matches this job on its owned home tab.
+ const oldToken=()=>{
+  if(!marked||!allowStaleDraft||document.hasFocus()||location.origin!=='https://chatgpt.com'||location.pathname!=='/'||!editor.isConnected)return null;
+  const candidates=knownEditors();if(candidates.length!==1||candidates[0]!==editor)return null;
+  const rendered=staleDraftToken(value(),message,handoffNonce,protectedNonces);if(rendered)return rendered;
+  const raw=editor.tagName==='TEXTAREA'?null:structuralText(editor);
+  return raw===null?null:staleDraftToken(raw,message,handoffNonce,protectedNonces);
+ };
+ const changedDraft=()=>({status:'draft',beforeSend:true,inputDiagnostic:diagnostic('existing-draft','stale-draft-changed')});
  if(!empty()){
-  if(!handoffNonce||!allowPreparedDraft||!matches())return {status:'draft',beforeSend:true,inputDiagnostic:diagnostic('existing-draft',allowPreparedDraft?'unmatched-or-unverified':matches()?'unowned-matching-draft':'unowned-draft')};
-  ownDraft=true;
+  if(handoffNonce&&allowPreparedDraft&&matches()){ownDraft=true;}
+  else{
+   const stale=oldToken();
+   if(!stale)return {status:'draft',beforeSend:true,inputDiagnostic:diagnostic('existing-draft',marked&&!matches()?compare().reason:allowPreparedDraft?'unmatched-or-unverified':matches()?'unowned-matching-draft':'unowned-draft')};
+   // Select only the verified editor. Do not delete separately.
+   editor.focus();
+   if(oldToken()!==stale||pageStatus())return changedDraft();
+   if(editor.tagName==='TEXTAREA'){
+    editor.setSelectionRange(0,editor.value.length);
+    if(editor.selectionStart!==0||editor.selectionEnd!==editor.value.length)return changedDraft();
+   }else{
+    const selection=window.getSelection();if(!selection)return changedDraft();
+    const range=document.createRange();range.selectNodeContents(editor);
+    selection.removeAllRanges();selection.addRange(range);
+    if(selection.rangeCount!==1||!editor.contains(selection.getRangeAt(0).startContainer)||!editor.contains(selection.getRangeAt(0).endContainer))return changedDraft();
+   }
+   const alert=pageStatus();if(alert)return {...alert,beforeSend:true};
+   if(oldToken()!==stale)return changedDraft();
+   document.execCommand('insertText',false,payload);ownDraft=true;replacedStale=true;
+  }
  }else{
   editor.focus();document.execCommand('insertText',false,payload);ownDraft=!!handoffNonce;
  }
@@ -322,7 +355,9 @@ async function tick(){if(running)return;running=true;try{
   j.enabled=false;j.status='送信処理中（中断時は手動確認）';recordTiming(j,'attempt');await save(s.jobs,false);const operationStarted=Date.now();
   const draftLease=j.transition==='new'?await leaseFor(j):null;
   const allowPreparedDraft=owned(j,tab,draftLease)&&draftLease.preClickDraft===true;
-  let result;try{result=(await chrome.scripting.executeScript({target:{tabId:tab.id},func:pageAction,args:[j.transition==='new'?j.handoff:j.message,j.transition==='new'?'https://chatgpt.com/':j.url,j.transition==='new'?j.handoffNonce:null,allowPreparedDraft,false,draftLease?.markerVersion===1?1:0]}))[0]?.result}catch(e){recordTiming(j,'script-error',Date.now(),Date.now()-operationStarted);j.status='操作失敗：'+String(e.message||e)+'（手動確認が必要）';await save(s.jobs,false);continue;}
+  const allowStaleDraft=j.transition==='new'&&owned(j,tab,draftLease)&&draftLease.markerVersion===1&&!draftLease.receipt&&!j.handoffSubmitted&&!j.handoffInteracted&&!tab.active&&route(tab.url).kind==='home';
+  const protectedNonces=s.jobs.filter(x=>x.id!==j.id&&x.handoffNonce).map(x=>x.handoffNonce);
+  let result;try{result=(await chrome.scripting.executeScript({target:{tabId:tab.id},func:pageAction,args:[j.transition==='new'?j.handoff:j.message,j.transition==='new'?'https://chatgpt.com/':j.url,j.transition==='new'?j.handoffNonce:null,allowPreparedDraft,false,draftLease?.markerVersion===1?1:0,allowStaleDraft,protectedNonces]}))[0]?.result}catch(e){recordTiming(j,'script-error',Date.now(),Date.now()-operationStarted);j.status='操作失敗：'+String(e.message||e)+'（手動確認が必要）';await save(s.jobs,false);continue;}
   const st=result?.status;recordTiming(j,st,Date.now(),Date.now()-operationStarted,result?.inputDiagnostic);
   if(j.transition==='new'&&result?.beforeSend===true&&result.draftAttempted===true&&owned(j,tab,draftLease)){
    await chrome.storage.session.set({[leaseKey(j.id)]:{...draftLease,preClickDraft:true}});
