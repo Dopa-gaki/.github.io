@@ -19,12 +19,12 @@
 - 小型（HASH T/L、0 < 長径 < 300秒角）3053件：既存代表画像58（前回56から2増）、直近小型パスの新規検索29（2登録、13保留、14未発見）。既存58件と直近29件は一部重複する。全小型の厳密な累計精査数は未再構築。登録未済2995件は未検索数とは異なる。
 - 長径未知およびPossibleは別枠。現時点の数値に混ぜない。
 - 既存記録：20261208-manual-widefield.md、20261208-manual-large-pn-pass2.md〜pass5.md、20261208-manual-small-pn-pass1.md。大型のJSONは assets/pnmap-large-pn-image-audit-20261208.json。個別状態は各パス台帳を優先し、登録数を完全精査数と同一視しない。
-- 今回の引継ぎ作成時点：画像の新規差し替え0。次のパスで新規検索結果を記録する。
+- 今回の引継ぎ作成時点：画像の新規差し替え0。今回4天体の予備調査を実施（NGC 246、IPHASX J055711.7+282322、IPHASX J193009.3+192129、Abell 61）。完全精査0。新規採用0。
 
 ## 次回着手
 - 最新アプリの pnOverviewProfiles と classic/featured 画像設定、および既存パス台帳を照合して未処理の小型PNを長径順に抽出。
 - 候補（登録済み・精査済みを除外してから作業）：HASH 639 NGC 246、8355 IPHASX J055711.7+282322、8550 IPHASX J193009.3+192129、31916 Pa 163、2834 PHR J1510-6754、787 KLSS 1-8、657 IPHASX J015624.9+652830、655 We 2-5、783 HaWe 9、2404 MPA J1858-1430、2788 PHR J1327-6032、681 NGC 3587、2700 PHR J1133-5721、390 Abell 56、2557 BMP J0700-2607、551 Abell 61、2921 PHR J1533-4824、2978 PHR J1602-4127。
-- NGC 246のESO候補 https://www.eso.org/public/images/eso2019a/ は既存画像と比較する。IPHAS 2件はカタログ論文（https://doi.org/10.1093/mnras/stu1404）に記載あり、カラー画像の利用条件・品質は未確認。Abell 61の撮影者ページ https://www.perseus.gr/Astro-DSO-Nebulae-PN-Abell-61.htm は権利未確認。これらは調査途中であり完全精査済みには数えない。
+- NGC 246は既にclassic画像（Gemini/NOIRLab、SkyCenter）を設定済み。ESO候補 https://www.eso.org/public/images/eso2019a/ とSkyCenter JPEGは直接開いて目視確認済み。ESO画像はCC BY 4.0、7.00′×7.08′、構造明瞭。現行優先のGemini実画像および内蔵キャッシュとの比較は未完了のため差し替え保留。NGC 3587もclassic設定済み。両者を未登録として二重計上しない。IPHAS 2件はカタログ論文（https://doi.org/10.1093/mnras/stu1404）に記載あり、カラー画像の利用条件・品質は未確認。Abell 61の撮影者ページ https://www.perseus.gr/Astro-DSO-Nebulae-PN-Abell-61.htm は権利未確認。これらは調査途中であり完全精査済みには数えない。
 - 既存の候補・未発見は別の探索経路がある場合に再検討。新規候補を優先して停滞を防ぐ。
 
 ## 保存先・最新取得
