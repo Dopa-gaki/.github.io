@@ -1,0 +1,61 @@
+# Other PN pass 18 — 2026-12-08 JST
+
+56 new HASH T/L query subjects (17–16 arcsec). Latest catalogue, app and HANDOFF fetched; prior priority 1–12, other 1–17 and manual small/large/recommended records checked by ID; incidental matches for 2055 and 1051 were verified as unrelated names/DOIs, not target rows. TaWe 2 (517) excluded per previous pass. Individual and OR-grouped web searches submitted. Counts {"biblio":9,"queryOnly":33,"lead":14}. QueryOnly is not a completed review. No direct image successfully viewed; no adoption. Hen 2-161 individual CC BY 2.0 license verified, direct JPEG failed, author declares single-channel colorization and missing corners; conditional retry only after first-pass completion. No changes to app/cache. PDF indexed excerpts treated as discovery leads, not PDF analysis. No actual AstroBin search UI, public browser or regression tests.
+
+## Per-target results
+- 2055 | PHR J1752-2953 | 17 | biblio | https://simbad.idia.ac.za/simbad/sim-id?Ident=%403878229&Name=PN+G000.0-01.8&submit=submit — Exact alias
+- 2064 | PHR J1729-2614 | 17 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 2149 | PHR J1738-2500 | 17 | biblio | https://pure.manchester.ac.uk/ws/portalfiles/portal/156333157/FULL_TEXT.PDF#page=179 — Indexed catalogue row only
+- 2204 | PHR J1807-2715 | 17 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 2213 | PHR J1804-2643 | 17 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 2234 | PHR J1744-2254 | 17 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 2237 | PHR J1745-2254 | 17 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 2239 | PPA J1840-2931 | 17 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 2254 | PHR J1754-2309 | 17 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 2279 | PHR J1749-2101 | 17 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 2284 | PHR J1755-2142 | 17 | biblio | https://www.drdjones.net/bcspn/ — Binary central star list
+- 2325 | Sab 88 | 17 | lead | https://academic.oup.com/mnras/article/508/2/1599/6373477?searchresult=1 — Deep IPHAS color composite indexed; verify exact HASH coordinates and individual rights before use
+- 2408 | PHR J1845-1231 | 17 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 2888 | PHR J1552-6009 | 17 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 2912 | MPA J1602-5603a | 17 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 2942 | PHR J1603-5016 | 17 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 2944 | PHR J1556-4753 | 17 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 2977 | MPA J1611-4356 | 17 | biblio | https://simbad.idia.ac.za/simbad/sim-id?Ident=%404700778&Name=PN+G336.5%2B05.5&submit=submit — Exact alias
+- 3074 | RPZM 5 | 17 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 3095 | PHR J1715-3406 | 17 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 3206 | Sab 49 | 17 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 3265 | PHR J1728-2743 | 17 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 3272 | PHR J1753-3038 | 17 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 3283 | PPA J1802-3124 | 17 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 4330 | Kn 33 | 17 | lead | https://www.pnebulae.net/scheda.php?id=1230 — Object gallery; indexed discovery images are monochrome; no direct image or rights confirmed
+- 4341 | Pa 12 | 17 | lead | https://doi.org/10.1051/0004-6361/202451591 — Narrowband discovery image mentioned; no verified color portrait
+- 10875 | CGMW 4-2085 | 17 | lead | https://groups.io/g/amastro/topic/2_new_pn_observed_cgwm_4/51298214 — Observing report; IR color montage indexed in conference presentation, no individual rights/quality verified
+- 10928 | Pa 14 | 17 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 15559 | Pa 20 | 17 | biblio | https://planetarynebulae.net/EN/tableau_spectres.php?class=6 — Spectroscopy row
+- 23312 | Ra 50 | 17 | lead | https://planetarynebulae.net/FR/page_np.php?id=280 — Object-specific spectroscopy and image page; individual image/rights unverified
+- 8461 | IPHASX J045847.7+373640 | 16.9 | lead | https://hub.valency.io/works/W_kfxegjyt — Indexed test-set image; not a verified color portrait
+- 1049 | Pe 1-4 | 16.8 | biblio | https://simbad.idia.ac.za/simbad/sim-id?Ident=%403475309&Name=PN+Pe++1-4&submit=submit — SIMBAD object
+- 1135 | SB 31 | 16.8 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 1287 | SB 53 | 16.8 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 2061 | JaSt 85 | 16.7 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 2107 | PPA J1800-2846 | 16.5 | biblio | https://www.wikidata.org/wiki/Q76833779 — Exact alias
+- 2244 | PHR J1742-2214 | 16.5 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 2461 | PHR J1855-0510 | 16.5 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 2637 | PHR J0931-5535 | 16.5 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 23611 | qparker-3 | 16.5 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 502 | K 3-27 | 16.4 | lead | https://stargazerslounge.com/topic/361262-planetary-nebulae-eeva-style/page/5/ — Observer describes gray smudge; no suitable licensed color image verified
+- 564 | KLSS 2-5 | 16.4 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 842 | Hen 2-18 | 16.4 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 1051 | Hen 2-161 | 16.3 | lead | https://www.flickr.com/photos/geckzilla/10823235535/ — Judy Schmidt CC BY 2.0 verified via individual license link https://creativecommons.org/licenses/by/2.0/deed.en. Author states single HST F656N channel artificially colored with missing corner data. Direct https://live.staticflickr.com/3756/10823235535_77a58a85a2.jpg failed via web. Not adopted; conditional retry only if a useful shape portrait can meet quality criteria; do not describe as multiband color.
+- 1088 | SB 25 | 16.2 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 1186 | Terz N 139 | 16.2 | biblio | https://simbad.harvard.edu/simbad/sim-id?Ident=Terz+N+139 — SIMBAD identity
+- 1315 | SB 55 | 16.2 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 8519 | IPHASX J190631.5-023236 | 16.1 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 9824 | IPHASX J055242.8+262116 | 16.1 | lead | https://academic.oup.com/mnras/article/501/3/3594/5941514 — Sab 19 alias; multiwavelength study and IPHAS deep imaging lead, individual image rights unverified
+- 15664 | IPHASX J202946.0+354926 | 16.1 | biblio | https://www.researchgate.net/publication/389427724_Prospects_for_Systematic_Planetary_Nebulae_Detection_with_the_Census_of_the_Local_Universe_Narrowband_Survey — Exact catalogue row
+- 100 | K 5-3 | 16 | lead | https://www.pnebulae.net/scheda.php?id=545 — Object page; no direct color image verified
+- 247 | PM 1-188 | 16 | lead | https://www.scifac.hku.hk/news/nebulare — HuBi 1 NOT [N II]/Halpha color composite, press image credits Nature Astronomy study; individual reuse permission not established
+- 853 | Hen 2-29 | 16 | lead | https://simbad.idia.ac.za/simbad/sim-id?Ident=%403062669&Name=WRAY+16-46&submit=submit — Exact alias; ESO presentation image indexed, no individual license or direct image verified
+- 891 | Hen 2-51 | 16 | lead | https://www.pnebulae.net/scheda.php?id=766 — Object image listing, no direct image and license verified
+- 961 | LoTr 7 | 16 | lead | https://doi.org/10.1051/0004-6361/201527199 — Monochromatic imaging atlas; no verified multiband portrait
+- 1127 | Vd 1-6 | 16 | queryOnly | Name query submitted; no individually attributable result reviewed.
