@@ -1,0 +1,63 @@
+# Other PN pass 37 — 2026-12-08 JST
+
+58 individual exact-name queries for remaining 8 arcsec T/L targets (each query included planetary nebula image). Current index, app, both HASH chunks and HANDOFF fetched. Prior other passes 1–36, priority passes 1–12, small passes 1–3 and recommended pass1 checked for matching table-row IDs: no collisions found. Existing overview profile IDs excluded in extraction. Counts {"biblio":18,"lead":5,"queryOnly":35}. FrBc 1 / Su 5 source pages opened and identity confirmed; source site states all rights reserved and individual survey image rights not established. No direct image visually inspected, no image adopted, no new verified-license acquisition failure. PDF index snippets used only as discovery, not PDF examination. No app/index changes or browser test. Continue 7.9 arcsec and smaller. Query-only is not a completed audit.
+
+## Per-target results
+- 2128 | Terz N 117 | 8 | queryOnly | — — Exact-name query submitted; no attributable individual result reviewed
+- 2130 | MPA J1755-2741 | 8 | biblio | https://simbad.idia.ac.za/simbad/sim-id?Ident=%404700955&Name=PN+G002.1-01.1&submit=submit — Exact SIMBAD alias
+- 2145 | PPA J1741-2538 | 8 | biblio | https://simbad.idia.ac.za/simbad/sim-id?Ident=%403878168&Name=OGLE+BLG652.28++93904&submit=submit — Exact alias
+- 2262 | MPA J1751-2223 | 8 | biblio | https://www.researchgate.net/publication/335854116_Properties_of_central_stars_of_planetary_nebulae_with_distances_in_Gaia_DR2 — Exact Gaia catalogue row
+- 2324 | MPA J1815-2113 | 8 | queryOnly | — — Exact-name query submitted; no attributable individual result reviewed
+- 2329 | PHR J1758-1841 | 8 | queryOnly | — — Exact-name query submitted; no attributable individual result reviewed
+- 2346 | MPA J1803-1657 | 8 | biblio | https://academic.oup.com/mnras/article-pdf/455/2/1459/16841166/stv1516.pdf#page=37 — Indexed exact Halpha surface-brightness table row; PDF not opened
+- 2348 | MPA J1804-1658 | 8 | queryOnly | — — Exact-name query submitted; no attributable individual result reviewed
+- 2379 | BMP J1827-1504 | 8 | biblio | https://simbad.idia.ac.za/simbad/sim-id?Ident=%402566743&Name=PN+G016.8-01.7&submit=submit — Exact alias
+- 2384 | PHR J1813-1220 | 8 | queryOnly | — — Exact-name query submitted; no attributable individual result reviewed
+- 2412 | MPA J1822-0914 | 8 | biblio | https://planetarynebulae.net/EN/tableau_spectres.php?class=3 — Exact spectroscopy listing; no individual portrait verified
+- 2414 | PHR J1820-0810 | 8 | queryOnly | — — Exact-name query submitted; no attributable individual result reviewed
+- 2474 | MPA J1855-0240 | 8 | queryOnly | — — Exact-name query submitted; no attributable individual result reviewed
+- 2475 | MPA J1852-0210 | 8 | queryOnly | — — Exact-name query submitted; no attributable individual result reviewed
+- 2488 | MPA J1855-0048 | 8 | lead | https://academic.oup.com/mnras/article/480/2/1563/5056225 — Exact PNG and UWISH2 H2-K imaging described; individual image and rights not verified
+- 2495 | PHR J1856+0028 | 8 | biblio | https://www.aanda.org/articles/aa/pdf/2018/11/aa33642-18.pdf#page=26 — Indexed radio catalogue row; PDF not opened
+- 2602 | MPA J0842-4641 | 8 | queryOnly | — — Exact-name query submitted; no attributable individual result reviewed
+- 2648 | MPA J0940-5945 | 8 | queryOnly | — — Exact-name query submitted; no attributable individual result reviewed
+- 2675 | MPA J1046-6327 | 8 | queryOnly | — — Exact-name query submitted; no attributable individual result reviewed
+- 2708 | MPA J1144-5926 | 8 | queryOnly | — — Exact-name query submitted; no attributable individual result reviewed
+- 2752 | MPA J1239-6048 | 8 | queryOnly | — — Exact-name query submitted; no attributable individual result reviewed
+- 2754 | MPA J1243-6428 | 8 | biblio | https://simbad.idia.ac.za/simbad/sim-id?Ident=%403299380&Name=IRAS+12403-6411&submit=submit — Exact alias
+- 2795 | MPA J1337-6258 | 8 | biblio | https://simbad.idia.ac.za/simbad/sim-id?Ident=%404700729&Name=PN+G308.1-00.5&submit=submit — Exact alias
+- 2804 | MPA J1354-6337 | 8 | biblio | https://simbad.idia.ac.za/simbad/sim-id?Ident=%404700731&Name=PN+G309.8-01.6&submit=submit — Exact alias
+- 2820 | MPA J1405-5507 | 8 | biblio | https://simbad.idia.ac.za/simbad/sim-ref?bibcode=2022RAA....22h5013A&simbo=on — Exact entry
+- 2862 | PHR1521-6203 | 8 | queryOnly | — — Exact-name query submitted; no attributable individual result reviewed
+- 2874 | MPA J1539-6147 | 8 | queryOnly | — — Exact-name query submitted; no attributable individual result reviewed
+- 2924 | MPA J1606-5407 | 8 | queryOnly | — — Exact-name query submitted; no attributable individual result reviewed
+- 2926 | MPA J1605-5319 | 8 | biblio | https://simbad.idia.ac.za/simbad/sim-id?Ident=%404700774&Name=PN+G329.5-00.8&submit=submit — Exact alias
+- 2969 | BMP J1643-5129 | 8 | biblio | https://academic.oup.com/mnras/article-pdf/431/1/2/18750435/sts393.pdf#page=35 — Indexed exact Halpha flux row; PDF not opened
+- 2974 | MPA J1618-4551 | 8 | queryOnly | — — Exact-name query submitted; no attributable individual result reviewed
+- 2986 | MPA J1627-4515 | 8 | queryOnly | — — Exact-name query submitted; no attributable individual result reviewed
+- 2988 | MPA J1632-4547 | 8 | queryOnly | — — Exact-name query submitted; no attributable individual result reviewed
+- 3008 | PHR J1621-4040 | 8 | queryOnly | — — Exact-name query submitted; no attributable individual result reviewed
+- 3015 | MPA J1706-4527 | 8 | queryOnly | — — Exact-name query submitted; no attributable individual result reviewed
+- 3040 | MPA J1656-3841 | 8 | queryOnly | — — Exact-name query submitted; no attributable individual result reviewed
+- 3075 | MPA J1737-3837 | 8 | queryOnly | — — Exact-name query submitted; no attributable individual result reviewed
+- 3084 | PHR J1712-3452 | 8 | biblio | https://pure.manchester.ac.uk/ws/portalfiles/portal/156333157/FULL_TEXT.PDF#page=180 — Indexed exact thesis entry; PDF not opened
+- 3101 | PPA J1717-3349 | 8 | queryOnly | — — Exact-name query submitted; no attributable individual result reviewed
+- 3109 | PPA J1718-3315 | 8 | queryOnly | — — Exact-name query submitted; no attributable individual result reviewed
+- 3112 | PPA J1738-3546 | 8 | queryOnly | — — Exact-name query submitted; no attributable individual result reviewed
+- 3116 | MPA J1719-3247 | 8 | queryOnly | — — Exact-name query submitted; no attributable individual result reviewed
+- 3146 | PPA J1725-3216 | 8 | queryOnly | — — Exact-name query submitted; no attributable individual result reviewed
+- 3190 | PPA J1741-3302 | 8 | biblio | https://simbad.idia.ac.za/simbad/sim-id?Ident=%403878166&Name=PN+G356.0-01.4&submit=submit — Exact alias
+- 3275 | PPA J1809-3233 | 8 | queryOnly | — — Exact-name query submitted; no attributable individual result reviewed
+- 3280 | PPA J1727-2653 | 8 | biblio | https://academic.oup.com/mnras/article/506/4/5223/6322834 — Exact K2 catalogue row
+- 4176 | JaSt 8 | 8 | biblio | https://simbad.idia.ac.za/simbad/sim-id?Ident=%402415712&Name=PN+G359.2%2B01.3&submit=submit — Exact alias
+- 4407 | PM 1-104 | 8 | lead | https://academic.oup.com/mnras/article/427/4/3016/972269 — PM 1-104 / GLIPN1557-5431 WiFeS observations and multiwavelength montage lead; publisher page retrieval failed on follow-up; individual reuse not established
+- 4440 | MPA J1834-0706 | 8 | queryOnly | — — Exact-name query submitted; no attributable individual result reviewed
+- 4589 | Sa 2-202 | 8 | queryOnly | — — Exact-name query submitted; no attributable individual result reviewed
+- 8788 | FrBc 1 | 8 | lead | https://planetarynebulae.net/EN/page_np.php?id=324 — Alias Su 5, HASH ID 8788, PNG 307.3-01.6, RA/Dec consistent with discoverer page https://sunguoyou.lamost.org/pn.html ; survey galleries listed, site all rights reserved; individual survey terms and direct pixels unverified
+- 23383 | KnPa 2 | 8 | biblio | https://academic.oup.com/mnras/article/506/4/5223/6322834 — Exact K2 entry; https://planetarynebulae.net/EN/page_article.php?id=33 spectroscopy confirmation; no dedicated portrait verified
+- 23420 | Pa 145 | 8 | lead | https://planetarynebulae.net/tableau_spectres/Pa_145_fiche.pdf#page=1 — Indexed DSS2 Blue/PanSTARRS color finder image record; no independent image or rights verified; PDF not opened
+- 23424 | Pa 149 | 8 | lead | https://planetarynebulae.net/tableau_spectres/Pa_149_fiche.pdf#page=1 — Indexed locator-cross finder image; no independent portrait or rights verified; PDF not opened
+- 23456 | Pa 52 | 8 | queryOnly | — — Exact-name query submitted; no attributable individual result reviewed
+- 23473 | Pa 75 | 8 | queryOnly | — — Exact-name query submitted; no attributable individual result reviewed
+- 23479 | Pa 84 | 8 | queryOnly | — — Exact-name query submitted; no attributable individual result reviewed
+- 31815 | CTIOJ173557.97-271214.2 | 8 | queryOnly | — — Exact-name query submitted; no attributable individual result reviewed
