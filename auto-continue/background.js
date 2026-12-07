@@ -142,12 +142,12 @@ async function pageAction(message,expected,handoffNonce,allowPreparedDraft=false
  function checkMarker(text){
   const v=compact(text);
   const b=v.slice(head.length,v.length-tail.length);
-  const matched=v.startsWith(head)&&v.endsWith(tail)&&b.length>0&&!/\[\[AC-HANDOFF-(?:START|END):/i.test(b);
-  return {matched,reason:matched?'marker-match':'marker-mismatch',observed:v.length};
+  const reason=!v.startsWith(head)?'marker-start-mismatch':!v.endsWith(tail)?'marker-end-mismatch':!b.length?'marker-body-empty':/\[\[AC-HANDOFF-(?:START|END):/i.test(b)?'marker-duplicate':'marker-match';
+  return {matched:reason==='marker-match',reason,observed:v.length};
  }
  const empty=()=>!normalized(value())&&(editor.tagName==='TEXTAREA'||!normalized(editor.textContent));
  const compare=()=>{
-  if(marked){const first=checkMarker(value());if(first.matched)return first;const raw=editor.tagName==='TEXTAREA'?null:structuralText(editor);if(raw!==null){const second=checkMarker(raw);if(second.matched||first.reason==='marker-mismatch'&&second.reason!=='marker-mismatch')return second;}return first;}
+  if(marked){const first=checkMarker(value());if(first.matched)return first;const raw=editor.tagName==='TEXTAREA'?null:structuralText(editor);if(raw!==null){const second=checkMarker(raw);if(second.matched||first.reason==='marker-start-mismatch'&&second.reason!=='marker-start-mismatch')return second;}return first;}
   const v=normalized(value());if(v===target)return {matched:true,reason:'rendered-match',observed:v.length};
   const raw=editor.tagName==='TEXTAREA'?null:structuralText(editor);
   if(raw!==null&&normalized(raw)===target)return {matched:true,reason:'paragraph-match',observed:target.length};
@@ -159,14 +159,19 @@ async function pageAction(message,expected,handoffNonce,allowPreparedDraft=false
  // only to a unique, explicitly identified composer with matching evidence.
  // Never insert again, select a generic fallback, or adopt a changed draft.
  let rebound=false;
+ let refreshFailure=null;
  function refreshEditor(){
-  if(location.origin!=='https://chatgpt.com'||location.pathname.replace(/\/$/,'')!==(new URL(expected)).pathname.replace(/\/$/,''))return false;
+  refreshFailure=null;
+  if(location.origin!=='https://chatgpt.com'||location.pathname.replace(/\/$/,'')!==(new URL(expected)).pathname.replace(/\/$/,'')){refreshFailure={reason:'editor-page-changed',observed:null};return false;}
   const candidates=knownEditors();
-  if(candidates.length>1)return false;
-  if(editor.isConnected&&(!candidates.length||candidates[0]===editor))return matches();
-  if(candidates.length!==1||!candidates[0].isConnected)return false;
+  if(candidates.length>1){refreshFailure={reason:'editor-multiple',observed:null};return false;}
+  if(editor.isConnected&&(!candidates.length||candidates[0]===editor)){
+   if(matches())return true;
+   refreshFailure=editable(editor)?compare():{reason:'editor-not-editable',observed:null};return false;
+  }
+  if(candidates.length!==1||!candidates[0].isConnected){refreshFailure={reason:'editor-not-found',observed:null};return false;}
   const old=editor;editor=candidates[0];
-  if(!matches()){editor=old;return false;}
+  if(!matches()){refreshFailure=compare();editor=old;return false;}
   rebound=true;return true;
  }
  let replacedStale=false;
@@ -203,7 +208,7 @@ async function pageAction(message,expected,handoffNonce,allowPreparedDraft=false
  }
  // Ownership records the attempted insertion, not the lifetime of a DOM node.
  // A later attempt still requires the same untouched tab/lease and marker match.
- const preClick=(status,stage,reason)=>({status,beforeSend:true,draftAttempted:ownDraft,inputDiagnostic:diagnostic(stage,reason)});
+ const preClick=(status,stage,reason)=>({status,beforeSend:true,draftAttempted:ownDraft,inputDiagnostic:refreshFailure&&status==='insert-uncertain'?{...diagnostic(stage,refreshFailure.reason),observed:refreshFailure.observed}:diagnostic(stage,reason)});
  // Wait for asynchronous editor updates; never accept a disconnected editor.
  let settled=false;
  for(let i=0;i<=16;i++){
