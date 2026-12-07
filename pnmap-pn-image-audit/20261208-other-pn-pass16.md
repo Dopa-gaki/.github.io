@@ -1,0 +1,52 @@
+# Other PN pass 16 — 2026-12-08 JST
+
+47 new HASH T/L query subjects (19–18 arcsec). Latest catalogue, app and handoff fetched; ID rows checked against other 1–15 and priority 1–12, with additional conservative ID mention checks in small/manual large/recommended records. IDs 13, 886 and 2360 had incidental matches and are held outside this count (search queries included these names; actual row-level status needs reconciliation). Individual and grouped exact-name web searches submitted. Counts {"biblio":15,"queryOnly":25,"lead":7}. No direct image visually verified, no adoption, no verified licensed failed retrieval. QueryOnly means no individually attributable result reviewed. Indexed PDF excerpts treated as discovery leads, not PDF analysis. No actual AstroBin search UI, public browser display or regression testing. No app/cache changes.
+
+## Per-target results
+- 1140 | KLSS 1-15 | 19 | biblio | https://www.astronomy.com/wp-content/uploads/sites/2/2024/05/Perek-Kohoutek-Catalog.pdf#page=12 — Indexed catalogue excerpt only
+- 1328 | Terz N 19 | 19 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 2062 | PHR J1759-3030 | 19 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 2126 | PHR J1801-2831 | 19 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 2163 | PHR J1803-2804 | 19 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 2209 | PHR J1744-2406 | 19 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 2210 | PPA J1805-2649 | 19 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 2253 | PHR J1738-2052 | 19 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 2256 | PHR J1745-2141 | 19 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 2366 | PHR J1849-1952 | 19 | biblio | https://groups.google.com/g/adventuresindeepspace/c/OCZ9aY3tTtM — Alias SB 20 in observing discussion; no verified color image
+- 2425 | PHR J1848-0912 | 19 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 2563 | BMP J0715-2805 | 19 | biblio | https://planetarynebulae.net/EN/tableau_spectres.php?class=3 — Object-specific spectroscopy entry
+- 2864 | PHR J1453-5448 | 19 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 2889 | PHR J1539-5727 | 19 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 2909 | PHR J1637-6059 | 19 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 3098 | PHR J1747-3811 | 19 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 3118 | PHR J1705-3039 | 19 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 3163 | PHR J1750-3500 | 19 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 3204 | PHR J1720-2931 | 19 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 3230 | PPA J1731-2955 | 19 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 4229 | JaSt 2-13 | 19 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 4232 | JaSt 2-15 | 19 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 4357 | Kn 23 | 19 | lead | https://www.pnebulae.net/scheda.php?id=1223 — Object-specific image listing; also Mul-Ir 19 spectroscopy; no individual image rights or quality verified
+- 4370 | Te 4 | 19 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 5020 | We 1-8 | 19 | biblio | https://www.academia.edu/13854559/The_H%CE%B1_surface_brightness_radius_relation_a_robust_statistical_distance_indicator_for_planetary_nebulae — Indexed exact-name table row
+- 8551 | UWISH2 PN 4 | 19 | lead | https://academic.oup.com/mnras/article/413/1/480/1063236 — Indexed JKH2 composite including PN 4; article open failed, individual figure rights and image not verified
+- 15666 | IPHASX J204414.1+360737 | 19 | lead | https://planetarynebulae.net/FR/page_np.php?id=234 — Exact alias on object page; individual image and license not verified
+- 23458 | Pa 54 | 19 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 1040 | Hen 2-153 | 18.9 | lead | https://www.pnebulae.net/scheda.php?id=851 — Object page opened; Gorny et al. 1999 gallery credit, no direct image or reuse permission established
+- 2741 | PHR J1219-6347 | 18.8 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 8606 | IPHASX J212335.3+484717 | 18.8 | lead | https://academic.oup.com/mnras/article/508/2/1599/6373477 — Deep imaging atlas object row; separate IPHAS catalogue mentions GTC image; direct panel and rights unverified
+- 95 | Wray 17-107 | 18.6 | biblio | https://simbad.idia.ac.za/simbad/sim-id-refs?Ident=WRAY+17-107&Name=WRAY+17-107 — SIMBAD bibliography
+- 400 | K 3-17 | 18.6 | lead | https://doi.org/10.1071/AS09028 — Indexed Fig. 4 Halpha/[O III]/[N II] color composite, Miranda et al. 2010; no direct portrait or reuse license verified
+- 8565 | IPHASX J194232.8+150034 | 18.6 | biblio | https://www.researchgate.net/publication/263582551_First_release_of_the_IPHAS_catalogue_of_new_extended_planetary_nebulae — Exact object row
+- 287 | PM 1-251 | 18.5 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 2119 | PHR J1802-2847 | 18.5 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 2333 | PHR J1804-1842 | 18.5 | queryOnly | Name query submitted; no individually attributable result reviewed.
+- 2650 | PHR J1005-5816 | 18.5 | biblio | https://simbad.idia.ac.za/simbad/sim-id?Ident=%403877790&Name=PN+G282.5-02.1&submit=submit — SIMBAD alias
+- 8541 | IPHASX J192153.9+143056 | 18.3 | biblio | https://simbad.idia.ac.za/simbad/sim-id?Ident=%4010060388&Name=PN+G049.2%2B00.0&submit=submit — SIMBAD alias
+- 8514 | IPHASX J190454.0+101801 | 18.2 | biblio | https://arxiv.org/pdf/2206.05638#page=7 — Indexed catalogue row only
+- 309 | MaC 1-13 | 18 | lead | https://academic.oup.com/mnras/article/383/3/1029/1035938 — Spitzer imaging paper; individual color image and rights not checked
+- 661 | K 3-92 | 18 | biblio | https://simbad.idia.ac.za/simbad/sim-id?Ident=%40224110&Name=PN+K++3-92&submit=submit — SIMBAD object
+- 931 | ESO 95-12 | 18 | biblio | https://iopscience.iop.org/article/10.1086/131932/pdf#page=2 — Indexed paper table, ESO 095-PN12
+- 946 | Wray 16-128 | 18 | biblio | https://simbad.idia.ac.za/simbad/sim-ref?bibcode=2003A%26A...408.1029K&simbo=on — Exact object row
+- 1008 | ESO 223-10 | 18 | biblio | https://simbad.idia.ac.za/simbad/sim-id-refs?Ident=ESO+223-10&Name=ESO+223-10 — SIMBAD bibliography
+- 1039 | Hen 2-159 | 18 | biblio | https://simbad.idia.ac.za/simbad/sim-id?Ident=%403461637&Name=WRAY+16-219&submit=submit — SIMBAD alias
+- 1077 | Wray 16-266 | 18 | biblio | https://simbad.idia.ac.za/simbad/sim-id?Ident=%403495728&Name=WRAY+16-266&submit=submit — SIMBAD object
