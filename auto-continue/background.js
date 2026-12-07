@@ -3,7 +3,7 @@ const get=async()=>({jobs:[],paused:false,...await chrome.storage.local.get(['jo
 const save=async(jobs,paused)=>chrome.storage.local.set(paused?{jobs,paused:true}:{jobs});
 const chatURL=u=>{try{const p=new URL(u);return p.origin==='https://chatgpt.com'&&/^\/c\/[a-z0-9-]+\/?$/i.test(p.pathname)?p.origin+p.pathname.replace(/\/$/,''):null}catch{return null}};
 // Classify URL metadata only. Query strings and fragments do not change a route.
-function route(u){try{const x=new URL(u);if(x.origin!=='https://chatgpt.com')return {kind:'other'};if(x.pathname==='/')return {kind:'home'};const c=chatURL(u);return c?{kind:'chat',url:c}:{kind:'other'};}catch{return {kind:'unknown'};}}
+function route(u){try{const x=new URL(u);if(x.origin!=='https://chatgpt.com')return {kind:'other'};if(x.pathname==='/')return {kind:'home'};const c=chatURL(u);return c?{kind:'chat',url:c}:{kind:'same-origin-other',path:x.pathname.slice(0,200)};}catch{return {kind:'unknown'};}}
 // Only tabs created for this transition in the current browser session are trusted.
 // The new URL is accepted only with a matching session lease and local submission receipt.
 // No assistant messages or response contents are retrieved.
@@ -35,16 +35,22 @@ function transitionDecision(j,tab,jobs,now,lease){
  const deadline=j.handoffDeadline||now;
  const known=u=>!u||jobs.some(y=>y.url===u)||(j.handoffKnownUrls||[]).includes(u);
  if(j.handoffInteracted||tab.active)return {kind:'manual',reason:'引き継ぎタブが操作されたため手動確認が必要'};
- if(pending&&(pending.kind==='other'||(pending.kind==='chat'&&known(pending.url))))return {kind:'manual',reason:'別のページへの移動を検出'};
- if(tab.status!=='complete'||(pending&&pending.kind!=='unknown'&&(current.kind!==pending.kind||current.url!==pending.url)))return now<deadline?{kind:'wait',reason:'引き継ぎタブの読み込み中'}:{kind:'manual',reason:'引き継ぎタブの読み込み未完了'};
- if(current.kind==='unknown')return now<deadline?{kind:'wait',reason:'引き継ぎ先URLの準備待ち'}:{kind:'manual',reason:'引き継ぎ先URL未確定'};
  const receipt=lease.receipt;
  const validReceipt=j.transition==='await-url'&&j.handoffSubmitted===true&&now<deadline&&receipt?.nonce===j.handoffNonce&&receipt?.from==='home'&&Number.isFinite(receipt.at)&&receipt.at===j.handoffSentAt;
+ const awaitingClick=validReceipt&&receipt.clicked===true;
+ if(pending?.kind==='other'||current.kind==='other')return {kind:'manual',reason:'ChatGPT以外のページへの移動を検出'};
+ if(pending?.kind==='chat'&&known(pending.url))return {kind:'manual',reason:'既知チャットへの移動を検出（移動先）'};
+ if(current.kind==='chat'&&known(current.url))return {kind:'manual',reason:'既知チャットへの移動を検出（現在のURL）'};
+ const intermediate=[current,pending].find(x=>x?.kind==='same-origin-other');
+ if(intermediate)return awaitingClick?{kind:'wait',reason:'送信操作済み：URL確定待ち（再送信なし） '+intermediate.path}:{kind:'manual',reason:'対象外のChatGPTページ：'+intermediate.path};
+ if(tab.status!=='complete'||(pending&&pending.kind!=='unknown'&&(current.kind!==pending.kind||current.url!==pending.url)))return now<deadline?{kind:'wait',reason:'引き継ぎタブの読み込み中'}:{kind:'manual',reason:'引き継ぎタブの読み込み未完了'};
+ if(current.kind==='unknown')return now<deadline?{kind:'wait',reason:'引き継ぎ先URLの準備待ち'}:{kind:'manual',reason:'引き継ぎ先URL未確定'};
+
  if(current.kind==='home'){
   if(validReceipt&&receipt.clicked===true&&receipt.reset!==true)return {kind:'verify',url:'https://chatgpt.com/'};
   return j.transition==='new'&&now<deadline?{kind:'prepare'}:now<deadline?{kind:'wait',reason:'新規URL確定待ち（再送信なし）'}:{kind:'manual',reason:'新規チャットURL未確認'};
  }
- if(current.kind==='other'||known(current.url))return {kind:'manual',reason:'既存チャットまたは対象外ページへの移動を検出'};
+ if(current.kind!=='chat')return {kind:'manual',reason:'対象外URL：登録不可'};
  // Require the receipt from this exact new-tab operation, not old-version state.
  if(validReceipt&&(!receipt.url||receipt.url===current.url)){
   if(receipt.reset===true)return {kind:'adopt',url:current.url};
