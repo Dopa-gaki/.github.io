@@ -225,6 +225,7 @@ async function tick(){if(running)return;running=true;try{
   try{
   if(j.transition==='new'&&handoffElapsed(j)>=HANDOFF_PREP_MAX_MS){j.enabled=false;j.waitTab=false;j.status='引き継ぎ準備が30分を超過：手動確認';await save(s.jobs,false);continue;}
   if(j.next>Date.now())continue;
+  if((queuedHandoff(j)||j.transition==='new')&&duplicateHandoff(s.jobs,j,j.id)){j.enabled=false;j.waitTab=false;j.status='別ジョブと同一の引き継ぎ指示：編集して確認してください';await save(s.jobs,false);continue;}
   if(queuedHandoff(j)){if(!activeHandoff(s.jobs)&&nextHandoff(s.jobs)===j)await startQueuedHandoff(j,s.jobs);continue;}
   if(j.transition&&activeHandoff(s.jobs)!==j){j.enabled=false;j.waitTab=false;j.status='旧版の並行引き継ぎ：誤登録防止のため手動確認';await save(s.jobs,false);continue;}
   let tab;try{if(j.tabId)tab=await chrome.tabs.get(j.tabId)}catch{}
@@ -308,6 +309,7 @@ chrome.runtime.onMessage.addListener((m,sender,respond)=>{
    const x=m.job;const url=chatURL(x?.url);
    if(!url||!Number.isInteger(x.interval)||x.interval<1||!x.message?.trim())throw Error('入力内容を確認してください');
    if(s.jobs.some(y=>y.url===url))throw Error('このチャットは登録済みです');
+   if(duplicateHandoff(s.jobs,x,null))throw Error('別ジョブと同一の引き継ぎ指示です。対象ごとの文章を指定してください');
    s.jobs.push({id:crypto.randomUUID(),name:x.name||url,url,interval:x.interval,message:x.message,handoff:x.handoff||'',enabled:true,next:Date.now()+(m.immediate?0:x.interval*60000),status:m.immediate?'初回実行待ち':'登録済み'});kick=!!m.immediate;
   }else if(m.action==='resume-all'){
    if(m.reviewed!==true)throw Error('制限解除を確認してください');
@@ -337,6 +339,7 @@ chrome.runtime.onMessage.addListener((m,sender,respond)=>{
    if(j.url!==m.expectedUrl)throw Error('編集中に対象URLが変更されました。編集を開き直してください');
    if(s.jobs.some(y=>y.id!==j.id&&y.url===url))throw Error('このチャットは別のジョブに登録済みです');
    if(j.transition||queuedHandoff(j))throw Error('新規チャットへの移行中または順番待ちです。移行を確認・取り消してから編集してください');
+   if(duplicateHandoff(s.jobs,x,j.id))throw Error('別ジョブと同一の引き継ぎ指示です。対象ごとの文章を指定してください');
    const urlChanged=j.url!==url,intervalChanged=j.interval!==x.interval,messageChanged=j.message!==x.message.trim();
    Object.assign(j,{name:x.name.trim(),url,interval:x.interval,message:x.message.trim(),handoff:x.handoff.trim()});
    if(intervalChanged||urlChanged||messageChanged)resetTiming(j,true);recordTiming(j,'settings');if(intervalChanged)j.next=Date.now()+effectiveInterval(j)*60000;
