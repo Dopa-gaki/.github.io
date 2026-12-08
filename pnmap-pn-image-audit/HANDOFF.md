@@ -230,7 +230,7 @@
 - QueryOnly batch F：47.5〜42秒角30天体を個別検索し、21件出典記録（DSS2撮像利用記録1含む）、9件未解決（3072,4354,3214,32980,33510,2151,23451,1057,2390）。Kn 5のZenodoデータセットにPNG 329.7+01.4→052.4-09.9の訂正が明記され現行HASHと一致。We 4-5はDSS2を用いた形態研究記録を確認したが独立画像未確認。IPHASX J191716.5+181518はIPHASカタログとCLU表の同定・長径一致。直接画像目視0、採用0、再取得追加0。現行アプリ画像設定・旧目視済み重複0。小型3053＝非queryOnly2088＋queryOnly905＋既存設定・除外60。代表169、再取得18不変。詳細20261208-queryonly-batch-f.md（277a81b54b90d1992caa1554994094c857f50928）、キュー20261208-reconciled-queue-queryonly-f.json（20e8de94b3c91e2fd9a623b7c1802c6aeb52d596）。両方main再取得一致。過去の累計記録は引継ぎ値で独立再検証していない。アプリ・index変更なし、公開ブラウザ試験なし。
 
 ## 次回着手
-- 最優先の最新版キュー：`20261208-reconciled-queue-unknown-ag.json`。unknownProgress.examinedIds 470件を除外し、残196件（次はRP1440以降）から画像を探索。代表173・再取得待19。原典Table7 https://academic.oup.com/view-large/20896633 とTable6の別名を使用。
+- 最優先の最新版キュー：`20261208-reconciled-queue-unknown-ah.json`。unknownProgress.examinedIds 482件を除外し、残184件（次はRP1502以降）から画像探索。代表173・再取得待19。原典Table7と別名を使用。
 - 最新キュー（優先）：`20261208-reconciled-queue-unknown-n.json`。unknownProgress.examinedIds 257件を除外し、残409件の初回画像探索を継続。PNmapに美しい実観測写真を表示することが主目的であり、検索・索引件数より実画像取得と品質確認・採用を優先する。別名・公式公開画像を活用。座標不一致は保留。既知長径queryOnly未試行0、未解決441は別管理。代表173、再取得待ち19。通常再取得は全PN初回検討終了後。
 - 統合キュー `20261208-reconciled-queue-unknown-e.json` を使用する。queryOnly441件は全件attemptedUnresolved、既知長径の未試行0件。次は長径未知・Possibleの未試行を独立キューとして確認し、全PN初回検索完了後に未解決・再取得を再検討する。。長径未知・Possibleは別枠。
 - 画質理由の遡及候補の既知手動パス台帳キーワード抽出は一巡したため、未処理の初回検索を継続する（pass65およびqueryOnly batch AKまでのIDを除外）。新たに適格な遡及候補が判明した場合のみ別集計で検証する。既採用9件は再評価しない。
@@ -468,3 +468,6 @@
 
 
 - Unknown batch AH（2026-12-08）：未処理12件のRP番号個別検索、RPJ別名6組検索、画像検索2回、原典Table7個別照合12件（既存座標照合は全件1.258秒角以内）。RP1443のHST/WFPC2 F547M 40秒露出（U26M1202T）はShaw et al. 2007 Table1（PDF index5）目視確認、星雲の広がり非検出・強い輝線を含まないフィルターのため当該露出不採用。RP1488双極形態、RP1456/1463/1467のMIR測光索引を確認。RP1446 DSS2切り出し取得失敗。別天体NGC2346・LMC広域画像を除外。原画像目視0、完全精査0、採用0、許諾済み再取得追加0。unknown初回探索482、出典405、未解決77、残184。代表173、再取得19。100件目標未達、旧台帳全照合未完、アプリ/index変更なし、公開実表示未試験。詳細 `20261208-unknown-batch-ah.md`（f90e5267f48202bd596c4aad303d406a6499a326）、最新キュー `20261208-reconciled-queue-unknown-ah.json`（99085665e964c770f74533b3c049d02cd1a22a53）、両方main再取得一致。次はRP1502以降。
+
+
+- AH独立補足：並行作業との重複加算なし。RP1443 MASTプレビュー取得不能、同一データセットの別文献フィルター表記差は保留、RP1446別条件DSS2取得不能。画像採用0。`20261208-unknown-batch-ah-supplement.md`（335ad653d72ea6a8490fc07ffddb3c53afb2d5f7、commit a424a17f898eab7be9ba64773294b9d5c4f7f108、再取得一致）。
