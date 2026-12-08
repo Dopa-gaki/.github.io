@@ -1,0 +1,27 @@
+# Other PN pass 57 — 2026-12-08 JST
+
+21 individual exact-name searches, HASH T/L, 3.0–2.9 arcsec. Current main app, index, both HASH chunks, HANDOFF and pass56 fetched. Row-ID scan of other passes 1–56, priority 1–12, manual small 1–3 and recommended pass1 returned no collisions. Legacy CSV not fully reconciled. No dedicated pnOverviewProfiles entry among selected IDs. Counts: {"rejected":3,"biblio":14,"lead":4}. Three direct images visually inspected, none adopted; no verified-license acquisition failure. PDF search indices only, no PDF opened. App/index unchanged.
+
+- 1196 | H 1-29 | 3 | rejected | https://www.pnebulae.net/Gallery/img/68962ffa10b4f.jpg — SSS colour field directly viewed, central cyan unresolved source amid crowded stars, strong blur, individual processing/reuse unverified. Catalogue confirms PNG 355.2-02.5 and alias Hen 2-270: https://www.pnebulae.net/scheda.php?id=641
+- 1204 | H 1-35 | 3 | biblio | https://simbad.idia.ac.za/simbad/sim-id?Ident=%402367523&Name=PN+H++1-35&submit=submit — Exact name; literature PNG 355.7-03.5 versus HASH 355.7-03.4a; no catalogue change, no independently verified portrait. https://doi.org/10.1093/mnras/stx1907
+- 1208 | Th 3-10 | 3 | biblio | https://simbad.idia.ac.za/simbad/sim-id?Ident=%402381298&Name=PN+Th++3-10&submit=submit — Exact catalogue entry.
+- 1276 | H 1-46 | 3 | lead | https://academic.oup.com/mnras/article/414/2/1667/978779 — HST imaging reported, publisher page inaccessible; ESO 2015 poster indexed at https://www.eso.org/sci/meetings/2015/Steps2015/Poster_files/Gesicki_STEPS2015_poster.pdf#page=1 ; PDF not opened. Commons/Flickr follow-up searches yielded no verified portrait or licence.
+- 1324 | Th 3-25 | 3 | biblio | https://simbad.idia.ac.za/simbad/sim-id?Ident=%402492463&Name=PN+Th++3-25&submit=submit — Exact entry, no independent portrait verified.
+- 2215 | PPA J1741-2332 | 3 | biblio | https://www.drdjones.net/bcspn/ — Exact object in binary central-star list.
+- 2484 | MPA J1852-0033 | 3 | biblio | https://www.researchgate.net/publication/389427724_Prospects_for_Systematic_Planetary_Nebulae_Detection_with_the_Census_of_the_Local_Universe_Narrowband_Survey — Exact object in CLU table; no standalone image verified.
+- 4138 | Vd 1-9 | 3 | biblio | https://www.researchgate.net/publication/2229762_Optical_Coordinates_of_Southern_Planetary_Nebulae — Exact designation and PNG; spectroscopy table also indexed; no standalone image.
+- 4182 | JaSt 23 | 3 | lead | https://doi.org/10.1093/MNRAS/STW1536 — Radio continuum contour map indexed; not an optical portrait. SIMBAD OHPN 6 alias https://simbad.idia.ac.za/simbad/sim-id?Ident=%407945319&Name=OHPN++6&submit=submit ; IRAS counterpart ambiguity discussed at https://doi.org/10.1051/0004-6361/201219760.
+- 4184 | PBOZ 25 | 3 | biblio | https://academic.oup.com/mnras/article/506/4/5223/6322834 — Exact name in K2 table.
+- 4219 | PTB 14 | 3 | biblio | https://simbad.idia.ac.za/simbad/sim-id-refs?Ident=PTB+14&Name=PTB+14 — Exact bibliography.
+- 10030 | IPHAS J192101.15+103734.6 | 3 | biblio | https://www.researchgate.net/publication/389427724_Prospects_for_Systematic_Planetary_Nebulae_Detection_with_the_Census_of_the_Local_Universe_Narrowband_Survey — Exact name and 3 arcsec in CLU table.
+- 10080 | IPHASX J194648.2+193608 | 3 | biblio | https://planetarynebulae.net/EN/tableau_spectres.php?class=3 — Exact name and PNG in spectroscopy list.
+- 23056 | Pre 6 | 3 | lead | https://planetarynebulae.net/EN/page_np.php?id=180 — HASH ID and PNG match; survey imagery and spectroscopy sheet listed; catalogue size 0.1 arcmin differs from HASH; site rights reserved, no individual portrait/permission verified.
+- 23400 | Pa 125 | 3 | lead | https://planetarynebulae.net/tableau_spectres/Pa_125_fiche.pdf#page=1 — Spectroscopy sheet indexed with PanSTARRS colour image; PDF not opened, no individual image or rights verified.
+- 23469 | Pa 66 | 3 | rejected | https://www.pnebulae.net/Gallery/img/697db995cae90.webp — Direct colour field viewed: red compact central source, no resolved shell, strong colour noise; individual reuse not verified. Catalogue PNG match https://www.pnebulae.net/scheda.php?id=1375.
+- 23936 | FBP6 | 3 | biblio | https://doi.org/10.1093/mnras/sty1977 — Radio/multiwavelength discovery article and spectroscopy. Explicit colour example is FBP2, not FBP6; no FBP6 portrait verified.
+- 24027 | GPSR 007.836-1.344 | 3 | biblio | https://pure.manchester.ac.uk/ws/portalfiles/portal/156333157/FULL_TEXT.PDF#page=180 — Exact name and PNG in indexed thesis table; PDF not opened.
+- 998 | He 2-185 | 2.9 | biblio | https://deepsky.ch/catalogs.en.php?cat=PNG&const=TrA — Exact PNG, aliases and catalogue; no independent portrait verified.
+- 1011 | Hen 2-129 | 2.9 | rejected | https://www.pnebulae.net/Gallery/img/68962ffb66201.jpg — Direct grayscale H-alpha Gorny et al. 1999 field viewed: near-stellar source marked with arrow and caption, no resolved structure, individual reuse unverified. https://www.pnebulae.net/scheda.php?id=831
+- 4105 | Hb 8 | 2.9 | biblio | https://simbad.u-strasbg.fr/simbad/sim-id?Ident=ESO+397-2 — Exact alias, no independent portrait verified.
+
+Provisional ledger: 2861+21=2882 small search subjects; unsubmitted 124−21=103; queryOnly 1026 unchanged; representative registrations 168 (large 30, small 138), retry queue 17 unchanged. Counts provisional, not an exhaustive catalogue reconciliation. Next: remaining non-priority HASH T/L 2.9 arcsec and smaller, excluding prior IDs. No public browser regression.
