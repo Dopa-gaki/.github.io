@@ -227,7 +227,7 @@
 - QueryOnly batch F：47.5〜42秒角30天体を個別検索し、21件出典記録（DSS2撮像利用記録1含む）、9件未解決（3072,4354,3214,32980,33510,2151,23451,1057,2390）。Kn 5のZenodoデータセットにPNG 329.7+01.4→052.4-09.9の訂正が明記され現行HASHと一致。We 4-5はDSS2を用いた形態研究記録を確認したが独立画像未確認。IPHASX J191716.5+181518はIPHASカタログとCLU表の同定・長径一致。直接画像目視0、採用0、再取得追加0。現行アプリ画像設定・旧目視済み重複0。小型3053＝非queryOnly2088＋queryOnly905＋既存設定・除外60。代表169、再取得18不変。詳細20261208-queryonly-batch-f.md（277a81b54b90d1992caa1554994094c857f50928）、キュー20261208-reconciled-queue-queryonly-f.json（20e8de94b3c91e2fd9a623b7c1802c6aeb52d596）。両方main再取得一致。過去の累計記録は引継ぎ値で独立再検証していない。アプリ・index変更なし、公開ブラウザ試験なし。
 
 ## 次回着手
-- 最新キュー（優先）：`20261208-reconciled-queue-unknown-k-retry1.json`。今回限りの先行再取得は終了。次回は通常の初回画像探索へ戻り、unknownProgress.examinedIds 163件を除外して残503件を調査する。RP原典座標一致累計252件、保留6件。surveyAccessBlockedIds 10件は環境障害による未完了で、画像不存在ではない。別の画像提供元・文献索引を調査する。既知長径queryOnly未試行0、未解決441は別管理。残り再取得20件は全PN初回検討終了後に通常再取得。
+- 最新キュー（優先）：`20261208-reconciled-queue-unknown-l.json`。unknownProgress.examinedIds 189件を除外し、残477件（RP番号のみ）の初回画像探索を継続。RP原典座標一致252件、保留6件。surveyAccessBlockedIds 10件は取得障害履歴（うちRP143は別経路で出典確認済み）。既知長径queryOnly未試行0、未解決441は別管理。ユーザーの今回限りの再取得例外は終了、通常の再取得は全PN初回検討終了後。代表170、再取得待ち20。
 - 統合キュー `20261208-reconciled-queue-unknown-e.json` を使用する。queryOnly441件は全件attemptedUnresolved、既知長径の未試行0件。次は長径未知・Possibleの未試行を独立キューとして確認し、全PN初回検索完了後に未解決・再取得を再検討する。。長径未知・Possibleは別枠。
 - 画質理由の遡及候補の既知手動パス台帳キーワード抽出は一巡したため、未処理の初回検索を継続する（pass65およびqueryOnly batch AKまでのIDを除外）。新たに適格な遡及候補が判明した場合のみ別集計で検証する。既採用9件は再評価しない。
 - おすすめ23天体は完了扱い。再点検を通常の作業に含めない。
@@ -383,3 +383,6 @@
 
 
 - Retry exception 1（2026-12-08）：ユーザーの今回限りの指示により待機21候補を再点検（個別画像URL未特定の候補は出典・経路確認まで）。M 1-14 HASH781のCommons原PNG 467×465を直接目視、Solomon Hendrix CC BY 2.0、青白い中心構造・淡い外殻、limitedで新規登録1。直接URLを登録、ローカル画像バイト保存なし、既存サーベイ目視比較・公開ブラウザ表示未確認。Hen2-138白一色、Frontiers複数パネル・H2-18図版の独立取得はDNS等で未達。残20件待機、代表170（台帳169+1）、初回探索163/666・残503不変。アプリ/index再取得一致、アプリblob 81a6bc8feae4a5c372b48e454678fe81c34792ce、index blob c6f48667fb03806d788939f650a17ea878f1f20f。詳細 `20261208-retry-exception1.md`、最新キュー `20261208-reconciled-queue-unknown-k-retry1.json`（1a2fafa7056fbb31a81f9c8be9a41140c9d759a2、並行batch Kの記録を保持して統合）、RETRY_QUEUE.md更新・再取得一致。次回は通常の初回探索へ復帰。
+
+
+- Unknown batch L（2026-12-08）：未処理26件、図版目視12、追加索引13、未解決1。VMC/SAGEとESO講演MCELSの図版、SMC Jacoby系列・BOJnvss10等の出典記録。原画像目視0、採用0、再取得追加0。unknown処理189、出典128、未解決61、残477。代表170、再取得20（並行retry exception1反映）。旧台帳全照合未完、アプリ/index変更なし、公開ブラウザ未試験。詳細 `20261208-unknown-batch-l.md`（8b62366a163a2ceb7736c4cad76e2f08744b02bd）、最新キュー `20261208-reconciled-queue-unknown-l.json`（aa1443c86b1ce89c079dc20e0067b3f18253e382）、main再取得確認。
