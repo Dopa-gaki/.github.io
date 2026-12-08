@@ -230,7 +230,7 @@
 - QueryOnly batch F：47.5〜42秒角30天体を個別検索し、21件出典記録（DSS2撮像利用記録1含む）、9件未解決（3072,4354,3214,32980,33510,2151,23451,1057,2390）。Kn 5のZenodoデータセットにPNG 329.7+01.4→052.4-09.9の訂正が明記され現行HASHと一致。We 4-5はDSS2を用いた形態研究記録を確認したが独立画像未確認。IPHASX J191716.5+181518はIPHASカタログとCLU表の同定・長径一致。直接画像目視0、採用0、再取得追加0。現行アプリ画像設定・旧目視済み重複0。小型3053＝非queryOnly2088＋queryOnly905＋既存設定・除外60。代表169、再取得18不変。詳細20261208-queryonly-batch-f.md（277a81b54b90d1992caa1554994094c857f50928）、キュー20261208-reconciled-queue-queryonly-f.json（20e8de94b3c91e2fd9a623b7c1802c6aeb52d596）。両方main再取得一致。過去の累計記録は引継ぎ値で独立再検証していない。アプリ・index変更なし、公開ブラウザ試験なし。
 
 ## 次回着手
-- 最優先の最新版キュー：`20261208-reconciled-queue-unknown-ad.json`。unknownProgress.examinedIds 434件を除外し、残232件（RP番号）から未処理画像を探索。出典・索引と実画像の確認を区別し、代表173・再取得待19を維持。原典Table7直接URL https://academic.oup.com/view-large/20896633 を活用し、Table6の別名も検索する。
+- 最優先の最新版キュー：`20261208-reconciled-queue-unknown-ae.json`。unknownProgress.examinedIds 446件を除外し、残220件（RP番号）から未処理画像を探索。出典・索引と実画像の確認を区別し、代表173・再取得待19を維持。原典Table7直接URL https://academic.oup.com/view-large/20896633 を活用し、Table6の別名も検索する。
 - 最新キュー（優先）：`20261208-reconciled-queue-unknown-n.json`。unknownProgress.examinedIds 257件を除外し、残409件の初回画像探索を継続。PNmapに美しい実観測写真を表示することが主目的であり、検索・索引件数より実画像取得と品質確認・採用を優先する。別名・公式公開画像を活用。座標不一致は保留。既知長径queryOnly未試行0、未解決441は別管理。代表173、再取得待ち19。通常再取得は全PN初回検討終了後。
 - 統合キュー `20261208-reconciled-queue-unknown-e.json` を使用する。queryOnly441件は全件attemptedUnresolved、既知長径の未試行0件。次は長径未知・Possibleの未試行を独立キューとして確認し、全PN初回検索完了後に未解決・再取得を再検討する。。長径未知・Possibleは別枠。
 - 画質理由の遡及候補の既知手動パス台帳キーワード抽出は一巡したため、未処理の初回検索を継続する（pass65およびqueryOnly batch AKまでのIDを除外）。新たに適格な遡及候補が判明した場合のみ別集計で検証する。既採用9件は再評価しない。
@@ -450,3 +450,6 @@
 
 
 - Unknown batch AD（2026-12-08）：未処理12件のRP番号・旧名・RPJ別名検索、画像検索2回、原典Table6/7照合・PDF第21/22/25頁（index20/21/24）目視。RP1232/J26/Sa113、RP1234/J32、RP1236/MG28、RP1237/Mo19とRP1289の現行HASH座標を0.033秒角以内で新規照合。HST9077のJ26/J32/MG28/Mo19訪問0H/0K/1G/3L取り消し確認。Morgan et al. 1999 p96（PDF index3）目視でMG28のHα撮像検出記録を確認、個別画像未取得・転載未確認の撮像文献候補として保持。RP1246 DSS2切り出し取得失敗。SMP38・J22の既存候補は維持。原画像目視0、完全精査0、採用0、許諾済み再取得追加0。unknown初回探索434、出典358、未解決76、残232。代表173、再取得19。100件目標未達、旧台帳全照合未完、アプリ/index変更なし、公開実表示未試験。詳細 `20261208-unknown-batch-ad.md`（a953e2de75b7ddb23725ab8c698d1c63430254d1）、最新キュー `20261208-reconciled-queue-unknown-ad.json`（7672e0459cba369b51d86befbcf4b31aa462d583）、両方main再取得一致。次はRP1304以降。
+
+
+- Unknown batch AE（2026-12-08）：未処理12件のRP番号・RPJ別名個別検索各12回、画像検索2回、原典Table7個別照合12件。RP1317は現行HASH座標と原典の差3.211秒角で同定保留、他11件は既存座標照合済み。RP1315の双極構造、RP1310/1337の赤外線測光文献、RP1337の高励起PN記載を確認。RP1315 SkyView DSS2 RedおよびRP1337 CDS DSS2カラー取得失敗。別天体のHST集合画像を除外。原画像目視0、完全精査0、採用0、許諾済み再取得追加0。unknown初回探索446、出典369、未解決77、残220。代表173、再取得19。100件目標未達、旧台帳全照合未完、アプリ/index変更なし、公開実表示未試験。SMP38・J22・MG28の候補維持。詳細 `20261208-unknown-batch-ae.md`（af53bad30a93d722402ccc685524d1297f31fd53）、最新キュー `20261208-reconciled-queue-unknown-ae.json`（d5ad74e0b3e778bfa67f92813f05f09ff80d8dd9）、両方main再取得一致。次はRP1345以降。
