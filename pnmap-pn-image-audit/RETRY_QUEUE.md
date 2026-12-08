@@ -59,3 +59,8 @@
 - Abell 71 (569): [Commons 個別ファイル](https://commons.wikimedia.org/wiki/File:Sh2-115_and_Abell_71_-_Flickr_-_nicocarver.jpg)、[1920px JPEG](https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Sh2-115_and_Abell_71_-_Flickr_-_nicocarver.jpg/1920px-Sh2-115_and_Abell_71_-_Flickr_-_nicocarver.jpg) 目視済み。CC BY-SA 2.0（Flickr review）、作者サイトはCC BY-SA 4.0。同一作品。右下小円形、切り出し必要。原寸および縮小版バイナリ取得不能。未採用。
 - IC 351 (693): [Webb Deep-Sky Society 600px JPEG](https://webbdeepsky.com/images/nebulae-clusters/ic351/thomasriessler_ic351_23122016_small.jpg) 目視済み。青い殻と中心星。Astrobasics掲載のThomas Riessler許諾作品との同一性未確定。 [SDSS DR14](https://upload.wikimedia.org/wikipedia/commons/d/d7/IC351_-_SDSS_DR14.jpg) CC BY4.0、中心飽和のため見送り。
 - Hen2-138白表示再現、Hen2-41 Flickr取得不能、K4-8原URL未特定、Ou1作者ページ画像リンク取得不能。残17候補維持。
+
+
+## 2026-12-09 追加候補
+- Abell 63 (HASH467)：Solomon Hendrix / ESO VLT FORS2 Hα/[O III]、[個別原典](https://commons.wikimedia.org/wiki/File:Abell_63.png)、CC BY 2.0・Flickr review確認。330×255版のみ直接目視できたが星雲が小さく形態判別不十分。原1345×1041、960px、1280px取得不能。高解像度原画像の取得と画質確認を条件に再取得待機へ追加。待機17→18。
+- Abell 38 (HASH1132)：[個別原典](https://commons.wikimedia.org/wiki/File:Abell_38_-_Kohoutek_1-3.png)、330×238版を暫定採用済み。808×582原画像取得不能。原寸改善候補として別管理（未登録待機数には含めない）。
