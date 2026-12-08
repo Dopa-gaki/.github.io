@@ -226,7 +226,7 @@
 - QueryOnly batch F：47.5〜42秒角30天体を個別検索し、21件出典記録（DSS2撮像利用記録1含む）、9件未解決（3072,4354,3214,32980,33510,2151,23451,1057,2390）。Kn 5のZenodoデータセットにPNG 329.7+01.4→052.4-09.9の訂正が明記され現行HASHと一致。We 4-5はDSS2を用いた形態研究記録を確認したが独立画像未確認。IPHASX J191716.5+181518はIPHASカタログとCLU表の同定・長径一致。直接画像目視0、採用0、再取得追加0。現行アプリ画像設定・旧目視済み重複0。小型3053＝非queryOnly2088＋queryOnly905＋既存設定・除外60。代表169、再取得18不変。詳細20261208-queryonly-batch-f.md（277a81b54b90d1992caa1554994094c857f50928）、キュー20261208-reconciled-queue-queryonly-f.json（20e8de94b3c91e2fd9a623b7c1802c6aeb52d596）。両方main再取得一致。過去の累計記録は引継ぎ値で独立再検証していない。アプリ・index変更なし、公開ブラウザ試験なし。
 
 ## 次回着手
-- 最新キュー（優先）：`20261208-reconciled-queue-unknown-j.json`。unknownProgress.examinedIds 163件を除外し、残503件（空名称）の初回画像探索を継続。RP原典座標一致累計252件（今回186件増、保留累計6件）から個別画像を探索。NOIRLab DeMCELS DR1の公開狭帯域データは新規候補経路だが、SIA取得・表示・利用条件未検証。原典座標照合を画像精査数に加算しない。既知長径queryOnly未試行0、未解決441は別管理。全PN初回検討終了前は通常の再取得を開始しない。
+- 最新キュー（優先）：`20261208-reconciled-queue-unknown-k.json`。unknownProgress.examinedIds 163件を除外し、残503件（空名称）の初回画像探索を継続。RP原典座標一致252件、保留6件。surveyAccessBlockedIds 10件は取得環境障害であり未完了、画像不存在とはみなさない。同じ取得経路での無益な要求を避け、独立した画像提供元または別の文献索引を調査する。既知長径queryOnly未試行0、未解決441は別管理。全PN初回検討終了前は通常の再取得を開始しない。
 - 統合キュー `20261208-reconciled-queue-unknown-e.json` を使用する。queryOnly441件は全件attemptedUnresolved、既知長径の未試行0件。次は長径未知・Possibleの未試行を独立キューとして確認し、全PN初回検索完了後に未解決・再取得を再検討する。。長径未知・Possibleは別枠。
 - 画質理由の遡及候補の既知手動パス台帳キーワード抽出は一巡したため、未処理の初回検索を継続する（pass65およびqueryOnly batch AKまでのIDを除外）。新たに適格な遡及候補が判明した場合のみ別集計で検証する。既採用9件は再評価しない。
 - おすすめ23天体は完了扱い。再点検を通常の作業に含めない。
@@ -376,3 +376,6 @@
 
 
 - Unknown batch J（2026-12-08）：Reid & Parker 2006 Table7 PDF第24–28頁（zero-index 23–27）をスクリーンショット確認、選択190行のRP番号・座標・長径・分類を転記し現行HASHと照合。新規3″以内一致186件（うち既画像検索1件、未試行185件）、座標保留4件（RP1886/1317/900/676）。原典一致累計252、保留累計6。全頁の網羅的転記ではない。NOIRLab DeMCELS DR1公式ページ・狭帯域データ提供を確認したがRP1084位置SIA要求は取得失敗、個別画像・利用許諾未確認。VizieR TSV/FTPも取得失敗。座標同定のみで初回画像検索への加算0、unknown処理163、出典103、未解決60、残503不変。原画像目視0、採用0、再取得追加0、代表169、再取得21。アプリ・index変更なし、公開ブラウザ未試験、100件画像探索目標未達、旧台帳全照合未完。詳細 `20261208-unknown-rp-crossmatch-j.md`（8bab91364ccfde43f424edc41ba1c5aabadbfd4e）、最新キュー `20261208-reconciled-queue-unknown-j.json`（1b136e7246d750fbfd4e2ec5300b16d9b6ed5bb1）、main再取得一致。
+
+
+- Unknown batch K（2026-12-08）：原典座標照合済みRP長径上位10件にSkyMapper DR4 color HiPS2FITSの個別JPEG要求を実施、10件ともWeb取得環境でinaccessible。RP1084はcurlでもDNS失敗、RP1848のDeMCELS SIAも取得失敗。個別画像不存在・非検出とはみなさない。RP143の光学分光図、RP875の色指数図の索引は確認したが代表画像ではない。surveyAccessBlockedIds 10件に記録し初回画像検索完了には加算せず。unknown処理163、出典103、未解決60、残503不変。原画像目視0、完全精査0、採用0、許諾確認済み再取得追加0、代表169、再取得21。現行数値プロファイル・処理ID重複0、旧台帳全照合未完。アプリ・index変更なし、公開ブラウザ未試験、100件目標未達。詳細 `20261208-unknown-batch-k.md`（752abecc4db09fb71443fe0b133844be8bd0793f）、最新キュー `20261208-reconciled-queue-unknown-k.json`（07ad7dfd0d3ea19a0b77174ffc166cdf72626630）、main再取得一致。
