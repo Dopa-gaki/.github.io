@@ -113,11 +113,11 @@ function planHandoffResume(j,tab,jobs,lease,now){
  return {enabled:true,next:now,waitTab:true,readyRetries:0,handoffDeadline:proposed.handoffDeadline,...(j.transition==='new'?{handoffStartedAt:now,handoffAttemptPending:false}:{}),status:j.transition==='await-url'?'手動再開：新規URL確認のみ（再送信なし）':'手動再開：引き継ぎ準備'};
 }
 function clearTransition(j){for(const k of ['handoffQueuedAt','handoffStartedAt','transition','handoffDeadline','handoffSubmitted','handoffTabId','handoffKnownUrls','handoffCandidate','handoffInteracted','handoffNonce','handoffSentAt','handoffAttemptPending','handoffPriorTabs'])delete j[k];}
-// Ending a handoff is always possible; an uncertain send blocks automatic restart on the old URL.
+// Cancellation stops the job; an explicit restart queues a fresh handoff, never the old URL.
 function endHandoff(j,uncertain,candidate){
  if(uncertain)j.cancelledHandoff={sourceURL:j.url,candidate:candidate||null};
  clearTransition(j);j.enabled=false;j.tabId=null;j.waitTab=false;
- j.status=uncertain?'引き継ぎ取消・停止中：送信済みの可能性あり。編集で正しい新規URLを設定してください':'引き継ぎを取り消しました：停止中';
+ j.status=uncertain?'引き継ぎ取消・停止中：再開すると別タブで引き継ぎをやり直します':'引き継ぎを取り消しました：停止中';
 }
 async function dropLease(j){await chrome.storage.session.remove(leaseKey(j.id));}
 async function ensureAlarm(){if(!await chrome.alarms.get('tick'))await chrome.alarms.create('tick',{periodInMinutes:1});}
@@ -359,10 +359,27 @@ function activeHandoff(jobs){return jobs.find(j=>j.enabled&&j.transition);}
 function nextHandoff(jobs){return jobs.filter(j=>j.enabled&&queuedHandoff(j)&&j.next<=Date.now()).sort((a,b)=>a.handoffQueuedAt-b.handoffQueuedAt||String(a.id).localeCompare(String(b.id)))[0];}
 function handoffElapsed(j,now=Date.now()){return Number.isFinite(j.handoffStartedAt)?Math.max(0,now-j.handoffStartedAt):null;}
 function enqueueHandoff(j,now=Date.now()){j.recoveryCount=0;j.handoffQueuedAt=now;j.enabled=true;j.waitTab=false;j.next=now;j.status='引き継ぎ順番待ち';recordTiming(j,'handoff-queued',now);}
+// v0.28.2: recover legacy cancellation locks without guessing a candidate's ownership.
+function resumeCancelled(j,now=Date.now()){
+ if(!j.cancelledHandoff)return false;
+ const cancelled=j.cancelledHandoff;
+ const known=[...new Set([...(j.handoffKnownUrls||[]),chatURL(cancelled.sourceURL),chatURL(cancelled.candidate),chatURL(j.url)].filter(Boolean))];
+ clearTransition(j);delete j.cancelledHandoff;j.tabId=null;j.readyRetries=0;j.networkChecks=0;j.recoveryCount=0;
+ if(j.handoff?.trim()){
+  enqueueHandoff(j,now);j.handoffKnownUrls=known;
+  j.status='取消状態を解除：別タブで引き継ぎ再試行（重複チャットの可能性あり）';
+ }else{
+  j.enabled=true;j.waitTab=false;j.next=now;j.status='取消状態を解除：登録済みチャットを再確認（引き継ぎ指示なし）';
+ }
+ recordTiming(j,'cancel-recovery',now);return true;
+}
+function legacyCancelled(j){
+ return !!j.cancelledHandoff&&j.status==='引き継ぎ取消・停止中：送信済みの可能性あり。編集で正しい新規URLを設定してください';
+}
 function logHandoffFailure(j){if((j.transition||queuedHandoff(j))&&!j.enabled){recordTiming(j,'handoff-failed',Date.now(),handoffElapsed(j));}}
 async function startQueuedHandoff(j,jobs){
  if(!j.handoff?.trim())throw Error('引き継ぎ指示が空欄です');
- const known=(await chrome.tabs.query({url:'https://chatgpt.com/*'})).map(t=>chatURL(t.url)).filter(Boolean);
+ const known=[...(j.handoffKnownUrls||[]),...(await chrome.tabs.query({url:'https://chatgpt.com/*'})).map(t=>chatURL(t.url)).filter(Boolean)];
  if((await get()).paused)return;
  const started=Date.now(),wait=Math.max(0,started-j.handoffQueuedAt);
  // Persist a safe stop marker before creating a tab; a crash cannot retry blindly.
@@ -514,7 +531,11 @@ chrome.tabs.onRemoved.addListener(id=>invalidTabs.add(id));
 chrome.tabs.onReplaced.addListener((added,removed)=>{invalidTabs.add(removed);invalidTabs.add(added);});
 // Old-version transition metadata is not sufficient proof of tab ownership.
 async function quarantineLegacy(){
- const s=await get();if(s.paused)return;
+ const s=await get();let migrated=false;
+ // Migrate only the old locked cancellation status; keep explicit stops in the new version.
+ for(const j of s.jobs){if(legacyCancelled(j)){resumeCancelled(j);migrated=true;}}
+ if(migrated){await save(s.jobs,false);for(const j of s.jobs){if(j.status?.startsWith('取消状態を解除：')){try{await dropLease(j);}catch(e){console.warn('Lease cleanup',e);}}}}
+ if(s.paused)return;
  for(const j of s.jobs){
   if(j.cancelledHandoff||(!j.enabled&&/^(?:手動停止|引き継ぎを取り消しました|引き継ぎ取消|対象URL変更)/.test(j.status||'')))continue;
   if(j.transition&&(await leaseFor(j))?.version!==LEASE_VERSION){await autoRecover(j,s.jobs,'再起動後の引き継ぎ復旧');continue;}
@@ -543,10 +564,10 @@ chrome.runtime.onMessage.addListener((m,sender,respond)=>{
   else if(!j)throw Error('ジョブが見つかりません');
   else if(m.action==='delete'){await dropLease(j);s.jobs=s.jobs.filter(x=>x.id!==j.id);}
   else if(m.action==='toggle'){
-   if(!j.enabled&&j.cancelledHandoff)throw Error('引き継ぎ取消後の再送信防止：編集で正しい新規URLを設定してください');
-   if(!j.enabled&&j.transition){
+   if(!j.enabled&&j.cancelledHandoff){resumeCancelled(j);await dropLease(j);kick=true;}
+   else if(!j.enabled&&j.transition){
     let tab;try{tab=await chrome.tabs.get(j.handoffTabId)}catch{}
-    Object.assign(j,planHandoffResume(j,tab,s.jobs,await leaseFor(j),Date.now()));
+    try{Object.assign(j,planHandoffResume(j,tab,s.jobs,await leaseFor(j),Date.now()));}catch(e){if(!await autoRecover(j,s.jobs,'再開時の引き継ぎ確認失敗')){j.enabled=true;j.next=Date.now();j.status='全体停止解除後に復旧を再試行';}}
     recordTiming(j,'resume');kick=true;
    }else{j.enabled=!j.enabled;recordTiming(j,j.enabled?'resume':'stop');if(j.enabled){j.readyRetries=0;j.networkChecks=0;j.next=Date.now()+effectiveInterval(j)*60000;j.status='手動再開';}else j.status='手動停止';}
   }
@@ -596,7 +617,7 @@ chrome.runtime.onMessage.addListener((m,sender,respond)=>{
   }
   else if(m.action==='interval'){if(!Number.isInteger(m.interval)||m.interval<1)throw Error('1分以上の整数を指定してください');j.interval=m.interval;resetTiming(j,true);recordTiming(j,'settings');j.next=Date.now()+effectiveInterval(j)*60000;}
   else if(m.action==='adaptive'){if(j.transition)throw Error('移行中は変更できません');j.adaptive=m.enabled===true;resetTiming(j,true);recordTiming(j,j.adaptive?'adaptive-on':'adaptive-off');j.next=Math.max(j.next||0,Date.now()+effectiveInterval(j)*60000);}
-  else if(m.action==='now'){if(s.paused||!j.enabled||j.cancelledHandoff||j.transition||queuedHandoff(j))throw Error('停止中または引き継ぎ中です。状態を確認してください');recordTiming(j,'manual-run');j.next=Date.now();j.readyRetries=0;j.status='手動実行待ち';kick=true;}
+  else if(m.action==='now'){if(s.paused)throw Error('全体停止中または制限再確認待ちです');if(j.cancelledHandoff){resumeCancelled(j);await dropLease(j);}else if(!j.enabled||j.transition||queuedHandoff(j))throw Error('停止中または引き継ぎ中です。状態を確認してください');recordTiming(j,'manual-run');j.next=Date.now();j.readyRetries=0;if(!queuedHandoff(j))j.status='手動実行待ち';kick=true;}
   else throw Error('未対応の操作');
   await chrome.storage.local.set({jobs:s.jobs});
   await ensureAlarm();if(kick)requestTick();
