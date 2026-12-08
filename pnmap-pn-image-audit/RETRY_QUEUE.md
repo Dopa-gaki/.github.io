@@ -2,7 +2,7 @@
 
 2026-12-08 作成。ユーザーの指示：通常は全PNの初回検討終了後のみ再取得を実施する。初回検討中は台帳への記録のみ。2026-12-08の明示指示による一回限りの先行再取得は実施済み。次回は通常の初回探索へ戻る。ライセンス不明、既知の画質不適合、単なる未発見は対象外。個別画像の対象・撮影者・許諾範囲・画像品質を再取得時にも再確認する。
 
-## 待機中（19候補、うち条件付き候補を含む）
+## 待機中（17候補、うち条件付き候補を含む）
 
 | HASH ID | 天体 | 候補・根拠 | 取得失敗理由 | 状態・条件 |
 |---|---|---|---|---|
@@ -13,7 +13,6 @@
 | 709 | K 2-1 | Patthehorse、CC BY-NC-SA 4.0、[Astrobasics個別記録](https://astrobasics.de/galerie/kataloge/sonstige/)（other pass3） | 該当撮影者の原画像URLを特定できず、画像取得未達 | 条件付き待機。原画像と許諾の同一性、反射星雲との分類の不一致を確認し、PNとしての採用可否を判断。非商用のみ |
 | 8458 | Ou 1 | Sebastian Täubert、CC BY-NC-SA 4.0、[撮影者自身のポートフォリオ](https://astrobasics.de/galerie/portfolio/sonstige/) のOu1（LRGB/Hα/OIII、6h07m、4022×2746） | ページの解析結果では直接画像URLを取得できず、コンテナからのHTTPS接続もDNS失敗 | 待機。原画像の取得、対象の全体構図・解像度確認。広視野でNGC 1491も写るため必要に応じ許諾条件に従ってトリミングを検討。初回全PN終了後のみ |
 | 723 | H 3-75 | Peter Goodhew、[第三者個別CC BY-NC-SA 4.0記録](https://astrobasics.de/galerie/kataloge/sonstige/)、[撮影者ページ](https://www.imagingdeepspace.com/h-3-75)（other pass11） | 1000px表示版は取得・目視、星雲が幅約8%。[Telescopius原ページ](https://telescopius.com/pictures/view/73459/PK/193-9.1/planetary-nebula/by-petergoodhew)と[AstroBin大画像](https://www.astrobin.com/full/wl98fn/F/?mod=&real=)取得不能 | 条件付き待機。原画像と個別許諾の同一性を確認し、原寸の適切な構図・必要なトリミング・非商用と継承条件を満たす場合のみ採用 |
-| 1051 | Hen 2-161 | Judy Schmidt、[Flickr個別画像](https://www.flickr.com/photos/geckzilla/10823235535/)の[CC BY 2.0](https://creativecommons.org/licenses/by/2.0/deed.en) を確認 | [直接JPEG](https://live.staticflickr.com/3756/10823235535_77a58a85a2.jpg) のWeb取得失敗 | 条件付き待機。単一波長HST F656Nの着色画像で四隅欠損が作者により明記されている。全PN初回検討終了後、原寸取得と形態・欠損・既存画像比較を行い、基準を満たす場合のみ採用。多波長カラーとは表示しない |
 
 | 653 | K 3-90 | Manchado, Guerrero, Stanghellini, Serra-Ricart (1996), IAC morphological catalog; [IAC原典の出典明記条件](https://research.iac.es/proyecto/nebu/cgi-bin/nebulo.pl)、[転載版の目視確認](https://www.pnebulae.net/Gallery/img/68962ff91fa74.jpg) | 公式検索フォームから個別原画像URLを取得できず、コンテナDNS失敗 | 条件付き待機。公式原画像の取得、緑色の殻・ノイズ・解像度・既存画像比較を確認。第三者転載版の無許諾直リンクはしない |
 | 673 | K 3-94 | 同IACカタログ、[出典明記条件](https://research.iac.es/proyecto/nebu/cgi-bin/nebulo.pl)、[転載版の目視確認](https://www.pnebulae.net/Gallery/img/68962ff92690c.jpg) | 公式個別原画像URLを取得できず、コンテナDNS失敗 | 条件付き待機。楕円殻・外縁と原寸解像度・旧画像比較を検証。第三者転載版の無許諾直リンクはしない |
@@ -22,7 +21,6 @@
 
 | 991 | Hen 2-138 | Solomon Hendrix、CC BY 2.0、[Commons個別許諾](https://commons.wikimedia.org/wiki/File:Henize_2-138.png)（Flickr review済）、[原PNG](https://upload.wikimedia.org/wikipedia/commons/7/74/Henize_2-138.png)、[Flickr原画像](https://live.staticflickr.com/1902/30729859827_e4de7f7db9_o.png) | Webの原PNGと縮小版は白一色に表示、Flickr原本取得不能。実データが白画像かレンダリング障害かは未確定 | 待機。原寸564×373、画素・透明度・波長・同一性・構図を確認してから採用。全PN初回検討終了後のみ |
 
-| 473 | Hen 1-1 | Judy Schmidt、CC BY 2.0（other pass36 の個別許諾記録）、[Flickr](https://www.flickr.com/photos/geckzilla/11175112663/) | 今回Commons・Flickr直接画像の再取得失敗 | 待機。F656N着色、ノイズ・角欠損あり。原画像と許諾を再確認 |
 
 | 569 | Abell 71 | Nico Carver, [Sh2-115 and Abell 71 原撮影者ページ](https://www.nebulaphotos.com/sharpless/sh2-115/) に個別CC BY-SA 4.0・SHO 6.2 h・3073×3840明記、[同一作品AstroBin](https://app.astrobin.com/i/6o59uv) | 原寸リンク https://www.nebulaphotos.com/img/sh2-155.jpg がWeb取得不能（ファイル名にも疑問あり）、AstroBin本文のみ取得 | 条件付き待機。正しい原画像と対象の座標・写野内位置・形態を確認。広域モザイクのため必要なら明示的なトリミング・同一ライセンス継承。全PN初回検討終了後のみ再取得 |
 
@@ -49,3 +47,9 @@
 ## 追加再取得（2026-12-08、例外終了）
 - HASH180 H 2-18：arXiv version指定HTMLの独立JPEG、CC BY 4.0、無加工図版を登録済み。待機から除外。
 - H 3-75、IPHASX J221118.0+552841は保留継続。詳細 `20261208-retry-exception2.md`。次回は通常初回探索に戻る。
+
+
+## 通常再取得フェーズ 第1回（2026-12-08）
+- HASH 1051 Hen 2-161：Commons原寸644×567 PNG、Judy Schmidt CC BY 2.0。原画像目視成功、既存の未精査サーベイのみの状態に代表画像を追加。単波長着色・四隅欠損明記。
+- HASH 473 Hen 1-1：Commons原寸572×509 PNG、Judy Schmidt CC BY 2.0。原画像目視成功、同条件。ノイズが多いので限定品質の暫定代表画像。
+- アプリ登録済み、外部画像URL利用（バイナリ保存ではない）。公開ブラウザ実表示未試験。両件を待機から除外。残17件。詳細 `20261208-retry-normal1.md`。
