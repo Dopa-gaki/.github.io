@@ -226,7 +226,7 @@
 - QueryOnly batch F：47.5〜42秒角30天体を個別検索し、21件出典記録（DSS2撮像利用記録1含む）、9件未解決（3072,4354,3214,32980,33510,2151,23451,1057,2390）。Kn 5のZenodoデータセットにPNG 329.7+01.4→052.4-09.9の訂正が明記され現行HASHと一致。We 4-5はDSS2を用いた形態研究記録を確認したが独立画像未確認。IPHASX J191716.5+181518はIPHASカタログとCLU表の同定・長径一致。直接画像目視0、採用0、再取得追加0。現行アプリ画像設定・旧目視済み重複0。小型3053＝非queryOnly2088＋queryOnly905＋既存設定・除外60。代表169、再取得18不変。詳細20261208-queryonly-batch-f.md（277a81b54b90d1992caa1554994094c857f50928）、キュー20261208-reconciled-queue-queryonly-f.json（20e8de94b3c91e2fd9a623b7c1802c6aeb52d596）。両方main再取得一致。過去の累計記録は引継ぎ値で独立再検証していない。アプリ・index変更なし、公開ブラウザ試験なし。
 
 ## 次回着手
-- 統合キュー `20261208-reconciled-queue-queryonly-ak.json` を使用する。queryOnly441件は全件attemptedUnresolved、既知長径の未試行0件。次は長径未知・Possibleの未試行を独立キューとして確認し、全PN初回検索完了後に未解決・再取得を再検討する。。長径未知・Possibleは別枠。
+- 統合キュー `20261208-reconciled-queue-unknown-a.json` を使用する。queryOnly441件は全件attemptedUnresolved、既知長径の未試行0件。次は長径未知・Possibleの未試行を独立キューとして確認し、全PN初回検索完了後に未解決・再取得を再検討する。。長径未知・Possibleは別枠。
 - 画質理由の遡及候補の既知手動パス台帳キーワード抽出は一巡したため、未処理の初回検索を継続する（pass65およびqueryOnly batch AKまでのIDを除外）。新たに適格な遡及候補が判明した場合のみ別集計で検証する。既採用9件は再評価しない。
 - おすすめ23天体は完了扱い。再点検を通常の作業に含めない。
 - 最新アプリの pnOverviewProfiles と classic/featured 画像設定、および既存パス台帳を照合して7優先カタログに属する未処理PNをHASH IDで重複排除し、長径順に抽出。暫定優先対象の初回検索は終了したため、その他の未検討PNへ進む（UIクロスマッチの差は別途区別する）。
@@ -345,3 +345,6 @@
 
 
 - QueryOnly batch AK（2026-12-08）：既知長径の残り59天体（6〜2.5秒角）を名称・PNG検索し、26件出典確認、33件未解決。Pa65/70/74/95/139/45/71、Kn82/84の160×160カラーサムネイル9件とLDuPa1の分光票第1頁DSS2 Redファインダー図1件を目視（高解像度画像精査ではない）。MASH-I PNG一致5。JaSt74の旧文献座標不一致とVV2の別名座標未照合を保留。採用0、再取得追加0、代表169、再取得21。小型3053＝非queryOnly2552＋queryOnly441（未試行0、試行済み441）＋既存設定・除外60。既知長径初回検索キューは終了、全PN初回検討完了ではない。長径未知・Possibleは別枠確認を先行し、再取得21件は全PN初回終了まで待機。旧CSV・classic/featured独立全照合未実施、公開ブラウザ未試験、アプリ・index変更なし、過去累計引継ぎ。詳細 `20261208-queryonly-batch-ak.md`（31c39f82e27ac87e6fc01056ea2357f95fab8628）、最新キュー `20261208-reconciled-queue-queryonly-ak.json`（c27a2b70dfa6fdb202c5d5e1bf046f3656f9fd01）、両方main再取得一致。
+
+
+- Unknown batch A（2026-12-08）：既知長径キュー完了後、継承unknownMissing 666件の先頭20件を名称・別名・PNG検索。既存アプリの数値プロファイルキー照合0件、出典確認13件、未解決7件、未処理646件。Sp4-1のHST [O III] Fig11aとJ-PLUS Fig8掲載確認、スクリーンショット/DOI取得失敗。K3-54のCO論文本文画像は代表写真ではない。直接目視0、採用0、再取得追加0。既知長径の件数不変、代表169、再取得21。過去監査全件・旧CSV・classic/featuredとの重複排除未完のためunknownMissingを真の未検索数と断定しない。アプリ・index変更なし、公開ブラウザ未試験。次回はunknownProgress.examinedIdsを除外し、過去台帳との重複照合を優先。詳細 `20261208-unknown-batch-a.md`（130146aba02703d07305dca3bb6cea1f56cca892）、最新キュー `20261208-reconciled-queue-unknown-a.json`（056474005ebc66d0a12f43c4d700390f3a935d9f）、main再取得一致。
