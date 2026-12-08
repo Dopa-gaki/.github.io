@@ -76,6 +76,14 @@ function recoveryURL(j,tab,jobs){
  if(!u||u===j.url||(tab.pendingUrl&&chatURL(tab.pendingUrl)!==u)||jobs.some(y=>y.url===u)||(j.handoffKnownUrls||[]).includes(u))return null;
  return u;
 }
+// Track only URLs retired by a successful handoff, newest first.
+function rememberRetired(j,nextURL,now=Date.now()){
+ const old=chatURL(j.url);if(!old||old===nextURL)return;
+ j.chatHistory=[{url:old,retiredAt:now},...(Array.isArray(j.chatHistory)?j.chatHistory:[]).filter(x=>x.url!==old&&x.url!==nextURL)];
+}
+function archiveEligible(j,u,jobs){
+ return !!(chatURL(u)===u&&u!==j.url&&Array.isArray(j.chatHistory)&&j.chatHistory.slice(1).some(x=>x.url===u&&!x.archivedAt)&&!jobs.some(x=>x.id!==j.id&&(x.url===u||x.handoffCandidate===u||(x.chatHistory||[]).some(h=>h.url===u))));
+}
 function clearTransition(j){for(const k of ['handoffQueuedAt','handoffStartedAt','transition','handoffDeadline','handoffSubmitted','handoffTabId','handoffKnownUrls','handoffCandidate','handoffInteracted','handoffNonce','handoffSentAt'])delete j[k];}
 async function dropLease(j){await chrome.storage.session.remove(leaseKey(j.id));}
 async function ensureAlarm(){if(!await chrome.alarms.get('tick'))await chrome.alarms.create('tick',{periodInMinutes:1});}
@@ -341,7 +349,7 @@ async function tick(){if(running)return;running=true;try{
      const tabs=await chrome.tabs.query({url:'https://chatgpt.com/*'});
      if(again.kind==='adopt'&&again.url===candidate&&!tabs.some(t=>t.id!==j.tabId&&chatURL(t.url)===candidate)&&!invalidTabs.has(j.tabId)){
       if((await get()).paused)return;
-      j.last=j.handoffSentAt;recordTiming(j,'handoff-adopt',Date.now(),handoffElapsed(j));j.url=candidate;clearTransition(j);j.waitTab=false;j.readyRetries=0;j.enabled=true;j.next=Date.now()+effectiveInterval(j)*60000;
+      j.last=j.handoffSentAt;recordTiming(j,'handoff-adopt',Date.now(),handoffElapsed(j));rememberRetired(j,candidate);j.url=candidate;clearTransition(j);j.waitTab=false;j.readyRetries=0;j.enabled=true;j.next=Date.now()+effectiveInterval(j)*60000;
       j.status='新規URLを自動登録（応答・実作業は未検証）';await save(s.jobs,false);await dropLease(j);continue;
      }
      if(again.kind==='manual'||tabs.some(t=>t.id!==j.tabId&&chatURL(t.url)===candidate)||invalidTabs.has(j.tabId)){j.enabled=false;j.waitTab=false;j.handoffCandidate=candidate;j.status='引き継ぎ先の照合に失敗：手動確認';await save(s.jobs,false);continue;}
@@ -438,10 +446,18 @@ chrome.runtime.onMessage.addListener((m,sender,respond)=>{
    const u=recoveryURL(j,tab,s.jobs);
    if(!u||u!==chatURL(m.url))throw Error('引き継ぎ先のURLが未確定または変更されています。再確認してください');
    const sentAt=j.handoffSentAt;
-   recordTiming(j,'handoff-confirm',Date.now(),handoffElapsed(j));j.url=u;j.tabId=tab.id;clearTransition(j);j.waitTab=false;j.readyRetries=0;
+   recordTiming(j,'handoff-confirm',Date.now(),handoffElapsed(j));rememberRetired(j,u);j.url=u;j.tabId=tab.id;clearTransition(j);j.waitTab=false;j.readyRetries=0;
    if(Number.isFinite(sentAt))j.last=sentAt;
    j.enabled=true;j.next=Date.now()+effectiveInterval(j)*60000;j.status=(await get()).paused?'新規URL登録済み：全体停止・制限解除待ち':'新規URL登録済み：通常運転再開';
    await chrome.storage.local.set({jobs:s.jobs});await dropLease(j);await ensureAlarm();return {ok:true};
+  }
+  else if(m.action==='archive-confirmed'){
+   const u=chatURL(m.url);if(m.reviewed!==true||!archiveEligible(j,u,s.jobs))throw Error('整理対象の旧チャットではありません');
+   j.chatHistory.find(x=>x.url===u).archivedAt=Date.now();
+   await save(s.jobs,false);
+   // The user has archived the exact chat manually. Close only matching inactive tabs.
+   try{for(const t of await chrome.tabs.query({url:'https://chatgpt.com/*'})){if(t.active||chatURL(t.url)!==u||s.jobs.some(x=>x.tabId===t.id||x.handoffTabId===t.id))continue;try{const fresh=await chrome.tabs.get(t.id);if(!fresh.active&&chatURL(fresh.url)===u&&(!fresh.pendingUrl||chatURL(fresh.pendingUrl)===u))await chrome.tabs.remove(t.id);}catch{}}}catch{}
+   return {ok:true};
   }
   else if(m.action==='edit'){
    const x=m.job;const url=chatURL(x?.url);
@@ -453,7 +469,7 @@ chrome.runtime.onMessage.addListener((m,sender,respond)=>{
    const urlChanged=j.url!==url,intervalChanged=j.interval!==x.interval,messageChanged=j.message!==x.message.trim();
    Object.assign(j,{name:x.name.trim(),url,interval:x.interval,message:x.message.trim(),handoff:x.handoff.trim()});
    if(intervalChanged||urlChanged||messageChanged)resetTiming(j,true);recordTiming(j,'settings');if(intervalChanged)j.next=Date.now()+effectiveInterval(j)*60000;
-   if(urlChanged){j.enabled=false;j.tabId=null;j.waitTab=false;j.readyRetries=0;j.last=null;j.next=Date.now()+effectiveInterval(j)*60000;j.status='対象URL変更：手動確認後に再開';}
+   if(urlChanged){delete j.chatHistory;j.enabled=false;j.tabId=null;j.waitTab=false;j.readyRetries=0;j.last=null;j.next=Date.now()+effectiveInterval(j)*60000;j.status='対象URL変更：手動確認後に再開';}
   }
   else if(m.action==='interval'){if(!Number.isInteger(m.interval)||m.interval<1)throw Error('1分以上の整数を指定してください');j.interval=m.interval;resetTiming(j,true);recordTiming(j,'settings');j.next=Date.now()+effectiveInterval(j)*60000;}
   else if(m.action==='adaptive'){if(j.transition)throw Error('移行中は変更できません');j.adaptive=m.enabled===true;resetTiming(j,true);recordTiming(j,j.adaptive?'adaptive-on':'adaptive-off');j.next=Math.max(j.next||0,Date.now()+effectiveInterval(j)*60000);}
