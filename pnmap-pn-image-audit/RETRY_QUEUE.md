@@ -2,7 +2,7 @@
 
 2026-12-08 作成。ユーザーの指示：全PNの初回検討終了後のみ再取得を実施する。初回検討中は台帳への記録のみ。ライセンス不明、既知の画質不適合、単なる未発見は対象外。個別画像の対象・撮影者・許諾範囲・画像品質を再取得時にも再確認する。
 
-## 待機中（15候補、うち条件付き候補を含む）
+## 待機中（14候補、うち条件付き候補を含む）
 
 | HASH ID | 天体 | 候補・根拠 | 取得失敗理由 | 状態・条件 |
 |---|---|---|---|---|
@@ -12,10 +12,8 @@
 | 781 | M 1-14 | Solomon Hendrix、CC BY 2.0、[Commons原ページ](https://commons.wikimedia.org/wiki/File:HST_PN_M_1-14.png)（priority pass11、Flickrライセンス確認記録） | 原PNGが読み込めなかった | 待機。色・画質・対象を確認 |
 | 3064 | PHR J1724-3859 | Fragkou et al.、[arXiv HTML Figure 1](https://arxiv.org/html/2511.15115v1)、[原PNG](https://arxiv.org/html/2511.15115v1/PHR1724-3859e.png)、[機関リポジトリ](https://hub.hku.hk/handle/10722/382435)；論文CC BY-NC-ND 4.0 | 原PNGへのアクセス失敗（other-pn-pass2） | 待機・条件付き。SHS図版個別の第三者権利と無改変・非商用利用条件を確認してから採用。条件未確認のまま掲載しない |
 | 709 | K 2-1 | Patthehorse、CC BY-NC-SA 4.0、[Astrobasics個別記録](https://astrobasics.de/galerie/kataloge/sonstige/)（other pass3） | 該当撮影者の原画像URLを特定できず、画像取得未達 | 条件付き待機。原画像と許諾の同一性、反射星雲との分類の不一致を確認し、PNとしての採用可否を判断。非商用のみ |
-| 588 | K 1-16 | Boris_US5WU、CC BY-NC-SA 4.0、[個別ライセンス記録](https://astrobasics.de/galerie/kataloge/sonstige/)・[撮影者掲載ページ](https://deepskyhosting.com/IYtpzXc)（other pass4） | 1000px版は取得・目視できたが星雲が幅4–5%で一覧用には小さ過ぎる。2538×2005原寸版の取得失敗 | 待機。原寸の取得、同一画像・許諾確認、非商用・改変表示・同一ライセンスを満たす適切なトリミングを検討。初回全PN終了後のみ |
 | 8458 | Ou 1 | Sebastian Täubert、CC BY-NC-SA 4.0、[撮影者自身のポートフォリオ](https://astrobasics.de/galerie/portfolio/sonstige/) のOu1（LRGB/Hα/OIII、6h07m、4022×2746） | ページの解析結果では直接画像URLを取得できず、コンテナからのHTTPS接続もDNS失敗 | 待機。原画像の取得、対象の全体構図・解像度確認。広視野でNGC 1491も写るため必要に応じ許諾条件に従ってトリミングを検討。初回全PN終了後のみ |
 | 723 | H 3-75 | Peter Goodhew、[第三者個別CC BY-NC-SA 4.0記録](https://astrobasics.de/galerie/kataloge/sonstige/)、[撮影者ページ](https://www.imagingdeepspace.com/h-3-75)（other pass11） | 1000px表示版は取得・目視、星雲が幅約8%。[Telescopius原ページ](https://telescopius.com/pictures/view/73459/PK/193-9.1/planetary-nebula/by-petergoodhew)と[AstroBin大画像](https://www.astrobin.com/full/wl98fn/F/?mod=&real=)取得不能 | 条件付き待機。原画像と個別許諾の同一性を確認し、原寸の適切な構図・必要なトリミング・非商用と継承条件を満たす場合のみ採用 |
-| 663 | BV 5-3 | KPNO/NOIRLab/NSF/AURA/Adam Block、CC BY 4.0、[AstroPix個別権利・原画像](https://www.astropix.org/image/noirlab/noao-bv53block)、[1280px JPEG](https://www.astropix.org/archive/noirlab/noao-bv53block/noirlab_noao-bv53block_1280.jpg) | JPEGはWebで目視、星雲幅約6%。原NOIRLabページ・JPEGおよびローカル画像取得に失敗し、適切なトリミング版を作成できず | 待機・条件付き。原寸1303×959の取得、クレジット・CC BY 4.0・改変表示、適切なトリミング、既存画像との比較を満たす場合のみ採用。初回全PN終了後のみ |
 | 1051 | Hen 2-161 | Judy Schmidt、[Flickr個別画像](https://www.flickr.com/photos/geckzilla/10823235535/)の[CC BY 2.0](https://creativecommons.org/licenses/by/2.0/deed.en) を確認 | [直接JPEG](https://live.staticflickr.com/3756/10823235535_77a58a85a2.jpg) のWeb取得失敗 | 条件付き待機。単一波長HST F656Nの着色画像で四隅欠損が作者により明記されている。全PN初回検討終了後、原寸取得と形態・欠損・既存画像比較を行い、基準を満たす場合のみ採用。多波長カラーとは表示しない |
 
 | 653 | K 3-90 | Manchado, Guerrero, Stanghellini, Serra-Ricart (1996), IAC morphological catalog; [IAC原典の出典明記条件](https://research.iac.es/proyecto/nebu/cgi-bin/nebulo.pl)、[転載版の目視確認](https://www.pnebulae.net/Gallery/img/68962ff91fa74.jpg) | 公式検索フォームから個別原画像URLを取得できず、コンテナDNS失敗 | 条件付き待機。公式原画像の取得、緑色の殻・ノイズ・解像度・既存画像比較を確認。第三者転載版の無許諾直リンクはしない |
@@ -25,4 +23,10 @@
 
 | 991 | Hen 2-138 | Solomon Hendrix、CC BY 2.0、[Commons個別許諾](https://commons.wikimedia.org/wiki/File:Henize_2-138.png)（Flickr review済）、[原PNG](https://upload.wikimedia.org/wikipedia/commons/7/74/Henize_2-138.png)、[Flickr原画像](https://live.staticflickr.com/1902/30729859827_e4de7f7db9_o.png) | Webの原PNGと縮小版は白一色に表示、Flickr原本取得不能。実データが白画像かレンダリング障害かは未確定 | 待機。原寸564×373、画素・透明度・波長・同一性・構図を確認してから採用。全PN初回検討終了後のみ |
 
-過去台帳の初回遡及抽出はmanual small 1–3、priority 1–12、other 1、manual widefield、large 2–3の関連行を確認した範囲。large 4–5やさらに古い監査の完全な遡及照合は未完。すでに低解像度版を採用済みで原寸だけ取得不能だった候補はこの台帳には含めない。再取得試行0。
+| 473 | Hen 1-1 | Judy Schmidt、CC BY 2.0（other pass36 の個別許諾記録）、[Flickr](https://www.flickr.com/photos/geckzilla/11175112663/) | 今回Commons・Flickr直接画像の再取得失敗 | 待機。F656N着色、ノイズ・角欠損あり。原画像と許諾を再確認 |
+
+## 画質基準変更による採用済み（待機外）
+- HASH 588 K 1-16：1000px版を無加工採用（非商用、第三者個別許諾記録）。
+- HASH 663 BV 5-3：AstroPix 1280px版を無加工採用。
+
+過去台帳の初回遡及抽出はmanual small 1–3、priority 1–12、other 1、manual widefield、large 2–3の関連行を確認した範囲。large 4–5やさらに古い監査の完全な遡及照合は未完。すでに低解像度版を採用済みで原寸だけ取得不能だった候補はこの台帳には含めない。通常の全PN終了後再取得フェーズの試行0。画質理由の遡及採用はユーザー指示による例外。
