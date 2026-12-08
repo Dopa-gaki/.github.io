@@ -1,0 +1,34 @@
+# QueryOnly evidence batch Q — 2026-12-08 JST
+
+28 targets 24–22 arcsec, individually searched and catalogue cross-checks. {"queryOnly":18,"biblio":8,"visual_hold":1,"image_lead":1}. H 1-26 direct SSS color image viewed, rights/current comparison unverified; KFL 14 DENIS/blue survey figure indexed and parsed, PDF screenshot failed. No adoption/retry addition. All 28 legacy audit rows 台帳登録のみ, comparisons.csv overlap 0, numeric-key profile overlap 0; exhaustive classic/featured cross-match not repeated. App/index unchanged, public browser not tested. Previous counts inherited.
+
+- 2398 | PHR J1837-1249 | 24 | 019.9-02.8 | queryOnly | https://go-astronomy.com/planetary-nebulae.php — Exact and J-less name searches and catalogue find no match.
+- 2401 | PHR J1820-1002 | 24 | 020.4+02.2 | queryOnly | https://go-astronomy.com/planetary-nebulae.php — Find returned PHR J1820-1042/2510, not exact; J-less PNG query no match.
+- 2436 | PHR J1842-0637 | 24 | 026.0-01.0 | queryOnly | https://go-astronomy.com/planetary-nebulae.php — Exact and J-less PNG search and find no match.
+- 2764 | PHR J1257-6052 | 24 | 303.6+01.9 | queryOnly | https://go-astronomy.com/planetary-nebulae.php — Exact and J-less PNG search and find no match.
+- 2905 | PHR J1602-5714 | 24 | 326.5-03.4 | queryOnly | https://go-astronomy.com/planetary-nebulae.php — Find returned PHR J1602-4127, a different object; J-less PNG query no match.
+- 3250 | PHR J1731-2850 | 24 | 358.3+02.7 | biblio | https://go-astronomy.com/planetary-nebulae.php — Exact name line 3214, 24 arcsec; external Possible vs HASH T retained.
+- 5383 | FP J1804-2105 | 24 | 008.9+00.2 | queryOnly | https://go-astronomy.com/planetary-nebulae.php — Exact search repeated and catalogue find no match.
+- 5525 | MB 4006 | 24 | 316.5+00.5 | queryOnly | https://go-astronomy.com/planetary-nebulae.php — Exact and MIPSGAL/PNG search returned train, automotive and unrelated results; no PN match.
+- 33362 | PNG357.87-05.25 | 24 | 357.8-05.2 | queryOnly | — — Exact designation searches no match.
+- 2148 | K 6-41 | 23.5 | 002.4-05.0 | biblio | https://go-astronomy.com/planetary-nebulae.php — Exact name line 305, 23 arcsec.
+- 1146 | H 1-26 | 23.4 | 350.1-03.9 | visual_hold | https://www.pnebulae.net/galleryimmagine.php?id=1110 — Gallery parent https://www.pnebulae.net/scheda.php?id=638 gives exact PNG 350.1-03.9, size 23x18, Hen 2-253 and Sa 2-220; SIMBAD https://simbad.idia.ac.za/simbad/sim-id?Ident=%402333524&Name=PN+H++1-26&submit=submit confirms aliases and coordinates. Direct SSS JPEG https://www.pnebulae.net/Gallery/img/68962ffa0b749.jpg viewed, 658x657 image with bright cyan elliptical nebula, central star, field stars, coarse pixels. Gallery site copyright, individual reuse permission and comparison to current display unverified. HFG1 unrelated image search excluded.
+- 1264 | Bl D | 23.2 | 358.2-01.1 | biblio | https://simbad.idia.ac.za/simbad/sim-id?Ident=%402384863&Name=PN+Bl+D&submit=submit — Indexed exact name and PN type; other same-name unrelated results excluded.
+- 4104 | KFL 14 | 23.1 | 002.5-05.4 | image_lead | https://citeseerx.ist.psu.edu/document?doi=b1610beae73a48b8cebc0b3bb7bc6c858b68ce6d&repid=rep1&type=pdf#page=6 — Kimeswenger et al. 1998 A&A 332 300–306 Fig.5 DENIS J and digitised blue sky survey pair; article parsed, lines 375–382, nearly 20 arcsec, microscanning stripes on J image. PDF page 6 screenshot failed. ESO catalogue https://www.eso.org/sci/libraries/historicaldocuments/Strasbourg-ESO_catalogue/Strasbourg-ESO_Catalogue_of_Galactical_Planetary_Nebulae_Part_II.pdf#page=36 exact KFL14 and PNG. No individual pixels/license verified.
+- 2092 | JaSt 2-20 | 23 | 001.2-02.0 | queryOnly | https://www.iaa.es/sites/default/files/thesis/RUIZ%20FERNANDEZ.pdf#page=152 — Indexed exact name in thesis but coordinate association unclear; other snippet gives 001.2-03.9 and Miszalski paper gives 001.2-02.0 PHR 1756-2857. Exact alias/position not verified. JaSt20 not assumed same.
+- 2298 | PHR J1748-2009 | 23 | 007.9+03.8 | biblio | https://go-astronomy.com/planetary-nebulae.php — Exact name line 593, 23 arcsec, external Possible vs HASH T retained.
+- 23459 | Pa 55 | 23 | 086.4+04.0 | queryOnly | https://go-astronomy.com/planetary-nebulae.php — Name/PNG searches and find no exact match.
+- 1155 | SB 34 | 22.8 | 351.5-06.5 | biblio | https://www.academia.edu/13854559/The_H%CE%B1_surface_brightness_radius_relation_a_robust_statistical_distance_indicator_for_planetary_nebulae — Exact SB34 and PNG, 22.8x21 in indexed table. Expanded central star catalogue confirms name and PNG.
+- 1210 | SB 45 | 22.2 | 356.0-07.4 | biblio | https://congreso.redalyc.org/pdf/571/57137202.pdf#page=29 — Indexed exact SB45 and precise Galactic 356.00-07.45, compatible with HASH. VVV article also name indexed; no individual portrait.
+- 2937 | PHR J1555-5014 | 22.2 | 330.4+02.5 | queryOnly | https://go-astronomy.com/planetary-nebulae.php — Exact and J-less PNG searches/find no match.
+- 2106 | MPA J1743-2636 | 22 | 001.6+01.6 | queryOnly | https://go-astronomy.com/planetary-nebulae.php — Exact query/find no match; similar MPA J1747-2649 rejected.
+- 2121 | PHR J1726-2351 | 22 | 002.0+06.2 | queryOnly | https://go-astronomy.com/planetary-nebulae.php — Exact/J-less PNG search no match; PHR J1726-2326 and 2117 are different.
+- 2143 | PHR J1815-2957 | 22 | 002.3-06.2 | queryOnly | https://go-astronomy.com/planetary-nebulae.php — Exact and J-less PNG search and find no match.
+- 2196 | PHR J1805-2723 | 22 | 003.5-03.0 | biblio | https://www.academia.edu/28090960/Binary_planetary_nebulae_nuclei_towards_the_Galactic_bulge_II_A_penchant_for_bipolarity_and_low_ionisation_structures — Exact PHR 1805−2723, RA18:05:57.8 Dec−27:23:09, PNG003.6−03.0 vs HASH003.5−03.0; external L vs HASH T retained. No image verified.
+- 2200 | PHR J1743-2424 | 22 | 003.6+02.7 | queryOnly | https://go-astronomy.com/planetary-nebulae.php — Exact and J-less PNG search no match; PHR J1743-2431 different.
+- 2276 | PHR J1820-2510 | 22 | 007.1-05.0 | biblio | https://go-astronomy.com/planetary-nebulae.php — Exact name line 563, 22 arcsec.
+- 2344 | PHR J1801-1701 | 22 | 012.1+02.7 | queryOnly | https://go-astronomy.com/planetary-nebulae.php — Exact/J-less PNG search and find returned other PHR J1801 objects.
+- 2799 | PHR J1333-5744 | 22 | 308.5+04.6 | queryOnly | https://go-astronomy.com/planetary-nebulae.php — Exact and J-less PNG search and find no match.
+- 3047 | PHR J1750-4438 | 22 | 346.9-08.8 | queryOnly | https://go-astronomy.com/planetary-nebulae.php — Exact and J-less PNG search and find returned different PHR J1750 object.
+
+Resolved: 3250, 2148, 1146, 1264, 4104, 2298, 1155, 1210, 2196, 2276. Unresolved: 2398, 2401, 2436, 2764, 2905, 5383, 5525, 33362, 2092, 23459, 2937, 2106, 2121, 2143, 2200, 2344, 2799, 3047. Source matches are not full visual audits.
