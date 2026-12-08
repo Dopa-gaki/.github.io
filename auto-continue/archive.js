@@ -79,7 +79,7 @@ async function archiveOldChat(jobs){
   if(!tabs.length){
    if(h.archiveOpened){h.archiveState='failed';h.archiveResult='tab-missing';await save(jobs,false);return;}
    h.archiveOpened=true;h.archiveState='waiting';h.archiveNext=now+60000;await save(jobs,false);
-   if(!(await get()).paused)await chrome.tabs.create({url:u,active:false});
+   if(!(await get()).paused)await createJobTab(j,u,false,false);
   }else{h.archiveNext=now+60000;h.archiveState='waiting';await save(jobs,false);}
   return;
  }
