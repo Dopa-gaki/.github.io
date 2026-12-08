@@ -206,16 +206,24 @@ async function pageAction(message,expected,handoffNonce,allowPreparedDraft=false
  let replacedStale=false;
  const reboundDiagnostic=()=>marked?diagnostic('before-click',replacedStale?'stale-draft-replaced':rebound?'marker-rebound':'marker-match'):rebound?diagnostic('before-click','editor-rebound'):null;
  let ownDraft=false;
- // Overwrite only the new, owned, untouched home-tab composer, before a send.
- const canOverwrite=()=>{
-  if(!marked||!allowOverwrite||document.hasFocus()||location.origin!=='https://chatgpt.com'||location.pathname!=='/'||!editor.isConnected)return false;
-  const candidates=knownEditors();return candidates.length===1&&candidates[0]===editor;
+ // Use the same composer discovery as insertion and rebind. A previously viewed
+ // tab may replace a complete extension-marked draft, but not arbitrary user text.
+ function completeMarkedDraft(text){
+  return /^\[\[AC-HANDOFF-START:([a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12})\]\](?:(?!\[\[AC-HANDOFF-(?:START|END):)[\s\S])+\[\[AC-HANDOFF-END:\1\]\]$/i.test(compact(text));
+ }
+ const overwriteReason=()=>{
+  if(!marked||!allowOverwrite)return 'overwrite-not-authorized';
+  if(document.hasFocus()||location.origin!=='https://chatgpt.com'||location.pathname!=='/')return 'overwrite-active-or-page';
+  const candidates=composerCandidates();if(!editor.isConnected||candidates.length!==1||candidates[0]!==editor)return 'overwrite-editor-mismatch';
+  if(allowOverwrite==='marked-only'&&!completeMarkedDraft(value())&&!completeMarkedDraft(structuralText(editor)))return 'overwrite-unmarked-protected';
+  return null;
  };
+ const canOverwrite=()=>overwriteReason()===null;
  const changedDraft=()=>({status:'draft',beforeSend:true,inputDiagnostic:diagnostic('existing-draft','stale-draft-changed')});
  if(!empty()){
   if(handoffNonce&&(allowPreparedDraft||canOverwrite())&&matches()){ownDraft=true;}
   else{
-   if(!canOverwrite())return {status:'draft',beforeSend:true,inputDiagnostic:diagnostic('existing-draft',marked&&!matches()?compare().reason:'unowned-draft')};
+   if(!canOverwrite())return {status:'draft',beforeSend:true,inputDiagnostic:diagnostic('existing-draft',marked?overwriteReason()||compare().reason:'unowned-draft')};
    editor.focus();
    const beforeSelection=pageStatus();if(beforeSelection)return {...beforeSelection,beforeSend:true};
    if(!canOverwrite())return changedDraft();
@@ -367,7 +375,8 @@ async function tick(){if(running)return;running=true;try{
   j.enabled=false;j.status='送信処理中（中断時は手動確認）';recordTiming(j,'attempt');await save(s.jobs,false);const operationStarted=Date.now();
   const draftLease=j.transition==='new'?await leaseFor(j):null;
   const allowPreparedDraft=owned(j,tab,draftLease)&&draftLease.preClickDraft===true;
-  const allowOverwrite=j.transition==='new'&&owned(j,tab,draftLease)&&draftLease.markerVersion===1&&!draftLease.receipt&&!j.handoffSubmitted&&!j.handoffInteracted&&!viewedTabs.has(tab.id)&&!tab.active&&route(tab.url).kind==='home';
+  const overwriteAllowed=j.transition==='new'&&owned(j,tab,draftLease)&&draftLease.markerVersion===1&&!draftLease.receipt&&!j.handoffSubmitted&&!tab.active&&route(tab.url).kind==='home';
+  const allowOverwrite=overwriteAllowed?(j.handoffInteracted||viewedTabs.has(tab.id)?'marked-only':true):false;
   let result;try{result=(await chrome.scripting.executeScript({target:{tabId:tab.id},func:pageAction,args:[j.transition==='new'?j.handoff:j.message,j.transition==='new'?'https://chatgpt.com/':j.url,j.transition==='new'?j.handoffNonce:null,allowPreparedDraft,false,draftLease?.markerVersion===1?1:0,allowOverwrite,loadingProbe]}))[0]?.result}catch(e){recordTiming(j,'script-error',Date.now(),Date.now()-operationStarted);j.status='操作失敗：'+String(e.message||e)+'（手動確認が必要）';await save(s.jobs,false);continue;}
   const st=result?.status;recordTiming(j,st,Date.now(),Date.now()-operationStarted,result?.inputDiagnostic);
   if(j.transition==='new'&&result?.beforeSend===true&&result.draftAttempted===true&&owned(j,tab,draftLease)){
