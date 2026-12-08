@@ -1,0 +1,21 @@
+# Other PN pass 59 — 2026-12-08 JST
+
+15 exact-name searches, HASH T/L, 2.5–2.2 arcsec. Current main HANDOFF, pass58, app/index and both HASH chunks fetched. Row-ID scan of other passes 1–58, priority 1–12, manual small 1–3 and recommended pass1 found no collisions; legacy CSV not reconciled. Counts: {"biblio":10,"lead":4,"queryOnly":1}. No target image directly visually inspected, no adoption, no verified-license acquisition failure. PDF search indices only, no PDF opened. App/index unchanged.
+
+- 776 | SaSt 2-3 | 2.5 | biblio | https://simbad.idia.ac.za/simbad/sim-id?Ident=%401010237&Name=PN+SaSt++2-3&submit=submit — PNG 232.0+05.7 and Subaru/HDS spectroscopy paper; no independently verified portrait.
+- 860 | My 47 | 2.5 | biblio | https://www.cloudynights.com/forums/topic/910066-a-dream-session-in-carina/ — He 2-26, PNG 278.6-06.7, observation report, no verified standalone image.
+- 913 | Hen 2-68 | 2.5 | lead | https://simbad.idia.ac.za/simbad/sim-id?Ident=%403238910&Name=WRAY+16-94&submit=submit — Exact identification; APEX study figure indexed at https://www.aanda.org/articles/aa/pdf/2018/10/aa31912-17.pdf#page=17 ; PDF not opened, optical portrait and reuse unverified.
+- 1002 | Pe 2-8 | 2.5 | biblio | https://simbad.idia.ac.za/simbad/sim-id?Ident=%403425550&Name=PN+Pe++2-8&submit=submit — Exact catalogue and ISO spectrum index, no portrait verified.
+- 2158 | PHR J1743-2538 | 2.5 | biblio | https://academic.oup.com/view-large/284225644 — Exact name in K2 non-variable table; no independent portrait.
+- 10076 | 2MASS J19453289+2328105 | 2.5 | biblio | https://academic.oup.com/mnras/article/527/1/1481/7281020 — Exact designation, PNG and 2.5 arcsec in HASH spectroscopic study.
+- 23371 | Kn 88 | 2.5 | queryOnly | — — Exact name and PNG searches submitted; no attributable result reviewed.
+- 1076 | Pe 1-7 | 2.4 | biblio | https://simbad.idia.ac.za/simbad/sim-id?Ident=%403505474&Name=PN+Pe++1-7&submit=submit — Exact catalogue; no independently verified portrait.
+- 1269 | Bl B | 2.4 | biblio | https://academic.oup.com/view-large/565029389 — Exact name and PNG in dust catalogue; no independent portrait.
+- 14 | PC 12 | 2.3 | biblio | https://simbad.idia.ac.za/simbad/sim-id?Ident=%402530072&Name=PN+PC+++12&submit=submit — Exact catalogue.
+- 145 | H 1-53 | 2.3 | lead | https://planetarynebulae.net/documentation/Zhang_2012_ApJ_745_59.pdf#page=6 — Spitzer GLIMPSE composite-colour panel indexed in Zhang et al. 2012 doi:10.1088/0004-637X/745/1/59; PDF not opened, individual image and reuse unverified.
+- 945 | Hen 2-97 | 2.3 | biblio | https://www.researchgate.net/publication/341565459_Catalogue_of_central_stars_of_planetary_nebulae_Expanded_edition — Exact name and PNG in central-star catalogue, spectroscopy also listed by NOVA. No verified portrait.
+- 1202 | H 1-32 | 2.3 | lead | https://planetarynebulae.net/documentation/Zhang_2012_ApJ_745_59.pdf#page=6 — Spitzer GLIMPSE composite-colour panel indexed; PDF not opened, individual image and reuse unverified.
+- 1272 | Th 3-19 | 2.3 | biblio | https://simbad.idia.ac.za/simbad/sim-id?Ident=%402410082&Name=PN+Th++3-19&submit=submit — Exact catalogue.
+- 624 | BoBn 1 | 2.2 | lead | https://www.researchgate.net/figure/The-optical-image-of-BoBn-1-taken-by-the-Subaru-HDS-silt-viewer-camera-The-seeing-was_fig1_45936513 — Otsuka et al. 2010 Fig.1 Subaru HDS slit-viewer unfiltered optical image source and caption confirmed; direct figure retrieval failed (PPM URL). Page states potential copyright, no reuse permission verified. Wright et al. 2005 narrowband image lead doi:10.1051/0004-6361:20052666. Image-search result Jacoby 1 is wrong target, not used. No actual BoBn1 image viewed.
+
+Provisional ledger: 2894+15=2909 small search subjects; unsubmitted queue 91−15=76; queryOnly 1026+1=1027; representative registrations 168 (large 30, small 138); retry queue 17 unchanged. The arithmetic difference from total 3053−2909=144 is 68 relative to provisional queue, inherited from prior counts and not reconciled this turn; do not treat 76 as exact whole-catalogue remainder. Next: remaining non-priority HASH T/L 2.9 arcsec and below, including skipped larger targets after deduplication. No public browser regression.
