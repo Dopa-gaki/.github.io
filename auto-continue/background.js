@@ -478,6 +478,11 @@ chrome.runtime.onMessage.addListener((m,sender,respond)=>{
    j.enabled=true;j.next=Date.now()+effectiveInterval(j)*60000;j.status=(await get()).paused?'新規URL登録済み：全体停止・制限解除待ち':'新規URL登録済み：通常運転再開';
    await chrome.storage.local.set({jobs:s.jobs});await dropLease(j);await ensureAlarm();return {ok:true};
   }
+  else if(m.action==='archive-retry'){
+   const u=chatURL(m.url);if(!archiveEligible(j,u,s.jobs))throw Error('整理対象の旧チャットではありません');
+   const h=j.chatHistory.find(x=>x.url===u);if(!archiveRetryable(h))throw Error('操作済みまたは結果不明のため自動再試行できません');
+   resetArchiveAttempt(h);kick=true;
+  }
   else if(m.action==='archive-confirmed'){
    const u=chatURL(m.url);if(m.reviewed!==true||!archiveEligible(j,u,s.jobs))throw Error('整理対象の旧チャットではありません');
    j.chatHistory.find(x=>x.url===u).archivedAt=Date.now();
