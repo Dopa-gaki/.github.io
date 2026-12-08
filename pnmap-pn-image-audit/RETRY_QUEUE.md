@@ -2,7 +2,7 @@
 
 2026-12-08 作成。ユーザーの指示：通常は全PNの初回検討終了後のみ再取得を実施する。初回検討中は台帳への記録のみ。2026-12-08の明示指示による一回限りの先行再取得は実施済み。次回は通常の初回探索へ戻る。ライセンス不明、既知の画質不適合、単なる未発見は対象外。個別画像の対象・撮影者・許諾範囲・画像品質を再取得時にも再確認する。
 
-## 待機中（20候補、うち条件付き候補を含む）
+## 待機中（19候補、うち条件付き候補を含む）
 
 | HASH ID | 天体 | 候補・根拠 | 取得失敗理由 | 状態・条件 |
 |---|---|---|---|---|
@@ -28,7 +28,6 @@
 
 | 883 | Hen 2-41 | Solomon Hendrix、[撮影者のFlickr個別作品 Hen 2-41 Widefield](https://www.flickr.com/photos/theantarcticsun/20168013200/in/album-72157656579750762/) のライセンスリンクで [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) 確認。[Astrobasics個別記録](https://astrobasics.de/galerie/kataloge/sonstige/) でも同じ作品とPNG 286.0-06.5を確認 | [直接JPEG](https://live.staticflickr.com/477/20168013200_cfda5cb00e.jpg) と _b/_z 版はWeb取得失敗、コンテナDNS失敗 | 待機。全PN初回検討終了後に原寸・星雲形態・構図・波長・非空白・既存サーベイ比較を確認。現時点で画像設定は変更しない |
 
-| 180 | H 2-18 | Gesicki et al. (2024), A&A 689 A17, [論文 Fig. 1](https://research-management.mq.edu.au/ws/portalfiles/portal/417037771/414748396.pdf#page=2)、本文と[大学リポジトリ](https://bazawiedzy.uwm.edu.pl/info/article/UWMdcf30663dd394a1298af093b34e67ff5/)にCC BY 4.0明記 | PDF第2ページでHST Hα単波長着色画像を目視確認。出版社HTML・PDF取得失敗、コンテナから大学PDFへの接続はDNS失敗、独立画像抽出未達 | 待機。全PN初回検討終了後、図1の画像部の抽出・加工明記、第三者権利の除外条項確認、単波長着色明記、解像度と既存画像比較を行う。 |
 
 | 1239 | H 1-43 | Wen et al. (2026), A&A 707 A331, [DOI](https://doi.org/10.1051/0004-6361/202556930), [著者論文掲載ページ](https://www.researchgate.net/publication/400909106_A_study_of_four_multipolar_planetary_nebulae_in_the_Galactic_bulge) に論文CC BY 4.0と著者によるHST WFPC2 F656N処理画像（Fig. 1）の記載あり | 出版社HTML・PDF・DOIアクセス失敗、独立パネル取得・直接目視未達 | 条件付き待機。全PN初回検討終了後、Fig. 1の対象パネルの第三者権利除外有無、実画像・形態・解像度・旧画像比較を確認し、切り出しを明記する。単波長グレースケールでありカラー画像ではない。 |
 
@@ -46,3 +45,7 @@
 ## 先行再取得（2026-12-08、例外終了）
 - HASH 781 M 1-14：Commons原PNG取得・目視成功、CC BY 2.0、アプリ登録済み。待機から除外。
 - その他20件は待機継続。個別結果は `20261208-retry-exception1.md`。次回は未処理初回探索に戻る。
+
+## 追加再取得（2026-12-08、例外終了）
+- HASH180 H 2-18：arXiv version指定HTMLの独立JPEG、CC BY 4.0、無加工図版を登録済み。待機から除外。
+- H 3-75、IPHASX J221118.0+552841は保留継続。詳細 `20261208-retry-exception2.md`。次回は通常初回探索に戻る。
