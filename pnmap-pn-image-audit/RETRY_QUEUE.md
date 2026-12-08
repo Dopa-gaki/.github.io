@@ -2,7 +2,7 @@
 
 2026-12-08 作成。ユーザーの指示：全PNの初回検討終了後のみ再取得を実施する。初回検討中は台帳への記録のみ。ライセンス不明、既知の画質不適合、単なる未発見は対象外。個別画像の対象・撮影者・許諾範囲・画像品質を再取得時にも再確認する。
 
-## 待機中（14候補、うち条件付き候補を含む）
+## 待機中（15候補、うち条件付き候補を含む）
 
 | HASH ID | 天体 | 候補・根拠 | 取得失敗理由 | 状態・条件 |
 |---|---|---|---|---|
@@ -24,6 +24,8 @@
 | 991 | Hen 2-138 | Solomon Hendrix、CC BY 2.0、[Commons個別許諾](https://commons.wikimedia.org/wiki/File:Henize_2-138.png)（Flickr review済）、[原PNG](https://upload.wikimedia.org/wikipedia/commons/7/74/Henize_2-138.png)、[Flickr原画像](https://live.staticflickr.com/1902/30729859827_e4de7f7db9_o.png) | Webの原PNGと縮小版は白一色に表示、Flickr原本取得不能。実データが白画像かレンダリング障害かは未確定 | 待機。原寸564×373、画素・透明度・波長・同一性・構図を確認してから採用。全PN初回検討終了後のみ |
 
 | 473 | Hen 1-1 | Judy Schmidt、CC BY 2.0（other pass36 の個別許諾記録）、[Flickr](https://www.flickr.com/photos/geckzilla/11175112663/) | 今回Commons・Flickr直接画像の再取得失敗 | 待機。F656N着色、ノイズ・角欠損あり。原画像と許諾を再確認 |
+
+| 569 | Abell 71 | Nico Carver, [Sh2-115 and Abell 71 原撮影者ページ](https://www.nebulaphotos.com/sharpless/sh2-115/) に個別CC BY-SA 4.0・SHO 6.2 h・3073×3840明記、[同一作品AstroBin](https://app.astrobin.com/i/6o59uv) | 原寸リンク https://www.nebulaphotos.com/img/sh2-155.jpg がWeb取得不能（ファイル名にも疑問あり）、AstroBin本文のみ取得 | 条件付き待機。正しい原画像と対象の座標・写野内位置・形態を確認。広域モザイクのため必要なら明示的なトリミング・同一ライセンス継承。全PN初回検討終了後のみ再取得 |
 
 ## 画質基準変更による採用済み（待機外）
 - HASH 588 K 1-16：1000px版を無加工採用（非商用、第三者個別許諾記録）。
