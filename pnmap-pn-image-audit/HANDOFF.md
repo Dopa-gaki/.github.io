@@ -215,8 +215,10 @@
 
 - QueryOnly batch B：長径70〜66秒角の未試行22天体を個別名称・別名検索し、18件出典確認、4件未解決（3058,2687,2990,23352）。旧audit.csvの実画像目視済み行・現行pnOverviewProfilesとの重複0。ESO 40-11はSteve Crouchの撮影記録を確認したが作者は利用許諾を必須としており、StDr 46はIPHAS Hα・Zlatko Orbanicのギャラリー記録を確認したが個別許諾未確認。IPHASX 2天体の深撮像文献・合成像候補も確認したが独立画素・権利未確認。直接画像目視0、新規代表0、再取得追加0。小型3053＝非queryOnly2001＋queryOnly992＋release/manual-only57＋featured-only3。未解決992の内訳は未試行983、試行済み未解決9。代表169、再取得18不変。アプリ・index変更なし、公開ブラウザ試験なし。詳細20261208-other-pn-queryonly-b.md（72c2cd20586e9b3e332dae5f7b8de2a676e3d86d）、統合キュー20261208-reconciled-queue-queryonly-b.json（d51082b2e6b629c800f4b7b3ef3c4790d03ea76c）。両方main再取得一致。
 
+- QueryOnly batch B統合：本回は70–66秒角20天体を検索し、19件の個別出典を確認、Kn 69のみ未解決。IPHASX J194533.6+210808の分光記録PDF第1頁で淡緑色のIPHAS/SDSS合成像を目視（継ぎ目・十字注記、個別許諾未確認）。Kn 8の会議ポスターは対象が表にあるが画像パネルなし。ESO 40-11とVBRC 6（Wray 17-68）はSteve Crouch撮影例あり、利用許可必須。新規代表0、再取得0。別の並行batch Bのキューを発見したため、HASH IDで統合し二重計上回避。本回19件中3件が並行キューに対し追加解決。統合結果：小型3053のうち非queryOnly2004、queryOnly989、既存release/manual/featured除外60。代表169、再取得18不変。詳細20261208-queryonly-batch-b.md（2266220b8e048f59181f4bdff3619af071dc0e96）、統合キュー20261208-reconciled-queue-queryonly-b-merged.json（5ec5115de241d257e0486750337d3b2a8f5debbc）。再取得一致。アプリ・index変更なし。完全精査・公開ブラウザ未検証。
+
 ## 次回着手
-- 統合キュー `20261208-reconciled-queue-queryonly-b.json` を使用する。queryOnly992件（未試行983、試行済み未解決9）。未試行を長径降順に先行する（次：VBRC 4、PHR J0753-2803、PHR J1447-5838、MPA J1719-3043、Kn 10）。残りを一巡後にattemptedUnresolvedを再確認する。長径未知676・Possible875は別枠。
+- 統合キュー `20261208-reconciled-queue-queryonly-b-merged.json` を使用する。queryOnly989件のうちattemptedUnresolvedは後回しにし、未試行のIDを長径降順に先行する（次：VBRC 4、PHR J0753-2803、PHR J1447-5838、MPA J1719-3043、Kn 10）。長径未知676・Possible875は別枠。
 - 画質理由の遡及候補の既知手動パス台帳キーワード抽出は一巡したため、未処理の初回検索を継続する（pass65およびqueryOnly batch BまでのIDを除外）。新たに適格な遡及候補が判明した場合のみ別集計で検証する。既採用9件は再評価しない。
 - おすすめ23天体は完了扱い。再点検を通常の作業に含めない。
 - 最新アプリの pnOverviewProfiles と classic/featured 画像設定、および既存パス台帳を照合して7優先カタログに属する未処理PNをHASH IDで重複排除し、長径順に抽出。暫定優先対象の初回検索は終了したため、その他の未検討PNへ進む（UIクロスマッチの差は別途区別する）。
