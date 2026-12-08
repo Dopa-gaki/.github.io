@@ -206,35 +206,25 @@ async function pageAction(message,expected,handoffNonce,allowPreparedDraft=false
  let replacedStale=false;
  const reboundDiagnostic=()=>marked?diagnostic('before-click',replacedStale?'stale-draft-replaced':rebound?'marker-rebound':'marker-match'):rebound?diagnostic('before-click','editor-rebound'):null;
  let ownDraft=false;
- // Use the same composer discovery as insertion and rebind. A previously viewed
- // tab may replace an extension-marked draft, even if its end was not restored.
- // The newly inserted draft still requires matching start AND end markers before send.
- function markedDraft(text){
-  return /^\[\[AC-HANDOFF-START:[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}\]\]/i.test(compact(text));
- }
+ // A leased, inactive new handoff tab may replace any restored draft.
  const overwriteReason=()=>{
   if(!marked||!allowOverwrite)return 'overwrite-not-authorized';
   if(document.hasFocus()||location.origin!=='https://chatgpt.com'||location.pathname!=='/')return 'overwrite-active-or-page';
   const candidates=composerCandidates();if(!editor.isConnected||candidates.length!==1||candidates[0]!==editor)return 'overwrite-editor-mismatch';
-  if(allowOverwrite==='marked-only'&&!markedDraft(value())&&!markedDraft(structuralText(editor)))return 'overwrite-unmarked-protected';
   return null;
  };
  const canOverwrite=()=>overwriteReason()===null;
- const changedDraft=()=>({status:'draft',beforeSend:true,inputDiagnostic:diagnostic('existing-draft','stale-draft-changed')});
+ const changedDraft=()=>({status:'draft',beforeSend:true,inputDiagnostic:diagnostic('existing-draft',overwriteReason()||'stale-draft-changed')});
  if(!empty()){
-  if(handoffNonce&&(allowPreparedDraft||canOverwrite())&&matches()){ownDraft=true;}
-  else{
-   if(!canOverwrite())return {status:'draft',beforeSend:true,inputDiagnostic:diagnostic('existing-draft',marked?overwriteReason()||compare().reason:'unowned-draft')};
-   const previous=compact(value());
+  if(canOverwrite()){
    editor.focus();
    const beforeSelection=pageStatus();if(beforeSelection)return {...beforeSelection,beforeSend:true};
-   // Focusing can replace the composer. Reacquire only the same draft in a unique editor.
    const freshCandidates=composerCandidates();
    if(freshCandidates.length!==1)return changedDraft();
    editor=freshCandidates[0];
-   if(compact(value())!==previous||!canOverwrite())return changedDraft();
+   if(!canOverwrite())return changedDraft();
    if(document.activeElement!==editor&&!editor.contains(document.activeElement))editor.focus();
-   if(compact(value())!==previous||!canOverwrite())return changedDraft();
+   if(!canOverwrite())return changedDraft();
    if(editor.tagName==='TEXTAREA'){
     editor.setSelectionRange(0,editor.value.length);
     if(editor.selectionStart!==0||editor.selectionEnd!==editor.value.length)return changedDraft();
@@ -245,9 +235,10 @@ async function pageAction(message,expected,handoffNonce,allowPreparedDraft=false
     if(selection.rangeCount!==1||selection.getRangeAt(0).compareBoundaryPoints(0,range)!==0||selection.getRangeAt(0).compareBoundaryPoints(2,range)!==0)return changedDraft();
    }
    const alert=pageStatus();if(alert)return {...alert,beforeSend:true};
-   if(compact(value())!==previous||!canOverwrite())return changedDraft();
+   if(!canOverwrite())return changedDraft();
    document.execCommand('insertText',false,payload);ownDraft=true;replacedStale=true;
-  }
+  }else if(handoffNonce&&allowPreparedDraft&&matches()){ownDraft=true;}
+  else return {status:'draft',beforeSend:true,inputDiagnostic:diagnostic('existing-draft',marked?overwriteReason()||compare().reason:'unowned-draft')};
  }else{
   editor.focus();document.execCommand('insertText',false,payload);ownDraft=!!handoffNonce;
  }
@@ -384,7 +375,7 @@ async function tick(){if(running)return;running=true;try{
   const draftLease=j.transition==='new'?await leaseFor(j):null;
   const allowPreparedDraft=owned(j,tab,draftLease)&&draftLease.preClickDraft===true;
   const overwriteAllowed=j.transition==='new'&&owned(j,tab,draftLease)&&draftLease.markerVersion===1&&!draftLease.receipt&&!j.handoffSubmitted&&!tab.active&&route(tab.url).kind==='home';
-  const allowOverwrite=overwriteAllowed?(j.handoffInteracted||viewedTabs.has(tab.id)?'marked-only':true):false;
+  const allowOverwrite=overwriteAllowed;
   let result;try{result=(await chrome.scripting.executeScript({target:{tabId:tab.id},func:pageAction,args:[j.transition==='new'?j.handoff:j.message,j.transition==='new'?'https://chatgpt.com/':j.url,j.transition==='new'?j.handoffNonce:null,allowPreparedDraft,false,draftLease?.markerVersion===1?1:0,allowOverwrite,loadingProbe]}))[0]?.result}catch(e){recordTiming(j,'script-error',Date.now(),Date.now()-operationStarted);j.status='操作失敗：'+String(e.message||e)+'（手動確認が必要）';await save(s.jobs,false);continue;}
   const st=result?.status;recordTiming(j,st,Date.now(),Date.now()-operationStarted,result?.inputDiagnostic);
   if(j.transition==='new'&&result?.beforeSend===true&&result.draftAttempted===true&&owned(j,tab,draftLease)){
