@@ -1,0 +1,61 @@
+# Other PN pass 45 — 2026-12-08 JST
+
+56 individual exact-name web searches for remaining 6 arcsec HASH T/L targets, five batches. Current main app/index/catalogue/HANDOFF fetched. Prior other passes 1–44, priority 1–12, small 1–3 and recommended pass1 row-ID checks returned no matches. Counts {"rejected":2,"biblio":46,"lead":2,"queryOnly":6}. Two direct images visually checked and rejected; no qualifying replacement, no verified-license acquisition failure. App/index unchanged to preserve existing functionality. Public browser, full JS regression, AstroBin UI not tested. Search-index PDF reference only, not opened. Query-only not completed review. Next: extract unsearched targets below 6 arcsec, excluding all prior IDs.
+
+## Per-target results
+- 31775 | Kan 4 | 6 | rejected | https://skyhuntblog.wordpress.com/wp-content/uploads/2017/08/khadija-pne.png?h=474&w=640 — Direct montage inspected: Kan 4 panel grayscale, blurred and not standalone; individual reuse unverified.
+- 31793 | Pre 17 | 6 | biblio | https://planetarynebulae.net/EN/page_np.php?id=191 — PNG and 6 arcsec match; SHS Halpha and survey records.
+- 31796 | Pre 20 | 6 | lead | https://planetarynebulae.net/FR/page_np.php?id=194 — HASH 31796 and PNG match; Halpha/OIII DGP and SHO APO_Team copyright, no reuse license.
+- 31797 | Pre 21 | 6 | biblio | https://skyhuntblog.wordpress.com/planetary-nebulae/my-planetary-nebula-candidates/ — Discoverer labels Pre 21 and 24 active galaxies; classification conflict, no HASH change.
+- 31798 | Pre 22 | 6 | biblio | https://planetarynebulae.net/EN/page_np.php?id=196 — Exact-name catalogue or observation result; no standalone licensed portrait verified
+- 31814 | CTIO J173348.40-264623.4 | 6 | biblio | https://go-astronomy.com/planetary-nebulae.php — Exact-name catalogue or observation result; no standalone licensed portrait verified
+- 31819 | CTIOJ175234.11-302619.6 | 6 | queryOnly | — — No attributable result reviewed
+- 31971 | Dr 6 | 6 | biblio | https://planetarynebulae.net/FR/page_np.php?id=442 — Drechsler object; unrelated Spitzer star formation region DR 6 excluded.
+- 32010 | PaMo 1 | 6 | lead | https://www.chart32.de/index.php/component/k2/item/337 — Chart32 original page confirms coordinates, 7.6x3x6 arcsec and Ha/OIII/RGB; PNnet credits ©Chart32, individual permission unverified. Image search produced unrelated PuWe 1, excluded.
+- 32022 | Pre 48 | 6 | biblio | https://skyhuntblog.wordpress.com/2018/08/ — Discoverer survey montage described; individual reuse unverified.
+- 32042 | PreMo 2 | 6 | queryOnly | — — No attributable result reviewed
+- 32043 | PrePa 1 | 6 | biblio | https://planetarynebulae.net/FR/page_np.php?id=229 — Exact-name catalogue or observation result; no standalone licensed portrait verified
+- 32069 | SuFe 1 | 6 | biblio | https://sunguoyou.lamost.org/pn.html — Discoverer confirms PNG and 0.1 arcmin size.
+- 32070 | Tan 5 | 6 | queryOnly | — — No attributable result reviewed
+- 32174 | Pre 35 | 6 | biblio | https://planetarynebulae.net/EN/page_np.php?id=209 — Exact-name catalogue or observation result; no standalone licensed portrait verified
+- 32192 | Tan 1 | 6 | biblio | https://planetarynebulae.net/tableau_spectres/Tan_1_fiche.pdf#page=4 — Indexed spectrum record; PDF not opened.
+- 32193 | Tan 2 | 6 | biblio | https://planetarynebulae.net/EN/page_np_resultat.php?id=326 — Exact-name catalogue or observation result; no standalone licensed portrait verified
+- 32309 | PreRa 1 | 6 | biblio | https://planetarynebulae.net/EN/page_np.php?id=547 — Exact-name catalogue or observation result; no standalone licensed portrait verified
+- 32317 | St 28 | 6 | biblio | https://planetarynebulae.net/EN/page_np.php?id=492 — Exact-name catalogue or observation result; no standalone licensed portrait verified
+- 32340 | St 52 | 6 | biblio | https://planetarynebulae.net/EN/page_np.php?id=688 — Exact-name catalogue or observation result; no standalone licensed portrait verified
+- 32352 | St 64 | 6 | biblio | https://planetarynebulae.net/EN/page_np.php?id=700 — Exact-name catalogue or observation result; no standalone licensed portrait verified
+- 32354 | St 66 | 6 | biblio | https://planetarynebulae.net/EN/page_np.php?id=702 — Exact-name catalogue or observation result; no standalone licensed portrait verified
+- 32359 | StDr 6 | 6 | biblio | https://www.astronomyedinburgh.org/constellations/cygnus/ — Exact name in astronomical society catalogue; no verified portrait.
+- 32494 | Pa 168 | 6 | biblio | https://planetarynebulae.net/EN/page_np_resultat.php?id=791 — Exact-name catalogue or observation result; no standalone licensed portrait verified
+- 32495 | Pa 169 | 6 | biblio | https://planetarynebulae.net/EN/page_np.php?id=772 — Exact-name catalogue or observation result; no standalone licensed portrait verified
+- 32496 | Pa 170 | 6 | biblio | https://planetarynebulae.net/EN/page_np.php?id=773 — Exact-name catalogue or observation result; no standalone licensed portrait verified
+- 32499 | Pa 173 | 6 | biblio | https://planetarynebulae.net/EN/page_np.php?id=776 — Exact-name catalogue or observation result; no standalone licensed portrait verified
+- 32506 | PrePa 3 | 6 | biblio | https://planetarynebulae.net/EN/page_np.php?id=783 — Exact-name catalogue or observation result; no standalone licensed portrait verified
+- 32509 | Pa 183 | 6 | biblio | https://planetarynebulae.net/EN/page_np.php?id=787 — Exact-name catalogue or observation result; no standalone licensed portrait verified
+- 32526 | Pa 201 | 6 | biblio | https://planetarynebulae.net/FR/page_np.php?id=804 — Exact-name catalogue or observation result; no standalone licensed portrait verified
+- 32531 | Pre 67 | 6 | biblio | https://planetarynebulae.net/FR/page_np.php?id=742 — Exact-name catalogue or observation result; no standalone licensed portrait verified
+- 32542 | StDr 23 | 6 | biblio | https://planetarynebulae.net/EN/page_np.php?id=753 — Exact-name catalogue or observation result; no standalone licensed portrait verified
+- 32610 | Mul 14 | 6 | biblio | https://planetarynebulae.net/EN/page_np.php?id=876 — Exact-name catalogue or observation result; no standalone licensed portrait verified
+- 32611 | Mul 13 | 6 | biblio | https://planetarynebulae.net/EN/page_np.php?id=875 — Exact-name catalogue or observation result; no standalone licensed portrait verified
+- 32817 | Mul 15 | 6 | biblio | https://planetarynebulae.net/EN/page_np.php?id=877 — Exact-name catalogue or observation result; no standalone licensed portrait verified
+- 32821 | MulPre 1 | 6 | biblio | https://planetarynebulae.net/EN/tableau_spectres.php?class=5 — Exact-name catalogue or observation result; no standalone licensed portrait verified
+- 32822 | MulPre 2 | 6 | biblio | https://planetarynebulae.net/FR/page_np.php?id=884 — Exact-name catalogue or observation result; no standalone licensed portrait verified
+- 32824 | MulPre 4 | 6 | biblio | https://planetarynebulae.net/EN/page_np.php?id=878 — Exact-name catalogue or observation result; no standalone licensed portrait verified
+- 32825 | MulPreLDu 1 | 6 | biblio | https://planetarynebulae.net/EN/page_np.php?id=619 — Alias Mul-LDu-IR 3, matching PNG, PNnet HASH field 0; no classification change.
+- 32830 | Ra 73 | 6 | biblio | https://planetarynebulae.net/EN/page_np.php?id=890 — Exact-name catalogue or observation result; no standalone licensed portrait verified
+- 32839 | RaEMol 1 | 6 | biblio | https://planetarynebulae.net/EN/page_np.php?id=899 — Exact-name catalogue or observation result; no standalone licensed portrait verified
+- 32856 | StDr 71 | 6 | biblio | https://planetarynebulae.net/EN/page_np.php?id=917 — Exact-name catalogue or observation result; no standalone licensed portrait verified
+- 32900 | RP 4791 | 6 | queryOnly | — — No attributable result reviewed
+- 32906 | RP 4758 | 6 | queryOnly | — — No attributable result reviewed
+- 33416 | Mul 17 | 6 | biblio | https://planetarynebulae.net/EN/page_np.php?id=976 — Exact-name catalogue or observation result; no standalone licensed portrait verified
+- 33503 | MPA J1852-1128 | 6 | queryOnly | — — No attributable result reviewed
+- 33600 | Cop 5 | 6 | biblio | https://planetarynebulae.net/FR/page_np.php?id=1119 — Exact-name catalogue or observation result; no standalone licensed portrait verified
+- 33643 | StDr 170 | 6 | biblio | https://planetarynebulae.net/EN/page_np.php?id=1133 — Exact-name catalogue or observation result; no standalone licensed portrait verified
+- 33682 | Br 8 | 6 | biblio | https://planetarynebulae.net/EN/page_np.php?id=1170 — Exact-name catalogue or observation result; no standalone licensed portrait verified
+- 33762 | BrRe 2 | 6 | rejected | https://www.pixlimit.com/BrRe2.html — Author page exact PNG/coordinates, Lirg. Direct JPEG https://www.pixlimit.com/images/pn/brre2/BrRe2_inset_web_1200x900.jpg inspected, extremely small diffuse target in wide star field and inset, watermark; original page All Rights Reserved.
+- 33768 | Su 11 | 6 | biblio | https://planetarynebulae.net/EN/page_np.php?id=1201 — Exact-name catalogue or observation result; no standalone licensed portrait verified
+- 33769 | Su 12 | 6 | biblio | https://planetarynebulae.net/FR/page_np.php?id=1202 — Exact-name catalogue or observation result; no standalone licensed portrait verified
+- 33779 | Bic 6 | 6 | biblio | https://planetarynebulae.net/EN/page_np.php?id=1207 — Exact-name catalogue or observation result; no standalone licensed portrait verified
+- 33860 | DeGaPe 83 | 6 | biblio | https://planetarynebulae.net/EN/page_np.php?id=1220 — Exact-name catalogue or observation result; no standalone licensed portrait verified
+- 33873 | Bic 7 | 6 | biblio | https://planetarynebulae.net/EN/page_np.php?id=1231 — Exact-name catalogue or observation result; no standalone licensed portrait verified
+- 33912 | Sha 3 | 6 | biblio | https://planetarynebulae.net/EN/page_np.php?id=1258 — Exact-name catalogue or observation result; no standalone licensed portrait verified
