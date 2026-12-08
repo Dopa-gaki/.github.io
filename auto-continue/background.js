@@ -64,8 +64,7 @@ function transitionDecision(j,tab,jobs,now,lease){
  if(current.kind!=='chat')return {kind:'manual',reason:'対象外URL：登録不可'};
  // Require the receipt from this exact new-tab operation, not old-version state.
  if(validReceipt&&(!receipt.url||receipt.url===current.url)){
-  if(receipt.reset===true)return {kind:'adopt',url:current.url};
-  if(receipt.clicked===true)return {kind:'verify',url:current.url};
+  if(receipt.clicked===true||receipt.reset===true)return {kind:'adopt',url:current.url};
  }
  if(j.transition==='await-url'&&j.handoffSubmitted===true)return {kind:'manual',reason:'送信記録とURLの厳密な照合ができません',candidate:current.url};
  return {kind:'manual',reason:'送信記録と新規URLを関連付けられないため停止'};
@@ -115,6 +114,8 @@ async function pageAction(message,expected,handoffNonce,allowPreparedDraft=false
  return null;
  };
  const initial=pageStatus();if(initial)return {...initial,beforeSend:!verifyOnly};
+ // For URL registration, check warnings only; never inspect the composer.
+ if(verifyOnly)return {status:'verify-ready'};
  if(loadingProbe&&document.readyState==='loading')return {status:'handoff-loading',beforeSend:true};
  if(handoffNonce&&!verifyOnly&&document.hasFocus())return {status:'busy',beforeSend:true};
  // Composer selection: prefer explicit identifiers, then a unique editable
@@ -131,14 +132,6 @@ async function pageAction(message,expected,handoffNonce,allowPreparedDraft=false
    return /ChatGPT\s*に聞く|ChatGPT\s*に質問|Ask ChatGPT|Message ChatGPT|Ask anything|何でも聞いて/i.test(hint)||!!form?.querySelector('button[data-testid="send-button"], button#composer-submit-button, button[data-testid="voice-mode-button"]');
   });
  };
- const known=knownEditors();
- // Read-only confirmation: no focus, insertion, click, or message inspection.
- if(verifyOnly){
-  if(known.length!==1||!known[0].isConnected)return {status:'verify-wait'};
-  const e=known[0];const v=e.tagName==='TEXTAREA'?e.value:(e.innerText??e.textContent??'');
-  return {status:!String(v??'').trim()&&(e.tagName==='TEXTAREA'||!String(e.textContent??'').trim())?'verify-empty':'verify-wait'};
- }
-
  const candidates=composerCandidates();
  if(candidates.length>1)return {status:'ambiguous-editor'};
  let editor=candidates[0];
@@ -331,8 +324,8 @@ async function tick(){if(running)return;running=true;try{
    const d=transitionDecision(j,tab,s.jobs,Date.now(),await leaseFor(j));
    if(d.kind==='wait'){j.next=Date.now()+60000;j.waitTab=true;j.status=d.reason;recordTiming(j,'handoff-wait');await save(s.jobs,false);continue;}
    if(d.kind==='manual'){j.enabled=false;j.waitTab=false;j.handoffCandidate=d.candidate||null;j.status=d.reason+'（引き継ぎを確認）';recordTiming(j,'handoff-manual');await save(s.jobs,false);continue;}
-   if(d.kind==='verify'){
-    // Read-only verification may continue while the tab is viewed. Pin the first new URL.
+   if(d.kind==='verify'||d.kind==='adopt'){
+    // Pin the new URL; check explicit warnings, not composer state or generation state.
     const candidate=chatURL(d.url);
     if(candidate){const lease=await leaseFor(j);if(!owned(j,tab,lease)||!lease.receipt){j.enabled=false;j.waitTab=false;j.status='送信記録の確認に失敗：手動確認';await save(s.jobs,false);continue;}if(!lease.receipt.observedURL)await chrome.storage.session.set({[leaseKey(j.id)]:{...lease,receipt:{...lease.receipt,observedURL:candidate}}});}
     let check;try{check=(await chrome.scripting.executeScript({target:{tabId:tab.id},func:pageAction,args:['',d.url,null,false,true]}))[0]?.result;}catch{}
@@ -342,27 +335,18 @@ async function tick(){if(running)return;running=true;try{
      await chrome.storage.local.set({jobs:s.jobs,paused:true,pauseKind:'restriction',pauseReason:'引き継ぎ送信後にサービス制限を検出'});return;
     }
     if((await get()).paused)return;
-    const latest=await chrome.tabs.get(tab.id);const lease=await leaseFor(j);
-    const again=transitionDecision(j,latest,s.jobs,Date.now(),lease);
-    if(again.kind==='verify'&&again.url===d.url&&chatURL(d.url)&&(st==='busy'||st==='verify-empty')){
-     // A fresh new URL and post-click UI evidence are both required.
-     await chrome.storage.session.set({[leaseKey(j.id)]:{...lease,receipt:{...lease.receipt,reset:true,url:d.url}}});
-     j.last=j.handoffSentAt;recordTiming(j,'handoff-verified');j.status='送信後状態を確認：新規URLの再照合待ち';j.next=Date.now();j.waitTab=true;await save(s.jobs,false);requestTick();continue;
+    if(candidate&&(st==='verify-ready'||st==='busy')){
+     const latest=await chrome.tabs.get(tab.id);const lease=await leaseFor(j);
+     const again=transitionDecision(j,latest,s.jobs,Date.now(),lease);
+     const tabs=await chrome.tabs.query({url:'https://chatgpt.com/*'});
+     if(again.kind==='adopt'&&again.url===candidate&&!tabs.some(t=>t.id!==j.tabId&&chatURL(t.url)===candidate)&&!invalidTabs.has(j.tabId)){
+      if((await get()).paused)return;
+      j.last=j.handoffSentAt;recordTiming(j,'handoff-adopt',Date.now(),handoffElapsed(j));j.url=candidate;clearTransition(j);j.waitTab=false;j.readyRetries=0;j.enabled=true;j.next=Date.now()+effectiveInterval(j)*60000;
+      j.status='新規URLを自動登録（応答・実作業は未検証）';await save(s.jobs,false);await dropLease(j);continue;
+     }
+     if(again.kind==='manual'||tabs.some(t=>t.id!==j.tabId&&chatURL(t.url)===candidate)||invalidTabs.has(j.tabId)){j.enabled=false;j.waitTab=false;j.handoffCandidate=candidate;j.status='引き継ぎ先の照合に失敗：手動確認';await save(s.jobs,false);continue;}
     }
-    j.status='送信操作済み：新規URL・送信後状態の確認待ち（再送信なし）';j.next=Date.now()+60000;j.waitTab=true;recordTiming(j,'handoff-url-check');await save(s.jobs,false);continue;
-   }
-   if(d.kind==='adopt'){
-    // Reject duplicates, and revalidate the same dedicated tab immediately before saving.
-    let fresh;try{fresh=await chrome.tabs.get(j.tabId)}catch{}
-    const tabs=await chrome.tabs.query({url:'https://chatgpt.com/*'});
-    const again=transitionDecision(j,fresh,s.jobs,Date.now(),await leaseFor(j));
-    if(again.kind!=='adopt'||again.url!==d.url||tabs.some(t=>t.id!==j.tabId&&chatURL(t.url)===d.url)||invalidTabs.has(j.tabId)){
-     j.enabled=false;j.waitTab=false;j.handoffCandidate=null;j.status='引き継ぎ先の再照合に失敗：手動確認';await save(s.jobs,false);continue;
-    }
-    if((await get()).paused)return;
-    if(invalidTabs.has(j.tabId)){j.enabled=false;j.status='引き継ぎ先が操作されたため停止';await save(s.jobs,false);continue;}
-    recordTiming(j,'handoff-adopt',Date.now(),handoffElapsed(j));j.url=d.url;clearTransition(j);j.waitTab=false;j.readyRetries=0;j.enabled=true;j.next=Date.now()+effectiveInterval(j)*60000;
-    j.status='新規URLを自動登録（応答・実作業は未検証）';await save(s.jobs,false);await dropLease(j);continue;
+    j.status='送信操作済み：新規URL確定・警告確認待ち（再送信なし）';j.next=Date.now()+60000;j.waitTab=true;recordTiming(j,'handoff-url-check');await save(s.jobs,false);continue;
    }
   }else if(!tab||chatURL(tab.url)!==j.url){
    const tabs=await chrome.tabs.query({url:'https://chatgpt.com/*'});tab=tabs.find(t=>chatURL(t.url)===j.url);if(!tab){tab=await chrome.tabs.create({url:j.url,active:false});j.tabId=tab.id;j.next=Date.now()+60000;j.waitTab=true;j.status='タブ準備中';recordTiming(j,'tab-created');await save(s.jobs,false);continue;}j.tabId=tab.id;
