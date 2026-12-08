@@ -97,6 +97,19 @@ function handoffMayHaveSent(j,lease,tab){
  const latest=events.filter(e=>['attempt','script-error','unknown','send-uncertain','busy','no-editor','insert-empty','insert-uncertain','draft','send-missing','send-disabled','ambiguous-editor','send-ambiguous','wrong-page','unknown-alert','context','limit','temporary-restriction'].includes(e.event)).at(-1);
  return ['attempt','script-error','unknown','send-uncertain'].includes(latest?.event)||/^(?:送信処理中|操作失敗|引き継ぎ送信操作の証跡不足|引き継ぎ送信の証跡不足)/.test(j.status||'');
 }
+// Resume an existing handoff at its recorded stage, never restart a possible send.
+function planHandoffResume(j,tab,jobs,lease,now){
+ if(!owned(j,tab,lease))throw Error('引き継ぎ記録または専用タブが確認できません。URL登録・再開を使用してください');
+ if(jobs.some(x=>x.id!==j.id&&x.enabled&&x.transition))throw Error('別ジョブの引き継ぎ中です。終了後に再開してください');
+ if(j.transition==='await-url'){
+  const r=lease.receipt;
+  if(j.handoffSubmitted!==true||r?.nonce!==j.handoffNonce||r?.from!=='home'||!Number.isFinite(r.at)||r.at!==j.handoffSentAt||!(r.clicked===true||r.reset===true))throw Error('送信記録が確認できません。URL登録・再開を使用してください');
+ }else if(j.transition!=='new'||handoffMayHaveSent(j,lease,tab))throw Error('送信結果が不明です。再送信せずURL登録・再開を使用してください');
+ const proposed={...j,handoffDeadline:now+300000};
+ const d=transitionDecision(proposed,tab,jobs,now,lease);
+ if(d.kind==='manual')throw Error(d.reason+'：URL登録・再開を使用してください');
+ return {enabled:true,next:now,waitTab:true,readyRetries:0,handoffDeadline:proposed.handoffDeadline,...(j.transition==='new'?{handoffStartedAt:now,handoffAttemptPending:false}:{}),status:j.transition==='await-url'?'手動再開：新規URL確認のみ（再送信なし）':'手動再開：引き継ぎ準備'};
+}
 function clearTransition(j){for(const k of ['handoffQueuedAt','handoffStartedAt','transition','handoffDeadline','handoffSubmitted','handoffTabId','handoffKnownUrls','handoffCandidate','handoffInteracted','handoffNonce','handoffSentAt','handoffAttemptPending'])delete j[k];}
 async function dropLease(j){await chrome.storage.session.remove(leaseKey(j.id));}
 async function ensureAlarm(){if(!await chrome.alarms.get('tick'))await chrome.alarms.create('tick',{periodInMinutes:1});}
@@ -460,7 +473,13 @@ chrome.runtime.onMessage.addListener((m,sender,respond)=>{
    await chrome.storage.local.set({jobs:s.jobs,paused:false,pauseKind:'',pauseReason:''});return {ok:true};}
   else if(!j)throw Error('ジョブが見つかりません');
   else if(m.action==='delete'){await dropLease(j);s.jobs=s.jobs.filter(x=>x.id!==j.id);}
-  else if(m.action==='toggle'){if(j.transition&&!j.enabled)throw Error('移行中は再開できません。引き継ぎを確認するか移行を取り消してください');j.enabled=!j.enabled;recordTiming(j,j.enabled?'resume':'stop');if(j.enabled){j.readyRetries=0;j.next=Date.now()+effectiveInterval(j)*60000;if(j.transition==='new')j.handoffDeadline=Date.now()+300000;j.status='手動再開';}else j.status='手動停止';}
+  else if(m.action==='toggle'){
+   if(!j.enabled&&j.transition){
+    let tab;try{tab=await chrome.tabs.get(j.handoffTabId)}catch{}
+    Object.assign(j,planHandoffResume(j,tab,s.jobs,await leaseFor(j),Date.now()));
+    recordTiming(j,'resume');kick=true;
+   }else{j.enabled=!j.enabled;recordTiming(j,j.enabled?'resume':'stop');if(j.enabled){j.readyRetries=0;j.next=Date.now()+effectiveInterval(j)*60000;j.status='手動再開';}else j.status='手動停止';}
+  }
   else if(m.action==='cancel-handoff'){
    if(!j.transition&&!queuedHandoff(j))throw Error('引き継ぎ中ではありません');
    let handoffTab;try{if(j.handoffTabId)handoffTab=await chrome.tabs.get(j.handoffTabId);}catch{}
