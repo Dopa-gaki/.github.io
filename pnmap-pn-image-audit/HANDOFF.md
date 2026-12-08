@@ -230,7 +230,7 @@
 - QueryOnly batch F：47.5〜42秒角30天体を個別検索し、21件出典記録（DSS2撮像利用記録1含む）、9件未解決（3072,4354,3214,32980,33510,2151,23451,1057,2390）。Kn 5のZenodoデータセットにPNG 329.7+01.4→052.4-09.9の訂正が明記され現行HASHと一致。We 4-5はDSS2を用いた形態研究記録を確認したが独立画像未確認。IPHASX J191716.5+181518はIPHASカタログとCLU表の同定・長径一致。直接画像目視0、採用0、再取得追加0。現行アプリ画像設定・旧目視済み重複0。小型3053＝非queryOnly2088＋queryOnly905＋既存設定・除外60。代表169、再取得18不変。詳細20261208-queryonly-batch-f.md（277a81b54b90d1992caa1554994094c857f50928）、キュー20261208-reconciled-queue-queryonly-f.json（20e8de94b3c91e2fd9a623b7c1802c6aeb52d596）。両方main再取得一致。過去の累計記録は引継ぎ値で独立再検証していない。アプリ・index変更なし、公開ブラウザ試験なし。
 
 ## 次回着手
-- 最優先の最新版キュー：`20261208-reconciled-queue-unknown-z.json`。unknownProgress.examinedIds 386件を除外し、残280件（RP番号）から未処理画像を探索。出典・索引と実画像の確認を区別し、代表173・再取得待19を維持。原典Table7直接URL https://academic.oup.com/view-large/20896633 を活用し、Table6の別名も検索する。
+- 最優先の最新版キュー：`20261208-reconciled-queue-unknown-aa.json`。unknownProgress.examinedIds 398件を除外し、残268件（RP番号）から未処理画像を探索。出典・索引と実画像の確認を区別し、代表173・再取得待19を維持。原典Table7直接URL https://academic.oup.com/view-large/20896633 を活用し、Table6の別名も検索する。
 - 最新キュー（優先）：`20261208-reconciled-queue-unknown-n.json`。unknownProgress.examinedIds 257件を除外し、残409件の初回画像探索を継続。PNmapに美しい実観測写真を表示することが主目的であり、検索・索引件数より実画像取得と品質確認・採用を優先する。別名・公式公開画像を活用。座標不一致は保留。既知長径queryOnly未試行0、未解決441は別管理。代表173、再取得待ち19。通常再取得は全PN初回検討終了後。
 - 統合キュー `20261208-reconciled-queue-unknown-e.json` を使用する。queryOnly441件は全件attemptedUnresolved、既知長径の未試行0件。次は長径未知・Possibleの未試行を独立キューとして確認し、全PN初回検索完了後に未解決・再取得を再検討する。。長径未知・Possibleは別枠。
 - 画質理由の遡及候補の既知手動パス台帳キーワード抽出は一巡したため、未処理の初回検索を継続する（pass65およびqueryOnly batch AKまでのIDを除外）。新たに適格な遡及候補が判明した場合のみ別集計で検証する。既採用9件は再評価しない。
@@ -438,3 +438,6 @@
 
 
 - Unknown batch Z（2026-12-08）：未処理12件のRP番号・座標別名・MG別名検索、画像検索2回、原典Table7個別照合8件とTable6 PDF第22–23頁（index21–22）目視。RP1050/MG42、RP1051/MG50、RP1052/MG58、RP1053/MG64の現行HASH座標は原典と0.01秒角以内一致、HST9077訪問1U/22/2A/2G取り消し確認。RP1067/1068近接別天体に注意。RP1080の淡いハロー記載を確認、DSS2切り出し取得失敗。原画像目視0、完全精査0、採用0、許諾済み再取得追加0。unknown初回探索386、出典310、未解決76、残280。代表173、再取得19。100件目標未達、旧台帳全照合未完、アプリ/index変更なし、公開実表示未試験。詳細 `20261208-unknown-batch-z.md`（a89935874f068af27206b961ca1108a9331fb393）、最新キュー `20261208-reconciled-queue-unknown-z.json`（558c9e036f4b54aa0a89b79812c86bdab3233f83）、両方main再取得一致。次はRP1081以降。
+
+
+- Unknown batch AA（2026-12-08）：未処理12件のRP番号検索、RPJ別名9件・旧名3件検索、画像検索2回、原典Table7個別照合9件とTable6 PDF第21–23頁（index20–22）目視。RP1114/SMP32、RP1117/MG30、RP1118/Mo20を現行HASH座標と0.014秒角以内で照合。MG30/Mo20のHST9077訪問1I/3M取り消し確認、SMP32は公開ギャラリーに掲載なし。RP1084の20秒角弧状構造、RP1089/1090の近接を記録。RP1084 DSS2切り出し取得失敗。原画像目視0、完全精査0、採用0、許諾済み再取得追加0。unknown初回探索398、出典322、未解決76、残268。代表173、再取得19。100件目標未達、旧台帳全照合未完、アプリ/index変更なし、公開実表示未試験。詳細 `20261208-unknown-batch-aa.md`（798db7cb2dfe3aaa4373f8d5d404e451aca4996e）、最新キュー `20261208-reconciled-queue-unknown-aa.json`（3a9092f89a855dde5ecf7e0d0edc1ba78cdb2ede）、両方main再取得一致。次はRP1183以降。
