@@ -226,11 +226,11 @@
 - QueryOnly batch F：47.5〜42秒角30天体を個別検索し、21件出典記録（DSS2撮像利用記録1含む）、9件未解決（3072,4354,3214,32980,33510,2151,23451,1057,2390）。Kn 5のZenodoデータセットにPNG 329.7+01.4→052.4-09.9の訂正が明記され現行HASHと一致。We 4-5はDSS2を用いた形態研究記録を確認したが独立画像未確認。IPHASX J191716.5+181518はIPHASカタログとCLU表の同定・長径一致。直接画像目視0、採用0、再取得追加0。現行アプリ画像設定・旧目視済み重複0。小型3053＝非queryOnly2088＋queryOnly905＋既存設定・除外60。代表169、再取得18不変。詳細20261208-queryonly-batch-f.md（277a81b54b90d1992caa1554994094c857f50928）、キュー20261208-reconciled-queue-queryonly-f.json（20e8de94b3c91e2fd9a623b7c1802c6aeb52d596）。両方main再取得一致。過去の累計記録は引継ぎ値で独立再検証していない。アプリ・index変更なし、公開ブラウザ試験なし。
 
 ## 次回着手
-- 統合キュー `20261208-reconciled-queue-queryonly-w.json` を使用する。queryOnly652件のうちattemptedUnresolved 173件は後回しにし、未試行479件を長径降順に先行する（次：Vd 1-6、MPA J1754-2957、PHR J1809-2952、PPA J1803-2855、PHR J1804-2833）。長径未知・Possibleは別枠。
-- 画質理由の遡及候補の既知手動パス台帳キーワード抽出は一巡したため、未処理の初回検索を継続する（pass65およびqueryOnly batch WまでのIDを除外）。新たに適格な遡及候補が判明した場合のみ別集計で検証する。既採用9件は再評価しない。
+- 統合キュー `20261208-reconciled-queue-queryonly-x-supplement.json` を使用する。queryOnly640件のうちattemptedUnresolved 191件は後回しにし、未試行449件を長径降順に先行する（次：PHR J1832-1914、PHR J1257-6216、SB 38、PPA J1759-2834、SB 52）。長径未知・Possibleは別枠。
+- 画質理由の遡及候補の既知手動パス台帳キーワード抽出は一巡したため、未処理の初回検索を継続する（pass65およびqueryOnly batch X補足までのIDを除外）。新たに適格な遡及候補が判明した場合のみ別集計で検証する。既採用9件は再評価しない。
 - おすすめ23天体は完了扱い。再点検を通常の作業に含めない。
 - 最新アプリの pnOverviewProfiles と classic/featured 画像設定、および既存パス台帳を照合して7優先カタログに属する未処理PNをHASH IDで重複排除し、長径順に抽出。暫定優先対象の初回検索は終了したため、その他の未検討PNへ進む（UIクロスマッチの差は別途区別する）。
-- その他PN pass65およびqueryOnly batch Wまで・優先カタログpass12まで・小型pass3までを含む全過去の手動台帳・予備調査4件・おすすめ23件・登録済み画像を除外し、次の未検討天体を抽出する。
+- その他PN pass65およびqueryOnly batch X補足まで・優先カタログpass12まで・小型pass3までを含む全過去の手動台帳・予備調査4件・おすすめ23件・登録済み画像を除外し、次の未検討天体を抽出する。
 - 予備調査済み4件（639,8355,8550,551）も除外する。
 - 初回検討中は既検討天体を再検索しない。全PNの初回検討終了後、取得失敗専用台帳 `RETRY_QUEUE.md` に記録された許諾済み候補だけを再取得する。明示的な個別修正指示と画質理由の遡及採用は例外。
 
@@ -240,9 +240,9 @@
 - カタログ assets/pnmap-hashEmbedded-01.js、assets/pnmap-hashEmbedded-02.js。画像設定 pnOverviewProfiles 等。記録 pnmap-pn-image-audit/（本ファイルを含む）。
 - 毎回 main から最新版を取得し、他の変更を上書きしない。新規チャットは最初に本ファイルと最新パス台帳を読む。
 
-- 次回はその他PN pass65およびqueryOnly batch Wまでの検索投入IDと補正のHen 2-102（964）を除外し、長径順の残存候補を発見済みのaudit.csv・comparisons.csv・pnOverviewProfiles・classic/featuredと検索前に照合し、未検討HASH T/L・0<長径<300秒角を長径順に再抽出して処理する。既知長径T/L終了後は長径未知とPossibleも初回検討し、その後のみ再取得フェーズを開始する。毎回、実際の変更をコミットし、台帳とHANDOFFを再取得して検証する。
+- 次回はその他PN pass65およびqueryOnly batch X補足までの検索投入IDと補正のHen 2-102（964）を除外し、長径順の残存候補を発見済みのaudit.csv・comparisons.csv・pnOverviewProfiles・classic/featuredと検索前に照合し、未検討HASH T/L・0<長径<300秒角を長径順に再抽出して処理する。既知長径T/L終了後は長径未知とPossibleも初回検討し、その後のみ再取得フェーズを開始する。毎回、実際の変更をコミットし、台帳とHANDOFFを再取得して検証する。
 
-- 過去passのqueryOnly 652件は個別結果未確認として別枠に残す。個別結果確認済み天体は通常再検討しない。全PN初回検討完了を宣言する前にqueryOnlyを解消する。許諾済み取得失敗の再取得フェーズとは区別する。
+- 過去passのqueryOnly 640件は個別結果未確認として別枠に残す。個別結果確認済み天体は通常再検討しない。全PN初回検討完了を宣言する前にqueryOnlyを解消する。許諾済み取得失敗の再取得フェーズとは区別する。
 
 ## 検証と報告
 - 毎回、許諾済み取得失敗候補を `RETRY_QUEUE.md` に追記し、初回未検討数とは別に管理する。過去台帳の遡及抽出も行うが、その段階では画像の再取得を試みない。
@@ -303,3 +303,6 @@
 - QueryOnly batch W（2026-12-08）：17〜16.1秒角32天体を名称検索（複数名検索と補足個別検索）、16件個別出典確認、16件未解決（2064,2408,2888,2912,2942,2944,3074,3095,3272,3283,10928,2244,2461,2637,564,1088）。IPHASX J190631.5-023236のIPHAS原著Table 3索引で名称・PNG・16秒角・楕円形を確認、PDF本体取得失敗。Sab49はHα表17×15秒角とK2表、Hen2-18はSIMBAD別名WRAY16-35・PNG一致確認、Al Kellyの別天体画像除外。MASHギャラリー・SIMBAD find取得失敗。直接目視0、採用0、再取得追加0、代表169、再取得19。小型3053＝非queryOnly2341＋queryOnly652（未試行479、試行済み173）＋既存設定・除外60。既存統合キュー使用、旧CSV・classic/featured独立全照合未実施、アプリ・index変更なし、公開ブラウザ未試験、過去累計は引継ぎ値。詳細 `20261208-queryonly-batch-w.md`（78b09617fc3e3af30acd308d644c0a17704d2f5a）、最新キュー `20261208-reconciled-queue-queryonly-w.json`（ffc68c9449ebcbea30eaf3dfeb578d82d6bbcf7e）、両方main再取得一致。次は Vd 1-6、MPA J1754-2957、PHR J1809-2952、PPA J1803-2855、PHR J1804-2833。
 
 - QueryOnly batch X（2026-12-08）：16秒角24天体を名称・PNG検索、10件出典照合、14件未解決（2170,2188,2243,2299,2375,2386,2409,2491,2504,2606,2733,2901,3202,3278）。Vd 1-6はHα距離尺度表でPNG・16×10秒角一致、ESO旧カタログのPK別名確認、PDFスクリーンショット失敗、NGC 6826誤検索画像除外。PM 1-246はCLU表16×16秒角、小型・淡い。PHR J1737-2341はPPAとの名称・サイズ差、PHR J1213-6344は文献IDとの差を保留。直接目視0、採用0、再取得追加0、代表169、再取得19。小型3053＝非queryOnly2351＋queryOnly642（未試行455、試行済み187）＋既存設定・除外60。既存統合キュー使用、旧CSV・classic/featured独立全照合未実施。アプリ・index変更なし、公開ブラウザ未試験、過去累計は引継ぎ値。詳細 `20261208-queryonly-batch-x.md`（015b6d26cc858b70ad9422da069c0097e12e0384）、最新キュー `20261208-reconciled-queue-queryonly-x.json`（fb8ac732577790dec0b26390926a72ebe2ab8bd0）、両方main再取得確認。次は MGE 000.9363+01.3962、MB 4001、Kn 20、Pa 23、Kn 74。
+
+
+- QueryOnly batch X補足（2026-12-08）：同時更新で先行保存されたbatch Xの24件と重複計上せず、追加6件（16秒角）だけを統合。Kn20・Pa23の2件出典確認、4件未解決（5509,5623,23357,31899）。Pa23はKronberger会議ポスター第1頁のKPNO 2.1m Hα/[O III]カラー図版とAstroQueyras分光票第1頁DSS2/PanSTARRS画像をスクリーンショット目視、独立原画像・転載許諾未確認で保留。Kn20はGTC表のHASH ID・PNG・16秒角一致、撮像表確認、図版未確認。採用0、再取得追加0、代表169、再取得19。小型3053＝非queryOnly2353＋queryOnly640（未試行449、試行済み191）＋既存設定・除外60。旧CSV・classic/featured独立全照合未実施、公開ブラウザ未試験、アプリ・index変更なし。詳細 `20261208-queryonly-batch-x-supplement.md`（27d089b501a58bb50d0548e06b80f791951dce1b）、最新キュー `20261208-reconciled-queue-queryonly-x-supplement.json`（b5dcc6a7d3fd29cfc8399e352153a87a02bba89d）、両方main再取得一致。次は PHR J1832-1914、PHR J1257-6216、SB 38、PPA J1759-2834、SB 52。
