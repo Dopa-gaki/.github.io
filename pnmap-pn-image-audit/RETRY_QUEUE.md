@@ -53,3 +53,9 @@
 - HASH 1051 Hen 2-161：Commons原寸644×567 PNG、Judy Schmidt CC BY 2.0。原画像目視成功、既存の未精査サーベイのみの状態に代表画像を追加。単波長着色・四隅欠損明記。
 - HASH 473 Hen 1-1：Commons原寸572×509 PNG、Judy Schmidt CC BY 2.0。原画像目視成功、同条件。ノイズが多いので限定品質の暫定代表画像。
 - アプリ登録済み、外部画像URL利用（バイナリ保存ではない）。公開ブラウザ実表示未試験。両件を待機から除外。残17件。詳細 `20261208-retry-normal1.md`。
+
+
+## 2026-12-09 再取得追加
+- Abell 71 (569): [Commons 個別ファイル](https://commons.wikimedia.org/wiki/File:Sh2-115_and_Abell_71_-_Flickr_-_nicocarver.jpg)、[1920px JPEG](https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Sh2-115_and_Abell_71_-_Flickr_-_nicocarver.jpg/1920px-Sh2-115_and_Abell_71_-_Flickr_-_nicocarver.jpg) 目視済み。CC BY-SA 2.0（Flickr review）、作者サイトはCC BY-SA 4.0。同一作品。右下小円形、切り出し必要。原寸および縮小版バイナリ取得不能。未採用。
+- IC 351 (693): [Webb Deep-Sky Society 600px JPEG](https://webbdeepsky.com/images/nebulae-clusters/ic351/thomasriessler_ic351_23122016_small.jpg) 目視済み。青い殻と中心星。Astrobasics掲載のThomas Riessler許諾作品との同一性未確定。 [SDSS DR14](https://upload.wikimedia.org/wikipedia/commons/d/d7/IC351_-_SDSS_DR14.jpg) CC BY4.0、中心飽和のため見送り。
+- Hen2-138白表示再現、Hen2-41 Flickr取得不能、K4-8原URL未特定、Ou1作者ページ画像リンク取得不能。残17候補維持。
