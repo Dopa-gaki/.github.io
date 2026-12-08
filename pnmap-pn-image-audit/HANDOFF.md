@@ -230,7 +230,7 @@
 - QueryOnly batch F：47.5〜42秒角30天体を個別検索し、21件出典記録（DSS2撮像利用記録1含む）、9件未解決（3072,4354,3214,32980,33510,2151,23451,1057,2390）。Kn 5のZenodoデータセットにPNG 329.7+01.4→052.4-09.9の訂正が明記され現行HASHと一致。We 4-5はDSS2を用いた形態研究記録を確認したが独立画像未確認。IPHASX J191716.5+181518はIPHASカタログとCLU表の同定・長径一致。直接画像目視0、採用0、再取得追加0。現行アプリ画像設定・旧目視済み重複0。小型3053＝非queryOnly2088＋queryOnly905＋既存設定・除外60。代表169、再取得18不変。詳細20261208-queryonly-batch-f.md（277a81b54b90d1992caa1554994094c857f50928）、キュー20261208-reconciled-queue-queryonly-f.json（20e8de94b3c91e2fd9a623b7c1802c6aeb52d596）。両方main再取得一致。過去の累計記録は引継ぎ値で独立再検証していない。アプリ・index変更なし、公開ブラウザ試験なし。
 
 ## 次回着手
-- 最優先の最新版キュー：`20261208-reconciled-queue-unknown-ah.json`。unknownProgress.examinedIds 482件を除外し、残184件（次はRP1502以降）から画像探索。代表173・再取得待19。原典Table7と別名を使用。
+- 最優先の最新版キュー：`20261208-reconciled-queue-unknown-ai.json`。unknownProgress.examinedIds 494件を除外し、残172件（次はRP1595以降）から画像探索。代表173・再取得待19。原典Table7と別名を使用。
 - 最新キュー（優先）：`20261208-reconciled-queue-unknown-n.json`。unknownProgress.examinedIds 257件を除外し、残409件の初回画像探索を継続。PNmapに美しい実観測写真を表示することが主目的であり、検索・索引件数より実画像取得と品質確認・採用を優先する。別名・公式公開画像を活用。座標不一致は保留。既知長径queryOnly未試行0、未解決441は別管理。代表173、再取得待ち19。通常再取得は全PN初回検討終了後。
 - 統合キュー `20261208-reconciled-queue-unknown-e.json` を使用する。queryOnly441件は全件attemptedUnresolved、既知長径の未試行0件。次は長径未知・Possibleの未試行を独立キューとして確認し、全PN初回検索完了後に未解決・再取得を再検討する。。長径未知・Possibleは別枠。
 - 画質理由の遡及候補の既知手動パス台帳キーワード抽出は一巡したため、未処理の初回検索を継続する（pass65およびqueryOnly batch AKまでのIDを除外）。新たに適格な遡及候補が判明した場合のみ別集計で検証する。既採用9件は再評価しない。
@@ -474,3 +474,6 @@
 
 
 - Unknown batch AI（2026-12-08）：未処理12件のRP番号・RPJ別名・旧名検索、画像検索2回、原典Table7の9件とTable6 PDF第22頁（index21）の3件を照合。RP1553/SMP44、RP1557/MG34、RP1558/MG35の旧名を確認（現行HASH座標独立照合は保留）、他9件は既座標照合済み。HST9077のSMP44/MG34/MG35訪問5F/1M/1N取り消し。Leisy et al. 1997 p418（index11）目視でMG34/35の改訂J2000位置を原典と照合、図版頁取得不能。RP1532ハロー記載、DSS2切り出し取得失敗。MG35の暖かいダスト記載、SMP44の測光索引を確認。別天体のHST集合画像除外。原画像目視0、完全精査0、採用0、許諾済み再取得追加0。unknown初回探索494、出典417（今回3件は名称照合のみ）、未解決77、残172。代表173、再取得19。100件目標未達、旧台帳全照合未完、アプリ/index変更なし、公開実表示未試験。詳細 `20261208-unknown-batch-ai.md`（478253b19e4b8ef9199fd7dd85ddf742f9743803）、最新キュー `20261208-reconciled-queue-unknown-ai.json`（27d4e7f795cb4094053fc4016ffc42fb94c16479）、両方main再取得一致。次はRP1595以降。
+
+
+- AI独立補足：並行作業との重複加算なし。RP1553/SMP44・RP1557/MG34・RP1558/MG35の現行HASH座標を原典と独立比較し全件0.017秒角以内で一致（AIキューのcoordinatePendingIds 3件に対する補足）。SMP44 HST8271訪問35も取り消し。RP1584 MIR測光・輝線解析の文献索引、RP1532 NASA SkyView DSS2 Red取得不能を追加。原画像目視0、採用0、追加初回探索0。`20261208-unknown-batch-ai-coordinate-supplement.md`（e6e37554c10de3ee566b037ae932113f0fdf8cab、commit b2651181bfefcb993198386518f4db493d540db6、再取得一致）。
