@@ -29,6 +29,8 @@
 
 | 883 | Hen 2-41 | Solomon Hendrix、[撮影者のFlickr個別作品 Hen 2-41 Widefield](https://www.flickr.com/photos/theantarcticsun/20168013200/in/album-72157656579750762/) のライセンスリンクで [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) 確認。[Astrobasics個別記録](https://astrobasics.de/galerie/kataloge/sonstige/) でも同じ作品とPNG 286.0-06.5を確認 | [直接JPEG](https://live.staticflickr.com/477/20168013200_cfda5cb00e.jpg) と _b/_z 版はWeb取得失敗、コンテナDNS失敗 | 待機。全PN初回検討終了後に原寸・星雲形態・構図・波長・非空白・既存サーベイ比較を確認。現時点で画像設定は変更しない |
 
+| 180 | H 2-18 | Gesicki et al. (2024), A&A 689 A17, [論文 Fig. 1](https://research-management.mq.edu.au/ws/portalfiles/portal/417037771/414748396.pdf#page=2)、本文と[大学リポジトリ](https://bazawiedzy.uwm.edu.pl/info/article/UWMdcf30663dd394a1298af093b34e67ff5/)にCC BY 4.0明記 | PDF第2ページでHST Hα単波長着色画像を目視確認。出版社HTML・PDF取得失敗、コンテナから大学PDFへの接続はDNS失敗、独立画像抽出未達 | 待機。全PN初回検討終了後、図1の画像部の抽出・加工明記、第三者権利の除外条項確認、単波長着色明記、解像度と既存画像比較を行う。 |
+
 ## 画質基準変更による採用済み（待機外）
 - HASH 588 K 1-16：1000px版を無加工採用（非商用、第三者個別許諾記録）。
 - HASH 663 BV 5-3：AstroPix 1280px版を無加工採用。
