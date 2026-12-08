@@ -13,14 +13,29 @@ async function archivePage(expected){
  const matches=[...new Set(document.querySelectorAll('nav a[href],aside a[href],#stage-slideover-sidebar a[href],[data-testid="history"] a[href]'))].filter(a=>visible(a)&&same(a.href)&&!a.closest('[data-message-author-role]'));
  if(matches.length!==1)return 'target-not-visible';
  const link=matches[0];
- let button=null;
+ // Hover-only controls may already exist at opacity zero, or be rendered on hover.
+ const menuTrigger=e=>visible(e)&&!e.disabled&&e.getAttribute('aria-disabled')!=='true'&&!e.closest('[inert],[aria-hidden="true"]')&&(e.getAttribute('aria-haspopup')==='menu'||/^(?:more options|conversation options|open conversation menu|open conversation options|chat options|その他のオプション|会話のオプション|チャットのオプション)$/i.test(label(e))||/^history-item-[\w-]+-options$/i.test(e.getAttribute('data-testid')||''));
+ const rows=[];
  for(let row=link,i=0;row&&i<4;row=row.parentElement,i++){
   if(row.matches('nav,aside,main,body,html')||[...row.querySelectorAll('a[href]')].some(a=>/\/c\/[a-z0-9-]+\/?$/i.test(a.pathname)&&!same(a.href)))break;
-  const b=[...row.querySelectorAll('button,[role="button"]')].filter(e=>visible(e)&&(e.getAttribute('aria-haspopup')==='menu'||/^(?:more options|conversation options|open conversation menu|その他のオプション|会話のオプション|チャットのオプション)$/i.test(label(e))));
-  if(b.length>1)return 'ambiguous-menu';
-  if(b.length===1){button=b[0];break;}
+  rows.push(row);
  }
- if(!button||!safe()||blocked())return 'menu-not-found';
+ const findButton=()=>{for(const row of rows){const b=[...row.querySelectorAll('button,[role="button"]')].filter(menuTrigger);if(b.length>1)return {ambiguous:true};if(b.length===1)return {button:b[0]};}return {};};
+ let found=findButton();
+ if(!found.button&&!found.ambiguous){
+  // Standard DOM events can reveal JS-managed controls, but do not simulate native CSS :hover.
+  for(const row of rows){if(!safe()||blocked()||!link.isConnected||!same(link.href))return 'not-ready';
+   if(typeof PointerEvent==='function'){row.dispatchEvent(new PointerEvent('pointerover',{bubbles:true,pointerType:'mouse'}));row.dispatchEvent(new PointerEvent('pointerenter',{pointerType:'mouse'}));}
+   row.dispatchEvent(new MouseEvent('mouseover',{bubbles:true}));row.dispatchEvent(new MouseEvent('mouseenter'));
+   await sleep(150);found=findButton();if(found.button||found.ambiguous)break;
+  }
+ }
+ if(found.ambiguous)return 'ambiguous-menu';
+ const button=found.button;
+ if(!button||!safe()||blocked()||!link.isConnected||!same(link.href))return 'menu-not-found';
+ // Keyboard focus is a normal way to reveal hover/focus menu controls.
+ button.focus({preventScroll:true});
+ if(!safe()||blocked()||!menuTrigger(button)||findButton().button!==button)return 'not-ready';
  button.click();
  let menu=null;
  for(let i=0;i<8;i++){if(!safe()||blocked())return 'not-ready';const m=menus();if(m.length>1)return 'ambiguous-menu';if(m.length===1){menu=m[0];break;}await sleep(150);}
