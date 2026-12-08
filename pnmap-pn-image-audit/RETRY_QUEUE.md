@@ -27,6 +27,8 @@
 
 | 569 | Abell 71 | Nico Carver, [Sh2-115 and Abell 71 原撮影者ページ](https://www.nebulaphotos.com/sharpless/sh2-115/) に個別CC BY-SA 4.0・SHO 6.2 h・3073×3840明記、[同一作品AstroBin](https://app.astrobin.com/i/6o59uv) | 原寸リンク https://www.nebulaphotos.com/img/sh2-155.jpg がWeb取得不能（ファイル名にも疑問あり）、AstroBin本文のみ取得 | 条件付き待機。正しい原画像と対象の座標・写野内位置・形態を確認。広域モザイクのため必要なら明示的なトリミング・同一ライセンス継承。全PN初回検討終了後のみ再取得 |
 
+| 883 | Hen 2-41 | Solomon Hendrix、[撮影者のFlickr個別作品 Hen 2-41 Widefield](https://www.flickr.com/photos/theantarcticsun/20168013200/in/album-72157656579750762/) のライセンスリンクで [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) 確認。[Astrobasics個別記録](https://astrobasics.de/galerie/kataloge/sonstige/) でも同じ作品とPNG 286.0-06.5を確認 | [直接JPEG](https://live.staticflickr.com/477/20168013200_cfda5cb00e.jpg) と _b/_z 版はWeb取得失敗、コンテナDNS失敗 | 待機。全PN初回検討終了後に原寸・星雲形態・構図・波長・非空白・既存サーベイ比較を確認。現時点で画像設定は変更しない |
+
 ## 画質基準変更による採用済み（待機外）
 - HASH 588 K 1-16：1000px版を無加工採用（非商用、第三者個別許諾記録）。
 - HASH 663 BV 5-3：AstroPix 1280px版を無加工採用。
