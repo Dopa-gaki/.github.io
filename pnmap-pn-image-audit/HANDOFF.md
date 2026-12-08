@@ -226,7 +226,7 @@
 - QueryOnly batch F：47.5〜42秒角30天体を個別検索し、21件出典記録（DSS2撮像利用記録1含む）、9件未解決（3072,4354,3214,32980,33510,2151,23451,1057,2390）。Kn 5のZenodoデータセットにPNG 329.7+01.4→052.4-09.9の訂正が明記され現行HASHと一致。We 4-5はDSS2を用いた形態研究記録を確認したが独立画像未確認。IPHASX J191716.5+181518はIPHASカタログとCLU表の同定・長径一致。直接画像目視0、採用0、再取得追加0。現行アプリ画像設定・旧目視済み重複0。小型3053＝非queryOnly2088＋queryOnly905＋既存設定・除外60。代表169、再取得18不変。詳細20261208-queryonly-batch-f.md（277a81b54b90d1992caa1554994094c857f50928）、キュー20261208-reconciled-queue-queryonly-f.json（20e8de94b3c91e2fd9a623b7c1802c6aeb52d596）。両方main再取得一致。過去の累計記録は引継ぎ値で独立再検証していない。アプリ・index変更なし、公開ブラウザ試験なし。
 
 ## 次回着手
-- 統合キュー `20261208-reconciled-queue-unknown-d.json` を使用する。queryOnly441件は全件attemptedUnresolved、既知長径の未試行0件。次は長径未知・Possibleの未試行を独立キューとして確認し、全PN初回検索完了後に未解決・再取得を再検討する。。長径未知・Possibleは別枠。
+- 統合キュー `20261208-reconciled-queue-unknown-e.json` を使用する。queryOnly441件は全件attemptedUnresolved、既知長径の未試行0件。次は長径未知・Possibleの未試行を独立キューとして確認し、全PN初回検索完了後に未解決・再取得を再検討する。。長径未知・Possibleは別枠。
 - 画質理由の遡及候補の既知手動パス台帳キーワード抽出は一巡したため、未処理の初回検索を継続する（pass65およびqueryOnly batch AKまでのIDを除外）。新たに適格な遡及候補が判明した場合のみ別集計で検証する。既採用9件は再評価しない。
 - おすすめ23天体は完了扱い。再点検を通常の作業に含めない。
 - 最新アプリの pnOverviewProfiles と classic/featured 画像設定、および既存パス台帳を照合して7優先カタログに属する未処理PNをHASH IDで重複排除し、長径順に抽出。暫定優先対象の初回検索は終了したため、その他の未検討PNへ進む（UIクロスマッチの差は別途区別する）。
@@ -357,3 +357,6 @@
 
 
 - Unknown batch D（2026-12-08）：other-pn pass1〜8のID・非空名称行を追加照合、重複0、累計24台帳。空名称・別名・非標準行は未完全照合。未処理20件（うち空名称RP番号5件）を検索、出典確認6、未解決14、累計80、残り586。WRAY16-150のCosmic Kiwi広域画像の対象記載を確認、ラベル画像取得失敗・許諾未確認。GLIPN1642-4453は索引の銀緯符号不整合、Sa2-128は旧PK座標差を保留。RP番号はReid & Parker LMCカタログとの座標照合未達で未解決。次はRP群の現行HASH座標と原典テーブルの一括照合を優先、名前だけの推測禁止。直接目視0、採用0、再取得追加0、代表169、再取得21。アプリ・index変更なし、公開ブラウザ未試験、100件目標未達。詳細 `20261208-unknown-batch-d.md`（15857d3c50087a5ce7482e0419f338ebc5fc50df）、最新キュー `20261208-reconciled-queue-unknown-d.json`（118da3eb655787c6fa5fa7696a5be267446b148e）、main再取得一致。
+
+
+- Unknown batch E（2026-12-08）：RP原典Reid & Parker 2006 Table7 PDF第29–31頁をスクリーンショット確認、153行のRP番号・座標・Hα長径・分類を転記、unknownMissingのRPキー541件と現行HASH座標を厳密に照合。RP番号一致かつ角距離3秒角以内66件、保留2件。うち既試行3件は同定補足のみ、画像再検索なし。画像初回検索数には加算せず、unknownProgress.examinedIds 80・残り586・個別出典46は維持。rpIdentityを別記録。VizieR取得失敗・制限、残り原典頁・外縁LMC原典未照合。画像目視0、採用0、再取得追加0、代表169、再取得21。アプリ・index変更なし、公開ブラウザ未試験。詳細 `20261208-unknown-rp-crossmatch-e.md`（2f7eb195dda0db86c7174e0e10a4fa6cfa809e1f）、最新キュー `20261208-reconciled-queue-unknown-e.json`（673ad6a99faa789abb888bef5e9c4cbe99d497a6）、main再取得一致。
