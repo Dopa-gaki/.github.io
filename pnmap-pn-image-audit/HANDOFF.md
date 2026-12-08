@@ -221,12 +221,14 @@
 
 - QueryOnly batch D：60〜54秒角25天体を個別名称検索、20件個別出典確認、5件未解決（2335,2178,4342,15553,33349）。CopMart 8（T. MartinのHα/[O III]/HOORGB）およびFe 8（Jim ShuderのHOO）について原ギャラリーを開き対象・クレジット・著作権表示確認、個別転載許諾と原画像画素未確認。Kn 2、K 1-28に撮像文献の候補。直接画像目視0、採用0、再取得0。現行アプリおよび旧目視済みとの重複0。小型3053＝非queryOnly2047＋queryOnly946＋既存設定・除外60。代表169、再取得18不変。詳細20261208-queryonly-batch-d.md（da511d3dc05c2037385e6a05e16f2d1d8a9354a5）、キュー20261208-reconciled-queue-queryonly-d.json（52756c89f6b4581c6cd316996d1dc8c0802b050f）。両方再取得一致。アプリ・index変更なし、公開ブラウザ試験なし。
 
+- QueryOnly batch E：54〜48秒角28天体を個別名称検索、20件出典記録（PNGのみの一致1、撮像候補2を含む）、8件未解決（23470,33358,33519,2462,2853,5374,15807,2174）。JeWeKi 1はJeffery et al. 2023の発見論文とORF掲載深撮像のクレジット確認、PNGの丸め差あり、PDF取得失敗・転載許諾未確認。SaWe 4はHua et al. 1998のHα図13bキャプション確認、直接PPM取得失敗・権利未確認。直接画像目視0、採用0、再取得追加0。2413はPNGのみの一致のため名称照合を別途保留。現行アプリ画像設定と旧目視重複0。小型3053＝非queryOnly2067＋queryOnly926＋既存設定・除外60。代表169、再取得18不変。詳細20261208-queryonly-batch-e.md（dd78d920aa9b77e59e4bd1090ab20055c90b8478）、キュー20261208-reconciled-queue-queryonly-e.json（d188fe455ca818fe5f4909f5a3576982176785d2）。両方main再取得一致。アプリ・index変更なし、公開ブラウザ試験なし。
+
 ## 次回着手
-- 統合キュー `20261208-reconciled-queue-queryonly-d.json` を使用する。queryOnly946件のうちattemptedUnresolvedは後回しにし、未試行IDを長径降順に先行する（次：PHR J1739-3829、Pa 67、PNG357.57-03.26、BMP J1611-5752、PHR J1520-5243）。長径未知676・Possible875は別枠。
-- 画質理由の遡及候補の既知手動パス台帳キーワード抽出は一巡したため、未処理の初回検索を継続する（pass65およびqueryOnly batch DまでのIDを除外）。新たに適格な遡及候補が判明した場合のみ別集計で検証する。既採用9件は再評価しない。
+- 統合キュー `20261208-reconciled-queue-queryonly-e.json` を使用する。queryOnly926件のうちattemptedUnresolvedは後回しにし、未試行IDを長径降順に先行する（次：PHR J1740-3949、PHR J1803-2947、BMP J1738-1808、PHR J1855-0116、PHR J1624-4252）。長径未知676・Possible875は別枠。
+- 画質理由の遡及候補の既知手動パス台帳キーワード抽出は一巡したため、未処理の初回検索を継続する（pass65およびqueryOnly batch EまでのIDを除外）。新たに適格な遡及候補が判明した場合のみ別集計で検証する。既採用9件は再評価しない。
 - おすすめ23天体は完了扱い。再点検を通常の作業に含めない。
 - 最新アプリの pnOverviewProfiles と classic/featured 画像設定、および既存パス台帳を照合して7優先カタログに属する未処理PNをHASH IDで重複排除し、長径順に抽出。暫定優先対象の初回検索は終了したため、その他の未検討PNへ進む（UIクロスマッチの差は別途区別する）。
-- その他PN pass65およびqueryOnly batch Dまで・優先カタログpass12まで・小型pass3までを含む全過去の手動台帳・予備調査4件・おすすめ23件・登録済み画像を除外し、次の未検討天体を抽出する。
+- その他PN pass65およびqueryOnly batch Eまで・優先カタログpass12まで・小型pass3までを含む全過去の手動台帳・予備調査4件・おすすめ23件・登録済み画像を除外し、次の未検討天体を抽出する。
 - 予備調査済み4件（639,8355,8550,551）も除外する。
 - 初回検討中は既検討天体を再検索しない。全PNの初回検討終了後、取得失敗専用台帳 `RETRY_QUEUE.md` に記録された許諾済み候補だけを再取得する。明示的な個別修正指示と画質理由の遡及採用は例外。
 
@@ -236,9 +238,9 @@
 - カタログ assets/pnmap-hashEmbedded-01.js、assets/pnmap-hashEmbedded-02.js。画像設定 pnOverviewProfiles 等。記録 pnmap-pn-image-audit/（本ファイルを含む）。
 - 毎回 main から最新版を取得し、他の変更を上書きしない。新規チャットは最初に本ファイルと最新パス台帳を読む。
 
-- 次回はその他PN pass65およびqueryOnly batch Dまでの検索投入IDと補正のHen 2-102（964）を除外し、長径順の残存候補を発見済みのaudit.csv・comparisons.csv・pnOverviewProfiles・classic/featuredと検索前に照合し、未検討HASH T/L・0<長径<300秒角を長径順に再抽出して処理する。既知長径T/L終了後は長径未知とPossibleも初回検討し、その後のみ再取得フェーズを開始する。毎回、実際の変更をコミットし、台帳とHANDOFFを再取得して検証する。
+- 次回はその他PN pass65およびqueryOnly batch Eまでの検索投入IDと補正のHen 2-102（964）を除外し、長径順の残存候補を発見済みのaudit.csv・comparisons.csv・pnOverviewProfiles・classic/featuredと検索前に照合し、未検討HASH T/L・0<長径<300秒角を長径順に再抽出して処理する。既知長径T/L終了後は長径未知とPossibleも初回検討し、その後のみ再取得フェーズを開始する。毎回、実際の変更をコミットし、台帳とHANDOFFを再取得して検証する。
 
-- 過去passのqueryOnly 946件は個別結果未確認として別枠に残す。個別結果確認済み天体は通常再検討しない。全PN初回検討完了を宣言する前にqueryOnlyを解消する。許諾済み取得失敗の再取得フェーズとは区別する。
+- 過去passのqueryOnly 926件は個別結果未確認として別枠に残す。個別結果確認済み天体は通常再検討しない。全PN初回検討完了を宣言する前にqueryOnlyを解消する。許諾済み取得失敗の再取得フェーズとは区別する。
 
 ## 検証と報告
 - 毎回、許諾済み取得失敗候補を `RETRY_QUEUE.md` に追記し、初回未検討数とは別に管理する。過去台帳の遡及抽出も行うが、その段階では画像の再取得を試みない。
