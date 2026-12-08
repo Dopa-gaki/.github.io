@@ -228,7 +228,7 @@
 - QueryOnly batch F：47.5〜42秒角30天体を個別検索し、21件出典記録（DSS2撮像利用記録1含む）、9件未解決（3072,4354,3214,32980,33510,2151,23451,1057,2390）。Kn 5のZenodoデータセットにPNG 329.7+01.4→052.4-09.9の訂正が明記され現行HASHと一致。We 4-5はDSS2を用いた形態研究記録を確認したが独立画像未確認。IPHASX J191716.5+181518はIPHASカタログとCLU表の同定・長径一致。直接画像目視0、採用0、再取得追加0。現行アプリ画像設定・旧目視済み重複0。小型3053＝非queryOnly2088＋queryOnly905＋既存設定・除外60。代表169、再取得18不変。詳細20261208-queryonly-batch-f.md（277a81b54b90d1992caa1554994094c857f50928）、キュー20261208-reconciled-queue-queryonly-f.json（20e8de94b3c91e2fd9a623b7c1802c6aeb52d596）。両方main再取得一致。過去の累計記録は引継ぎ値で独立再検証していない。アプリ・index変更なし、公開ブラウザ試験なし。
 
 ## 次回着手
-- 最新キュー（優先）：`20261208-reconciled-queue-unknown-l-retry2.json`。unknownProgress.examinedIds 189件を除外し、残477件（RP番号のみ）の初回画像探索を継続。RP原典座標一致252件、保留6件。surveyAccessBlockedIds 10件は取得障害履歴（うちRP143は別経路で出典確認済み）。既知長径queryOnly未試行0、未解決441は別管理。ユーザーの今回限りの再取得例外は終了、通常の再取得は全PN初回検討終了後。代表171、再取得待ち19。 追加再取得例外2も終了済み。
+- 最新キュー（優先）：`20261208-reconciled-queue-unknown-m-merged.json`。unknownProgress.examinedIds 209件を除外し、残457件（RP番号のみ）の初回画像探索を継続。別名を原典座標と照合し、MG/Mo/SMP等の独立画像提供元を優先する。RP原典座標一致252件、保留6件は別集計。surveyAccessBlockedIds 10件は取得障害履歴。既知長径queryOnly未試行0、未解決441は別管理。再取得例外2終了、通常の再取得は全PN初回検討終了後。代表171、再取得待ち19。
 - 統合キュー `20261208-reconciled-queue-unknown-e.json` を使用する。queryOnly441件は全件attemptedUnresolved、既知長径の未試行0件。次は長径未知・Possibleの未試行を独立キューとして確認し、全PN初回検索完了後に未解決・再取得を再検討する。。長径未知・Possibleは別枠。
 - 画質理由の遡及候補の既知手動パス台帳キーワード抽出は一巡したため、未処理の初回検索を継続する（pass65およびqueryOnly batch AKまでのIDを除外）。新たに適格な遡及候補が判明した場合のみ別集計で検証する。既採用9件は再評価しない。
 - おすすめ23天体は完了扱い。再点検を通常の作業に含めない。
@@ -390,3 +390,6 @@
 
 
 - Retry exception 2（2026-12-08）：H2-18（180）のarXiv version指定HTML Fig1 JPEGを直接目視、CC BY 4.0確認、Hα単波長着色・軸付き無加工図版と明記し登録。H3-75はCDN1080px版目視、個別ライセンスとの同一性未確定、IPHASX J221118.0+552841はUNAMカタログ登録フォームとDNS障害で独立画像未取得、保留。3件再点検・採用1、代表171・再取得待ち19、初回探索189/666・残477不変。アプリ・index・RETRY_QUEUE再取得確認、旧サーベイ実画像比較と公開実表示未確認、画像バイトの保存なし。詳細 `20261208-retry-exception2.md`、最新キュー `20261208-reconciled-queue-unknown-l-retry2.json`（0b3e1f4b83d47f8b861b4f578396d782e3996380）、次回は通常の初回探索へ戻る。
+
+
+- Unknown batch M（2026-12-08）：Miszalski et al. 2011 A&A 531 A157のTable2/3とAppendix Bを照合、未処理20件（別名18件、RPのみ2件）がHASH座標と1.51″以内一致。図版目視15件、索引・撮像記述5件。MG73の双極構造記述、RP907赤紫小型像、SMP78緑色輝線像等を記録。PDF一部ページ取得失敗、個別原画像・転載許諾未確認。原画像目視0、採用0、再取得追加0。unknown処理209、出典148、未解決61、残457。並行retry exception2による代表171・再取得19を保持し統合、今回の画像採用は0。現行数値プロファイル・処理ID重複0（統合時app blob b624fb09d146b3c5fb567ac6135c2d2c17c0f8c8）、旧台帳全照合未完。今回のアプリ/index変更なし、公開ブラウザ未試験、100件目標未達。詳細 `20261208-unknown-batch-m.md`（b82ea04f9c90b409ebb657623a36c2753c76de43）、統合最新版 `20261208-reconciled-queue-unknown-m-merged.json`（b6cf6cf63514a073e073fb27d5dfa037c818b964）、main再取得一致。
