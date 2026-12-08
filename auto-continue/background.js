@@ -111,6 +111,12 @@ function planHandoffResume(j,tab,jobs,lease,now){
  return {enabled:true,next:now,waitTab:true,readyRetries:0,handoffDeadline:proposed.handoffDeadline,...(j.transition==='new'?{handoffStartedAt:now,handoffAttemptPending:false}:{}),status:j.transition==='await-url'?'手動再開：新規URL確認のみ（再送信なし）':'手動再開：引き継ぎ準備'};
 }
 function clearTransition(j){for(const k of ['handoffQueuedAt','handoffStartedAt','transition','handoffDeadline','handoffSubmitted','handoffTabId','handoffKnownUrls','handoffCandidate','handoffInteracted','handoffNonce','handoffSentAt','handoffAttemptPending'])delete j[k];}
+// Ending a handoff is always possible; an uncertain send blocks automatic restart on the old URL.
+function endHandoff(j,uncertain,candidate){
+ if(uncertain)j.cancelledHandoff={sourceURL:j.url,candidate:candidate||null};
+ clearTransition(j);j.enabled=false;j.tabId=null;j.waitTab=false;
+ j.status=uncertain?'引き継ぎ取消・停止中：送信済みの可能性あり。編集で正しい新規URLを設定してください':'引き継ぎを取り消しました：停止中';
+}
 async function dropLease(j){await chrome.storage.session.remove(leaseKey(j.id));}
 async function ensureAlarm(){if(!await chrome.alarms.get('tick'))await chrome.alarms.create('tick',{periodInMinutes:1});}
 chrome.runtime.onInstalled.addListener(()=>ensureAlarm().catch(console.error));chrome.runtime.onStartup.addListener(()=>ensureAlarm().catch(console.error));
@@ -352,7 +358,7 @@ async function startQueuedHandoff(j,jobs){
 }
 async function tick(){if(running)return;running=true;try{
  const s=await get();if(s.paused)return;const now=Date.now();
- for(const j of s.jobs){if((await get()).paused)return;if(!j.enabled)continue;
+ for(const j of s.jobs){if((await get()).paused)return;if(!j.enabled||j.cancelledHandoff)continue;
   try{
   if(j.transition==='new'&&handoffElapsed(j)>=HANDOFF_PREP_MAX_MS){j.enabled=false;j.waitTab=false;j.status='引き継ぎ準備が30分を超過：手動確認';await save(s.jobs,false);continue;}
   if(j.next>Date.now())continue;
@@ -474,6 +480,7 @@ chrome.runtime.onMessage.addListener((m,sender,respond)=>{
   else if(!j)throw Error('ジョブが見つかりません');
   else if(m.action==='delete'){await dropLease(j);s.jobs=s.jobs.filter(x=>x.id!==j.id);}
   else if(m.action==='toggle'){
+   if(!j.enabled&&j.cancelledHandoff)throw Error('引き継ぎ取消後の再送信防止：編集で正しい新規URLを設定してください');
    if(!j.enabled&&j.transition){
     let tab;try{tab=await chrome.tabs.get(j.handoffTabId)}catch{}
     Object.assign(j,planHandoffResume(j,tab,s.jobs,await leaseFor(j),Date.now()));
@@ -483,8 +490,10 @@ chrome.runtime.onMessage.addListener((m,sender,respond)=>{
   else if(m.action==='cancel-handoff'){
    if(!j.transition&&!queuedHandoff(j))throw Error('引き継ぎ中ではありません');
    let handoffTab;try{if(j.handoffTabId)handoffTab=await chrome.tabs.get(j.handoffTabId);}catch{}
-   if(handoffMayHaveSent(j,await leaseFor(j),handoffTab))throw Error('送信済みまたは送信結果未確認のため取消不可。引き継ぎ先を確認し、URL登録・再開してください');
-   await dropLease(j);recordTiming(j,'handoff-cancel',Date.now(),handoffElapsed(j));clearTransition(j);j.enabled=false;j.tabId=null;j.waitTab=false;j.status='移行を取り消しました：旧URLを維持（編集で正しいURLを指定できます）';
+   const uncertain=handoffMayHaveSent(j,await leaseFor(j),handoffTab);
+   const candidate=chatURL(handoffTab?.url);
+   recordTiming(j,'handoff-cancel',Date.now(),handoffElapsed(j));endHandoff(j,uncertain,candidate&&candidate!==j.url?candidate:null);
+   await save(s.jobs,false);await dropLease(j);
   }
   else if(m.action==='confirm-handoff'){
    if(m.reviewed!==true)throw Error('引き継ぎ先の作業が正しいことを確認してください');
@@ -520,11 +529,11 @@ chrome.runtime.onMessage.addListener((m,sender,respond)=>{
    const urlChanged=j.url!==url,intervalChanged=j.interval!==x.interval,messageChanged=j.message!==x.message.trim();
    Object.assign(j,{name:x.name.trim(),url,interval:x.interval,message:x.message.trim(),handoff:x.handoff.trim()});
    if(intervalChanged||urlChanged||messageChanged)resetTiming(j,true);recordTiming(j,'settings');if(intervalChanged)j.next=Date.now()+effectiveInterval(j)*60000;
-   if(urlChanged){delete j.chatHistory;j.enabled=false;j.tabId=null;j.waitTab=false;j.readyRetries=0;j.last=null;j.next=Date.now()+effectiveInterval(j)*60000;j.status='対象URL変更：手動確認後に再開';}
+   if(urlChanged){if(j.cancelledHandoff){delete j.cancelledHandoff;}else delete j.chatHistory;j.enabled=false;j.tabId=null;j.waitTab=false;j.readyRetries=0;j.last=null;j.next=Date.now()+effectiveInterval(j)*60000;j.status='対象URL変更：手動確認後に再開';}
   }
   else if(m.action==='interval'){if(!Number.isInteger(m.interval)||m.interval<1)throw Error('1分以上の整数を指定してください');j.interval=m.interval;resetTiming(j,true);recordTiming(j,'settings');j.next=Date.now()+effectiveInterval(j)*60000;}
   else if(m.action==='adaptive'){if(j.transition)throw Error('移行中は変更できません');j.adaptive=m.enabled===true;resetTiming(j,true);recordTiming(j,j.adaptive?'adaptive-on':'adaptive-off');j.next=Math.max(j.next||0,Date.now()+effectiveInterval(j)*60000);}
-  else if(m.action==='now'){if(s.paused||!j.enabled||j.transition||queuedHandoff(j))throw Error('停止中または引き継ぎ中です。状態を確認してください');recordTiming(j,'manual-run');j.next=Date.now();j.readyRetries=0;j.status='手動実行待ち';kick=true;}
+  else if(m.action==='now'){if(s.paused||!j.enabled||j.cancelledHandoff||j.transition||queuedHandoff(j))throw Error('停止中または引き継ぎ中です。状態を確認してください');recordTiming(j,'manual-run');j.next=Date.now();j.readyRetries=0;j.status='手動実行待ち';kick=true;}
   else throw Error('未対応の操作');
   await chrome.storage.local.set({jobs:s.jobs});
   await ensureAlarm();if(kick)requestTick();
