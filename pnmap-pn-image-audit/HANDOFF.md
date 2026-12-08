@@ -230,7 +230,7 @@
 - QueryOnly batch F：47.5〜42秒角30天体を個別検索し、21件出典記録（DSS2撮像利用記録1含む）、9件未解決（3072,4354,3214,32980,33510,2151,23451,1057,2390）。Kn 5のZenodoデータセットにPNG 329.7+01.4→052.4-09.9の訂正が明記され現行HASHと一致。We 4-5はDSS2を用いた形態研究記録を確認したが独立画像未確認。IPHASX J191716.5+181518はIPHASカタログとCLU表の同定・長径一致。直接画像目視0、採用0、再取得追加0。現行アプリ画像設定・旧目視済み重複0。小型3053＝非queryOnly2088＋queryOnly905＋既存設定・除外60。代表169、再取得18不変。詳細20261208-queryonly-batch-f.md（277a81b54b90d1992caa1554994094c857f50928）、キュー20261208-reconciled-queue-queryonly-f.json（20e8de94b3c91e2fd9a623b7c1802c6aeb52d596）。両方main再取得一致。過去の累計記録は引継ぎ値で独立再検証していない。アプリ・index変更なし、公開ブラウザ試験なし。
 
 ## 次回着手
-- 最優先の最新版キュー：`20261208-reconciled-queue-unknown-ae.json`。unknownProgress.examinedIds 446件を除外し、残220件（RP番号）から未処理画像を探索。出典・索引と実画像の確認を区別し、代表173・再取得待19を維持。原典Table7直接URL https://academic.oup.com/view-large/20896633 を活用し、Table6の別名も検索する。
+- 最優先の最新版キュー：`20261208-reconciled-queue-unknown-af.json`。unknownProgress.examinedIds 458件を除外し、残208件（RP番号）から未処理画像を探索。出典・索引と実画像の確認を区別し、代表173・再取得待19を維持。原典Table7直接URL https://academic.oup.com/view-large/20896633 を活用し、Table6の別名も検索する。
 - 最新キュー（優先）：`20261208-reconciled-queue-unknown-n.json`。unknownProgress.examinedIds 257件を除外し、残409件の初回画像探索を継続。PNmapに美しい実観測写真を表示することが主目的であり、検索・索引件数より実画像取得と品質確認・採用を優先する。別名・公式公開画像を活用。座標不一致は保留。既知長径queryOnly未試行0、未解決441は別管理。代表173、再取得待ち19。通常再取得は全PN初回検討終了後。
 - 統合キュー `20261208-reconciled-queue-unknown-e.json` を使用する。queryOnly441件は全件attemptedUnresolved、既知長径の未試行0件。次は長径未知・Possibleの未試行を独立キューとして確認し、全PN初回検索完了後に未解決・再取得を再検討する。。長径未知・Possibleは別枠。
 - 画質理由の遡及候補の既知手動パス台帳キーワード抽出は一巡したため、未処理の初回検索を継続する（pass65およびqueryOnly batch AKまでのIDを除外）。新たに適格な遡及候補が判明した場合のみ別集計で検証する。既採用9件は再評価しない。
@@ -453,3 +453,6 @@
 
 
 - Unknown batch AE（2026-12-08）：未処理12件のRP番号・RPJ別名個別検索各12回、画像検索2回、原典Table7個別照合12件。RP1317は現行HASH座標と原典の差3.211秒角で同定保留、他11件は既存座標照合済み。RP1315の双極構造、RP1310/1337の赤外線測光文献、RP1337の高励起PN記載を確認。RP1315 SkyView DSS2 RedおよびRP1337 CDS DSS2カラー取得失敗。別天体のHST集合画像を除外。原画像目視0、完全精査0、採用0、許諾済み再取得追加0。unknown初回探索446、出典369、未解決77、残220。代表173、再取得19。100件目標未達、旧台帳全照合未完、アプリ/index変更なし、公開実表示未試験。SMP38・J22・MG28の候補維持。詳細 `20261208-unknown-batch-ae.md`（af53bad30a93d722402ccc685524d1297f31fd53）、最新キュー `20261208-reconciled-queue-unknown-ae.json`（d5ad74e0b3e778bfa67f92813f05f09ff80d8dd9）、両方main再取得一致。次はRP1345以降。
+
+
+- Unknown batch AF（2026-12-08）：未処理12件のRP番号・別名検索、画像検索2回、原典Table7と既座標照合台帳10件、Table6 PDF第21頁（index20）目視。RP1400/SMP36およびRP1407/Sa110は現行HASHと0.006秒角以内一致。SMP36 STIS MIRVIS O6EL5B010のMAST個別観測記録に開口部閉鎖・ガイド星捕捉失敗等がありプレビューなし、この露出を不採用（他露出の品質未確認）。SAGE近傍赤外線源混入にも注意。RP1353 DSS2切り出し取得失敗。RP1354/1387の低励起記載、RP1378の双極形態を確認。原画像目視0、完全精査0、採用0、許諾済み再取得追加0。unknown初回探索458、出典381、未解決77、残208。代表173、再取得19。100件目標未達、旧台帳全照合未完、アプリ/index変更なし、公開実表示未試験。SMP38・J22・MG28候補維持。詳細 `20261208-unknown-batch-af.md`（54a917e3a738a262fb33f66b3e080fad70ea4e52）、最新キュー `20261208-reconciled-queue-unknown-af.json`（092513651c0a84de5c1fb757d3d5f8c6dc89dbaa）、両方main再取得一致。次はRP1408以降。
