@@ -1,0 +1,21 @@
+# Possible PN pass 1 (2026-12-08 JST)
+Current catalogue reconstructed by decoding both JS string literals and concatenating before JSON.parse (one record spans chunk boundary). 4692 unique HASH IDs, T/L 3817, P 875 (55 large,452 small,368 unknown). Legacy audit.csv / comparisons.csv / numeric pnOverviewProfiles crossmatch finds the same 46 P IDs (all large); excluded from initial search. Earlier broad search of 12 of those IDs performed before crossmatch was completed, not counted again. Remaining provisional 829 P IDs; historical manual ledgers, classic/featured exhaustiveness not yet verified. This is a new Possible scope separate from unknown T/L queue.
+12 individual names searched, two grouped image searches plus additional targeted queries. 
+|HASH|name|PNG|major arcsec|result|evidence|
+|---|---|---|---:|---|---|
+|17569|qparker-8|316.6+01.0|360|unresolved|no attributable exact result|
+|2622|Fr 2-6|274.2-09.7|350|catalogue|SIMBAD PN G274.2-09.7 / FP J0840-5754; thesis Fig page88 indexed only|
+|33555|StDr 162|162.7+03.2|342|image-source|PNnet exact HASH33555 IPHAS Halpha © IPHAS; gallery pixels/permission not verified|
+|2983|PHR J1625-4523|337.4+02.6|330|literature-only|2026 SDSO1 paper lists name; coordinate not confirmed|
+|2984|PHR J1635-4654|337.4+00.3|324|catalogue|SIMBAD PNG337.4+00.3 exact; diameter discrepancy 76.8x34.2 vs324x194 arcsec|
+|2711|PHR J1137-6548|295.4-04.0|322|catalogue|SIMBAD MASH bibliography exact name, coordinate consistent|
+|17543|Alves 6|057.9-09.8|300|image-viewed-rights-pending|Alves 6 author 22h55m Halpha OIII RGB, direct JPEG viewed, specific reuse permission absent, AstroBin inaccessible|
+|23431|Pa 156|235.9+23.2|300|literature-only|third-party catalogue name only, coordinate unverified|
+|23437|Pa 162|313.7-37.1|300|classification-caution|2026 MNRAS reports plate artefact; do not adopt or edit HASH based on search excerpt|
+|8214|IPHASX J194645.3+262211|062.4+00.6|290|catalogue|GTC paper exact HASH and coordinates; WZO2 thesis figure index|
+|8363|IPHASX J061602.5+175920|192.9+00.6|274|catalogue|CLU study exact name and coordinates; bad CLU image designation|
+|33921|Pa J 2053.0+0410|051.8-24.5|270|unresolved|no attributable exact result|
+
+Alves 6 image: https://www.imagingdeepspace.com/alves-6 ; direct https://cdn1.artcltn.com/storage/31639/01a016ad-2000-7377-9afb-a30f7599af86/alves6-v4_orig.jpg?w=1080 visually inspected (red shell, blue core, clear target, 1000x706 rendered). Author coordinates 20:15:10 +17:03:01.01 consistent with HASH. Capture 2024, Halpha/OIII/RGB 22h55m. https://www.astrobin.com/full/xm0evx/0/?mod=&real= and https://app.astrobin.com/i/xm0evx inaccessible; exact reuse permission not established. No unauthorized hotlink or adoption.
+Sources: https://simbad.idia.ac.za/simbad/sim-id?Ident=@3877755 ; https://simbad.idia.ac.za/simbad/sim-id?Ident=@3877978 ; https://simbad.idia.ac.za/simbad/sim-ref?bibcode=2006MNRAS.373...79P&simbo=on ; https://planetarynebulae.net/FR/page_np.php?id=1079 ; https://doi.org/10.1051/0004-6361/202659909 ; https://www.researchgate.net/publication/408514396_SDSO_1_is_a_Shocked_Ghost_Planetary_Nebula_in_Front_of_M_31 ; https://academic.oup.com/mnras/article/550/1/stag1120/8721378?login=false (Pa162 plate artefact, publisher full text inaccessible); https://academic.oup.com/mnras/article/520/1/773/6759436 ; https://doi.org/10.1088/1538-3873/adb4a0 ; https://outters.fr/wp/wp-content/uploads/2015/12/Frew_thesis_2008_final.pdf#page=88 (search index only, PDF retrieval failed); https://go-astronomy.com/planetary-nebulae.php (Pa156 name only). Unrelated StDr16 image excluded (not StDr162).
+12 first search attempts in provisional P queue; 1 original photo visually inspected, 0 fully vetted, 0 adopted, 0 permission-confirmed retries. 46 legacy excluded + 12 attempted =58/875, remaining817 provisional; 55/55 large excluded or searched. T/L unchanged, representatives173 and retry19 inherited. No app/index change; public UI untested; 100-target goal unmet. All-PN initial pass not complete; ordinary retries deferred.
