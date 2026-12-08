@@ -7,7 +7,7 @@ function route(u){try{const x=new URL(u);if(x.origin!=='https://chatgpt.com')ret
 // Only tabs created for this transition in the current browser session are trusted.
 // The new URL is accepted only with a matching session lease and local submission receipt.
 // No assistant messages or response contents are retrieved.
-const LEASE_VERSION=12;
+const LEASE_VERSION=13;
 const HANDOFF_URL_WAIT_MS=30*60000;
 const RECOVERY_COOLDOWN=30*60000;
 // Retry only statuses produced before a send click, with a bounded backoff.
@@ -31,21 +31,27 @@ const invalidTabs=new Set();
 const viewedTabs=new Set();
 const leaseKey=id=>'handoffLease:'+id;
 async function leaseFor(j){return (await chrome.storage.session.get(leaseKey(j.id)))[leaseKey(j.id)];}
-function owned(j,tab,lease){return !!(tab&&lease&&j.handoffNonce&&lease.version===LEASE_VERSION&&lease.nonce===j.handoffNonce&&lease.tabId===tab.id&&j.handoffTabId===tab.id&&j.tabId===tab.id&&!invalidTabs.has(tab.id));}
+function leaseMatchesJob(j,lease){
+ return !!(lease&&lease.version===LEASE_VERSION&&lease.jobId===j.id&&lease.sourceURL===j.url&&lease.message===j.handoff&&typeof j.handoff==='string'&&j.handoff.trim()&&j.handoffNonce&&lease.nonce===j.handoffNonce&&lease.markerVersion===1&&lease.tabId===j.handoffTabId&&lease.tabId===j.tabId);
+}
+function owned(j,tab,lease){return !!(tab&&leaseMatchesJob(j,lease)&&lease.tabId===tab.id&&!invalidTabs.has(tab.id));}
+function exclusiveHandoffTab(j,tab,jobs){return !!tab&&!jobs.some(x=>x.id!==j.id&&(x.tabId===tab.id||x.handoffTabId===tab.id||x.sourceTabId===tab.id));}
+function receiptMatchesJob(j,r){return !!(r&&r.jobId===j.id&&r.nonce===j.handoffNonce&&r.from==='home'&&(r.clicked===true||r.reset===true));}
 // A loading flag can persist after the composer has become usable. Only probe a stable, leased new home tab.
 function loadingHome(j,tab,now){return !!(j.transition==='new'&&!j.handoffSubmitted&&tab?.status==='loading'&&now<(j.handoffDeadline||0)&&route(tab.url).kind==='home'&&(!tab.pendingUrl||route(tab.pendingUrl).kind==='home'));}
 function transitionDecision(j,tab,jobs,now,lease){
  if(!tab)return {kind:'manual',reason:'引き継ぎ専用タブが見つかりません'};
  if(!lease)return {kind:'manual',reason:'引き継ぎセッション記録がありません'};
  if(lease.version!==LEASE_VERSION)return {kind:'manual',reason:'引き継ぎセッションの版が一致しません'};
- if(!j.handoffNonce||lease.nonce!==j.handoffNonce)return {kind:'manual',reason:'引き継ぎ識別子が一致しません'};
+ if(!leaseMatchesJob(j,lease))return {kind:'manual',reason:'引き継ぎ指示・ジョブ・元URLの照合不一致'};
+ if(!exclusiveHandoffTab(j,tab,jobs))return {kind:'manual',reason:'別ジョブと引き継ぎタブが重複'};
  if(lease.tabId!==tab.id||j.handoffTabId!==tab.id||j.tabId!==tab.id)return {kind:'manual',reason:'引き継ぎ専用タブIDが一致しません'};
  if(invalidTabs.has(tab.id))return {kind:'manual',reason:'引き継ぎタブの置換・終了を検出：手動確認が必要'};
  const current=route(tab.url), pending=tab.pendingUrl?route(tab.pendingUrl):null;
  const deadline=j.handoffDeadline||now;
  const known=u=>!u||jobs.some(y=>y.url===u)||(j.handoffKnownUrls||[]).includes(u);
  const receipt=lease.receipt;
- const validReceipt=j.transition==='await-url'&&j.handoffSubmitted===true&&now<deadline&&receipt?.nonce===j.handoffNonce&&receipt?.from==='home'&&Number.isFinite(receipt.at)&&receipt.at===j.handoffSentAt;
+ const validReceipt=j.transition==='await-url'&&j.handoffSubmitted===true&&now<deadline&&receiptMatchesJob(j,receipt)&&Number.isFinite(receipt.at)&&receipt.at===j.handoffSentAt;
  const awaitingClick=validReceipt&&(receipt.clicked===true||receipt.reset===true);
  // Viewing is harmless after the click. Once a candidate is observed, do not follow a different chat.
  const pinned=receipt?.observedURL||receipt?.url;
@@ -105,7 +111,7 @@ function planHandoffResume(j,tab,jobs,lease,now){
  if(jobs.some(x=>x.id!==j.id&&x.enabled&&x.transition))throw Error('別ジョブの引き継ぎ中です。終了後に再開してください');
  if(j.transition==='await-url'){
   const r=lease.receipt;
-  if(j.handoffSubmitted!==true||r?.nonce!==j.handoffNonce||r?.from!=='home'||!Number.isFinite(r.at)||r.at!==j.handoffSentAt||!(r.clicked===true||r.reset===true))throw Error('送信記録が確認できません。URL登録・再開を使用してください');
+  if(j.handoffSubmitted!==true||!receiptMatchesJob(j,r)||!Number.isFinite(r.at)||r.at!==j.handoffSentAt||!(r.clicked===true||r.reset===true))throw Error('送信記録が確認できません。URL登録・再開を使用してください');
  }else if(j.transition!=='new'||handoffMayHaveSent(j,lease,tab))throw Error('送信結果が不明です。再送信せずURL登録・再開を使用してください');
  const proposed={...j,handoffDeadline:now+(j.transition==='await-url'?HANDOFF_URL_WAIT_MS:300000)};
  const d=transitionDecision(proposed,tab,jobs,now,lease);
@@ -138,7 +144,7 @@ let pendingTick=false;
 let queue=Promise.resolve();
 const serialized=fn=>{const task=queue.then(fn);queue=task.catch(console.error);return task;};
 // Inspect only the composer and explicit status/alert UI, never assistant messages.
-async function pageAction(message,expected,handoffNonce,allowPreparedDraft=false,verifyOnly=false,markerVersion=0,allowOverwrite=false,loadingProbe=false){
+async function pageAction(message,expected,handoffNonce,allowPreparedDraft=false,verifyOnly=false,markerVersion=0,allowOverwrite=false,loadingProbe=false,handoffJobId=null){
  if(location.origin!=='https://chatgpt.com'||location.pathname.replace(/\/$/,'')!==(new URL(expected)).pathname.replace(/\/$/,''))return {status:'wrong-page',beforeSend:true};
  const visible=e=>!!e&&e.getClientRects().length>0;
  const pageStatus=()=>{
@@ -172,6 +178,8 @@ async function pageAction(message,expected,handoffNonce,allowPreparedDraft=false
  const initial=pageStatus();if(initial)return {...initial,beforeSend:!verifyOnly};
  // For URL registration, check warnings only; never inspect the composer.
  if(verifyOnly)return {status:'verify-ready'};
+ // A dedicated fresh handoff must not already contain a sent user turn.
+ if(handoffNonce&&(!handoffJobId||markerVersion!==1||document.querySelector('[data-message-author-role="user"]')))return {status:'handoff-target-mismatch',beforeSend:true};
  if(loadingProbe&&document.readyState==='loading')return {status:'handoff-loading',beforeSend:true};
  // Composer selection: prefer explicit identifiers, then a unique editable
  // control with composer-specific semantics. Never select arbitrary editors.
@@ -327,13 +335,40 @@ async function pageAction(message,expected,handoffNonce,allowPreparedDraft=false
  const finalStatus=pageStatus();if(finalStatus)return {...finalStatus,beforeSend:true};
  if(!refreshEditor()||findSend().send!==send||!send.isConnected||send.disabled||send.getAttribute('aria-disabled')==='true')return preClick('insert-uncertain','before-click','editor-or-button-changed');
  const verifiedDiagnostic=reboundDiagnostic();
+ if(handoffNonce&&document.querySelector('[data-message-author-role="user"]'))return {status:'handoff-target-mismatch',beforeSend:true};
  send.click();
  // Return evidence of the local click immediately, before a framework render
  // or navigation can invalidate the old composer. Do not claim acceptance yet.
- if(handoffNonce)return {status:'handoff-clicked',receipt:{nonce:handoffNonce,from:'home',clicked:true,reset:false},inputDiagnostic:verifiedDiagnostic};
+ if(handoffNonce)return {status:'handoff-clicked',receipt:{jobId:handoffJobId,nonce:handoffNonce,from:'home',clicked:true,reset:false},inputDiagnostic:verifiedDiagnostic};
  await new Promise(r=>setTimeout(r,700));
  const st=pageStatus();if(st&&st.status!=='busy')return st;
  return {status:value().trim()?'send-uncertain':'submitted',inputDiagnostic:verifiedDiagnostic};
+}
+// Read only the first user-authored message of the candidate, not assistant responses.
+// The full message was compared immediately before the click; matching both unique
+// envelope markers proves the candidate belongs to that operation, even when the
+// rendered UI escapes markdown or modifies whitespace. Never return message text.
+function verifyHandoffProof(expected,nonce){
+ try{
+  if(location.origin!=='https://chatgpt.com'||location.pathname.replace(/\/$/,'')!==(new URL(expected)).pathname.replace(/\/$/,'')||!(/^[a-f0-9-]{36}$/i.test(nonce)))return 'wrong-page';
+  const head='[[AC-HANDOFF-START:'+nonce+']]',tail='[[AC-HANDOFF-END:'+nonce+']]';
+  const turns=[...document.querySelectorAll('[data-message-author-role="user"]')];
+  if(!turns.length)return 'missing';
+  const turn=turns[0];
+  const nodes=[...turn.querySelectorAll('[data-message-content], .whitespace-pre-wrap, .user-message-bubble'),turn];
+  let foreign=false,partial=false;
+  for(const e of nodes){
+   for(const raw of [e.innerText,e.textContent]){
+    if(typeof raw!=='string')continue;
+    const text=raw.replace(/\s+/gu,'');
+    const markers=text.match(/\[\[AC-HANDOFF-(?:START|END):[a-f0-9-]{36}\]\]/gi)||[];
+    if(markers.some(m=>m!==head&&m!==tail))foreign=true;
+    if(markers.includes(head)||markers.includes(tail))partial=true;
+    if(markers.length===2&&markers[0]===head&&markers[1]===tail&&text.indexOf(tail)>text.indexOf(head)+head.length)return 'matched';
+   }
+  }
+  return foreign?'mismatch':partial?'missing':'missing';
+ }catch{return 'missing';}
 }
 // A service restriction is a hold, not a change to the user's enabled settings.
 // Keep a post-click result quarantined; never resume an uncertain submission.
@@ -386,7 +421,7 @@ async function startQueuedHandoff(j,jobs){
  // Persist a safe stop marker before creating a tab; a crash cannot retry blindly.
  j.handoffStartedAt=started;j.enabled=false;j.transition='new';j.handoffAttemptPending=false;j.handoffSubmitted=false;j.tabId=null;j.waitTab=false;j.status='専用タブ作成中（中断時は手動確認）';recordTiming(j,'handoff-start',started,wait);await save(jobs,false);
  if((await get()).paused){j.enabled=true;delete j.transition;delete j.handoffStartedAt;j.status='引き継ぎ順番待ち（制限・停止中）';await save(jobs,false);return;}
- const t=await createJobTab(j,'https://chatgpt.com/');j.tabId=t.id;j.handoffTabId=t.id;j.handoffKnownUrls=[...new Set([...known,...jobs.map(y=>y.url)])];j.handoffNonce=crypto.randomUUID();await chrome.storage.session.set({[leaseKey(j.id)]:{version:LEASE_VERSION,nonce:j.handoffNonce,tabId:t.id,markerVersion:1}});j.handoffSubmitted=false;j.handoffInteracted=false;j.handoffDeadline=Date.now()+300000;j.waitTab=true;j.enabled=true;j.next=Date.now()+60000;j.status='会話長上限：新規チャット準備中';delete j.handoffQueuedAt;await save(jobs,false);
+ const t=await createJobTab(j,'https://chatgpt.com/');j.tabId=t.id;j.handoffTabId=t.id;j.handoffKnownUrls=[...new Set([...known,...jobs.map(y=>y.url)])];j.handoffNonce=crypto.randomUUID();await chrome.storage.session.set({[leaseKey(j.id)]:{version:LEASE_VERSION,jobId:j.id,sourceURL:j.url,message:j.handoff,nonce:j.handoffNonce,tabId:t.id,markerVersion:1}});j.handoffSubmitted=false;j.handoffInteracted=false;j.handoffDeadline=Date.now()+300000;j.waitTab=true;j.enabled=true;j.next=Date.now()+60000;j.status='会話長上限：新規チャット準備中';delete j.handoffQueuedAt;await save(jobs,false);
 }
 // Window affinity is per job, not the settings tab or the last focused window.
 function rememberJobWindow(j,tab){
@@ -434,7 +469,7 @@ async function createJobTab(j,url,active=false,remember=true){
 // Recover an already identified URL before considering a fresh handoff.
 function pinnedURL(j,lease,jobs){
  const r=lease?.receipt,u=chatURL(r?.observedURL||r?.url);
- return j.transition==='await-url'&&j.handoffSubmitted===true&&lease?.version===LEASE_VERSION&&lease.nonce===j.handoffNonce&&lease.tabId===j.tabId&&j.tabId===j.handoffTabId&&r?.nonce===j.handoffNonce&&r?.from==='home'&&r.at===j.handoffSentAt&&(r.clicked===true||r.reset===true)&&u&&!jobs.some(y=>y.url===u)&&!(j.handoffKnownUrls||[]).includes(u)?u:null;
+ return j.transition==='await-url'&&j.handoffSubmitted===true&&leaseMatchesJob(j,lease)&&receiptMatchesJob(j,r)&&r.at===j.handoffSentAt&&r.proofVerified===true&&u&&!jobs.some(y=>y.url===u)&&!(j.handoffKnownUrls||[]).includes(u)?u:null;
 }
 function recoveryDelay(n){return n%3===0?RECOVERY_COOLDOWN:60000*2**((n-1)%3);}
 async function autoRecover(j,jobs,reason){
@@ -483,7 +518,15 @@ async function tick(){if(running)return;running=true;try{
    if(d.kind==='verify'||d.kind==='adopt'){
     // Pin the new URL; check explicit warnings, not composer state or generation state.
     const candidate=chatURL(d.url);
-    if(candidate){const lease=await leaseFor(j);if(!owned(j,tab,lease)||!lease.receipt){j.enabled=false;j.waitTab=false;j.status='送信記録の確認に失敗：手動確認';await save(s.jobs,false);continue;}if(!lease.receipt.observedURL)await chrome.storage.session.set({[leaseKey(j.id)]:{...lease,receipt:{...lease.receipt,observedURL:candidate}}});}
+    if(candidate){
+     const lease=await leaseFor(j);
+     if(!owned(j,tab,lease)||!receiptMatchesJob(j,lease.receipt)){j.enabled=false;j.waitTab=false;j.status='送信記録の照合失敗';await save(s.jobs,false);continue;}
+     let proof='missing';
+     try{proof=(await chrome.scripting.executeScript({target:{tabId:tab.id},func:verifyHandoffProof,args:[candidate,j.handoffNonce]}))[0]?.result||'missing';}catch{}
+     if(proof==='mismatch'){j.enabled=false;j.waitTab=false;j.status='別ジョブの引き継ぎ識別子を検出：登録せず別タブで復旧';recordTiming(j,'handoff-proof-mismatch');await save(s.jobs,false);continue;}
+     if(proof!=='matched'){j.next=Date.now()+60000;j.waitTab=true;j.status='送信済みの引き継ぎ識別子を確認中（未登録）';recordTiming(j,'handoff-proof-wait');await save(s.jobs,false);continue;}
+     if(!lease.receipt.proofVerified||lease.receipt.observedURL!==candidate)await chrome.storage.session.set({[leaseKey(j.id)]:{...lease,receipt:{...lease.receipt,observedURL:candidate,proofVerified:true}}});
+    }
     let check;try{check=(await chrome.scripting.executeScript({target:{tabId:tab.id},func:pageAction,args:['',d.url,null,false,true]}))[0]?.result;}catch{}
     const st=check?.status;
      if(check?.alertDiagnostic)recordTiming(j,st,Date.now(),null,null,check.alertDiagnostic);
@@ -496,7 +539,7 @@ async function tick(){if(running)return;running=true;try{
      const latest=await chrome.tabs.get(tab.id);const lease=await leaseFor(j);
      const again=transitionDecision(j,latest,s.jobs,Date.now(),lease);
      const tabs=await chrome.tabs.query({url:'https://chatgpt.com/*'});
-     if(again.kind==='adopt'&&again.url===candidate&&!tabs.some(t=>t.id!==j.tabId&&!(j.handoffPriorTabs||[]).includes(t.id)&&chatURL(t.url)===candidate)&&!invalidTabs.has(j.tabId)){
+     if(again.kind==='adopt'&&again.url===candidate&&leaseMatchesJob(j,lease)&&lease.receipt?.proofVerified===true&&lease.receipt.observedURL===candidate&&!tabs.some(t=>t.id!==j.tabId&&!(j.handoffPriorTabs||[]).includes(t.id)&&chatURL(t.url)===candidate)&&!invalidTabs.has(j.tabId)){
       if((await get()).paused)return;
       j.last=j.handoffSentAt;j.recoveryCount=0;recordTiming(j,'handoff-adopt',Date.now(),handoffElapsed(j));rememberRetired(j,candidate);j.url=candidate;rememberJobWindow(j,latest);j.sourceTabId=latest.id;clearTransition(j);j.waitTab=false;j.readyRetries=0;j.enabled=true;j.next=Date.now()+effectiveInterval(j)*60000;
       j.status='新規URLを自動登録（応答・実作業は未検証）';await save(s.jobs,false);await dropLease(j);continue;
@@ -519,10 +562,11 @@ async function tick(){if(running)return;running=true;try{
   if(j.transition==='new')j.handoffAttemptPending=true;
   j.enabled=false;j.status='送信処理中（中断時は手動確認）';recordTiming(j,'attempt');await save(s.jobs,false);const operationStarted=Date.now();
   const draftLease=j.transition==='new'?await leaseFor(j):null;
+  if(j.transition==='new'&&(!owned(j,tab,draftLease)||!exclusiveHandoffTab(j,tab,s.jobs)||draftLease.receipt)){j.status='送信前のジョブ・タブ・指示照合失敗';await save(s.jobs,false);continue;}
   const allowPreparedDraft=owned(j,tab,draftLease)&&draftLease.preClickDraft===true;
   const overwriteAllowed=j.transition==='new'&&owned(j,tab,draftLease)&&draftLease.markerVersion===1&&!draftLease.receipt&&!j.handoffSubmitted&&route(tab.url).kind==='home'&&(!tab.pendingUrl||route(tab.pendingUrl).kind==='home');
   const allowOverwrite=overwriteAllowed||(!j.transition&&chatURL(tab.url)===j.url&&(!tab.pendingUrl||chatURL(tab.pendingUrl)===j.url));
-  let result;try{result=(await chrome.scripting.executeScript({target:{tabId:tab.id},func:pageAction,args:[j.transition==='new'?j.handoff:j.message,j.transition==='new'?'https://chatgpt.com/':j.url,j.transition==='new'?j.handoffNonce:null,allowPreparedDraft,false,draftLease?.markerVersion===1?1:0,allowOverwrite,loadingProbe]}))[0]?.result}catch(e){recordTiming(j,'script-error',Date.now(),Date.now()-operationStarted);j.status='操作失敗：'+String(e.message||e)+'（手動確認が必要）';await save(s.jobs,false);continue;}
+  let result;try{result=(await chrome.scripting.executeScript({target:{tabId:tab.id},func:pageAction,args:[j.transition==='new'?draftLease.message:j.message,j.transition==='new'?'https://chatgpt.com/':j.url,j.transition==='new'?j.handoffNonce:null,allowPreparedDraft,false,draftLease?.markerVersion===1?1:0,allowOverwrite,loadingProbe,j.transition==='new'?j.id:null]}))[0]?.result}catch(e){recordTiming(j,'script-error',Date.now(),Date.now()-operationStarted);j.status='操作失敗：'+String(e.message||e)+'（手動確認が必要）';await save(s.jobs,false);continue;}
   const st=result?.status;recordTiming(j,st,Date.now(),Date.now()-operationStarted,result?.inputDiagnostic,result?.alertDiagnostic);
    if(st!=='network-error')j.networkChecks=0;
   if(j.transition==='new'&&result?.beforeSend===true)j.handoffAttemptPending=false;
@@ -539,17 +583,17 @@ async function tick(){if(running)return;running=true;try{
   }
   if(st==='handoff-clicked'&&j.transition==='new'){
    const lease=await leaseFor(j),receipt=result?.receipt;
-   if(!owned(j,tab,lease)||receipt?.nonce!==j.handoffNonce||receipt.from!=='home'||receipt.clicked!==true){j.enabled=false;j.waitTab=false;j.status='引き継ぎ送信操作の証跡不足：手動確認';await save(s.jobs,false);continue;}
+   if(!owned(j,tab,lease)||!receiptMatchesJob(j,receipt)||receipt.clicked!==true){j.enabled=false;j.waitTab=false;j.status='引き継ぎ送信操作の証跡不足：手動確認';await save(s.jobs,false);continue;}
    j.handoffSentAt=Date.now();await chrome.storage.session.set({[leaseKey(j.id)]:{...lease,preClickDraft:false,receipt:{...receipt,at:j.handoffSentAt}}});
    j.transition='await-url';j.handoffSubmitted=true;j.handoffDeadline=Date.now()+HANDOFF_URL_WAIT_MS;j.enabled=true;j.waitTab=true;j.next=Date.now();j.status='送信操作済み：新規URL確認待ち（再送信なし）';await save(s.jobs,false);requestTick();continue;
   }
   if(st==='submitted'){j.readyRetries=0;j.recoveryCount=0;j.enabled=true;j.last=Date.now();j.next=j.last+effectiveInterval(j)*60000;j.status='送信操作完了（応答・実作業は未検証）';if(j.transition==='new'){
     const lease=await leaseFor(j);const receipt=result?.receipt;
-    if(!owned(j,tab,lease)||receipt?.nonce!==j.handoffNonce||receipt.from!=='home'||receipt.reset!==true){j.enabled=false;j.waitTab=false;j.status='引き継ぎ送信の証跡不足：手動確認';await save(s.jobs,false);continue;}
+    if(!owned(j,tab,lease)||!receiptMatchesJob(j,receipt)||receipt.reset!==true){j.enabled=false;j.waitTab=false;j.status='引き継ぎ送信の証跡不足：手動確認';await save(s.jobs,false);continue;}
     j.handoffSentAt=Date.now();await chrome.storage.session.set({[leaseKey(j.id)]:{...lease,preClickDraft:false,receipt:{...receipt,at:j.handoffSentAt}}});
     j.transition='await-url';j.handoffSubmitted=true;j.handoffDeadline=Date.now()+HANDOFF_URL_WAIT_MS;j.waitTab=true;j.next=Date.now();j.status='引き継ぎ送信操作完了：新規URL確定待ち';
    }await save(s.jobs,false);continue;}
-  if(j.transition==='new'&&result?.beforeSend===true&&['handoff-loading','no-editor','insert-empty','insert-uncertain','send-missing','send-disabled','draft','ambiguous-editor','send-ambiguous','network-error','wrong-page'].includes(st)){if(await autoRecover(j,s.jobs,'新規タブ準備失敗：'+st))continue;}
+  if(j.transition==='new'&&result?.beforeSend===true&&['handoff-loading','no-editor','insert-empty','insert-uncertain','send-missing','send-disabled','draft','ambiguous-editor','send-ambiguous','network-error','wrong-page','handoff-target-mismatch'].includes(st)){if(await autoRecover(j,s.jobs,'新規タブ準備失敗：'+st))continue;}
   if(st==='handoff-loading'&&j.transition==='new'&&result.beforeSend===true){j.enabled=true;j.waitTab=true;j.next=Date.now()+60000;j.status='引き継ぎ入力欄の準備待ち（未送信）';await save(s.jobs,false);continue;}
   if(st==='busy'){j.enabled=true;j.waitTab=false;j.next=Date.now()+60000;if(j.transition==='new'&&!j.handoffSubmitted)j.handoffDeadline=j.next+300000;j.status='回答中：延期';await save(s.jobs,false);continue;}
   if(st==='network-error'){
@@ -584,7 +628,7 @@ async function quarantineLegacy(){
  if(s.paused)return;
  for(const j of s.jobs){
   if(j.cancelledHandoff||(!j.enabled&&/^(?:手動停止|引き継ぎを取り消しました|引き継ぎ取消|対象URL変更)/.test(j.status||'')))continue;
-  if(j.transition&&(await leaseFor(j))?.version!==LEASE_VERSION){await autoRecover(j,s.jobs,'再起動後の引き継ぎ復旧');continue;}
+  if(j.transition&&!leaseMatchesJob(j,await leaseFor(j))){await autoRecover(j,s.jobs,'再起動後の引き継ぎ復旧');continue;}
   if(!j.enabled&&/^(?:停止：|送信処理中|専用タブ作成中|操作失敗|自動復旧処理中|個別ジョブの処理失敗|引き継ぎ先の|引き継ぎ送信|送信結果未確認|通信エラー|対象外のChatGPTページ|旧版または再起動後|引き継ぎ準備が)/.test(j.status||''))await autoRecover(j,s.jobs,j.status);
  }
 }
@@ -639,6 +683,7 @@ chrome.runtime.onMessage.addListener((m,sender,respond)=>{
    let tab;try{tab=await chrome.tabs.get(j.handoffTabId)}catch{}
    const u=recoveryURL(j,tab,s.jobs);
    if(!u||u!==chatURL(m.url))throw Error('引き継ぎ先のURLが未確定または変更されています。再確認してください');
+   let proof='missing';try{proof=(await chrome.scripting.executeScript({target:{tabId:tab.id},func:verifyHandoffProof,args:[u,j.handoffNonce]}))[0]?.result;}catch{}if(proof!=='matched')throw Error('このジョブの引き継ぎ識別子を確認できません。再開で別タブを作り直します。');
    const sentAt=j.handoffSentAt;
    recordTiming(j,'handoff-confirm',Date.now(),handoffElapsed(j));rememberRetired(j,u);j.url=u;j.tabId=tab.id;rememberJobWindow(j,tab);j.sourceTabId=tab.id;clearTransition(j);j.waitTab=false;j.readyRetries=0;
    if(Number.isFinite(sentAt))j.last=sentAt;
