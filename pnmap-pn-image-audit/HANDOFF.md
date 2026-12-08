@@ -480,3 +480,6 @@
 
 
 - Unknown batch AJ独立画像出典調査（2026-12-08）：RP1595〜1660の12件、原典Table6/7照合、5件新規座標照合（全件0.017秒角以内）、SMP13/19のHST公式集合図の個別サムネイル2件を目視。ギャラリーはAll Rights Reserved明記、独立原画像取得・転載許諾未確認で採用0。RP1607近傍赤色AGB源・RP1631 RCrB候補の分類注意（HASH分類変更なし）。原画像目視0、完全精査0、再取得追加0。unknown初回探索506/666、出典429、残160。代表173、再取得19。アプリ/index変更なし、公開実表示未試験、100件目標未達。詳細 `20261208-unknown-batch-aj-image-source-audit.md`（d81e38e5545451ca76bc5a9b9cb0549477ffed7f）、キュー `20261208-reconciled-queue-unknown-aj.json`（d05cf9480c0b2c922a7f790b88aaa190f385ce6e）。
+
+
+- AJ独立MAST補足：同じ12件は並行AJ更新済みのため重複加算なし。SMP13/RP1602とSMP19/RP1605のHST8271観測ログ・個別MAST品質記録を確認。O5BM04010/05010（MIRVIS各120秒）は品質OK・公開済みだがプレビューなし、対応するG750M/G430MのデータセットIDも記録。候補FITS取得は失敗（実製品名未照合）、ギャラリーの個別画像は未取得・権利未確認。両天体を原観測データ取得候補に追加（許諾済み画像再取得19件とは別）。Mo9/11/14のHST9077訪問3B/3D/3G取り消し。原画像目視0、採用0、追加初回探索0、最新キュー維持。`20261208-unknown-batch-aj-mast-supplement.md`（55fedcb35829ff81dedb1f307b54d7be2a69e3fc、commit 0f9b005cdd37c82e6c0bf6f479df631f37b1d376、再取得一致）。
