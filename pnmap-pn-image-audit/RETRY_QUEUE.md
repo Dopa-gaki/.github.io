@@ -1,15 +1,14 @@
 # PNmap — 掲載許諾済み画像の再取得台帳
 
-2026-12-08 作成。ユーザーの指示：全PNの初回検討終了後のみ再取得を実施する。初回検討中は台帳への記録のみ。ライセンス不明、既知の画質不適合、単なる未発見は対象外。個別画像の対象・撮影者・許諾範囲・画像品質を再取得時にも再確認する。
+2026-12-08 作成。ユーザーの指示：通常は全PNの初回検討終了後のみ再取得を実施する。初回検討中は台帳への記録のみ。2026-12-08の明示指示による一回限りの先行再取得は実施済み。次回は通常の初回探索へ戻る。ライセンス不明、既知の画質不適合、単なる未発見は対象外。個別画像の対象・撮影者・許諾範囲・画像品質を再取得時にも再確認する。
 
-## 待機中（21候補、うち条件付き候補を含む）
+## 待機中（20候補、うち条件付き候補を含む）
 
 | HASH ID | 天体 | 候補・根拠 | 取得失敗理由 | 状態・条件 |
 |---|---|---|---|---|
 | 390 | Abell 56 | [Astrobasics Abell](https://astrobasics.de/en/gallery/catalogs/abell/) のJerryyyyyの個別ライセンス付き画像（manual-small-pn-pass2） | 対応する原画像が取得できなかった。別撮影者の画像は座標・同一性に問題あり | 待機。Jerryyyyy版のみ。個別ライセンス種別・座標を再確認 |
 | 693 | IC 351 | Thomas_Riessler、CC BY-NC-SA 4.0、[ライセンス記録](https://astrobasics.de/en/gallery/catalogs/ic-2/)、[原ページ](https://telescopius.com/pictures/view/22277/deep_sky/IC/351/planetary-nebula/by-thomas_riessler?dso_id=592&from=dso)（priority pass10） | 原ページ取得不能 | 待機。第三者個別記録、非商用のみ、画像同一性再確認 |
 | 604 | IC 5217 | Thomas_Riessler、CC BY-NC-SA 4.0、[ライセンス記録](https://astrobasics.de/en/gallery/catalogs/ic-2/)（priority pass11） | 対応原画像取得不能 | 待機。第三者個別記録、非商用のみ、画像同一性再確認 |
-| 781 | M 1-14 | Solomon Hendrix、CC BY 2.0、[Commons原ページ](https://commons.wikimedia.org/wiki/File:HST_PN_M_1-14.png)（priority pass11、Flickrライセンス確認記録） | 原PNGが読み込めなかった | 待機。色・画質・対象を確認 |
 | 3064 | PHR J1724-3859 | Fragkou et al.、[arXiv HTML Figure 1](https://arxiv.org/html/2511.15115v1)、[原PNG](https://arxiv.org/html/2511.15115v1/PHR1724-3859e.png)、[機関リポジトリ](https://hub.hku.hk/handle/10722/382435)；論文CC BY-NC-ND 4.0 | 原PNGへのアクセス失敗（other-pn-pass2） | 待機・条件付き。SHS図版個別の第三者権利と無改変・非商用利用条件を確認してから採用。条件未確認のまま掲載しない |
 | 709 | K 2-1 | Patthehorse、CC BY-NC-SA 4.0、[Astrobasics個別記録](https://astrobasics.de/galerie/kataloge/sonstige/)（other pass3） | 該当撮影者の原画像URLを特定できず、画像取得未達 | 条件付き待機。原画像と許諾の同一性、反射星雲との分類の不一致を確認し、PNとしての採用可否を判断。非商用のみ |
 | 8458 | Ou 1 | Sebastian Täubert、CC BY-NC-SA 4.0、[撮影者自身のポートフォリオ](https://astrobasics.de/galerie/portfolio/sonstige/) のOu1（LRGB/Hα/OIII、6h07m、4022×2746） | ページの解析結果では直接画像URLを取得できず、コンテナからのHTTPS接続もDNS失敗 | 待機。原画像の取得、対象の全体構図・解像度確認。広視野でNGC 1491も写るため必要に応じ許諾条件に従ってトリミングを検討。初回全PN終了後のみ |
@@ -43,3 +42,7 @@
 - HASH 663 BV 5-3：AstroPix 1280px版を無加工採用。
 
 過去台帳の初回遡及抽出はmanual small 1–3、priority 1–12、other 1、manual widefield、large 2–3の関連行を確認した範囲。large 4–5やさらに古い監査の完全な遡及照合は未完。すでに低解像度版を採用済みで原寸だけ取得不能だった候補はこの台帳には含めない。通常の全PN終了後再取得フェーズの試行0。画質理由の遡及採用はユーザー指示による例外。
+
+## 先行再取得（2026-12-08、例外終了）
+- HASH 781 M 1-14：Commons原PNG取得・目視成功、CC BY 2.0、アプリ登録済み。待機から除外。
+- その他20件は待機継続。個別結果は `20261208-retry-exception1.md`。次回は未処理初回探索に戻る。
