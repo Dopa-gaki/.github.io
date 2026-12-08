@@ -2,6 +2,7 @@
 import hashlib
 import json
 import re
+import runpy
 import subprocess
 import urllib.error
 import wave
@@ -137,7 +138,8 @@ def chunks(text):
         if buf.strip():
             yield buf
 
-digest = hashlib.sha256((voice_signature + json.dumps(segments, ensure_ascii=False)).encode()).hexdigest()[:16]
+build_fingerprint = runpy.run_path(str(root / "audio-reuse.py"))["fingerprint"]()
+digest = hashlib.sha256((build_fingerprint + voice_signature + json.dumps(segments, ensure_ascii=False)).encode()).hexdigest()[:16]
 marks = []
 paragraphs = []
 current_id = None
@@ -164,6 +166,6 @@ name = "audiobook-" + digest + ".m4a"
 subprocess.run(["ffmpeg", "-y", "-hide_banner", "-loglevel", "error", "-i", str(out / "audio.wav"), "-c:a", "aac", "-b:a", "64k", "-metadata", "comment=" + CREDIT, "-movflags", "+faststart", str(out / name)], check=True)
 (out / "audio.wav").unlink()
 assert (out / name).stat().st_size > 100000
-manifest = {"version": digest, "voice": CREDIT + "・" + VOICE_NAME, "voice_key": VOICE_KEY, "engine_version": engine_version, "file": name, "duration": round(count / sample_rate, 3), "chapters": marks, "paragraphs": paragraphs, "html_version": re.search(r"HTML版 v1\.\d+", soup.get_text()).group(0)}
+manifest = {"build_fingerprint": build_fingerprint, "version": digest, "voice": CREDIT + "・" + VOICE_NAME, "voice_key": VOICE_KEY, "engine_version": engine_version, "file": name, "duration": round(count / sample_rate, 3), "chapters": marks, "paragraphs": paragraphs, "html_version": re.search(r"HTML版 v1\.\d+", soup.get_text()).group(0)}
 (out / "chapters.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
 print(json.dumps({"file": name, "duration": manifest["duration"], "markers": len(marks), "bytes": (out / name).stat().st_size}))
