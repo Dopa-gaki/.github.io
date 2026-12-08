@@ -1,0 +1,28 @@
+# QueryOnly evidence batch I — 2026-12-08 JST
+
+22 targets 37–36 arcsec; individually searched by designation, with catalogue finds and targeted image search. 16 individual source matches (14 bibliographic, 1 survey lead, 1 image lead), 6 unresolved. Target image direct visual checks 0; two image search thumbnails were unrelated Ek 7 and rejected. No independent reusable portrait verified, adoption 0, retry addition 0. Legacy audit all 22 台帳登録のみ, comparisons.csv overlap 0, numeric-key application profiles overlap 0; exhaustive classic/featured cross-match not independently repeated. Current index and app unchanged. Prior counts inherited rather than independently validated.
+
+- 2171 | PHR J1804-2757 | 37 | 002.9-03.0 | queryOnly | — — Exact-name search and catalogue find returned other objects, no exact match.
+- 2208 | PHR J1731-2216 | 37 | 003.9+06.1 | queryOnly | — — Exact-name search and catalogue find returned other objects, no exact match.
+- 2837 | PHR J1459-6511 | 37 | 315.8-05.5 | biblio | https://www.academia.edu/13854559/The_H%CE%B1_surface_brightness_radius_relation_a_robust_statistical_distance_indicator_for_planetary_nebulae — Frew et al. indexed table, exact name and PNG, 37x33 arcsec.
+- 2877 | PHR J1528-5831 | 37 | 322.1-01.6 | biblio | https://go-astronomy.com/planetary-nebulae.php — Exact name line 2512; external Possible and 29 arcsec vs HASH L 37; retain HASH.
+- 3096 | PHR J1743-3749 | 37 | 352.2-04.3 | biblio | https://go-astronomy.com/planetary-nebulae.php — Exact name in search index, 37 arcsec.
+- 4301 | MPA J1804-2926 | 37 | 001.6-03.7 | biblio | https://go-astronomy.com/planetary-nebulae.php — Exact name line 219, Likely.
+- 4580 | WRAY 16-26 | 37 | 256.9+03.6 | biblio | https://simbad.idia.ac.za/simbad/sim-ref?bibcode=2022RAA....22h5013A&simbo=on — Exact WRAY 16-26 designation, PN? in bibliography. No image identified.
+- 4405 | DPV 1 | 36.9 | 010.4+04.4 | biblio | https://academic.oup.com/view-large/83070767 — Frew et al. Table 11 exact DPV 1 and PNG, 44x44 arcsec vs HASH 36.9; retain HASH.
+- 1006 | Hen 2-123 | 36.5 | 323.9+02.4 | biblio | https://simbad.idia.ac.za/simbad/sim-id?Ident=%403440945&Name=WRAY+16-175&submit=submit — Exact alias WRAY 16-175; central-star catalogue https://www.researchgate.net/publication/341565459_Catalogue_of_central_stars_of_planetary_nebulae_Expanded_edition matches PNG; Frew table 6.9x6.6 vs HASH 36.5, retain HASH; unrelated Hen 2-116 and Mz 1 excluded.
+- 2072 | MPA J1803-3043 | 36 | 000.3-04.2a | biblio | https://www.researchgate.net/publication/368572196_The_variability_and_radial_velocity_of_planetary_nebulae_central_stars — Exact name in table with radial velocity, no picture.
+- 2153 | PHR J1746-2611 | 36 | 002.4+01.1 | biblio | https://simbad.idia.ac.za/simbad/sim-id?Ident=%403878197&Name=PN+G002.4%2B01.1&submit=submit — Exact name and PNG; K2 table https://academic.oup.com/view-large/284225644 gives EPIC 251248643. Third-party WR102 article mentions object; not established portrait.
+- 2269 | PHR J1744-2103 | 36 | 006.5+04.3 | queryOnly | — — Exact-name search and catalogue find no exact match.
+- 2322 | PHR J1750-1803 | 36 | 009.9+04.5 | biblio | https://simbad.cfa.harvard.edu/simbad/sim-basic?Ident=267.56907+%09-18.11167++&submit=SIMBAD+search — Exact designation and PN type in region result.
+- 2357 | PHR J1742-1256 | 36 | 013.4+08.8 | biblio | https://go-astronomy.com/planetary-nebulae.php — Exact name and 36 arcsec in indexed result.
+- 2812 | PHR J1351-5429 | 36 | 311.6+07.3 | biblio | https://go-astronomy.com/planetary-nebulae.php — Exact name line 2396, 36 arcsec.
+- 2970 | PHR J1734-5649 | 36 | 334.9-12.8 | queryOnly | — — Exact-name search and catalogue find no exact match.
+- 3160 | PHR J1713-2957 | 36 | 355.2+05.2 | biblio | https://academic.oup.com/mnras/article/506/4/5223/6322834 — Exact designation in binary central star study, period 0.1667 d.
+- 4544 | PM 1-20 | 36 | 198.9+00.7 | queryOnly | — — PM 1-20 and PNG search returned different M 1-20; excluded.
+- 8273 | IPHASX J234318.0+635717 | 36 | 115.5+02.0 | biblio | https://www.researchgate.net/publication/263582551_First_release_of_the_IPHAS_catalogue_of_new_extended_planetary_nebulae — Exact name, PNG and 36 arcsec in IPHAS catalogue; CLU study https://www.researchgate.net/publication/389427724_Prospects_for_Systematic_Planetary_Nebulae_Detection_with_the_Census_of_the_Local_Universe_Narrowband_Survey reports faint. Individual panel not established.
+- 23326 | Kn 103 | 36 | 346.2-05.5 | queryOnly | — — Exact Kn 103 and PNG search no exact confirmed result.
+- 31786 | Pre 7 | 36 | 066.2+01.9 | survey_lead | https://planetarynebulae.net/EN/page_np.php?id=181 — Opened target page: exact designation, PNG and 0.6 arcmin; lists DSS2, IPHAS, WISE etc. DSS2 Color direct https://planetarynebulae.net/surveys_S/Pre_7_DSS2_Color_S.jpg failed to open; page all rights reserved. No image viewed, no standalone reuse permission.
+- 33849 | PaEk 1 | 36 | 043.5+02.2 | image_lead | https://planetarynebulae.net/EN/page_np.php?id=1215 — Opened exact object page, PNG 43.5+02.2 and 0.6 arcmin, Halpha/[O III]/SHO gallery credited ©S. Eklund. No permission or image pixel verification. Search returned unrelated Ek 7 images (PNG 084.1-09.9), excluded. A&A optical/radio contour figure indexed https://doi.org/10.1051/0004-6361/202556899 but DOI open failed.
+
+Resolved: 2837, 2877, 3096, 4301, 4580, 4405, 1006, 2072, 2153, 2322, 2357, 2812, 3160, 8273, 31786, 33849. Unresolved: 2171, 2208, 2269, 2970, 4544, 23326. NonQueryOnly 2113→2129; queryOnly 880→864. Representatives 169, retry 18 unchanged. Source matches are not full visual audits.
