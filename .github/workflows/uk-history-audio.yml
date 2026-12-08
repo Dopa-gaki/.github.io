@@ -7,6 +7,7 @@ on:
       - 'uk-history/index.html'
       - '.github/workflows/uk-history-audio.yml'
       - 'uk-history/build-audio.py'
+      - 'uk-history/audio-reuse.py'
 permissions:
   contents: write
   pages: write
@@ -45,7 +46,23 @@ jobs:
             sudo apt-get update -qq
             sudo apt-get install -y ffmpeg
           fi
+      - name: Check whether published audio is current
+        id: reuse
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="uk-history-audio$AUDIO_SUFFIX"
+          if [ "$GITHUB_EVENT_NAME" != "workflow_dispatch" ] &&
+             git fetch origin "refs/heads/$tag" &&
+             git show FETCH_HEAD:chapters.json > "$RUNNER_TEMP/reuse-release.json" &&
+             gh release view "$tag" --json assets > "$RUNNER_TEMP/reuse-assets.json" &&
+             python uk-history/audio-reuse.py "$HISTORY_VOICE" "uk-history/$AUDIO_DIR" "$RUNNER_TEMP/reuse-release.json" "$RUNNER_TEMP/reuse-assets.json"; then
+            echo "reuse=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "reuse=false" >> "$GITHUB_OUTPUT"
+          fi
       - name: Restore synthesized sentence cache
+        if: ${{ steps.reuse.outputs.reuse != 'true' }}
         id: sentence-cache
         uses: actions/cache/restore@v4
         with:
@@ -54,6 +71,7 @@ jobs:
           restore-keys: |
             nemo-uk-history-${{ matrix.voice }}-
       - name: Start VOICEVOX Nemo
+        if: ${{ steps.reuse.outputs.reuse != 'true' }}
         run: |
           docker run -d --name history-nemo -p 127.0.0.1:50021:50121 voicevox/voicevox_nemo_engine:cpu-ubuntu20.04-latest
           for attempt in $(seq 1 300); do
@@ -70,14 +88,16 @@ jobs:
           docker logs history-nemo
           exit 1
       - name: Generate a single continuous audio track
+        if: ${{ steps.reuse.outputs.reuse != 'true' }}
         run: python uk-history/build-audio.py
       - name: Save synthesized sentences even after a failed build
-        if: ${{ always() && !cancelled() }}
+        if: ${{ always() && !cancelled() && steps.reuse.outputs.reuse == 'false' && steps.sentence-cache.outputs.cache-primary-key != '' }}
         uses: actions/cache/save@v4
         with:
           path: ~/.cache/history-audio-nemo/uk-history
           key: ${{ steps.sentence-cache.outputs.cache-primary-key }}
       - name: Publish audio as dedicated release assets
+        if: ${{ steps.reuse.outputs.reuse != 'true' }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -102,6 +122,7 @@ jobs:
             git push origin "HEAD:refs/heads/$tag"
           fi
       - name: Publish browser-compatible audio on the Pages source
+        if: ${{ steps.reuse.outputs.reuse != 'true' }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
