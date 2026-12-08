@@ -226,11 +226,11 @@
 - QueryOnly batch F：47.5〜42秒角30天体を個別検索し、21件出典記録（DSS2撮像利用記録1含む）、9件未解決（3072,4354,3214,32980,33510,2151,23451,1057,2390）。Kn 5のZenodoデータセットにPNG 329.7+01.4→052.4-09.9の訂正が明記され現行HASHと一致。We 4-5はDSS2を用いた形態研究記録を確認したが独立画像未確認。IPHASX J191716.5+181518はIPHASカタログとCLU表の同定・長径一致。直接画像目視0、採用0、再取得追加0。現行アプリ画像設定・旧目視済み重複0。小型3053＝非queryOnly2088＋queryOnly905＋既存設定・除外60。代表169、再取得18不変。詳細20261208-queryonly-batch-f.md（277a81b54b90d1992caa1554994094c857f50928）、キュー20261208-reconciled-queue-queryonly-f.json（20e8de94b3c91e2fd9a623b7c1802c6aeb52d596）。両方main再取得一致。過去の累計記録は引継ぎ値で独立再検証していない。アプリ・index変更なし、公開ブラウザ試験なし。
 
 ## 次回着手
-- 統合キュー `20261208-reconciled-queue-queryonly-n.json` を使用する。queryOnly776件のうちattemptedUnresolved 75件は後回しにし、未試行701件を長径降順に先行する（次：PHR J1822-0529、PHR J1119-6002、PHR J1152-6234、PHR J1205-6600、PHR J1237-5640）。長径未知・Possibleは別枠。
-- 画質理由の遡及候補の既知手動パス台帳キーワード抽出は一巡したため、未処理の初回検索を継続する（pass65およびqueryOnly batch NまでのIDを除外）。新たに適格な遡及候補が判明した場合のみ別集計で検証する。既採用9件は再評価しない。
+- 統合キュー `20261208-reconciled-queue-queryonly-o.json` を使用する。queryOnly759件のうちattemptedUnresolved 83件は後回しにし、未試行676件を長径降順に先行する（次：PHR J1551-5653、IPHASX J200224.3+304845、JaSt 96、Hf 2-1、PHR J1759-2853）。長径未知・Possibleは別枠。
+- 画質理由の遡及候補の既知手動パス台帳キーワード抽出は一巡したため、未処理の初回検索を継続する（pass65およびqueryOnly batch OまでのIDを除外）。新たに適格な遡及候補が判明した場合のみ別集計で検証する。既採用9件は再評価しない。
 - おすすめ23天体は完了扱い。再点検を通常の作業に含めない。
 - 最新アプリの pnOverviewProfiles と classic/featured 画像設定、および既存パス台帳を照合して7優先カタログに属する未処理PNをHASH IDで重複排除し、長径順に抽出。暫定優先対象の初回検索は終了したため、その他の未検討PNへ進む（UIクロスマッチの差は別途区別する）。
-- その他PN pass65およびqueryOnly batch Nまで・優先カタログpass12まで・小型pass3までを含む全過去の手動台帳・予備調査4件・おすすめ23件・登録済み画像を除外し、次の未検討天体を抽出する。
+- その他PN pass65およびqueryOnly batch Oまで・優先カタログpass12まで・小型pass3までを含む全過去の手動台帳・予備調査4件・おすすめ23件・登録済み画像を除外し、次の未検討天体を抽出する。
 - 予備調査済み4件（639,8355,8550,551）も除外する。
 - 初回検討中は既検討天体を再検索しない。全PNの初回検討終了後、取得失敗専用台帳 `RETRY_QUEUE.md` に記録された許諾済み候補だけを再取得する。明示的な個別修正指示と画質理由の遡及採用は例外。
 
@@ -240,9 +240,9 @@
 - カタログ assets/pnmap-hashEmbedded-01.js、assets/pnmap-hashEmbedded-02.js。画像設定 pnOverviewProfiles 等。記録 pnmap-pn-image-audit/（本ファイルを含む）。
 - 毎回 main から最新版を取得し、他の変更を上書きしない。新規チャットは最初に本ファイルと最新パス台帳を読む。
 
-- 次回はその他PN pass65およびqueryOnly batch Nまでの検索投入IDと補正のHen 2-102（964）を除外し、長径順の残存候補を発見済みのaudit.csv・comparisons.csv・pnOverviewProfiles・classic/featuredと検索前に照合し、未検討HASH T/L・0<長径<300秒角を長径順に再抽出して処理する。既知長径T/L終了後は長径未知とPossibleも初回検討し、その後のみ再取得フェーズを開始する。毎回、実際の変更をコミットし、台帳とHANDOFFを再取得して検証する。
+- 次回はその他PN pass65およびqueryOnly batch Oまでの検索投入IDと補正のHen 2-102（964）を除外し、長径順の残存候補を発見済みのaudit.csv・comparisons.csv・pnOverviewProfiles・classic/featuredと検索前に照合し、未検討HASH T/L・0<長径<300秒角を長径順に再抽出して処理する。既知長径T/L終了後は長径未知とPossibleも初回検討し、その後のみ再取得フェーズを開始する。毎回、実際の変更をコミットし、台帳とHANDOFFを再取得して検証する。
 
-- 過去passのqueryOnly 776件は個別結果未確認として別枠に残す。個別結果確認済み天体は通常再検討しない。全PN初回検討完了を宣言する前にqueryOnlyを解消する。許諾済み取得失敗の再取得フェーズとは区別する。
+- 過去passのqueryOnly 759件は個別結果未確認として別枠に残す。個別結果確認済み天体は通常再検討しない。全PN初回検討完了を宣言する前にqueryOnlyを解消する。許諾済み取得失敗の再取得フェーズとは区別する。
 
 ## 検証と報告
 - 毎回、許諾済み取得失敗候補を `RETRY_QUEUE.md` に追記し、初回未検討数とは別に管理する。過去台帳の遡及抽出も行うが、その段階では画像の再取得を試みない。
@@ -274,3 +274,6 @@
 
 
 - QueryOnly batch N（2026-12-08）：29〜27秒角24天体を個別検索、17件個別出典（文献14、画像候補1、直接目視・保留2）、未解決7（2097,2129,2275,2671,2882,2962,2858）。Kn 3はPNG・長径一致、WIYN 3.5m Hα単色像（219×222 JPEG）とJacoby 2010 Fig.4 PDF第7頁を直接目視、淡い楕円殻・内部構造確認、個別許諾と現行画像比較未確認。Kn 21はPNG一致、SDSS irg 666×666を直接目視、青色楕円殻は淡く画素粗い、個別許諾・既存比較未確認。Jacoby Fig.5スクリーンショット失敗。WSLS 1はHα撮像カタログ・Zenodo atlas DOI確認、Zenodo取得失敗・利用条件未確認。SB 44の同名恒星除外。旧audit.csv全24件台帳登録のみ、comparisons.csv・アプリ数値キー画像設定重複0、classic/featured網羅的照合未実施。採用0、再取得追加0、代表169、再取得19。小型3053＝非queryOnly2217＋queryOnly776（未試行701、試行済み75）＋既存設定・除外60。アプリ・index変更なし、公開ブラウザ未試験、過去累計は引継ぎ値。詳細 `20261208-queryonly-batch-n.md`（57561ac512516e19042f4bfd367ba45b40950070）、最新キュー `20261208-reconciled-queue-queryonly-n.json`（7a2b2a5fb7cfb9ef01cb75f3ffc6fa6e183f8498）、両方main再取得一致。次は PHR J1822-0529、PHR J1119-6002、PHR J1152-6234、PHR J1205-6600、PHR J1237-5640。
+
+
+- QueryOnly batch O（2026-12-08）：27〜25.5秒角25天体を個別検索、17件出典確認（文献14、撮像候補2、直接目視・保留1）、未解決8（2693,2748,2893,3170,2953,3159,3166,948）。IPHASX J195248.8+255359（Sab119）はCambridge論文Fig.1/2 PDF第2頁を直接目視、Hα+[N II]疑似色とSpitzer 3波長合成。Hsia & Zhang 2014 Fig.3、Sabin et al. 2021 Fig.A8/A3/A4のスクリーンショット失敗、Sab36とSab44もカラー図版索引確認。個別転載許諾・原画像未確認のため採用0、再取得追加0。PNGのみ一致のBMP J1800-3600等は未解決に維持。旧audit.csv全25件台帳登録のみ、comparisons.csv・アプリ数値キー画像設定重複0、classic/featured網羅的照合未実施。代表169、再取得19。小型3053＝非queryOnly2234＋queryOnly759（未試行676、試行済み83）＋既存設定・除外60。アプリ・index変更なし、公開ブラウザ未試験、過去累計は引継ぎ値。詳細 `20261208-queryonly-batch-o.md`（cec970309c4e451da3743a59d4bb8e6693094998）、最新キュー `20261208-reconciled-queue-queryonly-o.json`（b35b0ec127674dc23ec400bd2e1b03611b57ab1a）、両方main再取得一致。次は PHR J1551-5653、IPHASX J200224.3+304845、JaSt 96、Hf 2-1、PHR J1759-2853。
