@@ -683,3 +683,6 @@
 
 
 - Possible別経路探索第4回（2026-12-09 JST）：15件追加試行、累計51/742、残691。IPHASX J034659.8+484900のP. Le Du 2019観測票PDF index0を直接目視、DSS2 Blue負像とPanSTARRSカラー像。明るい星とハローが見えるが対象星雲の殻は判別困難、[OIII]5007・Hα検出と近接恒星連続光混入、追加観測が必要と原票記載。個別図版転載許諾未確認。IPHASX J051733.3+393027の観測票とIPHAS 2014全PDF取得不能、MN60は原著HTML Table1で55秒角・座標確認、24μm図版の所在確認のみ、直接画像未取得。MIPSGAL・MASH・SIMBADの個別名やPNGの資料検索を含む。初代MASH一括img列取得はVizieR CGI/ASU TSV両方失敗、推測番号採用なし。目視1（観測票内）、独立カラー0、採用0、完全精査0、代表画像画素比較未実施、アプリ・画像・UI変更なし、公開実表示未試験。最新版索引 `20261209-possible-alternate-pass04.json`（72e9721b8ccac5452ed4d64eee7d38f9bdadb2c6）main再取得一致。指示変更なし。
+
+
+- 通常再取得追加（2026-12-09 JST）：6件（Abell71, Hen2-138, Hen2-41, K4-8, Ou1, IC351）を別経路で再試行。Abell71はNico Carverの同一広域SHO作品をCommonsで発見、960/1920px JPEG直接目視、CC BY-SA 2.0（Commons Flickr review）および作者サイトCC BY-SA 4.0、対象は右下の青い小円形（幅約3%）。原寸・縮小版のコンテナ取得失敗、DNS失敗、切り出し不可。IC351はWebb Deep-Sky SocietyのThomas Riessler 600pxカラーJPEGを直接目視（青い殻と中心星）、Astrobasicsの同作者Telescopius作品のCC BY-NC-SA 4.0と照合したが個別画像同一性未確定、SDSS DR14 CC BY4.0 JPEGも直接目視したが中心飽和。Hen2-138原PNGは白表示再現。Hen2-41 Flickr取得不能、Astrobasics個別ライセンス再確認、K4-8原URL未特定、Ou1作者個別ライセンス確認・画像リンクは同ページに戻る。新規採用0、完全精査0、目視対象3（Abell71, IC351, Hen2-138の白表示を別記、正常像は2天体）。代表176、正式待機17、Possible別経路51/742・残691は不変。画像設定・UI変更なし、公開実表示未試験。取得待ち台帳に直接URLを記録。次回は別経路で画素取得・許諾同一性確認を優先。
