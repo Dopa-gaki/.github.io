@@ -7,12 +7,13 @@ function runRegression(html){
  // Exercise the actual inline player code; skip only automatic network polling.
  const source="return "+script.slice(0,start).trim()+'return {configure,playAt,seek,save,move,matchesNarration,positionInVoice,playbackTime,availableVoices};})()';
  const map=new Map(),store=new Map(),handlers={};
- function node(id,tag="DIV",txt=""){let listeners={};return {id,tagName:tag,textContent:txt,options:[],value:"1",paused:true,ended:false,currentTime:0,readyState:0,classList:{add(){},remove(){},contains(){return false}},addEventListener(k,f){(listeners[k]??=[]).push(f)},emit(k){for(const f of listeners[k]||[])f()},click(){this.emit("click")},play(){this.paused=false;return Promise.resolve()},pause(){this.paused=true},removeAttribute(){},cloneNode(){return this},querySelectorAll(){return []},matches(){return false},getBoundingClientRect(){return {top:100,bottom:120,height:20}}}}
+ function node(id,tag="DIV",txt=""){let listeners={};return {id,tagName:tag,textContent:txt,options:[],value:"1",paused:true,ended:false,currentTime:0,readyState:0,classList:{add(){},remove(){},contains(){return false}},addEventListener(k,f){(listeners[k]??=[]).push(f)},emit(k){for(const f of listeners[k]||[])f()},click(){this.emit("click")},play(){this.playCalls=(this.playCalls||0)+1;this.paused=false;return Promise.resolve()},pause(){this.paused=true},removeAttribute(){},cloneNode(){return this},querySelectorAll(){return []},matches(){return false},getBoundingClientRect(){return {top:100,bottom:120,height:20}}}}
  const intro=node("intro","H2","序 テスト"),chap=node("chapter","H2","第1章 テスト");map.set("intro",intro);map.set("chapter",chap);
  const doc={getElementById(id){if(!map.has(id))map.set(id,node(id));return map.get(id)},querySelectorAll(){return []},querySelector(){return {children:[intro,chap]}},baseURI:"https://example.test/",body:node("body"),hidden:false,addEventListener(){}};
  const win={innerHeight:800,matchMedia(){return {matches:true}},scrollBy(){},addEventListener(){}};
  const nav={mediaSession:{setActionHandler(k,f){handlers[k]=f}}};
- const api=new Function("document","window","navigator","localStorage",source)(doc,win,nav,{getItem:k=>store.get(k)||null,setItem:(k,v)=>store.set(k,v),removeItem:k=>store.delete(k)});
+ const MockURL=class{constructor(relative,base){this.href=base+relative}}; // Only relative paths against the fixed test base are needed.
+ const api=new Function("document","window","navigator","localStorage","URL",source)(doc,win,nav,{getItem:k=>store.get(k)||null,setItem:(k,v)=>store.set(k,v),removeItem:k=>store.delete(k)},MockURL);
  const d={file:"audiobook-0123456789abcdef.m4a",duration:100,chapters:[{id:"intro",title:"序",time:0},{id:"chapter",title:"第1章",time:40}],paragraphs:[{id:"intro",text:intro.textContent,time:0},{id:"chapter",text:chap.textContent,time:40}],voice_key:"male3",version:"test"};
  const results=[];const check=(name,actual,expected)=>results.push({name,pass:actual===expected,actual,expected});
  check("configure",api.configure(d),true);
@@ -46,6 +47,25 @@ function runRegression(html){
  check("active switch maps position back",api.playbackTime(),70);
  check("active switch persists new file immediately",savedPosition().file,d.file);
  check("active switch persists position immediately",savedPosition().time,70);
+ api.configure({...d,pages_file:"audiobook.mp3"},"pages");
+ api.playAt(55);audio.pause();
+ const pausedCalls=audio.playCalls;
+ audio.error={code:2};audio.emit("error");
+ check("paused fallback does not autoplay",audio.paused,true);
+ check("paused fallback does not invoke play",audio.playCalls,pausedCalls);
+ check("paused fallback keeps requested position",api.playbackTime(),55);
+ check("paused fallback stores resume time",savedPosition().time,55);
+ check("fallback selects M4A",doc.getElementById("tts-audio-download").href.endsWith(d.file),true);
+ audio.readyState=1;audio.emit("loadedmetadata");
+ check("fallback loads requested position",audio.currentTime,55);
+ check("metadata load leaves paused fallback paused",audio.paused,true);
+ api.configure({...d,pages_file:"audiobook.mp3"},"pages");
+ api.playAt(40);const playingCalls=audio.playCalls;
+ audio.readyState=0;audio.emit("error");
+ check("playing fallback invokes play once",audio.playCalls,playingCalls+1);
+ check("playing fallback keeps position",api.playbackTime(),40);
+ audio.emit("error");
+ check("repeated fallback error does not retry",audio.playCalls,playingCalls+1);
  return results;
 }
 const results = runRegression(fs.readFileSync(path.join(__dirname,"index.html"),"utf8"));
