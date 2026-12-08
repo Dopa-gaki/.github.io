@@ -1,4 +1,4 @@
-importScripts('timing.js');
+importScripts('timing.js','archive.js');
 const get=async()=>({jobs:[],paused:false,...await chrome.storage.local.get(['jobs','paused','pauseKind'])});
 const save=async(jobs,paused)=>chrome.storage.local.set(paused?{jobs,paused:true}:{jobs});
 const chatURL=u=>{try{const p=new URL(u);return p.origin==='https://chatgpt.com'&&/^\/c\/[a-z0-9-]+\/?$/i.test(p.pathname)?p.origin+p.pathname.replace(/\/$/,''):null}catch{return null}};
@@ -401,6 +401,7 @@ async function tick(){if(running)return;running=true;try{
   finally{if((j.transition||queuedHandoff(j))&&!j.enabled){logHandoffFailure(j);await save(s.jobs,false);}}
  }
  await save(s.jobs,false);
+ try{await archiveOldChat(s.jobs);}catch(e){console.warn('Archive cleanup:',e);}
  }finally{running=false;}}
 function requestTick(){
  if(pendingTick)return;
