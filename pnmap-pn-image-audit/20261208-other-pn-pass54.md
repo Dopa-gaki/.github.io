@@ -1,0 +1,25 @@
+# Other PN pass 54 — 2026-12-08 JST
+
+19 new exact-name searches, HASH T/L, 3.5–3.2 arcsec. Current main app, index, both HASH chunks, HANDOFF and pass53 fetched. Row-ID scan of other pass1–53, priority pass1–12, small1–3 and recommended pass1 found no collisions. Legacy CSV not fully reconciled. Counts: {"biblio":11,"queryOnly":2,"lead":3,"rejected":1,"adopted":2}. Three images directly viewed, two adopted; no verified-license acquisition failure. Search-index PDF references not opened. No old survey pixel comparison or browser regression.
+
+- 2503 | MPA J1921+0132 | 3.5 | biblio | https://simbad.idia.ac.za/simbad/sim-id?Ident=%404700939&Name=MPA+J1921%2B0132&submit=submit — exact SIMBAD entry
+- 2794 | PKP1338-6456 | 3.5 | queryOnly | — — two exact-name searches yielded no attributable result reviewed
+- 4400 | GLMP 844 | 3.5 | biblio | https://academic.oup.com/view-large/119969498 — name and PNG in table
+- 8186 | IRAS 18257-0908 | 3.5 | biblio | https://simbad.idia.ac.za/simbad/sim-id?Ident=%402598748&Name=IRAS+18257-0908&submit=submit — SIMBAD candidate; HASH unchanged
+- 10085 | IPHAS J194957.59+232600.6 | 3.5 | lead | https://www.astrobin.com/xqkc46/?nc=user&no-redirect=&view=table — Ryan Génier wide-field Sh2-92 image explicitly mentions target; search result indicates CC BY-NC-ND, not verified standalone or inspected; no cropping/adoption
+- 10156 | IPHAS J201954.23+430559.6 | 3.5 | biblio | https://planetarynebulae.net/EN/tableau_spectres.php?class=3 — exact spectroscopy listing
+- 15366 | [UHP2009] VLA G012.1175+01.1965 | 3.5 | biblio | https://www.academia.edu/13006695/The_RMS_survey — radio survey exact name and PN classification
+- 23370 | Kn 87 | 3.5 | queryOnly | — — two exact-name queries, no attributable result reviewed
+- 32154 | DeGaPe 49 | 3.5 | lead | https://planetarynebulae.net/EN/page_np.php?id=56 — PNG matches, SHO images credited ©APO_Team and site rights reserved; individual reuse permission not confirmed
+- 115 | KFL 12 | 3.4 | biblio | https://simbad.idia.ac.za/simbad/sim-id?Ident=%402432262&Name=PN+KFL+++12&submit=submit — SIMBAD entry
+- 479 | K 3-42 | 3.4 | biblio | https://simbad.idia.ac.za/simbad/sim-id?Ident=%406281737&Name=PN+K++3-42&submit=submit — SIMBAD entry
+- 1164 | H 1-8 | 3.4 | lead | https://www.pnebulae.net/scheda.php?id=621 — HST gallery and morphological description, independent original and permission unverified
+- 1203 | H 2-23 | 3.4 | biblio | https://simbad.idia.ac.za/simbad/sim-id?Ident=%402367524&Name=PN+H++2-23&submit=submit — SIMBAD entry
+- 4209 | JaSt 66 | 3.4 | biblio | https://academic.oup.com/mnras/article/468/1/272/2993892 — name and PNG in abundance table
+- 916 | Hen 2-73 | 3.3 | rejected | https://www.pnebulae.net/Gallery/img/68962ffb09242.png — 300x250 colour HST-derived gallery image directly inspected; bright ring, faint outer structure, noise; processing/republication license not verified, not adopted; https://www.pnebulae.net/scheda.php?id=785
+- 1313 | Th 3-35 | 3.3 | biblio | https://simbad.idia.ac.za/simbad/sim-id?Ident=%402412129&Name=PN+Th++3-35&submit=submit — SIMBAD entry
+- 8785 | JaSt 83 | 3.3 | biblio | https://www.researchgate.net/publication/361206172_A_new_statistical_distance_scale_for_planetary_nebulae_based_on_Gaia_EDR3 — Gaia distance-table search result
+- 930 | He 2-86 | 3.2 | adopted | https://commons.wikimedia.org/wiki/File:Henize_2-86.png — Solomon Hendrix (solomon/theantarcticsun), HST WFPC2 F658N/F656N and synthetic green; CC BY 2.0, Flickr review 2019-09-28; original 837x528 PNG directly viewed https://upload.wikimedia.org/wikipedia/commons/3/3c/Henize_2-86.png ; bilateral extended lobes and bright central structure visible, some noise, unchanged, limited flag. PN G300.7-02.0 confirmed in https://doi.org/10.1093/MNRAS/STX1991 . HASH long diameter 3.2; literature total extent differs; no catalogue change. No old survey pixel comparison.
+- 1058 | Hen 3-1333 | 3.2 | adopted | https://esahubble.org/images/potw1207a/ — ESA/Hubble & NASA, ACS 435/606 nm and synthetic green. Official release 790x790 JPEG directly viewed after initial direct-open error, using official page download link https://cdn.esahubble.org/archives/images/large/potw1207a.jpg ; asymmetric blue/orange nebula and dust structure visible, glare/noise, unchanged, limited flag. CC BY 4.0 verified on individual Commons record https://commons.wikimedia.org/wiki/File:A_sheep_in_Wolf-Rayet%E2%80%99s_clothing_(potw1207a).jpg and its embedded metadata; official general copyright URL open failed. Identity independently corroborated by https://doi.org/10.1093/mnras/sty1053 . No old survey pixel comparison.
+
+App commit 2932acbe0552196c3d2ab3b329eaeb9cf789db1f, cache commit b6d138c745a7c2e6ea678bc4d4e9eb2ebc7aeb10. Exact main refetch for both, app inverse diff verifies only two profiles inserted. Provisional cumulative small search subjects 2807+19=2826, unsubmitted 178-19=159, queryOnly 1023+2=1025. Ledger registrations 165+2=167 (large 30, small 137), retry queue 17 unchanged. Next: remaining 3.2 arcsec and smaller non-priority targets. Counts provisional, not an exhaustive catalogue reconciliation.
