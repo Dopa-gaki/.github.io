@@ -211,6 +211,8 @@
 
 - QueryOnly batch A：長径84〜70.8秒角の25天体を個別検索、21件の個別出典確認、4件未解決（33001,2845,2666,2656）。Kn 25はJacoby et al. (2010) Fig.2・4のHα像をPDF第5・7頁で目視、転載許諾未確認。SFO 1はBray FallsのHα/[O III]撮影記録を確認したが個別許諾・画素未確認。新規代表0、再取得追加0、アプリ・index変更なし。並行作業pass65のサーベイ設定のみ26件の結果と重複なく統合。小型3053の内訳：標準調査行2993（非queryOnly1983、queryOnly1010）、release/manual-only57、featured-only3、その他未照合0、サーベイのみ0。代表169、再取得18不変。旧CSV・全件目視・公開ブラウザ未検証。詳細20261208-other-pn-pass65-queryonly-a.md（0467ff99cd9de9b27429c1e66b071558d2aee6b2）、統合キュー20261208-reconciled-queue-queryonly-a.json（c5948c74e3ccd585dd6327f97c5d85724c907814）。両方再取得一致。
 
+- 旧CSV発見・照合（2026-12-08）：GitHub過去コミット760b93f1e47bc3234d11f49347c088bf382f7553等からファイル名を特定し、現行mainの `pnmap-pn-image-audit/audit.csv`（4723行、HASH ID重複排除4692、実画像目視220、台帳登録のみ4503行）、`comparisons.csv`（1982比較行、220 ID）、`priority.csv`（4692行）を実取得。旧目視済みの既知長径小型T/Lは95 ID。pass63のqueryOnly＋pass64–65追加の計1031 IDのうち旧実画像目視と重複はKn 76（23359）の1件。pass65のサーベイのみ26 IDは全件旧目視済みだったことが判明（当時は未照合のため再検索した）。旧サーベイ目視と独立カラー代表画像検索は別作業であり、目視済みだけを根拠にqueryOnlyを解消しない。旧CSVの所在不明という記録は解消済み。照合結果・元blob SHAは `20261208-legacy-csv-reconciliation.json`（b6904c47357d0e9c5b0149d9101359c0fe977e6b）に保存、main再取得一致。以後検索前に旧CSVを照合し、サーベイ目視済みの再調査を避ける。アプリ・画像変更なし。
+
 ## 次回着手
 - 統合キュー `20261208-reconciled-queue-queryonly-a.json` を使用する。queryOnly1010件のうち今回の未解決4件およびKn 76はattemptedUnresolvedに記録し、未試行のIDを長径降順に先行する（次：HaTr 1、ESO 40-11、MPA J1729-4043、PHR J1710-3732、MPA 1758-2841）。残りを一巡後に未解決分を再確認する。サーベイのみ26件はpass65で調査済み。長径未知676・Possible875は別枠。
 - 画質理由の遡及候補の既知手動パス台帳キーワード抽出は一巡したため、未処理の初回検索を継続する（pass65およびqueryOnly batch AまでのIDを除外）。新たに適格な遡及候補が判明した場合のみ別集計で検証する。既採用9件は再評価しない。
@@ -226,7 +228,7 @@
 - カタログ assets/pnmap-hashEmbedded-01.js、assets/pnmap-hashEmbedded-02.js。画像設定 pnOverviewProfiles 等。記録 pnmap-pn-image-audit/（本ファイルを含む）。
 - 毎回 main から最新版を取得し、他の変更を上書きしない。新規チャットは最初に本ファイルと最新パス台帳を読む。
 
-- 次回はその他PN pass65およびqueryOnly batch Aまでの検索投入IDと補正のHen 2-102（964）を除外し、長径順の残存候補を旧監査CSV・pnOverviewProfiles・classic/featuredと検索前に照合し、未検討HASH T/L・0<長径<300秒角を長径順に再抽出して処理する。既知長径T/L終了後は長径未知とPossibleも初回検討し、その後のみ再取得フェーズを開始する。毎回、実際の変更をコミットし、台帳とHANDOFFを再取得して検証する。
+- 次回はその他PN pass65およびqueryOnly batch Aまでの検索投入IDと補正のHen 2-102（964）を除外し、長径順の残存候補を発見済みのaudit.csv・comparisons.csv・pnOverviewProfiles・classic/featuredと検索前に照合し、未検討HASH T/L・0<長径<300秒角を長径順に再抽出して処理する。既知長径T/L終了後は長径未知とPossibleも初回検討し、その後のみ再取得フェーズを開始する。毎回、実際の変更をコミットし、台帳とHANDOFFを再取得して検証する。
 
 - 過去passのqueryOnly 1010件は個別結果未確認として別枠に残す。個別結果確認済み天体は通常再検討しない。全PN初回検討完了を宣言する前にqueryOnlyを解消する。許諾済み取得失敗の再取得フェーズとは区別する。
 
