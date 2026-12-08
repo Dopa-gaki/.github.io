@@ -207,15 +207,16 @@ async function pageAction(message,expected,handoffNonce,allowPreparedDraft=false
  const reboundDiagnostic=()=>marked?diagnostic('before-click',replacedStale?'stale-draft-replaced':rebound?'marker-rebound':'marker-match'):rebound?diagnostic('before-click','editor-rebound'):null;
  let ownDraft=false;
  // Use the same composer discovery as insertion and rebind. A previously viewed
- // tab may replace a complete extension-marked draft, but not arbitrary user text.
- function completeMarkedDraft(text){
-  return /^\[\[AC-HANDOFF-START:([a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12})\]\](?:(?!\[\[AC-HANDOFF-(?:START|END):)[\s\S])+\[\[AC-HANDOFF-END:\1\]\]$/i.test(compact(text));
+ // tab may replace an extension-marked draft, even if its end was not restored.
+ // The newly inserted draft still requires matching start AND end markers before send.
+ function markedDraft(text){
+  return /^\[\[AC-HANDOFF-START:[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}\]\]/i.test(compact(text));
  }
  const overwriteReason=()=>{
   if(!marked||!allowOverwrite)return 'overwrite-not-authorized';
   if(document.hasFocus()||location.origin!=='https://chatgpt.com'||location.pathname!=='/')return 'overwrite-active-or-page';
   const candidates=composerCandidates();if(!editor.isConnected||candidates.length!==1||candidates[0]!==editor)return 'overwrite-editor-mismatch';
-  if(allowOverwrite==='marked-only'&&!completeMarkedDraft(value())&&!completeMarkedDraft(structuralText(editor)))return 'overwrite-unmarked-protected';
+  if(allowOverwrite==='marked-only'&&!markedDraft(value())&&!markedDraft(structuralText(editor)))return 'overwrite-unmarked-protected';
   return null;
  };
  const canOverwrite=()=>overwriteReason()===null;
@@ -224,9 +225,16 @@ async function pageAction(message,expected,handoffNonce,allowPreparedDraft=false
   if(handoffNonce&&(allowPreparedDraft||canOverwrite())&&matches()){ownDraft=true;}
   else{
    if(!canOverwrite())return {status:'draft',beforeSend:true,inputDiagnostic:diagnostic('existing-draft',marked?overwriteReason()||compare().reason:'unowned-draft')};
+   const previous=compact(value());
    editor.focus();
    const beforeSelection=pageStatus();if(beforeSelection)return {...beforeSelection,beforeSend:true};
-   if(!canOverwrite())return changedDraft();
+   // Focusing can replace the composer. Reacquire only the same draft in a unique editor.
+   const freshCandidates=composerCandidates();
+   if(freshCandidates.length!==1)return changedDraft();
+   editor=freshCandidates[0];
+   if(compact(value())!==previous||!canOverwrite())return changedDraft();
+   if(document.activeElement!==editor&&!editor.contains(document.activeElement))editor.focus();
+   if(compact(value())!==previous||!canOverwrite())return changedDraft();
    if(editor.tagName==='TEXTAREA'){
     editor.setSelectionRange(0,editor.value.length);
     if(editor.selectionStart!==0||editor.selectionEnd!==editor.value.length)return changedDraft();
@@ -237,7 +245,7 @@ async function pageAction(message,expected,handoffNonce,allowPreparedDraft=false
     if(selection.rangeCount!==1||selection.getRangeAt(0).compareBoundaryPoints(0,range)!==0||selection.getRangeAt(0).compareBoundaryPoints(2,range)!==0)return changedDraft();
    }
    const alert=pageStatus();if(alert)return {...alert,beforeSend:true};
-   if(!canOverwrite())return changedDraft();
+   if(compact(value())!==previous||!canOverwrite())return changedDraft();
    document.execCommand('insertText',false,payload);ownDraft=true;replacedStale=true;
   }
  }else{
@@ -404,7 +412,7 @@ async function tick(){if(running)return;running=true;try{
    }await save(s.jobs,false);continue;}
   if(st==='handoff-loading'&&j.transition==='new'&&result.beforeSend===true){j.enabled=true;j.waitTab=true;j.next=Date.now()+60000;j.status='引き継ぎ入力欄の準備待ち（未送信）';await save(s.jobs,false);continue;}
   if(st==='busy'){j.enabled=true;j.waitTab=false;j.next=Date.now()+60000;if(j.transition==='new'&&!j.handoffSubmitted)j.handoffDeadline=j.next+300000;j.status='回答中：延期';await save(s.jobs,false);continue;}
-  if(schedulePreSendWait(j,st,Date.now())){await save(s.jobs,false);continue;}
+  if(schedulePreSendWait(j,st,Date.now())){if(st==='draft'&&result?.inputDiagnostic?.reason)j.status+=' ／ '+result.inputDiagnostic.reason;await save(s.jobs,false);continue;}
   j.status='停止：'+({ 'no-editor':'入力欄が見つかりません', 'ambiguous-editor':'入力欄の候補が複数あります（誤送信防止）', 'draft':'下書きがあります', 'unknown-alert':'未確認の警告画面', 'wrong-page':'対象と異なるページ', 'insert-uncertain':'入力を確認できません', 'send-unavailable':'送信ボタンが利用できません', 'send-missing':'入力後8秒待っても送信ボタンを認識できません（下書きを確認）', 'send-disabled':'入力後8秒待っても送信ボタンが有効になりません（下書きを確認）', 'send-ambiguous':'送信ボタン候補が複数あります（誤送信防止）', 'send-uncertain':'送信結果を確認できません'}[st]||st||'unknown')+'（手動確認）';await save(s.jobs,false);
   }catch(e){j.enabled=false;j.waitTab=false;j.status='個別ジョブの処理失敗：手動確認';recordTiming(j,'script-error');await save(s.jobs,false);console.error('Job failed',e);}
   finally{if((j.transition||queuedHandoff(j))&&!j.enabled){logHandoffFailure(j);await save(s.jobs,false);}}
