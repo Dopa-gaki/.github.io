@@ -29,3 +29,5 @@ Sources:
 - ESA montage https://esahubble.org/images/opo0009a/ includes other objects, excluded. SMC SMP17/20/22/24 are different targets, excluded.
 
 12 first-search attempts, 12 catalogue associations, 8 newly independently coordinate matched, 0 target original photos viewed, 0 fully vetted, 0 adopted, 0 new permission-confirmed retries. Unknown 506→518/666; provenance 429→441; unresolved77; remaining160→148. Representatives173 and retries19 unchanged. App/index unchanged; public UI not tested; old ledger exhaustive dedup incomplete; 100-target goal not reached. Next RP1697 onward.
+
+Parallel-update reconciliation: another AK worker committed the same 12 IDs while this independent audit was running. All counts above describe the shared batch, not additional progress. Canonical queue is 20261208-reconciled-queue-unknown-ak.json, blob 878e0b7bd2381351bca16a0e0e8cce7f8b8ea18d. This audit is supplemental; additional new attempts 0. SMP17/22 HST 9077 visit55/56 withdrawal and independent SMP20 imaging reference retained. No app changes.
