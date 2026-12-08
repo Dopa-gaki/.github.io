@@ -25,3 +25,5 @@ RP1807 CDS DSS2 color URL https://alasky.cds.unistra.fr/hips-image-services/hips
 Image search returned other LMC targets in https://archive.stsci.edu/hst/mcpn/lmc_morph.html and https://esahubble.org/images/opo0009a/ ; none identified as current targets. MG8 SMC literature refers to distinct object.
 
 12 initial search attempts, 12 catalogue associations, 5 new coordinate matches, 0 original individual photos inspected, 0 complete vetting, 0 adopted, 0 permission-confirmed retry additions. Unknown 542→554/666; provenance 465→477; unresolved77 unchanged; remaining124→112. Representatives173, retries19 unchanged. No app/index change, public display untested, old-ledger dedup incomplete, 100-target goal unmet. Next RP1848 onward.
+
+Parallel reconciliation: a separate AN worker committed the same 12 IDs; the canonical queue is 20261208-reconciled-queue-unknown-an-rp1791-1823.json (355c3806a5f249d7c710b1d0f72bed3abc5062ce). The above figures describe the shared batch, not additional progress. Independent supplemental findings include conflicting RP1805 infrared detection descriptions. No duplicate counting.
