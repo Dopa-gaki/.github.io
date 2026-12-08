@@ -33,6 +33,8 @@
 
 | 1239 | H 1-43 | Wen et al. (2026), A&A 707 A331, [DOI](https://doi.org/10.1051/0004-6361/202556930), [著者論文掲載ページ](https://www.researchgate.net/publication/400909106_A_study_of_four_multipolar_planetary_nebulae_in_the_Galactic_bulge) に論文CC BY 4.0と著者によるHST WFPC2 F656N処理画像（Fig. 1）の記載あり | 出版社HTML・PDF・DOIアクセス失敗、独立パネル取得・直接目視未達 | 条件付き待機。全PN初回検討終了後、Fig. 1の対象パネルの第三者権利除外有無、実画像・形態・解像度・旧画像比較を確認し、切り出しを明記する。単波長グレースケールでありカラー画像ではない。 |
 
+| 4432 | IPHASX J221118.0+552841 | Sabin, Toalá, Ramos-Larios & Guerrero (2022), [Frontiers Fig.1B](https://www.frontiersin.org/journals/astronomy-and-space-sciences/articles/10.3389/fspas.2022.897904/full), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), [原図](https://www.frontiersin.org/files/Articles/897904/xml-images/fspas-09-897904-g001.webp) | Webで原図を直接目視できたがコンテナからWebP取得失敗、右パネル切り出し不能 | 待機。NOT [N II]/Hα/[O III] RGB、右Bのみ切り出す（左Aは別天体）、著者・論文・ライセンス・切り出し明記、原寸品質・旧サーベイ比較を確認。全PN初回検討終了後に再取得 |
+
 ## 画質基準変更による採用済み（待機外）
 - HASH 588 K 1-16：1000px版を無加工採用（非商用、第三者個別許諾記録）。
 - HASH 663 BV 5-3：AstroPix 1280px版を無加工採用。
