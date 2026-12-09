@@ -120,11 +120,11 @@ function planHandoffResume(j,tab,jobs,lease,now){
  if(d.kind==='manual')throw Error(d.reason+'：URL登録・再開を使用してください');
  return {enabled:true,next:now,waitTab:true,readyRetries:0,handoffDeadline:proposed.handoffDeadline,...(j.transition==='new'?{handoffStartedAt:now,handoffAttemptPending:false}:{}),status:j.transition==='await-url'?'手動再開：新規URL確認のみ（再送信なし）':'手動再開：引き継ぎ準備'};
 }
-function clearTransition(j){for(const k of ['handoffQueuedAt','handoffStartedAt','transition','handoffDeadline','handoffSubmitted','handoffTabId','handoffKnownUrls','handoffCandidate','handoffInteracted','handoffNonce','handoffSentAt','handoffAttemptPending','handoffPriorTabs','proofFirstAt','proofReloaded','proofCandidate','observedHandoffURL','handoffIsolatedRecovery','handoffURLAcquired'])delete j[k];}
+function clearTransition(j){for(const k of ['handoffQueuedAt','handoffStartedAt','transition','handoffDeadline','handoffSubmitted','handoffTabId','handoffKnownUrls','handoffCandidate','handoffInteracted','handoffNonce','handoffSentAt','handoffAttemptPending','handoffPriorTabs','proofFirstAt','proofReloaded','proofCandidate','observedHandoffURL','handoffIsolatedRecovery','handoffURLAcquired','handoffSameTabSends','handoffRetryAfter'])delete j[k];}
 // Cancellation stops the job; an explicit restart queues a fresh handoff, never the old URL.
 function endHandoff(j,uncertain,candidate){
  if(uncertain)j.cancelledHandoff={sourceURL:j.url,candidate:candidate||null};
- clearTransition(j);j.enabled=false;j.tabId=null;j.waitTab=false;
+ clearTransition(j);delete j.handoffLockAt;j.enabled=false;j.tabId=null;j.waitTab=false;
  j.status=uncertain?'引き継ぎ取消・停止中：再開すると別タブで引き継ぎをやり直します':'引き継ぎを取り消しました：停止中';
 }
 async function dropLease(j){await chrome.storage.session.remove(leaseKey(j.id));}
@@ -146,7 +146,7 @@ let pendingTick=false;
 let queue=Promise.resolve();
 const serialized=fn=>{const task=queue.then(fn);queue=task.catch(console.error);return task;};
 // Inspect only the composer and explicit status/alert UI, never assistant messages.
-async function pageAction(message,expected,handoffNonce,allowPreparedDraft=false,verifyOnly=false,markerVersion=0,allowOverwrite=false,loadingProbe=false,handoffJobId=null){
+async function pageAction(message,expected,handoffNonce,allowPreparedDraft=false,verifyOnly=false,markerVersion=0,allowOverwrite=false,loadingProbe=false,handoffJobId=null,handoffMethod='enter'){
  if(location.origin!=='https://chatgpt.com'||location.pathname.replace(/\/$/,'')!==(new URL(expected)).pathname.replace(/\/$/,''))return {status:'wrong-page',beforeSend:true};
  const visible=e=>!!e&&e.getClientRects().length>0;
  const pageStatus=()=>{
@@ -351,7 +351,7 @@ async function pageAction(message,expected,handoffNonce,allowPreparedDraft=false
  if(!settled)return preClick(empty()?'insert-empty':'insert-uncertain','settle','text-mismatch');
  // Handoff: use the unique editor's Enter handler instead of finding a button.
  // A synthetic key event is an attempt, not evidence of delivery.
- if(marked){
+ if(marked&&handoffMethod!=='click'){
   const finalStatus=pageStatus();if(finalStatus)return {...finalStatus,beforeSend:true};
   if(!refreshEditor()||!writable()||!editAcknowledged)return preClick('insert-uncertain','before-click','text-mismatch');
   editor.focus({preventScroll:true});
@@ -415,6 +415,7 @@ async function pageAction(message,expected,handoffNonce,allowPreparedDraft=false
  send.addEventListener('click',guard,{capture:true});
  try{send.click();}finally{send.removeEventListener('click',guard,true);}
  if(blocked)return preClick('insert-uncertain','before-click','text-mismatch');
+ if(marked)return {status:'handoff-clicked',receipt:{jobId:handoffJobId,nonce:handoffNonce,from:'home',clicked:true,reset:false,attemptedAt:Date.now()},inputDiagnostic:verifiedDiagnostic};
  // Return evidence of the local click immediately, before a framework render
  // or navigation can invalidate the old composer. Do not claim acceptance yet.
  await new Promise(r=>setTimeout(r,700));
@@ -494,11 +495,6 @@ async function wakeForURLCheck(j){
  }else requestTick();
 }
 
-function handoffOwner(jobs){
- const active=jobs.filter(j=>j.enabled&&!j.cancelledHandoff&&(j.transition==='new'||(j.transition==='await-url'&&!j.handoffIsolatedRecovery&&!chatURL(j.handoffURLAcquired))));
- const order=(a,b)=>(a.handoffStartedAt||0)-(b.handoffStartedAt||0)||String(a.id).localeCompare(String(b.id));
- return active.filter(j=>j.transition==='await-url').sort(order)[0]||active.filter(j=>j.transition==='new').sort(order)[0]||null;
-}
 async function handoffGapUntil(){
  const {handoffQuietUntil}=await chrome.storage.local.get('handoffQuietUntil');
  return Number.isFinite(handoffQuietUntil)?handoffQuietUntil:0;
@@ -550,7 +546,7 @@ async function startQueuedHandoff(j,jobs){
  const targetWindow=await jobWindow(j);if(targetWindow!==null)j.windowId=targetWindow;
  const gate=await handoffWriteGate(j,jobs);if(!gate.ok){holdHandoffWrite(j,gate);await save(jobs,false);return;}
  await extendHandoffGap();
- const started=Date.now(),wait=Math.max(0,started-j.handoffQueuedAt);
+ const started=Date.now(),wait=Math.max(0,started-j.handoffQueuedAt);j.handoffLockAt=j.handoffLockAt||started;
  // Persist a safe stop marker before creating a tab; a crash cannot retry blindly.
  j.handoffStartedAt=started;j.enabled=false;j.transition='new';j.handoffAttemptPending=false;j.handoffSubmitted=false;j.tabId=null;j.waitTab=false;j.status='専用タブ作成中（中断時は手動確認）';recordTiming(j,'handoff-start',started,wait);await save(jobs,false);
  if((await get()).paused){j.enabled=true;delete j.transition;delete j.handoffStartedAt;j.status='引き継ぎ順番待ち（制限・停止中）';await save(jobs,false);return;}
@@ -610,13 +606,27 @@ function continuationDue(sentAt,minutes,now=Date.now()){
 function adoptVerifiedHandoff(j,tab,url,now=Date.now()){
  const sentAt=j.handoffSentAt;
  recordTiming(j,'handoff-adopt',now,handoffElapsed(j,now));rememberRetired(j,url,now);
- j.url=url;j.tabId=tab.id;j.sourceTabId=tab.id;rememberJobWindow(j,tab);clearTransition(j);
+ delete j.handoffLockAt;j.url=url;j.tabId=tab.id;j.sourceTabId=tab.id;rememberJobWindow(j,tab);clearTransition(j);
  j.waitTab=false;j.readyRetries=0;j.recoveryCount=0;j.enabled=true;j.last=Number.isFinite(sentAt)?sentAt:now;
  j.continuationPending=true;j.next=continuationDue(j.last,effectiveInterval(j),now);
  j.status='引き継ぎ先登録済み：初回の定期送信待ち';
  recordTiming(j,'continuation-scheduled',now);
 }
 function recoveryDelay(n){return n%3===0?RECOVERY_COOLDOWN:60000*2**((n-1)%3);}
+function probeUnsentHandoff(message,nonce){
+ if(location.origin!=='https://chatgpt.com'||location.pathname!=='/')return 'navigated';
+ const visible=e=>e.getClientRects().length>0;
+ if(document.querySelector('[data-message-author-role="user"],[data-turn="user"],[data-testid="user-message"],[data-testid="user-message-bubble"],.user-message-bubble'))return 'user-turn';
+ if([...document.querySelectorAll('button[data-testid="stop-button"],button[aria-label="Stop generating"],button[aria-label="生成を停止"],[role="alert"],[role="alertdialog"],[role="dialog"],[data-sonner-toast]')].some(visible))return 'busy-or-alert';
+ const nodes=[...new Set(document.querySelectorAll('#prompt-textarea,#prompt-textarea [contenteditable="true"],#prompt-textarea textarea,[data-testid="prompt-textarea"],[data-testid="prompt-textarea"] [contenteditable="true"],[data-testid="prompt-textarea"] textarea'))].filter(e=>visible(e)&&(e.tagName==='TEXTAREA'||e.isContentEditable)&&!e.disabled&&!e.readOnly&&!e.closest('[inert],[aria-hidden="true"],[role="dialog"],[data-message-author-role]'));
+ const editors=nodes.filter(e=>!nodes.some(x=>x!==e&&x.contains(e)));if(editors.length!==1)return 'unknown';
+ const e=editors[0],norm=s=>String(s??'').replace(/\s+/gu,'');
+ const wanted=norm('[[AC-HANDOFF-START:'+nonce+']]\n\n'+message+'\n\n[[AC-HANDOFF-END:'+nonce+']]'),actual=norm(e.tagName==='TEXTAREA'?e.value:e.innerText??e.textContent);
+ return actual===wanted&&(e.tagName==='TEXTAREA'||norm(e.textContent)===wanted)?'unchanged-draft':actual?'different-draft':'empty';
+}
+function sameHandoffHome(j,tab,jobs,lease){
+ return owned(j,tab,lease)&&exclusiveHandoffTab(j,tab,jobs)&&route(tab.url).kind==='home'&&(!tab.pendingUrl||route(tab.pendingUrl).kind==='home');
+}
 async function autoRecover(j,jobs,reason){
  if(j.cancelledHandoff||(await get()).paused)return false;
  const n=(j.recoveryCount||0)+1,delay=recoveryDelay(n);
@@ -625,6 +635,19 @@ async function autoRecover(j,jobs,reason){
  if(j.transition||queuedHandoff(j)){
   if(j.transition)await extendHandoffGap();
   const lease=await leaseFor(j),u=pinnedURL(j,lease,jobs),old=j.tabId;
+  if(!j.handoffURLAcquired&&!j.handoffIsolatedRecovery&&(!handoffOwner(jobs)||handoffOwner(jobs)?.id===j.id))j.handoffLockAt=j.handoffLockAt||Date.now();
+  let current;try{current=await chrome.tabs.get(old);}catch{}
+  if(sameHandoffHome(j,current,jobs,lease)){
+   // Keep the existing tab and lease. A pre-send failure does not justify a new tab.
+   j.enabled=true;j.waitTab=false;j.next=Date.now()+Math.min(delay,60000);
+   j.handoffStartedAt=Date.now();j.handoffDeadline=j.next+(j.transition==='await-url'?HANDOFF_URL_WAIT_MS:300000);
+   if(j.transition==='await-url')j.handoffSentAt=lease.receipt?.at||j.handoffSentAt;
+   if(j.transition==='new'&&!lease.receipt&&j.handoffAttemptPending){
+    let draft='unknown';try{draft=(await chrome.scripting.executeScript({target:{tabId:old},func:probeUnsentHandoff,args:[lease.message,j.handoffNonce]}))[0]?.result;}catch{}
+    if(draft==='unchanged-draft')j.handoffAttemptPending=false;
+   }
+   j.status='同じタブで引き継ぎ再試行：'+reason;recordTiming(j,'handoff-same-tab-retry');await save(jobs,false);return true;
+  }
   if(u){
    try{
     const t=await createJobTab(j,u);
@@ -657,7 +680,7 @@ function acquiredHandoffURL(j,tab,jobs,lease,now=Date.now()){
 }
 async function tick(){if(running)return;running=true;try{
  const s=await get();const now=Date.now();if(s.paused){if(s.pauseKind!=='restriction')return;if(!Number.isFinite(s.restrictionCheckAt)){await chrome.storage.local.set({restrictionCheckAt:now+RECOVERY_COOLDOWN});return;}if(now<s.restrictionCheckAt)return;resumeHeldJobs(s.jobs,now);await chrome.storage.local.set({jobs:s.jobs,paused:false,pauseKind:'',pauseReason:'',restrictionCheckAt:null});return;}
- const first=handoffOwner(s.jobs);const order=[...s.jobs].sort((a,b)=>Number(b.id===first?.id)-Number(a.id===first?.id)||Number(handoffDue(b))-Number(handoffDue(a)));
+ const first=handoffOwner(s.jobs);if(first&&!Number.isFinite(first.handoffLockAt)){first.handoffLockAt=Date.now();await save(s.jobs,false);}const order=[...s.jobs].sort((a,b)=>Number(b.id===first?.id)-Number(a.id===first?.id)||Number(handoffDue(b))-Number(handoffDue(a)));
  for(const j of order){if((await get()).paused)return;if(!j.enabled||j.cancelledHandoff)continue;
   try{
   const owner=handoffOwner(s.jobs);
@@ -672,14 +695,14 @@ async function tick(){if(running)return;running=true;try{
   let tab;try{if(j.tabId)tab=await chrome.tabs.get(j.tabId)}catch{}
   if(j.transition){
    if(!j.handoffDeadline)j.handoffDeadline=Date.now()+(j.transition==='await-url'?HANDOFF_URL_WAIT_MS:300000);
-   if(j.transition==='await-url'&&!j.handoffIsolatedRecovery&&!j.handoffURLAcquired&&Number.isFinite(j.handoffSentAt))j.handoffDeadline=Math.min(j.handoffDeadline,j.handoffSentAt+HANDOFF_ISOLATION_MS);
+   if(j.transition==='await-url'&&!j.handoffIsolatedRecovery&&!j.handoffURLAcquired&&Number.isFinite(j.handoffSentAt)&&!j.handoffRetryAfter)j.handoffDeadline=Math.max(j.handoffDeadline,j.handoffSentAt+HANDOFF_ISOLATION_MS);
    const transitionLease=await leaseFor(j);
    if(owned(j,tab,transitionLease)&&exclusiveHandoffTab(j,tab,s.jobs)&&j.transition==='await-url'&&receiptMatchesJob(j,transitionLease.receipt))j.observedHandoffURL=chatURL(tab.url)||null;
    const acquired=acquiredHandoffURL(j,tab,s.jobs,transitionLease);
    if(acquired&&j.handoffURLAcquired!==acquired){
     // A dedicated conversation URL ends the shared-home draft exclusion. It is
     // not yet proof that the message is correct; registration remains separate.
-    j.handoffURLAcquired=acquired;j.observedHandoffURL=acquired;
+    j.handoffURLAcquired=acquired;j.observedHandoffURL=acquired;delete j.handoffLockAt;
     j.handoffDeadline=Date.now()+PROOF_WAIT_MS;
     await chrome.storage.session.set({[leaseKey(j.id)]:{...transitionLease,receipt:{...transitionLease.receipt,observedURL:acquired}}});
     j.status='固有URL取得済み：他タスク再開・内容照合中';recordTiming(j,'handoff-url-acquired');await save(s.jobs,false);
@@ -722,7 +745,32 @@ async function tick(){if(running)return;running=true;try{
     const st=check?.status;
     if(check?.alertDiagnostic)recordTiming(j,st,Date.now(),null,null,check.alertDiagnostic);
     if(st==='limit'||st==='temporary-restriction'){await restrictionHold(j,s.jobs,'引き継ぎ送信後にサービス制限を検出');return;}
-    j.status='送信操作済み：正式URLの確定待ち（配信未確認）';j.next=Date.now()+60000;j.waitTab=true;recordTiming(j,'handoff-url-check');await save(s.jobs,false);continue;
+    const lease=await leaseFor(j);let draft='unknown';
+    if(st==='verify-ready'&&sameHandoffHome(j,tab,s.jobs,lease)&&!lease.receipt?.observedURL){
+     try{draft=(await chrome.scripting.executeScript({target:{tabId:tab.id},func:probeUnsentHandoff,args:[lease.message,j.handoffNonce]}))[0]?.result||'unknown';}catch{}
+    }
+    if(draft==='unchanged-draft'){
+     const fresh=await chrome.tabs.get(tab.id);
+     if((await get()).paused)return;
+     if(sameHandoffHome(j,fresh,s.jobs,lease)&&fresh.status==='complete'){
+      const n=(j.handoffSameTabSends||0)+1;
+      // First retry uses the explicit send button instead of repeating an ignored Enter.
+      if(n<=3||Date.now()>=(j.handoffRetryAfter||Infinity)){
+       j.handoffSameTabSends=n>3?1:n;j.handoffRetryAfter=0;
+       j.status='引き継ぎ再送信中：同じタブの送信ボタン';recordTiming(j,'handoff-enter-unsent');await save(s.jobs,false);
+       let fallback;try{fallback=(await chrome.scripting.executeScript({target:{tabId:fresh.id},func:pageAction,args:[lease.message,'https://chatgpt.com/',j.handoffNonce,true,false,1,true,false,j.id,'click']}))[0]?.result;}catch{}
+       if(fallback?.status==='limit'||fallback?.status==='temporary-restriction'){await restrictionHold(j,s.jobs,'引き継ぎ再試行中にサービス制限を検出');return;}
+       if(fallback?.status==='handoff-clicked'&&receiptMatchesJob(j,fallback.receipt)){
+        j.handoffSentAt=Date.now();await chrome.storage.session.set({[leaseKey(j.id)]:{...lease,receipt:{...fallback.receipt,at:j.handoffSentAt}}});
+        j.handoffDeadline=Date.now()+HANDOFF_URL_WAIT_MS;j.status='同じタブで送信操作済み：10秒後に固有URL確認';recordTiming(j,'handoff-clicked');scheduleURLCheck(j);await save(s.jobs,false);await wakeForURLCheck(j);continue;
+       }
+       j.status='同じタブで再試行：'+(fallback?.status||'結果未確認');j.next=Date.now()+60000;j.waitTab=false;recordTiming(j,'handoff-same-tab-retry');await save(s.jobs,false);continue;
+      }
+      if(!j.handoffRetryAfter)j.handoffRetryAfter=Date.now()+RECOVERY_COOLDOWN;
+      j.status='下書き残存：同じタブで再試行待ち';j.next=j.handoffRetryAfter;j.waitTab=false;await save(s.jobs,false);continue;
+     }
+    }
+    j.status='送信操作済み：固有URL待ち（'+draft+'）';j.next=Date.now()+60000;j.waitTab=true;recordTiming(j,'handoff-url-check');await save(s.jobs,false);continue;
    }
   }else if(!tab||chatURL(tab.url)!==j.url){
    const tabs=await chrome.tabs.query({url:'https://chatgpt.com/*'});tab=matchingJobTab(j,tabs);if(!tab){tab=await createJobTab(j,j.url);j.tabId=tab.id;j.next=Date.now()+60000;j.waitTab=true;j.status='タブ準備中';recordTiming(j,'tab-created');await save(s.jobs,false);continue;}j.tabId=tab.id;
@@ -861,7 +909,7 @@ chrome.runtime.onMessage.addListener((m,sender,respond)=>{
     let tab;try{tab=await chrome.tabs.get(j.handoffTabId)}catch{}
     try{Object.assign(j,planHandoffResume(j,tab,s.jobs,await leaseFor(j),Date.now()));}catch(e){if(!await autoRecover(j,s.jobs,'再開時の引き継ぎ確認失敗')){j.enabled=true;j.next=Date.now();j.status='全体停止解除後に復旧を再試行';}}
     recordTiming(j,'resume');kick=true;
-   }else{j.enabled=!j.enabled;recordTiming(j,j.enabled?'resume':'stop');if(j.enabled){j.readyRetries=0;j.networkChecks=0;j.next=queuedHandoff(j)?Date.now():Date.now()+effectiveInterval(j)*60000;j.status='手動再開';kick=true;}else j.status='手動停止';}
+   }else{j.enabled=!j.enabled;recordTiming(j,j.enabled?'resume':'stop');if(j.enabled){j.readyRetries=0;j.networkChecks=0;j.next=queuedHandoff(j)?Date.now():Date.now()+effectiveInterval(j)*60000;j.status='手動再開';kick=true;}else{delete j.handoffLockAt;j.status='手動停止';kick=true;}}
   }
   else if(m.action==='cancel-handoff'){
    if(!j.transition&&!queuedHandoff(j))throw Error('引き継ぎ中ではありません');

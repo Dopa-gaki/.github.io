@@ -1,3 +1,25 @@
+function handoffOwner(jobs){
+ const active=jobs.filter(j=>!j.cancelledHandoff&&(j.enabled||/^(?:専用タブ作成中|送信処理中|自動復旧処理中|引き継ぎ再送信中)/.test(j.status||'')));
+ const order=(a,b)=>(a.handoffLockAt||a.handoffStartedAt||0)-(b.handoffLockAt||b.handoffStartedAt||0)||String(a.id).localeCompare(String(b.id));
+ const locked=active.filter(j=>Number.isFinite(j.handoffLockAt)&&(j.transition||Number.isFinite(j.handoffQueuedAt))&&!chatURL(j.handoffURLAcquired)&&!j.handoffIsolatedRecovery).sort(order);
+ if(locked.length)return locked[0];
+ const pending=active.filter(j=>j.transition==='new'||(j.transition==='await-url'&&!j.handoffIsolatedRecovery&&!chatURL(j.handoffURLAcquired)));
+ return pending.filter(j=>j.transition==='await-url').sort(order)[0]||pending.filter(j=>j.transition==='new').sort(order)[0]||null;
+}
+function handoffDashboard(s,now=Date.now()){
+ const jobs=s.jobs||[],owner=handoffOwner(jobs);
+ const waiting=jobs.filter(j=>j.id!==owner?.id&&j.enabled&&!j.cancelledHandoff&&(j.transition==='new'||(!j.transition&&Number.isFinite(j.handoffQueuedAt))));
+ const verifying=jobs.filter(j=>j.id!==owner?.id&&j.enabled&&j.transition==='await-url');
+ const held=owner?jobs.filter(j=>j.id!==owner.id&&j.enabled&&!j.cancelledHandoff&&j.transition!=='await-url'):[];
+ let phase='引き継ぎなし',remaining=0;
+ if(owner){if(s.paused)phase='全体停止・制限により保留';
+ else if(!owner.enabled)phase=owner.status||'送信処理中';
+ else if(!owner.transition)phase='同じタスクのタブ再準備待ち';
+ else if(owner.transition==='await-url'){remaining=Math.max(0,Math.ceil(((owner.handoffSentAt||0)+10000-now)/1000));phase=remaining?'送信操作後・固有URL確認まで待機':'固有URL取得・送信結果確認中';}
+ else phase='同じタブで引き継ぎ文の入力・送信準備';
+ }else if(verifying.length)phase='固有URL・内容照合中';else if(waiting.length)phase='引き継ぎ開始待ち';
+ return {owner,phase,remaining,waiting,verifying,held};
+}
 // Compare only user-supplied local configuration, not chat content.
 function duplicateHandoff(jobs,job,id){const key=String(job.handoff||'').replace(/\s+/gu,' ').trim();return !!key&&jobs.some(y=>y.id!==id&&String(y.handoff||'').replace(/\s+/gu,' ').trim()===key);}
 // Classify the latest saved status, not historical errors or chat content.
@@ -19,7 +41,7 @@ function intervalFloor(j){return Number.isInteger(j.interval)&&j.interval>=1?j.i
 function effectiveInterval(j){const base=intervalFloor(j);const n=j.timing?.minutes;return j.adaptive===false||!Number.isFinite(n)?base:Math.max(base,Math.min(Math.max(base,TIMING_MAX_MINUTES),Math.ceil(n)));}
 function timingState(j){if(!j.timing||typeof j.timing!=='object')j.timing={};const t=j.timing;t.minutes=effectiveInterval(j);if(!Array.isArray(t.log))t.log=[];return t;}
 function resetTiming(j,resetLearned=false){const t=timingState(j);t.cycle=false;t.busyAt=0;t.clean=0;if(resetLearned){t.minutes=intervalFloor(j);t.samples=0;}return t;}
-const TIMING_EVENTS=new Set('attempt submitted busy editor-input-unacknowledged no-editor insert-empty insert-uncertain draft send-missing send-disabled ambiguous-editor send-ambiguous send-uncertain send-unavailable unknown-alert delivery-timeout delivery-retry-clicked network-error wrong-page limit temporary-restriction context script-error unknown tab-created tab-loading handoff-wait handoff-paced auto-recovery handoff-proof-wait handoff-proof-timeout handoff-proof-mismatch handoff-target-mismatch foreign-handoff cancel-recovery handoff-manual handoff-adopt continuation-scheduled continuation-submitted handoff-clicked handoff-enter handoff-verified handoff-url-acquired handoff-url-check handoff-start manual-run settings resume stop restriction-resume handoff-cancel handoff-confirm handoff-queued handoff-failed adaptive-on adaptive-off'.split(' '));
+const TIMING_EVENTS=new Set('attempt submitted busy editor-input-unacknowledged no-editor insert-empty insert-uncertain draft send-missing send-disabled ambiguous-editor send-ambiguous send-uncertain send-unavailable unknown-alert delivery-timeout delivery-retry-clicked network-error wrong-page limit temporary-restriction context script-error unknown tab-created tab-loading handoff-wait handoff-paced auto-recovery handoff-proof-wait handoff-proof-timeout handoff-proof-mismatch handoff-target-mismatch foreign-handoff cancel-recovery handoff-manual handoff-adopt continuation-scheduled continuation-submitted handoff-clicked handoff-enter handoff-enter-unsent handoff-same-tab-retry handoff-verified handoff-url-acquired handoff-url-check handoff-start manual-run settings resume stop restriction-resume handoff-cancel handoff-confirm handoff-queued handoff-failed adaptive-on adaptive-off'.split(' '));
 function recordTiming(j,event,now=Date.now(),operationMs=null,inputDiagnostic=null,alertDiagnostic=null){
  event=TIMING_EVENTS.has(event)?event:'unknown';const before=effectiveInterval(j);const t=timingState(j);const phase=j.transition||Number.isFinite(j.handoffQueuedAt)?'handoff':'regular';const base=intervalFloor(j);const max=Math.max(base,TIMING_MAX_MINUTES);const age=Number.isFinite(j.last)&&now>=j.last?Math.round((now-j.last)/1000):null;
  const eligible=j.adaptive!==false&&phase==='regular'&&t.cycle===true&&age!==null&&age>=Math.max(0,(before-1)*60)&&age<=(max+5)*60;
