@@ -404,7 +404,9 @@ function markedHandoffMatches(text,nonce,message){
  // The composer may update asynchronously after the input event. Never click an
  // ambiguous, hidden, disabled, voice or stop control. Do not retry submission.
  const findSend=()=>{
-  const all=[...document.querySelectorAll('button[data-testid="send-button"], button#composer-submit-button, button[aria-label="Send message"], button[aria-label="メッセージを送信"], button[aria-label="送信"]')].filter(e=>visible(e)&&!e.closest('[inert], [aria-hidden="true"], [role="dialog"], [data-message-author-role]')&&!e.matches('[data-testid="stop-button"], [data-testid="voice-mode-button"], [aria-label="Stop generating"], [aria-label="生成を停止"]')&&!/voice|音声|停止/i.test((e.getAttribute('aria-label')||'')+' '+(e.getAttribute('data-testid')||'')));
+  const sendLabel=/^(?:Send(?: message| prompt)?|メッセージ(?:を)?送信(?:する)?|プロンプト(?:を)?送信(?:する)?|送信(?:する)?)$/i;
+  const exact=e=>['send-button','composer-submit-button'].includes(e.getAttribute('data-testid'))||e.id==='composer-submit-button';
+  const all=[...document.querySelectorAll('button,[role="button"]')].filter(e=>visible(e)&&!e.closest('[inert], [aria-hidden="true"], [role="dialog"], [data-message-author-role]')&&!e.matches('[data-testid="stop-button"], [data-testid="voice-mode-button"]')&&!/voice|音声|停止|stop/i.test((e.getAttribute('aria-label')||'')+' '+(e.getAttribute('data-testid')||''))&&(exact(e)||sendLabel.test((e.getAttribute('aria-label')||'').trim())||sendLabel.test((e.getAttribute('title')||'').trim())||sendLabel.test((e.getAttribute('data-tooltip')||'').trim())));
   let scoped=null;
   for(let node=editor.parentElement,n=0;node&&n<12;node=node.parentElement,n++){
    if(node.matches('main,body,html'))break;
@@ -412,11 +414,43 @@ function markedHandoffMatches(text,nonce,message){
   }
   // The composer footer can be a sibling rather than a descendant of a named form.
   // Fall back only to the sole explicit, application-specific send control on this exact page.
-  const explicit=all.filter(e=>e.getAttribute('data-testid')==='send-button'||e.id==='composer-submit-button');
+  const explicit=all.filter(e=>exact(e)||sendLabel.test((e.getAttribute('aria-label')||'').trim()));
   const candidates=scoped?all.filter(e=>scoped.contains(e)):all.length===1&&explicit.length===1?explicit:[];
-  const enabled=candidates.filter(e=>!e.disabled&&e.getAttribute('aria-disabled')!=='true');
-  return {send:enabled.length===1&&candidates.length===1?enabled[0]:null,count:candidates.length,enabled:enabled.length};
+  const enabled=candidates.filter(e=>!e.disabled&&e.getAttribute('aria-disabled')!=='true'&&!e.hasAttribute('disabled'));
+  return {send:enabled.length===1&&candidates.length===1?enabled[0]:null,count:candidates.length,enabled:enabled.length,total:all.length};
  };
+ async function regularEnterFallback(){
+  if(marked)return preClick('send-missing','button-wait','send-missing');
+  const status=pageStatus();if(status)return {...status,beforeSend:true};
+  if(!editAcknowledged||!refreshEditor()||!writable())return preClick('insert-uncertain','before-click','text-mismatch');
+  // A recognized but disabled or ambiguous control is not a missing control.
+  const control=findSend();if(control.total>0)return preClick(control.count>1?'send-ambiguous':'send-disabled','button-wait','send-disabled');
+  editor.focus({preventScroll:true});
+  if(!refreshEditor()||!writable()||document.activeElement!==editor)return preClick('insert-uncertain','before-click','editor-not-editable');
+  if(editor.tagName==='TEXTAREA')editor.setSelectionRange(editor.value.length,editor.value.length);
+  else{
+   const selection=window.getSelection();if(!selection)return preClick('insert-uncertain','before-click','editor-not-editable');
+   const range=document.createRange();range.selectNodeContents(editor);range.collapse(false);selection.removeAllRanges();selection.addRange(range);
+  }
+  const st=pageStatus();if(st)return {...st,beforeSend:true};
+  if(!writable()||!matches()||document.activeElement!==editor||findSend().total>0)return preClick('insert-uncertain','before-click','editor-or-button-changed');
+  const diagnosticBeforeEnter=reboundDiagnostic(),target=editor;
+  const options={key:'Enter',code:'Enter',keyCode:13,which:13,bubbles:true,cancelable:true,composed:true,shiftKey:false,ctrlKey:false,altKey:false,metaKey:false,repeat:false,isComposing:false};
+  const event=new KeyboardEvent('keydown',options);
+  target.dispatchEvent(event);
+  if(target.isConnected&&correctPage())target.dispatchEvent(new KeyboardEvent('keyup',options));
+  // A dispatch alone is not a submission. Check the current composer, including
+  // a replacement node. Do not immediately click or dispatch a second Enter.
+  for(let i=0;i<20;i++){
+   await new Promise(r=>setTimeout(r,250));
+   if(!correctPage())return {status:'regular-enter-unconfirmed',inputDiagnostic:diagnosticBeforeEnter};
+   const after=pageStatus();
+   if(after&&after.status!=='busy')return after;
+   const fresh=composerCandidates();
+   if(fresh.length===1){editor=fresh[0];if(empty())return {status:'submitted',method:'enter',inputDiagnostic:diagnosticBeforeEnter};}
+  }
+  return {status:'regular-enter-unconfirmed',inputDiagnostic:diagnosticBeforeEnter};
+ }
  let send=null,reason='send-missing',buttonStable=0;
  for(let i=0;i<=32;i++){
   const st=pageStatus();if(st)return st.status==='busy'?preClick('busy','button-wait','busy-before-click'):{...st,beforeSend:true};
@@ -431,7 +465,7 @@ function markedHandoffMatches(text,nonce,message){
   reason=found.count?'send-disabled':'send-missing';
   if(i<32)await new Promise(r=>setTimeout(r,250));
  }
- if(!send||buttonStable<5)return preClick(reason,'button-wait',reason);
+ if(!send||buttonStable<5){if(!marked&&reason==='send-missing'&&findSend().total===0)return await regularEnterFallback();return preClick(reason,'button-wait',reason);}
  if(location.origin!=='https://chatgpt.com'||location.pathname.replace(/\/$/,'')!==(new URL(expected)).pathname.replace(/\/$/,''))return {status:'wrong-page',beforeSend:true};
  const finalStatus=pageStatus();if(finalStatus)return {...finalStatus,beforeSend:true};
  if(!refreshEditor()||!writable()||findSend().send!==send||!send.isConnected||send.disabled||send.getAttribute('aria-disabled')==='true')return preClick('insert-uncertain','before-click','editor-or-button-changed');
@@ -905,7 +939,8 @@ async function tick(){if(running)return;running=true;try{
    j.handoffSentAt=Date.now();await chrome.storage.session.set({[leaseKey(j.id)]:{...lease,preClickDraft:false,receipt:{...receipt,at:j.handoffSentAt}}});
    j.transition='await-url';j.handoffSubmitted=true;j.handoffDeadline=Date.now()+HANDOFF_URL_WAIT_MS;j.enabled=true;scheduleURLCheck(j);j.status='Enter操作済み：10秒後に固有URL確認（配信未確認）';await save(s.jobs,false);await wakeForURLCheck(j);continue;
   }
-  if(st==='submitted'){if(!j.transition&&j.continuationPending){delete j.continuationPending;recordTiming(j,'continuation-submitted');}j.readyRetries=0;j.recoveryCount=0;j.enabled=true;j.last=Date.now();j.next=j.last+effectiveInterval(j)*60000;j.status='送信操作完了（応答・実作業は未検証）';if(j.transition==='new'){
+  if(st==='regular-enter-unconfirmed'&&!j.transition){j.enabled=true;j.waitTab=false;j.next=Date.now()+effectiveInterval(j)*60000;j.status='Enter送信の結果未確認：同じチャットで次回確認';await save(s.jobs,false);continue;}
+  if(st==='submitted'){if(result?.method==='enter')recordTiming(j,'regular-enter-submitted');if(!j.transition&&j.continuationPending){delete j.continuationPending;recordTiming(j,'continuation-submitted');}j.readyRetries=0;j.recoveryCount=0;j.enabled=true;j.last=Date.now();j.next=j.last+effectiveInterval(j)*60000;j.status='送信操作完了（応答・実作業は未検証）';if(j.transition==='new'){
     const lease=await leaseFor(j);const receipt=result?.receipt;
     if(!owned(j,tab,lease)||!receiptMatchesJob(j,receipt)||receipt.reset!==true){j.enabled=false;j.waitTab=false;j.status='引き継ぎ送信の証跡不足：手動確認';await save(s.jobs,false);continue;}
     j.handoffSentAt=Date.now();await chrome.storage.session.set({[leaseKey(j.id)]:{...lease,preClickDraft:false,receipt:{...receipt,at:j.handoffSentAt}}});
@@ -955,6 +990,7 @@ async function quarantineLegacy(){
   if(j.cancelledHandoff||(!j.enabled&&/^(?:手動停止|引き継ぎを取り消しました|引き継ぎ取消|対象URL変更)/.test(j.status||'')))continue;
   if(j.transition&&!leaseMatchesJob(j,await leaseFor(j))){await autoRecover(j,s.jobs,'再起動後の引き継ぎ復旧');continue;}
   if(j.enabled&&j.transition==='await-url'){scheduleURLCheck(j);await save(s.jobs,false);await wakeForURLCheck(j);}
+  if(j.enabled&&!j.transition&&!queuedHandoff(j)&&/^(?:送信ボタン準備待ち|送信ボタン無効)/.test(j.status||'')){j.next=Date.now();await save(s.jobs,false);}
   if(!j.enabled&&/^(?:停止：|送信処理中|専用タブ作成中|操作失敗|自動復旧処理中|個別ジョブの処理失敗|引き継ぎ先の|引き継ぎ送信|送信結果未確認|通信エラー|対象外のChatGPTページ|旧版または再起動後|引き継ぎ準備が)/.test(j.status||''))await autoRecover(j,s.jobs,j.status);
  }
 }
