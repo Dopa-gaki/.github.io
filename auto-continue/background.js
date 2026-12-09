@@ -13,7 +13,7 @@ const PROOF_WAIT_MS=8*60000;
 const RECOVERY_COOLDOWN=30*60000;
 // Retry only statuses produced before a send click, with a bounded backoff.
 const PRE_SEND_WAIT = Object.freeze({
- 'no-editor':'入力欄の準備待ち', 'insert-empty':'入力できなかったため待機',
+ 'editor-input-unacknowledged':'入力操作の反映を確認できません', 'no-editor':'入力欄の準備待ち', 'insert-empty':'入力できなかったため待機',
  'insert-uncertain':'入力未確認：下書きは保持', 'draft':'下書き上書き準備待ち',
  'send-missing':'送信ボタン準備待ち：下書きは保持', 'send-disabled':'送信ボタン無効：下書きは保持'
 });
@@ -274,28 +274,57 @@ async function pageAction(message,expected,handoffNonce,allowPreparedDraft=false
  const correctPage=()=>location.origin==='https://chatgpt.com'&&location.pathname.replace(/\/$/,'')===(new URL(expected)).pathname.replace(/\/$/,'');
  const hasSentUser=()=>!!document.querySelector('[data-message-author-role="user"],[data-turn="user"],[data-testid="user-message"],[data-testid="user-message-bubble"],.user-message-bubble');
  const writable=()=>correctPage()&&(!handoffNonce||marked&&!hasSentUser())&&editor.isConnected&&editable(editor)&&composerCandidates().length===1&&composerCandidates()[0]===editor;
- let writes=0;
+ let writes=0,editAcknowledged=false;
  function replaceDraft(){
   if(!writable()||(!allowOverwrite&&!empty()))return false;
-  const replacing=!empty();if(replacing)replacedStale=true;
+  const replacing=!empty();if(replacing)replacedStale=true;editAcknowledged=false;
   ownDraft=true;writes++;
-  // Native textarea setter notifies React via its input event. A contenteditable
-  // gets plain-text paragraphs, never markup supplied by the task. The app's
-  // editor must process the input and settle before any submission is attempted.
-  if(editor.tagName==='TEXTAREA'){
-   const setter=Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,'value')?.set;
-   if(!setter)return false;
-   setter.call(editor,payload);
-  }else{
-   const fragment=document.createDocumentFragment();
-   for(const line of payload.replace(/\r\n?/g,'\n').split('\n')){
-    const p=document.createElement('p');if(line)p.append(document.createTextNode(line));else p.append(document.createElement('br'));fragment.append(p);
+  // Use the editor's editing pipeline instead of replacing DOM nodes. A
+  // matching DOM alone does not establish that the application received input.
+  // Focus/selection are scoped to this document and verified before editing;
+  // do not activate other tabs or use the system clipboard.
+  function selectEditor(){
+   if(!writable())return false;
+   editor.focus({preventScroll:true});
+   if(!writable()||document.activeElement!==editor)return false;
+   if(editor.tagName==='TEXTAREA'){
+    editor.setSelectionRange(0,editor.value.length);
+    return editor.selectionStart===0&&editor.selectionEnd===editor.value.length;
    }
-   editor.replaceChildren(fragment);
+   const selection=window.getSelection();if(!selection)return false;
+   const range=document.createRange();range.selectNodeContents(editor);
+   selection.removeAllRanges();selection.addRange(range);
+   if(selection.rangeCount!==1)return false;
+   const selected=selection.getRangeAt(0);
+   return selected.compareBoundaryPoints(0,range)===0&&selected.compareBoundaryPoints(2,range)===0;
   }
-  editor.dispatchEvent(new InputEvent('input',{bubbles:true,composed:true,inputType:'insertReplacementText',data:payload}));
-  return true;
+  function nativeEdit(command,text){
+   if(!selectEditor())return false;
+   let observed=false;
+   const onInput=e=>{if(e.target===editor&&e.isTrusted)observed=true;};
+   editor.addEventListener('input',onInput,true);
+   let ok=false;try{ok=document.execCommand(command,false,text);}catch{}finally{editor.removeEventListener('input',onInput,true);}
+   return ok===true&&observed;
+  }
+  // Even a pre-existing matching draft must be re-entered, since its DOM may
+  // have been changed independently of the app's state. Clear via a native edit.
+  if(matches()){
+   if(!nativeEdit('delete','')||!empty())return false;
+  }
+  if(editor.tagName!=='TEXTAREA'){
+   if(!selectEditor())return false;
+   // Rich-text editors often maintain their own state using paste transactions.
+   // Supply only plain text in an in-memory event (not the system clipboard).
+   try{
+    const data=new DataTransfer();data.setData('text/plain',payload);
+    const event=new ClipboardEvent('paste',{clipboardData:data,bubbles:true,cancelable:true,composed:true});
+    if(!editor.dispatchEvent(event)||event.defaultPrevented){editAcknowledged=true;return true;}
+   }catch{}
+  }
+  if(!nativeEdit('insertText',payload))return false;
+  editAcknowledged=true;return true;
  }
+
  const preClick=(status,stage,reason)=>({status,beforeSend:true,draftAttempted:ownDraft,inputDiagnostic:refreshFailure&&status==='insert-uncertain'?{...diagnostic(stage,refreshFailure.reason),observed:refreshFailure.observed}:diagnostic(stage,reason)});
  // A restored draft from any job is replaced by the exact configured payload.
  // Reacquire a uniquely identified editor if the framework replaces the node.
@@ -304,17 +333,17 @@ async function pageAction(message,expected,handoffNonce,allowPreparedDraft=false
   const candidates=composerCandidates();if(candidates.length!==1)return false;
   if(editor!==candidates[0]){editor=candidates[0];rebound=true;}
   if(!writable())return false;
-  if(matches())return true;
+  if(matches()&&editAcknowledged)return true;
   if(writes>=3)return false;
   return replaceDraft();
  }
- if(!matches()&&!prepareAgain())return preClick('draft','existing-draft','overwrite-editor-mismatch');
+ if(!prepareAgain())return preClick('editor-input-unacknowledged','existing-draft','editor-input-unacknowledged');
  let settled=false,stable=0;
  // Require six consecutive checks (1.5 seconds) after replacement. If a
  // different job's draft reappears, replace it again and reset the settle count.
  for(let i=0;i<=40;i++){
   const st=pageStatus();if(st)return {...st,beforeSend:true};
-  if(refreshEditor()&&writable()){if(++stable>=7){settled=true;break;}}
+  if(editAcknowledged&&refreshEditor()&&writable()){if(++stable>=7){settled=true;break;}}
   else{stable=0;if(!prepareAgain())return preClick('insert-uncertain','settle','text-mismatch');}
   if(i<40)await new Promise(r=>setTimeout(r,250));
  }
@@ -328,14 +357,17 @@ async function pageAction(message,expected,handoffNonce,allowPreparedDraft=false
    if(node.matches('main,body,html'))break;
    if(node.matches('form,[data-testid="composer"],[data-testid="composer-container"],[data-testid="composer-root"]')&&all.some(e=>node.contains(e))){scoped=node;break;}
   }
-  const candidates=scoped?all.filter(e=>scoped.contains(e)):[];
+  // The composer footer can be a sibling rather than a descendant of a named form.
+  // Fall back only to the sole explicit, application-specific send control on this exact page.
+  const explicit=all.filter(e=>e.getAttribute('data-testid')==='send-button'||e.id==='composer-submit-button');
+  const candidates=scoped?all.filter(e=>scoped.contains(e)):all.length===1&&explicit.length===1?explicit:[];
   const enabled=candidates.filter(e=>!e.disabled&&e.getAttribute('aria-disabled')!=='true');
   return {send:enabled.length===1&&candidates.length===1?enabled[0]:null,count:candidates.length,enabled:enabled.length};
  };
  let send=null,reason='send-missing',buttonStable=0;
  for(let i=0;i<=32;i++){
   const st=pageStatus();if(st)return st.status==='busy'?preClick('busy','button-wait','busy-before-click'):{...st,beforeSend:true};
-  if(!refreshEditor()||!writable()){
+  if(!editAcknowledged||!refreshEditor()||!writable()){
    buttonStable=0;send=null;if(!prepareAgain())return preClick('insert-uncertain','button-wait','text-mismatch');
    if(i<32){await new Promise(r=>setTimeout(r,250));continue;}
    return preClick('insert-uncertain','button-wait','text-mismatch');
@@ -352,7 +384,7 @@ async function pageAction(message,expected,handoffNonce,allowPreparedDraft=false
  if(!refreshEditor()||!writable()||findSend().send!==send||!send.isConnected||send.disabled||send.getAttribute('aria-disabled')==='true')return preClick('insert-uncertain','before-click','editor-or-button-changed');
  const verifiedDiagnostic=reboundDiagnostic();
  if(handoffNonce&&document.querySelector('[data-message-author-role="user"],[data-turn="user"],[data-testid="user-message"],[data-testid="user-message-bubble"],.user-message-bubble'))return {status:'handoff-target-mismatch',beforeSend:true};
- const finalCheck=()=>writable()&&matches()&&findSend().send===send;
+ const finalCheck=()=>editAcknowledged&&writable()&&matches()&&findSend().send===send;
  if(!finalCheck())return preClick('insert-uncertain','before-click','text-mismatch');
  // Last synchronous guard during click dispatch. Never allow a changed draft.
  let blocked=false;const guard=e=>{if(!finalCheck()){blocked=true;e.preventDefault();e.stopImmediatePropagation();}};
@@ -603,7 +635,7 @@ async function tick(){if(running)return;running=true;try{
      if(!owned(j,tab,lease)||!receiptMatchesJob(j,lease.receipt)){j.enabled=false;j.waitTab=false;j.status='送信記録の照合失敗';await save(s.jobs,false);continue;}
      let proof='missing';
      try{proof=(await chrome.scripting.executeScript({target:{tabId:tab.id},func:verifyHandoffProof,args:[candidate,j.handoffNonce,lease.message]}))[0]?.result||'missing';}catch{}
-     if(proof==='mismatch'){j.enabled=false;j.waitTab=false;j.status='別ジョブの引き継ぎ識別子を検出：登録せず別タブで復旧';recordTiming(j,'handoff-proof-mismatch');await save(s.jobs,false);continue;}
+     if(proof==='mismatch'||proof==='body-mismatch'){j.enabled=false;j.waitTab=false;j.status='別ジョブの引き継ぎ識別子を検出：登録せず別タブで復旧';recordTiming(j,'handoff-proof-mismatch');await save(s.jobs,false);continue;}
      if(!['matched','matched-body'].includes(proof)){
       if(j.proofCandidate!==candidate){j.proofCandidate=candidate;j.proofFirstAt=Date.now();j.proofReloaded=false;}
       const elapsed=Date.now()-(j.proofFirstAt||Date.now());
@@ -629,13 +661,13 @@ async function tick(){if(running)return;running=true;try{
     const st=check?.status;
     if(check?.alertDiagnostic)recordTiming(j,st,Date.now(),null,null,check.alertDiagnostic);
     if(st==='limit'||st==='temporary-restriction'){await restrictionHold(j,s.jobs,'引き継ぎ送信後にサービス制限を検出');return;}
-    j.status='送信操作済み：正式URLの確定待ち';j.next=Date.now()+60000;j.waitTab=true;recordTiming(j,'handoff-url-check');await save(s.jobs,false);continue;
+    j.status='送信ボタン操作済み：正式URLの確定待ち（配信未確認）';j.next=Date.now()+60000;j.waitTab=true;recordTiming(j,'handoff-url-check');await save(s.jobs,false);continue;
    }
   }else if(!tab||chatURL(tab.url)!==j.url){
    const tabs=await chrome.tabs.query({url:'https://chatgpt.com/*'});tab=matchingJobTab(j,tabs);if(!tab){tab=await createJobTab(j,j.url);j.tabId=tab.id;j.next=Date.now()+60000;j.waitTab=true;j.status='タブ準備中';recordTiming(j,'tab-created');await save(s.jobs,false);continue;}j.tabId=tab.id;
   }
   if(!j.transition&&chatURL(tab.url)===j.url)rememberJobWindow(j,tab);
-  const loadingProbe=loadingHome(j,tab,Date.now());
+  const loadingProbe=false;
   if(tab.status!=='complete'&&!loadingProbe){j.next=Date.now()+60000;j.waitTab=true;j.status='タブ読み込み中';recordTiming(j,'tab-loading');await save(s.jobs,false);continue;}
   if((await get()).paused)return;
   if(!exclusiveHandoffTab(j,tab,s.jobs)){j.enabled=false;j.status='別タスクの専用タブと重複：送信せず復旧';await save(s.jobs,false);continue;}
@@ -650,6 +682,8 @@ async function tick(){if(running)return;running=true;try{
   if(j.transition==='new')j.handoffAttemptPending=true;
   j.enabled=false;j.status='送信処理中（中断時は手動確認）';recordTiming(j,'attempt');await save(s.jobs,false);const operationStarted=Date.now();
   const draftLease=j.transition==='new'?await leaseFor(j):null;
+  try{tab=await chrome.tabs.get(tab.id);}catch{j.status='送信直前にタブが消失：自動復旧';await save(s.jobs,false);continue;}
+  if(tab.status!=='complete'||!exclusiveHandoffTab(j,tab,s.jobs)){j.status='送信直前のタブ確認失敗：自動復旧';await save(s.jobs,false);continue;}
   if(j.transition==='new'&&(!owned(j,tab,draftLease)||!exclusiveHandoffTab(j,tab,s.jobs)||draftLease.receipt)){j.status='送信前のジョブ・タブ・指示照合失敗';await save(s.jobs,false);continue;}
   const allowPreparedDraft=owned(j,tab,draftLease)&&draftLease.preClickDraft===true;
   const overwriteAllowed=j.transition==='new'&&owned(j,tab,draftLease)&&draftLease.markerVersion===1&&!draftLease.receipt&&!j.handoffSubmitted&&route(tab.url).kind==='home'&&(!tab.pendingUrl||route(tab.pendingUrl).kind==='home');
@@ -683,7 +717,7 @@ async function tick(){if(running)return;running=true;try{
     j.handoffSentAt=Date.now();await chrome.storage.session.set({[leaseKey(j.id)]:{...lease,preClickDraft:false,receipt:{...receipt,at:j.handoffSentAt}}});
     j.transition='await-url';j.handoffSubmitted=true;j.handoffDeadline=Date.now()+HANDOFF_URL_WAIT_MS;j.waitTab=true;j.next=Date.now();j.status='引き継ぎ送信操作完了：新規URL確定待ち';
    }await save(s.jobs,false);continue;}
-  if(j.transition==='new'&&result?.beforeSend===true&&['insert-empty','insert-uncertain','send-missing','send-disabled','draft','ambiguous-editor','send-ambiguous','network-error','wrong-page','handoff-target-mismatch'].includes(st)){if(await autoRecover(j,s.jobs,'新規タブ準備失敗：'+st))continue;}
+  if(j.transition==='new'&&result?.beforeSend===true&&['editor-input-unacknowledged','insert-empty','insert-uncertain','send-missing','send-disabled','draft','ambiguous-editor','send-ambiguous','network-error','wrong-page','handoff-target-mismatch'].includes(st)){if(await autoRecover(j,s.jobs,'新規タブ準備失敗：'+st))continue;}
   if((st==='handoff-loading'||st==='no-editor')&&j.transition==='new'&&result.beforeSend===true){j.enabled=true;j.waitTab=false;j.next=Date.now()+60000;j.status='引き継ぎ入力欄の準備待ち（未送信）';await save(s.jobs,false);continue;}
   if(st==='busy'){j.enabled=true;j.waitTab=false;j.next=Date.now()+60000;if(j.transition==='new'&&!j.handoffSubmitted)j.handoffDeadline=j.next+300000;j.status=j.continuationPending?'引き継ぎ先：回答完了後に初回定期送信':'回答中：延期';await save(s.jobs,false);continue;}
   if(st==='delivery-timeout'||st==='delivery-retry-clicked'){
