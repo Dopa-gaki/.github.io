@@ -64,3 +64,6 @@
 ## 2026-12-09 追加候補
 - Abell 63 (HASH467)：Solomon Hendrix / ESO VLT FORS2 Hα/[O III]、[個別原典](https://commons.wikimedia.org/wiki/File:Abell_63.png)、CC BY 2.0・Flickr review確認。330×255版のみ直接目視できたが星雲が小さく形態判別不十分。原1345×1041、960px、1280px取得不能。高解像度原画像の取得と画質確認を条件に再取得待機へ追加。待機17→18。
 - Abell 38 (HASH1132)：[個別原典](https://commons.wikimedia.org/wiki/File:Abell_38_-_Kohoutek_1-3.png)、330×238版を暫定採用済み。808×582原画像取得不能。原寸改善候補として別管理（未登録待機数には含めない）。
+
+## 2026-12-10 追加候補（第27回）
+- M 1-8 (HASH746、PN G210.3+01.9)：[IAC公式カタログ・出典明記条件](https://research.iac.es/proyecto/nebu/cgi-bin/nebulo.pl)、[転載版カラー画像の目視確認](https://www.pnebulae.net/Gallery/img/68962ff6a0594.jpg)。[N II]/Hα/[O III]、画像内座標はHASHと整合、楕円状・双極的な殻が見える。転載版は注記入り。IAC公式の個別ファイルURLを取得できず、第三者サイトからの無許諾転載・直リンクは行わない。公式原画像取得、原寸・旧サーベイ比較、クレジット確認後に判断する。正式待機18→19（前回台帳ベース）。
