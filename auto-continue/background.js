@@ -807,32 +807,23 @@ async function tick(){if(running)return;running=true;try{
      if(!owned(j,tab,lease)||!receiptMatchesJob(j,lease.receipt)){j.enabled=false;j.waitTab=false;j.status='送信記録の照合失敗';await save(s.jobs,false);continue;}
      let proof='missing';
      try{proof=(await chrome.scripting.executeScript({target:{tabId:tab.id},func:verifyHandoffProof,args:[candidate,j.handoffNonce,lease.message]}))[0]?.result||'missing';}catch{}
-     if(proof==='mismatch'||proof==='body-mismatch'){j.enabled=false;j.waitTab=false;j.status='別ジョブの引き継ぎ識別子を検出：登録せず別タブで復旧';recordTiming(j,'handoff-proof-mismatch');await save(s.jobs,false);continue;}
-     if(!['matched','matched-body'].includes(proof)){
-      if(j.proofCandidate!==candidate){j.proofCandidate=candidate;j.proofFirstAt=Date.now();j.proofReloaded=false;}
-      const elapsed=Date.now()-(j.proofFirstAt||Date.now());
-      // Do not abandon a valid, owned conversation URL merely because its
-      // first message is not mounted. Never create a duplicate on this basis.
-      if(elapsed>=PROOF_WAIT_MS||Date.now()>=j.handoffDeadline){
-       j.handoffCandidate=candidate;j.next=Date.now()+60000;j.waitTab=false;
-       j.status='固有URL保持・送信文の表示確認待ち：'+proof+'（URL登録・再開で確認可能）';
-       j.handoffDeadline=Date.now()+PROOF_WAIT_MS;j.proofFirstAt=Date.now();
-       recordTiming(j,'handoff-proof-timeout',Date.now(),null,null,{kind:'handoff-proof',text:proof});await save(s.jobs,false);continue;
-      }
-      j.next=Date.now()+30000;j.waitTab=false;j.status='正式URL取得済み・送信文確認待ち：'+proof+'（このタスクの定期送信は未再開）';recordTiming(j,'handoff-proof-wait',Date.now(),null,null,{kind:'handoff-proof',text:proof});await save(s.jobs,false);continue;
+     // The unique newly assigned URL and this job's send receipt are sufficient
+     // to switch the scheduled destination. Missing DOM evidence is not a
+     // contradictory message and must not block continuation indefinitely.
+     if(['mismatch','body-mismatch'].includes(proof)){
+      j.enabled=false;j.waitTab=false;j.status='別タスクまたは本文不一致を検出：登録せず復旧';recordTiming(j,'handoff-proof-mismatch');await save(s.jobs,false);continue;
      }
-     if(!lease.receipt.proofVerified||lease.receipt.observedURL!==candidate)await chrome.storage.session.set({[leaseKey(j.id)]:{...lease,receipt:{...lease.receipt,observedURL:candidate,proofVerified:true}}});
-    }
-    if(candidate){
-     // Identity and delivery are separate. A busy/error UI must not keep a proven URL in transition.
-     const latest=await chrome.tabs.get(tab.id),lease=await leaseFor(j);
-     const again=transitionDecision(j,latest,s.jobs,Date.now(),lease);
-     if(again.kind==='adopt'&&again.url===candidate&&owned(j,latest,lease)&&exclusiveHandoffTab(j,latest,s.jobs)&&lease.receipt?.proofVerified===true&&lease.receipt.observedURL===candidate){
+     const latest=await chrome.tabs.get(tab.id),freshLease=await leaseFor(j);
+     if(proof!=='wrong-page'&&acquiredHandoffURL(j,latest,s.jobs,freshLease)===candidate){
       if((await get()).paused)return;
-      adoptVerifiedHandoff(j,latest,candidate);await save(s.jobs,false);await dropLease(j);
-      requestTick();continue;
+      const verified=['matched','matched-body'].includes(proof);
+      if(!verified)recordTiming(j,'handoff-url-only',Date.now(),null,null,{kind:'handoff-proof',text:proof});
+      adoptVerifiedHandoff(j,latest,candidate);
+      j.status=verified?'引き継ぎ先登録済み：初回の定期送信待ち':'新しい定期送信先を自動登録済み（専用タブ・送信記録・URL照合、本文表示未確認）';
+      await save(s.jobs,false);await dropLease(j);requestTick();continue;
      }
-     j.enabled=false;j.waitTab=false;j.handoffCandidate=candidate;j.status='正式URL再照合失敗：自動復旧';await save(s.jobs,false);continue;
+     // Retry the metadata check without discarding a potentially valid chat.
+     j.next=Date.now()+30000;j.waitTab=true;j.status='固有URLの再確認待ち';await save(s.jobs,false);continue;
     }
     // A home URL still cannot be adopted. Continue checking limits while waiting.
     let check;try{check=(await chrome.scripting.executeScript({target:{tabId:tab.id},func:pageAction,args:['',d.url,null,false,true]}))[0]?.result;}catch{}
