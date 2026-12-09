@@ -236,7 +236,29 @@ async function pageAction(message,expected,handoffNonce,allowPreparedDraft=false
   return {matched:reason==='marker-match',reason,observed:v.length};
  }
  const empty=()=>!normalized(value())&&(editor.tagName==='TEXTAREA'||!normalized(editor.textContent));
+ function similarHandoffBody(actual,expected){
+ const clean=s=>String(s??'').normalize('NFKC').replace(/[\s\u200b-\u200d\u2060\ufeff]/gu,'').replace(/\\(?=[\[\]#*_~>\x60-])/g,'').replace(/[*#_~\x60]/g,'');
+ const a=clean(actual),e=clean(expected);
+ if(!a||!e)return false;
+ if(a===e)return true;
+ if(e.length<100||a.length<e.length*.85||a.length>e.length*1.15)return false;
+ const n=24;
+ if(!a.includes(e.slice(0,n))||!a.includes(e.slice(-n)))return false;
+ let hits=0;
+ for(let i=1;i<=3;i++){const pos=Math.floor((e.length-n)*i/4);if(a.includes(e.slice(pos,pos+n)))hits++;}
+ return hits>=2;
+}
+function markedHandoffMatches(text,nonce,message){
+ const v=String(text??'').replace(/[\s\u200b-\u200d\u2060\ufeff]/gu,'').replace(/\\(?=[\[\]])/g,'');
+ const head='AC-HANDOFF-START:'+nonce,tail='AC-HANDOFF-END:'+nonce;
+ const m=v.match(/AC-HANDOFF-(?:START|END):[a-f0-9-]{36}/gi)||[];
+ if(m.length!==2||m[0]!==head||m[1]!==tail)return false;
+ const a=v.indexOf(head)+head.length,z=v.indexOf(tail);
+ return z>a&&/^\[*$/.test(v.slice(0,v.indexOf(head)))&&/^\]*$/.test(v.slice(z+tail.length))&&similarHandoffBody(v.slice(a,z).replace(/^\]+|\[+$/g,''),message);
+}
+
  const compare=()=>{
+  if(marked){const rendered=value(),raw=editor.tagName==='TEXTAREA'?rendered:editor.textContent;const ok=markedHandoffMatches(rendered,handoffNonce,message)&&markedHandoffMatches(raw,handoffNonce,message);return {matched:ok,reason:ok?'marker-match':empty()?'empty':'text-mismatch',observed:compact(rendered).length};}
   const rendered=value(),raw=editor.tagName==='TEXTAREA'?rendered:structuralText(editor);
   const observed=compact(rendered).length;
   // Never accept one matching representation when another contains a different draft.
@@ -276,7 +298,7 @@ async function pageAction(message,expected,handoffNonce,allowPreparedDraft=false
  const hasSentUser=()=>!!document.querySelector('[data-message-author-role="user"],[data-turn="user"],[data-testid="user-message"],[data-testid="user-message-bubble"],.user-message-bubble');
  const writable=()=>correctPage()&&(!handoffNonce||marked&&!hasSentUser())&&editor.isConnected&&editable(editor)&&composerCandidates().length===1&&composerCandidates()[0]===editor;
  let writes=0,editAcknowledged=false;
- function replaceDraft(){
+ async function replaceDraft(){
   if(!writable()||(!allowOverwrite&&!empty()))return false;
   const replacing=!empty();if(replacing)replacedStale=true;editAcknowledged=false;
   ownDraft=true;writes++;
@@ -307,45 +329,52 @@ async function pageAction(message,expected,handoffNonce,allowPreparedDraft=false
    let ok=false;try{ok=document.execCommand(command,false,text);}catch{}finally{editor.removeEventListener('input',onInput,true);}
    return ok===true&&observed;
   }
-  // Even a pre-existing matching draft must be re-entered, since its DOM may
-  // have been changed independently of the app's state. Clear via a native edit.
-  if(matches()){
-   if(!nativeEdit('delete','')||!empty())return false;
+  // Try alternative editing paths if the displayed draft does not change.
+  const method=(writes-1)%4;
+  const reacquire=()=>{const list=composerCandidates();if(list.length!==1)return false;editor=list[0];return writable();};
+  if(method>=2&&!empty()){
+   nativeEdit('delete','');
+   await new Promise(r=>setTimeout(r,200));
+   if(!reacquire()||!empty())return false;
   }
-  if(editor.tagName!=='TEXTAREA'){
+  let acknowledged=false;
+  if(method%2===1&&editor.tagName!=='TEXTAREA'){
    if(!selectEditor())return false;
-   // Rich-text editors often maintain their own state using paste transactions.
-   // Supply only plain text in an in-memory event (not the system clipboard).
    try{
     const data=new DataTransfer();data.setData('text/plain',payload);
     const event=new ClipboardEvent('paste',{clipboardData:data,bubbles:true,cancelable:true,composed:true});
-    if(!editor.dispatchEvent(event)||event.defaultPrevented){editAcknowledged=true;return true;}
+    acknowledged=!editor.dispatchEvent(event)||event.defaultPrevented;
    }catch{}
+  }else acknowledged=nativeEdit('insertText',payload);
+  if(!acknowledged)return false;
+  for(let i=0;i<8;i++){
+   if(!correctPage()||(marked&&hasSentUser()))return false;
+   if(reacquire()&&matches()){editAcknowledged=true;return true;}
+   await new Promise(r=>setTimeout(r,150));
   }
-  if(!nativeEdit('insertText',payload))return false;
-  editAcknowledged=true;return true;
+  return false;
  }
 
  const preClick=(status,stage,reason)=>({status,beforeSend:true,draftAttempted:ownDraft,inputDiagnostic:refreshFailure&&status==='insert-uncertain'?{...diagnostic(stage,refreshFailure.reason),observed:refreshFailure.observed}:diagnostic(stage,reason)});
  // A restored draft from any job is replaced by the exact configured payload.
  // Reacquire a uniquely identified editor if the framework replaces the node.
- function prepareAgain(){
+ async function prepareAgain(){
   if(!correctPage()||(handoffNonce&&hasSentUser()))return false;
   const candidates=composerCandidates();if(candidates.length!==1)return false;
   if(editor!==candidates[0]){editor=candidates[0];rebound=true;}
   if(!writable())return false;
   if(matches()&&editAcknowledged)return true;
-  if(writes>=3)return false;
-  return replaceDraft();
+  while(writes<6){if(!writable())return false;const old=writes;if(await replaceDraft())return true;if(writes===old)return false;await new Promise(r=>setTimeout(r,250));const fresh=composerCandidates();if(fresh.length!==1)return false;editor=fresh[0];}
+  return false;
  }
- if(!prepareAgain())return preClick('editor-input-unacknowledged','existing-draft','editor-input-unacknowledged');
+ if(!await prepareAgain())return preClick('editor-input-unacknowledged','existing-draft','overwrite-editor-mismatch');
  let settled=false,stable=0;
  // Require six consecutive checks (1.5 seconds) after replacement. If a
  // different job's draft reappears, replace it again and reset the settle count.
  for(let i=0;i<=40;i++){
   const st=pageStatus();if(st)return {...st,beforeSend:true};
   if(editAcknowledged&&refreshEditor()&&writable()){if(++stable>=7){settled=true;break;}}
-  else{stable=0;if(!prepareAgain())return preClick('insert-uncertain','settle','text-mismatch');}
+  else{stable=0;if(!await prepareAgain())return preClick('insert-uncertain','settle','text-mismatch');}
   if(i<40)await new Promise(r=>setTimeout(r,250));
  }
  if(!settled)return preClick(empty()?'insert-empty':'insert-uncertain','settle','text-mismatch');
@@ -392,7 +421,7 @@ async function pageAction(message,expected,handoffNonce,allowPreparedDraft=false
  for(let i=0;i<=32;i++){
   const st=pageStatus();if(st)return st.status==='busy'?preClick('busy','button-wait','busy-before-click'):{...st,beforeSend:true};
   if(!editAcknowledged||!refreshEditor()||!writable()){
-   buttonStable=0;send=null;if(!prepareAgain())return preClick('insert-uncertain','button-wait','text-mismatch');
+   buttonStable=0;send=null;if(!await prepareAgain())return preClick('insert-uncertain','button-wait','text-mismatch');
    if(i<32){await new Promise(r=>setTimeout(r,250));continue;}
    return preClick('insert-uncertain','button-wait','text-mismatch');
   }
@@ -427,6 +456,27 @@ async function pageAction(message,expected,handoffNonce,allowPreparedDraft=false
 // envelope markers proves the candidate belongs to that operation, even when the
 // rendered UI escapes markdown or modifies whitespace. Never return message text.
 function verifyHandoffProof(expected,nonce,message){
+ function similarHandoffBody(actual,expected){
+ const clean=s=>String(s??'').normalize('NFKC').replace(/[\s\u200b-\u200d\u2060\ufeff]/gu,'').replace(/\\(?=[\[\]#*_~>\x60-])/g,'').replace(/[*#_~\x60]/g,'');
+ const a=clean(actual),e=clean(expected);
+ if(!a||!e)return false;
+ if(a===e)return true;
+ if(e.length<100||a.length<e.length*.85||a.length>e.length*1.15)return false;
+ const n=24;
+ if(!a.includes(e.slice(0,n))||!a.includes(e.slice(-n)))return false;
+ let hits=0;
+ for(let i=1;i<=3;i++){const pos=Math.floor((e.length-n)*i/4);if(a.includes(e.slice(pos,pos+n)))hits++;}
+ return hits>=2;
+}
+function markedHandoffMatches(text,nonce,message){
+ const v=String(text??'').replace(/[\s\u200b-\u200d\u2060\ufeff]/gu,'').replace(/\\(?=[\[\]])/g,'');
+ const head='AC-HANDOFF-START:'+nonce,tail='AC-HANDOFF-END:'+nonce;
+ const m=v.match(/AC-HANDOFF-(?:START|END):[a-f0-9-]{36}/gi)||[];
+ if(m.length!==2||m[0]!==head||m[1]!==tail)return false;
+ const a=v.indexOf(head)+head.length,z=v.indexOf(tail);
+ return z>a&&/^\[*$/.test(v.slice(0,v.indexOf(head)))&&/^\]*$/.test(v.slice(z+tail.length))&&similarHandoffBody(v.slice(a,z).replace(/^\]+|\[+$/g,''),message);
+}
+
  try{
   if(location.origin!=='https://chatgpt.com'||location.pathname.replace(/\/$/,'')!==(new URL(expected)).pathname.replace(/\/$/,'')||!(/^[a-f0-9-]{36}$/i.test(nonce)))return 'wrong-page';
   const selector='[data-message-author-role="user"],[data-turn="user"],[data-testid="user-message"],[data-testid="user-message-bubble"],.user-message-bubble';
@@ -440,7 +490,7 @@ function verifyHandoffProof(expected,nonce,message){
   const pattern=/AC-HANDOFF-(?:START|END):[a-f0-9-]{36}/gi;
   const allUserText=turns.flatMap(e=>[e.innerText,e.textContent]).filter(t=>typeof t==='string').map(normalize);
   if([...texts,...allUserText].some(t=>(t.match(pattern)||[]).some(m=>m!==head&&m!==tail)))return 'mismatch';
-  if(texts.some(t=>{const m=t.match(pattern)||[];if(m.length!==2||m[0]!==head||m[1]!==tail)return false;const start=t.indexOf(head)+head.length,end=t.indexOf(tail);if(end<=start)return false;return t.slice(start,end).replace(/^\]+|\[+$/g,'')===wanted;}))return 'matched';
+  if(texts.some(t=>markedHandoffMatches(t,nonce,message)))return 'matched';
   if(wanted.length>=100&&texts.some(t=>t.replace(/\[*(?:AC-HANDOFF-(?:START|END):[a-f0-9-]{36})\]*/gi,'')===wanted))return 'matched-body';
   return texts.some(t=>t.includes(head)&&t.includes(tail))?'body-mismatch':texts.some(t=>t.includes(head)||t.includes(tail))?'partial-marker':'unrecognized-text';
  }catch{return 'probe-error';}
@@ -614,6 +664,27 @@ function adoptVerifiedHandoff(j,tab,url,now=Date.now()){
 }
 function recoveryDelay(n){return n%3===0?RECOVERY_COOLDOWN:60000*2**((n-1)%3);}
 function probeUnsentHandoff(message,nonce){
+ function similarHandoffBody(actual,expected){
+ const clean=s=>String(s??'').normalize('NFKC').replace(/[\s\u200b-\u200d\u2060\ufeff]/gu,'').replace(/\\(?=[\[\]#*_~>\x60-])/g,'').replace(/[*#_~\x60]/g,'');
+ const a=clean(actual),e=clean(expected);
+ if(!a||!e)return false;
+ if(a===e)return true;
+ if(e.length<100||a.length<e.length*.85||a.length>e.length*1.15)return false;
+ const n=24;
+ if(!a.includes(e.slice(0,n))||!a.includes(e.slice(-n)))return false;
+ let hits=0;
+ for(let i=1;i<=3;i++){const pos=Math.floor((e.length-n)*i/4);if(a.includes(e.slice(pos,pos+n)))hits++;}
+ return hits>=2;
+}
+function markedHandoffMatches(text,nonce,message){
+ const v=String(text??'').replace(/[\s\u200b-\u200d\u2060\ufeff]/gu,'').replace(/\\(?=[\[\]])/g,'');
+ const head='AC-HANDOFF-START:'+nonce,tail='AC-HANDOFF-END:'+nonce;
+ const m=v.match(/AC-HANDOFF-(?:START|END):[a-f0-9-]{36}/gi)||[];
+ if(m.length!==2||m[0]!==head||m[1]!==tail)return false;
+ const a=v.indexOf(head)+head.length,z=v.indexOf(tail);
+ return z>a&&/^\[*$/.test(v.slice(0,v.indexOf(head)))&&/^\]*$/.test(v.slice(z+tail.length))&&similarHandoffBody(v.slice(a,z).replace(/^\]+|\[+$/g,''),message);
+}
+
  if(location.origin!=='https://chatgpt.com'||location.pathname!=='/')return 'navigated';
  const visible=e=>e.getClientRects().length>0;
  if(document.querySelector('[data-message-author-role="user"],[data-turn="user"],[data-testid="user-message"],[data-testid="user-message-bubble"],.user-message-bubble'))return 'user-turn';
@@ -622,7 +693,7 @@ function probeUnsentHandoff(message,nonce){
  const editors=nodes.filter(e=>!nodes.some(x=>x!==e&&x.contains(e)));if(editors.length!==1)return 'unknown';
  const e=editors[0],norm=s=>String(s??'').replace(/\s+/gu,'');
  const wanted=norm('[[AC-HANDOFF-START:'+nonce+']]\n\n'+message+'\n\n[[AC-HANDOFF-END:'+nonce+']]'),actual=norm(e.tagName==='TEXTAREA'?e.value:e.innerText??e.textContent);
- return actual===wanted&&(e.tagName==='TEXTAREA'||norm(e.textContent)===wanted)?'unchanged-draft':actual?'different-draft':'empty';
+ return markedHandoffMatches(actual,nonce,message)&&(e.tagName==='TEXTAREA'||markedHandoffMatches(e.textContent,nonce,message))?'unchanged-draft':actual?'different-draft':'empty';
 }
 function sameHandoffHome(j,tab,jobs,lease){
  return owned(j,tab,lease)&&exclusiveHandoffTab(j,tab,jobs)&&route(tab.url).kind==='home'&&(!tab.pendingUrl||route(tab.pendingUrl).kind==='home');
@@ -749,7 +820,7 @@ async function tick(){if(running)return;running=true;try{
     if(st==='verify-ready'&&sameHandoffHome(j,tab,s.jobs,lease)&&!lease.receipt?.observedURL){
      try{draft=(await chrome.scripting.executeScript({target:{tabId:tab.id},func:probeUnsentHandoff,args:[lease.message,j.handoffNonce]}))[0]?.result||'unknown';}catch{}
     }
-    if(draft==='unchanged-draft'){
+    if(draft==='unchanged-draft'||draft==='different-draft'){
      const fresh=await chrome.tabs.get(tab.id);
      if((await get()).paused)return;
      if(sameHandoffHome(j,fresh,s.jobs,lease)&&fresh.status==='complete'){
@@ -757,7 +828,7 @@ async function tick(){if(running)return;running=true;try{
       // First retry uses the explicit send button instead of repeating an ignored Enter.
       if(n<=3||Date.now()>=(j.handoffRetryAfter||Infinity)){
        j.handoffSameTabSends=n>3?1:n;j.handoffRetryAfter=0;
-       j.status='引き継ぎ再送信中：同じタブの送信ボタン';recordTiming(j,'handoff-enter-unsent');await save(s.jobs,false);
+       j.status='引き継ぎ再送信中：正しい文章に上書きして送信';recordTiming(j,'handoff-enter-unsent');await save(s.jobs,false);
        let fallback;try{fallback=(await chrome.scripting.executeScript({target:{tabId:fresh.id},func:pageAction,args:[lease.message,'https://chatgpt.com/',j.handoffNonce,true,false,1,true,false,j.id,'click']}))[0]?.result;}catch{}
        if(fallback?.status==='limit'||fallback?.status==='temporary-restriction'){await restrictionHold(j,s.jobs,'引き継ぎ再試行中にサービス制限を検出');return;}
        if(fallback?.status==='handoff-clicked'&&receiptMatchesJob(j,fallback.receipt)){
