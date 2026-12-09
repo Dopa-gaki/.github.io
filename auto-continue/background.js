@@ -82,7 +82,7 @@ function transitionDecision(j,tab,jobs,now,lease){
 }
 // Manual recovery uses tab metadata and one explicit user review, not a lost lease.
 function recoveryURL(j,tab,jobs){
- if(!['new','await-url'].includes(j.transition)||j.enabled||!Number.isInteger(j.handoffTabId)||j.handoffTabId!==j.tabId||tab?.id!==j.tabId||tab.status!=='complete')return null;
+ if(!['new','await-url'].includes(j.transition)||!Number.isInteger(j.handoffTabId)||j.handoffTabId!==j.tabId||tab?.id!==j.tabId||tab.status!=='complete')return null;
  const u=chatURL(tab.url);
  if(!u||u===j.url||(tab.pendingUrl&&chatURL(tab.pendingUrl)!==u)||jobs.some(y=>y.url===u)||(j.handoffKnownUrls||[]).includes(u))return null;
  return u;
@@ -455,7 +455,7 @@ function markedHandoffMatches(text,nonce,message){
 // The full message was compared immediately before the click; matching both unique
 // envelope markers proves the candidate belongs to that operation, even when the
 // rendered UI escapes markdown or modifies whitespace. Never return message text.
-function verifyHandoffProof(expected,nonce,message){
+async function verifyHandoffProof(expected,nonce,message){
  function similarHandoffBody(actual,expected){
  const clean=s=>String(s??'').normalize('NFKC').replace(/[\s\u200b-\u200d\u2060\ufeff]/gu,'').replace(/\\(?=[\[\]#*_~>\x60-])/g,'').replace(/[*#_~\x60]/g,'');
  const a=clean(actual),e=clean(expected);
@@ -479,9 +479,26 @@ function markedHandoffMatches(text,nonce,message){
 
  try{
   if(location.origin!=='https://chatgpt.com'||location.pathname.replace(/\/$/,'')!==(new URL(expected)).pathname.replace(/\/$/,'')||!(/^[a-f0-9-]{36}$/i.test(nonce)))return 'wrong-page';
-  const selector='[data-message-author-role="user"],[data-turn="user"],[data-testid="user-message"],[data-testid="user-message-bubble"],.user-message-bubble';
-  const found=[...document.querySelectorAll(selector)].filter(e=>!e.closest('[data-message-author-role="assistant"],[data-turn="assistant"],form,[contenteditable="true"],[role="dialog"]')&&!e.querySelector('[data-message-author-role="assistant"],[data-turn="assistant"]'));
-  const turns=found.filter(e=>!found.some(parent=>parent!==e&&parent.contains(e)));
+  const selector='[data-message-author-role="user"],[data-turn="user"],[data-role="user"],[data-author-role="user"],[data-testid="user-message"],[data-testid="user-message-bubble"],.user-message-bubble';
+  const findTurns=()=>{
+   const found=[...document.querySelectorAll(selector)].filter(e=>!e.closest('[data-message-author-role="assistant"],[data-turn="assistant"],[contenteditable="true"],[role="dialog"],[data-testid="composer"],#prompt-textarea')&&!e.querySelector('[data-message-author-role="assistant"],[data-turn="assistant"]'));
+   return found.filter(e=>!found.some(parent=>parent!==e&&parent.contains(e)));
+  };
+  let turns=findTurns();
+  if(!turns.length){
+   // A long answer can virtualize the first message. Scroll the conversation
+   // to its beginning, not the composer or arbitrary page elements.
+   const main=document.querySelector('main');
+   const containers=main?[main,...main.querySelectorAll('[data-testid="conversation-turns"],[data-scroll-container],.overflow-y-auto,.overflow-auto')]:[];
+   const scrollable=containers.filter(e=>e.clientHeight>100&&e.scrollHeight>e.clientHeight+50&&['auto','scroll'].includes(getComputedStyle(e).overflowY));
+   const scroller=scrollable.sort((a,b)=>b.scrollHeight-a.scrollHeight)[0]||document.scrollingElement;
+   if(scroller&&scroller.scrollTop>0){
+    const prior=scroller.scrollTop;scroller.scrollTop=0;
+    try{for(let i=0;i<5&&!turns.length;i++){await new Promise(r=>setTimeout(r,250));turns=findTurns();}}
+    finally{if(scroller.isConnected&&scroller.scrollTop===0)scroller.scrollTop=prior;}
+   }
+  }
+  if(location.origin!=='https://chatgpt.com'||location.pathname.replace(/\/$/,'')!==(new URL(expected)).pathname.replace(/\/$/,''))return 'wrong-page';
   if(!turns.length)return 'no-user-turn';
   const turn=turns[0],nodes=[turn,...turn.querySelectorAll('[data-message-content],.whitespace-pre-wrap,.user-message-bubble,[data-testid="user-message"],[data-testid="user-message-bubble"]')];
   const normalize=s=>String(s??'').replace(/[\s\u200b\u200c\u200d\ufeff]/gu,'').replace(/\\(?=[\[\]])/g,'');
@@ -794,9 +811,15 @@ async function tick(){if(running)return;running=true;try{
      if(!['matched','matched-body'].includes(proof)){
       if(j.proofCandidate!==candidate){j.proofCandidate=candidate;j.proofFirstAt=Date.now();j.proofReloaded=false;}
       const elapsed=Date.now()-(j.proofFirstAt||Date.now());
-      if(elapsed>=120000&&!j.proofReloaded){j.proofReloaded=true;await save(s.jobs,false);try{const fresh=await chrome.tabs.get(tab.id);if(chatURL(fresh.url)===candidate&&(!fresh.pendingUrl||chatURL(fresh.pendingUrl)===candidate))await chrome.tabs.reload(tab.id);}catch{}}
-      if(elapsed>=PROOF_WAIT_MS||Date.now()>=j.handoffDeadline){j.enabled=false;j.waitTab=false;j.handoffCandidate=candidate;j.status='引き継ぎ内容の照合期限超過：'+proof;recordTiming(j,'handoff-proof-timeout',Date.now(),null,null,{kind:'handoff-proof',text:proof});await save(s.jobs,false);continue;}
-      j.next=Date.now()+60000;j.waitTab=false;j.status='正式URL取得済み・内容確認待ち：'+proof+'（定期送信は実行可能）';recordTiming(j,'handoff-proof-wait',Date.now(),null,null,{kind:'handoff-proof',text:proof});await save(s.jobs,false);continue;
+      // Do not abandon a valid, owned conversation URL merely because its
+      // first message is not mounted. Never create a duplicate on this basis.
+      if(elapsed>=PROOF_WAIT_MS||Date.now()>=j.handoffDeadline){
+       j.handoffCandidate=candidate;j.next=Date.now()+60000;j.waitTab=false;
+       j.status='固有URL保持・送信文の表示確認待ち：'+proof+'（URL登録・再開で確認可能）';
+       j.handoffDeadline=Date.now()+PROOF_WAIT_MS;j.proofFirstAt=Date.now();
+       recordTiming(j,'handoff-proof-timeout',Date.now(),null,null,{kind:'handoff-proof',text:proof});await save(s.jobs,false);continue;
+      }
+      j.next=Date.now()+30000;j.waitTab=false;j.status='正式URL取得済み・送信文確認待ち：'+proof+'（このタスクの定期送信は未再開）';recordTiming(j,'handoff-proof-wait',Date.now(),null,null,{kind:'handoff-proof',text:proof});await save(s.jobs,false);continue;
      }
      if(!lease.receipt.proofVerified||lease.receipt.observedURL!==candidate)await chrome.storage.session.set({[leaseKey(j.id)]:{...lease,receipt:{...lease.receipt,observedURL:candidate,proofVerified:true}}});
     }
@@ -995,7 +1018,12 @@ chrome.runtime.onMessage.addListener((m,sender,respond)=>{
    let tab;try{tab=await chrome.tabs.get(j.handoffTabId)}catch{}
    const u=recoveryURL(j,tab,s.jobs);
    if(!u||u!==chatURL(m.url))throw Error('引き継ぎ先のURLが未確定または変更されています。再確認してください');
-   let proof='missing';try{proof=(await chrome.scripting.executeScript({target:{tabId:tab.id},func:verifyHandoffProof,args:[u,j.handoffNonce,j.handoff]}))[0]?.result;}catch{}if(!['matched','matched-body'].includes(proof))throw Error('このジョブの引き継ぎ識別子を確認できません。再開で別タブを作り直します。');
+   const lease=await leaseFor(j);
+   if(!owned(j,tab,lease)||!exclusiveHandoffTab(j,tab,s.jobs)||!receiptMatchesJob(j,lease.receipt)||j.handoffURLAcquired!==u)throw Error('専用タブ・送信操作・取得済みURLを確認できません');
+   let proof='missing';try{proof=(await chrome.scripting.executeScript({target:{tabId:tab.id},func:verifyHandoffProof,args:[u,j.handoffNonce,j.handoff]}))[0]?.result;}catch{}
+   if(['mismatch','body-mismatch','wrong-page'].includes(proof))throw Error('別タスクの文章またはURLの不一致を検出しました');
+   // Explicit user review is accepted only for the already owned, acquired URL.
+   if(!['matched','matched-body'].includes(proof))recordTiming(j,'handoff-user-reviewed');
    recordTiming(j,'handoff-confirm',Date.now(),handoffElapsed(j));adoptVerifiedHandoff(j,tab,u);
    await chrome.storage.local.set({jobs:s.jobs});await dropLease(j);await ensureAlarm();requestTick();return {ok:true};
   }
