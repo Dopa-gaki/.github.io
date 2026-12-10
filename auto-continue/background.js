@@ -147,7 +147,7 @@ let pendingCommands=0;
 let queue=Promise.resolve();
 const serialized=fn=>{const task=queue.then(fn);queue=task.catch(console.error);return task;};
 // Inspect only the composer and explicit status/alert UI, never assistant messages.
-async function pageAction(message,expected,handoffNonce,allowPreparedDraft=false,verifyOnly=false,markerVersion=0,allowOverwrite=false,loadingProbe=false,handoffJobId=null,handoffMethod='enter',responseCheck=false){
+async function pageAction(message,expected,handoffNonce,allowPreparedDraft=false,verifyOnly=false,markerVersion=0,allowOverwrite=false,loadingProbe=false,handoffJobId=null,handoffMethod='enter',responseCheck=false,watchResponse=false){
  if(location.origin!=='https://chatgpt.com'||location.pathname.replace(/\/$/,'')!==(new URL(expected)).pathname.replace(/\/$/,''))return {status:'wrong-page',beforeSend:true};
  const visible=e=>!!e&&e.getClientRects().length>0;
  const pageStatus=()=>{
@@ -188,6 +188,28 @@ async function pageAction(message,expected,handoffNonce,allowPreparedDraft=false
   const turn=a?.closest('[data-testid^="conversation-turn-"],[data-turn="assistant"],article')||a;
   const finalAction=!!turn&&[...turn.querySelectorAll('button[data-testid="copy-turn-action-button"],button[data-testid="good-response-turn-action-button"],button[data-testid="bad-response-turn-action-button"],button[data-testid="regenerate-turn-action-button"],button[aria-label="Copy response"],button[aria-label="回答をコピー"]')].some(visible);
   return {users:users.length,assistants:assistants.length,userKey:key(u),assistantKey:key(a),assistantAfterUser:!!u&&!!a&&!!(u.compareDocumentPosition(a)&Node.DOCUMENT_POSITION_FOLLOWING),finalAction,busy:pageStatus()?.status==='busy'};
+ };
+ // An observer wakes the scheduler; it cannot send. Every wake still requires an independent
+ // stable completion probe and all existing pre-send checks.
+ const watchCompletion=(before,sentAt)=>{
+  if(!watchResponse||!before||!Number.isFinite(sentAt))return;
+  let stopped=false,timer=null,candidate=null,observer=null;
+  const valid=()=>location.origin==='https://chatgpt.com'&&location.pathname.replace(/\/$/,'')===(new URL(expected)).pathname.replace(/\/$/,'');
+  const stop=()=>{stopped=true;observer?.disconnect();if(timer!==null)clearTimeout(timer);};
+  const schedule=(ms=500)=>{if(!stopped&&timer===null)timer=setTimeout(check,ms);};
+  function check(){
+   timer=null;if(stopped)return;
+   if(!valid()||Date.now()-sentAt>6*3600000){stop();return;}
+   const status=pageStatus(),s=responseSnapshot();
+   const newUser=((before.userKey&&s.userKey&&before.userKey!==s.userKey)||s.users>before.users)&&s.users<=before.users+1;
+   const newAssistant=(before.assistantKey&&s.assistantKey&&before.assistantKey!==s.assistantKey)||s.assistants>before.assistants;
+   if(status||s.busy||!newUser||!newAssistant||!s.assistantAfterUser||!s.finalAction){candidate=null;return;}
+   const key=JSON.stringify([s.userKey,s.assistantKey,s.users,s.assistants]);
+   if(!candidate||candidate.key!==key){candidate={key,at:Date.now()};schedule(2000);return;}
+   if(Date.now()-candidate.at<2000){schedule(2000-(Date.now()-candidate.at));return;}
+   stop();try{chrome.runtime.sendMessage({type:'response-ready',url:expected,sentAt,readyAt:Date.now(),userKey:s.userKey,assistantKey:s.assistantKey}).catch(()=>{});}catch{}
+  }
+  try{observer=new MutationObserver(()=>schedule());observer.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['data-testid','aria-label','aria-hidden','disabled','data-message-id','data-message-author-role']});schedule(0);}catch{stop();}
  };
  if(responseCheck){
   const status=pageStatus();if(status&&status.status!=='busy')return status;
@@ -469,9 +491,9 @@ function markedHandoffMatches(text,nonce,message){
    const after=pageStatus();
    if(after&&after.status!=='busy')return after;
    const fresh=composerCandidates();
-   if(fresh.length===1){editor=fresh[0];if(empty())return {status:'submitted',method:'enter',inputDiagnostic:diagnosticBeforeEnter,sentAt,beforeResponse,afterResponse:responseSnapshot()};}
+   if(fresh.length===1){editor=fresh[0];if(empty()){watchCompletion(beforeResponse,sentAt);return {status:'submitted',method:'enter',inputDiagnostic:diagnosticBeforeEnter,sentAt,beforeResponse,afterResponse:responseSnapshot()};}}
   }
-  return {status:'regular-enter-unconfirmed',inputDiagnostic:diagnosticBeforeEnter,sentAt,beforeResponse,afterResponse:correctPage()?responseSnapshot():null};
+  watchCompletion(beforeResponse,sentAt);return {status:'regular-enter-unconfirmed',inputDiagnostic:diagnosticBeforeEnter,sentAt,beforeResponse,afterResponse:correctPage()?responseSnapshot():null};
  }
  let send=null,reason='send-missing',buttonStable=0;
  for(let i=0;i<=32;i++){
@@ -506,7 +528,7 @@ function markedHandoffMatches(text,nonce,message){
  // or navigation can invalidate the old composer. Do not claim acceptance yet.
  await new Promise(r=>setTimeout(r,700));
  const st=pageStatus();if(st&&st.status!=='busy')return st;
- return {status:value().trim()?'send-uncertain':'submitted',inputDiagnostic:verifiedDiagnostic,sentAt,beforeResponse,afterResponse:responseSnapshot()};
+ watchCompletion(beforeResponse,sentAt);return {status:value().trim()?'send-uncertain':'submitted',inputDiagnostic:verifiedDiagnostic,sentAt,beforeResponse,afterResponse:responseSnapshot()};
 }
 // Read only the first user-authored message of the candidate, not assistant responses.
 // The full message was compared immediately before the click; matching both unique
@@ -931,7 +953,7 @@ async function tick(){if(running||pendingCommands>0)return;running=true;try{
    if(probe?.status==='context'&&j.handoff?.trim()){enqueueHandoff(j);await save(s.jobs,false);continue;}
    const obs=responseObservation(j,probe?.response);
    if(obs.kind!=='complete'){
-    j.next=Date.now()+RESPONSE_POLL_MS;j.status=obs.kind==='busy'?'回答中：30秒ごとに完了確認':'回答完了未確認：再送信せず監視（'+(probe?.status||'確認不可')+'）';await save(s.jobs,false);continue;
+    j.next=Date.now()+RESPONSE_POLL_MS;const elapsed=Date.now()-j.responsePending.sentAt,stats=responseStats(j),long=stats.count>=10&&elapsed>stats.p95;j.status=(obs.kind==='busy'?'回答中：完了を監視':'回答完了未確認：再送信せず監視（'+(probe?.status||'確認不可')+'）')+'／'+Math.round(elapsed/1000)+'秒'+(long?'（通常のP95超過・停止せず監視）':'');await save(s.jobs,false);continue;
    }
    j.next=j.adaptive===false?Math.max(Date.now(),(j.last||Date.now())+effectiveInterval(j)*60000):Date.now();
    j.status='回答完了確認：'+Math.round(obs.ms/1000)+'秒'+(obs.measured?'（観測値）':'（学習対象外）');await save(s.jobs,false);
@@ -956,7 +978,7 @@ async function tick(){if(running||pendingCommands>0)return;running=true;try{
   const overwriteAllowed=j.transition==='new'&&owned(j,tab,draftLease)&&draftLease.markerVersion===1&&!draftLease.receipt&&!j.handoffSubmitted&&route(tab.url).kind==='home'&&(!tab.pendingUrl||route(tab.pendingUrl).kind==='home');
   const allowOverwrite=overwriteAllowed||(!j.transition&&chatURL(tab.url)===j.url&&(!tab.pendingUrl||chatURL(tab.pendingUrl)===j.url));
   if(!allowOverwrite){j.status='対象タブ再照合失敗：入力せず復旧';await save(s.jobs,false);continue;}
-  let result;try{result=(await chrome.scripting.executeScript({target:{tabId:tab.id},func:pageAction,args:[j.transition==='new'?draftLease.message:j.message,j.transition==='new'?'https://chatgpt.com/':j.url,j.transition==='new'?j.handoffNonce:null,allowPreparedDraft,false,draftLease?.markerVersion===1?1:0,allowOverwrite,loadingProbe,j.transition==='new'?j.id:null]}))[0]?.result}catch(e){recordTiming(j,'script-error',Date.now(),Date.now()-operationStarted);j.status='操作失敗：'+String(e.message||e)+'（自動復旧）';if(j.transition==='new')await extendHandoffGap();await save(s.jobs,false);continue;}
+  let result;try{result=(await chrome.scripting.executeScript({target:{tabId:tab.id},func:pageAction,args:[j.transition==='new'?draftLease.message:j.message,j.transition==='new'?'https://chatgpt.com/':j.url,j.transition==='new'?j.handoffNonce:null,allowPreparedDraft,false,draftLease?.markerVersion===1?1:0,allowOverwrite,loadingProbe,j.transition==='new'?j.id:null,'enter',false,!j.transition&&j.adaptive!==false]}))[0]?.result}catch(e){recordTiming(j,'script-error',Date.now(),Date.now()-operationStarted);j.status='操作失敗：'+String(e.message||e)+'（自動復旧）';if(j.transition==='new')await extendHandoffGap();await save(s.jobs,false);continue;}
   if(j.transition==='new')await extendHandoffGap();
   const st=result?.status;recordTiming(j,st,Date.now(),Date.now()-operationStarted,result?.inputDiagnostic,result?.alertDiagnostic);
    if(st!=='network-error')j.networkChecks=0;
@@ -1037,7 +1059,19 @@ async function quarantineLegacy(){
 serialized(quarantineLegacy).then(requestTick).catch(console.error);
 chrome.alarms.onAlarm.addListener(a=>{if(a.name==='tick'||a.name==='handoff-wake'||a.name.startsWith('handoff-url-wake:'))requestTick()});
 chrome.runtime.onMessage.addListener((m,sender,respond)=>{
- if(sender.id!==chrome.runtime.id||!m||m.type!=='job-command')return;
+ if(sender.id!==chrome.runtime.id||!m)return;
+ if(m.type==='response-ready'){
+  if(sender.frameId!==0||!Number.isInteger(sender.tab?.id)||!Number.isFinite(m.sentAt)||!Number.isFinite(m.readyAt)||m.readyAt<m.sentAt||m.readyAt>Date.now()||Date.now()-m.readyAt>120000)return;
+  serialized(async()=>{
+   const s=await get();if(s.paused)return;
+   const j=s.jobs.find(x=>x.enabled&&!x.transition&&x.tabId===sender.tab.id&&x.url===chatURL(sender.tab.url)&&x.url===chatURL(m.url)&&x.responsePending?.sentAt===m.sentAt);
+   if(!j||j.adaptive===false)return;
+   const q=j.responsePending;if(q.userKey&&m.userKey!==q.userKey)return;
+   if(typeof m.userKey==='string'&&typeof m.assistantKey==='string'){q.readyAt=m.readyAt;q.readyUserKey=m.userKey;q.readyAssistantKey=m.assistantKey;}
+   j.next=Date.now();await save(s.jobs,false);requestTick();
+  }).then(()=>respond({ok:true}),()=>respond({ok:false}));return true;
+ }
+ if(m.type!=='job-command')return;
  // Pause can be written immediately, even while another job is in progress.
  if(m.action==='pause'){chrome.storage.local.set({paused:true,pauseKind:'manual',pauseReason:'手動で全停止',restrictionCheckAt:null}).then(()=>respond({ok:true}),e=>respond({error:String(e)}));return true;}
  pendingCommands++;
