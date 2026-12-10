@@ -67,3 +67,6 @@
 
 ## 2026-12-10 追加候補（第27回）
 - M 1-8 (HASH746、PN G210.3+01.9)：[IAC公式カタログ・出典明記条件](https://research.iac.es/proyecto/nebu/cgi-bin/nebulo.pl)、[転載版カラー画像の目視確認](https://www.pnebulae.net/Gallery/img/68962ff6a0594.jpg)。[N II]/Hα/[O III]、画像内座標はHASHと整合、楕円状・双極的な殻が見える。転載版は注記入り。IAC公式の個別ファイルURLを取得できず、第三者サイトからの無許諾転載・直リンクは行わない。公式原画像取得、原寸・旧サーベイ比較、クレジット確認後に判断する。正式待機18→19（前回台帳ベース）。
+
+## 2026-12-11 追加候補（第32回）
+- M 1-41 (HASH186、PN G006.7-02.2)：[ESO eso1740a](https://www.eso.org/public/images/eso1740a/)、[公開JPEG](https://cdn.eso.org/images/publicationjpg/eso1740a.jpg)、[ESO CC BY 4.0・改変明記条件](https://www.eso.org/public/outreach/copyright/)。[Deep Sky Corner](https://deepskycorner.ch/obj/sim188.en.php)が同画像からの対象像を明記。公式全景を目視、中心・視野62.83×52.58′・北左90°とHASH座標から全景右寄りの赤い構造付近が対象候補。独立WCS・切り出し目視確認は未完。原画像のコンテナ取得失敗。取得後に対象同定・適切な切り出し・ESOクレジットと加工明記を行う。全景のまま代表登録しない。正式待機19→20（前回台帳ベース）。
