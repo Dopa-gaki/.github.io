@@ -2955,7 +2955,7 @@ const pnOverviewProfiles={
  2571:{"fov":0.54211,"size":896,"surveys":[]},
  2590:{"fov":0.58,"size":896,"surveys":[]},
  2592:{"fov":0.27133,"size":896,"surveys":[]},
- 2594:{"fov":0.56,"size":896,"surveys":[]},
+ 2594:{"fov":0.56,"size":896,"surveys":["release"],"limited":true,"releases":[{"label":"DECaPS DR2 · g/r/z color · 960×960 verified preview; faint bipolar emission","credit":"DECaPS / Legacy Surveys / D. Lang (Perimeter Institute), NERSC; Meli thev (processing) · CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) · unchanged preview","source":"https://commons.wikimedia.org/wiki/File:RCW_24_DECaPS_DR2.jpg","url":"https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/RCW_24_DECaPS_DR2.jpg/960px-RCW_24_DECaPS_DR2.jpg"}]},
  2598:{"fov":0.36,"size":896,"surveys":[]},
  2705:{"fov":0.344,"size":896,"surveys":[]},
  2732:{"fov":0.25096,"size":896,"surveys":["shs"],"limited":true},
