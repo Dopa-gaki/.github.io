@@ -38,22 +38,42 @@ function jobWarnings(j,s,now=Date.now()){
 const TIMING_LOG_LIMIT=300;
 const TIMING_MAX_MINUTES=180;
 function intervalFloor(j){return Number.isInteger(j.interval)&&j.interval>=1?j.interval:30;}
-function effectiveInterval(j){const base=intervalFloor(j);const n=j.timing?.minutes;return j.adaptive===false||!Number.isFinite(n)?base:Math.max(base,Math.min(Math.max(base,TIMING_MAX_MINUTES),Math.ceil(n)));}
-function timingState(j){if(!j.timing||typeof j.timing!=='object')j.timing={};const t=j.timing;t.minutes=effectiveInterval(j);if(!Array.isArray(t.log))t.log=[];return t;}
-function resetTiming(j,resetLearned=false){const t=timingState(j);t.cycle=false;t.busyAt=0;t.clean=0;if(resetLearned){t.minutes=intervalFloor(j);t.samples=0;}return t;}
-const TIMING_EVENTS=new Set('attempt submitted regular-enter-submitted regular-enter-unconfirmed busy editor-input-unacknowledged no-editor insert-empty insert-uncertain draft send-missing send-disabled ambiguous-editor send-ambiguous send-uncertain send-unavailable unknown-alert delivery-timeout delivery-retry-clicked network-error wrong-page limit temporary-restriction context script-error unknown tab-created tab-loading handoff-wait handoff-paced auto-recovery handoff-proof-wait handoff-proof-timeout handoff-proof-mismatch handoff-target-mismatch foreign-handoff cancel-recovery handoff-manual handoff-adopt continuation-scheduled continuation-submitted handoff-clicked handoff-enter handoff-enter-unsent handoff-same-tab-retry handoff-verified handoff-url-acquired handoff-url-only handoff-url-check handoff-start manual-run settings resume stop restriction-resume handoff-cancel handoff-confirm handoff-user-reviewed handoff-queued handoff-failed adaptive-on adaptive-off'.split(' '));
+const RESPONSE_POLL_MS=30000;
+const RESPONSE_SAMPLE_LIMIT=50;
+// The configured interval is used in fixed mode and for recovery, not as an adaptive wait floor.
+function effectiveInterval(j){return intervalFloor(j);}
+function responseStats(j){
+ const a=(j.timing?.responseSamples||[]).map(x=>x.ms).filter(x=>Number.isFinite(x)&&x>=0).sort((x,y)=>x-y);
+ const q=p=>a.length?a[Math.ceil(a.length*p)-1]:null;
+ return {count:a.length,median:q(.5),p90:q(.9),p95:q(.95)};
+}
+function newUserTurn(q,s){const a=q.before;return !!s&&((a.userKey&&s.userKey&&a.userKey!==s.userKey)||s.users>a.users)&&s.users<=a.users+1;}
+function beginResponse(j,r,now=Date.now()){
+ if(j.adaptive===false||!Number.isFinite(r?.sentAt)||!r?.beforeResponse)return false;
+ const q=j.responsePending={sentAt:r.sentAt,url:j.url,before:r.beforeResponse,userKey:null,lastProbeAt:r.sentAt,lastBusyAt:null,interrupted:false};
+ const s=r.afterResponse;if(s&&newUserTurn(q,s)){q.userKey=s.userKey||null;if(s.busy)q.lastBusyAt=now;}
+ j.next=now+RESPONSE_POLL_MS;return true;
+}
+function responseObservation(j,s,now=Date.now()){
+ const q=j.responsePending;if(!q||q.url!==j.url||!s)return {kind:'unknown'};
+ if(now-q.lastProbeAt>RESPONSE_POLL_MS*3)q.interrupted=true;
+ q.lastProbeAt=now;
+ if(!newUserTurn(q,s)||q.userKey&&s.userKey!==q.userKey)return {kind:'unknown'};
+ if(s.userKey)q.userKey=s.userKey;
+ if(s.busy){q.lastBusyAt=now;return {kind:'busy'};}
+ const newAssistant=(q.before.assistantKey&&s.assistantKey&&q.before.assistantKey!==s.assistantKey)||s.assistants>q.before.assistants;
+ if(!newAssistant||!s.assistantAfterUser||!s.finalAction||!s.idleStable)return {kind:'unknown'};
+ const ms=Math.max(0,now-q.sentAt),uncertainty=Math.max(0,now-(q.lastBusyAt??q.sentAt));
+ if(!q.interrupted){const t=timingState(j);t.responseSamples.push({at:now,ms,uncertainty});if(t.responseSamples.length>RESPONSE_SAMPLE_LIMIT)t.responseSamples.shift();t.samples=t.responseSamples.length;recordTiming(j,'response-complete',now,ms);}
+ else recordTiming(j,'response-unmeasured',now);
+ delete j.responsePending;return {kind:'complete',ms,uncertainty,measured:!q.interrupted};
+}
+function timingState(j){if(!j.timing||typeof j.timing!=='object')j.timing={};const t=j.timing;t.minutes=effectiveInterval(j);if(!Array.isArray(t.log))t.log=[];if(!Array.isArray(t.responseSamples))t.responseSamples=[];t.samples=t.responseSamples.length;return t;}
+function resetTiming(j,resetLearned=false){const t=timingState(j);t.cycle=false;t.busyAt=0;t.clean=0;if(resetLearned){t.minutes=intervalFloor(j);t.samples=0;t.responseSamples=[];}return t;}
+const TIMING_EVENTS=new Set('attempt submitted regular-enter-submitted regular-enter-unconfirmed busy editor-input-unacknowledged no-editor insert-empty insert-uncertain draft send-missing send-disabled ambiguous-editor send-ambiguous send-uncertain send-unavailable unknown-alert delivery-timeout delivery-retry-clicked network-error wrong-page limit temporary-restriction context script-error unknown tab-created tab-loading handoff-wait handoff-paced auto-recovery handoff-proof-wait handoff-proof-timeout handoff-proof-mismatch handoff-target-mismatch foreign-handoff cancel-recovery handoff-manual handoff-adopt continuation-scheduled continuation-submitted handoff-clicked handoff-enter handoff-enter-unsent handoff-same-tab-retry handoff-verified handoff-url-acquired handoff-url-only handoff-url-check handoff-start manual-run settings resume stop restriction-resume handoff-cancel handoff-confirm handoff-user-reviewed handoff-queued handoff-failed adaptive-on adaptive-off response-complete response-unmeasured'.split(' '));
 function recordTiming(j,event,now=Date.now(),operationMs=null,inputDiagnostic=null,alertDiagnostic=null){
  event=TIMING_EVENTS.has(event)?event:'unknown';const before=effectiveInterval(j);const t=timingState(j);const phase=j.transition||Number.isFinite(j.handoffQueuedAt)?'handoff':'regular';const base=intervalFloor(j);const max=Math.max(base,TIMING_MAX_MINUTES);const age=Number.isFinite(j.last)&&now>=j.last?Math.round((now-j.last)/1000):null;
- const eligible=j.adaptive!==false&&phase==='regular'&&t.cycle===true&&age!==null&&age>=Math.max(0,(before-1)*60)&&age<=(max+5)*60;
- if(event==='busy'){
-  if(eligible)t.busyAt=Math.max(t.busyAt||0,age);else resetTiming(j);
- }else if(event==='submitted'){
-  if(eligible&&t.busyAt>0){t.minutes=Math.min(max,Math.max(before,Math.ceil(t.busyAt/60)+2));t.samples=(t.samples||0)+1;t.clean=0;}
-  else if(eligible&&age<=(before+3)*60){t.samples=(t.samples||0)+1;t.clean=(t.clean||0)+1;if(t.clean>=5){t.minutes=Math.max(base,Math.floor(before*0.8));t.clean=0;}}
-  else t.clean=0;
-  t.busyAt=0;t.cycle=phase==='regular'&&j.adaptive!==false;
- }else if(event!=='attempt')resetTiming(j);
  const after=effectiveInterval(j);const allowedStages=['existing-draft','settle','button-wait','before-click'];const allowedReasons=['editor-input-unacknowledged','unmatched-or-unverified','unowned-draft','editor-replaced','empty','text-mismatch','send-missing','send-disabled','editor-or-button-changed','editor-rebound','busy-before-click','unowned-matching-draft','marker-match','marker-rebound','marker-mismatch','marker-duplicate','marker-length-mismatch','marker-checksum-mismatch','stale-draft-replaced','stale-draft-changed','marker-start-mismatch','marker-end-mismatch','marker-body-empty','editor-page-changed','editor-multiple','editor-not-editable','editor-not-found','overwrite-not-authorized','overwrite-active-or-page','overwrite-editor-mismatch','overwrite-unmarked-protected'];const d=inputDiagnostic;const diagnostic=d&&allowedStages.includes(d.stage)&&allowedReasons.includes(d.reason)?{stage:d.stage,reason:d.reason,expected:Number.isSafeInteger(d.expected)&&d.expected>=0?d.expected:null,observed:Number.isSafeInteger(d.observed)&&d.observed>=0?d.observed:null}:null;const a=alertDiagnostic;const warning=a&&['context','limit','temporary-restriction','network-error','unknown-alert','delivery-timeout','handoff-proof'].includes(a.kind)?{kind:a.kind,text:String(a.text||'').slice(0,240)}:null;t.log.push({at:now,event,phase,base,before,after,elapsedSec:age,inputDiagnostic:diagnostic,alertDiagnostic:warning,operationMs:Number.isFinite(operationMs)&&!['handoff-start','handoff-adopt','handoff-failed','handoff-cancel','handoff-confirm'].includes(event)?Math.max(0,Math.round(operationMs)):null,handoffQueueMs:event==='handoff-start'&&Number.isFinite(operationMs)?Math.max(0,Math.round(operationMs)):null,handoffDurationMs:['handoff-adopt','handoff-failed','handoff-cancel','handoff-confirm'].includes(event)&&Number.isFinite(operationMs)?Math.max(0,Math.round(operationMs)):null});if(t.log.length>TIMING_LOG_LIMIT)t.log.splice(0,t.log.length-TIMING_LOG_LIMIT);
  return after;
 }
-function timingCsv(j){const rows=[['timestamp_iso','event','phase','configured_min_minutes','interval_before_minutes','interval_after_minutes','seconds_since_previous_submission','operation_ms','handoff_queue_ms','handoff_duration_ms','input_stage','input_reason','expected_chars','observed_chars','alert_kind','alert_text']];for(const e of j.timing?.log||[])rows.push([new Date(e.at).toISOString(),e.event,e.phase,e.base,e.before,e.after,e.elapsedSec??'',e.operationMs??'',e.handoffQueueMs??'',e.handoffDurationMs??'',e.inputDiagnostic?.stage??'',e.inputDiagnostic?.reason??'',e.inputDiagnostic?.expected??'',e.inputDiagnostic?.observed??'',e.alertDiagnostic?.kind??'',e.alertDiagnostic?.text??'']);const csv=v=>{let s=String(v??'');if(/^[=+\-@\t\r]/.test(s))s="'"+s;return /[",\r\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;};return '\ufeff'+rows.map(r=>r.map(csv).join(',')).join('\r\n')+'\r\n';}
+function timingCsv(j){const rows=[['timestamp_iso','event','phase','configured_min_minutes','interval_before_minutes','interval_after_minutes','seconds_since_previous_submission','operation_ms_or_response_duration_ms','handoff_queue_ms','handoff_duration_ms','input_stage','input_reason','expected_chars','observed_chars','alert_kind','alert_text']];for(const e of j.timing?.log||[])rows.push([new Date(e.at).toISOString(),e.event,e.phase,e.base,e.before,e.after,e.elapsedSec??'',e.operationMs??'',e.handoffQueueMs??'',e.handoffDurationMs??'',e.inputDiagnostic?.stage??'',e.inputDiagnostic?.reason??'',e.inputDiagnostic?.expected??'',e.inputDiagnostic?.observed??'',e.alertDiagnostic?.kind??'',e.alertDiagnostic?.text??'']);const csv=v=>{let s=String(v??'');if(/^[=+\-@\t\r]/.test(s))s="'"+s;return /[",\r\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;};return '\ufeff'+rows.map(r=>r.map(csv).join(',')).join('\r\n')+'\r\n';}
