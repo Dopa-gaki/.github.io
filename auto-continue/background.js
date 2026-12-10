@@ -143,6 +143,7 @@ chrome.action.onClicked.addListener(async tab=>{
 });
 let running=false;
 let pendingTick=false;
+let pendingCommands=0;
 let queue=Promise.resolve();
 const serialized=fn=>{const task=queue.then(fn);queue=task.catch(console.error);return task;};
 // Inspect only the composer and explicit status/alert UI, never assistant messages.
@@ -800,10 +801,10 @@ function acquiredHandoffURL(j,tab,jobs,lease,now=Date.now()){
  const d=transitionDecision(j,tab,jobs,now,lease);
  return d.kind==='adopt'&&d.url===u?u:null;
 }
-async function tick(){if(running)return;running=true;try{
+async function tick(){if(running||pendingCommands>0)return;running=true;try{
  const s=await get();const now=Date.now();if(s.paused){if(s.pauseKind!=='restriction')return;if(!Number.isFinite(s.restrictionCheckAt)){await chrome.storage.local.set({restrictionCheckAt:now+RECOVERY_COOLDOWN});return;}if(now<s.restrictionCheckAt)return;resumeHeldJobs(s.jobs,now);await chrome.storage.local.set({jobs:s.jobs,paused:false,pauseKind:'',pauseReason:'',restrictionCheckAt:null});return;}
  const first=handoffOwner(s.jobs);if(first&&!Number.isFinite(first.handoffLockAt)){first.handoffLockAt=Date.now();await save(s.jobs,false);}const order=[...s.jobs].sort((a,b)=>Number(b.id===first?.id)-Number(a.id===first?.id)||Number(handoffDue(b))-Number(handoffDue(a)));
- for(const j of order){if((await get()).paused)return;if(!j.enabled||j.cancelledHandoff)continue;
+ for(const j of order){if(pendingCommands>0)return;if((await get()).paused)return;if(pendingCommands>0)return;if(!j.enabled||j.cancelledHandoff)continue;
   try{
   const owner=handoffOwner(s.jobs);
   // All message-writing jobs wait, including ordinary continuation sends. Other
@@ -966,7 +967,7 @@ async function tick(){if(running)return;running=true;try{
   finally{if(!j.enabled&&!j.cancelledHandoff&&!(await get()).paused){const reason=j.status||'処理失敗';if(j.transition||queuedHandoff(j))logHandoffFailure(j);await autoRecover(j,s.jobs,reason);}}
  }
  await save(s.jobs,false);
- if(!handoffOwner(s.jobs))try{await archiveOldChat(s.jobs);}catch(e){console.warn('Archive cleanup:',e);}
+ if(pendingCommands===0&&!handoffOwner(s.jobs))try{await archiveOldChat(s.jobs);}catch(e){console.warn('Archive cleanup:',e);}
  }finally{running=false;}}
 function requestTick(){
  if(pendingTick)return;
@@ -1000,6 +1001,7 @@ chrome.runtime.onMessage.addListener((m,sender,respond)=>{
  if(sender.id!==chrome.runtime.id||!m||m.type!=='job-command')return;
  // Pause can be written immediately, even while another job is in progress.
  if(m.action==='pause'){chrome.storage.local.set({paused:true,pauseKind:'manual',pauseReason:'手動で全停止',restrictionCheckAt:null}).then(()=>respond({ok:true}),e=>respond({error:String(e)}));return true;}
+ pendingCommands++;
  serialized(async()=>{
   const s=await get();const j=s.jobs.find(x=>x.id===m.id);
   let kick=false;
@@ -1024,13 +1026,17 @@ chrome.runtime.onMessage.addListener((m,sender,respond)=>{
    await chrome.windows.update(tab.windowId,{focused:true});await chrome.tabs.update(tab.id,{active:true});
   }
   else if(m.action==='delete'){if(j.transition)await extendHandoffGap();await dropLease(j);s.jobs=s.jobs.filter(x=>x.id!==j.id);}
-  else if(m.action==='toggle'){
-   if(!j.enabled&&j.cancelledHandoff){resumeCancelled(j);await dropLease(j);kick=true;}
-   else if(!j.enabled&&j.transition){
+  else if(m.action==='toggle'||m.action==='set-enabled'){
+   const desired=m.action==='set-enabled'?m.enabled:!j.enabled;
+   if(typeof desired!=='boolean')throw Error('稼働状態が不正です');
+   // Explicit desired state makes repeated resume/stop commands idempotent.
+   if(desired===j.enabled&&!j.cancelledHandoff)return {ok:true};
+   if(desired&&!j.enabled&&j.cancelledHandoff){resumeCancelled(j);await dropLease(j);kick=true;}
+   else if(desired&&!j.enabled&&j.transition){
     let tab;try{tab=await chrome.tabs.get(j.handoffTabId)}catch{}
     try{Object.assign(j,planHandoffResume(j,tab,s.jobs,await leaseFor(j),Date.now()));}catch(e){if(!await autoRecover(j,s.jobs,'再開時の引き継ぎ確認失敗')){j.enabled=true;j.next=Date.now();j.status='全体停止解除後に復旧を再試行';}}
     recordTiming(j,'resume');kick=true;
-   }else{j.enabled=!j.enabled;recordTiming(j,j.enabled?'resume':'stop');if(j.enabled){j.readyRetries=0;j.networkChecks=0;j.next=queuedHandoff(j)?Date.now():Date.now()+effectiveInterval(j)*60000;j.status='手動再開';kick=true;}else{delete j.handoffLockAt;j.status='手動停止';kick=true;}}
+   }else{j.enabled=desired;recordTiming(j,j.enabled?'resume':'stop');if(j.enabled){j.readyRetries=0;j.networkChecks=0;j.next=Date.now();j.status='手動再開：実行待ち';kick=true;}else{delete j.handoffLockAt;j.status='手動停止';kick=true;}}
   }
   else if(m.action==='cancel-handoff'){
    if(!j.transition&&!queuedHandoff(j))throw Error('引き継ぎ中ではありません');
@@ -1101,5 +1107,5 @@ chrome.runtime.onMessage.addListener((m,sender,respond)=>{
   await chrome.storage.local.set({jobs:s.jobs});
   await ensureAlarm();if(kick)requestTick();
   return {ok:true};
- }).then(respond,e=>respond({error:e.message||String(e)}));return true;
+ }).then(respond,e=>respond({error:e.message||String(e)})).finally(()=>{pendingCommands=Math.max(0,pendingCommands-1);if(pendingCommands===0)requestTick();});return true;
 });
