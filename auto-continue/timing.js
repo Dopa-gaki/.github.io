@@ -40,6 +40,22 @@ const TIMING_MAX_MINUTES=180;
 function intervalFloor(j){return Number.isInteger(j.interval)&&j.interval>=1?j.interval:30;}
 const RESPONSE_POLL_MS=30000;
 const RESPONSE_SAMPLE_LIMIT=50;
+function holdForOwner(j,owner,now=Date.now()){
+ if(j.handoffHoldOwner!==owner.id||!Number.isFinite(j.next)||j.next<=now){j.handoffHoldOwner=owner.id;j.next=now+RESPONSE_POLL_MS;return true;}
+ return false;
+}
+function releaseOwnerHold(j,owner,now=Date.now()){
+ if(!j.handoffHoldOwner||owner&&owner.id!==j.id)return false;
+ delete j.handoffHoldOwner;j.next=now;return true;
+}
+function nextCheckLabel(j,s,now=Date.now()){
+ if(s.paused)return '送信保留中（全体停止・制限）';
+ const owner=handoffOwner(s.jobs||[]),due=Number.isFinite(j.next)?j.next:now;
+ const held=owner&&owner.id!==j.id&&(j.handoffHoldOwner||due<=now&&!j.responsePending&&j.transition!=='await-url');
+ const what=held?'引き継ぎ待ち（'+(owner.name||owner.id)+'）・再確認':j.responsePending?'回答完了の再確認':j.transition?'引き継ぎ再確認':'次の実行確認';
+ if(due<=now)return what+'：実行待ち（'+Math.floor((now-due)/1000)+'秒超過）';
+ return what+' '+new Date(due).toLocaleTimeString()+'（'+Math.ceil((due-now)/1000)+'秒後）';
+}
 // The configured interval is used in fixed mode and for recovery, not as an adaptive wait floor.
 function effectiveInterval(j){return intervalFloor(j);}
 function responseStats(j){
