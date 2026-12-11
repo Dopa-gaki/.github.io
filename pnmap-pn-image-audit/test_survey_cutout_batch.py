@@ -1,0 +1,58 @@
+"""Offline tests; synthetic fixtures are not astronomical observations."""
+import io,json,tempfile,unittest
+from pathlib import Path
+from unittest.mock import patch
+from urllib.parse import urlparse,parse_qs
+import numpy as np
+from PIL import Image
+import survey_cutout_batch as m
+
+def png(array):
+    f=io.BytesIO()
+    Image.fromarray(array).save(f,format="PNG")
+    return f.getvalue()
+
+class TestBatch(unittest.TestCase):
+    def setUp(self):
+        self.target={"id":1,"png":"rp123","name":"<test>","ra":266.4051,"dec":-28.936175,"major":100}
+        y,x=np.indices((m.SIZE,m.SIZE))
+        self.valid=png(((x+y)%150+10).astype(np.uint8))
+    def test_geometry(self):
+        self.assertEqual(list(m.candidates(self.target,False)),["vphas"])
+        t=dict(self.target,ra=192.85948,dec=27.12825)
+        self.assertEqual(list(m.candidates(t,False)),[])
+        self.assertEqual(list(m.candidates(t,True)),["nsns"])
+    def test_url(self):
+        url,fov=m.request_url(self.target,"vphas")
+        q=parse_qs(urlparse(url).query)
+        self.assertAlmostEqual(fov,100*2.6/3600)
+        self.assertEqual(q["ra"],["266.4051000"])
+        self.assertEqual(q["format"],["png"])
+        self.assertEqual(q["width"],["640"])
+    def test_quality(self):
+        self.assertEqual(m.inspect(self.valid)["opaque_fraction"],1)
+        for a in [np.zeros((640,640),dtype=np.uint8),
+                  np.zeros((640,640,4),dtype=np.uint8),
+                  np.ones((32,32),dtype=np.uint8)]:
+            with self.assertRaises(ValueError):m.inspect(png(a))
+    def test_plan(self):
+        with tempfile.TemporaryDirectory() as d,patch.object(m,"fetch",side_effect=AssertionError("network called")):
+            r=m.process(self.target,"vphas",Path(d),True)
+            self.assertEqual(r["state"],"planned")
+            self.assertEqual(list(Path(d).iterdir()),[])
+    def test_review(self):
+        with tempfile.TemporaryDirectory() as d,patch.object(m,"fetch",return_value=self.valid):
+            p=Path(d)
+            r=m.process(self.target,"vphas",p)
+            self.assertEqual(r["state"],"review_pending")
+            self.assertTrue(r["review_required"])
+            self.assertEqual((p/r["image"]).read_bytes(),self.valid)
+            m.write_review(p,[r])
+            self.assertIn("&lt;test&gt;",(p/"review.html").read_text())
+            self.assertIn("NOT approved",(p/"review.html").read_text())
+    def test_failed(self):
+        with tempfile.TemporaryDirectory() as d,patch.object(m,"fetch",side_effect=OSError("offline")):
+            r=m.process(self.target,"vphas",Path(d))
+            self.assertEqual(r["state"],"failed")
+            self.assertEqual(list(Path(d).iterdir()),[])
+if __name__=="__main__":unittest.main(verbosity=2)
