@@ -1,0 +1,145 @@
+#!/usr/bin/env python3
+"""Fetch at most 12 DECaPS2 JPEGs for manual review; never publish."""
+import argparse
+import hashlib
+import html
+import io
+import json
+import math
+import time
+from pathlib import Path
+from urllib.parse import urlencode
+
+import numpy as np
+import requests
+from PIL import Image
+
+ROOT = Path(__file__).resolve().parent
+BASE = "https://www.legacysurvey.org/viewer/jpeg-cutout/?"
+CREDIT = "Legacy Surveys / D. Lang (Perimeter Institute)"
+RIGHTS = "https://www.legacysurvey.org/acknowledgment/"
+LICENSE = "https://creativecommons.org/licenses/by/4.0/"
+SIZE = 512
+MAX_BYTES = 8 * 1024 * 1024
+
+def request_url(t):
+    ra, dec = float(t["ra"]), float(t["dec"])
+    major = float(t.get("major") or 100)
+    if not all(map(math.isfinite, (ra, dec, major))) or not 0 <= ra < 360 or not -90 <= dec <= 90 or major <= 0:
+        raise ValueError("invalid target geometry")
+    scale = max(.262, 2.6 * major / SIZE)
+    return BASE + urlencode(dict(layer="decaps2", ra=f"{ra:.7f}", dec=f"{dec:.7f}", pixscale=f"{scale:.6f}", size=SIZE))
+
+def inspect(data):
+    with Image.open(io.BytesIO(data)) as im:
+        if im.format != "JPEG" or im.size != (SIZE, SIZE):
+            raise ValueError("unexpected JPEG dimensions or format")
+        im.load()
+        arr = np.asarray(im.convert("RGB"), dtype=np.float32)
+    lum = arr.max(axis=2)
+    mid = lum[128:384, 128:384]
+    if np.std(lum) < 1 or np.ptp(lum) < 4:
+        raise ValueError("blank or nearly constant image")
+    if (lum <= 2).mean() > .85 or (mid <= 2).mean() > .85:
+        raise ValueError("mostly blank or incomplete coverage")
+    return dict(width=SIZE, height=SIZE, sha256=hashlib.sha256(data).hexdigest(),
+                std=round(float(lum.std()),3), dark_fraction=round(float((lum<=2).mean()),4))
+
+def fetch(session, url):
+    with session.get(url, timeout=(10,40), stream=True, headers={"User-Agent":"PNmap-DECaPS2-review/1.0 (12-object manual pilot)"}) as response:
+        if response.status_code in (429,503):
+            raise RuntimeError(f"STOP upstream HTTP {response.status_code}; respect Retry-After")
+        response.raise_for_status()
+        if not response.headers.get("Content-Type","").lower().startswith("image/jpeg"):
+            raise ValueError("non-JPEG response")
+        data = bytearray()
+        for chunk in response.iter_content(65536):
+            data.extend(chunk)
+            if len(data) > MAX_BYTES:
+                raise ValueError("response too large")
+        return bytes(data)
+
+def self_test():
+    sample = dict(ra=113.3503, dec=-31.13463, major=697)
+    assert request_url(sample) == BASE + "layer=decaps2&ra=113.3503000&dec=-31.1346300&pixscale=3.539453&size=512"
+    img = np.zeros((512,512,3), dtype=np.uint8)
+    img[:,:,:] = 20
+    img[220:292,220:292,:] = [80,140,200]
+    b = io.BytesIO()
+    Image.fromarray(img).save(b, format="JPEG")
+    assert inspect(b.getvalue())["width"] == 512
+    blank = io.BytesIO()
+    Image.new("RGB",(512,512)).save(blank, format="JPEG")
+    try:
+        inspect(blank.getvalue())
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("blank image accepted")
+    wrong = io.BytesIO()
+    Image.new("RGB",(64,64)).save(wrong, format="JPEG")
+    try:
+        inspect(wrong.getvalue())
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("wrong dimensions accepted")
+    print("DECaPS2 synthetic tests passed")
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--out", type=Path)
+    ap.add_argument("--limit", type=int, default=12)
+    ap.add_argument("--self-test", action="store_true")
+    args = ap.parse_args()
+    if args.self_test:
+        self_test()
+        return
+    if args.out is None or not 1 <= args.limit <= 12:
+        ap.error("require --out and limit 1–12")
+    plan = json.loads((ROOT/"decaps2-review-candidate-plan-20261211.json").read_text())
+    targets = {t["id"]:t for t in plan["targets"]}
+    ids = plan["trial_ids"][:args.limit]
+    if len(ids)!=args.limit or len(set(ids))!=len(ids) or len(targets)!=len(plan["targets"]):
+        raise ValueError("invalid pilot selection")
+    args.out.mkdir(parents=True, exist_ok=True)
+    records = []
+    cards = []
+    stopped = False
+    with requests.Session() as session:
+        for id in ids:
+            t = targets[id]
+            url = request_url(t)
+            if t["status"] not in ("T","L") or url != t["url"]:
+                raise ValueError("target mismatch")
+            rec = dict(target=t, url=url, source="decaps2", state="failed", review_required=True,
+                       credit=CREDIT, rights=RIGHTS, license=LICENSE,
+                       notes="Broadband color; mandatory visible linked credit; not approved")
+            try:
+                data = fetch(session,url)
+                rec["quality"] = inspect(data)
+                rec["image"] = f"{id}-decaps2.jpg"
+                (args.out/rec["image"]).write_bytes(data)
+                rec["state"] = "review_pending"
+                cards.append(f'<article><h2>{html.escape(t["name"])} | HASH {id}</h2>'
+                             f'<img src="{rec["image"]}" width="512" height="512">'
+                             f'<p><a href="{RIGHTS}">{CREDIT}</a> · <a href="{LICENSE}">CC BY 4.0</a></p>'
+                             f'<p>PNG {html.escape(t["png"])} · RA {t["ra"]} Dec {t["dec"]} · {t["major"]} arcsec</p>'
+                             f'<p><a href="{html.escape(url,quote=True)}">Original cutout</a></p></article>')
+            except (requests.ConnectionError, requests.Timeout, RuntimeError) as exc:
+                rec["error"] = str(exc)[:400]
+                stopped = True
+            except Exception as exc:
+                rec["error"] = str(exc)[:400]
+            records.append(rec)
+            (args.out/"results.json").write_text(json.dumps(records,indent=2,ensure_ascii=False))
+            if stopped:
+                break
+            time.sleep(1.5)
+    (args.out/"review.html").write_text('<!doctype html><meta charset="utf-8"><title>DECaPS2 review pending</title>'
+        '<style>body{background:#151515;color:white;font:16px system-ui}article{display:inline-block;vertical-align:top;margin:12px;max-width:512px}a{color:#9ce}</style>'
+        '<h1>Review pending — NOT approved</h1>'+''.join(cards),encoding="utf-8")
+    print(json.dumps(dict(requested=len(ids),processed=len(records),review_pending=sum(r["state"]=="review_pending" for r in records),stopped=stopped)))
+
+if __name__ == "__main__":
+    main()
