@@ -45,7 +45,7 @@ function completionEvidence(q,s){
  if(!q||!s||s.busy||!Number.isFinite(s.assistants)||s.assistants<1)return false;
  // A new assistant reply with explicit final controls, or a witnessed busy-to-idle transition
  // with explicit idle composer controls. Never infer completion from elapsed time alone.
- return !!(newAssistantTurn(q,s)&&s.finalAction||Number.isFinite(q.lastBusyAt)&&(s.finalAction||s.idleComposer));
+ return !!(newAssistantTurn(q,s)&&s.finalAction||Number.isFinite(q.lastBusyAt)&&s.idleComposer);
 }
 function preSendRetryMs(j){
  const n=Math.max(1,j.readyRetries||1);
