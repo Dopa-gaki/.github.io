@@ -34,7 +34,13 @@ jobs:
           set -euo pipefail
           LIMIT=$(python -c 'import json; d=json.load(open("pnmap-pn-image-audit/run-decaps2-review.json")); n=d["limit"]; assert type(n) is int and 1<=n<=12; print(n)')
           OFFSET=$(python -c 'import json; d=json.load(open("pnmap-pn-image-audit/run-decaps2-review.json")); n=d.get("offset",0); assert type(n) is int and 0<=n<12 and n+d["limit"]<=12; print(n)')
-          python pnmap-pn-image-audit/decaps2_review_batch.py --limit "$LIMIT" --offset "$OFFSET" --out "$RUNNER_TEMP/pnmap-decaps2"
+          IDS=$(python -c 'import json; d=json.load(open("pnmap-pn-image-audit/run-decaps2-review.json")); ids=d.get("ids",[]); assert isinstance(ids,list) and (not ids or len(ids)==d["limit"] and len(set(ids))==len(ids) and all(type(i) is int and i>0 for i in ids)); print(" ".join(map(str,ids)))')
+          if [[ -n "$IDS" ]]; then
+            read -r -a TARGET_IDS <<< "$IDS"
+            python pnmap-pn-image-audit/decaps2_review_batch.py --limit "$LIMIT" --ids "${TARGET_IDS[@]}" --out "$RUNNER_TEMP/pnmap-decaps2"
+          else
+            python pnmap-pn-image-audit/decaps2_review_batch.py --limit "$LIMIT" --offset "$OFFSET" --out "$RUNNER_TEMP/pnmap-decaps2"
+          fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
