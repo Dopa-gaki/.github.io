@@ -1,0 +1,69 @@
+#!/usr/bin/env python3
+"""Generate a review-approved profile patch, never edit or publish the app."""
+import argparse, hashlib, io, json, re, zipfile
+from pathlib import Path
+from PIL import Image
+
+
+def prepare(archive, approvals, app):
+    if not isinstance(approvals, dict) or not approvals:
+        raise ValueError('Explicit nonempty ID-to-review-note approval map required')
+    match = re.search(r'^const pnOverviewProfiles=\{\r?\n([\s\S]*?)^\};', app, re.M)
+    if not match:
+        raise ValueError('Missing profile registry')
+    existing = set(re.findall(r'^\s*(\d+)\s*:', match[1], re.M))
+    with zipfile.ZipFile(archive) as z:
+        names = z.namelist()
+        if len(names) != len(set(names)):
+            raise ValueError('Duplicate archive entries')
+        manifest = json.loads(z.read('candidate-profiles.json'))
+        if manifest['status'] != 'PENDING_MANUAL_REVIEW_NOT_APPROVED':
+            raise ValueError('Unexpected candidate status')
+        results = json.loads(z.read('results.json'))
+        records = {(str(r['target']['id']), r['source']): r for r in results}
+        if len(records) != len(results):
+            raise ValueError('Duplicate results')
+        profiles = {}
+        for id_, note in approvals.items():
+            if not re.fullmatch(r'[1-9]\d*', id_) or not isinstance(note, str) or not note.strip():
+                raise ValueError('Invalid approval ID or empty review note')
+            if id_ in existing:
+                raise ValueError(f'Already registered: {id_}')
+            c = manifest['candidates'][id_ + ':vphas']
+            r = records[id_, 'vphas']
+            p = c['profile']
+            release, = p['releases']
+            if (str(c['id']) != id_ or c['source'] != 'vphas' or not c['review_required']
+                    or r['state'] != 'review_pending' or r['image'] != c['image']
+                    or c['image'] != id_ + '-vphas.png' or c['png'] != r['target']['png']
+                    or release['url'] != r['url'] or release['source'] != r['evidence']
+                    or release['reviewedSha256'] != r['quality']['sha256']
+                    or not release['surveyGenerated'] or not p['limited']
+                    or r['license'] != 'CC BY 4.0' or 'CC BY 4.0' not in release['credit']):
+                raise ValueError(f'Candidate metadata mismatch: {id_}')
+            raw = z.read(c['image'])
+            if hashlib.sha256(raw).hexdigest() != release['reviewedSha256']:
+                raise ValueError(f'Image hash mismatch: {id_}')
+            with Image.open(io.BytesIO(raw)) as im:
+                if im.format != 'PNG' or im.size != (640, 640):
+                    raise ValueError(f'Image dimensions or format mismatch: {id_}')
+                im.load()
+            release['label'] += ' · reviewed: ' + note.strip()
+            profiles[id_] = p
+    return profiles
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('artifact', type=Path)
+    parser.add_argument('approvals', type=Path, help='JSON object mapping explicitly approved HASH IDs to review notes')
+    parser.add_argument('app', type=Path, help='Latest app JS for duplicate checking')
+    parser.add_argument('output', type=Path)
+    args = parser.parse_args()
+    profiles = prepare(args.artifact, json.loads(args.approvals.read_text()), args.app.read_text())
+    args.output.write_text(json.dumps({'status': 'REVIEW_APPROVED_PATCH_NOT_PUBLISHED', 'profiles': profiles}, ensure_ascii=False, indent=2) + '\n')
+    print(f'{len(profiles)} verified profiles; no app changes')
+
+
+if __name__ == '__main__':
+    main()
