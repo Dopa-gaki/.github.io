@@ -5,13 +5,31 @@ from pathlib import Path
 from PIL import Image
 
 
-def prepare(archive, approvals, app):
+def merge_unregistered_profile(old, new):
+    """Explicitly merge only a profile with no reviewed survey or release."""
+    if old.get('surveys') != [] or old.get('releases'):
+        raise ValueError('Existing reviewed survey or release must be preserved; manual review required')
+    if new.get('surveys') != ['release'] or len(new.get('releases', [])) != 1:
+        raise ValueError('Unexpected new profile shape')
+    # Preserve existing overview framing and fallback metadata.
+    merged = dict(old)
+    merged.update(surveys=['release'], releases=new['releases'], limited=True)
+    return merged
+
+
+def prepare(archive, approvals, app, merge_empty=False):
     if not isinstance(approvals, dict) or not approvals:
         raise ValueError('Explicit nonempty ID-to-review-note approval map required')
     match = re.search(r'^const pnOverviewProfiles=\{\r?\n([\s\S]*?)^\};', app, re.M)
     if not match:
         raise ValueError('Missing profile registry')
-    existing = set(re.findall(r'^\s*(\d+)\s*:', match[1], re.M))
+    existing = {}
+    for key, value in re.findall(r'^\s*(\d+)\s*:\s*(\{.*\}),?\s*$', match[1], re.M):
+        if key in existing:
+            raise ValueError(f'Duplicate profile ID: {key}')
+        existing[key] = json.loads(value)
+    if len(existing) != len(re.findall(r'^\s*(\d+)\s*:', match[1], re.M)):
+        raise ValueError('Cannot parse all existing profiles')
     with zipfile.ZipFile(archive) as z:
         names = z.namelist()
         if len(names) != len(set(names)):
@@ -27,8 +45,8 @@ def prepare(archive, approvals, app):
         for id_, note in approvals.items():
             if not re.fullmatch(r'[1-9]\d*', id_) or not isinstance(note, str) or not note.strip():
                 raise ValueError('Invalid approval ID or empty review note')
-            if id_ in existing:
-                raise ValueError(f'Already registered: {id_}')
+            if id_ in existing and not merge_empty:
+                raise ValueError(f'Already has a profile: {id_}')
             c = manifest['candidates'][id_ + ':vphas']
             r = records[id_, 'vphas']
             p = c['profile']
@@ -49,7 +67,7 @@ def prepare(archive, approvals, app):
                     raise ValueError(f'Image dimensions or format mismatch: {id_}')
                 im.load()
             release['label'] += ' · reviewed: ' + note.strip()
-            profiles[id_] = p
+            profiles[id_] = merge_unregistered_profile(existing[id_], p) if id_ in existing else p
     return profiles
 
 
@@ -59,8 +77,9 @@ def main():
     parser.add_argument('approvals', type=Path, help='JSON object mapping explicitly approved HASH IDs to review notes')
     parser.add_argument('app', type=Path, help='Latest app JS for duplicate checking')
     parser.add_argument('output', type=Path)
+    parser.add_argument('--merge-empty', action='store_true', help='Allow explicit merge into an existing empty-survey profile; never overwrite reviewed surveys or releases')
     args = parser.parse_args()
-    profiles = prepare(args.artifact, json.loads(args.approvals.read_text()), args.app.read_text())
+    profiles = prepare(args.artifact, json.loads(args.approvals.read_text()), args.app.read_text(), merge_empty=args.merge_empty)
     args.output.write_text(json.dumps({'status': 'REVIEW_APPROVED_PATCH_NOT_PUBLISHED', 'profiles': profiles}, ensure_ascii=False, indent=2) + '\n')
     print(f'{len(profiles)} verified profiles; no app changes')
 
