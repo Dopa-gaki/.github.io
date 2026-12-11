@@ -112,6 +112,7 @@ def main():
     ap.add_argument("--out", type=Path)
     ap.add_argument("--limit", type=int, default=12)
     ap.add_argument("--offset", type=int, default=0)
+    ap.add_argument("--ids", type=int, nargs="+", help="Explicit compact T/L pilot IDs from the fixed plan")
     ap.add_argument("--self-test", action="store_true")
     args = ap.parse_args()
     if args.self_test:
@@ -121,9 +122,14 @@ def main():
         ap.error("require --out and limit 1–12")
     plan = json.loads((ROOT/"decaps2-review-candidate-plan-20261211.json").read_text())
     targets = {t["id"]:t for t in plan["targets"]}
-    if not 0 <= args.offset < len(plan["trial_ids"]) or args.offset + args.limit > len(plan["trial_ids"]):
-        ap.error("offset and limit must select within the fixed pilot")
-    ids = plan["trial_ids"][args.offset:args.offset+args.limit]
+    if args.ids is not None:
+        if args.offset or len(args.ids) != args.limit or any(i not in targets or i in plan["trial_ids"] or not 12 <= float(targets[i].get("major") or 0) <= 80 or targets[i]["status"] != "T" for i in args.ids):
+            ap.error("explicit IDs must be unique new compact True PNe from the fixed plan")
+        ids = args.ids
+    else:
+        if not 0 <= args.offset < len(plan["trial_ids"]) or args.offset + args.limit > len(plan["trial_ids"]):
+            ap.error("offset and limit must select within the fixed pilot")
+        ids = plan["trial_ids"][args.offset:args.offset+args.limit]
     if len(ids)!=args.limit or len(set(ids))!=len(ids) or len(targets)!=len(plan["targets"]):
         raise ValueError("invalid pilot selection")
     for id in ids:
