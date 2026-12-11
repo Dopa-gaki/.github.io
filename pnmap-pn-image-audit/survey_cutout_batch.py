@@ -24,7 +24,14 @@ STOP=threading.Event()
 def candidates(t, noncommercial):
     # Conservative eligibility estimates, NOT verified MOC coverage.
     major=float(t.get("major") or 0)
-    l=float(t["png"][:5]); b=float(t["png"][5:])
+    # Use ICRS coordinates, not identifiers: RP objects and suffixes are valid.
+    a,d=map(math.radians,(t["ra"],t["dec"]))
+    x,y,z=math.cos(d)*math.cos(a),math.cos(d)*math.sin(a),math.sin(d)
+    gx=-.0548755604*x-.8734370902*y-.4838350155*z
+    gy=.4941094279*x-.4448296300*y+.7469822445*z
+    gz=-.8676661490*x-.1980763734*y+.4559837762*z
+    l=math.degrees(math.atan2(gy,gx))%360
+    b=math.degrees(math.asin(max(-1,min(1,gz))))
     if noncommercial and t["dec"]>=-15 and major>=40:
         yield "nsns"
     if abs(b)<=5 and (l>=210 or l<=40):
