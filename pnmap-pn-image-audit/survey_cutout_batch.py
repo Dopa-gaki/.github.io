@@ -121,6 +121,29 @@ def write_review(out,records):
         '<h1>Review pending — NOT approved</h1><p>Confirm nebula morphology, coverage, identity and rights. Never count a field of stars as a registered portrait.</p><main>'
         +"".join(cards)+"</main>",encoding="utf-8")
 
+
+def write_contact_sheets(out,records):
+    # Contact sheets are review aids only; unchanged PNG files remain authoritative.
+    from PIL import ImageDraw, ImageFont
+    pending=[r for r in records if r["state"]=="review_pending"]
+    for old in out.glob("contact-*.jpg"):
+        old.unlink()
+    font=ImageFont.load_default(size=16)
+    side=320
+    for start in range(0,len(pending),9):
+        group=pending[start:start+9]
+        sheet=Image.new("RGB",(3*side,math.ceil(len(group)/3)*(side+45)),(20,20,20))
+        draw=ImageDraw.Draw(sheet)
+        for i,r in enumerate(group):
+            x=(i%3)*side;y=(i//3)*(side+45)
+            with Image.open(out/r["image"]) as im:
+                tile=im.convert("RGB").resize((side,side),Image.Resampling.LANCZOS)
+            sheet.paste(tile,(x,y+45))
+            t=r["target"]
+            draw.text((x+4,y+3),f'{t["id"]} | {t["name"]}'[:42],fill="white",font=font)
+            draw.text((x+4,y+23),f'{r["source"]} | {t["major"]} arcsec',fill="#cccccc",font=font)
+        sheet.save(out/f"contact-{start//9+1:02d}.jpg",quality=94,subsampling=0)
+
 def main():
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--queue",type=Path,default=ROOT/"survey-cutout-queue.json")
@@ -163,6 +186,7 @@ def main():
                 tmp.replace(path)
         latest={(r["target"]["id"],r["source"]):r for r in previous+records}
         write_review(args.out,list(latest.values()))
+        write_contact_sheets(args.out,list(latest.values()))
     print(json.dumps(dict(planned=len(jobs),processed=len(records),
          review_pending=sum(r["state"]=="review_pending" for r in records),
          failed=sum(r["state"]=="failed" for r in records),
