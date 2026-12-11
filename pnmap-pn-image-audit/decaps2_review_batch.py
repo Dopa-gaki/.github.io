@@ -8,6 +8,7 @@ import json
 import math
 import time
 from pathlib import Path
+from decimal import Decimal, ROUND_HALF_UP
 from urllib.parse import urlencode
 
 import numpy as np
@@ -28,7 +29,7 @@ def request_url(t):
     if not all(map(math.isfinite, (ra, dec, major))) or not 0 <= ra < 360 or not -90 <= dec <= 90 or major <= 0:
         raise ValueError("invalid target geometry")
     scale = max(.262, 2.6 * major / SIZE)
-    return BASE + urlencode(dict(layer="decaps2", ra=f"{ra:.7f}", dec=f"{dec:.7f}", pixscale=f"{scale:.6f}", size=SIZE))
+    return BASE + urlencode(dict(layer="decaps2", ra=f"{ra:.7f}", dec=f"{dec:.7f}", pixscale=str(Decimal.from_float(scale).quantize(Decimal("0.000001"), rounding=ROUND_HALF_UP)), size=SIZE))
 
 def inspect(data):
     with Image.open(io.BytesIO(data)) as im:
@@ -84,12 +85,19 @@ def self_test():
         pass
     else:
         raise AssertionError("wrong dimensions accepted")
-    print("DECaPS2 synthetic tests passed")
+    # The fixed plan was produced using JavaScript toFixed; validate all targets,
+    # including half-way values, before making any network requests.
+    plan = json.loads((ROOT/"decaps2-review-candidate-plan-20261211.json").read_text())
+    assert request_url(dict(ra=218.32688, dec=-60.82669, major=660)).endswith("pixscale=3.351563&size=512")
+    for t in plan["targets"]:
+        assert request_url(t) == t["url"], f"plan URL mismatch: HASH {t['id']}"
+    print("DECaPS2 synthetic tests and all fixed plan URLs passed")
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--out", type=Path)
     ap.add_argument("--limit", type=int, default=12)
+    ap.add_argument("--offset", type=int, default=0)
     ap.add_argument("--self-test", action="store_true")
     args = ap.parse_args()
     if args.self_test:
@@ -99,9 +107,15 @@ def main():
         ap.error("require --out and limit 1–12")
     plan = json.loads((ROOT/"decaps2-review-candidate-plan-20261211.json").read_text())
     targets = {t["id"]:t for t in plan["targets"]}
-    ids = plan["trial_ids"][:args.limit]
+    if not 0 <= args.offset < len(plan["trial_ids"]) or args.offset + args.limit > len(plan["trial_ids"]):
+        ap.error("offset and limit must select within the fixed pilot")
+    ids = plan["trial_ids"][args.offset:args.offset+args.limit]
     if len(ids)!=args.limit or len(set(ids))!=len(ids) or len(targets)!=len(plan["targets"]):
         raise ValueError("invalid pilot selection")
+    for id in ids:
+        t = targets[id]
+        if t["status"] not in ("T","L") or request_url(t) != t["url"]:
+            raise ValueError(f"target mismatch: HASH {id}")
     args.out.mkdir(parents=True, exist_ok=True)
     records = []
     cards = []
@@ -110,8 +124,6 @@ def main():
         for id in ids:
             t = targets[id]
             url = request_url(t)
-            if t["status"] not in ("T","L") or url != t["url"]:
-                raise ValueError("target mismatch")
             rec = dict(target=t, url=url, source="decaps2", state="failed", review_required=True,
                        credit=CREDIT, rights=RIGHTS, license=LICENSE,
                        notes="Broadband color; mandatory visible linked credit; not approved")
