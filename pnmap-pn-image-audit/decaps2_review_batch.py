@@ -170,7 +170,7 @@ def main():
     ap.add_argument("--out", type=Path)
     ap.add_argument("--limit", type=int, default=12)
     ap.add_argument("--offset", type=int, default=0)
-    ap.add_argument("--ids", type=int, nargs="+", help="Explicit compact T/L pilot IDs from the fixed plan")
+    ap.add_argument("--ids", type=int, nargs="+", help="Explicit bounded T/L IDs from the fixed plan")
     ap.add_argument("--self-test", action="store_true")
     args = ap.parse_args()
     if args.self_test:
@@ -181,8 +181,8 @@ def main():
     plan = json.loads((ROOT/"decaps2-review-candidate-plan-20261211.json").read_text())
     targets = {t["id"]:t for t in plan["targets"]}
     if args.ids is not None:
-        if args.offset or len(args.ids) != args.limit or any(i not in targets or i in plan["trial_ids"] or not 4 <= float(targets[i].get("major") or 0) <= 80 or targets[i]["status"] != "T" for i in args.ids):
-            ap.error("explicit IDs must be unique new compact True PNe from the fixed plan")
+        if args.offset or len(args.ids) != args.limit or any(i not in targets or i in plan["trial_ids"] or not (4 <= float(targets[i].get("major") or 0) < 300 and targets[i]["status"] == "T" or 4 <= float(targets[i].get("major") or 0) <= 80 and targets[i]["status"] == "L") for i in args.ids):
+            ap.error("explicit IDs must be unique new True PNe (4–<300 arcsec) or Likely PNe (4–80 arcsec) from the fixed plan")
         ids = args.ids
     else:
         if not 0 <= args.offset < len(plan["trial_ids"]) or args.offset + args.limit > len(plan["trial_ids"]):
