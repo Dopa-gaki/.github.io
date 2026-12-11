@@ -39,6 +39,36 @@ const TIMING_LOG_LIMIT=300;
 const TIMING_MAX_MINUTES=180;
 function intervalFloor(j){return Number.isInteger(j.interval)&&j.interval>=1?j.interval:30;}
 const RESPONSE_POLL_MS=30000;
+const RESPONSE_STABLE_MS=2000;
+const READ_TIMEOUT_MS=6000;
+function stabilizeResponse(j,s,now=Date.now()){
+ const q=j.responsePending;if(!q)return s;
+ if(!s||s.busy||!newUserTurn(q,s)||q.userKey&&s.userKey!==q.userKey||!s.finalAction||!s.assistantAfterUser){delete q.idleCandidate;return s;}
+ const key=JSON.stringify([s.userKey,s.assistantKey,s.users,s.assistants]);
+ const signaled=Number.isFinite(q.readyAt)&&q.readyAt>=Math.max(q.sentAt,q.lastBusyAt??0)&&q.readyAt<=now&&now-q.readyAt<=120000&&q.readyUserKey===s.userKey&&q.readyAssistantKey===s.assistantKey;
+ if(q.idleCandidate?.key!==key)q.idleCandidate={key,at:now};
+ return {...s,idleStable:signaled||now-q.idleCandidate.at>=RESPONSE_STABLE_MS};
+}
+function responseProbeDelay(j,s){return s&&!s.busy&&j.responsePending?.idleCandidate?RESPONSE_STABLE_MS:RESPONSE_POLL_MS;}
+function responseWaitReason(j,s,status){
+ const q=j.responsePending;
+ if(!s)return status||'画面取得不可';
+ if(s.busy)return '回答生成中';
+ if(!newUserTurn(q,s))return '送信したユーザーターン未確認';
+ if(q.userKey&&s.userKey!==q.userKey)return '別のユーザーターンを検出';
+ if(!s.assistantAfterUser)return '対応する回答未確認';
+ if(!s.finalAction)return '回答終了ボタン未確認';
+ if(!s.idleStable)return '完了状態の安定確認';
+ return '新規回答の識別未確認';
+}
+function noteNextSubmission(j,sentAt){
+ if(!Number.isFinite(sentAt)||!j.lastResponseCompletion)return;
+ const c=j.lastResponseCompletion;if(c.url===j.url&&sentAt>=c.confirmedAt){
+  const t=timingState(j);t.lastCycle={responseMs:c.observedAt-c.sentAt,waitMs:sentAt-c.observedAt,cycleMs:sentAt-c.sentAt,measured:c.measured};
+  const e=t.log.at(-1);if(e){e.postResponseWaitMs=t.lastCycle.waitMs;e.cycleDurationMs=t.lastCycle.cycleMs;}
+ }
+ delete j.lastResponseCompletion;
+}
 const RESPONSE_SAMPLE_LIMIT=50;
 function holdForOwner(j,owner,now=Date.now()){
  if(j.handoffHoldOwner!==owner.id||!Number.isFinite(j.next)||j.next<=now){j.handoffHoldOwner=owner.id;j.next=now+RESPONSE_POLL_MS;return true;}
@@ -83,7 +113,7 @@ function responseObservation(j,s,now=Date.now()){
  const ms=Math.max(0,observedAt-q.sentAt),uncertainty=Math.max(0,observedAt-(q.lastBusyAt??q.sentAt));
  if(!q.interrupted){const t=timingState(j);t.responseSamples.push({at:now,ms,uncertainty});if(t.responseSamples.length>RESPONSE_SAMPLE_LIMIT)t.responseSamples.shift();t.samples=t.responseSamples.length;recordTiming(j,'response-complete',now,ms);const e=t.log.at(-1);e.responseDurationMs=ms;e.responseUncertaintyMs=uncertainty;}
  else recordTiming(j,'response-unmeasured',now);
- delete j.responsePending;return {kind:'complete',ms,uncertainty,measured:!q.interrupted};
+ j.lastResponseCompletion={url:j.url,sentAt:q.sentAt,observedAt,confirmedAt:now,measured:!q.interrupted};delete j.responsePending;return {kind:'complete',ms,uncertainty,measured:!q.interrupted};
 }
 function timingState(j){if(!j.timing||typeof j.timing!=='object')j.timing={};const t=j.timing;t.minutes=effectiveInterval(j);if(!Array.isArray(t.log))t.log=[];if(!Array.isArray(t.responseSamples))t.responseSamples=[];t.samples=t.responseSamples.length;return t;}
 function resetTiming(j,resetLearned=false){const t=timingState(j);t.cycle=false;t.busyAt=0;t.clean=0;if(resetLearned){t.minutes=intervalFloor(j);t.samples=0;t.responseSamples=[];}return t;}
@@ -93,4 +123,4 @@ function recordTiming(j,event,now=Date.now(),operationMs=null,inputDiagnostic=nu
  const after=effectiveInterval(j);const allowedStages=['existing-draft','settle','button-wait','before-click'];const allowedReasons=['editor-input-unacknowledged','unmatched-or-unverified','unowned-draft','editor-replaced','empty','text-mismatch','send-missing','send-disabled','editor-or-button-changed','editor-rebound','busy-before-click','unowned-matching-draft','marker-match','marker-rebound','marker-mismatch','marker-duplicate','marker-length-mismatch','marker-checksum-mismatch','stale-draft-replaced','stale-draft-changed','marker-start-mismatch','marker-end-mismatch','marker-body-empty','editor-page-changed','editor-multiple','editor-not-editable','editor-not-found','overwrite-not-authorized','overwrite-active-or-page','overwrite-editor-mismatch','overwrite-unmarked-protected'];const d=inputDiagnostic;const diagnostic=d&&allowedStages.includes(d.stage)&&allowedReasons.includes(d.reason)?{stage:d.stage,reason:d.reason,expected:Number.isSafeInteger(d.expected)&&d.expected>=0?d.expected:null,observed:Number.isSafeInteger(d.observed)&&d.observed>=0?d.observed:null}:null;const a=alertDiagnostic;const warning=a&&['context','limit','temporary-restriction','network-error','unknown-alert','delivery-timeout','handoff-proof'].includes(a.kind)?{kind:a.kind,text:String(a.text||'').slice(0,240)}:null;t.log.push({at:now,event,phase,base,before,after,elapsedSec:age,inputDiagnostic:diagnostic,alertDiagnostic:warning,operationMs:Number.isFinite(operationMs)&&!['handoff-start','handoff-adopt','handoff-failed','handoff-cancel','handoff-confirm'].includes(event)?Math.max(0,Math.round(operationMs)):null,handoffQueueMs:event==='handoff-start'&&Number.isFinite(operationMs)?Math.max(0,Math.round(operationMs)):null,handoffDurationMs:['handoff-adopt','handoff-failed','handoff-cancel','handoff-confirm'].includes(event)&&Number.isFinite(operationMs)?Math.max(0,Math.round(operationMs)):null});if(t.log.length>TIMING_LOG_LIMIT)t.log.splice(0,t.log.length-TIMING_LOG_LIMIT);
  return after;
 }
-function timingCsv(j){const rows=[['timestamp_iso','event','phase','configured_min_minutes','interval_before_minutes','interval_after_minutes','seconds_since_previous_submission','operation_ms','response_duration_ms','response_uncertainty_ms','handoff_queue_ms','handoff_duration_ms','input_stage','input_reason','expected_chars','observed_chars','alert_kind','alert_text']];for(const e of j.timing?.log||[])rows.push([new Date(e.at).toISOString(),e.event,e.phase,e.base,e.before,e.after,e.elapsedSec??'',e.event==='response-complete'?'':e.operationMs??'',e.responseDurationMs??'',e.responseUncertaintyMs??'',e.handoffQueueMs??'',e.handoffDurationMs??'',e.inputDiagnostic?.stage??'',e.inputDiagnostic?.reason??'',e.inputDiagnostic?.expected??'',e.inputDiagnostic?.observed??'',e.alertDiagnostic?.kind??'',e.alertDiagnostic?.text??'']);const csv=v=>{let s=String(v??'');if(/^[=+\-@\t\r]/.test(s))s="'"+s;return /[",\r\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;};return '\ufeff'+rows.map(r=>r.map(csv).join(',')).join('\r\n')+'\r\n';}
+function timingCsv(j){const rows=[['timestamp_iso','event','phase','configured_min_minutes','interval_before_minutes','interval_after_minutes','seconds_since_previous_submission','operation_ms','response_duration_ms','response_uncertainty_ms','post_response_wait_ms','cycle_duration_ms','handoff_queue_ms','handoff_duration_ms','input_stage','input_reason','expected_chars','observed_chars','alert_kind','alert_text']];for(const e of j.timing?.log||[])rows.push([new Date(e.at).toISOString(),e.event,e.phase,e.base,e.before,e.after,e.elapsedSec??'',e.event==='response-complete'?'':e.operationMs??'',e.responseDurationMs??'',e.responseUncertaintyMs??'',e.postResponseWaitMs??'',e.cycleDurationMs??'',e.handoffQueueMs??'',e.handoffDurationMs??'',e.inputDiagnostic?.stage??'',e.inputDiagnostic?.reason??'',e.inputDiagnostic?.expected??'',e.inputDiagnostic?.observed??'',e.alertDiagnostic?.kind??'',e.alertDiagnostic?.text??'']);const csv=v=>{let s=String(v??'');if(/^[=+\-@\t\r]/.test(s))s="'"+s;return /[",\r\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;};return '\ufeff'+rows.map(r=>r.map(csv).join(',')).join('\r\n')+'\r\n';}
