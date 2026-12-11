@@ -71,7 +71,7 @@ def write_review_sheets(records, out):
     pending = [r for r in records if r["state"] == "review_pending"]
     cols, per_page, tile, label = 4, 16, 240, 36
     files = []
-    for mode in ("full", "center"):
+    for mode in ("full", "center", "zoom"):
         for start in range(0, len(pending), per_page):
             batch = pending[start:start + per_page]
             height = math.ceil(len(batch) / cols) * (tile + label) + 32
@@ -87,6 +87,9 @@ def write_review_sheets(records, out):
                 if mode == "center":
                     # Fixed native-pixel central crop, for review only.
                     im = im.crop((136, 136, 376, 376))
+                elif mode == "zoom":
+                    # Review only: 96 native pixels shown at 2.5x, no new detail inferred.
+                    im = im.crop((208, 208, 304, 304)).resize((tile, tile), Image.Resampling.NEAREST)
                 else:
                     im = im.resize((tile, tile), Image.Resampling.LANCZOS)
                 x, y = (j % cols) * tile, (j // cols) * (tile + label)
@@ -141,8 +144,10 @@ def self_test():
         rec = dict(target=dict(id=1, major=20, name="Synthetic"),
                    state="review_pending", image="sample.jpg", quality=inspect(data))
         sheets = write_review_sheets([rec] * 17, out)
-        assert len(sheets) == 4
+        assert len(sheets) == 6
         with Image.open(out / "review-center-002.jpg") as preview:
+            assert preview.size == (960, 308)
+        with Image.open(out / "review-zoom-002.jpg") as preview:
             assert preview.size == (960, 308)
         assert write_review_sheets([], out) == []
         bad = dict(rec, quality={"sha256": "invalid"})
@@ -176,7 +181,7 @@ def main():
     plan = json.loads((ROOT/"decaps2-review-candidate-plan-20261211.json").read_text())
     targets = {t["id"]:t for t in plan["targets"]}
     if args.ids is not None:
-        if args.offset or len(args.ids) != args.limit or any(i not in targets or i in plan["trial_ids"] or not 12 <= float(targets[i].get("major") or 0) <= 80 or targets[i]["status"] != "T" for i in args.ids):
+        if args.offset or len(args.ids) != args.limit or any(i not in targets or i in plan["trial_ids"] or not 4 <= float(targets[i].get("major") or 0) <= 80 or targets[i]["status"] != "T" for i in args.ids):
             ap.error("explicit IDs must be unique new compact True PNe from the fixed plan")
         ids = args.ids
     else:
