@@ -6,6 +6,10 @@ on:
         description: Maximum source requests (1-100)
         type: number
         default: 10
+      offset:
+        description: Start index in source-request queue
+        type: number
+        default: 0
       plan_only:
         description: Plan only, without image requests
         type: boolean
@@ -38,11 +42,12 @@ jobs:
       - name: Prepare review candidates
         env:
           LIMIT: ${{ inputs.limit }}
+          OFFSET: ${{ inputs.offset }}
           PLAN_ONLY: ${{ inputs.plan_only }}
           NONCOMMERCIAL: ${{ inputs.noncommercial }}
         run: |
           set -euo pipefail
-          args=(--limit "$LIMIT" --workers 2 --out "$RUNNER_TEMP/pnmap-review")
+          args=(--limit "$LIMIT" --offset "$OFFSET" --workers 2 --out "$RUNNER_TEMP/pnmap-review")
           if [[ "$PLAN_ONLY" == "true" ]]; then args+=(--plan); fi
           if [[ "$NONCOMMERCIAL" == "true" ]]; then args+=(--noncommercial); fi
           python pnmap-pn-image-audit/survey_cutout_batch.py "${args[@]}"
