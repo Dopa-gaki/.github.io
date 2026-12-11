@@ -696,24 +696,80 @@ function astrobinSearchURL(query){
  if(param)return 'https://app.astrobin.com/search?p='+param;
  return 'https://www.astrobin.com/search/?q='+encodeURIComponent(query);
 }
-function astrobinPNQuery(p){
- const id=p.hashMatchedAs||p.id;
- const override=astrobinPNOverrides.get(id);
- if(override)return override;
- const parts=[primaryPNName(p),...p.aliases].flatMap(v=>String(v||'').split(/\s+\/\s+/));
- const terms=[...new Set(parts.map(v=>clarifyMinkowskiName(astrobinName(v))).filter(Boolean))];
- // Unquoted M1-67 can resolve to Messier 1. Sh2-80 includes wide fields.
- if(terms.some(v=>/^(?:Minkowski 1-67|Sh\s*2-80|WR\s*-?\s*124)$/i.test(v)))return '"M1-67"';
- const minkowski=terms.find(v=>/^Minkowski \d+-\d+$/i.test(v));
- if(minkowski)return astrobinPhrase(minkowski);
- for(const pattern of [/^M\s*(?:27|57|76|97)$/i,/^NGC\s*\d+[A-Z]?$/i,/^IC\s*\d+[A-Z]?$/i,
-   /^Abell \d+$/i,/^Sh\s*2-\d+$/i,/^Hen\s*2-\d+$/i,/^Jn\s*\d+$/i,/^K\s*\d+$/i]){
-  const known=terms.find(v=>pattern.test(v));
-  if(known)return known;
+// AstroBin native free-text ANY links. The verified HFG 1 URL decodes to a
+// MessagePack string containing URL parameters, wrapped in RFC 1950 zlib.
+// Stored DEFLATE blocks avoid a third-party dependency and keep href generation synchronous.
+function astrobinAnyURL(query){
+ const payload='text='+encodeURIComponent(JSON.stringify({value:query,matchType:'ANY'}))+'&page=1&pageSize=100';
+ const bytes=Array.from(payload,c=>c.charCodeAt(0)),n=bytes.length;
+ const head=n<32?[160+n]:n<256?[217,n]:n<65536?[218,n>>>8,n&255]:[219,n>>>24,(n>>>16)&255,(n>>>8)&255,n&255];
+ const input=head.concat(bytes), out=[0x78,0x01];
+ let a=1,b=0;
+ for(let i=0;i<input.length;i+=65535){
+  const size=Math.min(65535,input.length-i),inv=(~size)&65535;
+  out.push(i+size===input.length?1:0,size&255,size>>>8,inv&255,inv>>>8);
+  for(let j=i;j<i+size;j++){const v=input[j];out.push(v);a=(a+v)%65521;b=(b+a)%65521;}
  }
- const fallback=terms[0]||'';
- if(!fallback||/^(?:PN\s*G|PNG)\s*\d|^[A-Z]{0,2}\s*\d{1,3}$/i.test(fallback))return astrobinPhrase('PN G'+id);
- return fallback;
+ out.push(b>>>8,b&255,a>>>8,a&255);
+ const alphabet='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
+ let base64='';
+ for(let i=0;i<out.length;i+=3){
+  const x=out[i],y=out[i+1]||0,z=out[i+2]||0;
+  base64+=alphabet[x>>>2]+alphabet[((x&3)<<4)|(y>>>4)]+(i+1<out.length?alphabet[((y&15)<<2)|(z>>>6)]:'=')+(i+2<out.length?alphabet[z&63]:'=');
+ }
+ return 'https://app.astrobin.com/search?p='+encodeURIComponent(base64);
+}
+function astrobinAliasVariants(name){
+ name=astrobinName(name);
+ const variants=new Set([name]);
+ const png=name.match(/^(?:PN\s*G|PNG)\s*(\d{1,3}\.\d)([+-])(\d{1,2}\.\d)([a-z]?)$/i);
+ if(png){
+  const [,l,sign,b,suffix]=png;
+  for(const x of new Set([l,l.padStart(5,'0'),String(Number(l.split('.')[0]))+'.'+l.split('.')[1]]))
+   for(const y of new Set([b,b.padStart(4,'0'),String(Number(b.split('.')[0]))+'.'+b.split('.')[1]]))
+    for(const prefix of ['PN G','PN G ','PNG '])variants.add(prefix+x+sign+y+suffix);
+  return [...variants];
+ }
+ const sh=name.match(/^(?:Sh\s*2|Sharpless(?:\s*2)?)\s*[- ]?\s*(\d+)$/i);
+ if(sh){for(const prefix of ['Sh2-','Sh 2-','Sh2 ','Sharpless 2-','Sharpless '])variants.add(prefix+sh[1]);return [...variants];}
+ const mink=name.match(/^Minkowski\s*(\d+)\s*-\s*(\d+)$/i);
+ if(mink){variants.add('Minkowski '+mink[1]+'-'+mink[2]);variants.add('Minkowski'+mink[1]+'-'+mink[2]);return [...variants];}
+ const simple=name.match(/^([A-Za-z][A-Za-z ]{0,30}?)\s*-?\s*(\d+[A-Za-z]?(?:[+-]\d+(?:\.\d+)?)?)$/);
+ if(simple){
+  const prefix=simple[1].trim(),num=simple[2];
+  variants.add(prefix+' '+num);variants.add(prefix+num);
+  if(prefix.length>=2&&!/^(NGC|IC|Messier|Caldwell|Abell|PK|IRAS|ESO)$/i.test(prefix))variants.add(prefix+'-'+num);
+  if(/^Hen$/i.test(prefix)&&/^2-/.test(num)){variants.add('He '+num);variants.add('Henize '+num);}
+  if(/^He$/i.test(prefix)&&/^2-/.test(num)){variants.add('Hen '+num);variants.add('Henize '+num);}
+  if(/^K$/i.test(prefix)&&/^\d+-/.test(num))variants.add('Kohoutek '+num);
+  if(/^M$/i.test(prefix)&&/^(27|57|76|97)$/.test(num))variants.add('Messier '+num);
+  if(/^C$/i.test(prefix))variants.add('Caldwell '+num);
+ }
+ return [...variants];
+}
+function astrobinPNQuery(p){
+ const id=p.hashMatchedAs||p.id,canonical=hashById.get(id)||p;
+ const override=astrobinPNOverrides.get(id);
+ const parts=[override,primaryPNName(p),primaryPNName(canonical),canonical.hashName,canonical.name,
+  ...(canonical.aliases||[]),...(p.aliases||[]),...(canonical.commonNames||[]),'PN G'+id]
+  .flatMap(v=>String(v||'').split(/\s+\/\s+/));
+ const terms=new Set();
+ const ambiguousCommon=/^(?:Medusa|Butterfly|Ring|Southern Ring|Owl|Snowball|Soap Bubble|Ghost|Dumbbell) Nebula$/i;
+ const belongs=name=>{
+  const matches=aliasIndex.get(normalizePNQuery(name));
+  return !matches||matches.every(x=>(x.hashMatchedAs||x.id)===id);
+ };
+ for(const raw of parts){
+  const name=clarifyMinkowskiName(astrobinName(raw.replace(/"/g,'')));
+  if(!name||name.length>110||/^(?:HASH\s*\d+|[A-Z]{0,2}\s*\d{1,3})$/i.test(name)&&!/^M\s*(27|57|76|97)$/i.test(name)||ambiguousCommon.test(name)||!belongs(name))continue;
+  if(!/\d/.test(name)&&!(canonical.commonNames||[]).includes(name))continue;
+  for(const v of astrobinAliasVariants(name)){if(belongs(v))terms.add(v);}
+ }
+ // Preserve the old M1-67 special search without making other Minkowski
+ // designations resolve to Messier objects.
+ if(parts.some(v=>/^(?:M1-67|M\s*1-67|Minkowski 1-67|Sh\s*2-80|WR\s*-?\s*124)$/i.test(String(v).replace(/"/g,''))))terms.add('M1-67');
+ if(!terms.size)terms.add('PN G'+id);
+ return [...terms].map(astrobinPhrase).join(' ');
 }
 function astrobinDSOQuery(p){
  const name=p['DSO名'];
@@ -2250,7 +2306,7 @@ const preferred=primaryPNName(p), featured=(p.commonNames||[]).filter(a=>lang===
 
 // Never send abbreviated Minkowski names (e.g., M 1-4) to AstroBin:
 // the search service can mistake them for Messier M1 (the Crab Nebula).
-const searchUrl=astrobinSearchURL(astrobinPNQuery(p));
+const searchUrl=astrobinAnyURL(astrobinPNQuery(p));
 renderObservation(p);
 const photoAstrobin=$('photoAstrobin');photoAstrobin.href=searchUrl;photoAstrobin.textContent=tr('astrobin')+' ↗';photoAstrobin.style.display='inline-block';
 const fields=[[tr('detailAngular'),Number.isFinite(p.major)?arcLabel(p.major)+(Number.isFinite(p.minor)?' × '+arcLabel(p.minor):''):p.theta?arcLabel(2*p.theta):'–'],[tr('detailDistance'),Number.isFinite(p.d)?rnd(p.d,3)+' kpc<br><span class="small">(+'+rnd(p.distE,3)+' / −'+rnd(p.diste,3)+' kpc)</span>':(lang==='ja'?'–（HASHに距離データなし）':'– (distance not available in HASH)')],[tr('detailSurface'),rnd(logHbetaSurfaceBrightness(p),2)+'<br><span class="small">erg s⁻¹ cm⁻² arcsec⁻²（log₁₀）</span>'],[tr('detailHbeta'),rnd(p.M,2)],[tr('detailPosition'),rnd(p.x,3)+' / '+rnd(p.y,3)+' / '+rnd(p.z,3)+' kpc'],[lang==='ja'?'赤経・赤緯（J2000）':'RA / Dec (J2000)',
