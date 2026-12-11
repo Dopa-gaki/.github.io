@@ -3812,6 +3812,24 @@ function pnPhotoRights(candidate,language){
  if(/public domain/i.test(credit))return {text:ja?'パブリックドメイン（登録出典の記載）':'Public domain (as stated in registered source)',url:''};
  return {text:ja?'個別の利用許諾は未確認．転載前に提供元の規定を確認してください．':'Individual reuse terms not verified. Check the source before redistribution.',url:''};
 }
+// Legacy Surveys requires an unaltered, visible, active attribution next to the image.
+function pnLegacyCreditLink(candidate){
+ const credit='Legacy Surveys / D. Lang (Perimeter Institute)';
+ if(!String(candidate?.credit||'').includes(credit))return null;
+ const a=document.createElement('a');
+ a.textContent=credit;a.href='https://www.legacysurvey.org/acknowledgment/';
+ a.target='_blank';a.rel='noopener noreferrer';
+ a.style.cssText='display:block;font-size:12px;line-height:1.35;color:inherit;text-decoration:underline;white-space:normal;overflow-wrap:anywhere;margin-top:4px';
+ a.addEventListener('click',e=>e.stopPropagation());
+ return a;
+}
+function pnRankingLegacyCredit(thumb,candidate){
+ const row=thumb.closest('.ranked-row');
+ if(!row)return;
+ row.querySelector('.ranked-legacy-credit')?.remove();
+ const link=pnLegacyCreditLink(candidate),copy=row.querySelector('.ranked-copy');
+ if(link&&copy){link.className='ranked-legacy-credit';copy.append(link);}
+}
 function pnRenderPhotoRights(candidate){
  const caption=$('photoCredit');if(!caption)return;
  let row=$('photoRights');
@@ -3824,6 +3842,7 @@ function pnRenderPhotoRights(candidate){
  const info=pnPhotoRights(candidate,lang);
  const label=document.createElement('strong');label.textContent=lang==='ja'?'権利・利用条件：':'Rights / license: ';
  row.append(label,document.createTextNode(info.text));
+ const legacyCredit=pnLegacyCreditLink(candidate);if(legacyCredit)row.append(legacyCredit);
  if(info.url){
   const link=document.createElement('a');link.href=info.url;link.target='_blank';link.rel='noopener noreferrer';link.textContent=lang==='ja'?' 利用条件を開く ↗':' View terms ↗';
   row.append(link);
@@ -5831,6 +5850,7 @@ function showRankingPhoto(job,record,loadedImage=null){
   pnRememberDecodedPhoto(job.p.id,record.url,decoded);
  }else if(job.img.src!==record.url)job.img.src=record.url;
  job.img.title=pnOverviewCaption(record.candidate);
+ pnRankingLegacyCredit(job.thumb,record.candidate);
  job.thumb.classList.remove('loading','failed','queued');job.thumb.classList.add('ready');
  job.thumb.classList.toggle('star-field',!!record.candidate.starField);
  const msg=job.thumb.querySelector('.ranked-photo-status');
@@ -5842,6 +5862,7 @@ function markRankingFailed(job){
  job.done=true;
  if(job.unsubscribe){job.unsubscribe();job.unsubscribe=null}
  job.waitingDetail=false;
+ pnRankingLegacyCredit(job.thumb,null);
  job.thumb.classList.remove('loading','queued','ready');job.thumb.classList.add('failed');
  const status=job.invalidImage?'invalid':'failed';
  const msg=job.thumb.querySelector('.ranked-photo-status');
@@ -5955,6 +5976,7 @@ function retryRankingPhoto(pnID){
  for(const key of pnDecodedPhotoLRU.keys())if(key.startsWith(String(pnID)+'|'))pnDecodedPhotoLRU.delete(key);
  for(const req of [...job.requests]){if(req.closed)continue;req.closed=true;clearTimeout(req.timer);req.image.onload=null;req.image.onerror=null;req.image.src='';job.requests.delete(req);rankPhotoActive--;}
  job.done=false;job.next=0;job.active=0;job.lastStart=0;job.waitingDetail=false;job.invalidImage=false;
+ pnRankingLegacyCredit(job.thumb,null);
  job.thumb.classList.remove('failed','loading','ready');job.thumb.classList.add('queued');
  job.img.removeAttribute('src');
  const msg=job.thumb.querySelector('.ranked-photo-status');if(msg)msg.textContent=lang==='ja'?'取得待機中':'Queued';
