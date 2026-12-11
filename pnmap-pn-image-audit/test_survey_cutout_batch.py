@@ -56,6 +56,23 @@ class TestBatch(unittest.TestCase):
             self.assertEqual((p/r["image"]).read_bytes(),self.valid)
             m.write_contact_sheets(p,[])
             self.assertFalse((p/"contact-01.jpg").exists())
+    def test_select_jobs(self):
+        jobs = list(range(500))
+        self.assertEqual(m.select_jobs(jobs, 100, 198, [13,18]), [13,18]+list(range(100,298)))
+        for offset,limit,extras in [(100,201,[]),(100,200,[13]),(100,10,[101]),(100,10,[13,13]),(490,20,[]),(100,10,[-1])]:
+            with self.assertRaises(ValueError):m.select_jobs(jobs,offset,limit,extras)
+    def test_candidate_profiles(self):
+        with tempfile.TemporaryDirectory() as d,patch.object(m,"fetch",return_value=self.valid):
+            p=Path(d)
+            r=m.process(self.target,"vphas",p)
+            m.write_candidate_profiles(p,[r])
+            manifest=json.loads((p/"candidate-profiles.json").read_text())
+            self.assertEqual(manifest["status"],"PENDING_MANUAL_REVIEW_NOT_APPROVED")
+            entry=manifest["candidates"]["1:vphas"]
+            self.assertTrue(entry["review_required"])
+            self.assertEqual(entry["profile"]["releases"][0]["url"],r["url"])
+            self.assertEqual(entry["profile"]["releases"][0]["reviewedSha256"],r["quality"]["sha256"])
+            self.assertIn("ODbL",entry["profile"]["releases"][0]["credit"])
     def test_failed(self):
         with tempfile.TemporaryDirectory() as d,patch.object(m,"fetch",side_effect=OSError("offline")):
             r=m.process(self.target,"vphas",Path(d))

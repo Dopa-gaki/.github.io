@@ -16,6 +16,7 @@ SOURCES = {
     "vphas": dict(hips="CDS/P/VPHAS/DR4/Halpha", credit="VPHAS+ collaboration / ESO Science Archive / CDS", license="CC BY 4.0", rights="https://creativecommons.org/licenses/by/4.0/", evidence="https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&fmt=html&get=record", description="H-alpha monochrome; survey cutout", native_arcsec=None),
 }
 SIZE=640
+MAX_REQUESTS=200
 MAX_BYTES=8*1024*1024
 LOCK=threading.Lock()
 NEXT_REQUEST=0.0
@@ -71,6 +72,7 @@ def fetch(url):
     with LOCK:
         if STOP.is_set(): raise RuntimeError("batch stopped after upstream failure")
         time.sleep(max(0,NEXT_REQUEST-time.monotonic()))
+        if STOP.is_set(): raise RuntimeError("batch stopped after upstream failure")
         NEXT_REQUEST=time.monotonic()+1.5
     try:
         with requests.get(url,timeout=(8,25),stream=True,headers={"User-Agent":"PNmap-survey-review/1.0 (small manual batches)"}) as r:
@@ -144,6 +146,49 @@ def write_contact_sheets(out,records):
             draw.text((x+4,y+23),f'{r["source"]} | {t["major"]} arcsec',fill="#cccccc",font=font)
         sheet.save(out/f"contact-{start//9+1:02d}.jpg",quality=94,subsampling=0)
 
+def select_jobs(jobs, offset, limit, extra_offsets=()):
+    # Select exact offsets in the frozen source queue. Extras come first for priority targets.
+    if offset < 0 or limit < 1 or limit + len(extra_offsets) > MAX_REQUESTS:
+        raise ValueError("total request limit must be between 1 and 200")
+    if offset + limit > len(jobs) or any(i < 0 or i >= len(jobs) for i in extra_offsets):
+        raise ValueError("offset outside frozen source queue")
+    indices = list(extra_offsets) + list(range(offset, offset + limit))
+    if len(set(indices)) != len(indices):
+        raise ValueError("duplicate offsets")
+    return [jobs[i] for i in indices]
+
+
+def write_candidate_profiles(out, records):
+    # Exact source metadata and verified byte hash, not approval.
+    profiles = {}
+    for r in records:
+        if r["state"] != "review_pending":
+            continue
+        t = r["target"]
+        if r["source"] == "vphas":
+            credit = ("VPHAS+ collaboration / ESO Science Archive Facility (DOI 10.18727/archive/65)"
+                      " · CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)"
+                      " · CDS / CNRS / Université de Strasbourg HiPS (ODbL 1.0; "
+                      + r["evidence"] + ") · TAN cutout, no additional processing")
+        else:
+            credit = r["credit"] + " · " + r["license"] + " (" + r["rights"] + ")"
+        side = r["fov_deg"] * 60
+        profiles[str(t["id"]) + ":" + r["source"]] = {
+            "review_required": True,
+            "id": t["id"], "source": r["source"], "image": r["image"],
+            "major_arcsec": t["major"], "png": t["png"],
+            "profile": {"size": SIZE, "surveys": ["release"], "limited": True, "releases": [{
+                "label": t["name"] + " · " + r["description"] + " · 640×640",
+                "credit": credit, "source": r["evidence"], "url": r["url"],
+                "field": f"{side:.2f}′ × {side:.2f}′",
+                "surveyGenerated": True, "reviewedSha256": r["quality"]["sha256"]
+            }]}
+        }
+    (out / "candidate-profiles.json").write_text(json.dumps({
+        "status": "PENDING_MANUAL_REVIEW_NOT_APPROVED", "candidates": profiles
+    }, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
+
 def main():
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--queue",type=Path,default=ROOT/"survey-cutout-queue.json")
@@ -151,11 +196,12 @@ def main():
     ap.add_argument("--limit",type=int,default=10,help="Maximum number of source requests")
     ap.add_argument("--workers",type=int,choices=[1,2,3],default=2)
     ap.add_argument("--offset",type=int,default=0,help="Start index in deterministic source-request queue; keep source flags unchanged across shards")
+    ap.add_argument("--extra-offset", type=int, action="append", default=[], help="Additional individual frozen-queue offsets, within total limit")
     ap.add_argument("--plan",action="store_true",help="No network requests")
     ap.add_argument("--noncommercial",action="store_true",help="Enable NSNS only if noncommercial and share-alike conditions can be met")
     ap.add_argument("--retry-failed",action="store_true")
     args=ap.parse_args()
-    if not 1<=args.limit<=100:ap.error("limit must be between 1 and 100")
+    if not 1<=args.limit<=MAX_REQUESTS:ap.error("limit must be between 1 and 200")
     if args.offset<0:ap.error("offset must be nonnegative")
     args.out.mkdir(parents=True,exist_ok=True)
     path=args.out/"results.json"
@@ -168,7 +214,11 @@ def main():
             key=(t["id"],source)
             if key in seen:continue
             seen.add(key);jobs.append((t,source))
-    jobs=[(t,source) for t,source in jobs[args.offset:args.offset+args.limit] if (t["id"],source) not in done]
+    try:
+        jobs = select_jobs(jobs, args.offset, args.limit, args.extra_offset)
+    except ValueError as e:
+        ap.error(str(e))
+    jobs=[(t,source) for t,source in jobs if (t["id"],source) not in done]
     start=time.monotonic()
     if args.plan:
         records=[process(t,s,args.out,True) for t,s in jobs]
@@ -187,6 +237,7 @@ def main():
         latest={(r["target"]["id"],r["source"]):r for r in previous+records}
         write_review(args.out,list(latest.values()))
         write_contact_sheets(args.out,list(latest.values()))
+        write_candidate_profiles(args.out,list(latest.values()))
     print(json.dumps(dict(planned=len(jobs),processed=len(records),
          review_pending=sum(r["state"]=="review_pending" for r in records),
          failed=sum(r["state"]=="failed" for r in records),

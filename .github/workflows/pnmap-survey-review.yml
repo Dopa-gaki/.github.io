@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       limit:
-        description: Maximum source requests (1-100)
+        description: Maximum source requests (1-200)
         type: number
         default: 10
       offset:
@@ -58,10 +58,14 @@ jobs:
           set -euo pipefail
           # Marker-triggered run: bounded, validated values; no arbitrary commands.
           if [[ "${{ github.event_name }}" == "push" ]]; then
-            read -r LIMIT OFFSET < <(python -c 'import json; d=json.load(open("pnmap-pn-image-audit/run-survey-smoke-test.json")); n=d["limit"]; o=d.get("offset",0); assert type(n) is int and 1<=n<=100 and type(o) is int and o>=0; print(n,o)')
+            read -r LIMIT OFFSET EXTRA < <(python -c 'import json; d=json.load(open("pnmap-pn-image-audit/run-survey-smoke-test.json")); n=d["limit"]; o=d.get("offset",0); e=d.get("extra_offsets",[]); assert type(n) is int and 1<=n<=200 and type(o) is int and o>=0 and type(e) is list and all(type(x) is int and x>=0 for x in e) and n+len(e)<=200 and len(set(e))==len(e) and all(not o<=x<o+n for x in e); print(n,o,",".join(map(str,e)) or "-")')
             PLAN_ONLY=false; NONCOMMERCIAL=false
           fi
           args=(--limit "$LIMIT" --offset "$OFFSET" --workers 2 --out "$RUNNER_TEMP/pnmap-review")
+          if [[ "${EXTRA:--}" != "-" ]]; then
+            IFS=, read -ra extras <<< "$EXTRA"
+            for extra in "${extras[@]}"; do args+=(--extra-offset "$extra"); done
+          fi
           if [[ "$PLAN_ONLY" == "true" ]]; then args+=(--plan); fi
           if [[ "$NONCOMMERCIAL" == "true" ]]; then args+=(--noncommercial); fi
           python pnmap-pn-image-audit/survey_cutout_batch.py "${args[@]}"
