@@ -1,7 +1,7 @@
 // Independent cleanup of retired URLs using only the visible Archive menu.
-async function archivePage(expected){
+async function archivePage(expected,deadline){
  const same=u=>{try{const p=new URL(u,location.origin);return p.origin==='https://chatgpt.com'&&p.pathname.replace(/\/$/,'')===new URL(expected).pathname;}catch{return false;}};
- const safe=()=>same(location.href)&&!document.hasFocus();
+ const safe=()=>Date.now()<deadline&&same(location.href)&&!document.hasFocus();
  const visible=e=>!!e&&e.isConnected&&e.getClientRects().length>0&&getComputedStyle(e).visibility!=='hidden';
  const alerts=()=>[...document.querySelectorAll('[role="alert"],[role="alertdialog"],[role="dialog"],[data-sonner-toast],[role="status"]')].filter(e=>visible(e)&&!e.closest('[data-message-author-role]'));
  const label=e=>String(e.getAttribute('aria-label')||e.innerText||'').trim();
@@ -87,7 +87,7 @@ async function archiveOldChat(jobs){
  h.archiveState='inflight';h.archiveAttempts=(h.archiveAttempts||0)+1;await save(jobs,false);
  if((await get()).paused){h.archiveState='waiting';await save(jobs,false);return;}
  let result='uncertain';
- try{const fresh=await chrome.tabs.get(t.id);if(fresh.active||chatURL(fresh.url)!==u||(fresh.pendingUrl&&chatURL(fresh.pendingUrl)!==u))result='not-ready';else result=(await chrome.scripting.executeScript({target:{tabId:t.id},func:archivePage,args:[u]}))[0]?.result||'uncertain';}catch{}
+ try{const fresh=await chrome.tabs.get(t.id);if(fresh.active||chatURL(fresh.url)!==u||(fresh.pendingUrl&&chatURL(fresh.pendingUrl)!==u))result='not-ready';else result=(await writeScript({target:{tabId:t.id},func:archivePage,args:[u]},12000))[0]?.result||'uncertain';}catch{}
  h.archiveResult=result;
  if(result==='archived'){
   h.archivedAt=Date.now();h.archiveState='archived';await save(jobs,false);
