@@ -50,6 +50,12 @@ class TestBatch(unittest.TestCase):
             m.write_review(p,[r])
             self.assertIn("&lt;test&gt;",(p/"review.html").read_text())
             self.assertIn("NOT approved",(p/"review.html").read_text())
+            m.write_contact_sheets(p,[r])
+            with Image.open(p/"contact-01.jpg") as sheet:
+                self.assertEqual(sheet.size,(960,365))
+            self.assertEqual((p/r["image"]).read_bytes(),self.valid)
+            m.write_contact_sheets(p,[])
+            self.assertFalse((p/"contact-01.jpg").exists())
     def test_failed(self):
         with tempfile.TemporaryDirectory() as d,patch.object(m,"fetch",side_effect=OSError("offline")):
             r=m.process(self.target,"vphas",Path(d))
