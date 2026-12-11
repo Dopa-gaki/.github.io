@@ -1,0 +1,43 @@
+name: PNmap DECaPS2 review pilot
+on:
+  push:
+    branches: [main]
+    paths: [pnmap-pn-image-audit/run-decaps2-review.json]
+permissions:
+  contents: read
+concurrency:
+  group: pnmap-survey-review
+  cancel-in-progress: false
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            pnmap-pn-image-audit/decaps2_review_batch.py
+            pnmap-pn-image-audit/decaps2-review-candidate-plan-20261211.json
+            pnmap-pn-image-audit/run-decaps2-review.json
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install requests Pillow numpy
+      - name: Validate pilot
+        run: |
+          python -m py_compile pnmap-pn-image-audit/decaps2_review_batch.py
+          python pnmap-pn-image-audit/decaps2_review_batch.py --self-test
+      - name: Prepare manual review candidates
+        run: |
+          set -euo pipefail
+          LIMIT=$(python -c 'import json; d=json.load(open("pnmap-pn-image-audit/run-decaps2-review.json")); n=d["limit"]; assert type(n) is int and 1<=n<=12; print(n)')
+          python pnmap-pn-image-audit/decaps2_review_batch.py --limit "$LIMIT" --out "$RUNNER_TEMP/pnmap-decaps2"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pnmap-decaps2-review-pending
+          path: ${{ runner.temp }}/pnmap-decaps2
+          retention-days: 7
+          if-no-files-found: warn
