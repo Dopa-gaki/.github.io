@@ -7,13 +7,14 @@ import io
 import json
 import math
 import time
+import tempfile
 from pathlib import Path
 from decimal import Decimal, ROUND_HALF_UP
 from urllib.parse import urlencode
 
 import numpy as np
 import requests
-from PIL import Image
+from PIL import Image, ImageDraw
 
 ROOT = Path(__file__).resolve().parent
 BASE = "https://www.legacysurvey.org/viewer/jpeg-cutout/?"
@@ -65,6 +66,39 @@ def fetch(session, url):
                 raise ValueError("response too large")
         return bytes(data)
 
+def write_review_sheets(records, out):
+    """Create labeled full-field and central contact sheets, never approval."""
+    pending = [r for r in records if r["state"] == "review_pending"]
+    cols, per_page, tile, label = 4, 16, 240, 36
+    files = []
+    for mode in ("full", "center"):
+        for start in range(0, len(pending), per_page):
+            batch = pending[start:start + per_page]
+            height = math.ceil(len(batch) / cols) * (tile + label) + 32
+            sheet = Image.new("RGB", (cols * tile, height), (15, 15, 15))
+            draw = ImageDraw.Draw(sheet)
+            for j, rec in enumerate(batch):
+                target = rec["target"]
+                data = (out / rec["image"]).read_bytes()
+                if hashlib.sha256(data).hexdigest() != rec["quality"]["sha256"]:
+                    raise ValueError(f"review sheet hash mismatch: HASH {target['id']}")
+                with Image.open(io.BytesIO(data)) as raw:
+                    im = raw.convert("RGB")
+                if mode == "center":
+                    # Fixed native-pixel central crop, for review only.
+                    im = im.crop((136, 136, 376, 376))
+                else:
+                    im = im.resize((tile, tile), Image.Resampling.LANCZOS)
+                x, y = (j % cols) * tile, (j // cols) * (tile + label)
+                sheet.paste(im, (x, y + label))
+                draw.text((x + 4, y + 3), f"HASH {target['id']} | {target['major']} arcsec", fill="white")
+                draw.text((x + 4, y + 18), str(target["name"])[:32], fill="white")
+            draw.text((4, height - 28), f"{CREDIT} | CC BY 4.0 | {mode} review preview, NOT approved", fill="white")
+            name = f"review-{mode}-{start // per_page + 1:03d}.jpg"
+            sheet.save(out / name, quality=94, subsampling=0)
+            files.append(name)
+    return files
+
 def self_test():
     sample = dict(ra=113.3503, dec=-31.13463, major=697)
     assert request_url(sample) == BASE + "layer=decaps2&ra=113.3503000&dec=-31.1346300&pixscale=3.539453&size=512"
@@ -99,6 +133,25 @@ def self_test():
         pass
     else:
         raise AssertionError("wrong dimensions accepted")
+    # Test sheet pagination, labeled preview dimensions, and hash rejection.
+    with tempfile.TemporaryDirectory() as tmp:
+        out = Path(tmp)
+        data = b.getvalue()
+        (out / "sample.jpg").write_bytes(data)
+        rec = dict(target=dict(id=1, major=20, name="Synthetic"),
+                   state="review_pending", image="sample.jpg", quality=inspect(data))
+        sheets = write_review_sheets([rec] * 17, out)
+        assert len(sheets) == 4
+        with Image.open(out / "review-center-002.jpg") as preview:
+            assert preview.size == (960, 308)
+        assert write_review_sheets([], out) == []
+        bad = dict(rec, quality={"sha256": "invalid"})
+        try:
+            write_review_sheets([bad], out)
+        except ValueError as exc:
+            assert "hash mismatch" in str(exc)
+        else:
+            raise AssertionError("review sheet accepted mismatched source")
     # The fixed plan was produced using JavaScript toFixed; validate all targets,
     # including half-way values, before making any network requests.
     plan = json.loads((ROOT/"decaps2-review-candidate-plan-20261211.json").read_text())
@@ -171,7 +224,8 @@ def main():
     (args.out/"review.html").write_text('<!doctype html><meta charset="utf-8"><title>DECaPS2 review pending</title>'
         '<style>body{background:#151515;color:white;font:16px system-ui}article{display:inline-block;vertical-align:top;margin:12px;max-width:512px}a{color:#9ce}</style>'
         '<h1>Review pending — NOT approved</h1>'+''.join(cards),encoding="utf-8")
-    print(json.dumps(dict(requested=len(ids),processed=len(records),review_pending=sum(r["state"]=="review_pending" for r in records),stopped=stopped)))
+    sheets = write_review_sheets(records, args.out)
+    print(json.dumps(dict(requested=len(ids),processed=len(records),review_pending=sum(r["state"]=="review_pending" for r in records),stopped=stopped,review_sheets=sheets)))
 
 if __name__ == "__main__":
     main()
