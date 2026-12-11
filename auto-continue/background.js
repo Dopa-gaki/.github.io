@@ -890,7 +890,9 @@ function acquiredHandoffURL(j,tab,jobs,lease,now=Date.now()){
 async function tick(){if(running||pendingCommands>0)return;running=true;try{
  const s=await get();const now=Date.now();await schedulerStage(null,'実行確認');if(s.paused){if(s.pauseKind!=='restriction')return;if(!Number.isFinite(s.restrictionCheckAt)){await chrome.storage.local.set({restrictionCheckAt:now+RECOVERY_COOLDOWN});return;}if(now<s.restrictionCheckAt)return;resumeHeldJobs(s.jobs,now);await chrome.storage.local.set({jobs:s.jobs,paused:false,pauseKind:'',pauseReason:'',restrictionCheckAt:null});return;}
  const first=handoffOwner(s.jobs);if(first&&!Number.isFinite(first.handoffLockAt)){first.handoffLockAt=Date.now();await save(s.jobs,false);}const order=[...s.jobs].sort((a,b)=>Number(b.id===first?.id)-Number(a.id===first?.id)||Number(handoffDue(b))-Number(handoffDue(a))||Number(responseWakeHints.has(b.tabId)||!!b.responsePending?.readyAt)-Number(responseWakeHints.has(a.tabId)||!!a.responsePending?.readyAt)||((a.next||0)-(b.next||0)));
- for(const j of order){if(pendingCommands>0)return;if((await get()).paused)return;if(pendingCommands>0)return;if(!j.enabled||j.cancelledHandoff||j.sendUncertainHold)continue;
+ for(const j of order){if(pendingCommands>0)return;if((await get()).paused)return;if(pendingCommands>0)return;
+  if(j.sendUncertainHold&&recoverRegularUncertain(j)){await save(s.jobs,false);}
+  if(!j.enabled||j.cancelledHandoff||j.sendUncertainHold)continue;
   try{
   const owner=handoffOwner(s.jobs);
   // All message-writing jobs wait, including ordinary continuation sends. Other
@@ -900,6 +902,7 @@ async function tick(){if(running||pendingCommands>0)return;running=true;try{
   if(j.transition==='new'&&(!Number.isFinite(j.handoffStartedAt)||handoffElapsed(j)>=HANDOFF_PREP_MAX_MS)){j.enabled=false;j.waitTab=false;j.status='引き継ぎ準備の期限超過：別タブで自動復旧';await save(s.jobs,false);continue;}
   if(j.transition==='await-url'&&Date.now()<firstURLCheckAt(j)){j.next=Math.max(j.next||0,firstURLCheckAt(j));continue;}
   // Migrate normal waits only, not recovery or restriction waits.
+  if(!j.responseTimingV7){j.responseTimingV7=true;if(j.enabled&&!j.transition&&j.adaptive!==false&&j.responsePending)j.next=Date.now();await save(s.jobs,false);}
   if(!j.responseTimingV6){j.responseTimingV6=true;if(j.responsePending&&j.enabled&&!j.transition){j.responsePending.submitted=locallySubmitted(j,j.responsePending);delete j.responsePending.idleCandidate;}await save(s.jobs,false);}
   if(!j.responseTimingV5){j.responseTimingV5=true;if(j.enabled&&!j.transition&&j.adaptive!==false&&(j.responsePending||Object.values(PRE_SEND_WAIT).some(v=>(j.status||'').startsWith(v))))j.next=Date.now();await save(s.jobs,false);}
   if(!j.responseTimingV4){j.responseTimingV4=true;if(j.enabled&&!j.transition&&j.responsePending){j.responsePending.submitted=locallySubmitted(j,j.responsePending);delete j.responsePending.idleCandidate;j.next=Date.now();}await save(s.jobs,false);}
@@ -1034,12 +1037,12 @@ async function tick(){if(running||pendingCommands>0)return;running=true;try{
   const allowOverwrite=overwriteAllowed||(!j.transition&&chatURL(tab.url)===j.url&&(!tab.pendingUrl||chatURL(tab.pendingUrl)===j.url));
   if(!allowOverwrite){j.status='対象タブ再照合失敗：入力せず復旧';await save(s.jobs,false);continue;}
   j.writeInFlight={at:Date.now(),kind:j.transition?'handoff':'regular'};await save(s.jobs,false);
-  let result;try{result=(await writeScript({target:{tabId:tab.id},func:pageAction,args:[j.transition==='new'?draftLease.message:j.message,j.transition==='new'?'https://chatgpt.com/':j.url,j.transition==='new'?j.handoffNonce:null,allowPreparedDraft,false,draftLease?.markerVersion===1?1:0,allowOverwrite,loadingProbe,j.transition==='new'?j.id:null,'enter',false,!j.transition&&j.adaptive!==false]}))[0]?.result}catch(e){recordTiming(j,'script-error',Date.now(),Date.now()-operationStarted);quarantineSend(j,'送信操作の結果不明：重複防止のため停止（手動確認）');if(j.transition==='new')await extendHandoffGap();await save(s.jobs,false);continue;}
+  let result;try{result=(await writeScript({target:{tabId:tab.id},func:pageAction,args:[j.transition==='new'?draftLease.message:j.message,j.transition==='new'?'https://chatgpt.com/':j.url,j.transition==='new'?j.handoffNonce:null,allowPreparedDraft,false,draftLease?.markerVersion===1?1:0,allowOverwrite,loadingProbe,j.transition==='new'?j.id:null,'enter',false,!j.transition&&j.adaptive!==false]}))[0]?.result}catch(e){recordTiming(j,'script-error',Date.now(),Date.now()-operationStarted);if(!recoverRegularUncertain(j))quarantineSend(j,'送信操作の結果不明：重複防止のため停止（手動確認）');if(j.transition==='new')await extendHandoffGap();await save(s.jobs,false);continue;}
   delete j.writeInFlight;
   if(j.transition==='new')await extendHandoffGap();
   const st=result?.status;recordTiming(j,st,Date.now(),Date.now()-operationStarted,result?.inputDiagnostic,result?.alertDiagnostic);
   if(!j.transition&&st==='submitted'&&Number.isFinite(result.sentAt))noteNextSubmission(j,result.sentAt);
-  if(st==='operation-expired'){quarantineSend(j,'送信操作の期限超過：手動確認');await save(s.jobs,false);continue;}
+  if(st==='operation-expired'){if(!recoverRegularUncertain(j,Date.now(),'送信操作の期限超過'))quarantineSend(j,'送信操作の期限超過：手動確認');await save(s.jobs,false);continue;}
    if(st!=='network-error')j.networkChecks=0;
   if(j.transition==='new'&&result?.beforeSend===true)j.handoffAttemptPending=false;
   if(j.transition==='new'&&result?.beforeSend!==true&&!['handoff-enter','handoff-clicked','submitted','limit','temporary-restriction'].includes(st)){quarantineSend(j,'引き継ぎ送信結果未確認：手動でURL・送信状況を確認');await save(s.jobs,false);continue;}
@@ -1061,7 +1064,7 @@ async function tick(){if(running||pendingCommands>0)return;running=true;try{
   }
   if(['regular-enter-unconfirmed','send-uncertain'].includes(st)&&!j.transition){
    if(beginResponse(j,result,Date.now(),true)){j.enabled=true;j.waitTab=false;j.last=result.sentAt;j.status='送信結果未確認：再送信せず回答を監視';}
-   else quarantineSend(j,'送信結果未確認：重複防止のため停止（手動確認）');
+   else if(!recoverRegularUncertain(j))quarantineSend(j,'送信結果未確認：重複防止のため停止（手動確認）');
    await save(s.jobs,false);continue;
   }
   if(st==='submitted'){if(!j.transition&&j.responsePending){recordTiming(j,'response-unmeasured');delete j.responsePending;}delete j.blankReloadCount;delete j.blankReloadAt;if(result?.method==='enter')recordTiming(j,'regular-enter-submitted');if(!j.transition&&j.continuationPending){delete j.continuationPending;recordTiming(j,'continuation-submitted');}j.readyRetries=0;j.recoveryCount=0;j.enabled=true;j.last=result?.sentAt||Date.now();j.next=j.last+effectiveInterval(j)*60000;j.status='送信操作完了（応答・実作業は未検証）';if(!j.transition&&j.adaptive!==false&&beginResponse(j,result)){j.status='送信操作完了：回答完了を監視';}if(j.transition==='new'){
@@ -1122,7 +1125,7 @@ async function quarantineLegacy(){
  for(const j of s.jobs){if(legacyCancelled(j)){resumeCancelled(j);migrated=true;}}
  if(migrated){await save(s.jobs,false);for(const j of s.jobs){if(j.status?.startsWith('取消状態を解除：')){try{await dropLease(j);}catch(e){console.warn('Lease cleanup',e);}}}}
  // Even a paused browser must quarantine an interrupted write before a later resume.
- for(const j of s.jobs){if(j.writeInFlight){quarantineSend(j,'前回の送信処理が中断：重複防止のため停止（手動確認）');await save(s.jobs,false);}}
+ for(const j of s.jobs){if(j.writeInFlight){if(!recoverRegularUncertain(j,Date.now(),'前回の送信処理が中断'))quarantineSend(j,'前回の送信処理が中断：重複防止のため停止（手動確認）');await save(s.jobs,false);}}
  if(s.paused)return;
  for(const j of s.jobs){
    if(j.sendUncertainHold||j.cancelledHandoff||(!j.enabled&&/^(?:手動停止|引き継ぎを取り消しました|引き継ぎ取消|対象URL変更)/.test(j.status||'')))continue;
@@ -1255,9 +1258,6 @@ chrome.runtime.onMessage.addListener((m,sender,respond)=>{
    if(j.sendUncertainHold)throw Error('送信状況を確認し再開してください');
    if(s.paused)throw Error('全体停止中または制限再確認待ちです');
    if(j.cancelledHandoff){resumeCancelled(j);await dropLease(j);}else if(!j.enabled)throw Error('停止中です');
-   if(!j.transition&&j.responsePending&&!locallySubmitted(j,j.responsePending)&&m.reviewedSentAt===j.responsePending.sentAt){
-    recordTiming(j,'response-unmeasured');delete j.responsePending;delete j.lastResponseCompletion;
-   }
    recordTiming(j,'manual-run');j.next=Date.now();j.readyRetries=0;j.waitTab=false;
    j.status=j.transition==='await-url'?'新規URL確認を実行予定':queuedHandoff(j)||j.transition==='new'?'引き継ぎ実行予定':'手動実行待ち';kick=true;
   }
