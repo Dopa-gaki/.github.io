@@ -41,9 +41,19 @@ function intervalFloor(j){return Number.isInteger(j.interval)&&j.interval>=1?j.i
 const RESPONSE_POLL_MS=30000;
 const RESPONSE_STABLE_MS=400;
 const READ_TIMEOUT_MS=6000;
+function completionEvidence(q,s){
+ if(!q||!s||s.busy||!Number.isFinite(s.assistants)||s.assistants<1)return false;
+ // A new assistant reply with explicit final controls, or a witnessed busy-to-idle transition
+ // with explicit idle composer controls. Never infer completion from elapsed time alone.
+ return !!(newAssistantTurn(q,s)&&s.finalAction||Number.isFinite(q.lastBusyAt)&&(s.finalAction||s.idleComposer));
+}
+function preSendRetryMs(j){
+ const n=Math.max(1,j.readyRetries||1);
+ return j.adaptive!==false&&!j.transition?Math.min(30000,2000*2**Math.min(n-1,4)):Math.max(3,effectiveInterval(j),Math.min(30,3*2**Math.min(n-1,4)))*60000;
+}
 function stabilizeResponse(j,s,now=Date.now()){
  const q=j.responsePending;if(!q)return s;
- if(!s||s.busy||!newAssistantTurn(q,s)||!s.finalAction){delete q.idleCandidate;return s;}
+ if(!completionEvidence(q,s)){delete q.idleCandidate;return s;}
  const key=JSON.stringify([s.assistantKey,s.assistants]);
  const signaled=Number.isFinite(q.readyAt)&&q.readyAt>=Math.max(q.sentAt,q.lastBusyAt??0)&&q.readyAt<=now&&now-q.readyAt<=120000&&typeof s.assistantKey==='string'&&q.readyAssistantKey===s.assistantKey;
  if(q.idleCandidate?.key!==key)q.idleCandidate={key,at:now};
@@ -54,8 +64,7 @@ function responseWaitReason(j,s,status){
  const q=j.responsePending;
  if(!s)return status||'画面取得不可';
  if(s.busy)return '回答生成中';
- if(!newAssistantTurn(q,s))return '新しい回答の表示待ち';
- if(!s.finalAction)return '回答終了ボタン未確認';
+ if(!completionEvidence(q,s))return '回答終了の表示待ち（生成停止・入力欄・回答操作）';
  if(!s.idleStable)return '完了状態の安定確認';
  return '新規回答の識別未確認';
 }
@@ -108,7 +117,7 @@ function responseObservation(j,s,now=Date.now()){
  if(now-q.lastProbeAt>RESPONSE_POLL_MS*3)q.interrupted=true;
  q.lastProbeAt=now;
  if(s.busy){q.lastBusyAt=now;delete q.readyAt;delete q.readyAssistantKey;delete q.idleCandidate;return {kind:'busy'};}
- if(!newAssistantTurn(q,s)||!s.finalAction||!s.idleStable)return {kind:'unknown'};
+ if(!completionEvidence(q,s)||!s.idleStable)return {kind:'unknown'};
  const observedAt=Number.isFinite(q.readyAt)&&q.readyAt>=Math.max(q.sentAt,q.lastBusyAt??0)&&q.readyAt<=now&&now-q.readyAt<=120000&&typeof s.assistantKey==='string'&&q.readyAssistantKey===s.assistantKey?q.readyAt:now;
  const ms=Math.max(0,observedAt-q.sentAt),uncertainty=Math.max(0,observedAt-(q.lastBusyAt??q.sentAt));
  if(!q.interrupted){const t=timingState(j);t.responseSamples.push({at:now,ms,uncertainty});if(t.responseSamples.length>RESPONSE_SAMPLE_LIMIT)t.responseSamples.shift();t.samples=t.responseSamples.length;recordTiming(j,'response-complete',now,ms);const e=t.log.at(-1);e.responseDurationMs=ms;e.responseUncertaintyMs=uncertainty;}
