@@ -30,14 +30,22 @@ jobs:
           python -m py_compile pnmap-pn-image-audit/decaps2_review_batch.py
           python pnmap-pn-image-audit/decaps2_review_batch.py --self-test
       - name: Prepare manual review candidates
+        id: first
         run: |
           set -euo pipefail
           LIMIT=$(python -c 'import json; d=json.load(open("pnmap-pn-image-audit/run-decaps2-review.json")); n=d["limit"]; assert type(n) is int and 1<=n<=200; print(n)')
           OFFSET=$(python -c 'import json; d=json.load(open("pnmap-pn-image-audit/run-decaps2-review.json")); n=d.get("offset",0); assert type(n) is int and 0<=n<12 and (n==0 if d.get("ids") else n+d["limit"]<=12); print(n)')
           IDS=$(python -c 'import json; d=json.load(open("pnmap-pn-image-audit/run-decaps2-review.json")); ids=d.get("ids",[]); assert isinstance(ids,list) and (not ids or len(ids)==d["limit"] and len(set(ids))==len(ids) and all(type(i) is int and i>0 for i in ids)); print(" ".join(map(str,ids)))')
+          SPLIT=$(python -c 'import json; d=json.load(open("pnmap-pn-image-audit/run-decaps2-review.json")); n=d.get("split_at",0); assert type(n) is int and (n==0 or (d.get("ids") and 1<=n<d["limit"])); print(n)')
           if [[ -n "$IDS" ]]; then
             read -r -a TARGET_IDS <<< "$IDS"
-            python pnmap-pn-image-audit/decaps2_review_batch.py --limit "$LIMIT" --ids "${TARGET_IDS[@]}" --out "$RUNNER_TEMP/pnmap-decaps2"
+            FIRST=$LIMIT
+            if (( SPLIT > 0 )); then FIRST=$SPLIT; fi
+            python pnmap-pn-image-audit/decaps2_review_batch.py --limit "$FIRST" --ids "${TARGET_IDS[@]:0:FIRST}" --out "$RUNNER_TEMP/pnmap-decaps2"
+            if (( SPLIT > 0 )); then
+              CONTINUE=$(python -c 'import json,sys; d=json.load(open(sys.argv[1])); print("true" if not d["stopped"] and d["processed"]==d["requested"]==int(sys.argv[2]) else "false")' "$RUNNER_TEMP/pnmap-decaps2/summary.json" "$FIRST")
+              echo "continue=$CONTINUE" >> "$GITHUB_OUTPUT"
+            fi
           else
             python pnmap-pn-image-audit/decaps2_review_batch.py --limit "$LIMIT" --offset "$OFFSET" --out "$RUNNER_TEMP/pnmap-decaps2"
           fi
@@ -46,5 +54,22 @@ jobs:
         with:
           name: pnmap-decaps2-review-pending
           path: ${{ runner.temp }}/pnmap-decaps2
+          retention-days: 7
+          if-no-files-found: warn
+      - name: Prepare remaining review candidates
+        id: second
+        if: steps.first.outputs.continue == 'true'
+        run: |
+          set -euo pipefail
+          SPLIT=$(python -c 'import json; d=json.load(open("pnmap-pn-image-audit/run-decaps2-review.json")); print(d["split_at"])')
+          IDS=$(python -c 'import json; d=json.load(open("pnmap-pn-image-audit/run-decaps2-review.json")); print(" ".join(map(str,d["ids"][d["split_at"]:])))')
+          read -r -a TARGET_IDS <<< "$IDS"
+          sleep 1.5
+          python pnmap-pn-image-audit/decaps2_review_batch.py --limit "${#TARGET_IDS[@]}" --ids "${TARGET_IDS[@]}" --out "$RUNNER_TEMP/pnmap-decaps2-part2"
+      - uses: actions/upload-artifact@v4
+        if: always() && steps.second.outcome != 'skipped'
+        with:
+          name: pnmap-decaps2-review-pending-part2
+          path: ${{ runner.temp }}/pnmap-decaps2-part2
           retention-days: 7
           if-no-files-found: warn
