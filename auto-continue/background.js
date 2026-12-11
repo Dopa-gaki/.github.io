@@ -566,7 +566,10 @@ function markedHandoffMatches(text,nonce,message){
  // or navigation can invalidate the old composer. Do not claim acceptance yet.
  await new Promise(r=>setTimeout(r,700));
  const st=pageStatus();if(st&&st.status!=='busy')return st;
- const submitted=!value().trim();watchCompletion({...beforeResponse,submitted},sentAt);return {status:submitted?'submitted':'send-uncertain',inputDiagnostic:verifiedDiagnostic,sentAt,beforeResponse,afterResponse:responseSnapshot()};
+ const freshEditors=composerCandidates(),afterResponse=responseSnapshot();
+  const freshEmpty=freshEditors.length===1&&(editor=freshEditors[0],empty());
+  const submitted=freshEmpty||afterResponse.busy||afterResponse.streaming;
+  watchCompletion({...beforeResponse,submitted,observedBusyAt:afterResponse.busy||afterResponse.streaming?Date.now():null},sentAt);return {status:submitted?'submitted':'send-uncertain',inputDiagnostic:verifiedDiagnostic,sentAt,beforeResponse,afterResponse};
 }
 // Read only the first user-authored message of the candidate, not assistant responses.
 // The full message was compared immediately before the click; matching both unique
@@ -897,6 +900,7 @@ async function tick(){if(running||pendingCommands>0)return;running=true;try{
   if(j.transition==='new'&&(!Number.isFinite(j.handoffStartedAt)||handoffElapsed(j)>=HANDOFF_PREP_MAX_MS)){j.enabled=false;j.waitTab=false;j.status='引き継ぎ準備の期限超過：別タブで自動復旧';await save(s.jobs,false);continue;}
   if(j.transition==='await-url'&&Date.now()<firstURLCheckAt(j)){j.next=Math.max(j.next||0,firstURLCheckAt(j));continue;}
   // Migrate normal waits only, not recovery or restriction waits.
+  if(!j.responseTimingV6){j.responseTimingV6=true;if(j.responsePending&&j.enabled&&!j.transition){j.responsePending.submitted=locallySubmitted(j,j.responsePending);delete j.responsePending.idleCandidate;}await save(s.jobs,false);}
   if(!j.responseTimingV5){j.responseTimingV5=true;if(j.enabled&&!j.transition&&j.adaptive!==false&&(j.responsePending||Object.values(PRE_SEND_WAIT).some(v=>(j.status||'').startsWith(v))))j.next=Date.now();await save(s.jobs,false);}
   if(!j.responseTimingV4){j.responseTimingV4=true;if(j.enabled&&!j.transition&&j.responsePending){j.responsePending.submitted=locallySubmitted(j,j.responsePending);delete j.responsePending.idleCandidate;j.next=Date.now();}await save(s.jobs,false);}
   if(!j.responseTimingV3){j.responseTimingV3=true;if(j.adaptive!==false&&!j.transition&&!queuedHandoff(j)&&(j.responsePending||Object.values(PRE_SEND_WAIT).some(v=>(j.status||'').startsWith(v))))j.next=Date.now();await save(s.jobs,false);}
@@ -1251,6 +1255,9 @@ chrome.runtime.onMessage.addListener((m,sender,respond)=>{
    if(j.sendUncertainHold)throw Error('送信状況を確認し再開してください');
    if(s.paused)throw Error('全体停止中または制限再確認待ちです');
    if(j.cancelledHandoff){resumeCancelled(j);await dropLease(j);}else if(!j.enabled)throw Error('停止中です');
+   if(!j.transition&&j.responsePending&&!locallySubmitted(j,j.responsePending)&&m.reviewedSentAt===j.responsePending.sentAt){
+    recordTiming(j,'response-unmeasured');delete j.responsePending;delete j.lastResponseCompletion;
+   }
    recordTiming(j,'manual-run');j.next=Date.now();j.readyRetries=0;j.waitTab=false;
    j.status=j.transition==='await-url'?'新規URL確認を実行予定':queuedHandoff(j)||j.transition==='new'?'引き継ぎ実行予定':'手動実行待ち';kick=true;
   }
