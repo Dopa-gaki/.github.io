@@ -221,7 +221,7 @@ async function pageAction(message,expected,handoffNonce,allowPreparedDraft=false
   const watchKey=expected+'|'+sentAt;
   if(globalThis.__acWatchKey===watchKey||globalThis.__acWatchSentAt>sentAt)return;
   globalThis.__acWatchStop?.();globalThis.__acWatchKey=watchKey;globalThis.__acWatchSentAt=sentAt;
-  let stopped=false,timer=null,candidate=null,observer=null,seenBusy=before.observedBusy===true;
+  let stopped=false,timer=null,candidate=null,observer=null,lastBusyAt=Number.isFinite(before.observedBusyAt)?before.observedBusyAt:null;
   const valid=()=>location.origin==='https://chatgpt.com'&&location.pathname.replace(/\/$/,'')===(new URL(expected)).pathname.replace(/\/$/,'');
   const stop=()=>{stopped=true;observer?.disconnect();if(timer!==null)clearTimeout(timer);if(globalThis.__acWatchKey===watchKey){delete globalThis.__acWatchKey;delete globalThis.__acWatchStop;}};
   globalThis.__acWatchStop=stop;
@@ -232,12 +232,12 @@ async function pageAction(message,expected,handoffNonce,allowPreparedDraft=false
    if(!valid()||Date.now()-sentAt>6*3600000){stop();return;}
    watching=true;let status,s;try{status=pageStatus();s=responseSnapshot();}finally{watching=false;}
    const newAssistant=(before.assistantKey&&s.assistantKey&&before.assistantKey!==s.assistantKey)||s.assistants>before.assistants;
-   if(s.busy||status?.status==='busy')seenBusy=true;
-   if(status||s.busy||s.assistants<1||!(newAssistant&&s.finalAction||seenBusy&&(s.finalAction||s.idleComposer))){candidate=null;return;}
+   if(s.busy||status?.status==='busy')lastBusyAt=Date.now();
+   if(status||s.busy||s.assistants<1||!(newAssistant&&s.finalAction||Number.isFinite(lastBusyAt)&&s.idleComposer)){candidate=null;return;}
    const key=JSON.stringify([s.assistantKey,s.assistants]);
    if(!candidate||candidate.key!==key){candidate={key,at:Date.now()};schedule(stableMs);return;}
    if(Date.now()-candidate.at<stableMs){schedule(stableMs-(Date.now()-candidate.at));return;}
-   stop();try{chrome.runtime.sendMessage({type:'response-ready',url:expected,sentAt,readyAt:Date.now(),assistantKey:s.assistantKey}).catch(()=>{});}catch{}
+   stop();try{chrome.runtime.sendMessage({type:'response-ready',url:expected,sentAt,readyAt:Date.now(),assistantKey:s.assistantKey,lastBusyAt}).catch(()=>{});}catch{}
   }
   try{observer=new MutationObserver(()=>schedule());observer.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['data-testid','aria-label','aria-hidden','disabled','data-message-id','data-message-author-role','aria-busy','data-state']});schedule(0);}catch{stop();}
  };
@@ -979,7 +979,7 @@ async function tick(){if(running||pendingCommands>0)return;running=true;try{
   if(!exclusiveHandoffTab(j,tab,s.jobs)){j.enabled=false;j.status='別タスクの専用タブと重複：送信せず復旧';await save(s.jobs,false);continue;}
   if(!j.transition&&j.responsePending){
    if(j.responsePending.url!==j.url){delete j.responsePending;j.next=Date.now()+RESPONSE_POLL_MS;j.status='対象URL変更：計測終了';await save(s.jobs,false);continue;}
-   let probe;try{probe=(await boundedScript({target:{tabId:tab.id},func:pageAction,args:['',j.url,null,false,true,0,false,false,null,'enter',true,true,Date.now()+READ_TIMEOUT_MS,{...j.responsePending.before,observedBusy:Number.isFinite(j.responsePending.lastBusyAt)},j.responsePending.sentAt]}))[0]?.result;}catch(e){probe={status:String(e.message||e).includes('script-timeout')?'監視タイムアウト':'監視取得不可'};}
+   let probe;try{probe=(await boundedScript({target:{tabId:tab.id},func:pageAction,args:['',j.url,null,false,true,0,false,false,null,'enter',true,true,Date.now()+READ_TIMEOUT_MS,{...j.responsePending.before,observedBusyAt:j.responsePending.lastBusyAt},j.responsePending.sentAt]}))[0]?.result;}catch(e){probe={status:String(e.message||e).includes('script-timeout')?'監視タイムアウト':'監視取得不可'};}
    if(probe?.status==='limit'||probe?.status==='temporary-restriction'){j.responsePending.interrupted=true;await restrictionHold(j,s.jobs,'回答監視中にサービス側の制限を検出');return;}
    if(probe?.status==='context'&&j.handoff?.trim()){enqueueHandoff(j);await save(s.jobs,false);continue;}
    const snapshot=stabilizeResponse(j,probe?.response);const obs=responseObservation(j,snapshot);
@@ -1112,6 +1112,7 @@ chrome.runtime.onMessage.addListener((m,sender,respond)=>{
    const j=s.jobs.find(x=>x.enabled&&!x.transition&&x.tabId===sender.tab.id&&x.url===chatURL(sender.tab.url)&&x.url===chatURL(m.url)&&x.responsePending?.sentAt===m.sentAt);
    if(!j||j.adaptive===false)return;
    const q=j.responsePending;
+   if(Number.isFinite(m.lastBusyAt)&&m.lastBusyAt>=q.sentAt&&m.lastBusyAt<=m.readyAt)q.lastBusyAt=Math.max(q.lastBusyAt??q.sentAt,m.lastBusyAt);
    if(typeof m.assistantKey==='string'){q.readyAt=m.readyAt;q.readyAssistantKey=m.assistantKey;}
    j.next=Date.now();await save(s.jobs,false);requestTick();
   }).then(()=>respond({ok:true}),()=>respond({ok:false})).finally(()=>responseWakeHints.delete(sender.tab.id));return true;
