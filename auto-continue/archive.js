@@ -51,7 +51,7 @@ async function archivePage(expected,deadline){
  if(controls&&menu.id!==controls)return 'ambiguous-menu';
  const options=[...menu.querySelectorAll('[role="menuitem"],button')].filter(e=>visible(e)&&/^(?:archive|archive chat|アーカイブ|アーカイブする|チャットをアーカイブ)$/i.test(label(e)));
  if(options.length!==1||!safe()||blocked()||menus().length!==1)return 'archive-not-found';
- options[0].click();
+ if(!safe())return 'not-ready';options[0].click();
  for(let i=0;i<40;i++){if(success())return 'archived';await sleep(200);}
  // A click without positive evidence is never repeated automatically.
  return link.isConnected?'uncertain':'row-removed-unconfirmed';
