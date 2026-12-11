@@ -42,6 +42,14 @@ const RESPONSE_POLL_MS=30000;
 const RESPONSE_STABLE_MS=400;
 const READ_TIMEOUT_MS=6000;
 const RECOVER_IDLE_GRACE_MS=5000;
+const ADAPTIVE_CHECK_MS=5000;
+function canAttemptAfterSubmission(j,probe,now=Date.now()){
+ const q=j.responsePending;
+ return !!(j.adaptive!==false&&q&&q.url===j.url&&locallySubmitted(j,q)&&now-q.sentAt>=RECOVER_IDLE_GRACE_MS&&probe?.status==='response-wait'&&probe.response&&!probe.response.busy&&!probe.response.streaming);
+}
+function blankTabReloadDue(j,now=Date.now()){
+ return !!(j.adaptive!==false&&!j.transition&&j.readyRetries>=3&&(j.blankReloadCount||0)<2&&(!j.blankReloadAt||now-j.blankReloadAt>=120000));
+}
 const RECOVER_IDLE_STABLE_MS=1200;
 function locallySubmitted(j,q){
  if(q.submitted===true)return true;
@@ -70,7 +78,7 @@ function stabilizeResponse(j,s,now=Date.now()){
  const stableMs=evidence==='recovered-idle'?RECOVER_IDLE_STABLE_MS:RESPONSE_STABLE_MS;
  return {...s,evidence,idleStable:(evidence!=='recovered-idle'&&signaled)||now-q.idleCandidate.at>=stableMs};
 }
-function responseProbeDelay(j,s){return s&&!s.busy&&j.responsePending?.idleCandidate?(s.evidence==='recovered-idle'?RECOVER_IDLE_STABLE_MS:RESPONSE_STABLE_MS):RESPONSE_POLL_MS;}
+function responseProbeDelay(j,s){return s&&!s.busy&&j.responsePending?.idleCandidate?(s.evidence==='recovered-idle'?RECOVER_IDLE_STABLE_MS:RESPONSE_STABLE_MS):j.adaptive!==false?ADAPTIVE_CHECK_MS:RESPONSE_POLL_MS;}
 function responseWaitReason(j,s,status){
  const q=j.responsePending;
  if(!s)return status||'画面取得不可';
@@ -120,7 +128,7 @@ function beginResponse(j,r,now=Date.now(),force=false){
  if(j.adaptive===false&&!force||!Number.isFinite(r?.sentAt)||!r?.beforeResponse)return false;
  const q=j.responsePending={sentAt:r.sentAt,url:j.url,before:{assistantKey:r.beforeResponse.assistantKey??null,assistants:r.beforeResponse.assistants},lastProbeAt:r.sentAt,lastBusyAt:null,submitted:r.status==='submitted',interrupted:false};
  const s=r.afterResponse;if(s?.busy)q.lastBusyAt=now;
- j.next=now+RESPONSE_POLL_MS;return true;
+ j.next=now+(j.adaptive!==false?ADAPTIVE_CHECK_MS:RESPONSE_POLL_MS);return true;
 }
 function responseObservation(j,s,now=Date.now()){
  const q=j.responsePending;if(!q||q.url!==j.url)return {kind:'unknown'};
