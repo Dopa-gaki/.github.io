@@ -33,7 +33,8 @@ jobs:
         run: |
           set -euo pipefail
           LIMIT=$(python -c 'import json; d=json.load(open("pnmap-pn-image-audit/run-decaps2-review.json")); n=d["limit"]; assert type(n) is int and 1<=n<=12; print(n)')
-          python pnmap-pn-image-audit/decaps2_review_batch.py --limit "$LIMIT" --out "$RUNNER_TEMP/pnmap-decaps2"
+          OFFSET=$(python -c 'import json; d=json.load(open("pnmap-pn-image-audit/run-decaps2-review.json")); n=d.get("offset",0); assert type(n) is int and 0<=n<12 and n+d["limit"]<=12; print(n)')
+          python pnmap-pn-image-audit/decaps2_review_batch.py --limit "$LIMIT" --offset "$OFFSET" --out "$RUNNER_TEMP/pnmap-decaps2"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
