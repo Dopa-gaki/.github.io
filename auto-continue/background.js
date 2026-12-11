@@ -902,6 +902,7 @@ async function tick(){if(running||pendingCommands>0)return;running=true;try{
   if(j.transition==='new'&&(!Number.isFinite(j.handoffStartedAt)||handoffElapsed(j)>=HANDOFF_PREP_MAX_MS)){j.enabled=false;j.waitTab=false;j.status='引き継ぎ準備の期限超過：別タブで自動復旧';await save(s.jobs,false);continue;}
   if(j.transition==='await-url'&&Date.now()<firstURLCheckAt(j)){j.next=Math.max(j.next||0,firstURLCheckAt(j));continue;}
   // Migrate normal waits only, not recovery or restriction waits.
+  if(!j.responseTimingV8){j.responseTimingV8=true;if(j.enabled&&!j.transition&&j.responsePending)j.next=Date.now();await save(s.jobs,false);}
   if(!j.responseTimingV7){j.responseTimingV7=true;if(j.enabled&&!j.transition&&j.adaptive!==false&&j.responsePending)j.next=Date.now();await save(s.jobs,false);}
   if(!j.responseTimingV6){j.responseTimingV6=true;if(j.responsePending&&j.enabled&&!j.transition){j.responsePending.submitted=locallySubmitted(j,j.responsePending);delete j.responsePending.idleCandidate;}await save(s.jobs,false);}
   if(!j.responseTimingV5){j.responseTimingV5=true;if(j.enabled&&!j.transition&&j.adaptive!==false&&(j.responsePending||Object.values(PRE_SEND_WAIT).some(v=>(j.status||'').startsWith(v))))j.next=Date.now();await save(s.jobs,false);}
@@ -1000,17 +1001,19 @@ async function tick(){if(running||pendingCommands>0)return;running=true;try{
   if(!exclusiveHandoffTab(j,tab,s.jobs)){j.enabled=false;j.status='別タスクの専用タブと重複：送信せず復旧';await save(s.jobs,false);continue;}
   if(!j.transition&&j.responsePending){
    if(j.responsePending.url!==j.url){delete j.responsePending;j.next=Date.now()+RESPONSE_POLL_MS;j.status='対象URL変更：計測終了';await save(s.jobs,false);continue;}
-   let probe;try{probe=(await boundedScript({target:{tabId:tab.id},func:pageAction,args:['',j.url,null,false,true,0,false,false,null,'enter',true,true,Date.now()+READ_TIMEOUT_MS,{...j.responsePending.before,observedBusyAt:j.responsePending.lastBusyAt,submitted:locallySubmitted(j,j.responsePending)},j.responsePending.sentAt]}))[0]?.result;}catch(e){probe={status:String(e.message||e).includes('script-timeout')?'監視タイムアウト':'監視取得不可'};}
-   if(probe?.status==='limit'||probe?.status==='temporary-restriction'){j.responsePending.interrupted=true;await restrictionHold(j,s.jobs,'回答監視中にサービス側の制限を検出');return;}
-   if(probe?.status==='context'&&j.handoff?.trim()){enqueueHandoff(j);await save(s.jobs,false);continue;}
-   const snapshot=stabilizeResponse(j,probe?.response);const obs=responseObservation(j,snapshot);
-   if(obs.kind!=='complete'){
-    if(!canAttemptAfterSubmission(j,probe)){
-     j.next=Date.now()+responseProbeDelay(j,snapshot);const elapsed=Date.now()-j.responsePending.sentAt;
-     j.status=(obs.kind==='busy'?'回答中：完了を監視':'送信準備待ち（'+responseWaitReason(j,snapshot,probe?.status)+'）')+'／'+Math.round(elapsed/1000)+'秒';await save(s.jobs,false);continue;
-    }
-    j.responsePending.interrupted=true;j.next=Date.now();j.status='送信準備：回答照合を省略';await save(s.jobs,false);
+   // At the deadline skip response measurement; use the ordinary guarded send path.
+   if(fallbackDue(j)){
+    j.responsePending.interrupted=true;j.next=Date.now();
+    j.status='定時送信：回答・前回送信結果の照合を省略';recordTiming(j,'fallback-send');await save(s.jobs,false);
    }else{
+    let probe;try{probe=(await boundedScript({target:{tabId:tab.id},func:pageAction,args:['',j.url,null,false,true,0,false,false,null,'enter',true,true,Date.now()+READ_TIMEOUT_MS,{...j.responsePending.before,observedBusyAt:j.responsePending.lastBusyAt,submitted:locallySubmitted(j,j.responsePending)},j.responsePending.sentAt]}))[0]?.result;}catch(e){probe={status:String(e.message||e).includes('script-timeout')?'監視タイムアウト':'監視取得不可'};}
+    if(probe?.status==='limit'||probe?.status==='temporary-restriction'){j.responsePending.interrupted=true;await restrictionHold(j,s.jobs,'回答監視中にサービス側の制限を検出');return;}
+    if(probe?.status==='context'&&j.handoff?.trim()){enqueueHandoff(j);await save(s.jobs,false);continue;}
+    const snapshot=stabilizeResponse(j,probe?.response);const obs=responseObservation(j,snapshot);
+    if(obs.kind!=='complete'){
+     j.next=nextResponseCheckAt(j,snapshot);const elapsed=Date.now()-j.responsePending.sentAt;
+     j.status=(obs.kind==='busy'?'回答中：完了を監視':'定時送信まで監視（'+responseWaitReason(j,snapshot,probe?.status)+'）')+'／'+Math.round(elapsed/1000)+'秒';await save(s.jobs,false);continue;
+    }
     j.next=j.adaptive===false?Math.max(Date.now(),(j.last||Date.now())+effectiveInterval(j)*60000):Date.now();
     j.status='回答完了確認：'+Math.round(obs.ms/1000)+'秒'+(obs.measured?'（観測値）':'（学習対象外）');await save(s.jobs,false);
    }
