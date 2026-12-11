@@ -1,0 +1,163 @@
+#!/usr/bin/env python3
+"""Prepare actual survey cutouts for manual review; NEVER publish or modify PNmap.
+Requires Python 3.10+, requests, Pillow, numpy. Run from any directory.
+"""
+import argparse, concurrent.futures, hashlib, html, io, json, math, threading, time
+from pathlib import Path
+from urllib.parse import urlencode
+import requests
+import numpy as np
+from PIL import Image
+
+ROOT = Path(__file__).resolve().parent
+ENDPOINT = "https://alasky.cds.unistra.fr/hips-image-services/hips2fits"
+SOURCES = {
+    "nsns": dict(hips="simg.de/P/NSNS/DR0_2/ohs8", credit="Stefan Ziegenbalg / Northern Sky Narrowband Survey DR0.2", license="CC BY-NC-SA 4.0", rights="https://www.simg.de/nebulae3/dr0_2/", evidence="https://alasky.cds.unistra.fr/MocServer/query?ID=simg.de%2FP%2FNSNS%2FDR0_2%2Fohs8&fmt=html&get=record", description="False color: [O III] red, H-alpha green, [S II] blue", native_arcsec=6.44),
+    "vphas": dict(hips="CDS/P/VPHAS/DR4/Halpha", credit="VPHAS+ collaboration / ESO Science Archive / CDS", license="CC BY 4.0", rights="https://creativecommons.org/licenses/by/4.0/", evidence="https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&fmt=html&get=record", description="H-alpha monochrome; survey cutout", native_arcsec=None),
+}
+SIZE=640
+MAX_BYTES=8*1024*1024
+LOCK=threading.Lock()
+NEXT_REQUEST=0.0
+STOP=threading.Event()
+
+def candidates(t, noncommercial):
+    # Conservative eligibility estimates, NOT verified MOC coverage.
+    major=float(t.get("major") or 0)
+    l=float(t["png"][:5]); b=float(t["png"][5:])
+    if noncommercial and t["dec"]>=-15 and major>=40:
+        yield "nsns"
+    if abs(b)<=5 and (l>=210 or l<=40):
+        yield "vphas"
+
+def request_url(t, source):
+    fov=min(5.0,max(.012,float(t.get("major") or 100)*2.6/3600))
+    q=dict(hips=SOURCES[source]["hips"],width=SIZE,height=SIZE,projection="TAN",
+           ra=f'{t["ra"]:.7f}',dec=f'{t["dec"]:.7f}',fov=f"{fov:.6f}",coordsys="icrs",format="png")
+    return ENDPOINT+"?"+urlencode(q),fov
+
+def inspect(data):
+    # Decoding and artifact checks are necessary but cannot prove nebula identity.
+    with Image.open(io.BytesIO(data)) as im:
+        if im.format!="PNG" or im.size!=(SIZE,SIZE):
+            raise ValueError("unexpected image format or dimensions")
+        im.load()
+        a=np.asarray(im.convert("RGBA"))
+    alpha=a[:,:,3]
+    rgb=a[:,:,:3].astype(np.float32)
+    lum=rgb.max(axis=2)
+    valid=alpha>=250
+    mid=np.s_[SIZE//4:3*SIZE//4,SIZE//4:3*SIZE//4]
+    if valid.mean()<.95 or valid[mid].mean()<.99:
+        raise ValueError("transparent or incomplete coverage")
+    if np.ptp(lum)<3 or np.std(lum)<1:
+        raise ValueError("blank or nearly constant image")
+    # Large zero-valued patches may indicate absent survey coverage.
+    if (lum==0).mean()>.75 or (lum[mid]==0).mean()>.85:
+        raise ValueError("mostly zero-valued image or coverage gap")
+    return dict(width=SIZE,height=SIZE,opaque_fraction=round(float(valid.mean()),4),
+                std=round(float(lum.std()),3),zero_fraction=round(float((lum==0).mean()),4),
+                sha256=hashlib.sha256(data).hexdigest())
+
+def fetch(url):
+    global NEXT_REQUEST
+    with LOCK:
+        if STOP.is_set(): raise RuntimeError("batch stopped after upstream failure")
+        time.sleep(max(0,NEXT_REQUEST-time.monotonic()))
+        NEXT_REQUEST=time.monotonic()+1.5
+    try:
+        with requests.get(url,timeout=(8,25),stream=True,headers={"User-Agent":"PNmap-survey-review/1.0 (small manual batches)"}) as r:
+            if r.status_code in (429,503):
+                STOP.set()
+                raise RuntimeError(f"upstream HTTP {r.status_code}; stop, respect Retry-After")
+            r.raise_for_status()
+            if not r.headers.get("Content-Type","").lower().startswith("image/png"):
+                raise ValueError("non-PNG response")
+            data=bytearray()
+            for chunk in r.iter_content(65536):
+                data.extend(chunk)
+                if len(data)>MAX_BYTES: raise ValueError("response too large")
+            return bytes(data)
+    except (requests.ConnectionError,requests.Timeout):
+        STOP.set()
+        raise
+
+def process(t,source,out,plan=False):
+    url,fov=request_url(t,source)
+    rec=dict(target=t,source=source,**SOURCES[source],url=url,fov_deg=fov,
+             state="planned" if plan else "failed",review_required=True)
+    if plan:return rec
+    try:
+        data=fetch(url)
+        rec["quality"]=inspect(data)
+        name=f'{int(t["id"])}-{source}.png'
+        tmp=out/(name+".tmp")
+        tmp.write_bytes(data);tmp.replace(out/name)
+        rec.update(state="review_pending",image=name)
+    except Exception as e:
+        rec["error"]=str(e)[:400]
+    return rec
+
+def write_review(out,records):
+    cards=[]
+    for rec in records:
+        if rec["state"]!="review_pending":continue
+        t=rec["target"]; e=lambda x:html.escape(str(x),quote=True)
+        cards.append(f'<article><h2>{e(t["name"])} | HASH {e(t["id"])}</h2>'
+                     f'<img loading="lazy" src="{e(rec["image"])}" width="320" height="320">'
+                     f'<p>PNG {e(t["png"])} · RA {e(t["ra"])} · Dec {e(t["dec"])} · {e(t["major"])} arcsec</p>'
+                     f'<p>{e(rec["description"])} · FOV {rec["fov_deg"]*60:.2f} arcmin</p>'
+                     f'<p>{e(rec["credit"])} · <a href="{e(rec["rights"])}">{e(rec["license"])}</a> · '
+                     f'<a href="{e(rec["evidence"])}">metadata</a> · <a href="{e(rec["url"])}">request</a></p></article>')
+    (out/"review.html").write_text('<!doctype html><meta charset="utf-8"><title>PNmap review pending</title>'
+        '<style>body{font:16px system-ui;background:#181818;color:#eee}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:12px}article{border:1px solid #555;padding:12px}a{color:#9ce}img{max-width:100%;height:auto}</style>'
+        '<h1>Review pending — NOT approved</h1><p>Confirm nebula morphology, coverage, identity and rights. Never count a field of stars as a registered portrait.</p><main>'
+        +"".join(cards)+"</main>",encoding="utf-8")
+
+def main():
+    ap=argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--queue",type=Path,default=ROOT/"survey-cutout-queue.json")
+    ap.add_argument("--out",type=Path,default=ROOT/"local-survey-review")
+    ap.add_argument("--limit",type=int,default=10,help="Maximum number of source requests")
+    ap.add_argument("--workers",type=int,choices=[1,2,3],default=2)
+    ap.add_argument("--plan",action="store_true",help="No network requests")
+    ap.add_argument("--noncommercial",action="store_true",help="Enable NSNS only if noncommercial and share-alike conditions can be met")
+    ap.add_argument("--retry-failed",action="store_true")
+    args=ap.parse_args()
+    if not 1<=args.limit<=100:ap.error("limit must be between 1 and 100")
+    args.out.mkdir(parents=True,exist_ok=True)
+    path=args.out/"results.json"
+    previous=json.loads(path.read_text()) if path.exists() else []
+    done={(r["target"]["id"],r["source"]) for r in previous if r["state"]=="review_pending" or (r["state"]=="failed" and not args.retry_failed)}
+    q=json.loads(args.queue.read_text())["targets"]
+    jobs=[];seen=set()
+    for t in q:
+        for source in candidates(t,args.noncommercial):
+            key=(t["id"],source)
+            if key in done or key in seen:continue
+            seen.add(key);jobs.append((t,source))
+    jobs=jobs[:args.limit]
+    start=time.monotonic()
+    if args.plan:
+        records=[process(t,s,args.out,True) for t,s in jobs]
+        (args.out/"plan.json").write_text(json.dumps(records,ensure_ascii=False,indent=2))
+    else:
+        records=[]
+        # Submit in small waves so a server failure prevents the rest of the batch.
+        with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as pool:
+            for i in range(0,len(jobs),args.workers):
+                if STOP.is_set():break
+                records.extend(pool.map(lambda ts:process(*ts,args.out),jobs[i:i+args.workers]))
+                latest={(r["target"]["id"],r["source"]):r for r in previous+records}
+                tmp=path.with_suffix(".tmp")
+                tmp.write_text(json.dumps(list(latest.values()),ensure_ascii=False,indent=2))
+                tmp.replace(path)
+        latest={(r["target"]["id"],r["source"]):r for r in previous+records}
+        write_review(args.out,list(latest.values()))
+    print(json.dumps(dict(planned=len(jobs),processed=len(records),
+         review_pending=sum(r["state"]=="review_pending" for r in records),
+         failed=sum(r["state"]=="failed" for r in records),
+         elapsed_seconds=round(time.monotonic()-start,2),stopped=STOP.is_set())))
+
+if __name__=="__main__":
+    main()
