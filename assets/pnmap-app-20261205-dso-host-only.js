@@ -2324,7 +2324,7 @@ if(currentPN){
  $('photoSwitch').textContent=showSurvey?tr('photoSwitchToFeature'):tr('photoSwitchToSurvey');$('photoSource').textContent=tr('photoOpen');
  const title=primaryPNName(currentPN);
  $('photoTitle').textContent=title+(title==='PN G'+currentPN.id?'':(lang==='ja'?'（PN G'+currentPN.id+'）':' (PN G'+currentPN.id+')'));
- const info=$('photoCredit');if(info.dataset.key){const ref={key:info.dataset.key,label:info.dataset.label||'',credit:info.dataset.credit,fov:info.dataset.fov,field:info.dataset.field,limited:info.dataset.limited==='true',verified:info.dataset.verified==='true',starField:info.dataset.starField==='true'};info.textContent=pnOverviewCaption(ref);}
+ const info=$('photoCredit');if(info.dataset.key){const ref={key:info.dataset.key,label:info.dataset.label||'',credit:info.dataset.credit,fov:info.dataset.fov,field:info.dataset.field,limited:info.dataset.limited==='true',verified:info.dataset.verified==='true',starField:info.dataset.starField==='true'};info.textContent=pnOverviewCaption(ref);pnRenderPhotoRights(ref);}
  else if(info.dataset.result){info.textContent=pnOverviewUnavailable(info.dataset.result);$('photoMessage').textContent=info.textContent;}
  else if($('photoImage').style.display==='none'&&$('pnDetailDecodedCanvas')?.style.display!=='block'){
   info.textContent=lang==='ja'?'全天サーベイから自動取得中…':'Fetching sky-survey images…';
@@ -3184,6 +3184,43 @@ function setPNOverviewAlt(p,starField){
  $('photoImage').alt=label;
  $('pnDetailDecodedCanvas')?.setAttribute('aria-label',label);
 }
+function pnPhotoRights(candidate,language){
+ const ja=language==='ja',credit=String(candidate?.credit||'');
+ const licenseURL=credit.match(/https:\/\/creativecommons\.org\/(?:licenses\/[a-z-]+\/[0-9.]+\/(?:[a-z]{2}\/)?|publicdomain\/(?:zero|mark)\/[0-9.]+\/)/i)?.[0]||'';
+ const cc=credit.match(/\bCC\s+BY(?:-NC)?(?:-ND|-SA)?(?:\s+[0-9.]+(?:\s+US)?)?/i)?.[0];
+ if(licenseURL||cc||/\bCC0\b/i.test(credit)){
+  const path=licenseURL.match(/\/licenses\/([a-z-]+)\/([0-9.]+)\//i);
+  const name=cc&&/\d/.test(cc)?cc:(path?'CC '+path[1].toUpperCase()+' '+path[2]:(cc||'CC0'));
+  const version=name.match(/CC\s+([A-Z-]+)\s+([0-9.]+)/i);
+  const url=licenseURL||(version?'https://creativecommons.org/licenses/'+version[1].toLowerCase()+'/'+version[2]+'/':'');
+  const conditions=[ja?'出典・著作者の表示':'Attribution'];
+  if(/-NC\b/i.test(name))conditions.push(ja?'非営利のみ':'Noncommercial only');
+  if(/-SA\b/i.test(name))conditions.push(ja?'改変物は同一条件で共有':'Share adaptations under the same license');
+  if(/-ND\b/i.test(name))conditions.push(ja?'改変物の配布不可':'No distribution of adaptations');
+  return {text:name+(/CC0|publicdomain\/mark/i.test(name+' '+url)?'':' — '+conditions.join(' / ')),url};
+ }
+ if(/reuse with source credit/i.test(credit))return {text:ja?'出典明記を条件に利用可能（提供元の規定）':'Reuse permitted with source attribution (provider terms)',url:credit.match(/https:\/\/[^\s)]+/)?.[0]||''};
+ if(/public-use policy/i.test(credit))return {text:ja?'提供元の公開利用規定に従う':'Subject to provider public-use policy',url:credit.match(/https:\/\/[^\s)]+/)?.[0]||''};
+ if(/public domain/i.test(credit))return {text:ja?'パブリックドメイン（登録出典の記載）':'Public domain (as stated in registered source)',url:''};
+ return {text:ja?'個別の利用許諾は未確認．転載前に提供元の規定を確認してください．':'Individual reuse terms not verified. Check the source before redistribution.',url:''};
+}
+function pnRenderPhotoRights(candidate){
+ const caption=$('photoCredit');if(!caption)return;
+ let row=$('photoRights');
+ if(!row){
+  row=document.createElement('div');row.id='photoRights';row.style.cssText='font-size:0.88em;line-height:1.45;overflow-wrap:anywhere;margin-top:5px';caption.insertAdjacentElement('afterend',row);
+ }
+ row.replaceChildren();
+ if(!candidate){row.hidden=true;return;}
+ row.hidden=false;
+ const info=pnPhotoRights(candidate,lang);
+ const label=document.createElement('strong');label.textContent=lang==='ja'?'権利・利用条件：':'Rights / license: ';
+ row.append(label,document.createTextNode(info.text));
+ if(info.url){
+  const link=document.createElement('a');link.href=info.url;link.target='_blank';link.rel='noopener noreferrer';link.textContent=lang==='ja'?' 利用条件を開く ↗':' View terms ↗';
+  row.append(link);
+ }
+}
 function pnOverviewCaption(candidate){
  const credit=formatPhotoAttribution(candidate.credit,candidate);
  const field=Number(candidate.fov);
@@ -3347,7 +3384,7 @@ function updatePhoto(p,forceSurvey=false,skipShared=false){
  cancelPhotoLoads();
  detailPhotoLoadingID=null;
  if(priorDetailID)notifyPNSharedPhoto(priorDetailID,{type:'cancel'});
- const img=$('photoImage'),msg=$('photoMessage');img.onerror=null;delete $('photoCredit').dataset.key;delete $('photoCredit').dataset.result;delete $('photoCredit').dataset.starField;
+ const img=$('photoImage'),msg=$('photoMessage');img.onerror=null;delete $('photoCredit').dataset.key;delete $('photoCredit').dataset.result;delete $('photoCredit').dataset.starField;pnRenderPhotoRights(null);
  const curated=(!pnOverviewProfile(p)||pnPreferClassicColor(p))&&featuredImages[p.id];
  $('photoSwitch').style.display=curated&&mode==='auto'?'inline-block':'none';
  $('photoSwitch').textContent=forceSurvey?tr('photoSwitchToFeature'):tr('photoSwitchToSurvey');
@@ -3421,7 +3458,7 @@ function updatePhoto(p,forceSurvey=false,skipShared=false){
   $('photoCredit').dataset.fov=candidate.fov||'';$('photoCredit').dataset.field=candidate.field||'';
   $('photoCredit').dataset.verified=String(!!candidate.verified);$('photoCredit').dataset.limited=String(!!candidate.limited);
   $('photoCredit').dataset.starField=String(!!candidate.starField);
-  $('photoCredit').textContent=pnOverviewCaption(candidate);
+  $('photoCredit').textContent=pnOverviewCaption(candidate);pnRenderPhotoRights(candidate);
   $('photoSource').href=candidate.source||url;
   $('photoSource').style.display='inline-block';
   $('photoSource').textContent=lang==='ja'?'画像の提供元':'Image source';
