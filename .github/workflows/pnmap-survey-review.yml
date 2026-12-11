@@ -1,5 +1,8 @@
 name: PNmap survey cutout review
 on:
+  push:
+    branches: [main]
+    paths: [pnmap-pn-image-audit/run-survey-smoke-test.json]
   workflow_dispatch:
     inputs:
       limit:
@@ -33,12 +36,17 @@ jobs:
           sparse-checkout: |
             pnmap-pn-image-audit/survey_cutout_batch.py
             pnmap-pn-image-audit/survey-cutout-queue.json
+            pnmap-pn-image-audit/test_survey_cutout_batch.py
           sparse-checkout-cone-mode: false
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - run: python -m pip install requests Pillow numpy
+      - name: Validate script and synthetic fixtures
+        run: |
+          python -m py_compile pnmap-pn-image-audit/survey_cutout_batch.py
+          python pnmap-pn-image-audit/test_survey_cutout_batch.py
       - name: Prepare review candidates
         env:
           LIMIT: ${{ inputs.limit }}
@@ -47,6 +55,10 @@ jobs:
           NONCOMMERCIAL: ${{ inputs.noncommercial }}
         run: |
           set -euo pipefail
+          # Explicit test-marker changes run a bounded 3-request smoke test only.
+          if [[ "${{ github.event_name }}" == "push" ]]; then
+            LIMIT=3; OFFSET=0; PLAN_ONLY=false; NONCOMMERCIAL=false
+          fi
           args=(--limit "$LIMIT" --offset "$OFFSET" --workers 2 --out "$RUNNER_TEMP/pnmap-review")
           if [[ "$PLAN_ONLY" == "true" ]]; then args+=(--plan); fi
           if [[ "$NONCOMMERCIAL" == "true" ]]; then args+=(--noncommercial); fi
