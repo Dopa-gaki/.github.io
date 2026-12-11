@@ -897,6 +897,7 @@ async function tick(){if(running||pendingCommands>0)return;running=true;try{
   if(j.transition==='new'&&(!Number.isFinite(j.handoffStartedAt)||handoffElapsed(j)>=HANDOFF_PREP_MAX_MS)){j.enabled=false;j.waitTab=false;j.status='引き継ぎ準備の期限超過：別タブで自動復旧';await save(s.jobs,false);continue;}
   if(j.transition==='await-url'&&Date.now()<firstURLCheckAt(j)){j.next=Math.max(j.next||0,firstURLCheckAt(j));continue;}
   // Migrate normal waits only, not recovery or restriction waits.
+  if(!j.responseTimingV5){j.responseTimingV5=true;if(j.enabled&&!j.transition&&j.adaptive!==false&&(j.responsePending||Object.values(PRE_SEND_WAIT).some(v=>(j.status||'').startsWith(v))))j.next=Date.now();await save(s.jobs,false);}
   if(!j.responseTimingV4){j.responseTimingV4=true;if(j.enabled&&!j.transition&&j.responsePending){j.responsePending.submitted=locallySubmitted(j,j.responsePending);delete j.responsePending.idleCandidate;j.next=Date.now();}await save(s.jobs,false);}
   if(!j.responseTimingV3){j.responseTimingV3=true;if(j.adaptive!==false&&!j.transition&&!queuedHandoff(j)&&(j.responsePending||Object.values(PRE_SEND_WAIT).some(v=>(j.status||'').startsWith(v))))j.next=Date.now();await save(s.jobs,false);}
    if(!j.responseTimingV2){j.responseTimingV2=true;if(j.adaptive!==false&&!j.transition&&!queuedHandoff(j)&&/^(?:送信操作完了|回答中：延期|引き継ぎ先：回答完了後)/.test(j.status||''))j.next=Date.now();await save(s.jobs,false);}
@@ -997,10 +998,15 @@ async function tick(){if(running||pendingCommands>0)return;running=true;try{
    if(probe?.status==='context'&&j.handoff?.trim()){enqueueHandoff(j);await save(s.jobs,false);continue;}
    const snapshot=stabilizeResponse(j,probe?.response);const obs=responseObservation(j,snapshot);
    if(obs.kind!=='complete'){
-    j.next=Date.now()+responseProbeDelay(j,snapshot);const elapsed=Date.now()-j.responsePending.sentAt,stats=responseStats(j),long=stats.count>=10&&elapsed>stats.p95;j.status=(obs.kind==='busy'?'回答中：完了を監視':'回答完了未確認：再送信せず監視（'+responseWaitReason(j,snapshot,probe?.status)+'）')+'／'+Math.round(elapsed/1000)+'秒'+(long?'（通常のP95超過・停止せず監視）':'');await save(s.jobs,false);continue;
+    if(!canAttemptAfterSubmission(j,probe)){
+     j.next=Date.now()+responseProbeDelay(j,snapshot);const elapsed=Date.now()-j.responsePending.sentAt;
+     j.status=(obs.kind==='busy'?'回答中：完了を監視':'送信準備待ち（'+responseWaitReason(j,snapshot,probe?.status)+'）')+'／'+Math.round(elapsed/1000)+'秒';await save(s.jobs,false);continue;
+    }
+    j.responsePending.interrupted=true;j.next=Date.now();j.status='送信準備：回答照合を省略';await save(s.jobs,false);
+   }else{
+    j.next=j.adaptive===false?Math.max(Date.now(),(j.last||Date.now())+effectiveInterval(j)*60000):Date.now();
+    j.status='回答完了確認：'+Math.round(obs.ms/1000)+'秒'+(obs.measured?'（観測値）':'（学習対象外）');await save(s.jobs,false);
    }
-   j.next=j.adaptive===false?Math.max(Date.now(),(j.last||Date.now())+effectiveInterval(j)*60000):Date.now();
-   j.status='回答完了確認：'+Math.round(obs.ms/1000)+'秒'+(obs.measured?'（観測値）':'（学習対象外）');await save(s.jobs,false);
    if(owner&&owner.id!==j.id&&j.next<=Date.now()){holdHandoffWrite(j,{owner:owner.id,ownerName:owner.name||owner.id,reason:'別タスクの固有URL取得待ち'});await save(s.jobs,false);continue;}
     if(j.next>Date.now())continue;
    if((await get()).paused||pendingCommands>0)return;
@@ -1054,7 +1060,7 @@ async function tick(){if(running||pendingCommands>0)return;running=true;try{
    else quarantineSend(j,'送信結果未確認：重複防止のため停止（手動確認）');
    await save(s.jobs,false);continue;
   }
-  if(st==='submitted'){if(result?.method==='enter')recordTiming(j,'regular-enter-submitted');if(!j.transition&&j.continuationPending){delete j.continuationPending;recordTiming(j,'continuation-submitted');}j.readyRetries=0;j.recoveryCount=0;j.enabled=true;j.last=result?.sentAt||Date.now();j.next=j.last+effectiveInterval(j)*60000;j.status='送信操作完了（応答・実作業は未検証）';if(!j.transition&&j.adaptive!==false&&beginResponse(j,result)){j.status='送信操作完了：回答完了を監視';}if(j.transition==='new'){
+  if(st==='submitted'){if(!j.transition&&j.responsePending){recordTiming(j,'response-unmeasured');delete j.responsePending;}delete j.blankReloadCount;delete j.blankReloadAt;if(result?.method==='enter')recordTiming(j,'regular-enter-submitted');if(!j.transition&&j.continuationPending){delete j.continuationPending;recordTiming(j,'continuation-submitted');}j.readyRetries=0;j.recoveryCount=0;j.enabled=true;j.last=result?.sentAt||Date.now();j.next=j.last+effectiveInterval(j)*60000;j.status='送信操作完了（応答・実作業は未検証）';if(!j.transition&&j.adaptive!==false&&beginResponse(j,result)){j.status='送信操作完了：回答完了を監視';}if(j.transition==='new'){
     const lease=await leaseFor(j);const receipt=result?.receipt;
     if(!owned(j,tab,lease)||!receiptMatchesJob(j,receipt)||receipt.reset!==true){j.enabled=false;j.waitTab=false;j.status='引き継ぎ送信の証跡不足：手動確認';await save(s.jobs,false);continue;}
     j.handoffSentAt=Date.now();await chrome.storage.session.set({[leaseKey(j.id)]:{...lease,preClickDraft:false,receipt:{...receipt,at:j.handoffSentAt}}});
@@ -1062,7 +1068,7 @@ async function tick(){if(running||pendingCommands>0)return;running=true;try{
    }await save(s.jobs,false);continue;}
   if(j.transition==='new'&&result?.beforeSend===true&&['editor-input-unacknowledged','insert-empty','insert-uncertain','send-missing','send-disabled','draft','ambiguous-editor','send-ambiguous','network-error','wrong-page','handoff-target-mismatch'].includes(st)){if(await autoRecover(j,s.jobs,'新規タブ準備失敗：'+st))continue;}
   if((st==='handoff-loading'||st==='no-editor')&&j.transition==='new'&&result.beforeSend===true){j.enabled=true;j.waitTab=false;j.next=Date.now()+60000;j.status='引き継ぎ入力欄の準備待ち（未送信）';await save(s.jobs,false);continue;}
-  if(st==='busy'){j.enabled=true;j.waitTab=false;j.next=Date.now()+(!j.transition&&j.adaptive!==false?RESPONSE_POLL_MS:60000);if(j.transition==='new'&&!j.handoffSubmitted)j.handoffDeadline=j.next+300000;j.status=j.continuationPending?'引き継ぎ先：回答完了後に初回定期送信':'回答中：延期';await save(s.jobs,false);continue;}
+  if(st==='busy'){j.enabled=true;j.waitTab=false;j.next=Date.now()+(!j.transition&&j.adaptive!==false?ADAPTIVE_CHECK_MS:60000);if(j.transition==='new'&&!j.handoffSubmitted)j.handoffDeadline=j.next+300000;j.status=j.continuationPending?'引き継ぎ先：回答完了後に初回定期送信':'回答中：延期';await save(s.jobs,false);continue;}
   if(st==='delivery-timeout'||st==='delivery-retry-clicked'){
    j.recoveryCount=(j.recoveryCount||0)+1;j.enabled=true;j.waitTab=false;j.next=Date.now()+Math.max(effectiveInterval(j)*60000,recoveryDelay(j.recoveryCount));
    if(st==='delivery-timeout'){try{const fresh=await chrome.tabs.get(tab.id);if(!j.transition&&chatURL(fresh.url)===j.url&&(!fresh.pendingUrl||chatURL(fresh.pendingUrl)===j.url))await chrome.tabs.reload(tab.id);}catch{}j.status='配信タイムアウト：同じチャットを再読み込み・再確認待ち';}
@@ -1074,7 +1080,17 @@ async function tick(){if(running||pendingCommands>0)return;running=true;try{
     if(result?.beforeSend===true){j.networkChecks=(j.networkChecks||0)+1;if(j.networkChecks<=3){j.enabled=true;j.waitTab=false;j.next=Date.now()+Math.max(effectiveInterval(j),3*2**(j.networkChecks-1))*60000;if(j.transition==='new')j.handoffDeadline=j.next+300000;j.status='通信エラー：解消確認待ち（未送信・'+j.networkChecks+'/3）';await save(s.jobs,false);continue;}}
     j.enabled=false;j.waitTab=false;j.status=result?.beforeSend===true?'通信エラーが継続：手動確認':'通信エラー：送信結果不明・再送信禁止（手動確認）';await save(s.jobs,false);continue;
    }
-   if(result?.beforeSend===true&&schedulePreSendWait(j,st,Date.now())){if(st==='draft'&&result?.inputDiagnostic?.reason)j.status+=' ／ '+result.inputDiagnostic.reason;await save(s.jobs,false);continue;}
+   if(result?.beforeSend===true&&schedulePreSendWait(j,st,Date.now())){
+     if(st==='draft'&&result?.inputDiagnostic?.reason)j.status+=' ／ '+result.inputDiagnostic.reason;
+     if(st==='no-editor'&&blankTabReloadDue(j)){
+      try{const fresh=await chrome.tabs.get(tab.id);
+       if(!fresh.active&&fresh.status==='complete'&&chatURL(fresh.url)===j.url&&(!fresh.pendingUrl||chatURL(fresh.pendingUrl)===j.url)&&exclusiveHandoffTab(j,fresh,s.jobs)&&!(await get()).paused){
+        j.blankReloadAt=Date.now();j.blankReloadCount=(j.blankReloadCount||0)+1;j.next=Date.now()+ADAPTIVE_CHECK_MS;j.waitTab=true;j.status='入力欄を取得できないため対象タブを再読み込み';await save(s.jobs,false);await chrome.tabs.reload(fresh.id);
+       }
+      }catch(e){j.status='入力欄未検出：再読み込み不可・再確認';}
+     }
+     await save(s.jobs,false);continue;
+    }
   j.status='停止：'+({ 'no-editor':'入力欄が見つかりません', 'ambiguous-editor':'入力欄の候補が複数あります（誤送信防止）', 'draft':'下書きがあります', 'unknown-alert':'未確認の警告画面', 'wrong-page':'対象と異なるページ', 'insert-uncertain':'入力を確認できません', 'send-unavailable':'送信ボタンが利用できません', 'send-missing':'入力後8秒待っても送信ボタンを認識できません（下書きを確認）', 'send-disabled':'入力後8秒待っても送信ボタンが有効になりません（下書きを確認）', 'send-ambiguous':'送信ボタン候補が複数あります（誤送信防止）', 'send-uncertain':'送信結果を確認できません'}[st]||st||'unknown')+'（手動確認）';await save(s.jobs,false);
   }catch(e){j.enabled=false;j.waitTab=false;j.status='個別ジョブの処理失敗：手動確認';recordTiming(j,'script-error');await save(s.jobs,false);console.error('Job failed',e);}
   finally{if(!j.enabled&&!j.cancelledHandoff&&!j.sendUncertainHold&&!(await get()).paused){const reason=j.status||'処理失敗';if(j.transition||queuedHandoff(j))logHandoffFailure(j);await autoRecover(j,s.jobs,reason);}}
@@ -1082,7 +1098,7 @@ async function tick(){if(running||pendingCommands>0)return;running=true;try{
  await save(s.jobs,false);
  const ownerAfter=handoffOwner(s.jobs);
  const ready=s.jobs.some(j=>j.enabled&&!j.cancelledHandoff&&(!ownerAfter||ownerAfter.id===j.id||j.responsePending||j.transition==='await-url')&&(j.next<=Date.now()||j.handoffHoldOwner&&!ownerAfter));
- if(!ready&&!responseWakeHints.size&&pendingCommands===0&&!ownerAfter&&!s.jobs.some(j=>j.enabled&&j.responsePending&&j.next-Date.now()<15000))try{await schedulerStage(null,'旧チャット整理');await archiveOldChat(s.jobs);}catch(e){console.warn('Archive cleanup:',e);}
+ if(!ready&&!responseWakeHints.size&&pendingCommands===0&&!ownerAfter&&!s.jobs.some(j=>j.enabled&&!j.transition&&j.adaptive!==false&&j.next-Date.now()<15000))try{await schedulerStage(null,'旧チャット整理');await archiveOldChat(s.jobs);}catch(e){console.warn('Archive cleanup:',e);}
  }finally{running=false;await schedulerStage(null,'待機');}}
 function requestTick(){
  if(pendingTick)return;
