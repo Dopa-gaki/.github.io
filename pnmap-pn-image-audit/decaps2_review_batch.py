@@ -102,7 +102,19 @@ def write_review_sheets(records, out):
             files.append(name)
     return files
 
+def eligible_explicit_target(t):
+    """Allow measured-size T/L targets only; unknown size needs separate review."""
+    major = t.get("major")
+    return (type(major) in (int, float) and math.isfinite(major) and major > 0
+            and t.get("status") in ("T", "L"))
+
 def self_test():
+    for status in ("T", "L"):
+        for major in (0.5, 3.8, 4, 80, 312):
+            assert eligible_explicit_target(dict(status=status, major=major))
+        for major in (None, 0, -1, float("nan"), float("inf"), "4", True):
+            assert not eligible_explicit_target(dict(status=status, major=major))
+    assert not eligible_explicit_target(dict(status="P", major=40))
     sample = dict(ra=113.3503, dec=-31.13463, major=697)
     assert request_url(sample) == BASE + "layer=decaps2&ra=113.3503000&dec=-31.1346300&pixscale=3.539453&size=512"
     img = np.random.default_rng(42).integers(10, 45, (512,512,3), dtype=np.uint8)
@@ -181,8 +193,8 @@ def main():
     plan = json.loads((ROOT/"decaps2-review-candidate-plan-20261211.json").read_text())
     targets = {t["id"]:t for t in plan["targets"]}
     if args.ids is not None:
-        if args.offset or len(args.ids) != args.limit or any(i not in targets or i in plan["trial_ids"] or not (4 <= float(targets[i].get("major") or 0) < 300 and targets[i]["status"] == "T" or 4 <= float(targets[i].get("major") or 0) <= 80 and targets[i]["status"] == "L") for i in args.ids):
-            ap.error("explicit IDs must be unique new True PNe (4–<300 arcsec) or Likely PNe (4–80 arcsec) from the fixed plan")
+        if args.offset or len(args.ids) != args.limit or any(i not in targets or i in plan["trial_ids"] or not eligible_explicit_target(targets[i]) for i in args.ids):
+            ap.error("explicit IDs must be unique non-pilot T/L PNe with measured positive diameter from the fixed plan")
         ids = args.ids
     else:
         if not 0 <= args.offset < len(plan["trial_ids"]) or args.offset + args.limit > len(plan["trial_ids"]):
@@ -198,6 +210,7 @@ def main():
     records = []
     cards = []
     stopped = False
+    started = time.monotonic()
     with requests.Session() as session:
         for id in ids:
             t = targets[id]
@@ -223,6 +236,10 @@ def main():
                 rec["error"] = str(exc)[:400]
             records.append(rec)
             (args.out/"results.json").write_text(json.dumps(records,indent=2,ensure_ascii=False))
+            if len(records) % 10 == 0 or stopped or len(records) == len(ids):
+                print(json.dumps(dict(processed=len(records), requested=len(ids),
+                    review_pending=sum(r["state"]=="review_pending" for r in records),
+                    stopped=stopped, elapsed_seconds=round(time.monotonic()-started, 1))), flush=True)
             if stopped:
                 break
             time.sleep(1.5)
