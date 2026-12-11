@@ -22,6 +22,14 @@ class TestBatch(unittest.TestCase):
         t=dict(self.target,ra=192.85948,dec=27.12825)
         self.assertEqual(list(m.candidates(t,False)),[])
         self.assertEqual(list(m.candidates(t,True)),["nsns"])
+    def test_iphas_opt_in(self):
+        # Galactic l=90, b=0: known ICRS coordinate near RA 318.0044, Dec 48.3296.
+        target=dict(self.target,ra=318.0044,dec=48.3296)
+        self.assertEqual(list(m.candidates(target,False,True)),["iphas"])
+        self.assertNotIn("iphas",list(m.candidates(target,False)))
+        self.assertEqual(list(m.candidates(self.target,False,True)),[])
+        url,_=m.request_url(target,"iphas")
+        self.assertEqual(parse_qs(urlparse(url).query)["hips"],["CDS/P/IPHAS/DR2/halpha"])
     def test_url(self):
         url,fov=m.request_url(self.target,"vphas")
         q=parse_qs(urlparse(url).query)
