@@ -1,0 +1,55 @@
+name: PNmap survey cutout review
+on:
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: Maximum source requests (1-100)
+        type: number
+        default: 10
+      plan_only:
+        description: Plan only, without image requests
+        type: boolean
+        default: true
+      noncommercial:
+        description: Include NSNS only if CC BY-NC-SA 4.0 conditions can be met
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: pnmap-survey-review
+  cancel-in-progress: false
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            pnmap-pn-image-audit/survey_cutout_batch.py
+            pnmap-pn-image-audit/survey-cutout-queue.json
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install requests Pillow numpy
+      - name: Prepare review candidates
+        env:
+          LIMIT: ${{ inputs.limit }}
+          PLAN_ONLY: ${{ inputs.plan_only }}
+          NONCOMMERCIAL: ${{ inputs.noncommercial }}
+        run: |
+          set -euo pipefail
+          args=(--limit "$LIMIT" --workers 2 --out "$RUNNER_TEMP/pnmap-review")
+          if [[ "$PLAN_ONLY" == "true" ]]; then args+=(--plan); fi
+          if [[ "$NONCOMMERCIAL" == "true" ]]; then args+=(--noncommercial); fi
+          python pnmap-pn-image-audit/survey_cutout_batch.py "${args[@]}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pnmap-review-pending
+          path: ${{ runner.temp }}/pnmap-review
+          retention-days: 7
+          if-no-files-found: warn
