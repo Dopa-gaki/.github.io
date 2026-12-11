@@ -12,6 +12,7 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parent
 ENDPOINT = "https://alasky.cds.unistra.fr/hips-image-services/hips2fits"
 SOURCES = {
+    "iphas": dict(hips="CDS/P/IPHAS/DR2/halpha", credit="INT / IPHAS collaboration / CASU; Barentsen et al. (2014), MNRAS 444, 3230; CDS / CNRS / Université de Strasbourg", license="ODbL 1.0 (HiPS database); underlying observations public per ING policy; processed image reuse review required", rights="https://www.ing.iac.es/astronomy/observing/data_ownership.html", evidence="https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FIPHAS%2FDR2%2Fhalpha&fmt=html&get=record", description="IPHAS DR2 H-alpha monochrome; trial cutout, publication rights pending", native_arcsec=None),
     "nsns": dict(hips="simg.de/P/NSNS/DR0_2/ohs8", credit="Stefan Ziegenbalg / Northern Sky Narrowband Survey DR0.2", license="CC BY-NC-SA 4.0", rights="https://www.simg.de/nebulae3/dr0_2/", evidence="https://alasky.cds.unistra.fr/MocServer/query?ID=simg.de%2FP%2FNSNS%2FDR0_2%2Fohs8&fmt=html&get=record", description="False color: [O III] red, H-alpha green, [S II] blue", native_arcsec=6.44),
     "vphas": dict(hips="CDS/P/VPHAS/DR4/Halpha", credit="VPHAS+ collaboration / ESO Science Archive / CDS", license="CC BY 4.0", rights="https://creativecommons.org/licenses/by/4.0/", evidence="https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&fmt=html&get=record", description="H-alpha monochrome; survey cutout", native_arcsec=None),
 }
@@ -22,7 +23,7 @@ LOCK=threading.Lock()
 NEXT_REQUEST=0.0
 STOP=threading.Event()
 
-def candidates(t, noncommercial):
+def candidates(t, noncommercial, iphas_only=False):
     # Conservative eligibility estimates, NOT verified MOC coverage.
     major=float(t.get("major") or 0)
     # Use ICRS coordinates, not identifiers: RP objects and suffixes are valid.
@@ -33,6 +34,10 @@ def candidates(t, noncommercial):
     gz=-.8676661490*x-.1980763734*y+.4559837762*z
     l=math.degrees(math.atan2(gy,gx))%360
     b=math.degrees(math.asin(max(-1,min(1,gz))))
+    if iphas_only:
+        if 30<=l<=215 and abs(b)<=5:
+            yield "iphas"
+        return
     if noncommercial and t["dec"]>=-15 and major>=40:
         yield "nsns"
     if abs(b)<=5 and (l>=210 or l<=40):
@@ -199,10 +204,12 @@ def main():
     ap.add_argument("--extra-offset", type=int, action="append", default=[], help="Additional individual frozen-queue offsets, within total limit")
     ap.add_argument("--plan",action="store_true",help="No network requests")
     ap.add_argument("--noncommercial",action="store_true",help="Enable NSNS only if noncommercial and share-alike conditions can be met")
+    ap.add_argument("--iphas-only",action="store_true",help="Explicit IPHAS trial only; results not approved for publication")
     ap.add_argument("--retry-failed",action="store_true")
     args=ap.parse_args()
     if not 1<=args.limit<=MAX_REQUESTS:ap.error("limit must be between 1 and 200")
     if args.offset<0:ap.error("offset must be nonnegative")
+    if args.iphas_only and (args.noncommercial or args.limit+len(args.extra_offset)>12):ap.error("IPHAS trial is limited to 12 requests and cannot be mixed with NSNS")
     args.out.mkdir(parents=True,exist_ok=True)
     path=args.out/"results.json"
     previous=json.loads(path.read_text()) if path.exists() else []
@@ -210,7 +217,7 @@ def main():
     q=json.loads(args.queue.read_text())["targets"]
     jobs=[];seen=set()
     for t in q:
-        for source in candidates(t,args.noncommercial):
+        for source in candidates(t,args.noncommercial,args.iphas_only):
             key=(t["id"],source)
             if key in seen:continue
             seen.add(key);jobs.append((t,source))
