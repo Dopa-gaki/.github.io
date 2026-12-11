@@ -747,8 +747,24 @@ function astrobinAliasVariants(name){
  }
  return [...variants];
 }
+// Per-object AstroBin query refinements, public post metadata checked 2026-12-12.
+// These are sample-based refinements, NOT verified full AstroBin result sets.
+// Review records cite a representative post; spelling variants are included conservatively.
+const astrobinReviewedTerms=new Map([
+ ["136.3+05.5",["HFG1","HFG 1","HFG-1","Heckathorn-Fesen-Gull 1","PK136+05.1","PK 136+05.1","PK 136+5.1","PN G136.3+05.5"]], // https://app.astrobin.com/i/neyxnw
+ ["136.0+04.9",["Abell 6","Abell6","Abell-6","PK136+04.1","PK 136+04.1","PK 136+4.1","PN G136.0+04.9"]], // https://app.astrobin.com/i/1057612
+ ["148.4+57.0",["M97","M 97","Messier 97","NGC3587","NGC 3587","PK148+57.1","PK 148+57.1","PN G148.4+57.0"]], // https://app.astrobin.com/i/gl6n7x
+ ["149.7-03.3",["IsWe1","IsWe 1","IsWe-1","Ishida-Weinberger 1","Ishida Weinberger 1","PN G149.7-03.3"]], // https://app.astrobin.com/i/tm1l0g
+ ["158.4+00.4",["Sh2-216","Sh 2-216","Sh2 216","Sharpless 2-216","Simeis 288","Simeis288","PK158+00.1","PK 158+00.1","PN G158.4+00.4"]], // https://app.astrobin.com/i/18nbib
+ ["158.9+17.8",["PuWe1","PuWe 1","PuWe-1","Purgathofer-Weinberger 1","Purgathofer Weinberger 1","PK158+17.1","PK 158+17.1","PN G158.9+17.8"]], // https://app.astrobin.com/i/abocsv
+ ["164.8+31.1",["JnEr1","JnEr 1","Jones-Emberson 1","Jones Emberson 1","Headphone Nebula","Headphones Nebula","PK164+31.1","PK 164+31.1","PN G164.8+31.1"]], // https://app.astrobin.com/i/cbktw6
+ ["205.1+14.2",["Abell 21","Abell21","Abell-21","Sh2-274","Sh 2-274","Sh2 274","Sharpless 2-274","PK205+14.1","PK 205+14.1","PN G205.1+14.2"]], // https://app.astrobin.com/i/b6ndf9
+ ["219.1+31.2",["Abell 31","Abell31","Abell-31","Sh2-290","Sh 2-290","Sh2 290","Sharpless 2-290","PK219+31.1","PK 219+31.1","PN G219.1+31.2"]], // https://app.astrobin.com/i/42hyb3
+]);
 function astrobinPNQuery(p){
  const id=p.hashMatchedAs||p.id,canonical=hashById.get(id)||p;
+ const reviewed=astrobinReviewedTerms.get(id);
+ if(reviewed)return reviewed.map(astrobinPhrase).join(' ');
  const override=astrobinPNOverrides.get(id);
  const parts=[override,primaryPNName(p),primaryPNName(canonical),canonical.hashName,canonical.name,
   ...(canonical.aliases||[]),...(p.aliases||[]),...(canonical.commonNames||[]),'PN G'+id]
