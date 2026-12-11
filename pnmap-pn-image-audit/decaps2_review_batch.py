@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fetch at most 12 DECaPS2 JPEGs for manual review; never publish."""
+"""Fetch at most 48 DECaPS2 JPEGs for manual review; never publish."""
 import argparse
 import hashlib
 import html
@@ -52,7 +52,7 @@ def inspect(data):
                 std=round(float(lum.std()),3), dark_fraction=round(float((lum<=2).mean()),4))
 
 def fetch(session, url):
-    with session.get(url, timeout=(10,40), stream=True, headers={"User-Agent":"PNmap-DECaPS2-review/1.0 (12-object manual pilot)"}) as response:
+    with session.get(url, timeout=(10,40), stream=True, headers={"User-Agent":"PNmap-DECaPS2-review/1.1 (bounded manual review)"}) as response:
         if response.status_code in (429,503):
             raise RuntimeError(f"STOP upstream HTTP {response.status_code}; respect Retry-After")
         response.raise_for_status()
@@ -118,8 +118,8 @@ def main():
     if args.self_test:
         self_test()
         return
-    if args.out is None or not 1 <= args.limit <= 12:
-        ap.error("require --out and limit 1–12")
+    if args.out is None or not 1 <= args.limit <= 48:
+        ap.error("require --out and limit 1–48")
     plan = json.loads((ROOT/"decaps2-review-candidate-plan-20261211.json").read_text())
     targets = {t["id"]:t for t in plan["targets"]}
     if args.ids is not None:
