@@ -1,4 +1,4 @@
-importScripts('timing.js','archive.js');
+// Safari MV3 loads timing.js and archive.js before this nonpersistent background script.
 const get=async()=>({jobs:[],paused:false,...await chrome.storage.local.get(['jobs','paused','pauseKind','restrictionCheckAt'])});
 const save=async(jobs,paused)=>chrome.storage.local.set(paused?{jobs,paused:true}:{jobs});
 const chatURL=u=>{try{const p=new URL(u);return p.origin==='https://chatgpt.com'&&/^\/c\/[a-z0-9-]+\/?$/i.test(p.pathname)?p.origin+p.pathname.replace(/\/$/,''):null}catch{return null}};
@@ -128,19 +128,10 @@ function endHandoff(j,uncertain,candidate){
  j.status=uncertain?'引き継ぎ取消・停止中：再開すると別タブで引き継ぎをやり直します':'引き継ぎを取り消しました：停止中';
 }
 async function dropLease(j){await chrome.storage.session.remove(leaseKey(j.id));}
-async function ensureAlarm(){const a=await chrome.alarms.get('tick');if(!a||a.periodInMinutes!==0.5)await chrome.alarms.create('tick',{periodInMinutes:0.5});}
-chrome.runtime.onInstalled.addListener(()=>ensureAlarm().then(requestTick).catch(console.error));chrome.runtime.onStartup.addListener(()=>ensureAlarm().then(requestTick).catch(console.error));
+async function ensureAlarm(){const a=await chrome.alarms.get('tick');if(!a||a.periodInMinutes!==1)await chrome.alarms.create('tick',{periodInMinutes:1});}
+chrome.runtime.onInstalled.addListener(()=>ensureAlarm().then(requestTick).catch(console.error));chrome.runtime.onStartup?.addListener(()=>ensureAlarm().then(requestTick).catch(console.error));
 ensureAlarm().catch(console.error);
-// Open a normal, persistent tab; retain the originating chat as a suggestion.
-chrome.action.onClicked.addListener(async tab=>{
- const source=chatURL(tab.url);
- if(source)await chrome.storage.local.set({sourceChat:{url:source,title:tab.title||'',tabId:tab.id,windowId:tab.windowId}});
- const base=chrome.runtime.getURL('popup.html');
- const tabs=await chrome.tabs.query({});
- const existing=tabs.find(t=>t.url===base);
- if(existing){await chrome.windows.update(existing.windowId,{focused:true});await chrome.tabs.update(existing.id,{active:true});}
- else await chrome.tabs.create({url:base});
-});
+// Safari uses the action popup; settings can also be opened as a regular extension tab.
 let running=false;
 let pendingTick=false;
 let pendingCommands=0;
@@ -748,38 +739,14 @@ function matchingJobTab(j,tabs){
  const candidates=tabs.filter(t=>chatURL(t.url)===j.url&&(!t.pendingUrl||chatURL(t.pendingUrl)===j.url));
  return candidates.find(t=>t.id===j.tabId)||candidates.find(t=>t.id===j.sourceTabId)||candidates.find(t=>t.windowId===j.windowId)||candidates[0]||null;
 }
+// iOS Safari does not support focusing or creating browser windows.
 async function jobWindow(j){
  const tabs=await chrome.tabs.query({url:'https://chatgpt.com/*'});
- // A live source takes precedence, including when it was moved to another window.
  const source=matchingJobTab(j,tabs);
- if(source&&Number.isInteger(source.windowId)&&source.windowId>=0)return source.windowId;
- // The source may have been closed during a handoff. Keep its last known window.
- if(Number.isInteger(j.windowId)&&j.windowId>=0){
-  try{const w=await chrome.windows.get(j.windowId);if(w?.type==='normal')return w.id;}catch{}
- }
- // Older jobs may not yet have a saved window. Use an existing dedicated tab.
- const current=tabs.find(t=>t.id===j.handoffTabId&&t.id===j.tabId&&['home','local-chat','chat'].includes(route(t.url).kind));
- if(current&&Number.isInteger(current.windowId)&&current.windowId>=0)return current.windowId;
- for(const h of j.chatHistory||[]){
-  const t=tabs.find(t=>chatURL(t.url)===h.url);
-  if(t&&Number.isInteger(t.windowId)&&t.windowId>=0)return t.windowId;
- }
- try{const w=await chrome.windows.getLastFocused({windowTypes:['normal']});if(Number.isInteger(w?.id)&&w.id>=0)return w.id;}catch{}
- return null;
+ return Number.isInteger(source?.windowId)&&source.windowId>=0?source.windowId:null;
 }
 async function createJobTab(j,url,active=false,remember=true){
- const windowId=await jobWindow(j);
- let tab;
- if(windowId!==null){
-  try{tab=await chrome.tabs.create({url,active,windowId});}
-  catch(e){
-   // Only fall back if the selected window actually disappeared; let other errors retry normally.
-   let exists=false;try{exists=!!(await chrome.windows.get(windowId));}catch{}
-   if(exists)throw e;
-   const replacement=await jobWindow(j);
-   tab=await chrome.tabs.create({url,active,...(replacement!==null?{windowId:replacement}:{})});
-  }
- }else tab=await chrome.tabs.create({url,active});
+ const tab=await chrome.tabs.create({url,active});
  if(remember)rememberJobWindow(j,tab);
  return tab;
 }
@@ -1123,8 +1090,8 @@ chrome.tabs.onUpdated.addListener((id,change)=>{if(change.status!=='complete'&&!
 // Activation alone is not invalidation. Before sending, prevent draft replacement in a viewed tab.
 chrome.tabs.onActivated.addListener(({tabId})=>{viewedTabs.add(tabId);serialized(async()=>{const s=await get();let changed=false;for(const j of s.jobs){if(j.transition==='new'&&j.tabId===tabId&&!j.handoffInteracted){j.handoffInteracted=true;changed=true;}}if(changed)await save(s.jobs,false);}).catch(console.error);});
 chrome.tabs.onRemoved.addListener(id=>invalidTabs.add(id));
-chrome.tabs.onAttached.addListener((id,info)=>{serialized(async()=>{const s=await get();let changed=false;let tab;try{tab=await chrome.tabs.get(id);}catch{return;}for(const j of s.jobs){if((j.tabId===id||j.sourceTabId===id)&&!j.transition&&chatURL(tab.url)===j.url){rememberJobWindow(j,tab);changed=true;}}if(changed)await save(s.jobs,false);}).catch(console.error);});
-chrome.tabs.onReplaced.addListener((added,removed)=>{invalidTabs.add(removed);invalidTabs.add(added);});
+chrome.tabs.onAttached?.addListener((id,info)=>{serialized(async()=>{const s=await get();let changed=false;let tab;try{tab=await chrome.tabs.get(id);}catch{return;}for(const j of s.jobs){if((j.tabId===id||j.sourceTabId===id)&&!j.transition&&chatURL(tab.url)===j.url){rememberJobWindow(j,tab);changed=true;}}if(changed)await save(s.jobs,false);}).catch(console.error);});
+chrome.tabs.onReplaced?.addListener((added,removed)=>{invalidTabs.add(removed);invalidTabs.add(added);});
 // Old-version transition metadata is not sufficient proof of tab ownership.
 async function quarantineLegacy(){
  const s=await get();let migrated=false;
@@ -1185,7 +1152,7 @@ chrome.runtime.onMessage.addListener((m,sender,respond)=>{
    const u=chatURL(m.url||j.url);if(!u||!(u===j.url||(j.chatHistory||[]).some(h=>h.url===u)))throw Error('登録済みのチャットではありません');
    const tabs=await chrome.tabs.query({url:'https://chatgpt.com/*'});const target=u===j.url?matchingJobTab(j,tabs):tabs.find(t=>chatURL(t.url)===u&&t.windowId===j.windowId)||tabs.find(t=>chatURL(t.url)===u);
    const tab=target||await createJobTab(j,u,true,u===j.url);if(u===j.url){j.sourceTabId=tab.id;rememberJobWindow(j,tab);}
-   await chrome.windows.update(tab.windowId,{focused:true});await chrome.tabs.update(tab.id,{active:true});
+   await chrome.tabs.update(tab.id,{active:true});
   }
   else if(m.action==='delete'){if(j.transition)await extendHandoffGap();await dropLease(j);s.jobs=s.jobs.filter(x=>x.id!==j.id);}
   else if(m.action==='toggle'||m.action==='set-enabled'){
