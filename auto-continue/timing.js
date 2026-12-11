@@ -53,8 +53,16 @@ function blankTabReloadDue(j,now=Date.now()){
 const RECOVER_IDLE_STABLE_MS=1200;
 function locallySubmitted(j,q){
  if(q.submitted===true)return true;
- // Upgrade old pending records using the local submission log, never merely elapsed time.
- return (j.timing?.log||[]).some(e=>e.event==='submitted'&&e.at>=q.sentAt&&e.at-q.sentAt<=30000);
+ // Legacy versions recorded the result one minute after the click. Match the
+ // first outcome for this attempt, never an earlier successful send or later attempt.
+ if(q.url!==j.url||!Number.isFinite(q.sentAt)||j.last!==q.sentAt)return false;
+ for(const e of j.timing?.log||[]){
+  if(e.at<q.sentAt||e.phase==='handoff')continue;
+  if(e.at-q.sentAt>120000)return false;
+  if(e.event==='attempt'&&e.at>q.sentAt)return false;
+  if(['submitted','send-uncertain','regular-enter-unconfirmed','script-error'].includes(e.event))return e.event==='submitted';
+ }
+ return false;
 }
 function completionEvidence(q,s,now=Date.now()){
  if(!q||!s||s.busy||s.streaming)return false;
@@ -83,7 +91,7 @@ function responseWaitReason(j,s,status){
  const q=j.responsePending;
  if(!s)return status||'画面取得不可';
  if(s.busy)return '回答生成中';
- if(!completionEvidence(q,s))return '完了待ち：生成='+Number(!!s.busy)+'／ストリーム='+Number(!!s.streaming)+'／入力可='+Number(!!s.idleComposer)+'／空欄='+Number(!!s.emptyComposer)+'／回答操作='+Number(!!s.finalAction)+'／回答数='+s.assistants+'／送信記録='+Number(!!q.submitted);
+ if(!completionEvidence(q,s))return (locallySubmitted(j,q)?'完了待ち：':'前回送信結果不明：チャット確認後に「今すぐ実行」で再開可／')+'生成='+Number(!!s.busy)+'／ストリーム='+Number(!!s.streaming)+'／入力可='+Number(!!s.idleComposer)+'／空欄='+Number(!!s.emptyComposer)+'／回答操作='+Number(!!s.finalAction)+'／回答数='+s.assistants+'／送信記録='+Number(!!q.submitted);
  if(!s.idleStable)return '完了状態の安定確認';
  return '新規回答の識別未確認';
 }
@@ -111,7 +119,7 @@ function nextCheckLabel(j,s,now=Date.now()){
  if(s.paused)return '送信保留中（全体停止・制限）';
  const owner=handoffOwner(s.jobs||[]),due=Number.isFinite(j.next)?j.next:now;
  const held=owner&&owner.id!==j.id&&(j.handoffHoldOwner||due<=now&&!j.responsePending&&j.transition!=='await-url');
- const what=held?'引き継ぎ待ち（'+(owner.name||owner.id)+'）・再確認':j.responsePending?'回答完了の再確認':j.transition?'引き継ぎ再確認':'次の実行確認';
+ const what=held?'引き継ぎ待ち（'+(owner.name||owner.id)+'）・再確認':j.responsePending?'送信可能状態の再確認':j.transition?'引き継ぎ再確認':'次の実行確認';
  if(due<=now)return what+'：実行待ち（'+Math.floor((now-due)/1000)+'秒超過）';
  return what+' '+new Date(due).toLocaleTimeString()+'（'+Math.ceil((due-now)/1000)+'秒後）';
 }
