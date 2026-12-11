@@ -43,18 +43,25 @@ const RESPONSE_STABLE_MS=400;
 const READ_TIMEOUT_MS=6000;
 const RECOVER_IDLE_GRACE_MS=5000;
 const ADAPTIVE_CHECK_MS=5000;
-const UNCERTAIN_RECOVERY_MS=30000;
-function canAttemptAfterSubmission(j,probe,now=Date.now()){
+// The configured interval is the fallback deadline, not an adaptive minimum.
+function fallbackSendAt(j){
  const q=j.responsePending;
- if(j.adaptive===false||!q||q.url!==j.url||!Number.isFinite(q.sentAt)||probe?.status!=='response-wait'||!probe.response||probe.response.busy||probe.response.streaming)return false;
- return now-q.sentAt>=(locallySubmitted(j,q)?RECOVER_IDLE_GRACE_MS:UNCERTAIN_RECOVERY_MS)&&(!Number.isFinite(q.lastBusyAt)||now-q.lastBusyAt>=RESPONSE_STABLE_MS);
+ return q&&q.url===j.url&&Number.isFinite(q.sentAt)?q.sentAt+intervalFloor(j)*60000:null;
+}
+function fallbackDue(j,now=Date.now()){
+ const due=fallbackSendAt(j);
+ return due!==null&&now>=due&&!j.transition&&!j.cancelledHandoff&&!j.sendUncertainHold;
+}
+function nextResponseCheckAt(j,s,now=Date.now()){
+ const due=fallbackSendAt(j),regular=now+responseProbeDelay(j,s);
+ return due!==null&&due>now?Math.min(regular,due):regular;
 }
 function recoverRegularUncertain(j,now=Date.now(),reason='送信結果不明'){
  if(j.transition||Number.isFinite(j.handoffQueuedAt)||j.cancelledHandoff||j.adaptive===false||!chatURL(j.url)||/^手動停止/.test(j.status||''))return false;
  const sentAt=Number.isFinite(j.writeInFlight?.at)?j.writeInFlight.at:Number.isFinite(j.responsePending?.sentAt)?j.responsePending.sentAt:now;
  delete j.sendUncertainHold;delete j.writeInFlight;delete j.lastResponseCompletion;
  j.responsePending={url:j.url,sentAt,before:{assistantKey:null,assistants:0},lastProbeAt:now,lastBusyAt:null,submitted:false,interrupted:true};
- j.enabled=true;j.waitTab=false;j.next=Math.max(now,sentAt+UNCERTAIN_RECOVERY_MS);j.status=reason+'：送信可能状態を自動再確認';
+ j.enabled=true;j.waitTab=false;j.next=Math.min(Math.max(now,sentAt+intervalFloor(j)*60000),now+ADAPTIVE_CHECK_MS);j.status=reason+'：送信可能状態を自動再確認';
  return true;
 }
 function blankTabReloadDue(j,now=Date.now()){
@@ -130,8 +137,9 @@ function nextCheckLabel(j,s,now=Date.now()){
  const owner=handoffOwner(s.jobs||[]),due=Number.isFinite(j.next)?j.next:now;
  const held=owner&&owner.id!==j.id&&(j.handoffHoldOwner||due<=now&&!j.responsePending&&j.transition!=='await-url');
  const what=held?'引き継ぎ待ち（'+(owner.name||owner.id)+'）・再確認':j.responsePending?'送信可能状態の再確認':j.transition?'引き継ぎ再確認':'次の実行確認';
- if(due<=now)return what+'：実行待ち（'+Math.floor((now-due)/1000)+'秒超過）';
- return what+' '+new Date(due).toLocaleTimeString()+'（'+Math.ceil((due-now)/1000)+'秒後）';
+ const fallback=fallbackSendAt(j),suffix=fallback===null?'':' ／ 定時送信 '+new Date(fallback).toLocaleTimeString()+(fallback<=now?'（期限到達・送信可能時に実行）':'');
+ if(due<=now)return what+'：実行待ち（'+Math.floor((now-due)/1000)+'秒超過）'+suffix;
+ return what+' '+new Date(due).toLocaleTimeString()+'（'+Math.ceil((due-now)/1000)+'秒後）'+suffix;
 }
 // The configured interval is used in fixed mode and for recovery, not as an adaptive wait floor.
 function effectiveInterval(j){return intervalFloor(j);}
@@ -146,7 +154,7 @@ function beginResponse(j,r,now=Date.now(),force=false){
  if(j.adaptive===false&&!force||!Number.isFinite(r?.sentAt)||!r?.beforeResponse)return false;
  const q=j.responsePending={sentAt:r.sentAt,url:j.url,before:{assistantKey:r.beforeResponse.assistantKey??null,assistants:r.beforeResponse.assistants},lastProbeAt:r.sentAt,lastBusyAt:null,submitted:r.status==='submitted',interrupted:false};
  const s=r.afterResponse;if(s?.busy)q.lastBusyAt=now;
- j.next=now+(j.adaptive!==false?ADAPTIVE_CHECK_MS:RESPONSE_POLL_MS);return true;
+ j.next=nextResponseCheckAt(j,s,now);return true;
 }
 function responseObservation(j,s,now=Date.now()){
  const q=j.responsePending;if(!q||q.url!==j.url)return {kind:'unknown'};
@@ -165,7 +173,7 @@ function responseObservation(j,s,now=Date.now()){
 }
 function timingState(j){if(!j.timing||typeof j.timing!=='object')j.timing={};const t=j.timing;t.minutes=effectiveInterval(j);if(!Array.isArray(t.log))t.log=[];if(!Array.isArray(t.responseSamples))t.responseSamples=[];t.samples=t.responseSamples.length;return t;}
 function resetTiming(j,resetLearned=false){const t=timingState(j);t.cycle=false;t.busyAt=0;t.clean=0;if(resetLearned){t.minutes=intervalFloor(j);t.samples=0;t.responseSamples=[];}return t;}
-const TIMING_EVENTS=new Set('attempt submitted regular-enter-submitted regular-enter-unconfirmed busy editor-input-unacknowledged no-editor insert-empty insert-uncertain draft send-missing send-disabled ambiguous-editor send-ambiguous send-uncertain send-unavailable unknown-alert delivery-timeout delivery-retry-clicked network-error wrong-page limit temporary-restriction context script-error unknown tab-created tab-loading handoff-wait handoff-paced auto-recovery handoff-proof-wait handoff-proof-timeout handoff-proof-mismatch handoff-target-mismatch foreign-handoff cancel-recovery handoff-manual handoff-adopt continuation-scheduled continuation-submitted handoff-clicked handoff-enter handoff-enter-unsent handoff-same-tab-retry handoff-verified handoff-url-acquired handoff-url-only handoff-url-check handoff-start manual-run settings resume stop restriction-resume handoff-cancel handoff-confirm handoff-user-reviewed handoff-queued handoff-failed adaptive-on adaptive-off response-complete response-unmeasured'.split(' '));
+const TIMING_EVENTS=new Set('attempt submitted regular-enter-submitted regular-enter-unconfirmed busy editor-input-unacknowledged no-editor insert-empty insert-uncertain draft send-missing send-disabled ambiguous-editor send-ambiguous send-uncertain send-unavailable unknown-alert delivery-timeout delivery-retry-clicked network-error wrong-page limit temporary-restriction context script-error unknown tab-created tab-loading handoff-wait handoff-paced auto-recovery handoff-proof-wait handoff-proof-timeout handoff-proof-mismatch handoff-target-mismatch foreign-handoff cancel-recovery handoff-manual handoff-adopt continuation-scheduled continuation-submitted handoff-clicked handoff-enter handoff-enter-unsent handoff-same-tab-retry handoff-verified handoff-url-acquired handoff-url-only handoff-url-check handoff-start manual-run settings resume stop restriction-resume handoff-cancel handoff-confirm handoff-user-reviewed handoff-queued handoff-failed adaptive-on adaptive-off response-complete response-unmeasured fallback-send'.split(' '));
 function recordTiming(j,event,now=Date.now(),operationMs=null,inputDiagnostic=null,alertDiagnostic=null){
  event=TIMING_EVENTS.has(event)?event:'unknown';const before=effectiveInterval(j);const t=timingState(j);const phase=j.transition||Number.isFinite(j.handoffQueuedAt)?'handoff':'regular';const base=intervalFloor(j);const max=Math.max(base,TIMING_MAX_MINUTES);const age=Number.isFinite(j.last)&&now>=j.last?Math.round((now-j.last)/1000):null;
  const after=effectiveInterval(j);const allowedStages=['existing-draft','settle','button-wait','before-click'];const allowedReasons=['editor-input-unacknowledged','unmatched-or-unverified','unowned-draft','editor-replaced','empty','text-mismatch','send-missing','send-disabled','editor-or-button-changed','editor-rebound','busy-before-click','unowned-matching-draft','marker-match','marker-rebound','marker-mismatch','marker-duplicate','marker-length-mismatch','marker-checksum-mismatch','stale-draft-replaced','stale-draft-changed','marker-start-mismatch','marker-end-mismatch','marker-body-empty','editor-page-changed','editor-multiple','editor-not-editable','editor-not-found','overwrite-not-authorized','overwrite-active-or-page','overwrite-editor-mismatch','overwrite-unmarked-protected'];const d=inputDiagnostic;const diagnostic=d&&allowedStages.includes(d.stage)&&allowedReasons.includes(d.reason)?{stage:d.stage,reason:d.reason,expected:Number.isSafeInteger(d.expected)&&d.expected>=0?d.expected:null,observed:Number.isSafeInteger(d.observed)&&d.observed>=0?d.observed:null}:null;const a=alertDiagnostic;const warning=a&&['context','limit','temporary-restriction','network-error','unknown-alert','delivery-timeout','handoff-proof'].includes(a.kind)?{kind:a.kind,text:String(a.text||'').slice(0,240)}:null;t.log.push({at:now,event,phase,base,before,after,elapsedSec:age,inputDiagnostic:diagnostic,alertDiagnostic:warning,operationMs:Number.isFinite(operationMs)&&!['handoff-start','handoff-adopt','handoff-failed','handoff-cancel','handoff-confirm'].includes(event)?Math.max(0,Math.round(operationMs)):null,handoffQueueMs:event==='handoff-start'&&Number.isFinite(operationMs)?Math.max(0,Math.round(operationMs)):null,handoffDurationMs:['handoff-adopt','handoff-failed','handoff-cancel','handoff-confirm'].includes(event)&&Number.isFinite(operationMs)?Math.max(0,Math.round(operationMs)):null});if(t.log.length>TIMING_LOG_LIMIT)t.log.splice(0,t.log.length-TIMING_LOG_LIMIT);
