@@ -751,6 +751,10 @@ function astrobinAliasVariants(name){
 // These are sample-based refinements, NOT verified full AstroBin result sets.
 // Review records cite a representative post; spelling variants are included conservatively.
 const astrobinReviewedTerms=new Map([
+ ["215.5-30.8",["Abell 7","Abell7","Abell-7","PK215-30.1","PK 215-30.1","PN G215.5-30.8","PNG 215.5-30.8","ARO 215","PN A66 07"]], // provisional sample-based OR; pnmap-astrobin-audit/or-review-20261212.json
+ ["238.0+34.8",["Abell 33","Abell33","Abell-33","PK238+34.1","PK 238+34.1","PN G238.0+34.8","Diamond Ring Nebula"]], // provisional sample-based OR; pnmap-astrobin-audit/or-review-20261212.json
+ ["047.0+42.4",["Abell 39","Abell39","Abell-39","PK047+42.1","PK 047+42.1","PN G047.0+42.4","PN A66 39"]], // provisional sample-based OR; pnmap-astrobin-audit/or-review-20261212.json
+ ["072.6-17.1",["Abell 74","Abell74","Abell-74","PN G072.6-17.1"]], // provisional sample-based OR; pnmap-astrobin-audit/or-review-20261212.json
  ["136.3+05.5",["HFG1","HFG 1","HFG-1","Heckathorn-Fesen-Gull 1","PK136+05.1","PK 136+05.1","PK 136+5.1","PN G136.3+05.5"]], // https://app.astrobin.com/i/neyxnw
  ["136.0+04.9",["Abell 6","Abell6","Abell-6","PK136+04.1","PK 136+04.1","PK 136+4.1","PN G136.0+04.9"]], // https://app.astrobin.com/i/1057612
  ["148.4+57.0",["M97","M 97","Messier 97","NGC3587","NGC 3587","PK148+57.1","PK 148+57.1","PN G148.4+57.0"]], // https://app.astrobin.com/i/gl6n7x
