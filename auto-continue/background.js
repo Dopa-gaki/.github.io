@@ -874,9 +874,13 @@ async function autoRecover(j,jobs,reason){
  }else{j.tabId=null;j.status='自動再試行：'+reason+'（重複送信の可能性あり）';}
  j.enabled=true;j.next=Date.now()+delay;j.status+='／'+Math.round(delay/60000)+'分後・'+n+'回目';recordTiming(j,'auto-recovery');await save(jobs,false);return true;
 }
-async function restrictionHold(j,jobs,reason){
+async function restrictionHold(j,jobs,reason,result,phase,tab){
+ const at=Date.now(),entry=restrictionRecord(j,result,phase,tab,at);
+ const {restrictionHistory=[]}=await chrome.storage.local.get('restrictionHistory');
+ j.lastRestriction=entry;j.restrictionCount=(j.restrictionCount||0)+1;
  j.enabled=true;j.waitTab=false;j.status=reason+'：30分後に再確認';
- await chrome.storage.local.set({jobs,paused:true,pauseKind:'restriction',pauseReason:reason,restrictionCheckAt:Date.now()+RECOVERY_COOLDOWN});
+ recordTiming(j,'restriction-detected',at,null,null,{kind:entry.kind,text:entry.notice||restrictionType(entry.kind)});
+ await chrome.storage.local.set({jobs,paused:true,pauseKind:'restriction',pauseReason:reason+'（検出元：'+entry.jobName+'）',restrictionCheckAt:at+RECOVERY_COOLDOWN,activeRestriction:entry,lastRestriction:entry,restrictionHistory:[...restrictionHistory,entry].slice(-100)});
 }
 function acquiredHandoffURL(j,tab,jobs,lease,now=Date.now()){
  if(now<firstURLCheckAt(j))return null;
@@ -888,7 +892,7 @@ function acquiredHandoffURL(j,tab,jobs,lease,now=Date.now()){
  return d.kind==='adopt'&&d.url===u?u:null;
 }
 async function tick(){if(running||pendingCommands>0)return;running=true;try{
- const s=await get();const now=Date.now();await schedulerStage(null,'実行確認');if(s.paused){if(s.pauseKind!=='restriction')return;if(!Number.isFinite(s.restrictionCheckAt)){await chrome.storage.local.set({restrictionCheckAt:now+RECOVERY_COOLDOWN});return;}if(now<s.restrictionCheckAt)return;resumeHeldJobs(s.jobs,now);await chrome.storage.local.set({jobs:s.jobs,paused:false,pauseKind:'',pauseReason:'',restrictionCheckAt:null});return;}
+ const s=await get();const now=Date.now();await schedulerStage(null,'実行確認');if(s.paused){if(s.pauseKind!=='restriction')return;if(!Number.isFinite(s.restrictionCheckAt)){await chrome.storage.local.set({restrictionCheckAt:now+RECOVERY_COOLDOWN});return;}if(now<s.restrictionCheckAt)return;resumeHeldJobs(s.jobs,now);await chrome.storage.local.set({jobs:s.jobs,paused:false,pauseKind:'',pauseReason:'',restrictionCheckAt:null,activeRestriction:null});return;}
  const first=handoffOwner(s.jobs);if(first&&!Number.isFinite(first.handoffLockAt)){first.handoffLockAt=Date.now();await save(s.jobs,false);}const order=[...s.jobs].sort((a,b)=>Number(b.id===first?.id)-Number(a.id===first?.id)||Number(handoffDue(b))-Number(handoffDue(a))||Number(responseWakeHints.has(b.tabId)||!!b.responsePending?.readyAt)-Number(responseWakeHints.has(a.tabId)||!!a.responsePending?.readyAt)||((a.next||0)-(b.next||0)));
  for(const j of order){if(pendingCommands>0)return;if((await get()).paused)return;if(pendingCommands>0)return;
   if(j.sendUncertainHold&&recoverRegularUncertain(j)){await save(s.jobs,false);}
@@ -962,7 +966,7 @@ async function tick(){if(running||pendingCommands>0)return;running=true;try{
     let check;try{check=(await boundedScript({target:{tabId:tab.id},func:pageAction,args:['',d.url,null,false,true]}))[0]?.result;}catch{}
     const st=check?.status;
     if(check?.alertDiagnostic)recordTiming(j,st,Date.now(),null,null,check.alertDiagnostic);
-    if(st==='limit'||st==='temporary-restriction'){await restrictionHold(j,s.jobs,'引き継ぎ送信後にサービス制限を検出');return;}
+    if(st==='limit'||st==='temporary-restriction'){await restrictionHold(j,s.jobs,'引き継ぎ送信後にサービス制限を検出',check,'引き継ぎ後の確認',tab);return;}
     const lease=await leaseFor(j);let draft='unknown';
     if(st==='verify-ready'&&sameHandoffHome(j,tab,s.jobs,lease)&&!lease.receipt?.observedURL){
      try{draft=(await boundedScript({target:{tabId:tab.id},func:probeUnsentHandoff,args:[lease.message,j.handoffNonce]}))[0]?.result||'unknown';}catch{}
@@ -978,7 +982,7 @@ async function tick(){if(running||pendingCommands>0)return;running=true;try{
        j.status='引き継ぎ再送信中：正しい文章に上書きして送信';j.writeInFlight={at:Date.now(),kind:'handoff-retry'};recordTiming(j,'handoff-enter-unsent');await save(s.jobs,false);
        let fallback;try{fallback=(await writeScript({target:{tabId:fresh.id},func:pageAction,args:[lease.message,'https://chatgpt.com/',j.handoffNonce,true,false,1,true,false,j.id,'click',false,false]}))[0]?.result;}catch{quarantineSend(j,'引き継ぎ再送信結果不明：重複防止のため停止（手動確認）');await save(s.jobs,false);continue;}
        delete j.writeInFlight;
-        if(fallback?.status==='limit'||fallback?.status==='temporary-restriction'){await restrictionHold(j,s.jobs,'引き継ぎ再試行中にサービス制限を検出');return;}
+        if(fallback?.status==='limit'||fallback?.status==='temporary-restriction'){await restrictionHold(j,s.jobs,'引き継ぎ再試行中にサービス制限を検出',fallback,'引き継ぎ再試行',fresh);return;}
        if(fallback?.status==='handoff-clicked'&&receiptMatchesJob(j,fallback.receipt)){
         j.handoffSentAt=Date.now();await chrome.storage.session.set({[leaseKey(j.id)]:{...lease,receipt:{...fallback.receipt,at:j.handoffSentAt}}});
         j.handoffDeadline=Date.now()+HANDOFF_URL_WAIT_MS;j.status='同じタブで送信操作済み：10秒後に固有URL確認';recordTiming(j,'handoff-clicked');scheduleURLCheck(j);await save(s.jobs,false);await wakeForURLCheck(j);continue;
@@ -1007,7 +1011,7 @@ async function tick(){if(running||pendingCommands>0)return;running=true;try{
     j.status='定時送信：回答・前回送信結果の照合を省略';recordTiming(j,'fallback-send');await save(s.jobs,false);
    }else{
     let probe;try{probe=(await boundedScript({target:{tabId:tab.id},func:pageAction,args:['',j.url,null,false,true,0,false,false,null,'enter',true,true,Date.now()+READ_TIMEOUT_MS,{...j.responsePending.before,observedBusyAt:j.responsePending.lastBusyAt,submitted:locallySubmitted(j,j.responsePending)},j.responsePending.sentAt]}))[0]?.result;}catch(e){probe={status:String(e.message||e).includes('script-timeout')?'監視タイムアウト':'監視取得不可'};}
-    if(probe?.status==='limit'||probe?.status==='temporary-restriction'){j.responsePending.interrupted=true;await restrictionHold(j,s.jobs,'回答監視中にサービス側の制限を検出');return;}
+    if(probe?.status==='limit'||probe?.status==='temporary-restriction'){j.responsePending.interrupted=true;await restrictionHold(j,s.jobs,'回答監視中にサービス側の制限を検出',probe,'回答監視',tab);return;}
     if(probe?.status==='context'&&j.handoff?.trim()){enqueueHandoff(j);await save(s.jobs,false);continue;}
     const snapshot=stabilizeResponse(j,probe?.response);const obs=responseObservation(j,snapshot);
     if(obs.kind!=='complete'){
@@ -1054,7 +1058,7 @@ async function tick(){if(running||pendingCommands>0)return;running=true;try{
   }
   if(st==='limit'||st==='temporary-restriction'){
    const reason=st==='limit'?'利用上限を検出':'一時的な読み込み制限を検出（適用範囲不明）';
-   await restrictionHold(j,s.jobs,reason);return;
+   await restrictionHold(j,s.jobs,reason,result,j.transition?'引き継ぎ送信':'通常送信',tab);return;
   }
   if(st==='context'&&result?.beforeSend===true&&!j.transition&&j.handoff?.trim()){
    enqueueHandoff(j);await save(s.jobs,false);continue;
@@ -1158,7 +1162,7 @@ chrome.runtime.onMessage.addListener((m,sender,respond)=>{
  }
  if(m.type!=='job-command')return;
  // Pause can be written immediately, even while another job is in progress.
- if(m.action==='pause'){chrome.storage.local.set({paused:true,pauseKind:'manual',pauseReason:'手動で全停止',restrictionCheckAt:null}).then(()=>respond({ok:true}),e=>respond({error:String(e)}));return true;}
+ if(m.action==='pause'){chrome.storage.local.set({paused:true,pauseKind:'manual',pauseReason:'手動で全停止',restrictionCheckAt:null,activeRestriction:null}).then(()=>respond({ok:true}),e=>respond({error:String(e)}));return true;}
  pendingCommands++;
  serialized(async()=>{
   const s=await get();const j=s.jobs.find(x=>x.id===m.id);
@@ -1175,7 +1179,7 @@ chrome.runtime.onMessage.addListener((m,sender,respond)=>{
   }else if(m.action==='resume-all'){
    if(m.reviewed!==true)throw Error('制限解除を確認してください');
    if(s.paused&&s.pauseKind==='restriction')resumeHeldJobs(s.jobs,Date.now());
-   await chrome.storage.local.set({jobs:s.jobs,paused:false,pauseKind:'',pauseReason:'',restrictionCheckAt:null});await ensureAlarm();requestTick();return {ok:true};}
+   await chrome.storage.local.set({jobs:s.jobs,paused:false,pauseKind:'',pauseReason:'',restrictionCheckAt:null,activeRestriction:null});await ensureAlarm();requestTick();return {ok:true};}
   else if(!j)throw Error('ジョブが見つかりません');
   else if(m.action==='open-job-chat'){
    const u=chatURL(m.url||j.url);if(!u||!(u===j.url||(j.chatHistory||[]).some(h=>h.url===u)))throw Error('登録済みのチャットではありません');
