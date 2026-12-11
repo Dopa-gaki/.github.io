@@ -43,7 +43,12 @@ def inspect(data):
         raise ValueError("blank or nearly constant image")
     if (lum <= 2).mean() > .85 or (mid <= 2).mean() > .85:
         raise ValueError("mostly blank or incomplete coverage")
-    return dict(width=SIZE, height=SIZE, sha256=hashlib.sha256(data).hexdigest(),
+    # Missing data can be neutral gray rather than black or transparent.
+    tiles = arr.reshape(8, 64, 8, 64, 3).transpose(0, 2, 1, 3, 4)
+    flat_tiles = int((tiles.std(axis=(2, 3)).max(axis=2) < 1).sum())
+    if flat_tiles >= 8:
+        raise ValueError(f"incomplete coverage: {flat_tiles}/64 nearly uniform tiles")
+    return dict(width=SIZE, height=SIZE, flat_tiles=flat_tiles, sha256=hashlib.sha256(data).hexdigest(),
                 std=round(float(lum.std()),3), dark_fraction=round(float((lum<=2).mean()),4))
 
 def fetch(session, url):
@@ -63,12 +68,21 @@ def fetch(session, url):
 def self_test():
     sample = dict(ra=113.3503, dec=-31.13463, major=697)
     assert request_url(sample) == BASE + "layer=decaps2&ra=113.3503000&dec=-31.1346300&pixscale=3.539453&size=512"
-    img = np.zeros((512,512,3), dtype=np.uint8)
-    img[:,:,:] = 20
+    img = np.random.default_rng(42).integers(10, 45, (512,512,3), dtype=np.uint8)
     img[220:292,220:292,:] = [80,140,200]
     b = io.BytesIO()
     Image.fromarray(img).save(b, format="JPEG")
     assert inspect(b.getvalue())["width"] == 512
+    gap = img.copy()
+    gap[:192, :256] = 34
+    missing = io.BytesIO()
+    Image.fromarray(gap).save(missing, format="JPEG")
+    try:
+        inspect(missing.getvalue())
+    except ValueError as exc:
+        assert "incomplete coverage" in str(exc)
+    else:
+        raise AssertionError("neutral-gray missing tiles accepted")
     blank = io.BytesIO()
     Image.new("RGB",(512,512)).save(blank, format="JPEG")
     try:
