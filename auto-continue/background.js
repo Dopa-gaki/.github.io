@@ -1081,9 +1081,10 @@ async function quarantineLegacy(){
  // Migrate only the old locked cancellation status; keep explicit stops in the new version.
  for(const j of s.jobs){if(legacyCancelled(j)){resumeCancelled(j);migrated=true;}}
  if(migrated){await save(s.jobs,false);for(const j of s.jobs){if(j.status?.startsWith('取消状態を解除：')){try{await dropLease(j);}catch(e){console.warn('Lease cleanup',e);}}}}
+ // Even a paused browser must quarantine an interrupted write before a later resume.
+ for(const j of s.jobs){if(j.writeInFlight){quarantineSend(j,'前回の送信処理が中断：重複防止のため停止（手動確認）');await save(s.jobs,false);}}
  if(s.paused)return;
  for(const j of s.jobs){
-  if(j.writeInFlight){quarantineSend(j,'前回の送信処理が中断：重複防止のため停止（手動確認）');await save(s.jobs,false);}
    if(j.sendUncertainHold||j.cancelledHandoff||(!j.enabled&&/^(?:手動停止|引き継ぎを取り消しました|引き継ぎ取消|対象URL変更)/.test(j.status||'')))continue;
   if(j.transition&&!leaseMatchesJob(j,await leaseFor(j))){await autoRecover(j,s.jobs,'再起動後の引き継ぎ復旧');continue;}
   if(j.enabled&&j.transition==='await-url'){scheduleURLCheck(j);await save(s.jobs,false);await wakeForURLCheck(j);}
@@ -1167,7 +1168,7 @@ chrome.runtime.onMessage.addListener((m,sender,respond)=>{
    if(['mismatch','body-mismatch','wrong-page'].includes(proof))throw Error('別タスクの文章またはURLの不一致を検出しました');
    // Explicit user review is accepted only for the already owned, acquired URL.
    if(!['matched','matched-body'].includes(proof))recordTiming(j,'handoff-user-reviewed');
-   recordTiming(j,'handoff-confirm',Date.now(),handoffElapsed(j));adoptVerifiedHandoff(j,tab,u);
+   recordTiming(j,'handoff-confirm',Date.now(),handoffElapsed(j));delete j.sendUncertainHold;delete j.writeInFlight;adoptVerifiedHandoff(j,tab,u);
    await chrome.storage.local.set({jobs:s.jobs});await dropLease(j);await ensureAlarm();requestTick();return {ok:true};
   }
   else if(m.action==='archive-retry'){
