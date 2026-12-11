@@ -41,11 +41,19 @@ function intervalFloor(j){return Number.isInteger(j.interval)&&j.interval>=1?j.i
 const RESPONSE_POLL_MS=30000;
 const RESPONSE_STABLE_MS=400;
 const READ_TIMEOUT_MS=6000;
-function completionEvidence(q,s){
- if(!q||!s||s.busy||!Number.isFinite(s.assistants)||s.assistants<1)return false;
- // A new assistant reply with explicit final controls, or a witnessed busy-to-idle transition
- // with explicit idle composer controls. Never infer completion from elapsed time alone.
- return !!(newAssistantTurn(q,s)&&s.finalAction||Number.isFinite(q.lastBusyAt)&&s.idleComposer);
+const RECOVER_IDLE_GRACE_MS=5000;
+const RECOVER_IDLE_STABLE_MS=1200;
+function locallySubmitted(j,q){
+ if(q.submitted===true)return true;
+ // Upgrade old pending records using the local submission log, never merely elapsed time.
+ return (j.timing?.log||[]).some(e=>e.event==='submitted'&&e.at>=q.sentAt&&e.at-q.sentAt<=30000);
+}
+function completionEvidence(q,s,now=Date.now()){
+ if(!q||!s||s.busy||s.streaming)return false;
+ if(newAssistantTurn(q,s)&&s.finalAction)return 'reply';
+ if(Number.isFinite(q.lastBusyAt)&&s.idleComposer)return 'busy-idle';
+ if(q.submitted===true&&now-q.sentAt>=RECOVER_IDLE_GRACE_MS&&s.idleComposer&&s.emptyComposer)return 'recovered-idle';
+ return false;
 }
 function preSendRetryMs(j){
  const n=Math.max(1,j.readyRetries||1);
@@ -53,18 +61,21 @@ function preSendRetryMs(j){
 }
 function stabilizeResponse(j,s,now=Date.now()){
  const q=j.responsePending;if(!q)return s;
- if(!completionEvidence(q,s)){delete q.idleCandidate;return s;}
- const key=JSON.stringify([s.assistantKey,s.assistants]);
+ q.submitted=locallySubmitted(j,q);
+ const evidence=completionEvidence(q,s,now);
+ if(!evidence){delete q.idleCandidate;return s;}
+ const key=JSON.stringify([s.assistantKey,s.assistants,evidence]);
  const signaled=Number.isFinite(q.readyAt)&&q.readyAt>=Math.max(q.sentAt,q.lastBusyAt??0)&&q.readyAt<=now&&now-q.readyAt<=120000&&typeof s.assistantKey==='string'&&q.readyAssistantKey===s.assistantKey;
  if(q.idleCandidate?.key!==key)q.idleCandidate={key,at:now};
- return {...s,idleStable:signaled||now-q.idleCandidate.at>=RESPONSE_STABLE_MS};
+ const stableMs=evidence==='recovered-idle'?RECOVER_IDLE_STABLE_MS:RESPONSE_STABLE_MS;
+ return {...s,evidence,idleStable:(evidence!=='recovered-idle'&&signaled)||now-q.idleCandidate.at>=stableMs};
 }
-function responseProbeDelay(j,s){return s&&!s.busy&&j.responsePending?.idleCandidate?RESPONSE_STABLE_MS:RESPONSE_POLL_MS;}
+function responseProbeDelay(j,s){return s&&!s.busy&&j.responsePending?.idleCandidate?(s.evidence==='recovered-idle'?RECOVER_IDLE_STABLE_MS:RESPONSE_STABLE_MS):RESPONSE_POLL_MS;}
 function responseWaitReason(j,s,status){
  const q=j.responsePending;
  if(!s)return status||'画面取得不可';
  if(s.busy)return '回答生成中';
- if(!completionEvidence(q,s))return '回答終了の表示待ち（生成停止・入力欄・回答操作）';
+ if(!completionEvidence(q,s))return '完了待ち：生成='+Number(!!s.busy)+'／ストリーム='+Number(!!s.streaming)+'／入力可='+Number(!!s.idleComposer)+'／空欄='+Number(!!s.emptyComposer)+'／回答操作='+Number(!!s.finalAction)+'／回答数='+s.assistants+'／送信記録='+Number(!!q.submitted);
  if(!s.idleStable)return '完了状態の安定確認';
  return '新規回答の識別未確認';
 }
@@ -107,7 +118,7 @@ function responseStats(j){
 function newAssistantTurn(q,s){const a=q.before;return !!s&&!!a&&!!((a.assistantKey&&s.assistantKey&&a.assistantKey!==s.assistantKey)||s.assistants>a.assistants);}
 function beginResponse(j,r,now=Date.now(),force=false){
  if(j.adaptive===false&&!force||!Number.isFinite(r?.sentAt)||!r?.beforeResponse)return false;
- const q=j.responsePending={sentAt:r.sentAt,url:j.url,before:{assistantKey:r.beforeResponse.assistantKey??null,assistants:r.beforeResponse.assistants},lastProbeAt:r.sentAt,lastBusyAt:null,interrupted:false};
+ const q=j.responsePending={sentAt:r.sentAt,url:j.url,before:{assistantKey:r.beforeResponse.assistantKey??null,assistants:r.beforeResponse.assistants},lastProbeAt:r.sentAt,lastBusyAt:null,submitted:r.status==='submitted',interrupted:false};
  const s=r.afterResponse;if(s?.busy)q.lastBusyAt=now;
  j.next=now+RESPONSE_POLL_MS;return true;
 }
@@ -116,8 +127,10 @@ function responseObservation(j,s,now=Date.now()){
  if(!s){q.interrupted=true;delete q.idleCandidate;return {kind:'unknown'};}
  if(now-q.lastProbeAt>RESPONSE_POLL_MS*3)q.interrupted=true;
  q.lastProbeAt=now;
- if(s.busy){q.lastBusyAt=now;delete q.readyAt;delete q.readyAssistantKey;delete q.idleCandidate;return {kind:'busy'};}
- if(!completionEvidence(q,s)||!s.idleStable)return {kind:'unknown'};
+ if(s.busy||s.streaming){q.lastBusyAt=now;delete q.readyAt;delete q.readyAssistantKey;delete q.idleCandidate;return {kind:'busy'};}
+ const evidence=completionEvidence(q,s,now);
+ if(!evidence||!s.idleStable)return {kind:'unknown'};
+ if(evidence==='recovered-idle')q.interrupted=true;
  const observedAt=Number.isFinite(q.readyAt)&&q.readyAt>=Math.max(q.sentAt,q.lastBusyAt??0)&&q.readyAt<=now&&now-q.readyAt<=120000&&typeof s.assistantKey==='string'&&q.readyAssistantKey===s.assistantKey?q.readyAt:now;
  const ms=Math.max(0,observedAt-q.sentAt),uncertainty=Math.max(0,observedAt-(q.lastBusyAt??q.sentAt));
  if(!q.interrupted){const t=timingState(j);t.responseSamples.push({at:now,ms,uncertainty});if(t.responseSamples.length>RESPONSE_SAMPLE_LIMIT)t.responseSamples.shift();t.samples=t.responseSamples.length;recordTiming(j,'response-complete',now,ms);const e=t.log.at(-1);e.responseDurationMs=ms;e.responseUncertaintyMs=uncertainty;}
