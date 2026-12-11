@@ -37,6 +37,7 @@ jobs:
             pnmap-pn-image-audit/survey_cutout_batch.py
             pnmap-pn-image-audit/survey-cutout-queue.json
             pnmap-pn-image-audit/test_survey_cutout_batch.py
+            pnmap-pn-image-audit/run-survey-smoke-test.json
           sparse-checkout-cone-mode: false
           persist-credentials: false
       - uses: actions/setup-python@v5
@@ -55,9 +56,10 @@ jobs:
           NONCOMMERCIAL: ${{ inputs.noncommercial }}
         run: |
           set -euo pipefail
-          # Explicit test-marker changes run a bounded 3-request smoke test only.
+          # Marker-triggered run: bounded, validated values; no arbitrary commands.
           if [[ "${{ github.event_name }}" == "push" ]]; then
-            LIMIT=3; OFFSET=0; PLAN_ONLY=false; NONCOMMERCIAL=false
+            read -r LIMIT OFFSET < <(python -c 'import json; d=json.load(open("pnmap-pn-image-audit/run-survey-smoke-test.json")); n=d["limit"]; o=d.get("offset",0); assert type(n) is int and 1<=n<=100 and type(o) is int and o>=0; print(n,o)')
+            PLAN_ONLY=false; NONCOMMERCIAL=false
           fi
           args=(--limit "$LIMIT" --offset "$OFFSET" --workers 2 --out "$RUNNER_TEMP/pnmap-review")
           if [[ "$PLAN_ONLY" == "true" ]]; then args+=(--plan); fi
