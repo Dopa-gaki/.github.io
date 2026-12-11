@@ -127,11 +127,13 @@ def main():
     ap.add_argument("--out",type=Path,default=ROOT/"local-survey-review")
     ap.add_argument("--limit",type=int,default=10,help="Maximum number of source requests")
     ap.add_argument("--workers",type=int,choices=[1,2,3],default=2)
+    ap.add_argument("--offset",type=int,default=0,help="Start index in deterministic source-request queue; keep source flags unchanged across shards")
     ap.add_argument("--plan",action="store_true",help="No network requests")
     ap.add_argument("--noncommercial",action="store_true",help="Enable NSNS only if noncommercial and share-alike conditions can be met")
     ap.add_argument("--retry-failed",action="store_true")
     args=ap.parse_args()
     if not 1<=args.limit<=100:ap.error("limit must be between 1 and 100")
+    if args.offset<0:ap.error("offset must be nonnegative")
     args.out.mkdir(parents=True,exist_ok=True)
     path=args.out/"results.json"
     previous=json.loads(path.read_text()) if path.exists() else []
@@ -141,9 +143,9 @@ def main():
     for t in q:
         for source in candidates(t,args.noncommercial):
             key=(t["id"],source)
-            if key in done or key in seen:continue
+            if key in seen:continue
             seen.add(key);jobs.append((t,source))
-    jobs=jobs[:args.limit]
+    jobs=[(t,source) for t,source in jobs[args.offset:args.offset+args.limit] if (t["id"],source) not in done]
     start=time.monotonic()
     if args.plan:
         records=[process(t,s,args.out,True) for t,s in jobs]
