@@ -71,7 +71,7 @@ def write_review_sheets(records, out):
     pending = [r for r in records if r["state"] == "review_pending"]
     cols, per_page, tile, label = 4, 16, 240, 36
     files = []
-    for mode in ("full", "center", "zoom"):
+    for mode in ("full", "adaptive"):
         for start in range(0, len(pending), per_page):
             batch = pending[start:start + per_page]
             height = math.ceil(len(batch) / cols) * (tile + label) + 32
@@ -84,12 +84,14 @@ def write_review_sheets(records, out):
                     raise ValueError(f"review sheet hash mismatch: HASH {target['id']}")
                 with Image.open(io.BytesIO(data)) as raw:
                     im = raw.convert("RGB")
-                if mode == "center":
-                    # Fixed native-pixel central crop, for review only.
-                    im = im.crop((136, 136, 376, 376))
-                elif mode == "zoom":
-                    # Review only: 96 native pixels shown at 2.5x, no new detail inferred.
-                    im = im.crop((208, 208, 304, 304)).resize((tile, tile), Image.Resampling.NEAREST)
+                if mode == "adaptive":
+                    # Match review scale to catalog diameter; never change original JPEG.
+                    major = float(target.get("major") or 100)
+                    pixscale = max(.262, 2.6 * major / SIZE)
+                    crop = min(SIZE, max(64, 2 * round(0.9 * major / pixscale)))
+                    lo = (SIZE - crop) // 2
+                    im = im.crop((lo, lo, lo + crop, lo + crop))
+                    im = im.resize((tile, tile), Image.Resampling.NEAREST if crop < tile else Image.Resampling.LANCZOS)
                 else:
                     im = im.resize((tile, tile), Image.Resampling.LANCZOS)
                 x, y = (j % cols) * tile, (j // cols) * (tile + label)
@@ -156,10 +158,10 @@ def self_test():
         rec = dict(target=dict(id=1, major=20, name="Synthetic"),
                    state="review_pending", image="sample.jpg", quality=inspect(data))
         sheets = write_review_sheets([rec] * 17, out)
-        assert len(sheets) == 6
-        with Image.open(out / "review-center-002.jpg") as preview:
+        assert len(sheets) == 4
+        with Image.open(out / "review-full-002.jpg") as preview:
             assert preview.size == (960, 308)
-        with Image.open(out / "review-zoom-002.jpg") as preview:
+        with Image.open(out / "review-adaptive-002.jpg") as preview:
             assert preview.size == (960, 308)
         assert write_review_sheets([], out) == []
         bad = dict(rec, quality={"sha256": "invalid"})
