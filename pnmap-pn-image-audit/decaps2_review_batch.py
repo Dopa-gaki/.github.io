@@ -249,7 +249,9 @@ def main():
         '<style>body{background:#151515;color:white;font:16px system-ui}article{display:inline-block;vertical-align:top;margin:12px;max-width:512px}a{color:#9ce}</style>'
         '<h1>Review pending — NOT approved</h1>'+''.join(cards),encoding="utf-8")
     sheets = write_review_sheets(records, args.out)
-    print(json.dumps(dict(requested=len(ids),processed=len(records),review_pending=sum(r["state"]=="review_pending" for r in records),stopped=stopped,review_sheets=sheets)))
+    summary = dict(requested=len(ids), processed=len(records), review_pending=sum(r["state"]=="review_pending" for r in records), stopped=stopped, review_sheets=sheets, elapsed_seconds=round(time.monotonic()-started, 1))
+    (args.out/"summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
+    print(json.dumps(summary), flush=True)
 
 if __name__ == "__main__":
     main()
