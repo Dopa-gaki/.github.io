@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fetch at most 48 DECaPS2 JPEGs for manual review; never publish."""
+"""Fetch at most 120 DECaPS2 JPEGs for manual review; never publish."""
 import argparse
 import hashlib
 import html
@@ -118,8 +118,8 @@ def main():
     if args.self_test:
         self_test()
         return
-    if args.out is None or not 1 <= args.limit <= 48:
-        ap.error("require --out and limit 1–48")
+    if args.out is None or not 1 <= args.limit <= 120:
+        ap.error("require --out and limit 1–120")
     plan = json.loads((ROOT/"decaps2-review-candidate-plan-20261211.json").read_text())
     targets = {t["id"]:t for t in plan["targets"]}
     if args.ids is not None:
