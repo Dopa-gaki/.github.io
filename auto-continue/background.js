@@ -20,12 +20,12 @@ const PRE_SEND_WAIT = Object.freeze({
 function schedulePreSendWait(j,st,now){
  if(!Object.hasOwn(PRE_SEND_WAIT,st))return false;
  j.readyRetries=(j.readyRetries||0)+1;
- const minutes=Math.max(3,effectiveInterval(j),Math.min(30,3*2**Math.min(j.readyRetries-1,4)));
- j.enabled=true;j.waitTab=false;j.next=now+minutes*60000;
+ const delay=preSendRetryMs(j);
+ j.enabled=true;j.waitTab=false;j.next=now+delay;
  // No click occurred. Extend only the pre-submission preparation window;
  // never extend a submitted transition or relax its identity checks.
  if(j.transition==='new'&&!j.handoffSubmitted)j.handoffDeadline=j.next+300000;
- j.status=PRE_SEND_WAIT[st]+'：'+minutes+'分後に再確認（未送信・'+j.readyRetries+'回目）';
+ j.status=PRE_SEND_WAIT[st]+'：'+(delay<60000?delay/1000+'秒':delay/60000+'分')+'後に再確認（未送信・'+j.readyRetries+'回目）';
  return true;
 }
 const invalidTabs=new Set();
@@ -199,7 +199,7 @@ async function pageAction(message,expected,handoffNonce,allowPreparedDraft=false
  }
  if(contextButton||statusText.some(t=>contextNotice.test(t)))return diagnostic('context','会話の長さ上限');
  if(statusText.some(t=>networkNotice.test(t)))return diagnostic('network-error',statusText.find(t=>networkNotice.test(t)));
- if([...document.querySelectorAll('button[data-testid="stop-button"], button[aria-label="Stop generating"], button[aria-label="生成を停止"]')].some(visible))return {status:'busy'};
+ if([...document.querySelectorAll('button[data-testid="stop-button"], button[data-testid="composer-stop-button"], button[aria-label="Stop generating"], button[aria-label="Stop response"], button[aria-label="生成を停止"], button[aria-label="回答の生成を停止"], button[aria-label="応答を停止"]')].some(visible))return {status:'busy'};
  return null;
  };
  // Inspect turn identifiers and explicit UI controls, never response text.
@@ -208,8 +208,11 @@ async function pageAction(message,expected,handoffNonce,allowPreparedDraft=false
   const a=assistants.at(-1);
   const key=e=>e?.getAttribute('data-message-id')||e?.closest('[data-message-id]')?.getAttribute('data-message-id')||e?.closest('[data-testid^="conversation-turn-"]')?.getAttribute('data-testid')||null;
   const turn=a?.closest('[data-testid^="conversation-turn-"],[data-turn="assistant"],article')||a;
-  const finalAction=!!turn&&[...turn.querySelectorAll('button[data-testid="copy-turn-action-button"],button[data-testid="good-response-turn-action-button"],button[data-testid="bad-response-turn-action-button"],button[data-testid="regenerate-turn-action-button"],button[aria-label="Copy response"],button[aria-label="回答をコピー"]')].some(visible);
-  return {assistants:assistants.length,assistantKey:key(a),finalAction,busy:pageStatus()?.status==='busy'};
+  const finalAction=!!turn&&[...turn.querySelectorAll('button[data-testid="copy-turn-action-button"],button[data-testid="good-response-turn-action-button"],button[data-testid="bad-response-turn-action-button"],button[data-testid="regenerate-turn-action-button"],button[aria-label="Copy response"],button[aria-label="回答をコピー"],button[aria-label="Good response"],button[aria-label="Bad response"],button[aria-label="Regenerate response"],button[aria-label="Read aloud"]')].some(visible);
+  const editors=[...document.querySelectorAll('#prompt-textarea,[data-testid="prompt-textarea"]')].filter(e=>visible(e)&&(e.isContentEditable||e.tagName==='TEXTAREA')&&!e.disabled&&!e.readOnly&&e.getAttribute('aria-disabled')!=='true');
+  const idleControls=[...document.querySelectorAll('button[data-testid="send-button"],button[data-testid="composer-submit-button"],button[data-testid="voice-mode-button"],button[aria-label="Send message"],button[aria-label="メッセージを送信"],button[aria-label="Start voice mode"],button[aria-label="音声モードを開始"]')].filter(e=>visible(e)&&!e.disabled&&e.getAttribute('aria-disabled')!=='true'&&!e.closest('[data-message-author-role],[role="dialog"],[inert]'));
+  const idleComposer=editors.length===1&&idleControls.length>0;
+  return {assistants:assistants.length,assistantKey:key(a),finalAction,idleComposer,busy:pageStatus()?.status==='busy'};
  };
  // An observer wakes the scheduler; it cannot send. Every wake still requires an independent
  // stable completion probe and all existing pre-send checks.
@@ -218,7 +221,7 @@ async function pageAction(message,expected,handoffNonce,allowPreparedDraft=false
   const watchKey=expected+'|'+sentAt;
   if(globalThis.__acWatchKey===watchKey||globalThis.__acWatchSentAt>sentAt)return;
   globalThis.__acWatchStop?.();globalThis.__acWatchKey=watchKey;globalThis.__acWatchSentAt=sentAt;
-  let stopped=false,timer=null,candidate=null,observer=null;
+  let stopped=false,timer=null,candidate=null,observer=null,seenBusy=before.observedBusy===true;
   const valid=()=>location.origin==='https://chatgpt.com'&&location.pathname.replace(/\/$/,'')===(new URL(expected)).pathname.replace(/\/$/,'');
   const stop=()=>{stopped=true;observer?.disconnect();if(timer!==null)clearTimeout(timer);if(globalThis.__acWatchKey===watchKey){delete globalThis.__acWatchKey;delete globalThis.__acWatchStop;}};
   globalThis.__acWatchStop=stop;
@@ -229,7 +232,8 @@ async function pageAction(message,expected,handoffNonce,allowPreparedDraft=false
    if(!valid()||Date.now()-sentAt>6*3600000){stop();return;}
    watching=true;let status,s;try{status=pageStatus();s=responseSnapshot();}finally{watching=false;}
    const newAssistant=(before.assistantKey&&s.assistantKey&&before.assistantKey!==s.assistantKey)||s.assistants>before.assistants;
-   if(status||s.busy||!newAssistant||!s.finalAction){candidate=null;return;}
+   if(s.busy||status?.status==='busy')seenBusy=true;
+   if(status||s.busy||s.assistants<1||!(newAssistant&&s.finalAction||seenBusy&&(s.finalAction||s.idleComposer))){candidate=null;return;}
    const key=JSON.stringify([s.assistantKey,s.assistants]);
    if(!candidate||candidate.key!==key){candidate={key,at:Date.now()};schedule(stableMs);return;}
    if(Date.now()-candidate.at<stableMs){schedule(stableMs-(Date.now()-candidate.at));return;}
@@ -881,7 +885,8 @@ async function tick(){if(running||pendingCommands>0)return;running=true;try{
   if(j.transition==='new'&&(!Number.isFinite(j.handoffStartedAt)||handoffElapsed(j)>=HANDOFF_PREP_MAX_MS)){j.enabled=false;j.waitTab=false;j.status='引き継ぎ準備の期限超過：別タブで自動復旧';await save(s.jobs,false);continue;}
   if(j.transition==='await-url'&&Date.now()<firstURLCheckAt(j)){j.next=Math.max(j.next||0,firstURLCheckAt(j));continue;}
   // Migrate normal waits only, not recovery or restriction waits.
-  if(!j.responseTimingV2){j.responseTimingV2=true;if(j.adaptive!==false&&!j.transition&&!queuedHandoff(j)&&/^(?:送信操作完了|回答中：延期|引き継ぎ先：回答完了後)/.test(j.status||''))j.next=Date.now();await save(s.jobs,false);}
+  if(!j.responseTimingV3){j.responseTimingV3=true;if(j.adaptive!==false&&!j.transition&&!queuedHandoff(j)&&(j.responsePending||Object.values(PRE_SEND_WAIT).some(v=>(j.status||'').startsWith(v))))j.next=Date.now();await save(s.jobs,false);}
+   if(!j.responseTimingV2){j.responseTimingV2=true;if(j.adaptive!==false&&!j.transition&&!queuedHandoff(j)&&/^(?:送信操作完了|回答中：延期|引き継ぎ先：回答完了後)/.test(j.status||''))j.next=Date.now();await save(s.jobs,false);}
   if(j.next>Date.now())continue;
   await schedulerStage(j,j.responsePending?'回答完了確認':j.transition?'引き継ぎ確認':'送信準備');
   if((queuedHandoff(j)||j.transition==='new')&&duplicateHandoff(s.jobs,j,j.id)){j.enabled=false;j.waitTab=false;j.status='別ジョブと同一の引き継ぎ指示：編集して確認してください';await save(s.jobs,false);continue;}
@@ -974,7 +979,7 @@ async function tick(){if(running||pendingCommands>0)return;running=true;try{
   if(!exclusiveHandoffTab(j,tab,s.jobs)){j.enabled=false;j.status='別タスクの専用タブと重複：送信せず復旧';await save(s.jobs,false);continue;}
   if(!j.transition&&j.responsePending){
    if(j.responsePending.url!==j.url){delete j.responsePending;j.next=Date.now()+RESPONSE_POLL_MS;j.status='対象URL変更：計測終了';await save(s.jobs,false);continue;}
-   let probe;try{probe=(await boundedScript({target:{tabId:tab.id},func:pageAction,args:['',j.url,null,false,true,0,false,false,null,'enter',true,true,Date.now()+READ_TIMEOUT_MS,j.responsePending.before,j.responsePending.sentAt]}))[0]?.result;}catch(e){probe={status:String(e.message||e).includes('script-timeout')?'監視タイムアウト':'監視取得不可'};}
+   let probe;try{probe=(await boundedScript({target:{tabId:tab.id},func:pageAction,args:['',j.url,null,false,true,0,false,false,null,'enter',true,true,Date.now()+READ_TIMEOUT_MS,{...j.responsePending.before,observedBusy:Number.isFinite(j.responsePending.lastBusyAt)},j.responsePending.sentAt]}))[0]?.result;}catch(e){probe={status:String(e.message||e).includes('script-timeout')?'監視タイムアウト':'監視取得不可'};}
    if(probe?.status==='limit'||probe?.status==='temporary-restriction'){j.responsePending.interrupted=true;await restrictionHold(j,s.jobs,'回答監視中にサービス側の制限を検出');return;}
    if(probe?.status==='context'&&j.handoff?.trim()){enqueueHandoff(j);await save(s.jobs,false);continue;}
    const snapshot=stabilizeResponse(j,probe?.response);const obs=responseObservation(j,snapshot);
