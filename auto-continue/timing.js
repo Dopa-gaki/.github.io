@@ -1,5 +1,5 @@
 function handoffOwner(jobs){
- const active=jobs.filter(j=>!j.cancelledHandoff&&(j.enabled||/^(?:専用タブ作成中|送信処理中|自動復旧処理中|引き継ぎ再送信中)/.test(j.status||'')));
+ const active=jobs.filter(j=>!j.sendUncertainHold&&!j.cancelledHandoff&&(j.enabled||/^(?:専用タブ作成中|送信処理中|自動復旧処理中|引き継ぎ再送信中)/.test(j.status||'')));
  const order=(a,b)=>(a.handoffLockAt||a.handoffStartedAt||0)-(b.handoffLockAt||b.handoffStartedAt||0)||String(a.id).localeCompare(String(b.id));
  const locked=active.filter(j=>Number.isFinite(j.handoffLockAt)&&(j.transition||Number.isFinite(j.handoffQueuedAt))&&!chatURL(j.handoffURLAcquired)&&!j.handoffIsolatedRecovery).sort(order);
  if(locked.length)return locked[0];
@@ -61,6 +61,9 @@ function responseWaitReason(j,s,status){
  if(!s.idleStable)return '完了状態の安定確認';
  return '新規回答の識別未確認';
 }
+function quarantineSend(j,reason){
+ j.sendUncertainHold=true;j.enabled=false;j.waitTab=false;delete j.writeInFlight;j.status=reason;
+}
 function noteNextSubmission(j,sentAt){
  if(!Number.isFinite(sentAt)||!j.lastResponseCompletion)return;
  const c=j.lastResponseCompletion;if(c.url===j.url&&sentAt>=c.confirmedAt){
@@ -94,14 +97,15 @@ function responseStats(j){
  return {count:a.length,median:a.length?(a[Math.floor((a.length-1)/2)]+a[Math.floor(a.length/2)])/2:null,p90:q(.9),p95:q(.95)};
 }
 function newUserTurn(q,s){const a=q.before;return !!s&&((a.userKey&&s.userKey&&a.userKey!==s.userKey)||s.users>a.users)&&s.users<=a.users+1;}
-function beginResponse(j,r,now=Date.now()){
- if(j.adaptive===false||!Number.isFinite(r?.sentAt)||!r?.beforeResponse)return false;
+function beginResponse(j,r,now=Date.now(),force=false){
+ if(j.adaptive===false&&!force||!Number.isFinite(r?.sentAt)||!r?.beforeResponse)return false;
  const q=j.responsePending={sentAt:r.sentAt,url:j.url,before:r.beforeResponse,userKey:null,lastProbeAt:r.sentAt,lastBusyAt:null,interrupted:false};
  const s=r.afterResponse;if(s&&newUserTurn(q,s)){q.userKey=s.userKey||null;if(s.busy)q.lastBusyAt=now;}
  j.next=now+RESPONSE_POLL_MS;return true;
 }
 function responseObservation(j,s,now=Date.now()){
- const q=j.responsePending;if(!q||q.url!==j.url||!s)return {kind:'unknown'};
+ const q=j.responsePending;if(!q||q.url!==j.url)return {kind:'unknown'};
+ if(!s){q.interrupted=true;delete q.idleCandidate;return {kind:'unknown'};}
  if(now-q.lastProbeAt>RESPONSE_POLL_MS*3)q.interrupted=true;
  q.lastProbeAt=now;
  if(!newUserTurn(q,s)||q.userKey&&s.userKey!==q.userKey)return {kind:'unknown'};
