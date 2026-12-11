@@ -43,9 +43,9 @@ const RESPONSE_STABLE_MS=2000;
 const READ_TIMEOUT_MS=6000;
 function stabilizeResponse(j,s,now=Date.now()){
  const q=j.responsePending;if(!q)return s;
- if(!s||s.busy||!newUserTurn(q,s)||q.userKey&&s.userKey!==q.userKey||!s.finalAction||!s.assistantAfterUser){delete q.idleCandidate;return s;}
- const key=JSON.stringify([s.userKey,s.assistantKey,s.users,s.assistants]);
- const signaled=Number.isFinite(q.readyAt)&&q.readyAt>=Math.max(q.sentAt,q.lastBusyAt??0)&&q.readyAt<=now&&now-q.readyAt<=120000&&q.readyUserKey===s.userKey&&q.readyAssistantKey===s.assistantKey;
+ if(!s||s.busy||!newAssistantTurn(q,s)||!s.finalAction){delete q.idleCandidate;return s;}
+ const key=JSON.stringify([s.assistantKey,s.assistants]);
+ const signaled=Number.isFinite(q.readyAt)&&q.readyAt>=Math.max(q.sentAt,q.lastBusyAt??0)&&q.readyAt<=now&&now-q.readyAt<=120000&&typeof s.assistantKey==='string'&&q.readyAssistantKey===s.assistantKey;
  if(q.idleCandidate?.key!==key)q.idleCandidate={key,at:now};
  return {...s,idleStable:signaled||now-q.idleCandidate.at>=RESPONSE_STABLE_MS};
 }
@@ -54,9 +54,7 @@ function responseWaitReason(j,s,status){
  const q=j.responsePending;
  if(!s)return status||'画面取得不可';
  if(s.busy)return '回答生成中';
- if(!newUserTurn(q,s))return '送信したユーザーターン未確認';
- if(q.userKey&&s.userKey!==q.userKey)return '別のユーザーターンを検出';
- if(!s.assistantAfterUser)return '対応する回答未確認';
+ if(!newAssistantTurn(q,s))return '新しい回答の表示待ち';
  if(!s.finalAction)return '回答終了ボタン未確認';
  if(!s.idleStable)return '完了状態の安定確認';
  return '新規回答の識別未確認';
@@ -96,11 +94,12 @@ function responseStats(j){
  const q=p=>a.length?a[Math.ceil(a.length*p)-1]:null;
  return {count:a.length,median:a.length?(a[Math.floor((a.length-1)/2)]+a[Math.floor(a.length/2)])/2:null,p90:q(.9),p95:q(.95)};
 }
-function newUserTurn(q,s){const a=q.before;return !!s&&((a.userKey&&s.userKey&&a.userKey!==s.userKey)||s.users>a.users)&&s.users<=a.users+1;}
+// Only assistant-side structural evidence is required. Old saved user-turn identifiers are ignored.
+function newAssistantTurn(q,s){const a=q.before;return !!s&&!!a&&!!((a.assistantKey&&s.assistantKey&&a.assistantKey!==s.assistantKey)||s.assistants>a.assistants);}
 function beginResponse(j,r,now=Date.now(),force=false){
  if(j.adaptive===false&&!force||!Number.isFinite(r?.sentAt)||!r?.beforeResponse)return false;
- const q=j.responsePending={sentAt:r.sentAt,url:j.url,before:r.beforeResponse,userKey:null,lastProbeAt:r.sentAt,lastBusyAt:null,interrupted:false};
- const s=r.afterResponse;if(s&&newUserTurn(q,s)){q.userKey=s.userKey||null;if(s.busy)q.lastBusyAt=now;}
+ const q=j.responsePending={sentAt:r.sentAt,url:j.url,before:{assistantKey:r.beforeResponse.assistantKey??null,assistants:r.beforeResponse.assistants},lastProbeAt:r.sentAt,lastBusyAt:null,interrupted:false};
+ const s=r.afterResponse;if(s?.busy)q.lastBusyAt=now;
  j.next=now+RESPONSE_POLL_MS;return true;
 }
 function responseObservation(j,s,now=Date.now()){
@@ -108,12 +107,9 @@ function responseObservation(j,s,now=Date.now()){
  if(!s){q.interrupted=true;delete q.idleCandidate;return {kind:'unknown'};}
  if(now-q.lastProbeAt>RESPONSE_POLL_MS*3)q.interrupted=true;
  q.lastProbeAt=now;
- if(!newUserTurn(q,s)||q.userKey&&s.userKey!==q.userKey)return {kind:'unknown'};
- if(s.userKey)q.userKey=s.userKey;
- if(s.busy){q.lastBusyAt=now;delete q.readyAt;delete q.readyUserKey;delete q.readyAssistantKey;return {kind:'busy'};}
- const newAssistant=(q.before.assistantKey&&s.assistantKey&&q.before.assistantKey!==s.assistantKey)||s.assistants>q.before.assistants;
- if(!newAssistant||!s.assistantAfterUser||!s.finalAction||!s.idleStable)return {kind:'unknown'};
- const observedAt=Number.isFinite(q.readyAt)&&q.readyAt>=Math.max(q.sentAt,q.lastBusyAt??0)&&q.readyAt<=now&&now-q.readyAt<=120000&&q.readyUserKey===s.userKey&&q.readyAssistantKey===s.assistantKey?q.readyAt:now;
+ if(s.busy){q.lastBusyAt=now;delete q.readyAt;delete q.readyAssistantKey;delete q.idleCandidate;return {kind:'busy'};}
+ if(!newAssistantTurn(q,s)||!s.finalAction||!s.idleStable)return {kind:'unknown'};
+ const observedAt=Number.isFinite(q.readyAt)&&q.readyAt>=Math.max(q.sentAt,q.lastBusyAt??0)&&q.readyAt<=now&&now-q.readyAt<=120000&&typeof s.assistantKey==='string'&&q.readyAssistantKey===s.assistantKey?q.readyAt:now;
  const ms=Math.max(0,observedAt-q.sentAt),uncertainty=Math.max(0,observedAt-(q.lastBusyAt??q.sentAt));
  if(!q.interrupted){const t=timingState(j);t.responseSamples.push({at:now,ms,uncertainty});if(t.responseSamples.length>RESPONSE_SAMPLE_LIMIT)t.responseSamples.shift();t.samples=t.responseSamples.length;recordTiming(j,'response-complete',now,ms);const e=t.log.at(-1);e.responseDurationMs=ms;e.responseUncertaintyMs=uncertainty;}
  else recordTiming(j,'response-unmeasured',now);
