@@ -144,6 +144,7 @@ chrome.action.onClicked.addListener(async tab=>{
 let running=false;
 let pendingTick=false;
 let pendingCommands=0;
+ const responseWakeHints=new Set();
  let dueTimer=null;
  async function armDueTimer(){
   if(dueTimer!==null){clearTimeout(dueTimer);dueTimer=null;}
@@ -152,7 +153,7 @@ let pendingCommands=0;
   const active=s.jobs.filter(j=>j.enabled&&!j.cancelledHandoff&&!j.sendUncertainHold);
   if(!active.length)return;
   const due=Math.min(...active.map(j=>j.handoffHoldOwner&&(!owner||owner.id===j.id)?now:Number.isFinite(j.next)?j.next:now));
-  dueTimer=setTimeout(()=>{dueTimer=null;requestTick();},Math.max(1000,Math.min(RESPONSE_POLL_MS,due-now)));
+  dueTimer=setTimeout(()=>{dueTimer=null;requestTick();},Math.max(100,Math.min(RESPONSE_POLL_MS,due-now)));
  }
 let queue=Promise.resolve();
 const serialized=fn=>{const task=queue.then(fn);queue=task.catch(console.error);return task;};
@@ -221,7 +222,8 @@ async function pageAction(message,expected,handoffNonce,allowPreparedDraft=false
   const valid=()=>location.origin==='https://chatgpt.com'&&location.pathname.replace(/\/$/,'')===(new URL(expected)).pathname.replace(/\/$/,'');
   const stop=()=>{stopped=true;observer?.disconnect();if(timer!==null)clearTimeout(timer);if(globalThis.__acWatchKey===watchKey){delete globalThis.__acWatchKey;delete globalThis.__acWatchStop;}};
   globalThis.__acWatchStop=stop;
-  const schedule=(ms=500)=>{if(!stopped&&timer===null)timer=setTimeout(check,ms);};
+  const stableMs=400;
+  const schedule=(ms=0)=>{if(!stopped&&timer===null)timer=setTimeout(check,ms);};
   function check(){
    timer=null;if(stopped)return;
    if(!valid()||Date.now()-sentAt>6*3600000){stop();return;}
@@ -229,11 +231,11 @@ async function pageAction(message,expected,handoffNonce,allowPreparedDraft=false
    const newAssistant=(before.assistantKey&&s.assistantKey&&before.assistantKey!==s.assistantKey)||s.assistants>before.assistants;
    if(status||s.busy||!newAssistant||!s.finalAction){candidate=null;return;}
    const key=JSON.stringify([s.assistantKey,s.assistants]);
-   if(!candidate||candidate.key!==key){candidate={key,at:Date.now()};schedule(2000);return;}
-   if(Date.now()-candidate.at<2000){schedule(2000-(Date.now()-candidate.at));return;}
+   if(!candidate||candidate.key!==key){candidate={key,at:Date.now()};schedule(stableMs);return;}
+   if(Date.now()-candidate.at<stableMs){schedule(stableMs-(Date.now()-candidate.at));return;}
    stop();try{chrome.runtime.sendMessage({type:'response-ready',url:expected,sentAt,readyAt:Date.now(),assistantKey:s.assistantKey}).catch(()=>{});}catch{}
   }
-  try{observer=new MutationObserver(()=>schedule());observer.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['data-testid','aria-label','aria-hidden','disabled','data-message-id','data-message-author-role']});schedule(0);}catch{stop();}
+  try{observer=new MutationObserver(()=>schedule());observer.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['data-testid','aria-label','aria-hidden','disabled','data-message-id','data-message-author-role','aria-busy','data-state']});schedule(0);}catch{stop();}
  };
  if(responseCheck){
   const status=pageStatus();if(status&&status.status!=='busy')return status;
@@ -431,13 +433,13 @@ function markedHandoffMatches(text,nonce,message){
  }
  if(!await prepareAgain())return preClick('editor-input-unacknowledged','existing-draft','overwrite-editor-mismatch');
  let settled=false,stable=0;
- // Require six consecutive checks (1.5 seconds) after replacement. If a
+ // Retain the full settle window for handoffs or replaced editors; ordinary stable editors use a shorter check. If a
  // different job's draft reappears, replace it again and reset the settle count.
  for(let i=0;i<=40;i++){
   const st=pageStatus();if(st)return {...st,beforeSend:true};
-  if(editAcknowledged&&refreshEditor()&&writable()){if(++stable>=7){settled=true;break;}}
+  if(editAcknowledged&&refreshEditor()&&writable()){if(++stable>=(marked||rebound?7:3)){settled=true;break;}}
   else{stable=0;if(!await prepareAgain())return preClick('insert-uncertain','settle','text-mismatch');}
-  if(i<40)await new Promise(r=>setTimeout(r,250));
+  if(i<40)await new Promise(r=>setTimeout(r,marked||rebound?250:125));
  }
  if(!settled)return preClick(empty()?'insert-empty':'insert-uncertain','settle','text-mismatch');
  // Handoff: use the unique editor's Enter handler instead of finding a button.
@@ -515,6 +517,7 @@ function markedHandoffMatches(text,nonce,message){
   watchCompletion(beforeResponse,sentAt);return {status:'regular-enter-unconfirmed',inputDiagnostic:diagnosticBeforeEnter,sentAt,beforeResponse,afterResponse:correctPage()?responseSnapshot():null};
  }
  let send=null,reason='send-missing',buttonStable=0;
+  const requiredButtonChecks=()=>marked||rebound?5:2;
  for(let i=0;i<=32;i++){
   const st=pageStatus();if(st)return st.status==='busy'?preClick('busy','button-wait','busy-before-click'):{...st,beforeSend:true};
   if(!editAcknowledged||!refreshEditor()||!writable()){
@@ -524,11 +527,11 @@ function markedHandoffMatches(text,nonce,message){
   }
   const found=findSend();
   if(found.count>1)return {status:'send-ambiguous',beforeSend:true};
-  if(found.send){buttonStable=send===found.send?buttonStable+1:1;send=found.send;if(buttonStable>=5)break;}else{buttonStable=0;send=null;}
+  if(found.send){buttonStable=send===found.send?buttonStable+1:1;send=found.send;if(buttonStable>=requiredButtonChecks())break;}else{buttonStable=0;send=null;}
   reason=found.count?'send-disabled':'send-missing';
   if(i<32)await new Promise(r=>setTimeout(r,250));
  }
- if(!send||buttonStable<5){if(!marked&&reason==='send-missing'&&findSend().total===0)return await regularEnterFallback();return preClick(reason,'button-wait',reason);}
+ if(!send||buttonStable<requiredButtonChecks()){if(!marked&&reason==='send-missing'&&findSend().total===0)return await regularEnterFallback();return preClick(reason,'button-wait',reason);}
  if(location.origin!=='https://chatgpt.com'||location.pathname.replace(/\/$/,'')!==(new URL(expected)).pathname.replace(/\/$/,''))return {status:'wrong-page',beforeSend:true};
  const finalStatus=pageStatus();if(finalStatus)return {...finalStatus,beforeSend:true};
  if(!refreshEditor()||!writable()||findSend().send!==send||!send.isConnected||send.disabled||send.getAttribute('aria-disabled')==='true')return preClick('insert-uncertain','before-click','editor-or-button-changed');
@@ -867,7 +870,7 @@ function acquiredHandoffURL(j,tab,jobs,lease,now=Date.now()){
 }
 async function tick(){if(running||pendingCommands>0)return;running=true;try{
  const s=await get();const now=Date.now();await schedulerStage(null,'実行確認');if(s.paused){if(s.pauseKind!=='restriction')return;if(!Number.isFinite(s.restrictionCheckAt)){await chrome.storage.local.set({restrictionCheckAt:now+RECOVERY_COOLDOWN});return;}if(now<s.restrictionCheckAt)return;resumeHeldJobs(s.jobs,now);await chrome.storage.local.set({jobs:s.jobs,paused:false,pauseKind:'',pauseReason:'',restrictionCheckAt:null});return;}
- const first=handoffOwner(s.jobs);if(first&&!Number.isFinite(first.handoffLockAt)){first.handoffLockAt=Date.now();await save(s.jobs,false);}const order=[...s.jobs].sort((a,b)=>Number(b.id===first?.id)-Number(a.id===first?.id)||Number(handoffDue(b))-Number(handoffDue(a)));
+ const first=handoffOwner(s.jobs);if(first&&!Number.isFinite(first.handoffLockAt)){first.handoffLockAt=Date.now();await save(s.jobs,false);}const order=[...s.jobs].sort((a,b)=>Number(b.id===first?.id)-Number(a.id===first?.id)||Number(handoffDue(b))-Number(handoffDue(a))||Number(responseWakeHints.has(b.tabId)||!!b.responsePending?.readyAt)-Number(responseWakeHints.has(a.tabId)||!!a.responsePending?.readyAt)||((a.next||0)-(b.next||0)));
  for(const j of order){if(pendingCommands>0)return;if((await get()).paused)return;if(pendingCommands>0)return;if(!j.enabled||j.cancelledHandoff||j.sendUncertainHold)continue;
   try{
   const owner=handoffOwner(s.jobs);
@@ -1061,7 +1064,7 @@ async function tick(){if(running||pendingCommands>0)return;running=true;try{
  await save(s.jobs,false);
  const ownerAfter=handoffOwner(s.jobs);
  const ready=s.jobs.some(j=>j.enabled&&!j.cancelledHandoff&&(!ownerAfter||ownerAfter.id===j.id||j.responsePending||j.transition==='await-url')&&(j.next<=Date.now()||j.handoffHoldOwner&&!ownerAfter));
- if(!ready&&pendingCommands===0&&!ownerAfter&&!s.jobs.some(j=>j.enabled&&j.responsePending&&j.next-Date.now()<15000))try{await schedulerStage(null,'旧チャット整理');await archiveOldChat(s.jobs);}catch(e){console.warn('Archive cleanup:',e);}
+ if(!ready&&!responseWakeHints.size&&pendingCommands===0&&!ownerAfter&&!s.jobs.some(j=>j.enabled&&j.responsePending&&j.next-Date.now()<15000))try{await schedulerStage(null,'旧チャット整理');await archiveOldChat(s.jobs);}catch(e){console.warn('Archive cleanup:',e);}
  }finally{running=false;await schedulerStage(null,'待機');}}
 function requestTick(){
  if(pendingTick)return;
@@ -1098,6 +1101,7 @@ chrome.runtime.onMessage.addListener((m,sender,respond)=>{
  if(sender.id!==chrome.runtime.id||!m)return;
  if(m.type==='response-ready'){
   if(sender.frameId!==0||!Number.isInteger(sender.tab?.id)||!Number.isFinite(m.sentAt)||!Number.isFinite(m.readyAt)||m.readyAt<m.sentAt||m.readyAt>Date.now()||Date.now()-m.readyAt>120000)return;
+  responseWakeHints.add(sender.tab.id);
   serialized(async()=>{
    const s=await get();if(s.paused)return;
    const j=s.jobs.find(x=>x.enabled&&!x.transition&&x.tabId===sender.tab.id&&x.url===chatURL(sender.tab.url)&&x.url===chatURL(m.url)&&x.responsePending?.sentAt===m.sentAt);
@@ -1105,7 +1109,7 @@ chrome.runtime.onMessage.addListener((m,sender,respond)=>{
    const q=j.responsePending;
    if(typeof m.assistantKey==='string'){q.readyAt=m.readyAt;q.readyAssistantKey=m.assistantKey;}
    j.next=Date.now();await save(s.jobs,false);requestTick();
-  }).then(()=>respond({ok:true}),()=>respond({ok:false}));return true;
+  }).then(()=>respond({ok:true}),()=>respond({ok:false})).finally(()=>responseWakeHints.delete(sender.tab.id));return true;
  }
  if(m.type!=='job-command')return;
  // Pause can be written immediately, even while another job is in progress.
