@@ -203,12 +203,12 @@ async function pageAction(message,expected,handoffNonce,allowPreparedDraft=false
  };
  // Inspect turn identifiers and explicit UI controls, never response text.
  const responseSnapshot=()=>{
-  const users=[...document.querySelectorAll('[data-message-author-role="user"]')],assistants=[...document.querySelectorAll('[data-message-author-role="assistant"]')];
-  const u=users.at(-1),a=assistants.at(-1);
+  const assistants=[...document.querySelectorAll('[data-message-author-role="assistant"]')];
+  const a=assistants.at(-1);
   const key=e=>e?.getAttribute('data-message-id')||e?.closest('[data-message-id]')?.getAttribute('data-message-id')||e?.closest('[data-testid^="conversation-turn-"]')?.getAttribute('data-testid')||null;
   const turn=a?.closest('[data-testid^="conversation-turn-"],[data-turn="assistant"],article')||a;
   const finalAction=!!turn&&[...turn.querySelectorAll('button[data-testid="copy-turn-action-button"],button[data-testid="good-response-turn-action-button"],button[data-testid="bad-response-turn-action-button"],button[data-testid="regenerate-turn-action-button"],button[aria-label="Copy response"],button[aria-label="回答をコピー"]')].some(visible);
-  return {users:users.length,assistants:assistants.length,userKey:key(u),assistantKey:key(a),assistantAfterUser:!!u&&!!a&&!!(u.compareDocumentPosition(a)&Node.DOCUMENT_POSITION_FOLLOWING),finalAction,busy:pageStatus()?.status==='busy'};
+  return {assistants:assistants.length,assistantKey:key(a),finalAction,busy:pageStatus()?.status==='busy'};
  };
  // An observer wakes the scheduler; it cannot send. Every wake still requires an independent
  // stable completion probe and all existing pre-send checks.
@@ -226,13 +226,12 @@ async function pageAction(message,expected,handoffNonce,allowPreparedDraft=false
    timer=null;if(stopped)return;
    if(!valid()||Date.now()-sentAt>6*3600000){stop();return;}
    watching=true;let status,s;try{status=pageStatus();s=responseSnapshot();}finally{watching=false;}
-   const newUser=((before.userKey&&s.userKey&&before.userKey!==s.userKey)||s.users>before.users)&&s.users<=before.users+1;
    const newAssistant=(before.assistantKey&&s.assistantKey&&before.assistantKey!==s.assistantKey)||s.assistants>before.assistants;
-   if(status||s.busy||!newUser||!newAssistant||!s.assistantAfterUser||!s.finalAction){candidate=null;return;}
-   const key=JSON.stringify([s.userKey,s.assistantKey,s.users,s.assistants]);
+   if(status||s.busy||!newAssistant||!s.finalAction){candidate=null;return;}
+   const key=JSON.stringify([s.assistantKey,s.assistants]);
    if(!candidate||candidate.key!==key){candidate={key,at:Date.now()};schedule(2000);return;}
    if(Date.now()-candidate.at<2000){schedule(2000-(Date.now()-candidate.at));return;}
-   stop();try{chrome.runtime.sendMessage({type:'response-ready',url:expected,sentAt,readyAt:Date.now(),userKey:s.userKey,assistantKey:s.assistantKey}).catch(()=>{});}catch{}
+   stop();try{chrome.runtime.sendMessage({type:'response-ready',url:expected,sentAt,readyAt:Date.now(),assistantKey:s.assistantKey}).catch(()=>{});}catch{}
   }
   try{observer=new MutationObserver(()=>schedule());observer.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['data-testid','aria-label','aria-hidden','disabled','data-message-id','data-message-author-role']});schedule(0);}catch{stop();}
  };
@@ -1103,8 +1102,8 @@ chrome.runtime.onMessage.addListener((m,sender,respond)=>{
    const s=await get();if(s.paused)return;
    const j=s.jobs.find(x=>x.enabled&&!x.transition&&x.tabId===sender.tab.id&&x.url===chatURL(sender.tab.url)&&x.url===chatURL(m.url)&&x.responsePending?.sentAt===m.sentAt);
    if(!j||j.adaptive===false)return;
-   const q=j.responsePending;if(q.userKey&&m.userKey!==q.userKey)return;
-   if(typeof m.userKey==='string'&&typeof m.assistantKey==='string'){q.readyAt=m.readyAt;q.readyUserKey=m.userKey;q.readyAssistantKey=m.assistantKey;}
+   const q=j.responsePending;
+   if(typeof m.assistantKey==='string'){q.readyAt=m.readyAt;q.readyAssistantKey=m.assistantKey;}
    j.next=Date.now();await save(s.jobs,false);requestTick();
   }).then(()=>respond({ok:true}),()=>respond({ok:false}));return true;
  }
