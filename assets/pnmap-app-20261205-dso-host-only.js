@@ -5310,6 +5310,82 @@ function retryRankingPhoto(pnID){
 }
 const PN_FEATURED_SHAPES=[{"id":"060.8-03.6","name":"M27 / NGC 6853","shapeJa":"亜鈴状の二葉","shapeEn":"Dumbbell-shaped twin lobes","difficulty":"Easy","reasonJa":"明るく見かけも大きいため，比較的短い露光でも写しやすい．","reasonEn":"Its brightness and large apparent size make it relatively easy to photograph."},{"id":"063.1+13.9","name":"M57 / NGC 6720","shapeJa":"明瞭なリング","shapeEn":"Well-defined ring","difficulty":"Moderate","reasonJa":"比較的明るい一方で視直径が小さく，細部の撮影には長焦点が有利．","reasonEn":"It is fairly bright but small, so a longer focal length helps capture fine detail."},{"id":"130.9-10.5","name":"M76 / NGC 650–651","shapeJa":"小さな砂時計形の双極構造","shapeEn":"Compact hourglass-shaped bipolar lobes","difficulty":"Challenging","reasonJa":"明るい部分と淡い周辺の輝度差が大きく，十分な総露光時間が有効．","reasonEn":"The bright core and faint outskirts call for substantial total exposure."},{"id":"148.4+57.0","name":"M97 / NGC 3587","shapeJa":"フクロウの目に似た二つの暗部","shapeEn":"Two dark patches resembling owl eyes","difficulty":"Moderate","reasonJa":"表面輝度が低めで，背景との明暗差を確保するには十分な総露光時間が有効．","reasonEn":"Its relatively low surface brightness benefits from longer integration."},{"id":"307.2-03.4","name":"NGC 5189","shapeJa":"S字状の複雑な腕","shapeEn":"Twisted S-shaped arms","difficulty":"Challenging","reasonJa":"淡い部分の信号が弱く，長時間の積算と十分な解像度が有利．","reasonEn":"Faint regions benefit from long integration and adequate resolution."},{"id":"307.5-04.9","name":"MyCn 18","shapeJa":"精巧な砂時計形","shapeEn":"Intricate hourglass","difficulty":"Very challenging","reasonJa":"見かけが非常に小さく，長焦点と良好なシーイングが重要．","reasonEn":"Its tiny apparent size makes long focal length and good seeing important."},{"id":"319.6+15.7","name":"IC 4406","shapeJa":"長方形状の輪郭","shapeEn":"Rectangular, filament-rich shell","difficulty":"Challenging","reasonJa":"外側の表面輝度が低く，暗い空と長時間の積算が有利．","reasonEn":"Its faint outer regions benefit from dark skies and long integration."},{"id":"349.5+01.0","name":"NGC 6302","shapeJa":"蝶のような双極構造","shapeEn":"Butterfly-shaped bipolar nebula","difficulty":"Challenging","reasonJa":"中心部と周辺部の輝度差が大きく，露光時間を分けると階調を残しやすい．","reasonEn":"Large brightness differences favor combining short and long exposures."},{"id":"096.4+29.9","name":"NGC 6543","shapeJa":"多重殻と外側のハロー","shapeEn":"Nested shells and halo","difficulty":"Challenging","reasonJa":"中心部が明るく外側が淡いため，異なる露光時間の併用が有効．","reasonEn":"The bright center and faint outskirts benefit from mixed exposure lengths."},{"id":"037.7-34.5","name":"NGC 7009","shapeJa":"土星状の両端突起","shapeEn":"Saturn-like side lobes (ansae)","difficulty":"Challenging","reasonJa":"見かけが小さく，細部には長焦点と安定した追尾が有利．","reasonEn":"Its small apparent size favors long focal length and steady tracking."},{"id":"189.1+19.8","name":"NGC 2371–72","shapeJa":"対向する二つのローブ","shapeEn":"Opposing lobes","difficulty":"Moderate","reasonJa":"淡い周辺部まで写すには，十分な総露光時間が有効．","reasonEn":"Capturing the faint outskirts benefits from long total exposure."},{"id":"036.1-57.1","name":"NGC 7293","shapeJa":"大きな螺旋状の環","shapeEn":"Large helix-like ring","difficulty":"Moderate","reasonJa":"見かけは大きいものの表面輝度が低く，暗い空と十分な積算が重要．","reasonEn":"Its large but faint appearance favors dark skies and long integration."},{"id":"118.8-74.7","name":"NGC 246","shapeJa":"頭蓋骨に似た不規則殻","shapeEn":"Skull-like irregular shell","difficulty":"Moderate","reasonJa":"表面輝度が低く，光害の少ない条件と長時間の積算が有利．","reasonEn":"Low surface brightness favors darker skies and long integration."},{"id":"234.8+02.4","name":"NGC 2440","shapeJa":"多方向に伸びる複雑なローブ","shapeEn":"Complex multipolar structure","difficulty":"Challenging","reasonJa":"明るい中心部と淡い周辺部の明暗差が大きく，階調の調整が難しい．","reasonEn":"Its high contrast between center and outskirts makes tonal balance challenging."},{"id":"215.6+03.6","name":"NGC 2346","shapeJa":"蝶型のくびれたローブ","shapeEn":"Pinched-waist bipolar lobes","difficulty":"Moderate","reasonJa":"淡い部分まで撮影するには，十分な総露光時間が有効．","reasonEn":"Reaching the faint regions benefits from long total exposure."},{"id":"128.0-04.0","name":"Sh 2-188","shapeJa":"片側に偏った弧状","shapeEn":"Asymmetric crescent","difficulty":"Very challenging","reasonJa":"表面輝度が非常に低く，暗い空と長時間の積算が重要．","reasonEn":"Extremely low surface brightness makes dark skies and deep integrations important."},{"id":"029.2-05.9","name":"NGC 6751","shapeJa":"瞳のような同心構造","shapeEn":"Eye-like shells","difficulty":"Challenging","reasonJa":"視直径が小さく，長焦点と安定したシーイングが有利．","reasonEn":"Its small apparent size favors long focal length and stable seeing."},{"id":"047.0+42.4","name":"Abell 39","shapeJa":"ほぼ完全な円環","shapeEn":"Nearly circular shell","difficulty":"Very challenging","reasonJa":"表面輝度が非常に低く，長時間積算しても背景からの分離が難しい．","reasonEn":"Its very low surface brightness is difficult to separate from the background."},{"id":"083.5+12.7","name":"NGC 6826","shapeJa":"明るい核と淡い外殻","shapeEn":"Bright core with faint halo","difficulty":"Moderate","reasonJa":"明るい中心部と淡い周辺部では，異なる露光時間の併用が有効．","reasonEn":"Short and long exposures help handle the bright core and faint surroundings."},{"id":"261.9+08.5","name":"NGC 2818","shapeJa":"ねじれた双極構造","shapeEn":"Twisted bipolar structure","difficulty":"Challenging","reasonJa":"淡い部分の記録には，長時間の積算と十分な解像度が有利．","reasonEn":"Faint regions benefit from long integration and adequate resolution."},{"id":"144.5+06.5","name":"NGC 1501","shapeJa":"不規則な網目状の殻","shapeEn":"Irregular filamentary shell","difficulty":"Challenging","reasonJa":"明るい中心部と淡い周辺部の輝度差が大きく，階調の調整が難しい．","reasonEn":"Large brightness differences between the center and outskirts make tonal balance challenging."},{"id":"197.8+17.4","name":"NGC 2392","shapeJa":"内外二重の円環","shapeEn":"Double shell","difficulty":"Moderate","reasonJa":"中心部が明るく外側が淡いため，露光時間を分けると階調を残しやすい．","reasonEn":"Combining short and long exposures helps retain both bright and faint regions."},{"id":"205.1+14.2","name":"Abell 21 / Sh 2-274","shapeJa":"三日月状の不規則なフィラメント","shapeEn":"Crescent-shaped filamentary shell","difficulty":"Challenging","reasonJa":"見かけは大きいものの表面輝度が低く，Hα・[O III]の狭帯域撮影と長時間の積算が有効．","reasonEn":"Its large but faint filamentary shell benefits from H-alpha and [O III] narrowband imaging and long integration."}];
 let rankRecommendEnabled=false;
+// A dedicated, individually registered portrait is not an automatic survey cutout.
+function pnHasRegisteredImage(p){
+ const profile=pnOverviewProfile(p);
+ if(profile?.surveys?.includes('release')&&profile.releases?.some(x=>typeof x.url==='string'&&x.url.trim()))return true;
+ if(profile&&!pnPreferClassicColor(p))return false;
+ return !!(featuredImages[p.id]?.url||PN_FEATURED_OFFLINE_SPECS[p.id]?.urls?.some(Boolean)||PN_FEATURED_EMBEDDED[p.id]?.data?.startsWith('data:image/'));
+}
+let rankRegisteredEnabled=false;
+const rankRegisteredButton=$('rankRegistered')||document.createElement('button');
+rankRegisteredButton.id='rankRegistered';rankRegisteredButton.type='button';
+rankRegisteredButton.setAttribute('aria-pressed','false');
+if(!rankRegisteredButton.isConnected)$('rankRecommend').after(rankRegisteredButton);
+if(!$('rankRegisteredStyle')){
+ const style=document.createElement('style');style.id='rankRegisteredStyle';
+ style.textContent='#rankRegistered{background:#1e5279;border:1px solid #639bc5;color:#ecf7ff;white-space:nowrap;font-size:12px;font-weight:700;padding:8px 12px;border-radius:7px}#rankRegistered[aria-pressed="true"]{background:#287aaf;border-color:#c6edff;box-shadow:inset 0 0 0 1px #99d8fa}';
+ document.head.append(style);
+}
+function rankRegisteredUI(){
+ const count=hashAll.filter(pnHasRegisteredImage).length;
+ rankRegisteredButton.textContent=(lang==='ja'?'画像登録済み':'Registered images')+' ('+count.toLocaleString()+')';
+ rankRegisteredButton.title=lang==='ja'?'専用代表画像が登録されたPNのみ表示（自動サーベイ・未登録画像は除外）':'Show only PNe with individually registered portraits (excludes automatic survey cutouts)';
+ rankRegisteredButton.setAttribute('aria-pressed',String(rankRegisteredEnabled));
+}
+rankRegisteredButton.addEventListener('click',()=>{
+ rankRegisteredEnabled=!rankRegisteredEnabled;
+ rankRegisteredUI();rankListSignature='';$('rankSelectedFiltered').hidden=true;schedule();
+ if(rankRegisteredEnabled)pnRefreshRegisteredProfiles();
+});
+// Refresh the same published registry that image-registration batches already edit.
+// Parse only its JSON-shaped data, never evaluate downloaded JavaScript.
+function pnParsePublishedProfiles(source){
+ const lines=source.match(/^const pnOverviewProfiles=\{\r?\n([\s\S]*?)^\};/m)?.[1];
+ if(!lines)return null;
+ const next=Object.create(null);
+ for(const line of lines.split(/\r?\n/)){
+  if(!line.trim())continue;
+  const m=line.match(/^\s*(\d+):(\{.*\}),?\s*$/);
+  if(!m||Object.hasOwn(next,m[1]))return null;
+  try{next[m[1]]=JSON.parse(m[2]);}catch(_e){return null;}
+ }
+ return Object.keys(next).length?next:null;
+}
+let pnRegisteredRefreshBusy=false,pnRegisteredLastCheck=0;
+async function pnRefreshRegisteredProfiles(){
+ if(pnRegisteredRefreshBusy||projectionMode!=='list'||document.hidden||navigator.onLine===false||Date.now()-pnRegisteredLastCheck<90000)return;
+ const src=document.querySelector('script[data-pnmap-app][src]')?.src;
+ if(!src)return; // Self-contained offline exports use their bundled registry.
+ const url=new URL(src,location.href);
+ if(url.origin!==location.origin||!/^https?:$/.test(url.protocol))return;
+ url.search='?registry=live';url.hash='';
+ pnRegisteredRefreshBusy=true;pnRegisteredLastCheck=Date.now();
+ try{
+  const response=await fetch(url,{cache:'no-cache',signal:AbortSignal.timeout(15000)});
+  if(!response.ok)return;
+  const source=await response.text();
+  if(!source.includes('function pnHasRegisteredImage('))return; // Ignore stale pre-feature deployments.
+  const next=pnParsePublishedProfiles(source);
+  if(!next)return;
+  const changed=new Set([...new Set([...Object.keys(pnOverviewProfiles),...Object.keys(next)])].filter(id=>JSON.stringify(pnOverviewProfiles[id])!==JSON.stringify(next[id])));
+  if(!changed.size)return;
+  stopRankingPhotos();
+  for(const id of changed){
+   if(Object.hasOwn(next,id))pnOverviewProfiles[id]=next[id];else delete pnOverviewProfiles[id];
+  }
+  for(const p of all)if(changed.has(String(p.hashId))){
+   pnSharedPhotos.delete(String(p.id));
+   for(const key of pnDetailDisplayFailures.keys())if(key.startsWith(String(p.id)+'|'))pnDetailDisplayFailures.delete(key);
+  }
+  if(currentPN&&changed.has(String(currentPN.hashId))&&$('photoSurvey').value==='auto'&&!showSurvey)updatePhoto(currentPN);
+  rankListSignature='';rankRegisteredUI();schedule();
+ }catch(_e){/* Retain the last complete registry on network or parse failure. */}
+ finally{pnRegisteredRefreshBusy=false;}
+}
+setInterval(pnRefreshRegisteredProfiles,120000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)pnRefreshRegisteredProfiles();});
+window.addEventListener('online',pnRefreshRegisteredProfiles);
 let rankFocusPending=false;
 let rankWindowStart=0;
 $('rankRecommend').addEventListener('click',()=>{rankRecommendEnabled=!rankRecommendEnabled;rankListSignature='';schedule();});
@@ -5387,12 +5463,14 @@ function renderTop10List(subset){
  $('rankRecommend').setAttribute('aria-pressed',String(rankRecommendEnabled));
  pnObsNightUpdateUI();
  const rankMode=$('rankSort').value;
- const eligible=rankRecommendEnabled?subset:(rankMode==='brightness'?subset.filter(p=>Number.isFinite(logHbetaSurfaceBrightness(p))):subset);
+ rankRegisteredUI();
+ const imageFiltered=rankRegisteredEnabled?subset.filter(pnHasRegisteredImage):subset;
+ const eligible=rankRecommendEnabled?imageFiltered:(rankMode==='brightness'?imageFiltered.filter(p=>Number.isFinite(logHbetaSurfaceBrightness(p))):imageFiltered);
  // Altitude depends on the observer; next-new-moon order depends on the date.
  // Include these dependencies in the list cache key so sorting cannot remain stale.
  const observingKey=rankMode==='altitude'?[obsPlace.lat,obsPlace.lon].join(','):
   ['newmoon','tonight'].includes(rankMode)?(()=>{const d=localParts(Date.now()),n=pnAltNightRange();return [d.y,d.m,d.day,n?.date,obsPlace.lat,obsPlace.lon,obsPlace.utc,pnAltMinElevation(),pnMoonAvoidance(),equipments.map(e=>[e.name,e.focal,e.pixel,e.width,e.height].join('/')).join(';')].join(',')})():'';
- const signature=lang+'|'+rankMode+'|'+(rankRecommendEnabled?'featured':'all')+'|'+observingKey+'|'+eligible.map(p=>p.id).join('|');
+ const signature=lang+'|'+rankMode+'|'+(rankRecommendEnabled?'featured':'all')+'|'+(rankRegisteredEnabled?'registered':'all-images')+'|'+observingKey+'|'+eligible.map(p=>p.id).join('|');
  const host=$('ranked');
  if(signature!==rankListSignature){
   rankListSignature=signature;
@@ -5795,7 +5873,7 @@ $('saveFavoriteFilters').onclick=()=>{
  try{localStorage.setItem(FAVORITE_FILTERS_STORAGE,JSON.stringify(preset));filterPresetMessage('favoriteSaved')}
  catch(e){filterPresetMessage('favoriteNoStorage')}
 };
-$('resetDisplayFilters').onclick=()=>{applyDisplayFilters(DISPLAY_DEFAULTS);filterPresetMessage('displayReset')};
+$('resetDisplayFilters').onclick=()=>{rankRegisteredEnabled=false;rankRegisteredUI();rankListSignature='';applyDisplayFilters(DISPLAY_DEFAULTS);filterPresetMessage('displayReset')};
 $('close').onclick=()=>{$('range').value=zoomToSlider(.5);schedule()};$('near').onclick=()=>{$('range').value=zoomToSlider(4);schedule()};$('wide').onclick=()=>{$('range').value=zoomToSlider(12);schedule()};$('iso').onclick=()=>{az=-.56;el=.52;schedule()};$('top').onclick=()=>{az=0;el=Math.PI/2;schedule()};$('side').onclick=()=>{az=0;el=0;schedule()};
 for(const id of ['search','bright','maxDist','maxErr','range','rings','rankSort','pnConstellationFilter'])$(id).addEventListener(['search','maxDist','maxErr','range'].includes(id)?'input':'change',schedule);
 for(const id of ['diamLow','diamHigh'])$(id).addEventListener('input',()=>{updateDiameterSlider(id);schedule()});
