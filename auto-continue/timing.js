@@ -43,9 +43,19 @@ const RESPONSE_STABLE_MS=400;
 const READ_TIMEOUT_MS=6000;
 const RECOVER_IDLE_GRACE_MS=5000;
 const ADAPTIVE_CHECK_MS=5000;
+const UNCERTAIN_RECOVERY_MS=30000;
 function canAttemptAfterSubmission(j,probe,now=Date.now()){
  const q=j.responsePending;
- return !!(j.adaptive!==false&&q&&q.url===j.url&&locallySubmitted(j,q)&&now-q.sentAt>=RECOVER_IDLE_GRACE_MS&&probe?.status==='response-wait'&&probe.response&&!probe.response.busy&&!probe.response.streaming);
+ if(j.adaptive===false||!q||q.url!==j.url||!Number.isFinite(q.sentAt)||probe?.status!=='response-wait'||!probe.response||probe.response.busy||probe.response.streaming)return false;
+ return now-q.sentAt>=(locallySubmitted(j,q)?RECOVER_IDLE_GRACE_MS:UNCERTAIN_RECOVERY_MS)&&(!Number.isFinite(q.lastBusyAt)||now-q.lastBusyAt>=RESPONSE_STABLE_MS);
+}
+function recoverRegularUncertain(j,now=Date.now(),reason='送信結果不明'){
+ if(j.transition||Number.isFinite(j.handoffQueuedAt)||j.cancelledHandoff||j.adaptive===false||!chatURL(j.url)||/^手動停止/.test(j.status||''))return false;
+ const sentAt=Number.isFinite(j.writeInFlight?.at)?j.writeInFlight.at:Number.isFinite(j.responsePending?.sentAt)?j.responsePending.sentAt:now;
+ delete j.sendUncertainHold;delete j.writeInFlight;delete j.lastResponseCompletion;
+ j.responsePending={url:j.url,sentAt,before:{assistantKey:null,assistants:0},lastProbeAt:now,lastBusyAt:null,submitted:false,interrupted:true};
+ j.enabled=true;j.waitTab=false;j.next=Math.max(now,sentAt+UNCERTAIN_RECOVERY_MS);j.status=reason+'：送信可能状態を自動再確認';
+ return true;
 }
 function blankTabReloadDue(j,now=Date.now()){
  return !!(j.adaptive!==false&&!j.transition&&j.readyRetries>=3&&(j.blankReloadCount||0)<2&&(!j.blankReloadAt||now-j.blankReloadAt>=120000));
@@ -91,7 +101,7 @@ function responseWaitReason(j,s,status){
  const q=j.responsePending;
  if(!s)return status||'画面取得不可';
  if(s.busy)return '回答生成中';
- if(!completionEvidence(q,s))return (locallySubmitted(j,q)?'完了待ち：':'前回送信結果不明：チャット確認後に「今すぐ実行」で再開可／')+'生成='+Number(!!s.busy)+'／ストリーム='+Number(!!s.streaming)+'／入力可='+Number(!!s.idleComposer)+'／空欄='+Number(!!s.emptyComposer)+'／回答操作='+Number(!!s.finalAction)+'／回答数='+s.assistants+'／送信記録='+Number(!!q.submitted);
+ if(!completionEvidence(q,s))return (locallySubmitted(j,q)?'完了待ち：':'前回送信結果不明：自動復旧待ち／')+'生成='+Number(!!s.busy)+'／ストリーム='+Number(!!s.streaming)+'／入力可='+Number(!!s.idleComposer)+'／空欄='+Number(!!s.emptyComposer)+'／回答操作='+Number(!!s.finalAction)+'／回答数='+s.assistants+'／送信記録='+Number(!!q.submitted);
  if(!s.idleStable)return '完了状態の安定確認';
  return '新規回答の識別未確認';
 }
