@@ -203,3 +203,6 @@ AstroBin外部索引10グループと個別・文献検索を実施。保存直�
 
 ## 2026-12-12 T/L 小径PN 30天体候補追加
 保存直前HEAD bb72e728394187c990fd568b99aed3d28bcfbfbb 取得、重複見送り0。外部AstroBin索引10グループ、個別・文献照合を実施。Pu 2 (173.5+03.2) は目的PN明記の投稿候補5 ID（原投稿本文取得3、索引のみ2）と自動注釈のみ8 IDを分離。PK173+03.1の小数点付き表記を追加。Sh2-232は前景H II領域で別名ではない。Te 8 = Sab 141、IPHASX J194940.9+261521 = Sab 116を2021 MNRAS Table 3検索抜粋で照合、Te 8の丸め違い081.1-03.9は撮影者の外部投稿で確認。短い名称hold維持。原投稿候補1天体、残り未確認。ネイティブ検索ページ再取得は18行のみ、実画像・ALL/ANY比較未実施。候補1288件（{"PROVISIONAL":247,"SEARCHED_UNCONFIRMED":1041}）、ブラウザ44件（{"SAMPLED":39,"VERIFIED":5}）、VERIFIEDかつ採用あり4件。main・代表画像・ブラウザ台帳変更なし、明示承認まで最終統合禁止。
+
+## 2026-12-12 小径T/L PN 30天体候補追加
+保存直前HEAD e9ff674422f5ddecfa81d7de9535c33d0e8e65df を取得。外部AstroBin索引11グループと個別・文献検索を実施。未登録IDのみ追加、重複見送り0。全件SEARCHED_UNCONFIRMED、原投稿未取得。IPHASX J012507.9+635652 (G126.6+01.3) は2014 MNRAS表、ING、Mampaso et al. 2006書誌でIPHAS PN-1 / Príncipes de Asturiasを照合、Jonathan Talbotの外部StDr55撮影ページは画角右端に目的PNと明記（AstroBin投稿とは区別、StDr55は別名にしない）。Kn 120はPNebulaeで座標・Kronbergerを照合、KTC 1は2023 MNRAS表、Hf 2-2はMNRASで座標を確認。Pa 61の道路関連誤ヒットを除外し短名hold維持。HeFa 1のWray 17-75はPDF検索抜粋のみでページ未確認、追加保留。IPHASX J000021.4+572207の旧文献P分類は現行HASHとは区別。ネイティブ検索ページは18行のナビゲーションのみ、実画像・ALL/ANY比較未実施。外部索引不発はネイティブ0件ではない。候補1318件（{"PROVISIONAL":247,"SEARCHED_UNCONFIRMED":1071}）、ブラウザ44件（{"SAMPLED":39,"VERIFIED":5}）、VERIFIEDかつ採用あり4件。main・代表画像・ブラウザ台帳は変更しない、明示承認まで最終統合禁止。
