@@ -65,3 +65,6 @@ NGC 246、NGC 6537、NGC 6445、Abell 61、NGC 1514、Abell 13、Abell 56、M76�
 
 ## 2026-12-12 ChatGPT/Codex分担
 ChatGPTは別名・通称・表記違い・検索候補の調査を継続し、astrobin_search.json に保存する。Codexは CODEX_BROWSER_HANDOFF.md に従い通常のAstroBinブラウザ画面で検索候補のALL/ANY比較、実画像・誤ヒット・重複の検証を担当し、独立した astrobin_browser_results.json に記録する。入力候補台帳と検証結果台帳は分離し、PNmap IDで関連付ける。候補変更時は再検証対象とする。優先キューは補助資料であり、必ず候補台帳最新版を参照する。調査中は公開mainに触れない。全件終了後もユーザーの明示承認まで最終統合を開始しない。分担設定時点の候補台帳105件、ブラウザ検証結果0件。Codexの実行は未開始、ブラウザ接続はCodex環境で確認する。
+
+## 2026-12-12 分担開始・候補追加19天体
+ChatGPT側で外部検索による候補収集を実施し、Abell 71/62/38/72/65/16/84/5/82、Sh2-42/71、NGC 6781/2371-72/2346/4361、IC5148/50、Abell78/30/22の19件を台帳に追加（原投稿候補105 ID、16天体、原投稿未確認3天体）。Abell71=Sh2-116を2025年MNRAS論文とSIMBADで照合。NGC2346のButterfly Nebula、IC5148のRotten Egg Nebula、Abell82のHeart Nebulaは名称衝突のため初期ANYから除外。NGC2371/72の複数番号・Candy-Wrapper、IC5148のSpare Tire/Tyre、NGC6781のSnow Globe/Ghost of the Moonを候補化。候補台帳は124件、ブラウザ検証台帳は0件。実画像比較と確定判定はCodex担当。候補台帳最新版を使用し、古いキューは補助扱い。公開main変更なし、明示承認まで最終統合開始禁止。
