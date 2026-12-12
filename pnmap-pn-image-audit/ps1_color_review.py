@@ -27,7 +27,10 @@ for file in ("ps1-trial-review-20261213.json","ps1-batch2-review-20261213.json")
     ledger=json.loads((ROOT/"pnmap-pn-image-audit"/file).read_text())
     reviewed.update(r["id"] for r in ledger.get("results",[]))
     reviewed.update(r["id"] for r in ledger.get("registered",[]))
-    reviewed.update(ledger.get("held",[]))
+    if isinstance(ledger.get("held"),list):
+        reviewed.update(ledger["held"])
+    else:
+        assert len(ledger["results"])==ledger["processed"], "incomplete trial ledger"
 assert len(reviewed)==144, "review ledger inconsistency"
 q=[r for r in q if r["hashId"]!=2573 and r["hashId"] not in reviewed]
 def lat(r):
