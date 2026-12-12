@@ -37,3 +37,5 @@ jobs:
           path: ${{ runner.temp }}/ps1-color-review
           retention-days: 7
           if-no-files-found: warn
+
+# Explicit retry after PNG latitude parsing fix.
