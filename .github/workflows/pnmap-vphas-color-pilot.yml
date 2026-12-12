@@ -1,0 +1,54 @@
+name: PNmap VPHAS color pilot
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/pnmap-vphas-color-pilot.yml']
+permissions:
+  contents: read
+concurrency:
+  group: pnmap-survey-review
+  cancel-in-progress: false
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            pnmap-pn-image-audit/survey_cutout_batch.py
+            pnmap-pn-image-audit/vphas-color-pilot-plan-20261213.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install requests numpy pillow
+      - name: Retrieve distinct color cutouts, not for automatic publication
+        run: |
+          python - <<'PY'
+          import sys,json,pathlib,time,concurrent.futures
+          sys.path.insert(0,'pnmap-pn-image-audit')
+          import survey_cutout_batch as b
+          plan=json.loads(pathlib.Path('pnmap-pn-image-audit/vphas-color-pilot-plan-20261213.json').read_text())
+          targets=plan['targets']
+          assert len(targets)<=24 and len({t['id'] for t in targets})==len(targets)
+          assert all(t['status']=='T' for t in targets)
+          b.SOURCES['vphascolor']=dict(hips='CDS/P/VPHAS/DR4/color',credit='VPHAS+ collaboration / ESO Science Archive DOI 10.18727/archive/65 / CDS / CNRS / Université de Strasbourg',license='ESO CC BY 4.0; HiPS ODbL 1.0',rights='https://archive.eso.org/cms/eso-data-access-policy.html',evidence=plan['source'],description='VPHAS+ DR4 Halpha/u/g/r/i color composite; survey cutout',native_arcsec=0.229)
+          out=pathlib.Path('review');out.mkdir()
+          records=[]; start=time.monotonic()
+          with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
+              for i in range(0,len(targets),2):
+                  if b.STOP.is_set():break
+                  records.extend(pool.map(lambda t:b.process(t,'vphascolor',out),targets[i:i+2]))
+                  (out/'results.json').write_text(json.dumps(records,ensure_ascii=False,indent=2))
+          b.write_review(out,records)
+          b.write_contact_sheets(out,records)
+          b.write_candidate_profiles(out,records)
+          (out/'summary.json').write_text(json.dumps(dict(planned=len(targets),processed=len(records),review_pending=sum(r['state']=='review_pending' for r in records),elapsed_seconds=round(time.monotonic()-start,2),stopped=b.STOP.is_set())))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pnmap-vphas-color-pilot
+          path: review/
+          retention-days: 7
