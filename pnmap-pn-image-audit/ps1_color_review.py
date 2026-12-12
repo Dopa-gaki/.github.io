@@ -23,15 +23,15 @@ offline=re.search(r"^const PN_FEATURED_OFFLINE_SPECS=(.*?);\s*$",app,re.M)[1]
 q=[r for r in rows if r["hashId"] not in profiles and r["id"] not in featured and r["id"] not in offline and r["hashStatus"] in ("T","L") and r["dec"]>=-29 and (r["major"] or 0)>=15]
 # Classification conflict noted in previous audit; no image approval.
 reviewed=set()
-for file in ("ps1-trial-review-20261213.json","ps1-batch2-review-20261213.json","ps1-batch3-review-20261213.json"):
+for file in ("ps1-trial-review-20261213.json","ps1-batch2-review-20261213.json","ps1-batch3-review-20261213.json","ps1-batch4-review-20261213.json"):
     ledger=json.loads((ROOT/"pnmap-pn-image-audit"/file).read_text())
     reviewed.update(r["id"] for r in ledger.get("results",[]))
-    reviewed.update(r["id"] for r in ledger.get("registered",[]))
+    reviewed.update(r if isinstance(r,int) else r["id"] for r in ledger.get("registered",[]))
     if isinstance(ledger.get("held"),list):
         reviewed.update(ledger["held"])
     else:
         assert len(ledger["results"])==ledger["processed"], "incomplete trial ledger"
-assert len(reviewed)==344, "review ledger inconsistency"
+assert len(reviewed)==544, "review ledger inconsistency"
 q=[r for r in q if r["hashId"]!=2573 and r["hashId"] not in reviewed]
 def lat(r):
     m=re.search(r"[+-](\d+(?:\.\d+)?)(?:[A-Za-z]*)$",r["id"])
