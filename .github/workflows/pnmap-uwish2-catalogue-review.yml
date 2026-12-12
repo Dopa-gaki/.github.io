@@ -1,0 +1,80 @@
+name: PNmap UWISH2 detection catalogue review
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/pnmap-uwish2-catalogue-review.yml']
+permissions:
+  contents: read
+concurrency:
+  group: pnmap-survey-review
+  cancel-in-progress: false
+jobs:
+  catalogue:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            pnmap-pn-image-audit/uwish2-plane-candidate-plan-20261213.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install requests astropy numpy
+      - name: Retrieve published PN detection table and compare positions
+        run: |
+          python - <<'PY'
+          import json,pathlib,time,hashlib,requests,math
+          from astropy.io import ascii
+          from astropy.coordinates import SkyCoord
+          import astropy.units as u
+          import numpy as np
+          out=pathlib.Path('review');out.mkdir()
+          targets=json.loads(pathlib.Path('pnmap-pn-image-audit/uwish2-plane-candidate-plan-20261213.json').read_text())['targets']
+          assert len(targets)==171 and len({t['id'] for t in targets})==171
+          base='https://cdsarc.cds.unistra.fr/ftp/J/MNRAS/454/2586/'
+          evidence=[]
+          for name in ['ReadMe','tablec1.dat']:
+              time.sleep(1.5)
+              with requests.get(base+name,timeout=(10,35),stream=True) as r:
+                  r.raise_for_status()
+                  data=bytearray()
+                  for chunk in r.iter_content(65536):
+                      data.extend(chunk)
+                      if len(data)>4*1024*1024: raise RuntimeError('metadata size cap')
+              (out/name).write_bytes(data)
+              evidence.append(dict(name=name,url=base+name,bytes=len(data),sha256=hashlib.sha256(data).hexdigest()))
+          (out/'sources.json').write_text(json.dumps(evidence,indent=2))
+          table=ascii.read(str(out/'tablec1.dat'),format='cds',readme=str(out/'ReadMe'))
+          (out/'columns.json').write_text(json.dumps([dict(name=k,unit=str(table[k].unit),description=str(table[k].description)) for k in table.colnames],indent=2))
+          assert len(table)==284, f'Unexpected PN table size {len(table)}'
+          def column(names):
+              for name in names:
+                  if name in table.colnames:return name
+              raise RuntimeError('Cannot resolve column: '+str(names)+' in '+str(table.colnames))
+          ra=column(['RAdeg','RAJ2000','RA','_RAJ2000'])
+          dec=column(['DEdeg','DEJ2000','DEC','Dec','_DEJ2000'])
+          coords=SkyCoord(np.asarray(table[ra],dtype=float)*u.deg,np.asarray(table[dec],dtype=float)*u.deg)
+          assert np.all(np.isfinite(coords.ra.deg)) and np.all(np.isfinite(coords.dec.deg))
+          matches=[]
+          for t in targets:
+              c=SkyCoord(t['ra']*u.deg,t['dec']*u.deg)
+              seps=c.separation(coords).arcsec
+              order=np.argsort(seps)
+              # Loose radius for candidate review only; offsets in asymmetric H2 shells are possible.
+              radius=min(60.0,max(5.0,float(t['major'])/2))
+              near=[]
+              for j in order:
+                  if seps[j]>radius:break
+                  near.append(dict(row=int(j)+1,separation_arcsec=round(float(seps[j]),4),catalogue={k:str(table[k][j]) for k in table.colnames}))
+              matches.append(dict(target=t,search_radius_arcsec=radius,nearest_arcsec=round(float(seps[order[0]]),4),candidates=near,review_state='positional_candidate_only' if near else 'no_match_within_radius'))
+          (out/'matches.json').write_text(json.dumps(matches,indent=2))
+          (out/'summary.json').write_text(json.dumps(dict(targets=len(targets),catalogue_rows=len(table),candidate_targets=sum(bool(x['candidates']) for x in matches),ambiguous_targets=sum(len(x['candidates'])>1 for x in matches),within_5arcsec=sum(x['nearest_arcsec']<=5 for x in matches),image_count=0,publication=False),indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pnmap-uwish2-detection-catalogue-review
+          path: review/
+          retention-days: 7
