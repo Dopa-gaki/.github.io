@@ -1,0 +1,40 @@
+name: PNmap Gemini atlas metadata
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/pnmap-gemini-atlas-metadata.yml']
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Retrieve public record metadata only
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/gemini-atlas"
+          python - <<'PY'
+          import os,json,urllib.request,urllib.error
+          from pathlib import Path
+          out=Path(os.environ["RUNNER_TEMP"])/"gemini-atlas"
+          url="https://zenodo.org/api/records/23402867"
+          try:
+              req=urllib.request.Request(url,headers={"User-Agent":"PNmap public scientific atlas metadata inspection","Accept":"application/json"})
+              with urllib.request.urlopen(req,timeout=30) as r:
+                  raw=r.read(4*1024*1024+1)
+                  if len(raw)>4*1024*1024: raise ValueError("metadata size cap")
+                  j=json.loads(raw)
+              (out/"record.json").write_text(json.dumps(j,indent=2))
+              m=j.get("metadata",{})
+              result={"status":"retrieved","doi":m.get("doi"),"title":m.get("title"),"license":m.get("license"),"rights":m.get("rights"),"access_right":m.get("access_right"),"files":[{k:f.get(k) for k in ("key","size","checksum","links")} for f in j.get("files",[])]}
+          except Exception as e:
+              result={"status":"unavailable","error":str(e)}
+          (out/"summary.json").write_text(json.dumps(result,indent=2))
+          print(json.dumps(result))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pnmap-gemini-atlas-metadata
+          path: ${{ runner.temp }}/gemini-atlas
+          retention-days: 7
