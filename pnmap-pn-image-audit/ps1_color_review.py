@@ -24,7 +24,8 @@ q=[r for r in rows if r["hashId"] not in profiles and r["id"] not in featured an
 # Classification conflict noted in previous audit; no image approval.
 q=[r for r in q if r["hashId"]!=2573]
 def lat(r):
-    return abs(float(r["id"].split("+")[-1])) if "+" in r["id"] else abs(float(r["id"].split("-")[-1]))
+    m=re.search(r"[+-](\d+(?:\.\d+)?)(?:[A-Za-z]*)$",r["id"])
+    return float(m.group(1)) if m else -1.0
 # All large eligible targets, then moderate extended targets away from the plane.
 large=sorted((r for r in q if r["major"]>=300),key=lambda r:-r["major"])
 medium=sorted((r for r in q if 20<=r["major"]<=150),key=lambda r:(r["hashStatus"]!="T",-lat(r),-r["major"]))
