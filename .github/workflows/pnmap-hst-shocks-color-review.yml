@@ -1,0 +1,39 @@
+name: PNmap HST shocks color cutout review
+on:
+  push:
+    branches: [main]
+    paths: [pnmap-pn-image-audit/hst-shocks-color-plan-20261212.json]
+permissions:
+  contents: read
+concurrency:
+  group: pnmap-survey-review
+  cancel-in-progress: false
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            pnmap-pn-image-audit/hst_shocks_color_review.py
+            pnmap-pn-image-audit/hst-shocks-color-plan-20261212.json
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install requests Pillow
+      - name: Validate
+        run: |
+          python -m py_compile pnmap-pn-image-audit/hst_shocks_color_review.py
+          python pnmap-pn-image-audit/hst_shocks_color_review.py --self-test
+      - name: Retrieve public multiband cutouts
+        run: python pnmap-pn-image-audit/hst_shocks_color_review.py --out "$RUNNER_TEMP/pnmap-hst-shocks"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pnmap-hst-shocks-color-review-pending
+          path: ${{ runner.temp }}/pnmap-hst-shocks
+          retention-days: 7
+          if-no-files-found: warn
