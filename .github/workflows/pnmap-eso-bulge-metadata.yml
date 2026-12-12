@@ -1,0 +1,61 @@
+name: PNmap ESO bulge observation metadata
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/pnmap-eso-bulge-metadata.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pnmap-survey-review
+  cancel-in-progress: false
+jobs:
+  metadata:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: pnmap-pn-image-audit/tan-bulge-2023-candidates.json
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install requests
+      - name: Query public ESO image observation metadata only
+        run: |
+          python - <<'PY'
+          import requests,csv,io,json,math,os,time
+          from pathlib import Path
+          plan=json.loads(Path("pnmap-pn-image-audit/tan-bulge-2023-candidates.json").read_text())
+          out=Path(os.environ["RUNNER_TEMP"])/"eso-bulge";out.mkdir()
+          targets=[r for r in plan["rows"] if r["state"]=="candidate"]
+          progs=plan["vltPrograms"]
+          q="SELECT TOP 3000 dp_id,prog_id,target,ra,dec,dp_tech FROM dbo.raw WHERE prog_id IN ("+",".join("'"+p+"'" for p in progs)+") AND dp_cat='SCIENCE' AND dp_tech LIKE 'IMAGE%'"
+          r=requests.get("https://archive.eso.org/tap_obs/sync",params={"REQUEST":"doQuery","LANG":"ADQL","FORMAT":"csv","QUERY":q},timeout=(10,60),headers={"User-Agent":"PNmap bounded public metadata query"})
+          r.raise_for_status()
+          rows=list(csv.DictReader(io.StringIO(r.text)))
+          assert rows and len(rows)<3000 and {"dp_id","prog_id","ra","dec"}<=rows[0].keys(), "empty, capped or invalid TAP response"
+          (out/"observations.csv").write_text(r.text)
+          def dist(a,b,c,d):
+              a,b,c,d=map(math.radians,(a,b,c,d))
+              return 2*math.asin(min(1,math.sqrt(math.sin((b-d)/2)**2+math.cos(b)*math.cos(d)*math.sin((a-c)/2)**2)))*180/math.pi*3600
+          result=[]
+          for t in targets:
+              found=[]
+              for obs in rows:
+                  try: delta=dist(t["ra"],t["dec"],float(obs["ra"]),float(obs["dec"]))
+                  except (ValueError,TypeError):continue
+                  if delta<=30:found.append({"arcsec":delta,**obs})
+              result.append({"target":t,"nearbyObservations":sorted(found,key=lambda o:o["arcsec"]),"status":"metadata_only_not_approved"})
+          (out/"matches.json").write_text(json.dumps(result,indent=2))
+          (out/"summary.json").write_text(json.dumps({"observationRows":len(rows),"targets":len(targets),"targetsWithNearbyObservations":sum(bool(t["nearbyObservations"]) for t in result),"notes":"Pointing proximity is not identity or footprint validation; filter, FITS WCS, public file rights and calibration still require confirmation."},indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pnmap-eso-bulge-metadata
+          path: ${{ runner.temp }}/eso-bulge
+          retention-days: 7
+          if-no-files-found: warn
