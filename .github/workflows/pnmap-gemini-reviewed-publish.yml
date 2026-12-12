@@ -1,0 +1,54 @@
+name: PNmap Gemini reviewed publication
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/pnmap-gemini-reviewed-publish.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: pnmap-gemini-reviewed-publish
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /index.html
+            /assets/pnmap-app-20261205-dso-host-only.js
+            /assets/pnmap-gemini-atlas-20261212/
+            /pnmap-pn-image-audit/HANDOFF.md
+            /pnmap-pn-image-audit/gemini-gmos-2026-atlas-review-20261212.json
+            /pnmap-pn-image-audit/publish_gemini_reviewed.py
+      - uses: actions/download-artifact@v4
+        with:
+          name: pnmap-gemini-atlas-review
+          run-id: 48923511947
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/gemini-atlas-review
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install Pillow
+      - name: Validate and prepare reviewed images
+        run: |
+          python pnmap-pn-image-audit/publish_gemini_reviewed.py "$RUNNER_TEMP/gemini-atlas-review"
+          node --check assets/pnmap-app-20261205-dso-host-only.js
+          git diff --check
+      - name: Commit exactly the reviewed assets and profiles
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- assets/pnmap-gemini-atlas-20261212/ assets/pnmap-app-20261205-dso-host-only.js index.html pnmap-pn-image-audit/gemini-gmos-2026-atlas-review-20261212.json pnmap-pn-image-audit/HANDOFF.md
+          git diff --cached --check
+          git commit -m "Register 46 reviewed Gemini H-alpha PN atlas crops"
+          git push origin HEAD:main
+          git fetch origin main --depth=1
+          test "$(git rev-parse HEAD)" = "$(git rev-parse FETCH_HEAD)"
