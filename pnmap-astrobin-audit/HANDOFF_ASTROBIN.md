@@ -209,3 +209,6 @@ AstroBin外部索引10グループと個別・文献検索を実施。保存直�
 
 ## 2026-12-12 小径T/L PN 30天体候補追加
 保存直前HEAD c7787000165842426144e586257cab2cb49c8f2b 取得。外部AstroBin索引10グループ、個別・文献検索24クエリ実施。重複見送り0。Necklace Nebula（PNmap 054.1-03.3、IPHASX J194359.5+170901）はCorradi et al. 2011とSIMBADによりG054.2-03.4、WISE名を照合。原投稿qye65r（John Kramer、C8/ASI294MC Pro、20分）を確認、Swan's Necklace（acy15s、Veil）は別天体。LDu 18はPNnetのLDû 18とMNRASのHASH 17066を確認、表記候補追加。PRTM 1、MeWe 2-1、IPHASX J184834.6+063302は文献・SIMBAD照合。HaTr 10はHaTr 11/13とは異なる。原投稿候補1天体、残り未確認。ネイティブ検索ページ再取得は18行のみ、実画像・ALL/ANY比較なし。索引不発をネイティブ0件としない。候補1348件（{"PROVISIONAL":248,"SEARCHED_UNCONFIRMED":1100}）、ブラウザ44件（{"SAMPLED":39,"VERIFIED":5}）、VERIFIEDかつ採用あり4件。main・代表画像・ブラウザ台帳変更なし、明示承認まで最終統合禁止。
+
+## 2026-12-12 小径T/L PN 30天体候補追加
+保存直前HEAD 694a9bb80f2b2c7a035fc72a7622c8cfa14a53bc を取得。外部AstroBin索引10グループと個別・名称検索10クエリを実施。重複見送り0。PHR J1847-0215はGary Immの原投稿0feg5yの本文で画像中心左側と明記、マウスオーバー注釈なし。既出HaTr 10と同一投稿だが異なるPN、Sh2-66/67も別天体。PC 22はSabin et al. 2017 MNRASでG051.0-04.5、SIMBAD索引と観測者カタログでPK、Peimbert-Costero等を照合。Dd 1はMNRASとDeep Sky CornerでK 3-74、G078.6+05.2の対応を確認、DdDm 1 (G061.9+41.3) とは区別し短いDd 1のhold維持。Ro 2はPNnetでRomanovと座標を確認。学術・外部観測画像をAstroBin投稿と混同しない。原投稿候補1天体、残り未確認。ネイティブ検索ページ再取得は18行のみ、実画像・ALL/ANY比較なし。索引不発はネイティブ0件ではない。候補1378件（{"PROVISIONAL":249,"SEARCHED_UNCONFIRMED":1129}）、ブラウザ44件（{"SAMPLED":39,"VERIFIED":5}）、VERIFIEDかつ採用あり4件。main・代表画像・ブラウザ台帳変更なし、明示承認まで最終統合禁止。
