@@ -11,7 +11,7 @@
     2845,
     2664
   ],
-  "registered": 0,
+  "registered": 4,
   "source": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&fmt=html&get=record",
   "rights": "ESO CC BY4.0; HiPS ODbL1.0; VPHAS+ collaboration; ESO archive DOI 10.18727/archive/65; CDS/CNRS/Université de Strasbourg; Montage",
   "results": [
@@ -37,13 +37,13 @@
       "id": 973,
       "sha256": "181f47f24efeb275f53da076285d500a614f7f9e0f96d2b518d8eb985993d2d7",
       "reason": "中央赤色星雲と対向方向の淡いノット。視野継ぎ目・外縁欠損あり、全ローブは不明瞭、limited",
-      "status": "approved_pending_commit"
+      "status": "registered"
     },
     {
       "id": 32580,
       "sha256": "9649c5d0064dbc74e6df5ba7e44a6fbbd0d9a08f3eedcd23ae6651940fb13876",
       "reason": "中央赤色弧・フィラメント、周辺欠損と淡い外縁の制約、limited",
-      "status": "approved_pending_commit"
+      "status": "registered"
     },
     {
       "id": 2368,
@@ -109,7 +109,7 @@
       "id": 2845,
       "sha256": "2c5153c4e5d0bb0b23fd4ff8781079eb1b0aa7e9d5ea3f9bb4f6778b1541c1a9",
       "reason": "中央の赤い環と淡い外部構造、limited",
-      "status": "approved_pending_commit"
+      "status": "registered"
     },
     {
       "id": 3011,
@@ -121,7 +121,7 @@
       "id": 2664,
       "sha256": "669eb703a3079315b07cf3301f93eacc5ab2de182124f29fa3dbdf8d99b7eac0",
       "reason": "中心近傍の赤い伸長発光、双極形態と整合、limited",
-      "status": "approved_pending_commit"
+      "status": "registered"
     },
     {
       "id": 2469,
@@ -160,5 +160,12 @@
       "status": "hold"
     }
   ],
-  "limitations": "Original 640px PNGs verified, independent FITS WCS not obtained; dynamic URLs may change; all approved limited. No public browser test yet."
+  "limitations": "Original 640px PNGs verified, independent FITS WCS not obtained; dynamic URLs may change; all approved limited. No public browser test yet.",
+  "replaced": 0,
+  "appCommit": "5e5832c94d59f247f4ded133a599f2dd7c55b665",
+  "identitySources": {
+    "973": "https://academic.oup.com/mnras/article/475/1/424/4718471",
+    "2664": "https://simbad.idia.ac.za/simbad/sim-id?Ident=%403877797&Name=PHR+J1025-6115&submit=submit",
+    "32580": "https://planetarynebulae.net/EN/page_np.php?id=829"
+  }
 }
