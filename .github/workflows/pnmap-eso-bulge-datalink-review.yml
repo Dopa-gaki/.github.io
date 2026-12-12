@@ -1,0 +1,76 @@
+name: PNmap ESO bulge DataLink pilot
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/pnmap-eso-bulge-datalink-review.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: pnmap-survey-review
+  cancel-in-progress: false
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: pnmap-eso-bulge-metadata
+          run-id: 48942673707
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/metadata
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install requests
+      - name: Inspect public DataLink records
+        run: |
+          python - <<'PY'
+          import requests,json,time,re,os,xml.etree.ElementTree as ET
+          from pathlib import Path
+          root=Path(os.environ["RUNNER_TEMP"])
+          matches=json.loads((root/"metadata/matches.json").read_text())
+          out=root/"datalink-review";out.mkdir()
+          sess=requests.Session();sess.headers["User-Agent"]="PNmap public observation metadata pilot"
+          eligible=[]
+          for row in matches:
+              t=row["target"]
+              obs=[o for o in row["nearbyObservations"] if re.sub(r"^PN\s*G\s*","",o["target"],flags=re.I)==t["png"]]
+              if obs:eligible.append((t,obs))
+          assert len(eligible)==40
+          eligible.sort(key=lambda x:(-(x[0]["major"] or 0),x[0]["id"]))
+          results=[]
+          for t,obs in eligible[:8]:
+              rec={"target":t,"frame":obs[0],"state":"metadata_only"}
+              try:
+                  time.sleep(1.5)
+                  r=sess.get("https://archive.eso.org/datalink/links",params={"ID":"ivo://eso.org/ID?"+obs[0]["dp_id"]},timeout=(10,30))
+                  if r.status_code in (429,503):raise RuntimeError("upstream stop")
+                  r.raise_for_status()
+                  if len(r.content)>2*1024*1024:raise ValueError("metadata cap")
+                  (out/f'{t["id"]}.xml').write_bytes(r.content)
+                  xml=ET.fromstring(r.content)
+                  tables=[]
+                  for table in xml.findall(".//{*}TABLE"):
+                      names=[f.get("name","") for f in table.findall("{*}FIELD")]
+                      for tr in table.findall(".//{*}TR"):
+                          vals=[td.text or "" for td in tr.findall("{*}TD")]
+                          tables.append(dict(zip(names,vals)))
+                  rec["links"]=tables
+              except (requests.ConnectionError,requests.Timeout,RuntimeError) as e:
+                  rec.update(error=str(e),stopped=True)
+              except Exception as e:rec["error"]=str(e)
+              results.append(rec)
+              (out/"results.json").write_text(json.dumps(results,indent=2))
+              if rec.get("stopped"):break
+          (out/"summary.json").write_text(json.dumps({"eligible":len(eligible),"pilot":len(results),"returnedLinks":sum(len(x.get("links",[])) for x in results),"notes":"No raw files or derived images fetched. Need individual rights, calibration and WCS review."},indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pnmap-eso-bulge-datalink-review
+          path: ${{ runner.temp }}/datalink-review
+          retention-days: 7
+          if-no-files-found: warn
