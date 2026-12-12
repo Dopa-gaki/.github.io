@@ -215,3 +215,6 @@ AstroBin外部索引10グループと個別・文献検索を実施。保存直�
 
 ## 2026-12-13 小径T/L PN 30天体候補追加
 保存直前HEAD 8ebb2233e176d3fc094d293bb418aa4cf5f6a2c1 取得。外部AstroBin索引10グループと個別・別名・文献検索を実行。重複見送り0。ETHOS 1は外部索引でRauno Päivinenの投稿6igb01を確認（直接ページはナビゲーションのみ、実画像未確認）。Miszalski et al. 2011の発見論文でG068.1+11.0を照合、PNmap ID 068.0+10.9は維持。Kn 111はPNebulae本文でKronbergerとG000.6+04.9を確認、PM 1-295はMNRAS表でG051.3+01.8を確認、短いPa名称のhold維持。IPHASX J190340.7+094639はIPHAS表とMNRAS索引で確認。原投稿索引候補1天体、残り未確認。ネイティブ検索ページは18行のみ、実画像・ALL/ANY比較なし。索引不発をネイティブ0件としない。候補1408件（{"PROVISIONAL":250,"SEARCHED_UNCONFIRMED":1158}）、ブラウザ66件（{"SAMPLED":55,"VERIFIED":11}）、VERIFIEDかつ採用あり10件。main・代表画像・ブラウザ台帳変更なし、明示承認まで最終統合禁止。
+
+## 2026-12-13 小径T/L PN 30天体候補追加
+保存直前HEAD 1e475d21cd80728856b7369faf54620e3d49b650 を取得。外部AstroBin索引10グループと個別・文献検索を実行。重複見送り0。MeWe 1-3はSIMBAD索引でPK 308+07 1を確認、PK308+07.1表記による広視野注釈5投稿（350254,78579,l5eg4b,185865,415966）を分離。HaTr 14はMNRASでG041.2-00.6、PK041-00.1による注釈1投稿v5p808を分離。いずれも実画像の視認性は未確認、有効投稿に計上しない。Ra 25はPNnet本文でRaffaelli、HASH 23289を照合、短名hold維持。Th 4-2 = Hen 2-281をPNebulae本文で確認。MeWe 1-6とMeWe 1-3/We 1-6を混同しない。全件SEARCHED_UNCONFIRMED。ネイティブ検索ページは18行のみ、実画像・ALL/ANY比較未実施。候補1438件（{"PROVISIONAL":250,"SEARCHED_UNCONFIRMED":1188}）、ブラウザ89件（{"SAMPLED":58,"VERIFIED":31}）、VERIFIEDかつ採用あり14件。main・代表画像・ブラウザ台帳変更なし、明示承認まで最終統合禁止。
