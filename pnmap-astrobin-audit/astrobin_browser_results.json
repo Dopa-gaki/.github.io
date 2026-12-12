@@ -10,11 +10,25 @@
         "query": "\"Abell 39\" \"Abell39\" \"Abell-39\" \"PK047+42.1\" \"PK 047+42.1\" \"PN G047.0+42.4\" \"PN A66 39\"",
         "matchType": "ANY"
       },
-      "checkedAt": "2026-12-12T16:25:09+09:00",
-      "tests": [],
+      "checkedAt": "2026-12-12T16:28:01+09:00",
+      "tests": [
+        {
+          "query": "Abell 39",
+          "matchType": "ALL",
+          "searchUrl": "https://app.astrobin.com/search",
+          "nativeCount": null,
+          "checkedPostIds": [],
+          "relevantIds": [],
+          "irrelevantIds": [],
+          "duplicateIds": [],
+          "uncertainIds": [],
+          "coverage": "NONE",
+          "notes": "Submitted unquoted free text in the normal search field. The UI displayed ALL, then showed a Cloudflare access denial. The address remained at the search entry URL. No result grid or result-specific URL was available."
+        }
+      ],
       "selected": null,
       "status": "BLOCKED",
-      "notes": "Cloud Chrome: app.astrobin.com/search displayed a Cloudflare access denial (Permission denied / Sorry, you have been blocked) on entry and after one normal reload. The shared search-page check was blocked before a target query was submitted. No native result count, post IDs, or image classifications were observed."
+      "notes": "Cloud Chrome: app.astrobin.com/search displayed a Cloudflare access denial (Permission denied / Sorry, you have been blocked) on entry and after one normal reload. The shared search-page check was blocked before a target query was submitted. No native result count, post IDs, or image classifications were observed. A later direct browser test of the visible form also returned a Cloudflare denial after submitting Abell 39 in ALL mode."
     },
     "136.3+05.5": {
       "id": "136.3+05.5",
