@@ -212,3 +212,6 @@ AstroBin外部索引10グループと個別・文献検索を実施。保存直�
 
 ## 2026-12-12 小径T/L PN 30天体候補追加
 保存直前HEAD 694a9bb80f2b2c7a035fc72a7622c8cfa14a53bc を取得。外部AstroBin索引10グループと個別・名称検索10クエリを実施。重複見送り0。PHR J1847-0215はGary Immの原投稿0feg5yの本文で画像中心左側と明記、マウスオーバー注釈なし。既出HaTr 10と同一投稿だが異なるPN、Sh2-66/67も別天体。PC 22はSabin et al. 2017 MNRASでG051.0-04.5、SIMBAD索引と観測者カタログでPK、Peimbert-Costero等を照合。Dd 1はMNRASとDeep Sky CornerでK 3-74、G078.6+05.2の対応を確認、DdDm 1 (G061.9+41.3) とは区別し短いDd 1のhold維持。Ro 2はPNnetでRomanovと座標を確認。学術・外部観測画像をAstroBin投稿と混同しない。原投稿候補1天体、残り未確認。ネイティブ検索ページ再取得は18行のみ、実画像・ALL/ANY比較なし。索引不発はネイティブ0件ではない。候補1378件（{"PROVISIONAL":249,"SEARCHED_UNCONFIRMED":1129}）、ブラウザ44件（{"SAMPLED":39,"VERIFIED":5}）、VERIFIEDかつ採用あり4件。main・代表画像・ブラウザ台帳変更なし、明示承認まで最終統合禁止。
+
+## 2026-12-13 小径T/L PN 30天体候補追加
+保存直前HEAD 8ebb2233e176d3fc094d293bb418aa4cf5f6a2c1 取得。外部AstroBin索引10グループと個別・別名・文献検索を実行。重複見送り0。ETHOS 1は外部索引でRauno Päivinenの投稿6igb01を確認（直接ページはナビゲーションのみ、実画像未確認）。Miszalski et al. 2011の発見論文でG068.1+11.0を照合、PNmap ID 068.0+10.9は維持。Kn 111はPNebulae本文でKronbergerとG000.6+04.9を確認、PM 1-295はMNRAS表でG051.3+01.8を確認、短いPa名称のhold維持。IPHASX J190340.7+094639はIPHAS表とMNRAS索引で確認。原投稿索引候補1天体、残り未確認。ネイティブ検索ページは18行のみ、実画像・ALL/ANY比較なし。索引不発をネイティブ0件としない。候補1408件（{"PROVISIONAL":250,"SEARCHED_UNCONFIRMED":1158}）、ブラウザ66件（{"SAMPLED":55,"VERIFIED":11}）、VERIFIEDかつ採用あり10件。main・代表画像・ブラウザ台帳変更なし、明示承認まで最終統合禁止。
