@@ -1,0 +1,90 @@
+{
+  "date": "2026-12-13 JST",
+  "id": 2226,
+  "name": "MPA J1748-2402",
+  "png": "004.5+02.0",
+  "hashStatus": "L",
+  "ra": 267.08941,
+  "dec": -24.03735,
+  "major": 10,
+  "minor": 7,
+  "run": 49042376419,
+  "artifact": 16645593171,
+  "zip_sha256": "5b407c5e75525a4442891d7d61c35d665b18ec0fbf9b32beb2ebc595650eeff2",
+  "source": "https://irsa.ipac.caltech.edu/data/SPITZER/MIPSGAL/overview.html",
+  "rights": "https://irsa.ipac.caltech.edu/data_use_terms.html",
+  "reference": "https://doi.org/10.1111/j.1365-2966.2010.17605.x",
+  "products": [
+    {
+      "tile": "MG0040p025_024.fits",
+      "fits_sha256": "6306a33f8ec991d880fb314e82f1d9db963d664e1109cae96a5a5b4cf54cef88",
+      "png_sha256": "29095c05c392e7dec70d5c2fdeb3848d74ae90c9a362e8b5af79d376c6352423",
+      "center": [
+        122.680233,
+        186.981604
+      ],
+      "fwhm_arcsec": [
+        9.64206,
+        9.50693
+      ]
+    },
+    {
+      "tile": "MG0040p015_024.fits",
+      "fits_sha256": "01d98c8959b0678106da7fe569c3a42edc53b5887731cb4a0669575c3459a009",
+      "png_sha256": "83d4291d951ffdb99f334bd29c38f95259c54ff0c1ef6fddc30421901dabf747",
+      "center": [
+        121.479835,
+        302.64736
+      ],
+      "fwhm_arcsec": [
+        9.64803,
+        9.51347
+      ]
+    },
+    {
+      "tile": "MG0050p015_024.fits",
+      "fits_sha256": "78c8979c095a5c7f679b549779b188851f7673b08938b0d65008c0cd96a622e2",
+      "png_sha256": "6db150442fb6ab275dd554db6dc833610b4d8641aff16f1fa0864a8a53c0b4b3",
+      "center": [
+        302.921845,
+        303.162651
+      ],
+      "fwhm_arcsec": [
+        9.65081,
+        9.516
+      ]
+    },
+    {
+      "tile": "MG0050p025_024.fits",
+      "fits_sha256": "d5baf8b1bae237cebb33d8c21ff1f6cef8e15a9bdcf9b45107f744375174bcb5",
+      "png_sha256": "3a7c22bd32b8cb247f003d5b4d266a1c67004d4ce3a64c8b66a2381b5e9a22d2",
+      "center": [
+        302.930079,
+        188.308312
+      ],
+      "fwhm_arcsec": [
+        9.64986,
+        9.51507
+      ]
+    }
+  ],
+  "review": "4 science tiles, actual FITS/PNG checksums verified; 48x48 pixel crops; independent TAN projection and rotated CDELT matrix, source centered within 0.6 arcsec; approximate Gaussian width 9.5–9.7 arcsec exceeds nominal 6 arcsec PSF; overlapping tiles not independent exposures; shape limited; no optical morphology or reclassification claim",
+  "selected": {
+    "tile": "MG0050p015_024.fits",
+    "path": "assets/pnmap-mpa-j1748-2402-mipsgal24.png",
+    "sha256": "6db150442fb6ab275dd554db6dc833610b4d8641aff16f1fa0864a8a53c0b4b3",
+    "blob": "7d8dfd791af75a21c08f5bb8335de43c71fce8ac",
+    "reason": "well within cutout, all finite, matches other tiles",
+    "state": "accepted_limited"
+  },
+  "counts": {
+    "reviewed_objects": 1,
+    "reviewed_science_images": 4,
+    "registered": 1,
+    "replaced": 0,
+    "total": 1379,
+    "remaining": 3313,
+    "large_registered": 36,
+    "large_remaining": 52
+  }
+}
