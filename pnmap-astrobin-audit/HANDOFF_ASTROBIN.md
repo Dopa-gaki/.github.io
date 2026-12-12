@@ -62,3 +62,6 @@ Abell 39の単一名称（引用符付き Abell 39 / Abell39、ALL）と両者�
 
 ## 2026-12-12 5分角未満へ拡大・13天体
 NGC 246、NGC 6537、NGC 6445、Abell 61、NGC 1514、Abell 13、Abell 56、M76（NGC 650-1）、NGC 5189、Abell 80、Sh2-215、Abell 34、Abell 25を追加。原投稿候補75件（11天体）、Abell 34/25は今回の外部索引では未取得。NGC 6445のLittle Gem NebulaはNGC 6818の別天体投稿6件で衝突、暫定候補から除外。M76のLittle DumbbellとM27のDumbbellは区別。Abell 56はAbell 13の投稿本文に言及されるだけの例を記録。Sh2-215のEVA Pod Nebula、NGC 5189のIC 4274/Gum 47を候補化。累計105記録（暫定60、投稿未確認45、最適化確定0）、優先88件の初期登録維持。検索ページ再取得はナビゲーションのみ18行、ネイティブ結果・実画像比較未完。公開main変更なし、明示承認まで最終統合開始禁止。
+
+## 2026-12-12 ChatGPT/Codex分担
+ChatGPTは別名・通称・表記違い・検索候補の調査を継続し、astrobin_search.json に保存する。Codexは CODEX_BROWSER_HANDOFF.md に従い通常のAstroBinブラウザ画面で検索候補のALL/ANY比較、実画像・誤ヒット・重複の検証を担当し、独立した astrobin_browser_results.json に記録する。入力候補台帳と検証結果台帳は分離し、PNmap IDで関連付ける。候補変更時は再検証対象とする。優先キューは補助資料であり、必ず候補台帳最新版を参照する。調査中は公開mainに触れない。全件終了後もユーザーの明示承認まで最終統合を開始しない。分担設定時点の候補台帳105件、ブラウザ検証結果0件。Codexの実行は未開始、ブラウザ接続はCodex環境で確認する。
