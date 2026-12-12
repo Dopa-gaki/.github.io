@@ -412,3 +412,7 @@ main index blob 164953b9ecfe559981f15819d7982a9bfd19fcef、主台帳1938、ブ�
 
 ## 2026-12-13 — ETHOS・IPHAS等T天体15件の外部索引確認
 本台帳1938件（暫定253、検索未確認1685）と既存pending_delta 45ファイルを照合し、今回15 IDが未登録であることを確認。6組の外部索引検索及びETHOS 3/4、Wray 16-255、PM 1-47の追加個別検索を実施し、対象原投稿を取得できず。ETHOS単独はETHOS 1との混同を避ける。前回Pa座標名3件についても個別外部索引検索を実施し、原投稿未取得を確認。ネイティブ検索入口は18行のナビゲーションのみで画像一覧を取得できない。全件SEARCHED_UNCONFIRMED、nativeCount等null、採用なし。pending_delta_20261213_ethos_iphas_15.json（commit b59b55cfd6ac5cac846f80c7a3c79dfef5ae0c0e）へ保存、公開main未変更。候補台帳の全差分統合件数は未集計。ブラウザ台帳97件（VERIFIED31、SAMPLED66）、優先88内31/57のまま。明示承認まで最終統合禁止。
+
+
+## 2026-12-13 — CTSS 2・Sp 4-1・Wray等T天体10件
+本台帳1938件（blob 8fb3377795780d7e246834cd62560e2079225780）と既存pending_delta 46ファイルを照合。Wray 16-278、K 3-69、K 3-20は既存pending_delta_20261213_0325_hen2436.jsonにあり除外。残り10 IDを個別外部索引・別名検索。対象原投稿0件（ネイティブ件数ではない）。CTSS 2検索にCTSS-3/Sh2-78投稿onmu0yが混入、別天体と記録。CTSS 2のPNGは論文doi:10.1088/1538-3873/ae051e、Sp 4-1のPK/IRASはSIMBADで照合。Wray 15-1407の別名StWr 4-10/Sz 132はSIMBADで確認、Sz 132は曖昧性のためhold。ネイティブ検索入口は18行のナビゲーションのみで実画像未取得。全件SEARCHED_UNCONFIRMED、nativeCount等null、採用なし。pending_delta_20261213_ctss2_sp41_10.json（commit f2a4faa4aab0caaeda38e0835443765dd0fb797f）へ保存。既存差分を4群に分けた群内一意ID数は291/305/222/246、群間・本台帳重複未集計のため合算を累計にしない。新規差分含む47ファイル。ブラウザ台帳97件（VERIFIED31、SAMPLED66）、優先88内31/57。main未変更、明示承認まで最終統合禁止。
