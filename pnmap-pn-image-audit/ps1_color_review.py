@@ -22,7 +22,13 @@ featured=re.search(r"^const featuredImages = \{([\s\S]*?)^\};",app,re.M)[1]
 offline=re.search(r"^const PN_FEATURED_OFFLINE_SPECS=(.*?);\s*$",app,re.M)[1]
 q=[r for r in rows if r["hashId"] not in profiles and r["id"] not in featured and r["id"] not in offline and r["hashStatus"] in ("T","L") and r["dec"]>=-29 and (r["major"] or 0)>=15]
 # Classification conflict noted in previous audit; no image approval.
-reviewed={32539,691,8331,32548,33562,31787,706,33574,423,686,770,23432,23447,748,23351,241,10894,15802,779,475,1304,22849,4359,10886}
+reviewed=set()
+for file in ("ps1-trial-review-20261213.json","ps1-batch2-review-20261213.json"):
+    ledger=json.loads((ROOT/"pnmap-pn-image-audit"/file).read_text())
+    reviewed.update(r["id"] for r in ledger.get("results",[]))
+    reviewed.update(r["id"] for r in ledger.get("registered",[]))
+    reviewed.update(ledger.get("held",[]))
+assert len(reviewed)==144, "review ledger inconsistency"
 q=[r for r in q if r["hashId"]!=2573 and r["hashId"] not in reviewed]
 def lat(r):
     m=re.search(r"[+-](\d+(?:\.\d+)?)(?:[A-Za-z]*)$",r["id"])
@@ -30,7 +36,8 @@ def lat(r):
 # All large eligible targets, then moderate extended targets away from the plane.
 large=sorted((r for r in q if r["major"]>=300),key=lambda r:-r["major"])
 medium=sorted((r for r in q if 20<=r["major"]<=150),key=lambda r:(r["hashStatus"]!="T",-lat(r),-r["major"]))
-targets=(large+medium)[:120]
+rest=sorted((r for r in q if r["major"]<300 and not 20<=r["major"]<=150),key=lambda r:(r["hashStatus"]!="T",-lat(r),-r["major"]))
+targets=(large+medium+rest)[:200]
 assert len(targets)==len({r["hashId"] for r in targets})
 write("candidate-plan.json",{"eligible":len(q),"targets":targets,"existingProfiles":len(profiles),"rights":RIGHTS})
 s=requests.Session();s.headers["User-Agent"]="PNmap bounded PS1 public image review"
