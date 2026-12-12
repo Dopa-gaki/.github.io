@@ -1,5 +1,48 @@
 {
   "schemaVersion": 1,
   "policy": "Browser verification only. One final setting per PN, based on native AstroBin UI comparison; distinguish verified results from samples and failures. No main changes or final integration without explicit user approval.",
-  "records": {}
+  "records": {
+    "047.0+42.4": {
+      "id": "047.0+42.4",
+      "name": "Abell 39",
+      "inputLedgerSha": "daf855f00ab4ae55a587d72f539d240cf9772cf5",
+      "inputCandidate": {
+        "query": "\"Abell 39\" \"Abell39\" \"Abell-39\" \"PK047+42.1\" \"PK 047+42.1\" \"PN G047.0+42.4\" \"PN A66 39\"",
+        "matchType": "ANY"
+      },
+      "checkedAt": "2026-12-12T16:25:09+09:00",
+      "tests": [],
+      "selected": null,
+      "status": "BLOCKED",
+      "notes": "Cloud Chrome: app.astrobin.com/search displayed a Cloudflare access denial (Permission denied / Sorry, you have been blocked) on entry and after one normal reload. The shared search-page check was blocked before a target query was submitted. No native result count, post IDs, or image classifications were observed."
+    },
+    "136.3+05.5": {
+      "id": "136.3+05.5",
+      "name": "HFG 1",
+      "inputLedgerSha": "daf855f00ab4ae55a587d72f539d240cf9772cf5",
+      "inputCandidate": {
+        "query": "\"HFG1\" \"HFG 1\" \"HFG-1\" \"Heckathorn-Fesen-Gull 1\" \"PK136+05.1\" \"PK 136+05.1\" \"PK 136+5.1\" \"PN G136.3+05.5\"",
+        "matchType": "ANY"
+      },
+      "checkedAt": "2026-12-12T16:25:09+09:00",
+      "tests": [],
+      "selected": null,
+      "status": "BLOCKED",
+      "notes": "Cloud Chrome: app.astrobin.com/search displayed a Cloudflare access denial (Permission denied / Sorry, you have been blocked) on entry and after one normal reload. The shared search-page check was blocked before a target query was submitted. No native result count, post IDs, or image classifications were observed."
+    },
+    "349.5+01.0": {
+      "id": "349.5+01.0",
+      "name": "NGC 6302",
+      "inputLedgerSha": "daf855f00ab4ae55a587d72f539d240cf9772cf5",
+      "inputCandidate": {
+        "query": "\"NGC 6302\" \"NGC6302\" \"NGC-6302\" \"Bug Nebula\" \"Caldwell 69\" \"PK349+01.1\"",
+        "matchType": "ANY"
+      },
+      "checkedAt": "2026-12-12T16:25:09+09:00",
+      "tests": [],
+      "selected": null,
+      "status": "BLOCKED",
+      "notes": "Cloud Chrome: app.astrobin.com/search displayed a Cloudflare access denial (Permission denied / Sorry, you have been blocked) on entry and after one normal reload. The shared search-page check was blocked before a target query was submitted. No native result count, post IDs, or image classifications were observed."
+    }
+  }
 }
