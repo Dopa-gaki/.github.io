@@ -1,0 +1,86 @@
+name: PNmap HST color HiPS coverage pilot
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/pnmap-hst-hips-color-pilot.yml']
+permissions:
+  contents: read
+concurrency:
+  group: pnmap-survey-review
+  cancel-in-progress: false
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            pnmap-pn-image-audit/survey_cutout_batch.py
+            pnmap-pn-image-audit/hst-hips-color-plan-20261213.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install requests numpy pillow astropy mocpy
+      - name: Check MOC and retrieve covered images for review only
+        run: |
+          python - <<'PY'
+          import sys,json,pathlib,time,concurrent.futures,hashlib,requests
+          import numpy as np
+          from astropy.coordinates import SkyCoord
+          import astropy.units as u
+          from mocpy import MOC
+          sys.path.insert(0,'pnmap-pn-image-audit')
+          import survey_cutout_batch as b
+          plan=json.loads(pathlib.Path('pnmap-pn-image-audit/hst-hips-color-plan-20261213.json').read_text())
+          targets=plan['targets']
+          assert len(targets)==1832 and len({t['id'] for t in targets})==1832 and plan['maxImages']==40
+          out=pathlib.Path('review');out.mkdir()
+          start=time.monotonic()
+          with requests.get(plan['moc'],timeout=(10,45),stream=True) as r:
+              r.raise_for_status()
+              data=bytearray()
+              for c in r.iter_content(65536):
+                  data.extend(c)
+                  if len(data)>32*1024*1024: raise RuntimeError('MOC size cap')
+          (out/'coverage.fits').write_bytes(data)
+          moc=MOC.from_fits(out/'coverage.fits')
+          b.SOURCES['hstcolor']=dict(hips=plan['survey'],credit='NASA/ESA HST / STScI / AURA / CDS / CNRS / Université de Strasbourg',license='Public HST observations generally CC0; HiPS ODbL 1.0; individual provenance review required',rights='https://archive.stsci.edu/publishing/data-use',evidence=plan['source'],description='Experimental HST HiPS color composite; candidate only',native_arcsec=0.0503)
+          from urllib.parse import urlencode
+          def request_url(t,source):
+              fov=min(5.0,max(4/3600,float(t['major'])*2.6/3600))
+              q=dict(hips=b.SOURCES[source]['hips'],width=b.SIZE,height=b.SIZE,projection='TAN',ra=f"{t['ra']:.7f}",dec=f"{t['dec']:.7f}",fov=f'{fov:.6f}',coordsys='icrs',format='png')
+              return b.ENDPOINT+'?'+urlencode(q),fov
+          b.request_url=request_url
+          coverage=[]; eligible=[]
+          for t in targets:
+              c=SkyCoord(t['ra']*u.deg,t['dec']*u.deg)
+              _,fov=b.request_url(t,'hstcolor')
+              half=fov/2*u.deg
+              points=c.spherical_offsets_by(np.array([-1,0,1,-1,0,1,-1,0,1])*half,np.array([-1,-1,-1,0,0,0,1,1,1])*half)
+              mask=moc.contains_lonlat(points.ra,points.dec)
+              n=int(mask.sum())
+              coverage.append(dict(id=t['id'],center=bool(mask[4]),samples=n,fov_deg=fov))
+              if n==9: eligible.append(t)
+          (out/'coverage-results.json').write_text(json.dumps(dict(source=plan['moc'],sha256=hashlib.sha256(data).hexdigest(),planned=len(targets),eligible=len(eligible),results=coverage),indent=2))
+          (out/'eligible-queue.json').write_text(json.dumps(eligible,indent=2))
+          eligible=eligible[:plan['maxImages']]
+          records=[]
+          with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
+              for i in range(0,len(eligible),2):
+                  if b.STOP.is_set():break
+                  records.extend(pool.map(lambda t:b.process(t,'hstcolor',out),eligible[i:i+2]))
+                  (out/'results.json').write_text(json.dumps(records,ensure_ascii=False,indent=2))
+          (out/'results.json').write_text(json.dumps(records,ensure_ascii=False,indent=2))
+          b.write_review(out,records)
+          b.write_contact_sheets(out,records)
+          b.write_candidate_profiles(out,records)
+          (out/'summary.json').write_text(json.dumps(dict(planned=len(targets),eligible=len(eligible),processed=len(records),review_pending=sum(r['state']=='review_pending' for r in records),elapsed_seconds=round(time.monotonic()-start,2),stopped=b.STOP.is_set())))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pnmap-hst-hips-color-pilot
+          path: review/
+          retention-days: 7
