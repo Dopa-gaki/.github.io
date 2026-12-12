@@ -182,3 +182,6 @@ IPHASX J193636.3+123758、PHR J1136-5235、Hu 5、G 4.4+6.4、MPA J1906-1634、P
 
 ## 2026-12-12 T/L 30天体候補追加（1078件到達）
 外部索引10グループと個別・文献検索10件を実施。保存直前HEAD e14d2675185ceaa2e0ebde4061e8156ea9768f38 を取得し未登録30 IDのみ追加、重複0。PHR J1825-1839はAstroBin原投稿ffj5j4（M24/SNR広視野）で撮影者が左縁付近と明記。視認性未検証、M24とSNRは別名にしない。PNebulaeで無名ID173.7-09.2=Kn 133を照合し候補追加、Kn 37の同定とKronberger 37表記候補を補強。KnFe 1は別天体として除外。SB 47は光学座標論文索引、Terz N 8とPTB 26はMNRASの表・本文で確認。短い曖昧な語のholdを維持。原投稿候補1天体、未確認29天体。外部索引不発をネイティブ0件とせず、実画像・ALL/ANY未検証。候補更新コミット6a140317c086ac4015fcd80020e9cb7513732b27。保存後：候補1078件（{"PROVISIONAL":245,"SEARCHED_UNCONFIRMED":833}）、ブラウザ44件（{"SAMPLED":39,"VERIFIED":5}）、優先88件中43件、VERIFIEDかつ採用あり4件。main・画像・ブラウザ台帳変更なし、明示承認まで最終統合禁止。
+
+## 2026-12-12 T/L 30天体候補追加（1108件到達）
+AstroBin外部索引10グループおよび個別・文献検索を実施。保存直前HEAD c3d30f40c602591c19817a888c0c22d15de980d1 を取得し未登録30 IDのみ追加、重複0。TelCom 1は発見者Michael Telescoの原投稿5tlo04（65h 5m）とPNnetで確認。PNmap ID 279.6+02.2a の末尾aを維持、末尾なし座標語は衝突確認まで保留。Jacoby et al. 2010 Table 3 p.163 のPDFページを目視しKn 21 = DSH J2041.3+2735を確認。PaMor 2、HorFulEvReb 1、Dr 32、Fe 4、DeGaPe 85等はPNnetで発見者・識別番号を照合、展開表記は試験候補に限定。Hf 4 = Hen 2-45をPNebulaeで照合、短い名称のholdを維持。原投稿候補1天体、未確認29天体。外部索引不発はネイティブ0件でない。実画像・ALL/ANY未検証。候補更新コミット f48eaee926f4990274ebcce874a3d3f315f12633。保存後：候補1108件（{"PROVISIONAL":246,"SEARCHED_UNCONFIRMED":862}）、ブラウザ44件（{"SAMPLED":39,"VERIFIED":5}）、優先88件中43件、VERIFIEDかつ採用あり4件。main・画像・ブラウザ台帳変更なし、明示承認まで最終統合禁止。
