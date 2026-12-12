@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-13",
+  "run": 49022201490,
+  "artifact": 16636744991,
+  "planned": 3,
+  "processed": 3,
+  "imagesReviewed": 2,
+  "hashesVerified": 20,
+  "registered": 0,
+  "replaced": 0,
+  "source": "https://skymapper.anu.edu.au/data-release/dr4/",
+  "rights": "DR4 protected science programs no longer enforced, but individual FITS derivative redistribution permission not explicitly confirmed; no publication",
+  "rightsSources": [
+    "https://skymapper.anu.edu.au/science-projects/",
+    "https://skymapper.anu.edu.au/how-to-cite/"
+  ],
+  "results": [
+    {
+      "id": 2815,
+      "name": "PHR J1408-6106",
+      "major": 307,
+      "commonFraction": 0.9881782531738281,
+      "dimensions": [
+        640,
+        640
+      ],
+      "sha256": "7997d16a102e143bb529516f51cd26b791507ab57fc4690e79aafb19aeb16c23",
+      "status": "hold",
+      "reason": "原寸目視：多数の恒星は確認できるが対象中心の星雲殻を識別できない。飽和星のマスク痕あり。利用条件未確定。",
+      "identitySource": "https://simbad.idia.ac.za/simbad/sim-id?Ident=%403360736&Name=PHR+J1408-6106&submit=submit"
+    },
+    {
+      "id": 839,
+      "name": "K 1-28",
+      "major": 54,
+      "commonFraction": 0.9496433470507545,
+      "status": "hold",
+      "reason": "共通有効被覆率94.964%で95%基準未達、JPEG生成なし。別観測組合せを選ぶ場合のみ再試行。"
+    },
+    {
+      "id": 958,
+      "name": "Lo 8",
+      "major": 132,
+      "commonFraction": 0.9956887052341598,
+      "dimensions": [
+        640,
+        640
+      ],
+      "sha256": "bc5deed4a2c26ad33de61bcdf260a2a1f02f27902a0b113107df249ed95cdb32",
+      "status": "hold",
+      "reason": "原寸目視：中央恒星と背景ノイズは見えるが星雲殻の形態を明確に識別できない。利用条件未確定。"
+    }
+  ],
+  "limitations": [
+    "独立FITS WCS再計算なし（ローカルastropy未導入）",
+    "既存画像・app/index・AstroBin・UI変更なし",
+    "同じ単一露光g/r/i処理をそのまま拡大しない"
+  ],
+  "next": "南天のHα/[O III]等の公開狭帯域画像または深い観測を優先。未登録HASH IDと最新台帳を照合。SkyMapperは観測選択・深度または狭帯域併用に改善余地がある場合のみ再試行。"
+}
