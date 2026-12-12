@@ -1,0 +1,71 @@
+{
+  "date": "2026-12-13 JST",
+  "run": 49041382281,
+  "artifact": 16645685526,
+  "zip_sha256": "0088a6917f42aba57a2c7c73cd6fbd2c308b45051ce4fd3cea33708cdbe2678a",
+  "source": "https://irsa.ipac.caltech.edu/data/SPITZER/MIPSGAL/overview.html",
+  "rights": "https://irsa.ipac.caltech.edu/data_use_terms.html",
+  "reference": "https://doi.org/10.1111/j.1365-2966.2010.17605.x",
+  "review": "Actual science mosaics only; all downloaded FITS and PNG SHA256 checked; independent TAN WCS center and native sampling 1.25 arcsec; FWHM approximate from central 41x41 crop; PSF ~6 arcsec; no optical morphology claim",
+  "accepted": [
+    {
+      "id": 401,
+      "name": "Abell 53",
+      "png": "040.3-00.4",
+      "ra": 286.69128,
+      "dec": 6.39791,
+      "size": 77,
+      "field": "96.25″ × 96.25″",
+      "tile": "MG0400n005_024.fits",
+      "sha256": "b3be7d75035a3a71dbabfc4744c6ff140d3e12b2a4b2cc537326d01dd499eb7c",
+      "blob": "9940f695d3d8555a0d3d3ab8c4dfd561217235dc",
+      "fwhm": 27.39,
+      "center": [
+        302.87377,
+        302.89867
+      ],
+      "morphology": "round extended emission",
+      "path": "assets/pnmap-abell53-mipsgal24.png",
+      "fits_sha256": "dcd2ae5e34325d8dfee0be0afd3bca53879c62d801a38490def18fcbdf5a7490",
+      "state": "accepted_limited"
+    },
+    {
+      "id": 2081,
+      "name": "MPA J1739-2702",
+      "png": "000.9+02.1",
+      "ra": 264.87535,
+      "dec": -27.0339,
+      "size": 48,
+      "field": "60″ × 60″",
+      "tile": "MG0010p025_024.fits",
+      "sha256": "dbaa17e7fb8b19375ef07aa6cd4b1d3c3ff6d3ae190f88129e98af34fd364ff2",
+      "blob": "12d6474a3fea197e0af4ee5af976365dc27fe567",
+      "fwhm": 15.52,
+      "center": [
+        302.5943,
+        302.81713
+      ],
+      "morphology": "compact asymmetric extended emission; neighboring source outside target",
+      "path": "assets/pnmap-mpa-j1739-2702-mipsgal24.png",
+      "state": "accepted_limited"
+    }
+  ],
+  "pending": [
+    {
+      "id": 2226,
+      "name": "MPA J1748-2402",
+      "state": "not_retrieved",
+      "reason": "20 products returned; cap 12. Filter science mosaic before cap in next targeted retrieval."
+    }
+  ],
+  "counts": {
+    "requested": 3,
+    "science_image_reviewed": 2,
+    "registered": 2,
+    "replaced": 0,
+    "total": 1378,
+    "remaining": 3314,
+    "large_registered": 36,
+    "large_remaining": 52
+  }
+}
