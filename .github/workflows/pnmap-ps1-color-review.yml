@@ -12,7 +12,7 @@ concurrency:
 jobs:
   review:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
         with:
@@ -39,3 +39,5 @@ jobs:
           if-no-files-found: warn
 
 # Explicit retry after PNG latitude parsing fix.
+
+# Explicit 120-target second batch; completed pilot excluded in script.
