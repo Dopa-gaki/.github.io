@@ -218,3 +218,6 @@ AstroBin外部索引10グループと個別・文献検索を実施。保存直�
 
 ## 2026-12-13 小径T/L PN 30天体候補追加
 保存直前HEAD 1e475d21cd80728856b7369faf54620e3d49b650 を取得。外部AstroBin索引10グループと個別・文献検索を実行。重複見送り0。MeWe 1-3はSIMBAD索引でPK 308+07 1を確認、PK308+07.1表記による広視野注釈5投稿（350254,78579,l5eg4b,185865,415966）を分離。HaTr 14はMNRASでG041.2-00.6、PK041-00.1による注釈1投稿v5p808を分離。いずれも実画像の視認性は未確認、有効投稿に計上しない。Ra 25はPNnet本文でRaffaelli、HASH 23289を照合、短名hold維持。Th 4-2 = Hen 2-281をPNebulae本文で確認。MeWe 1-6とMeWe 1-3/We 1-6を混同しない。全件SEARCHED_UNCONFIRMED。ネイティブ検索ページは18行のみ、実画像・ALL/ANY比較未実施。候補1438件（{"PROVISIONAL":250,"SEARCHED_UNCONFIRMED":1188}）、ブラウザ89件（{"SAMPLED":58,"VERIFIED":31}）、VERIFIEDかつ採用あり14件。main・代表画像・ブラウザ台帳変更なし、明示承認まで最終統合禁止。
+
+## 2026-12-13 小径T/L PN 30天体候補追加
+候補台帳の保存直前blob 5550d5ba47d2bb161308788052096928152d2c79 を取得し、未登録IDのみ30件追加（重複見送り0）。外部AstroBin索引10グループと個別・別名・文献照合を実施。Kn 23はPNebulaeで座標とKronbergerを確認した一方、Kronberger 23は散開星団DSH J2305.9+6015にも使われる（AstroBin索引733c3p）ため別試験hold。IPHASX J204414.1+360737はPNnet HASH 15666でRa 4と照合し、Raffaelli 4を展開候補、Ra 4をhold。UWISH2 PN 4は発見論文Table 1の座標を確認。Hen 2-153/55/159はSIMBADでWray 16-212/79/219と照合。Sh2-153の投稿08j24sは別天体H II領域。原投稿候補0、全30件SEARCHED_UNCONFIRMED。外部索引不発はネイティブ0件でない。今回の実画像・ALL/ANY比較は未実施。候補台帳コミット134818dfec118083db16f03620f444976bc5d8b0。保存確認時点候補1468件（{"PROVISIONAL":250,"SEARCHED_UNCONFIRMED":1218}）、ブラウザ89件（{"SAMPLED":58,"VERIFIED":31}）、VERIFIEDかつ採用あり14件、優先88件のブラウザ記録88件。main・代表画像・ブラウザ台帳は変更せず、明示承認まで最終統合禁止。
