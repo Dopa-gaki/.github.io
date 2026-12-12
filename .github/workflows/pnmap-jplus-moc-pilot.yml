@@ -1,0 +1,98 @@
+name: PNmap J-PLUS DR4 coverage pilot
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/pnmap-jplus-moc-pilot.yml']
+permissions:
+  contents: read
+concurrency:
+  group: pnmap-survey-review
+  cancel-in-progress: false
+jobs:
+  coverage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            index.html
+            assets/pnmap-app-20261205-dso-host-only.js
+            assets/pnmap-hashEmbedded-01.js
+            assets/pnmap-hashEmbedded-02.js
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install requests astropy mocpy numpy
+      - name: Crossmatch public survey coverage, no image publishing
+        run: |
+          python - <<'PY'
+          import json, re, pathlib, hashlib, time, requests
+          import numpy as np
+          from astropy.coordinates import SkyCoord
+          import astropy.units as u
+          from astropy.io.votable import parse
+          from mocpy import MOC
+          out=pathlib.Path('review');out.mkdir()
+          app_path='assets/pnmap-app-20261205-dso-host-only.js'
+          assert app_path in pathlib.Path('index.html').read_text()
+          app=pathlib.Path(app_path).read_text()
+          raw=''.join(json.loads(re.search(r'textContent\+=("(?:\\.|[^"\\])*")',pathlib.Path('assets/pnmap-hashEmbedded-0'+str(i)+'.js').read_text())[1]) for i in (1,2))
+          rows=json.loads(raw)
+          assert len(rows)==4692 and len({r['hashId'] for r in rows})==4692
+          block=app.split('pnOverviewProfiles={',1)[1].split('\n};',1)[0]
+          profiles={int(m[1]):json.loads(m[2]) for m in re.finditer(r'^\s*(\d+):(\{.*\}),?\s*$',block,re.M)}
+          featured=set(re.findall(r"^\s*'([\d.]+[+-][\d.a-z]+)':\{label:.*url:",app,re.M))
+          for key in ('PN_FEATURED_OFFLINE_SPECS','PN_FEATURED_EMBEDDED'):
+              m=re.search(r'const '+key+r'\s*=\s*(\{[^\n]+\});',app)
+              if m:
+                  try: featured.update(json.loads(m[1]).keys())
+                  except json.JSONDecodeError: pass
+          registered={r['hashId'] for r in rows if r['id'] in featured or any(x.get('url') for x in profiles.get(r['hashId'],{}).get('releases',[]))}
+          pending=[r for r in rows if r['hashStatus'] in ('T','L') and r['hashId'] not in registered and r.get('major') and r['major']>=10 and r['hashId']!=2573]
+          def get(url,params=None,limit=32*1024*1024):
+              time.sleep(1.5)
+              with requests.get(url,params=params,timeout=(10,45),stream=True,allow_redirects=False) as resp:
+                  if resp.status_code!=200: raise RuntimeError('HTTP '+str(resp.status_code)+' '+url)
+                  data=bytearray()
+                  for c in resp.iter_content(65536):
+                      data.extend(c)
+                      if len(data)>limit: raise RuntimeError('response size cap')
+                  return bytes(data)
+          url='https://archive.cefca.es/hips_jplus_DR4/mocs/jplus_dr4_coverage_order15.fits'
+          mocbytes=get(url)
+          (out/'coverage.fits').write_bytes(mocbytes)
+          moc=MOC.from_fits(out/'coverage.fits')
+          sky=SkyCoord([r['ra'] for r in pending]*u.deg,[r['dec'] for r in pending]*u.deg)
+          center=moc.contains_lonlat(sky.ra,sky.dec)
+          hits=[]
+          for r,covered in zip(pending,center):
+              if not covered: continue
+              c=SkyCoord(r['ra']*u.deg,r['dec']*u.deg)
+              half=r['major']*1.3*u.arcsec
+              dx=np.array([-1,0,1,-1,0,1,-1,0,1])*half
+              dy=np.array([-1,-1,-1,0,0,0,1,1,1])*half
+              points=c.spherical_offsets_by(dx,dy)
+              hits.append(dict(r,footprint_sample_count=int(moc.contains_lonlat(points.ra,points.dec).sum())))
+          hits.sort(key=lambda r:(r['footprint_sample_count']!=9,r['hashStatus']!='T',-r['major']))
+          result=dict(source=url,sha256=hashlib.sha256(mocbytes).hexdigest(),hash_count=len(rows),registered=len(registered),eligible=len(pending),center_covered=len(hits),all_nine_covered=sum(r['footprint_sample_count']==9 for r in hits),targets=hits,rights='Individual data redistribution not confirmed; metadata review only. Nine sampled points do not prove full pixel coverage.')
+          (out/'coverage-results.json').write_text(json.dumps(result,indent=2))
+          api='https://archive.cefca.es/catalogues/vo/siap/jplus-dr4'
+          meta=[]
+          for r in [t for t in hits if t['footprint_sample_count']==9][:3]:
+              try:
+                  data=get(api,dict(POS=f"{r['ra']},{r['dec']}",SIZE=min(0.5,r['major']*2.6/3600),FORMAT='ALL'),4*1024*1024)
+                  p=out/f"{r['hashId']}-sia.xml";p.write_bytes(data)
+                  table=parse(p).get_first_table().to_table()
+                  meta.append(dict(id=r['hashId'],rows=len(table),columns=table.colnames,sha256=hashlib.sha256(data).hexdigest()))
+              except Exception as exc:
+                  meta.append(dict(id=r['hashId'],error=str(exc)));break
+          (out/'sia-summary.json').write_text(json.dumps(meta,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pnmap-jplus-moc-pilot
+          path: review/
+          retention-days: 7
