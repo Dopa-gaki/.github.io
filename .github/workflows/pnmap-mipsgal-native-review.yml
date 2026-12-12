@@ -1,0 +1,106 @@
+name: PNmap MIPSGAL native archive review
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/pnmap-mipsgal-native-review.yml']
+permissions:
+  contents: read
+concurrency:
+  group: pnmap-survey-review
+  cancel-in-progress: false
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: pnmap-pn-image-audit/mipsgal-extended-emission-candidate-plan-20261213.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install requests astropy numpy pillow
+      - name: Retrieve native MIPSGAL cutouts for manual review
+        run: |
+          python - <<'PY'
+          import io,json,time,hashlib,pathlib,xml.etree.ElementTree as ET
+          from urllib.parse import urlparse
+          import requests,numpy as np
+          from astropy.io import fits
+          from astropy.wcs import WCS
+          from astropy.coordinates import SkyCoord
+          from astropy.nddata import Cutout2D
+          import astropy.units as u
+          from PIL import Image
+          out=pathlib.Path('review');out.mkdir()
+          plan=json.loads(pathlib.Path('pnmap-pn-image-audit/mipsgal-extended-emission-candidate-plan-20261213.json').read_text())
+          targets=sorted(plan['targets'],key=lambda t:-t['major'])
+          assert {t['id'] for t in targets}=={401,2081,2226}
+          last=0
+          def fetch(url,cap,params=None):
+              global last
+              time.sleep(max(0,1.5-(time.monotonic()-last)));last=time.monotonic()
+              u0=urlparse(url)
+              if u0.scheme!='https' or u0.hostname!='irsa.ipac.caltech.edu': raise RuntimeError('unexpected URL '+url)
+              with requests.get(url,params=params,timeout=(15,90),stream=True,allow_redirects=False) as r:
+                  if r.status_code in (429,503): raise SystemExit('rate limit or service unavailable')
+                  if r.status_code!=200: raise RuntimeError('HTTP '+str(r.status_code))
+                  data=bytearray()
+                  for chunk in r.iter_content(65536):
+                      data.extend(chunk)
+                      if len(data)>cap: raise RuntimeError('response cap')
+                  return bytes(data),r.url
+          def digest(b):return hashlib.sha256(b).hexdigest()
+          records=[]
+          for t in targets:
+              rec=dict(target=t,products=[],state='pending')
+              records.append(rec)
+              try:
+                  params=dict(mission='MIPSGAL',min_size=756,max_size=7200,units='deg',locstr=f"{t['ra']} {t['dec']:+} eq",sizeX=0.21,ntable_cutouts=1,cutouttbl1='mipsgal_cutouts',mode='PI')
+                  raw,url=fetch('https://irsa.ipac.caltech.edu/cgi-bin/Cutouts/nph-cutouts',2*1024*1024,params)
+                  prefix=out/str(t['id'])
+                  prefix.with_suffix('.xml').write_bytes(raw)
+                  root=ET.fromstring(raw)
+                  rec.update(request=url,xml_sha256=digest(raw),xml_status=root.get('status'),count=root.findtext('./summary/counts/cutoutsN'),message=root.findtext('message'))
+                  if root.get('status')!='ok': raise RuntimeError('archive returned '+str(root.get('status')))
+                  links=[x.text.strip() for x in root.findall('./images/cutouts/fits') if x.text]
+                  rec['all_fits_links']=links
+                  if len(links)>12: raise RuntimeError('product count above safety cap')
+                  metadata=root.findtext('./images/metadata')
+                  if metadata:
+                      m,_=fetch(metadata.strip(),2*1024*1024);prefix.with_suffix('.tbl').write_bytes(m);rec['metadata_sha256']=digest(m)
+                  for j,link in enumerate(links):
+                      product=dict(url=link);rec['products'].append(product)
+                      try:
+                          data,actual=fetch(link,32*1024*1024)
+                          product['fits_sha256']=digest(data)
+                          path=out/f"{t['id']}-{j}.fits";path.write_bytes(data)
+                          with fits.open(io.BytesIO(data),memmap=False) as hdus:
+                              hdu=next(h for h in hdus if h.data is not None and h.data.ndim==2)
+                              w=WCS(hdu.header).celestial
+                              c=SkyCoord(t['ra']*u.deg,t['dec']*u.deg)
+                              a=np.asarray(hdu.data,dtype=float)
+                              size=max(60,t['major']*3)*u.arcsec
+                              cut=Cutout2D(a,c,(size,size),wcs=w,mode='strict')
+                              valid=np.isfinite(cut.data)
+                              product.update(shape=list(a.shape),crop_shape=list(cut.data.shape),valid_fraction=float(valid.mean()),header={k:str(hdu.header.get(k,'')) for k in ['TELESCOP','INSTRUME','BUNIT','OBJECT','ORIGIN','WAVELEN','CREATOR']})
+                              if valid.mean()<0.9:raise RuntimeError('insufficient valid crop')
+                              lo,hi=np.percentile(cut.data[valid],[5,99.5])
+                              if not hi>lo:raise RuntimeError('flat data')
+                              img=np.arcsinh(np.clip((cut.data-lo)/(hi-lo),0,1)*10)/np.arcsinh(10)
+                              img=np.nan_to_num(img)
+                              png=out/f"{t['id']}-{j}.png"
+                              Image.fromarray(np.flipud(np.uint8(img*255))).save(png)
+                              product.update(png=png.name,png_sha256=digest(png.read_bytes()),display='native-pixel grayscale, percentile 5–99.5 asinh stretch; not approved')
+                      except Exception as e:product['error']=str(e)
+                  rec['state']='review_pending' if any('png' in p for p in rec['products']) else 'no_review_image'
+              except Exception as e:rec.update(state='error',error=str(e))
+              finally:(out/'results.json').write_text(json.dumps(records,ensure_ascii=False,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pnmap-mipsgal-native-review
+          path: review/
+          retention-days: 7
