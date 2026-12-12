@@ -1,0 +1,80 @@
+name: PNmap Legacy DR10 expanded coverage review
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/pnmap-legacy-dr10-expanded.yml']
+permissions:
+  contents: read
+concurrency:
+  group: pnmap-survey-review
+  cancel-in-progress: false
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            pnmap-pn-image-audit/survey_cutout_batch.py
+            pnmap-pn-image-audit/legacy-dr10-expanded-plan-20261213.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install requests numpy pillow astropy mocpy
+      - name: Check MOC and retrieve covered images for review only
+        run: |
+          python - <<'PY'
+          import sys,json,pathlib,time,concurrent.futures,hashlib,requests
+          import numpy as np
+          from astropy.coordinates import SkyCoord
+          import astropy.units as u
+          from mocpy import MOC
+          sys.path.insert(0,'pnmap-pn-image-audit')
+          import survey_cutout_batch as b
+          plan=json.loads(pathlib.Path('pnmap-pn-image-audit/legacy-dr10-expanded-plan-20261213.json').read_text())
+          targets=plan['targets']
+          assert len(targets)==1133 and len({t['id'] for t in targets})==1133 and plan['maxImages']==200
+          out=pathlib.Path('review');out.mkdir()
+          start=time.monotonic()
+          with requests.get(plan['moc'],timeout=(10,45),stream=True) as r:
+              r.raise_for_status()
+              data=bytearray()
+              for c in r.iter_content(65536):
+                  data.extend(c)
+                  if len(data)>32*1024*1024: raise RuntimeError('MOC size cap')
+          (out/'coverage.fits').write_bytes(data)
+          moc=MOC.from_fits(out/'coverage.fits')
+          b.SOURCES['legacydr10']=dict(hips=plan['survey'],credit='Legacy Surveys / D. Lang (Perimeter Institute); CDS / CNRS / Université de Strasbourg',license='HiPS ODbL 1.0; underlying Legacy viewer CC BY 4.0; rendering provenance and adjacent visible credit require review',rights='https://www.legacysurvey.org/acknowledgment/',evidence=plan['source'],description='Legacy Surveys DR10/DR9 g/r/i/z color; candidate only',native_arcsec=0.262)
+          coverage=[]; eligible=[]
+          for t in targets:
+              c=SkyCoord(t['ra']*u.deg,t['dec']*u.deg)
+              _,fov=b.request_url(t,'legacydr10')
+              half=fov/2*u.deg
+              points=c.spherical_offsets_by(np.array([-1,0,1,-1,0,1,-1,0,1])*half,np.array([-1,-1,-1,0,0,0,1,1,1])*half)
+              mask=moc.contains_lonlat(points.ra,points.dec)
+              n=int(mask.sum())
+              coverage.append(dict(id=t['id'],center=bool(mask[4]),samples=n,fov_deg=fov))
+              if n==9: eligible.append(t)
+          (out/'coverage-results.json').write_text(json.dumps(dict(source=plan['moc'],sha256=hashlib.sha256(data).hexdigest(),planned=len(targets),eligible=len(eligible),results=coverage),indent=2))
+          (out/'eligible-queue.json').write_text(json.dumps(eligible,indent=2))
+          eligible=eligible[:plan['maxImages']]
+          records=[]
+          with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
+              for i in range(0,len(eligible),2):
+                  if b.STOP.is_set():break
+                  records.extend(pool.map(lambda t:b.process(t,'legacydr10',out),eligible[i:i+2]))
+                  (out/'results.json').write_text(json.dumps(records,ensure_ascii=False,indent=2))
+          (out/'results.json').write_text(json.dumps(records,ensure_ascii=False,indent=2))
+          b.write_review(out,records)
+          b.write_contact_sheets(out,records)
+          b.write_candidate_profiles(out,records)
+          (out/'summary.json').write_text(json.dumps(dict(planned=len(targets),eligible=len(eligible),processed=len(records),review_pending=sum(r['state']=='review_pending' for r in records),elapsed_seconds=round(time.monotonic()-start,2),stopped=b.STOP.is_set())))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pnmap-legacy-dr10-expanded
+          path: review/
+          retention-days: 7
