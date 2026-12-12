@@ -227,3 +227,6 @@ AstroBin外部索引10グループと個別・文献検索を実施。保存直�
 
 ## 2026-12-13 小径T/L PN 30天体候補追加
 保存直前の候補台帳blob 506cc726f37320b288c2b295fae24c1073bf6e37 を取得し、未登録IDのみ30件追加、重複見送り0。外部AstroBin索引10グループ、個別名・座標・別名検索を実施。MyCn 18は原投稿候補2 ID（ywjl1k 独立撮影、225233 Hubbleアーカイブ処理）を確認し、MyCn18、Etched Hourglass Nebula、PK 307-04.1等を追加。Hourglass Nebula はM8の外部索引12投稿で名称衝突を確認しhold維持。StDr 53とEk 16はPNnetで発見者と座標を照合。今回PROVISIONAL 1、SEARCHED_UNCONFIRMED 29。外部索引不発はネイティブ0件でない。実画像・ALL/ANY比較未実施、独立撮影とアーカイブ処理を区別。候補台帳コミット7b2e6da51165af15e9840fc8aa392dfd8bf01970。保存確認時点候補1528件（{"PROVISIONAL":251,"SEARCHED_UNCONFIRMED":1277}）、ブラウザ89件（{"SAMPLED":58,"VERIFIED":31}）、VERIFIEDかつ採用あり14件、優先88件のブラウザ記録88件。main・代表画像・ブラウザ台帳は変更せず、明示承認まで最終統合禁止。
+
+## 2026-12-13 小径T/L PN 30天体候補追加
+保存直前候補台帳blob a97351cb563d9d2b9b7a3f323fa241a1c324a9e3 を取得し、未登録IDのみ30件追加（重複見送り0）。外部AstroBin索引10グループと個別・文献検索25クエリを実施。Kn 33は2023 MNRAS表でHASH 4330・G147.2+08.3・Tを確認。Ra 50はPNnetでRaffaelliと座標を照合。Pe 1-4はSIMBADでHen 2-145およびPN VV' 130を確認し、VV表記は個別試験hold。Kronberger 33、Raffaelli 50も展開候補hold。RPZM 5の索引検索に出たM6広視野yii7dxの本文はRPZM 36を指し対象外。MPA J1602-5603aの接尾辞を維持。原投稿候補0、全30件SEARCHED_UNCONFIRMED。索引不発はネイティブ0件でない。実画像・ALL/ANY比較未実施。候補台帳コミット59173b49fea325bfcb01c196ff7fb03a4d06e32f。保存確認時点候補1558件（{"PROVISIONAL":251,"SEARCHED_UNCONFIRMED":1307}）、ブラウザ93件（{"SAMPLED":62,"VERIFIED":31}）、VERIFIEDかつ採用あり14件、優先88件のブラウザ記録88件。main・代表画像・ブラウザ台帳は変更せず、明示承認まで最終統合禁止。
