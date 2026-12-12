@@ -1111,3 +1111,5 @@
 
 
 - PS1第5バッチ準備（2026-12-13 JST）：第4バッチの19登録・181保留・累計台帳1291/4692（残3401）、大型31/88、初回探索88/88を維持。原ZIP Library /PNmap_PS1_batch4_20261213.zip（libfile_090ba93f17a081919d05c31807145008）保存確認。4採否台帳の24+120+200+200=544 IDは重複0。最新HASH全4692 IDを埋込JSON連結で復元、overview1411、featured/offline・分類矛盾2573・既精査544 ID除外後、PS1現条件（T/L・Dec>=-29・長径15秒角以上）の残97件（T50/L47）を独立照合。第4台帳registeredの整数IDと旧台帳のobjectを両対応、sparse checkoutに第4台帳追加。第5バッチは最大97件、既存1.5秒間隔・取得上限・停止条件・非公開レビュー維持。今回新規実画像精査0、登録0、差替え0。次回は新runの成果物を確認し全画像目視・同定・権利確認後にのみ登録。実行結果・公開実表示・独立WCS未確認。app/index・既存画像・AstroBin・非画像UI変更なし。
+
+- PS1第5バッチ取得run 49020571791 の実行開始を確認（https://github.com/Dopa-gaki/.github.io/actions/runs/49020571791）。起動commit 69e49dd3b1d53b0f386064a1e709532f32a0478e。script/workflow/HANDOFF各blob再取得一致。画像取得・精査・公開は未確認、次回はこのrunの成果物を優先し重複起動しない。
