@@ -142,10 +142,13 @@ function nextCheckLabel(j,s,now=Date.now()){
  if(s.paused)return '送信保留中（全体停止・制限）';
  const owner=handoffOwner(s.jobs||[]),due=Number.isFinite(j.next)?j.next:now;
  const held=owner&&owner.id!==j.id&&(j.handoffHoldOwner||due<=now&&!j.responsePending&&j.transition!=='await-url');
- const what=held?'引き継ぎ待ち（'+(owner.name||owner.id)+'）・再確認':j.responsePending?'送信可能状態の再確認':j.transition?'引き継ぎ再確認':'次の実行確認';
- const fallback=fallbackSendAt(j),suffix=fallback===null?'':' ／ 定時送信 '+new Date(fallback).toLocaleTimeString()+(fallback<=now?'（期限到達・送信可能時に実行）':'');
- if(due<=now)return what+'：実行待ち（'+Math.floor((now-due)/1000)+'秒超過）'+suffix;
- return what+' '+new Date(due).toLocaleTimeString()+'（'+Math.ceil((due-now)/1000)+'秒後）'+suffix;
+ const what=held?'引き継ぎ待ち（'+(owner.name||owner.id)+'）・再確認':j.responsePending?'次回送信試行（送信可否確認）':j.transition?'引き継ぎ再確認':'次回実行確認';
+ const format=at=>{const d=new Date(at);return d.toDateString()===new Date(now).toDateString()?d.toLocaleTimeString():d.toLocaleString();};
+ const duration=ms=>{const sec=Math.floor(Math.max(0,ms)/1000),h=Math.floor(sec/3600),m=Math.floor(sec%3600/60);return (h?h+'時間':'')+(m||h?m+'分':'')+sec%60+'秒';};
+ const fallback=fallbackSendAt(j);
+ const checks=[{at:due,label:what+' '+format(due)+(due<=now?'（実行待ち・'+duration(now-due)+'超過）':'（'+Math.ceil((due-now)/1000)+'秒後）')}];
+ if(fallback!==null)checks.push({at:fallback,label:(fallback<=now?'本来の定時送信予定 ':'定時送信期限 ')+format(fallback)+(fallback<=now?'（'+duration(now-fallback)+'超過・送信可能時に実行）':'')});
+ return checks.sort((a,b)=>a.at-b.at).map(x=>x.label).join(' ／ ');
 }
 // The configured interval is used in fixed mode and for recovery, not as an adaptive wait floor.
 function effectiveInterval(j){return intervalFloor(j);}
