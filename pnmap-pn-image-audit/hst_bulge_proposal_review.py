@@ -24,7 +24,7 @@ def req(method,url,**kw):
     if r.status_code in (429,503):raise RuntimeError("Upstream stop "+str(r.status_code))
     r.raise_for_status();return r
 proposals=["9356","11185"]
-allowed_ids=set([114,1286])
+excluded_ids={201,778,153,251,747,996,660,819,1222,269,337,523,1204,58,74,580,125,134,140,151,161,4108,4109,210,1160,1185,482,1209,1239,1242,541}
 observations=[]
 for page in range(1,11):
     q={"service":"Mast.Caom.Filtered","params":{"columns":"*","filters":[{"paramName":"obs_collection","values":["HST"]},{"paramName":"proposal_id","values":proposals},{"paramName":"dataproduct_type","values":["image"]}]},"format":"json","pagesize":500,"page":page}
@@ -49,7 +49,7 @@ for obs in public:
 by_id={r["hashId"]:r for r in rows}
 queue=[];audit=[]
 for i,obs in matches.items():
-    if i not in allowed_ids:continue
+    if i in excluded_ids:continue
     r=by_id[i]
     target={"id":i,"png":r["id"],"name":r["name"],"ra":r["ra"],"dec":r["dec"],"major":r["major"],"classification":r["hashStatus"]}
     bands=sorted({str(o.get("filters","")) for d,o in obs if o.get("filters")})
@@ -61,7 +61,7 @@ for i,obs in matches.items():
 queue.sort(key=lambda r:(-len(r["filters"]),-(r["major"] or 0),r["id"]))
 (out/"match-audit.json").write_text(json.dumps({"publicRows":len(public),"unmatchedRows":unmatched,"rows":audit,"candidates":len(queue),"existingProfiles":len(profiles)},indent=2))
 images=[];results=[]
-for t in queue[:14]:
+for t in queue[:24]:
     rec={"target":t,"state":"not_approved"}
     try:
         response=req("GET",SIA,params={"POS":f'{t["ra"]},{t["dec"]}',"SIZE":"0.001","format":"image/fits","imagetype":"best","inst":"WFPC2","proprietary":"false"})
