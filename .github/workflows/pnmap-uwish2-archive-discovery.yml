@@ -53,15 +53,16 @@ jobs:
                       if 'html' not in record['content_type'].lower():
                           record['state']='non_html_review'
                       else:
-                          soup=BeautifulSoup(data,'html.parser')
+                          soup=BeautifulSoup(bytes(data),'html.parser')
                           record['title']=soup.title.get_text(strip=True) if soup.title else ''
                           record['links']=[{'url':urljoin(r.url,a['href']),'label':a.get_text(' ',strip=True)} for a in soup.select('a[href]') if urlparse(urljoin(r.url,a['href'])).scheme in ('https','http')][:300]
                           record['forms']=[{'action':urljoin(r.url,f.get('action','')),'method':f.get('method','get'),'fields':[{'name':x.get('name'),'type':x.get('type',''),'label':x.get('placeholder','')} for x in f.select('input[name],select[name]')]} for f in soup.select('form')][:20]
                           record['state']='metadata_only'
                           (out/f'page-{i}.html').write_bytes(data)
-              except (requests.RequestException,ValueError) as e:
+              except (requests.RequestException,ValueError,TypeError) as e:
                   record.update(state='failed',error=str(e))
               report.append(record)
+              (out/'partial.json').write_text(json.dumps(report,indent=2))
           (out/'summary.json').write_text(json.dumps({'targets':36,'results':report,'imagesRetrieved':0,'publication':False},indent=2))
           PY
       - uses: actions/upload-artifact@v4
