@@ -1116,3 +1116,5 @@
 
 
 - SkyMapper DR4南天別経路の限定試験（2026-12-13 JST）：第5 PS1 run 49020571791 はin_progress、artifact 0、重複起動なし。公式SIA v1 https://skymapper.anu.edu.au/how-to-access/ は10分角未満のFITS cutoutとCOVERS指定、CSV応答を提供。https://skymapper.anu.edu.au/how-to-cite/ ・DOI10.25914/5M47-S621 を確認、公開取得と個別再配布許諾は区別（権利未確定・公開禁止）。前回CDS HiPSの取得失敗を反復せず、公式APIから候補メタデータを試験取得する。現行HASH4692、overview1411、featured/offline照合、True・Dec<-29・長径20–390秒角・2573除外で250候補、うち大型1。大型最大4＋高銀緯8の9件を限定選定（2815,797,888,839,958,1089,23352,23354,900）。実カバレッジ未確認。公式APIへのweb直接アクセス失敗のためread-only ActionsでCSV試験、1.5秒間隔・4MiB上限・429/503/接続障害停止、同一concurrency groupでPS1と並行取得しない。plan/script/workflowを保存。今回はメタデータ試験のみ、実画像精査0、登録0、差替え0、台帳1291/4692（残3401）、大型31/88、初回探索88/88。次回はPS1第5成果物優先、SkyMapper実メタデータ確認後にFITSのWCS・被覆・合成と権利を確認する。app/index/AstroBin/既存画像変更なし、実行検証未了。
+
+- SkyMapper SIA metadata pilot run 49020976971 pending（https://github.com/Dopa-gaki/.github.io/actions/runs/49020976971）、起動commit 3f0fb45fbb81822eaa0832fcb335fdc75296833c、4ファイルmain再取得一致。PS1第5バッチと同一concurrency groupのため順次取得。直接の画像取得・レビュー結果未確認。次回は既存runを確認し重複起動しない。
