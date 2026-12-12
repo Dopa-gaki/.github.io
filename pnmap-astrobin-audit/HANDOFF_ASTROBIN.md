@@ -200,3 +200,6 @@ AstroBin外部索引10グループと個別・文献検索を実施。保存直�
 
 ## 2026-12-12 20:56 JST T/L 小径PN 30天体候補調査
 保存直前HEAD 9a163a5d5164f0d09ac0c20711f6be1fc95c974b を取得。外部AstroBin索引10グループ、追加個別索引・PNnet・SIMBAD照合を実施。未登録IDのみ追加、重複見送り0。全件SEARCHED_UNCONFIRMED、原投稿未取得。StDr 25（HASH 32544）とStDr 160、Pre 13/59、Ek 15をPNnetで照合し展開表記を試験候補化。StDr Objet 25は混同回避、St Objet 8とStDr Objet 8は座標照合できず別名追加保留。Bl DはSIMBADでPN Bl 1-D、PN Al 2-L、UWISH2 G358.23394-01.18468を確認。短い名称のhold維持。外部索引不発はネイティブ0件でない。実画像・ALL/ANY比較なし。保存予定件数：候補1258件（{"PROVISIONAL":246,"SEARCHED_UNCONFIRMED":1012}）、ブラウザ44件（{"SAMPLED":39,"VERIFIED":5}）、VERIFIEDかつ採用あり4件。main・画像・ブラウザ台帳は変更せず、明示承認まで最終統合禁止。
+
+## 2026-12-12 T/L 小径PN 30天体候補追加
+保存直前HEAD bb72e728394187c990fd568b99aed3d28bcfbfbb 取得、重複見送り0。外部AstroBin索引10グループ、個別・文献照合を実施。Pu 2 (173.5+03.2) は目的PN明記の投稿候補5 ID（原投稿本文取得3、索引のみ2）と自動注釈のみ8 IDを分離。PK173+03.1の小数点付き表記を追加。Sh2-232は前景H II領域で別名ではない。Te 8 = Sab 141、IPHASX J194940.9+261521 = Sab 116を2021 MNRAS Table 3検索抜粋で照合、Te 8の丸め違い081.1-03.9は撮影者の外部投稿で確認。短い名称hold維持。原投稿候補1天体、残り未確認。ネイティブ検索ページ再取得は18行のみ、実画像・ALL/ANY比較未実施。候補1288件（{"PROVISIONAL":247,"SEARCHED_UNCONFIRMED":1041}）、ブラウザ44件（{"SAMPLED":39,"VERIFIED":5}）、VERIFIEDかつ採用あり4件。main・代表画像・ブラウザ台帳変更なし、明示承認まで最終統合禁止。
