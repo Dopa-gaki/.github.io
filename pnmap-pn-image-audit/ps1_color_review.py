@@ -22,14 +22,15 @@ featured=re.search(r"^const featuredImages = \{([\s\S]*?)^\};",app,re.M)[1]
 offline=re.search(r"^const PN_FEATURED_OFFLINE_SPECS=(.*?);\s*$",app,re.M)[1]
 q=[r for r in rows if r["hashId"] not in profiles and r["id"] not in featured and r["id"] not in offline and r["hashStatus"] in ("T","L") and r["dec"]>=-29 and (r["major"] or 0)>=15]
 # Classification conflict noted in previous audit; no image approval.
-q=[r for r in q if r["hashId"]!=2573]
+reviewed={32539,691,8331,32548,33562,31787,706,33574,423,686,770,23432,23447,748,23351,241,10894,15802,779,475,1304,22849,4359,10886}
+q=[r for r in q if r["hashId"]!=2573 and r["hashId"] not in reviewed]
 def lat(r):
     m=re.search(r"[+-](\d+(?:\.\d+)?)(?:[A-Za-z]*)$",r["id"])
     return float(m.group(1)) if m else -1.0
 # All large eligible targets, then moderate extended targets away from the plane.
 large=sorted((r for r in q if r["major"]>=300),key=lambda r:-r["major"])
 medium=sorted((r for r in q if 20<=r["major"]<=150),key=lambda r:(r["hashStatus"]!="T",-lat(r),-r["major"]))
-targets=(large+medium)[:24]
+targets=(large+medium)[:120]
 assert len(targets)==len({r["hashId"] for r in targets})
 write("candidate-plan.json",{"eligible":len(q),"targets":targets,"existingProfiles":len(profiles),"rights":RIGHTS})
 s=requests.Session();s.headers["User-Agent"]="PNmap bounded PS1 public image review"
