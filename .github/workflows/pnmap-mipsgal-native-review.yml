@@ -66,45 +66,7 @@ jobs:
                   if root.get('status')!='ok': raise RuntimeError('archive returned '+str(root.get('status')))
                   links=[x.text.strip() for x in root.findall('./images/cutouts/fits') if x.text]
                   rec['all_fits_links']=links
-                  links=[link for link in links if re.search(r'_MG\d{4}[pn]\d{3}_024\.fits
-                  metadata=root.findtext('./images/metadata')
-                  if metadata:
-                      m,_=fetch(metadata.strip(),2*1024*1024);prefix.with_suffix('.tbl').write_bytes(m);rec['metadata_sha256']=digest(m)
-                  for j,link in enumerate(links):
-                      product=dict(url=link);rec['products'].append(product)
-                      try:
-                          data,actual=fetch(link,32*1024*1024)
-                          product['fits_sha256']=digest(data)
-                          path=out/f"{t['id']}-{j}.fits";path.write_bytes(data)
-                          with fits.open(io.BytesIO(data),memmap=False) as hdus:
-                              hdu=next(h for h in hdus if h.data is not None and h.data.ndim==2)
-                              w=WCS(hdu.header).celestial
-                              c=SkyCoord(t['ra']*u.deg,t['dec']*u.deg)
-                              a=np.asarray(hdu.data,dtype=float)
-                              size=max(60,t['major']*3)*u.arcsec
-                              cut=Cutout2D(a,c,(size,size),wcs=w,mode='strict')
-                              valid=np.isfinite(cut.data)
-                              product.update(shape=list(a.shape),crop_shape=list(cut.data.shape),valid_fraction=float(valid.mean()),header={k:str(hdu.header.get(k,'')) for k in ['TELESCOP','INSTRUME','BUNIT','OBJECT','ORIGIN','WAVELEN','CREATOR']})
-                              if valid.mean()<0.9:raise RuntimeError('insufficient valid crop')
-                              lo,hi=np.percentile(cut.data[valid],[5,99.5])
-                              if not hi>lo:raise RuntimeError('flat data')
-                              img=np.arcsinh(np.clip((cut.data-lo)/(hi-lo),0,1)*10)/np.arcsinh(10)
-                              img=np.nan_to_num(img)
-                              png=out/f"{t['id']}-{j}.png"
-                              Image.fromarray(np.flipud(np.uint8(img*255))).save(png)
-                              product.update(png=png.name,png_sha256=digest(png.read_bytes()),display='native-pixel grayscale, percentile 5–99.5 asinh stretch; not approved')
-                      except Exception as e:product['error']=str(e)
-                  rec['state']='review_pending' if any('png' in p for p in rec['products']) else 'no_review_image'
-              except Exception as e:rec.update(state='error',error=str(e))
-              finally:(out/'results.json').write_text(json.dumps(records,ensure_ascii=False,indent=2))
-          PY
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: pnmap-mipsgal-native-review
-          path: review/
-          retention-days: 7
-,urlparse(link).path,re.I)]
+                  links=[link for link in links if re.search(r'_MG\d{4}[pn]\d{3}_024\.fits$',urlparse(link).path,re.I)]
                   rec['science_fits_links']=links
                   if not links or len(links)>12: raise RuntimeError('missing science mosaic or science product count above safety cap')
                   metadata=root.findtext('./images/metadata')
