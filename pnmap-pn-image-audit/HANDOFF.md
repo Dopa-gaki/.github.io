@@ -1127,3 +1127,5 @@
 
 
 - SkyMapper DR4実CSVの観測選別とFITS限定試験（2026-12-13 JST）：前回成果物16636698462のZIPを実解析。9 CSV計226行、各g/r/iの実メタデータ・FWHM・露光・zpapprox・get_fits/get_maskを確認。Trueで既profileなしの3件（2815 PHR J1408-6106 307″、839 K 1-28 54″、958 Lo 8 132″）について、100秒main観測、FWHM3.5″以下、zpapprox優先の各波長実IDを選択。PRTM1は条件を満たすr main観測がないため今回は除外。公式取得仕様 https://skymapper.anu.edu.au/how-to-access/、出典 https://skymapper.anu.edu.au/how-to-cite/、DR4論文 https://doi.org/10.1017/pasa.2024.53 。権利未確定につき非公開研究レビュー限定。最大18リクエスト、1.5秒間隔・24MiB/応答・2048px上限・HTTPS正規ホスト、429/503/接続障害停止、FITS WCSとマスクWCS一致・全非ゼロmask除外、共通TAN再投影・各波長及び共通有限値被覆95%以上、i/r/g割当RGB（独立百分位ストレッチ、測光較正色ではない）、元FITS/マスク・SHA256・比較シート保存。実行・画像品質・許諾は未確認、公開自動化なし。今回新規実画像精査0、登録0、差替え0、累計1299/4692（残3393）、大型31/88、PS1精査641完了。次回は新run成果物を取得・目視・同定・権利照合、採用条件を満たすもののみ公開検討。app/index/AstroBin・既存画像・非画像UI維持。
+
+- SkyMapper FITS試験 run 49022201490 in_progress、起動commit 9a752e0b4aaafd7313d4c83f99e9d0aac0bc2288、plan/script/workflow/HANDOFF全4ファイルmain再取得一致。成果物取得・実画像確認未了、重複起動しない。
