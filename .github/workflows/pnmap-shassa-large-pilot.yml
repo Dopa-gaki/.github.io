@@ -1,0 +1,83 @@
+name: PNmap SHASSA large PN pilot
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/pnmap-shassa-large-pilot.yml']
+permissions:
+  contents: read
+concurrency:
+  group: pnmap-survey-review
+  cancel-in-progress: false
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install requests astropy numpy pillow
+      - name: Retrieve six large PN cutouts for review only
+        run: |
+          python - <<'PY'
+          import requests, time, json, hashlib, io, pathlib
+          import numpy as np
+          from astropy.io import fits
+          from astropy.wcs import WCS
+          from astropy.coordinates import SkyCoord
+          import astropy.units as u
+          from PIL import Image, ImageDraw
+          targets=[(2590,'FP J0905-3033',136.21704,-30.53983,882),(2571,'BMP J0733-3108',113.3503,-31.13463,697),(3238,'BMP J1759-3321',269.93839,-33.35361,670),(973,'Hen 2-111',218.32688,-60.82669,660),(33644,'Fal 1',105.83958,-34.06258,600),(33561,'StDrLu 1',234.51721,-59.59038,480)]
+          out=pathlib.Path('review');out.mkdir()
+          rows=[]; sheet=Image.new('RGB',(960,700),'#222222'); draw=ImageDraw.Draw(sheet)
+          url='https://alasky.cds.unistra.fr/hips-image-services/hips2fits'
+          for i,(hid,name,ra,dec,major) in enumerate(targets):
+              row=dict(id=hid,name=name,ra=ra,dec=dec,major=major,status='pending')
+              rows.append(row)
+              fov=major*2.5/3600
+              # Native sampling is 48 arcsec; use 32-128 pixels, not a misleading high resolution.
+              n=max(32,min(128,round(fov*3600/48)))
+              params=dict(hips='CDS/P/SHASSA/H',width=n,height=n,fov=fov,projection='TAN',coordsys='icrs',ra=ra,dec=dec,format='fits')
+              try:
+                  time.sleep(1.5)
+                  with requests.get(url,params=params,timeout=(15,45),stream=True,allow_redirects=False) as r:
+                      row['url']=r.url;row['http']=r.status_code
+                      if r.status_code in (429,503):
+                          row['status']='rate_or_service_stop';break
+                      r.raise_for_status()
+                      if r.status_code!=200: raise ValueError('unexpected response')
+                      buf=bytearray()
+                      for chunk in r.iter_content(65536):
+                          buf.extend(chunk)
+                          if len(buf)>4*1024*1024: raise ValueError('response exceeds 4 MiB')
+                  raw=bytes(buf);(out/f'{hid}.fits').write_bytes(raw)
+                  row['fits_sha256']=hashlib.sha256(raw).hexdigest()
+                  with fits.open(io.BytesIO(raw)) as hd:
+                      data=np.squeeze(hd[0].data).astype(float);w=WCS(hd[0].header).celestial
+                  if data.shape!=(n,n): raise ValueError('unexpected shape')
+                  center=w.pixel_to_world((n-1)/2,(n-1)/2)
+                  err=center.separation(SkyCoord(ra*u.deg,dec*u.deg)).arcsec
+                  valid=np.isfinite(data);row.update(native_shape=list(data.shape),center_error_arcsec=float(err),finite_fraction=float(valid.mean()))
+                  if valid.mean()<.95 or err>48: raise ValueError('coverage or center')
+                  lo,hi=np.percentile(data[valid],[5,99.5])
+                  if hi<=lo: raise ValueError('constant image')
+                  pix=np.uint8(np.clip((np.nan_to_num(data,nan=lo)-lo)/(hi-lo),0,1)*255)
+                  im=Image.fromarray(np.flipud(pix)).resize((320,320),Image.Resampling.NEAREST)
+                  im.save(out/f'{hid}.png')
+                  row['png_sha256']=hashlib.sha256((out/f'{hid}.png').read_bytes()).hexdigest()
+                  row['status']='review_required';row['stretch']=[float(lo),float(hi)]
+                  x=(i%3)*320;y=(i//3)*350
+                  sheet.paste(im.convert('RGB'),(x,y));draw.text((x+4,y+322),f'{hid} {name} / {n}px native',fill='white')
+              except requests.RequestException as e:
+                  row.update(status='network_or_http_error',error=str(e));break
+              except Exception as e:
+                  row.update(status='rejected',error=str(e))
+          sheet.save(out/'contact.png')
+          (out/'results.json').write_text(json.dumps(dict(survey='SHASSA Halpha',native_arcsec=48,rights='review only; verify original acknowledgement and individual use terms',source='https://amundsen.astro.swarthmore.edu/SHASSA/',rows=rows),indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pnmap-shassa-large-pilot
+          path: review/
+          retention-days: 7
