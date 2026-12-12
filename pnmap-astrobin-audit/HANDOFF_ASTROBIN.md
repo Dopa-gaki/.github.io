@@ -50,3 +50,6 @@ HaWe 4（HDW 3）、Pa 161、EGB 9（StDr 137）の原投稿メタデータ8件�
 
 ## 2026-12-12 11:37 JST 優先PN新規16天体
 Fal 1（wr5dh1、発見者本人、Fal Object 1 / Kyber Crystal Nebula）とKn 63（85nwfu、Kronberger 63）の原投稿2件を取得。We 2-34は観測所ページからAstroBin nu7ybvへのリンクを確認したが直接取得不可。その他13件は外部カタログまたは撮影者ページによる識別・別名調査で原投稿未確認。StDr 20とStDr Objet 20、Dr 29とStDr 29は異なる天体であり混同を避ける。StDr 140のLori's Nebula、MoMiJi 1のMohan-Mishra-Jimenez 1を候補化。公式APIは認証鍵が必要で、基本検索のみ提供し、subject検索100件制限とfair use規定がある。認証情報なし、未使用。ネイティブANY/ALL結果と実画像未検証。累計72記録（暫定48、原投稿未確認24、確定0）、優先88件中68記録、残20。公開main変更なし、明示承認まで最終統合開始禁止。
+
+## 2026-12-12 効率化・バッチ調査
+priority_review_queue.json を新設。優先88天体について原則3初期試験（単一語ALLを2つ、候補のANYを1つ、計264設定）を一括生成。未調査候補の生成は調査完了と数えない。キューは派生スナップショット、正式台帳astrobin_search.jsonを正とし、sourceLedgerShaで鮮度確認、更新前SHAで競合検出。ネイティブ比較時は最初の3設定で候補を絞り、追加別名の限界寄与・誤ヒットを確認して必要時のみ検索を増やす。検索結果は投稿IDで集合比較し、同一撮影の重複・別天体・画角外・注釈のみを別分類。生の件数を最適化指標としない。外部インデックスは複数天体をバッチ検索し、原投稿未取得の希少天体は未確認にして次へ進む。外部検索2バッチでFP J0905-3033、RCW 24、BMP J0642-0417、BMP J0733-3108、BMP J1759-3321、IPHASX J195328.9+370957の6天体を照合、原投稿取得0、全てSEARCHED_UNCONFIRMED。累計78記録（暫定48、原投稿未確認30、確定0）、優先74/88、未登録14。AstroBin規約 https://welcome.astrobin.com/terms-of-service は無許可自動スクレイピングを禁止、公式API https://welcome.astrobin.com/application-programming-interface は認証が必要でネイティブ検索と同等性未確認。無許可の直接自動取得はしない。検索画面の結果を実見できる環境で検証を優先し、現在は確定0を維持。公開main変更なし、明示承認まで統合禁止。
