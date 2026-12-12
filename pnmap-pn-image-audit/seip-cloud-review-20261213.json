@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-13",
+  "run": 49017063233,
+  "artifact": 16635140819,
+  "library": "/PNmap_SEIP_cloud_20261213.zip",
+  "processed": 5,
+  "images": 1,
+  "reviewed": 1,
+  "registered": 0,
+  "held": 5,
+  "review": "All nine FITS section SHA-256 values and one JPEG SHA-256 matched results.json; JPEG 512x512 independently opened and visually inspected. Nominal footprint is not equivalent to finite data coverage. No image accepted.",
+  "results": [
+    {
+      "id": 2815,
+      "name": "PHR J1408-6106",
+      "png": "312.1+00.3",
+      "state": "hold",
+      "jointCoverage": 0.9965133666992188,
+      "sha256": "3058835f9394ccb235f5a765cd33bf938a1eb80a646255bf2f862f18db0f8bf2",
+      "reason": "Target center lacks identifiable nebular outline. Bright red extended object at lower edge cannot be identified as the target. SIMBAD optical position 14:08:51.7 -61:06:27 and 5.12 x 4.40 arcmin; retain existing HASH classification; independent FITS WCS verification pending.",
+      "identitySource": "https://simbad.idia.ac.za/simbad/sim-id?Ident=%403360736&Name=PHR+J1408-6106&submit=submit"
+    },
+    {
+      "id": 2829,
+      "name": "PHR J1432-6138",
+      "state": "hold",
+      "reason": "IRAC1 coverage 76.90%"
+    },
+    {
+      "id": 3064,
+      "name": "PHR J1724-3859",
+      "state": "hold",
+      "reason": "IRAC4 coverage 0%"
+    },
+    {
+      "id": 4349,
+      "name": "Te 1",
+      "state": "hold",
+      "reason": "IRAC4 coverage 0%"
+    },
+    {
+      "id": 2449,
+      "name": "PHR J1844-0517",
+      "state": "hold",
+      "reason": "IRAC4 coverage 83.95%"
+    }
+  ],
+  "next": "Avoid repeating identical SEIP requests; prioritize optical/narrowband data and PS1 batch 3 review. Do not lower identity/coverage acceptance criteria."
+}
