@@ -15,7 +15,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          sparse-checkout: pnmap-pn-image-audit/mipsgal-extended-emission-candidate-plan-20261213.json
+          sparse-checkout: pnmap-pn-image-audit/mipsgal-fig2-followup-plan-20261213.json
           sparse-checkout-cone-mode: false
       - uses: actions/setup-python@v5
         with:
@@ -34,9 +34,9 @@ jobs:
           import astropy.units as u
           from PIL import Image
           out=pathlib.Path('review');out.mkdir()
-          plan=json.loads(pathlib.Path('pnmap-pn-image-audit/mipsgal-extended-emission-candidate-plan-20261213.json').read_text())
-          targets=[t for t in plan['targets'] if t['id']==2226]
-          assert len(targets)==1
+          plan=json.loads(pathlib.Path('pnmap-pn-image-audit/mipsgal-fig2-followup-plan-20261213.json').read_text())
+          targets=sorted(plan['targets'],key=lambda t:-t['major'])
+          assert len(targets)==7 and {t['id'] for t in targets}=={1101,2107,2056,2066,2082,2118,1196}
           last=0
           def fetch(url,cap,params=None):
               global last
