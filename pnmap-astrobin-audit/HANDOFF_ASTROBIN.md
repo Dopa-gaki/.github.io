@@ -68,3 +68,6 @@ ChatGPTは別名・通称・表記違い・検索候補の調査を継続し、a
 
 ## 2026-12-12 分担開始・候補追加19天体
 ChatGPT側で外部検索による候補収集を実施し、Abell 71/62/38/72/65/16/84/5/82、Sh2-42/71、NGC 6781/2371-72/2346/4361、IC5148/50、Abell78/30/22の19件を台帳に追加（原投稿候補105 ID、16天体、原投稿未確認3天体）。Abell71=Sh2-116を2025年MNRAS論文とSIMBADで照合。NGC2346のButterfly Nebula、IC5148のRotten Egg Nebula、Abell82のHeart Nebulaは名称衝突のため初期ANYから除外。NGC2371/72の複数番号・Candy-Wrapper、IC5148のSpare Tire/Tyre、NGC6781のSnow Globe/Ghost of the Moonを候補化。候補台帳は124件、ブラウザ検証台帳は0件。実画像比較と確定判定はCodex担当。候補台帳最新版を使用し、古いキューは補助扱い。公開main変更なし、明示承認まで最終統合開始禁止。
+
+## 効率化：全HASH天体の候補一括生成
+mainの既存カタログ別名（ALIASES/EXTRA_ALIASES/CALDWELL_ALIASES/ACKER_1992_ALIASES/SIMBAD_TAP_ALIASES、歴史的座標クロスマッチ、通称）を読み取り、catalogue_seed_T.json (3358件)、catalogue_seed_L.json (459件)、catalogue_seed_P.json (875件) に全4692件・計24622候補を生成。2825件は複数の元名称、749件は曖昧名等の保留語を含む。これは検索実績のない自動生成候補であり、調査済み・確定とは数えない。候補台帳124件を優先し、未登録天体はseedを起点に外部資料で別名や有用性を確認する。既存別名の再収集や検索根拠のない表記の過剰試験を減らす。Codexは候補台帳を優先し、空き時間にはseedを利用できるが、語の衝突・誤同定を確認してから採用する。seedは派生データで、候補台帳とブラウザ結果は独立維持。各バッチで最新版を取得し、確認済みを飛ばす。main変更なし、明示承認まで最終統合禁止。
