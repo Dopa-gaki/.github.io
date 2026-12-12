@@ -52,7 +52,10 @@ for row in review["rows"]:
     output=dest/f"{i}.jpg"
     crop=im.convert("RGB").crop(tuple(review["crop"]))
     assert crop.size==(1198,1198)
-    crop.save(output,quality=92,subsampling=0,optimize=True)
+    crop.save(output,quality=92,subsampling=0,optimize=False)
+    with Image.open(output) as check:
+        assert check.size==(1198,1198) and check.format=='JPEG'
+        check.load()
     sha=hashlib.sha256(output.read_bytes()).hexdigest()
     url="https://dopa-gaki.github.io/.github.io/"+output.as_posix()
     release={"label":row["name"]+" · Gemini GMOS Hα · single-band intensity pseudocolor · 1198×1198",
