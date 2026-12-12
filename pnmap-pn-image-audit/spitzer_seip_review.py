@@ -48,13 +48,14 @@ def stretch(a):
     if not hi>lo: raise ValueError("flat image")
     return np.arcsinh(8*np.clip((a-lo)/(hi-lo),0,1))/np.arcsinh(8)
 results=[]; images=[]
-for t in plan["targets"][:12]:
+retry_ids = {2829, 2449, 3064, 4349}  # actual SIA responses: complete IRAC triplets <=64 MiB per band
+for t in [t for t in plan["targets"] if t["id"] in retry_ids]:
     ident=t["id"]
     rec={"target":t,"rights":rights,"datasetDOI":"10.26131/IRSA433","state":"not_approved"}
     try:
         xml=get(base, {"COLLECTION":"spitzer_seip","POS":f"CIRCLE {t['ra']} {t['dec']} 0.003"}, 8*1024*1024)
         (out/f"{ident}.xml").write_bytes(xml)
-        table=votable.parse_single_table(io.BytesIO(xml)).to_table()
+        table=votable.parse_single_table(io.BytesIO(xml)).to_table(use_names_over_ids=True)
         groups={}
         for row in table:
             url=asstr(row["access_url"])
@@ -102,4 +103,4 @@ if images:
             im.thumbnail((256,256));sheet.paste(im,(x,y+26))
         draw.text((x+3,y+3),f"{ident} {name}",fill="white")
     sheet.save(out/"review.jpg",quality=92)
-write("summary.json",{"planned":min(12,len(plan["targets"])),"processed":len(results),"images":len(images),"stopped":any(r.get("stopped") for r in results)})
+write("summary.json",{"planned":len(retry_ids),"processed":len(results),"images":len(images),"stopped":any(r.get("stopped") for r in results)})
