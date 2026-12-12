@@ -24,6 +24,7 @@ jobs:
             /pnmap-pn-image-audit/ps1_color_review.py
             /pnmap-pn-image-audit/ps1-trial-review-20261213.json
             /pnmap-pn-image-audit/ps1-batch2-review-20261213.json
+            /pnmap-pn-image-audit/ps1-batch3-review-20261213.json
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
@@ -47,3 +48,5 @@ jobs:
 # Third batch: 200 new targets; exclude both complete review ledgers.
 
 # Retry third batch after distinguishing trial hold count from ID list.
+
+# Fourth batch: exclude all 344 previously reviewed targets.
