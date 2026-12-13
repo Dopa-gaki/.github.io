@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "updatedDate": "2026-12-13",
+  "baseLedgerSha": "8fb3377795780d7e246834cd62560e2079225780",
+  "policy": "Independent pending delta; no adopted settings; merge by PNmap ID only after review.",
+  "records": {
+    "006.0+02.8": {
+      "id": "006.0+02.8",
+      "hashId": 175,
+      "name": "Th 4-3",
+      "majorArcsec": 0,
+      "priority300arcsec": false,
+      "status": "SEARCHED_UNCONFIRMED",
+      "verifiedOptimal": false,
+      "adopted": null,
+      "candidate": {
+        "query": "\"Th 4-3\" \"Th4-3\" \"PN Th 4-3\" \"ESO 589-07\" \"ESO 589-7\" \"Sa 3-78\" \"ARO 259\" \"PK 006+02 1\" \"PK006+02 1\" \"PN G006.0+02.8\" \"PNG 006.0+02.8\" \"IRAS 17456-2215\" \"GSC2 S223100270631\"",
+        "matchType": "ANY",
+        "terms": [
+          "Th 4-3",
+          "Th4-3",
+          "PN Th 4-3",
+          "ESO 589-07",
+          "ESO 589-7",
+          "Sa 3-78",
+          "ARO 259",
+          "PK 006+02 1",
+          "PK006+02 1",
+          "PN G006.0+02.8",
+          "PNG 006.0+02.8",
+          "IRAS 17456-2215",
+          "GSC2 S223100270631"
+        ],
+        "hold": []
+      },
+      "evidence": {
+        "id": "006.0+02.8",
+        "name": "Th 4-3",
+        "terms": [
+          "Th 4-3",
+          "Th4-3",
+          "PN Th 4-3",
+          "ESO 589-07",
+          "ESO 589-7",
+          "Sa 3-78",
+          "ARO 259",
+          "PK 006+02 1",
+          "PK006+02 1",
+          "PN G006.0+02.8",
+          "PNG 006.0+02.8",
+          "IRAS 17456-2215",
+          "GSC2 S223100270631"
+        ],
+        "evidence": [],
+        "uniqueCandidatePosts": 0,
+        "nativeCount": null,
+        "verifiedOptimal": false,
+        "sourceType": "External indexed search, not native AstroBin results",
+        "searchQueries": [
+          "site:astrobin.com (\"Th 4-3\" OR \"Th4-3\" OR \"IRAS 17456-2215\" OR \"PN G006.0+02.8\" OR \"ESO 589-7\")",
+          "site:astrobin.com \"ARO 259\"",
+          "site:astrobin.com (\"Sa 3-78\" OR \"PK 006+02 1\" OR \"GSC2 S223100270631\")"
+        ],
+        "postUrls": [],
+        "externalSources": [
+          "https://simbad.idia.ac.za/simbad/sim-id?Ident=%402532505&Name=PN+Th++4-3&submit=submit",
+          "https://deepskycorner.ch/catalogs.de.php?cat=PNG&const=Sgr"
+        ],
+        "externalIrrelevantPostUrls": [],
+        "note": "SIMBAD identifies PN Th 4-3, ESO 589-7, IRAS 17456-2215, GSC2 S223100270631, PK 006+02 1, PN Sa 3-78, PN ARO 259 at J2000 17 48 37.390 -22 16 48.79. No target-specific original AstroBin post identified; this is not a native zero count. Candidate terms are untested as a union."
+      },
+      "nativeCount": null,
+      "verifiedRelevantCount": null,
+      "irrelevantCount": null,
+      "precision": null,
+      "reviewDate": "2026-12-13",
+      "source": {
+        "branch": "main",
+        "appSha": "de8d99e88fff25cd6952f375dfebc1ed5d2a1316",
+        "seedSha": "3ba8fa062c85cf839d34d64fb4981c65f836586e",
+        "hashStatus": "T"
+      },
+      "notes": "Native search entry exposed 18 navigation lines only; no image grid or ALL/ANY comparison. No adopted setting."
+    }
+  }
+}
