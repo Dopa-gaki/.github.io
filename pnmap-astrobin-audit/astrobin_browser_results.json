@@ -11796,6 +11796,83 @@
         "rationale": "The combined search displayed 85 hits; the three inspected images show the blue shell. The compact spelling returned four hits; its third image is Abell 73. The spaced-name search did not display a count, zero-result message, or result grid despite retries. Selection is provisional."
       },
       "notes": "Distinct post IDs were compared. Underlying exposures were not independently verified."
+    },
+    "017.3-21.9": {
+      "id": "017.3-21.9",
+      "name": "Abell 65",
+      "inputLedgerSha": "8fb3377795780d7e246834cd62560e2079225780",
+      "inputCandidate": {
+        "query": "\"Abell 65\" \"Abell65\" \"Sh2-52\" \"Sh2 - 52\" \"Sh 2-52\" \"PK017-21.1\" \"PK017-211\"",
+        "matchType": "ANY"
+      },
+      "checkedAt": "2026-12-14T04:25:33.313Z",
+      "status": "SAMPLED",
+      "tests": [
+        {
+          "query": "\"Abell 65\" \"Abell65\" \"Sh2-52\" \"Sh2 - 52\" \"Sh 2-52\" \"PK017-21.1\" \"PK017-211\"",
+          "matchType": "ANY",
+          "searchUrl": "https://app.astrobin.com/search?p=eJy7xahRklpRYqtq7qRqZFSWmFOaCqRVjR1BpKkzkHRMSs3JUTUyMDOF8IFMJAkM0eAMI11TI0xBIFsXiLFIAZlYtAR4Gxia6xoZ6hnikICLAxGIkZtYkpwRUlmAcL%2BjXyRcNj8vpzI4NbEoOcMzLySzJCe12DEvxSW1OLkos6AkMz%2BvGKIrLTGnOFXV3EWtIDE91dYQTAVnVgGZBgYAZcRLkA%3D%3D",
+          "nativeCount": 8450,
+          "checkedAt": "2026-12-14T04:25:33.313Z",
+          "checkedPostIds": [
+            "y9hxsb",
+            "fqxutn",
+            "9euukj"
+          ],
+          "relevantIds": [
+            "y9hxsb",
+            "9euukj"
+          ],
+          "irrelevantIds": [],
+          "uncertainIds": [
+            "fqxutn"
+          ],
+          "duplicateIds": [],
+          "outOfFrameIds": [],
+          "annotationOnlyIds": [],
+          "coverage": "Page 1, first 3 results, visual thumbnail review",
+          "topRelevantFraction": "2/3",
+          "titles": {
+            "y9hxsb": "PK017-211 / Abell 65 / Sh2 - 52 planetary nebula in Sagittarius",
+            "fqxutn": "Faint galaxy PGC 63654 and planetary nebula PK017-21.1",
+            "9euukj": "Abell 65 (Sh 2-52)"
+          }
+        },
+        {
+          "query": "\"Abell 65\"",
+          "matchType": "ALL",
+          "searchUrl": null,
+          "nativeCount": null,
+          "checkedPostIds": [],
+          "relevantIds": [],
+          "irrelevantIds": [],
+          "duplicateIds": [],
+          "outOfFrameIds": [],
+          "annotationOnlyIds": [],
+          "uncertainIds": [],
+          "coverage": "NONE",
+          "notes": "No result count or explicit zero displayed before timeout.",
+          "checkedAt": "2026-12-14T04:25:33.313Z"
+        },
+        {
+          "query": "\"Abell65\"",
+          "matchType": "ALL",
+          "searchUrl": null,
+          "nativeCount": null,
+          "checkedPostIds": [],
+          "relevantIds": [],
+          "irrelevantIds": [],
+          "duplicateIds": [],
+          "outOfFrameIds": [],
+          "annotationOnlyIds": [],
+          "uncertainIds": [],
+          "coverage": "NONE",
+          "notes": "No result count or explicit zero displayed before timeout.",
+          "checkedAt": "2026-12-14T04:25:33.313Z"
+        }
+      ],
+      "selected": null,
+      "notes": "Distinct post IDs were compared. Underlying exposures were not independently verified."
     }
   }
 }
