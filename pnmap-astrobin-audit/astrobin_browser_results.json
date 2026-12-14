@@ -11974,6 +11974,76 @@
         "rationale": "The spaced name and full ANY both show 17 hits and a visible shell in all three inspected images. The spaced-name search ranks a deep, high-resolution image third. The unspaced name returns one relevant image, also ranked by ANY. Only the top samples were compared."
       },
       "notes": "Distinct post IDs were compared. Underlying exposures were not independently verified."
+    },
+    "112.9-10.2": {
+      "id": "112.9-10.2",
+      "name": "Abell 84",
+      "inputCandidate": {
+        "query": "\"Abell 84\" \"Abell84\" \"PK112-10.1\" \"PK 112-10.1\" \"PN G112.9-10.2\"",
+        "matchType": "ANY"
+      },
+      "inputLedgerSha": "8fb3377795780d7e246834cd62560e2079225780",
+      "checkedAt": "2026-12-14T20:41:39.110Z",
+      "status": "SAMPLED",
+      "selected": null,
+      "tests": [
+        {
+          "query": "\"Abell84\"",
+          "matchType": "ALL",
+          "checkedAt": "2026-12-14T20:41:39.110Z",
+          "nativeCount": 2,
+          "searchUrl": "https://app.astrobin.com/search?p=eJy7Oa0ktaLEVtXcSdXIqCwxpzQVSKsaO4JIU2cg6ZiUmpNjYQLhgBGIkZtYkpwRUlmAUO3o4wOXzc%2FLqQxOTSxKzvDMC8ksyUktdsxLcUktTi7KLCjJzM8rhuhKS8wpTlU1d1ErSExPtTUEU8GZVUCmgQEATj4t%2FA%3D%3D",
+          "checkedPostIds": [
+            "ssrguw",
+            "jxek3x"
+          ],
+          "relevantIds": [
+            "ssrguw"
+          ],
+          "uncertainIds": [
+            "jxek3x"
+          ],
+          "irrelevantIds": [],
+          "duplicateIds": [],
+          "outOfFrameIds": [],
+          "annotationOnlyIds": [],
+          "coverage": "Full two-result set, visual thumbnails",
+          "notes": "ssrguw shows the shell; the nebula is not securely resolved in the wide thumbnail jxek3x."
+        },
+        {
+          "query": "\"Abell 84\"",
+          "matchType": "ALL",
+          "checkedAt": "2026-12-14T20:41:39.110Z",
+          "nativeCount": null,
+          "searchUrl": null,
+          "checkedPostIds": [],
+          "relevantIds": [],
+          "uncertainIds": [],
+          "irrelevantIds": [],
+          "duplicateIds": [],
+          "outOfFrameIds": [],
+          "annotationOnlyIds": [],
+          "coverage": "NONE",
+          "notes": "Search did not display a result grid or explicit no-match heading within the browser wait."
+        },
+        {
+          "query": "\"Abell 84\" \"Abell84\" \"PK112-10.1\" \"PK 112-10.1\" \"PN G112.9-10.2\"",
+          "matchType": "ANY",
+          "checkedAt": "2026-12-14T20:41:39.110Z",
+          "nativeCount": null,
+          "searchUrl": null,
+          "checkedPostIds": [],
+          "relevantIds": [],
+          "uncertainIds": [],
+          "irrelevantIds": [],
+          "duplicateIds": [],
+          "outOfFrameIds": [],
+          "annotationOnlyIds": [],
+          "coverage": "NONE",
+          "notes": "Search did not display a result grid or explicit no-match heading within the browser wait."
+        }
+      ],
+      "notes": "Partial comparison. One confirmed image under the compact name. Selection deferred until spaced name and ANY are observable."
     }
   }
 }
