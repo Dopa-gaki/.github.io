@@ -14353,6 +14353,66 @@
         "rationale": "The quoted nickname returned 246 posts and the first three all showed the target, including resolved close-ups. The two short catalog spellings and full ANY each displayed 10,000 results even though their first three showed NGC 40. The zero-padded spelling returned only 23 and its first wide-field thumbnail was inconclusive. The count of 10,000 is recorded as displayed, with completeness and relevance outside the sample unverified."
       },
       "notes": "Distinct post IDs were compared. Underlying exposures were not independently verified."
+    },
+    "061.4-09.5": {
+      "id": "061.4-09.5",
+      "name": "NGC 6905",
+      "inputLedgerSha": "8fb3377795780d7e246834cd62560e2079225780",
+      "inputCandidate": {
+        "query": "\"NGC 6905\" \"NGC6905\" \"Blue Flash Nebula\" \"Blue Flash Planetary Nebula\"",
+        "matchType": "ANY"
+      },
+      "checkedAt": "2026-12-15T15:55:43.184Z",
+      "status": "BLOCKED",
+      "tests": [
+        {
+          "query": "\"NGC 6905\"",
+          "matchType": "ALL",
+          "searchUrl": null,
+          "nativeCount": null,
+          "checkedAt": "2026-12-15T15:55:43.184Z",
+          "checkedPostIds": [],
+          "relevantIds": [],
+          "irrelevantIds": [],
+          "duplicateIds": [],
+          "uncertainIds": [],
+          "outOfFrameIds": [],
+          "annotationOnlyIds": [],
+          "coverage": "Search submitted in Chrome. No result count or thumbnails rendered."
+        },
+        {
+          "query": "\"Blue Flash Nebula\"",
+          "matchType": "ALL",
+          "searchUrl": null,
+          "nativeCount": null,
+          "checkedAt": "2026-12-15T15:55:43.184Z",
+          "checkedPostIds": [],
+          "relevantIds": [],
+          "irrelevantIds": [],
+          "duplicateIds": [],
+          "uncertainIds": [],
+          "outOfFrameIds": [],
+          "annotationOnlyIds": [],
+          "coverage": "Search submitted in Chrome. No result count or thumbnails rendered."
+        },
+        {
+          "query": "\"NGC 6905\" \"NGC6905\" \"Blue Flash Nebula\" \"Blue Flash Planetary Nebula\"",
+          "matchType": "ANY",
+          "searchUrl": "https://app.astrobin.com/search?p=eJy7xchcklpRYqtq7qRqZFSWmFOaCqRVjR1BpKkzkPRzB5IGZpYGphA%2BkAOXwCLqBDbBwC0nsTgDSPulJpXmJOJXE5CTmJdaklhUiaEeiECM3MSS5IyQygKE0xz9IuGy%2BXk5lcGpiUXJGZ55IZklOanFjnkpLqnFyUWZBSWZ%2BXnFEF1piTnFqarmLmoFiemptoZgKjizCsg0MAAAOcNJcw%3D%3D",
+          "nativeCount": null,
+          "checkedAt": "2026-12-15T15:55:43.184Z",
+          "checkedPostIds": [],
+          "relevantIds": [],
+          "irrelevantIds": [],
+          "duplicateIds": [],
+          "uncertainIds": [],
+          "outOfFrameIds": [],
+          "annotationOnlyIds": [],
+          "coverage": "Search submitted in Chrome. No result count or thumbnails rendered."
+        }
+      ],
+      "selected": null,
+      "notes": "All three submissions timed out waiting for a result count. The ANY filter appeared, but after one normal reload the AstroBin loading screen remained. Retry this record even when the candidate is unchanged."
     }
   }
 }
