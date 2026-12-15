@@ -15307,6 +15307,109 @@
         "rationale": "The catalog search and full ANY each returned 68 posts with the same first three results and two clearly resolved views. Quoted Hen 2-361 explicitly showed zero after retry. The simpler catalog query is the provisional choice."
       },
       "notes": "Distinct post IDs were compared. Underlying exposures were not independently verified."
+    },
+    "317.1-05.7": {
+      "id": "317.1-05.7",
+      "name": "NGC 5844",
+      "inputLedgerSha": "8fb3377795780d7e246834cd62560e2079225780",
+      "inputCandidate": {
+        "query": "\"NGC 5844\" \"NGC5844\" \"Hen 2-119\" \"He 2-119\"",
+        "matchType": "ANY"
+      },
+      "checkedAt": "2026-12-15T21:15:23.314Z",
+      "status": "SAMPLED",
+      "tests": [
+        {
+          "query": "\"NGC 5844\"",
+          "matchType": "ALL",
+          "searchUrl": "https://app.astrobin.com/search?p=eJy7ObMktaLEVtXcSdXIqCwxpzQVSKsaO4JIU2cg6ecOJA1MLUxMIHwwAjFyE0uSM0IqCxAaHH184LL5eTmVwamJRckZnnkhmSU5qcWOeSkuqcXJRZkFJZn5ecUQXWmJOcWpquYuagWJ6am2hmAqOLMKyDQwAABlVy3n",
+          "nativeCount": 7,
+          "checkedAt": "2026-12-15T21:15:23.314Z",
+          "checkedPostIds": [
+            "8cw1po",
+            "sqnt8b",
+            "c96dwn"
+          ],
+          "relevantIds": [
+            "8cw1po",
+            "c96dwn"
+          ],
+          "irrelevantIds": [],
+          "uncertainIds": [
+            "sqnt8b"
+          ],
+          "duplicateIds": [],
+          "outOfFrameIds": [],
+          "annotationOnlyIds": [],
+          "coverage": "Page 1, first 3 results, visual thumbnail review",
+          "topRelevantFraction": "2/3",
+          "titles": {
+            "8cw1po": "NGC5844",
+            "sqnt8b": "NGC 5844",
+            "c96dwn": "PN NGC 5844 - 60 x 300s \"lucky imaging\""
+          }
+        },
+        {
+          "query": "\"Hen 2-119\"",
+          "matchType": "ALL",
+          "searchUrl": "https://app.astrobin.com/search?p=eJy7OasktaLEVtXcSdXIqCwxpzQVSKsaO4JIU2cg6ZGap2pkYKRraGgJEQAjECM3sSQ5I6SyAKHD0ccHLpufl1MZnJpYlJzhmReSWZKTWuyYl%2BKSWpxclFlQkpmfVwzRlZaYU5yqau6iVpCYnmprCKaCM6uATAMDAKGMLlA%3D",
+          "nativeCount": 1,
+          "checkedAt": "2026-12-15T21:15:09.362Z",
+          "checkedPostIds": [
+            "j4m8lu"
+          ],
+          "relevantIds": [
+            "j4m8lu"
+          ],
+          "irrelevantIds": [],
+          "uncertainIds": [],
+          "duplicateIds": [],
+          "outOfFrameIds": [],
+          "annotationOnlyIds": [],
+          "coverage": "Page 1, first 1 results, visual thumbnail review",
+          "topRelevantFraction": "1/1",
+          "titles": {
+            "j4m8lu": "Potential first amateur image of outer shell around NGC5844 (Hen 2-119)"
+          }
+        },
+        {
+          "query": "\"NGC 5844\" \"NGC5844\" \"Hen 2-119\" \"He 2-119\"",
+          "matchType": "ANY",
+          "searchUrl": "https://app.astrobin.com/search?p=eJy7%2BagktaLEVtXcSdXIqCwxpzQVSKsaO4JIU2cg6ecOJA1MLUxMIHwgBy6BRdQjNQ%2FINtI1NLTEkEGXACIQIzexJDkjpLIAYbOjXyRcNj8vpzI4NbEoOcMzLySzJCe12DEvxSW1OLkos6AkMz%2BvGKIrLTGnOFXV3EWtIDE91dYQTAVnVgGZBgYAsrk9Lw%3D%3D",
+          "nativeCount": 7,
+          "checkedAt": "2026-12-15T21:15:12.337Z",
+          "checkedPostIds": [
+            "8cw1po",
+            "sqnt8b",
+            "j4m8lu"
+          ],
+          "relevantIds": [
+            "8cw1po",
+            "j4m8lu"
+          ],
+          "irrelevantIds": [],
+          "uncertainIds": [
+            "sqnt8b"
+          ],
+          "duplicateIds": [],
+          "outOfFrameIds": [],
+          "annotationOnlyIds": [],
+          "coverage": "Page 1, first 3 results, visual thumbnail review",
+          "topRelevantFraction": "2/3",
+          "titles": {
+            "8cw1po": "NGC5844",
+            "sqnt8b": "NGC 5844",
+            "j4m8lu": "Potential first amateur image of outer shell around NGC5844 (Hen 2-119)"
+          }
+        }
+      ],
+      "selected": {
+        "query": "\"NGC 5844\"",
+        "matchType": "ALL",
+        "searchUrl": "https://app.astrobin.com/search?p=eJy7ObMktaLEVtXcSdXIqCwxpzQVSKsaO4JIU2cg6ecOJA1MLUxMIHwwAjFyE0uSM0IqCxAaHH184LL5eTmVwamJRckZnnkhmSU5qcWOeSkuqcXJRZkFJZn5ecUQXWmJOcWpquYuagWJ6am2hmAqOLMKyDQwAABlVy3n",
+        "rationale": "The catalog and full ANY each showed seven results and two clearly identifiable views among the first three. Both included sqnt8b, a wide field in which the nebula was not securely identifiable at thumbnail scale. Hen 2-119 produced a single resolved image, which also appears in the results of the catalog search at rank four. The catalog designation is the simplest tested option with comparable coverage."
+      },
+      "notes": "Distinct post IDs were compared. Underlying exposures were not independently verified."
     }
   }
 }
