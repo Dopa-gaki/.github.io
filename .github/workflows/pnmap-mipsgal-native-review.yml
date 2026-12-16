@@ -15,7 +15,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          sparse-checkout: pnmap-pn-image-audit/mipsgal-fig2-followup-plan-20261213.json
+          sparse-checkout: pnmap-pn-image-audit/mipsgal-glimpse2-plan-20261217.json
           sparse-checkout-cone-mode: false
       - uses: actions/setup-python@v5
         with:
@@ -34,9 +34,9 @@ jobs:
           import astropy.units as u
           from PIL import Image
           out=pathlib.Path('review');out.mkdir()
-          plan=json.loads(pathlib.Path('pnmap-pn-image-audit/mipsgal-fig2-followup-plan-20261213.json').read_text())
+          plan=json.loads(pathlib.Path('pnmap-pn-image-audit/mipsgal-glimpse2-plan-20261217.json').read_text())
           targets=sorted(plan['targets'],key=lambda t:-t['major'])
-          assert len(targets)==7 and {t['id'] for t in targets}=={1101,2107,2056,2066,2082,2118,1196}
+          assert len(targets)==7 and {t['id'] for t in targets}=={2057,2084,2127,2130,2187,3176,3234}
           last=0
           def fetch(url,cap,params=None):
               global last
@@ -83,7 +83,7 @@ jobs:
                               w=WCS(hdu.header).celestial
                               c=SkyCoord(t['ra']*u.deg,t['dec']*u.deg)
                               a=np.asarray(hdu.data,dtype=float)
-                              size=max(60,t['major']*3)*u.arcsec
+                              size=max(60,t['major']*3,t['publishedMipsSize']*3)*u.arcsec
                               cut=Cutout2D(a,c,(size,size),wcs=w,mode='strict')
                               valid=np.isfinite(cut.data)
                               product.update(shape=list(a.shape),crop_shape=list(cut.data.shape),valid_fraction=float(valid.mean()),header={k:str(hdu.header.get(k,'')) for k in ['TELESCOP','INSTRUME','BUNIT','OBJECT','ORIGIN','WAVELEN','CREATOR']})
