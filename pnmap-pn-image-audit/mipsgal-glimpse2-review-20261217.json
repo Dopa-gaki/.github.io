@@ -1,0 +1,815 @@
+{
+  "date": "2026-12-17 JST",
+  "run": 49922748778,
+  "artifact": 17056773166,
+  "zip_sha256": "b92a30bd899ba5e87bb96b1b39ab28e544ee15f90ea0bb7f697a4eeceee93592",
+  "source": "https://irsa.ipac.caltech.edu/data/SPITZER/MIPSGAL/overview.html",
+  "rights": "https://irsa.ipac.caltech.edu/data_use_terms.html",
+  "reference": "https://doi.org/10.1088/0004-637X/706/1/252",
+  "review": "All 7 XML/TBL, 11 FITS and 8 PNG hashes checked; 8 PNG contact sheet visually inspected. Independent local TAN/CROTA2 sky-to-pixel calculation plus approximate elliptical Gaussian with planar background in 8 pixel radius, no PSF deconvolution. FWHM fit is not the published MIPS angular diameter; diffraction rings are not nebular morphology. Two overlapping MIPSGAL mosaic tiles are not independent exposures. Original PNG unmodified. HASH L retained.",
+  "archive_results": [
+    {
+      "target": {
+        "id": 2187,
+        "png": "003.4+01.4",
+        "name": "PHR J1748-2515",
+        "status": "L",
+        "ra": 267.06454,
+        "dec": -25.2539,
+        "major": 18,
+        "minor": 12,
+        "publishedMipsSize": 14,
+        "sepArcsec": 1.4982638180777301
+      },
+      "products": [
+        {
+          "url": "https://irsa.ipac.caltech.edu:443/workspace/TMP_yGQB31_3267167/Cutouts/267.06454_-25.2539_eq.v0001/results/mipsgal_cutouts/0001_267.06454000_-25.25390000_MG0040p015_024.fits",
+          "fits_sha256": "1f3ea645efe871fe871af38bdf087be14dca7c28f4f6214910e275491bca557f",
+          "error": "Arrays overlap only partially."
+        },
+        {
+          "url": "https://irsa.ipac.caltech.edu:443/workspace/TMP_yGQB31_3267167/Cutouts/267.06454_-25.2539_eq.v0001/results/mipsgal_cutouts/0001_267.06454000_-25.25390000_MG0030p015_024.fits",
+          "fits_sha256": "55ee8a9896dd360fc1a268d120252ffcf1fac0fc53df4d8cae77eb1129fb2388",
+          "shape": [
+            606,
+            582
+          ],
+          "crop_shape": [
+            48,
+            48
+          ],
+          "valid_fraction": 1,
+          "header": {
+            "TELESCOP": "Spitzer",
+            "INSTRUME": "MIPS",
+            "BUNIT": "MJy/sr",
+            "OBJECT": "",
+            "ORIGIN": "",
+            "WAVELEN": "",
+            "CREATOR": ""
+          },
+          "png": "2187-1.png",
+          "png_sha256": "1c0ce86cb2cafb16a9df5d8fcd81d65b6fe216fae8ba7e10603631104a49769b",
+          "display": "native-pixel grayscale, percentile 5–99.5 asinh stretch; not approved"
+        }
+      ],
+      "state": "review_pending",
+      "request": "https://irsa.ipac.caltech.edu/cgi-bin/Cutouts/nph-cutouts?mission=MIPSGAL&min_size=756&max_size=7200&units=deg&locstr=267.06454+-25.2539+eq&sizeX=0.21&ntable_cutouts=1&cutouttbl1=mipsgal_cutouts&mode=PI",
+      "xml_sha256": "31b9b3b25b83f072297c6d5f2ebec7d48bbe4d5a5a3f2641b9b2b9f787c8692f",
+      "xml_status": "ok",
+      "count": " 10 ",
+      "message": null,
+      "all_fits_links": [
+        "https://irsa.ipac.caltech.edu:443/workspace/TMP_yGQB31_3267167/Cutouts/267.06454_-25.2539_eq.v0001/results/mipsgal_cutouts/0001_267.06454000_-25.25390000_residual_MG0040p015_024_all.fits",
+        "https://irsa.ipac.caltech.edu:443/workspace/TMP_yGQB31_3267167/Cutouts/267.06454_-25.2539_eq.v0001/results/mipsgal_cutouts/0001_267.06454000_-25.25390000_residual_MG0030p015_024_all.fits",
+        "https://irsa.ipac.caltech.edu:443/workspace/TMP_yGQB31_3267167/Cutouts/267.06454_-25.2539_eq.v0001/results/mipsgal_cutouts/0001_267.06454000_-25.25390000_MG0040p015_std_024.fits",
+        "https://irsa.ipac.caltech.edu:443/workspace/TMP_yGQB31_3267167/Cutouts/267.06454_-25.2539_eq.v0001/results/mipsgal_cutouts/0001_267.06454000_-25.25390000_MG0040p015_maskcube_024.fits",
+        "https://irsa.ipac.caltech.edu:443/workspace/TMP_yGQB31_3267167/Cutouts/267.06454_-25.2539_eq.v0001/results/mipsgal_cutouts/0001_267.06454000_-25.25390000_MG0040p015_024.fits",
+        "https://irsa.ipac.caltech.edu:443/workspace/TMP_yGQB31_3267167/Cutouts/267.06454_-25.2539_eq.v0001/results/mipsgal_cutouts/0001_267.06454000_-25.25390000_MG0030p015_covg_024.fits",
+        "https://irsa.ipac.caltech.edu:443/workspace/TMP_yGQB31_3267167/Cutouts/267.06454_-25.2539_eq.v0001/results/mipsgal_cutouts/0001_267.06454000_-25.25390000_MG0030p015_024.fits",
+        "https://irsa.ipac.caltech.edu:443/workspace/TMP_yGQB31_3267167/Cutouts/267.06454_-25.2539_eq.v0001/results/mipsgal_cutouts/0001_267.06454000_-25.25390000_MG0030p015_std_024.fits",
+        "https://irsa.ipac.caltech.edu:443/workspace/TMP_yGQB31_3267167/Cutouts/267.06454_-25.2539_eq.v0001/results/mipsgal_cutouts/0001_267.06454000_-25.25390000_MG0040p015_covg_024.fits",
+        "https://irsa.ipac.caltech.edu:443/workspace/TMP_yGQB31_3267167/Cutouts/267.06454_-25.2539_eq.v0001/results/mipsgal_cutouts/0001_267.06454000_-25.25390000_MG0030p015_maskcube_024.fits"
+      ],
+      "science_fits_links": [
+        "https://irsa.ipac.caltech.edu:443/workspace/TMP_yGQB31_3267167/Cutouts/267.06454_-25.2539_eq.v0001/results/mipsgal_cutouts/0001_267.06454000_-25.25390000_MG0040p015_024.fits",
+        "https://irsa.ipac.caltech.edu:443/workspace/TMP_yGQB31_3267167/Cutouts/267.06454_-25.2539_eq.v0001/results/mipsgal_cutouts/0001_267.06454000_-25.25390000_MG0030p015_024.fits"
+      ],
+      "metadata_sha256": "9d3a848c2928653a5390e2d6ab0571c0b84f64e6115f9cf7a4df22dbd022a799"
+    },
+    {
+      "target": {
+        "id": 2057,
+        "png": "000.0-01.3",
+        "name": "PPA J1751-2933",
+        "status": "L",
+        "ra": 267.75171,
+        "dec": -29.56416,
+        "major": 12,
+        "minor": 10,
+        "publishedMipsSize": 20,
+        "sepArcsec": 0.13779552260261618
+      },
+      "products": [
+        {
+          "url": "https://irsa.ipac.caltech.edu:443/workspace/TMP_0xEKvh_3268585/Cutouts/267.75171_-29.56416_eq.v0001/results/mipsgal_cutouts/0001_267.75171000_-29.56416000_MG0000n015_024.fits",
+          "fits_sha256": "4cca287fa15e1716b20a1e8e9ac5aa987579d0e0e299c9b55bd90198cfef95c8",
+          "shape": [
+            606,
+            606
+          ],
+          "crop_shape": [
+            48,
+            48
+          ],
+          "valid_fraction": 1,
+          "header": {
+            "TELESCOP": "Spitzer",
+            "INSTRUME": "MIPS",
+            "BUNIT": "MJy/sr",
+            "OBJECT": "",
+            "ORIGIN": "",
+            "WAVELEN": "",
+            "CREATOR": ""
+          },
+          "png": "2057-0.png",
+          "png_sha256": "b06d7c9f797d13283f59ed14614cdac84a878ae18ae514ea8a167cee5bbf020a",
+          "display": "native-pixel grayscale, percentile 5–99.5 asinh stretch; not approved"
+        }
+      ],
+      "state": "review_pending",
+      "request": "https://irsa.ipac.caltech.edu/cgi-bin/Cutouts/nph-cutouts?mission=MIPSGAL&min_size=756&max_size=7200&units=deg&locstr=267.75171+-29.56416+eq&sizeX=0.21&ntable_cutouts=1&cutouttbl1=mipsgal_cutouts&mode=PI",
+      "xml_sha256": "504df0701899d1af77fea5a322a6a01b3926294c8c36d069a91ff204231ece72",
+      "xml_status": "ok",
+      "count": " 5 ",
+      "message": null,
+      "all_fits_links": [
+        "https://irsa.ipac.caltech.edu:443/workspace/TMP_0xEKvh_3268585/Cutouts/267.75171_-29.56416_eq.v0001/results/mipsgal_cutouts/0001_267.75171000_-29.56416000_residual_MG0000n015_024_all.fits",
+        "https://irsa.ipac.caltech.edu:443/workspace/TMP_0xEKvh_3268585/Cutouts/267.75171_-29.56416_eq.v0001/results/mipsgal_cutouts/0001_267.75171000_-29.56416000_MG0000n015_maskcube_024.fits",
+        "https://irsa.ipac.caltech.edu:443/workspace/TMP_0xEKvh_3268585/Cutouts/267.75171_-29.56416_eq.v0001/results/mipsgal_cutouts/0001_267.75171000_-29.56416000_MG0000n015_std_024.fits",
+        "https://irsa.ipac.caltech.edu:443/workspace/TMP_0xEKvh_3268585/Cutouts/267.75171_-29.56416_eq.v0001/results/mipsgal_cutouts/0001_267.75171000_-29.56416000_MG0000n015_024.fits",
+        "https://irsa.ipac.caltech.edu:443/workspace/TMP_0xEKvh_3268585/Cutouts/267.75171_-29.56416_eq.v0001/results/mipsgal_cutouts/0001_267.75171000_-29.56416000_MG0000n015_covg_024.fits"
+      ],
+      "science_fits_links": [
+        "https://irsa.ipac.caltech.edu:443/workspace/TMP_0xEKvh_3268585/Cutouts/267.75171_-29.56416_eq.v0001/results/mipsgal_cutouts/0001_267.75171000_-29.56416000_MG0000n015_024.fits"
+      ],
+      "metadata_sha256": "e97eeeb38d6bb97bbbb621d2451883053afbba47be98c720f97d6aea8b69f42e"
+    },
+    {
+      "target": {
+        "id": 2130,
+        "png": "002.1-01.1",
+        "name": "MPA J1755-2741",
+        "status": "T",
+        "ra": 268.79333,
+        "dec": -27.69437,
+        "major": 8,
+        "minor": 8,
+        "publishedMipsSize": 31,
+        "sepArcsec": 0.26821054462247085
+      },
+      "products": [
+        {
+          "url": "https://irsa.ipac.caltech.edu:443/workspace/TMP_xKIe3Q_3269241/Cutouts/268.79333_-27.69437_eq.v0001/results/mipsgal_cutouts/0001_268.79333000_-27.69437000_MG0020n015_024.fits",
+          "fits_sha256": "956fbcd849362babf8542ccc743934335a34dc4ef569e7d0c3f23e0e9a6c2ba0",
+          "shape": [
+            606,
+            606
+          ],
+          "crop_shape": [
+            74,
+            74
+          ],
+          "valid_fraction": 1,
+          "header": {
+            "TELESCOP": "Spitzer",
+            "INSTRUME": "MIPS",
+            "BUNIT": "MJy/sr",
+            "OBJECT": "",
+            "ORIGIN": "",
+            "WAVELEN": "",
+            "CREATOR": ""
+          },
+          "png": "2130-0.png",
+          "png_sha256": "50ebd22b7806ee1ddb2ca666fb2bdc18c8f57c3e6ce59ba4b28b237026ed971a",
+          "display": "native-pixel grayscale, percentile 5–99.5 asinh stretch; not approved"
+        }
+      ],
+      "state": "review_pending",
+      "request": "https://irsa.ipac.caltech.edu/cgi-bin/Cutouts/nph-cutouts?mission=MIPSGAL&min_size=756&max_size=7200&units=deg&locstr=268.79333+-27.69437+eq&sizeX=0.21&ntable_cutouts=1&cutouttbl1=mipsgal_cutouts&mode=PI",
+      "xml_sha256": "adbb4745070f3f71ff6dd3bd8823a9f165002a3d2797af0b88ae22ec618dbaec",
+      "xml_status": "ok",
+      "count": " 5 ",
+      "message": null,
+      "all_fits_links": [
+        "https://irsa.ipac.caltech.edu:443/workspace/TMP_xKIe3Q_3269241/Cutouts/268.79333_-27.69437_eq.v0001/results/mipsgal_cutouts/0001_268.79333000_-27.69437000_residual_MG0020n015_024_all.fits",
+        "https://irsa.ipac.caltech.edu:443/workspace/TMP_xKIe3Q_3269241/Cutouts/268.79333_-27.69437_eq.v0001/results/mipsgal_cutouts/0001_268.79333000_-27.69437000_MG0020n015_std_024.fits",
+        "https://irsa.ipac.caltech.edu:443/workspace/TMP_xKIe3Q_3269241/Cutouts/268.79333_-27.69437_eq.v0001/results/mipsgal_cutouts/0001_268.79333000_-27.69437000_MG0020n015_maskcube_024.fits",
+        "https://irsa.ipac.caltech.edu:443/workspace/TMP_xKIe3Q_3269241/Cutouts/268.79333_-27.69437_eq.v0001/results/mipsgal_cutouts/0001_268.79333000_-27.69437000_MG0020n015_covg_024.fits",
+        "https://irsa.ipac.caltech.edu:443/workspace/TMP_xKIe3Q_3269241/Cutouts/268.79333_-27.69437_eq.v0001/results/mipsgal_cutouts/0001_268.79333000_-27.69437000_MG0020n015_024.fits"
+      ],
+      "science_fits_links": [
+        "https://irsa.ipac.caltech.edu:443/workspace/TMP_xKIe3Q_3269241/Cutouts/268.79333_-27.69437_eq.v0001/results/mipsgal_cutouts/0001_268.79333000_-27.69437000_MG0020n015_024.fits"
+      ],
+      "metadata_sha256": "c0af8e0afbfe7bff9969e739f2f4909ad599d57e61b3c554c1110b8789b3dfe4"
+    },
+    {
+      "target": {
+        "id": 2084,
+        "png": "000.9+01.8",
+        "name": "PPA J1740-2708",
+        "status": "T",
+        "ra": 265.21567,
+        "dec": -27.14674,
+        "major": 7,
+        "minor": 5.5,
+        "publishedMipsSize": 11,
+        "sepArcsec": 0.8533965928979991
+      },
+      "products": [
+        {
+          "url": "https://irsa.ipac.caltech.edu:443/workspace/TMP_XpfwAC_3270322/Cutouts/265.21567_-27.14674_eq.v0001/results/mipsgal_cutouts/0001_265.21567000_-27.14674000_MG0010p015_024.fits",
+          "fits_sha256": "0bc3c21a436562bae17edaa354189b33bf8fb4e6592584473ee552c43213cfd6",
+          "shape": [
+            606,
+            606
+          ],
+          "crop_shape": [
+            48,
+            48
+          ],
+          "valid_fraction": 1,
+          "header": {
+            "TELESCOP": "Spitzer",
+            "INSTRUME": "MIPS",
+            "BUNIT": "MJy/sr",
+            "OBJECT": "",
+            "ORIGIN": "",
+            "WAVELEN": "",
+            "CREATOR": ""
+          },
+          "png": "2084-0.png",
+          "png_sha256": "807b0afe443c32f96a4b8f59a2788b6f384d0096c48316653c897ece9965c0d1",
+          "display": "native-pixel grayscale, percentile 5–99.5 asinh stretch; not approved"
+        }
+      ],
+      "state": "review_pending",
+      "request": "https://irsa.ipac.caltech.edu/cgi-bin/Cutouts/nph-cutouts?mission=MIPSGAL&min_size=756&max_size=7200&units=deg&locstr=265.21567+-27.14674+eq&sizeX=0.21&ntable_cutouts=1&cutouttbl1=mipsgal_cutouts&mode=PI",
+      "xml_sha256": "b87f2f863fb33b1cb8b5b5e7993f38e68a729262b9dba352515c00532366deaf",
+      "xml_status": "ok",
+      "count": " 5 ",
+      "message": null,
+      "all_fits_links": [
+        "https://irsa.ipac.caltech.edu:443/workspace/TMP_XpfwAC_3270322/Cutouts/265.21567_-27.14674_eq.v0001/results/mipsgal_cutouts/0001_265.21567000_-27.14674000_residual_MG0010p015_024_all.fits",
+        "https://irsa.ipac.caltech.edu:443/workspace/TMP_XpfwAC_3270322/Cutouts/265.21567_-27.14674_eq.v0001/results/mipsgal_cutouts/0001_265.21567000_-27.14674000_MG0010p015_covg_024.fits",
+        "https://irsa.ipac.caltech.edu:443/workspace/TMP_XpfwAC_3270322/Cutouts/265.21567_-27.14674_eq.v0001/results/mipsgal_cutouts/0001_265.21567000_-27.14674000_MG0010p015_024.fits",
+        "https://irsa.ipac.caltech.edu:443/workspace/TMP_XpfwAC_3270322/Cutouts/265.21567_-27.14674_eq.v0001/results/mipsgal_cutouts/0001_265.21567000_-27.14674000_MG0010p015_std_024.fits",
+        "https://irsa.ipac.caltech.edu:443/workspace/TMP_XpfwAC_3270322/Cutouts/265.21567_-27.14674_eq.v0001/results/mipsgal_cutouts/0001_265.21567000_-27.14674000_MG0010p015_maskcube_024.fits"
+      ],
+      "science_fits_links": [
+        "https://irsa.ipac.caltech.edu:443/workspace/TMP_XpfwAC_3270322/Cutouts/265.21567_-27.14674_eq.v0001/results/mipsgal_cutouts/0001_265.21567000_-27.14674000_MG0010p015_024.fits"
+      ],
+      "metadata_sha256": "d2984b87236fc9c5176ad99e7086ded2f53b5b0d7171b0367ed72580ac1ac867"
+    },
+    {
+      "target": {
+        "id": 3234,
+        "png": "357.5+01.3",
+        "name": "PPA J1734-3015",
+        "status": "T",
+        "ra": 263.60831,
+        "dec": -30.25501,
+        "major": 7,
+        "minor": 4,
+        "publishedMipsSize": 15,
+        "sepArcsec": 0.08099836028683931
+      },
+      "products": [
+        {
+          "url": "https://irsa.ipac.caltech.edu:443/workspace/TMP_rtgU9i_3271773/Cutouts/263.60831_-30.25501_eq.v0001/results/mipsgal_cutouts/0001_263.60831000_-30.25501000_MG3570p015_024.fits",
+          "fits_sha256": "1992bcdab392c53e8a1ed96a8b4d4ffb262184c3df90878016a88d3b3b66c438",
+          "error": "Arrays do not overlap."
+        },
+        {
+          "url": "https://irsa.ipac.caltech.edu:443/workspace/TMP_rtgU9i_3271773/Cutouts/263.60831_-30.25501_eq.v0001/results/mipsgal_cutouts/0001_263.60831000_-30.25501000_MG3580p015_024.fits",
+          "fits_sha256": "4f9437c5c16e0395fc8aae826d920e11c62fea170d96e2504ad2aeadeb5b489b",
+          "shape": [
+            606,
+            606
+          ],
+          "crop_shape": [
+            48,
+            48
+          ],
+          "valid_fraction": 1,
+          "header": {
+            "TELESCOP": "Spitzer",
+            "INSTRUME": "MIPS",
+            "BUNIT": "MJy/sr",
+            "OBJECT": "",
+            "ORIGIN": "",
+            "WAVELEN": "",
+            "CREATOR": ""
+          },
+          "png": "3234-1.png",
+          "png_sha256": "8e0b64272176c42ea1054789715e63ec45a5f9e8b8b1d8022d73106587bd436f",
+          "display": "native-pixel grayscale, percentile 5–99.5 asinh stretch; not approved"
+        }
+      ],
+      "state": "review_pending",
+      "request": "https://irsa.ipac.caltech.edu/cgi-bin/Cutouts/nph-cutouts?mission=MIPSGAL&min_size=756&max_size=7200&units=deg&locstr=263.60831+-30.25501+eq&sizeX=0.21&ntable_cutouts=1&cutouttbl1=mipsgal_cutouts&mode=PI",
+      "xml_sha256": "22241956c93ef5bad4070b8554dfd73a96bde1685ecf6adce14175da6a0f2c03",
+      "xml_status": "ok",
+      "count": " 10 ",
+      "message": null,
+      "all_fits_links": [
+        "https://irsa.ipac.caltech.edu:443/workspace/TMP_rtgU9i_3271773/Cutouts/263.60831_-30.25501_eq.v0001/results/mipsgal_cutouts/0001_263.60831000_-30.25501000_residual_MG3570p015_024_all.fits",
+        "https://irsa.ipac.caltech.edu:443/workspace/TMP_rtgU9i_3271773/Cutouts/263.60831_-30.25501_eq.v0001/results/mipsgal_cutouts/0001_263.60831000_-30.25501000_residual_MG3580p015_024_all.fits",
+        "https://irsa.ipac.caltech.edu:443/workspace/TMP_rtgU9i_3271773/Cutouts/263.60831_-30.25501_eq.v0001/results/mipsgal_cutouts/0001_263.60831000_-30.25501000_MG3580p015_maskcube_024.fits",
+        "https://irsa.ipac.caltech.edu:443/workspace/TMP_rtgU9i_3271773/Cutouts/263.60831_-30.25501_eq.v0001/results/mipsgal_cutouts/0001_263.60831000_-30.25501000_MG3580p015_covg_024.fits",
+        "https://irsa.ipac.caltech.edu:443/workspace/TMP_rtgU9i_3271773/Cutouts/263.60831_-30.25501_eq.v0001/results/mipsgal_cutouts/0001_263.60831000_-30.25501000_MG3580p015_std_024.fits",
+        "https://irsa.ipac.caltech.edu:443/workspace/TMP_rtgU9i_3271773/Cutouts/263.60831_-30.25501_eq.v0001/results/mipsgal_cutouts/0001_263.60831000_-30.25501000_MG3570p015_024.fits",
+        "https://irsa.ipac.caltech.edu:443/workspace/TMP_rtgU9i_3271773/Cutouts/263.60831_-30.25501_eq.v0001/results/mipsgal_cutouts/0001_263.60831000_-30.25501000_MG3580p015_024.fits",
+        "https://irsa.ipac.caltech.edu:443/workspace/TMP_rtgU9i_3271773/Cutouts/263.60831_-30.25501_eq.v0001/results/mipsgal_cutouts/0001_263.60831000_-30.25501000_MG3570p015_maskcube_024.fits",
+        "https://irsa.ipac.caltech.edu:443/workspace/TMP_rtgU9i_3271773/Cutouts/263.60831_-30.25501_eq.v0001/results/mipsgal_cutouts/0001_263.60831000_-30.25501000_MG3570p015_covg_024.fits",
+        "https://irsa.ipac.caltech.edu:443/workspace/TMP_rtgU9i_3271773/Cutouts/263.60831_-30.25501_eq.v0001/results/mipsgal_cutouts/0001_263.60831000_-30.25501000_MG3570p015_std_024.fits"
+      ],
+      "science_fits_links": [
+        "https://irsa.ipac.caltech.edu:443/workspace/TMP_rtgU9i_3271773/Cutouts/263.60831_-30.25501_eq.v0001/results/mipsgal_cutouts/0001_263.60831000_-30.25501000_MG3570p015_024.fits",
+        "https://irsa.ipac.caltech.edu:443/workspace/TMP_rtgU9i_3271773/Cutouts/263.60831_-30.25501_eq.v0001/results/mipsgal_cutouts/0001_263.60831000_-30.25501000_MG3580p015_024.fits"
+      ],
+      "metadata_sha256": "040eb16a210b74c45f78429d5ae45bd5adc8acec5757817b49af74b15bf3be52"
+    },
+    {
+      "target": {
+        "id": 2127,
+        "png": "002.1-00.9",
+        "name": "K 5-35",
+        "status": "L",
+        "ra": 268.5783,
+        "dec": -27.61,
+        "major": 6,
+        "minor": 6,
+        "publishedMipsSize": 28,
+        "sepArcsec": 0.10633472455147112
+      },
+      "products": [
+        {
+          "url": "https://irsa.ipac.caltech.edu:443/workspace/TMP_TxhoyU_3272852/Cutouts/268.5783_-27.61_eq.v0001/results/mipsgal_cutouts/0001_268.57830000_-27.61000000_MG0020n005_024.fits",
+          "fits_sha256": "0ed8da0ac5ad0aff052694bc3f7a8b9541e9ee9b7a5cdfddb983351e6a80bd6d",
+          "shape": [
+            558,
+            606
+          ],
+          "crop_shape": [
+            67,
+            67
+          ],
+          "valid_fraction": 1,
+          "header": {
+            "TELESCOP": "Spitzer",
+            "INSTRUME": "MIPS",
+            "BUNIT": "MJy/sr",
+            "OBJECT": "",
+            "ORIGIN": "",
+            "WAVELEN": "",
+            "CREATOR": ""
+          },
+          "png": "2127-0.png",
+          "png_sha256": "81646764fa0785e47b4f5e9c5eec71523b063be95a2402c3436569859042e05b",
+          "display": "native-pixel grayscale, percentile 5–99.5 asinh stretch; not approved"
+        },
+        {
+          "url": "https://irsa.ipac.caltech.edu:443/workspace/TMP_TxhoyU_3272852/Cutouts/268.5783_-27.61_eq.v0001/results/mipsgal_cutouts/0001_268.57830000_-27.61000000_MG0020n015_024.fits",
+          "fits_sha256": "8588701c1689adc29f347a2b13675af9839bc8d942aa37c477e0bfb9df02f394",
+          "shape": [
+            337,
+            606
+          ],
+          "crop_shape": [
+            67,
+            67
+          ],
+          "valid_fraction": 1,
+          "header": {
+            "TELESCOP": "Spitzer",
+            "INSTRUME": "MIPS",
+            "BUNIT": "MJy/sr",
+            "OBJECT": "",
+            "ORIGIN": "",
+            "WAVELEN": "",
+            "CREATOR": ""
+          },
+          "png": "2127-1.png",
+          "png_sha256": "9d2909ae8c123787f6d6d7b8e5cabb2164a340e1adfd23c8a581e84b62e49ce4",
+          "display": "native-pixel grayscale, percentile 5–99.5 asinh stretch; not approved"
+        }
+      ],
+      "state": "review_pending",
+      "request": "https://irsa.ipac.caltech.edu/cgi-bin/Cutouts/nph-cutouts?mission=MIPSGAL&min_size=756&max_size=7200&units=deg&locstr=268.5783+-27.61+eq&sizeX=0.21&ntable_cutouts=1&cutouttbl1=mipsgal_cutouts&mode=PI",
+      "xml_sha256": "d3de2c3d26f5fe074fc8d44554ec9f3f784c36b6bd6a9f384fc2e336d9dc73a6",
+      "xml_status": "ok",
+      "count": " 10 ",
+      "message": null,
+      "all_fits_links": [
+        "https://irsa.ipac.caltech.edu:443/workspace/TMP_TxhoyU_3272852/Cutouts/268.5783_-27.61_eq.v0001/results/mipsgal_cutouts/0001_268.57830000_-27.61000000_residual_MG0020n005_024_all.fits",
+        "https://irsa.ipac.caltech.edu:443/workspace/TMP_TxhoyU_3272852/Cutouts/268.5783_-27.61_eq.v0001/results/mipsgal_cutouts/0001_268.57830000_-27.61000000_residual_MG0020n015_024_all.fits",
+        "https://irsa.ipac.caltech.edu:443/workspace/TMP_TxhoyU_3272852/Cutouts/268.5783_-27.61_eq.v0001/results/mipsgal_cutouts/0001_268.57830000_-27.61000000_MG0020n005_covg_024.fits",
+        "https://irsa.ipac.caltech.edu:443/workspace/TMP_TxhoyU_3272852/Cutouts/268.5783_-27.61_eq.v0001/results/mipsgal_cutouts/0001_268.57830000_-27.61000000_MG0020n015_std_024.fits",
+        "https://irsa.ipac.caltech.edu:443/workspace/TMP_TxhoyU_3272852/Cutouts/268.5783_-27.61_eq.v0001/results/mipsgal_cutouts/0001_268.57830000_-27.61000000_MG0020n015_maskcube_024.fits",
+        "https://irsa.ipac.caltech.edu:443/workspace/TMP_TxhoyU_3272852/Cutouts/268.5783_-27.61_eq.v0001/results/mipsgal_cutouts/0001_268.57830000_-27.61000000_MG0020n005_maskcube_024.fits",
+        "https://irsa.ipac.caltech.edu:443/workspace/TMP_TxhoyU_3272852/Cutouts/268.5783_-27.61_eq.v0001/results/mipsgal_cutouts/0001_268.57830000_-27.61000000_MG0020n005_024.fits",
+        "https://irsa.ipac.caltech.edu:443/workspace/TMP_TxhoyU_3272852/Cutouts/268.5783_-27.61_eq.v0001/results/mipsgal_cutouts/0001_268.57830000_-27.61000000_MG0020n015_covg_024.fits",
+        "https://irsa.ipac.caltech.edu:443/workspace/TMP_TxhoyU_3272852/Cutouts/268.5783_-27.61_eq.v0001/results/mipsgal_cutouts/0001_268.57830000_-27.61000000_MG0020n005_std_024.fits",
+        "https://irsa.ipac.caltech.edu:443/workspace/TMP_TxhoyU_3272852/Cutouts/268.5783_-27.61_eq.v0001/results/mipsgal_cutouts/0001_268.57830000_-27.61000000_MG0020n015_024.fits"
+      ],
+      "science_fits_links": [
+        "https://irsa.ipac.caltech.edu:443/workspace/TMP_TxhoyU_3272852/Cutouts/268.5783_-27.61_eq.v0001/results/mipsgal_cutouts/0001_268.57830000_-27.61000000_MG0020n005_024.fits",
+        "https://irsa.ipac.caltech.edu:443/workspace/TMP_TxhoyU_3272852/Cutouts/268.5783_-27.61_eq.v0001/results/mipsgal_cutouts/0001_268.57830000_-27.61000000_MG0020n015_024.fits"
+      ],
+      "metadata_sha256": "1b928b05e83e05fff8fab34d176d1d65d2fa2b41162c0a97c95eb14126be6944"
+    },
+    {
+      "target": {
+        "id": 3176,
+        "png": "355.6+01.4",
+        "name": "PPA J1729-3152",
+        "status": "T",
+        "ra": 262.29583,
+        "dec": -31.87908,
+        "major": 6,
+        "minor": 5,
+        "publishedMipsSize": 30,
+        "sepArcsec": 0.31216635852710956
+      },
+      "products": [
+        {
+          "url": "https://irsa.ipac.caltech.edu:443/workspace/TMP_iuigDB_3275149/Cutouts/262.29583_-31.87908_eq.v0001/results/mipsgal_cutouts/0001_262.29583000_-31.87908000_MG3560p015_024.fits",
+          "fits_sha256": "450e1349d9ab6177966205cb350233657f73371eb093c4b3f33e31f466131005",
+          "shape": [
+            606,
+            606
+          ],
+          "crop_shape": [
+            72,
+            72
+          ],
+          "valid_fraction": 1,
+          "header": {
+            "TELESCOP": "Spitzer",
+            "INSTRUME": "MIPS",
+            "BUNIT": "MJy/sr",
+            "OBJECT": "",
+            "ORIGIN": "",
+            "WAVELEN": "",
+            "CREATOR": ""
+          },
+          "png": "3176-0.png",
+          "png_sha256": "99cbe8f96fea99b61c379c10655c11324fdbc6af8abc08bb150f923a5ec6d7d0",
+          "display": "native-pixel grayscale, percentile 5–99.5 asinh stretch; not approved"
+        },
+        {
+          "url": "https://irsa.ipac.caltech.edu:443/workspace/TMP_iuigDB_3275149/Cutouts/262.29583_-31.87908_eq.v0001/results/mipsgal_cutouts/0001_262.29583000_-31.87908000_MG3550p015_024.fits",
+          "fits_sha256": "fda1e0499fd6f6d3a8d8974a705f41470cd5fb44db154d2bf5720ba8d8cb5cc1",
+          "error": "Arrays do not overlap."
+        }
+      ],
+      "state": "review_pending",
+      "request": "https://irsa.ipac.caltech.edu/cgi-bin/Cutouts/nph-cutouts?mission=MIPSGAL&min_size=756&max_size=7200&units=deg&locstr=262.29583+-31.87908+eq&sizeX=0.21&ntable_cutouts=1&cutouttbl1=mipsgal_cutouts&mode=PI",
+      "xml_sha256": "6000379100c1261d1ed64b384300a3a812e0178c45a3efc72f87b56eeaa930f4",
+      "xml_status": "ok",
+      "count": " 10 ",
+      "message": null,
+      "all_fits_links": [
+        "https://irsa.ipac.caltech.edu:443/workspace/TMP_iuigDB_3275149/Cutouts/262.29583_-31.87908_eq.v0001/results/mipsgal_cutouts/0001_262.29583000_-31.87908000_residual_MG3560p015_024_all.fits",
+        "https://irsa.ipac.caltech.edu:443/workspace/TMP_iuigDB_3275149/Cutouts/262.29583_-31.87908_eq.v0001/results/mipsgal_cutouts/0001_262.29583000_-31.87908000_residual_MG3550p015_024_all.fits",
+        "https://irsa.ipac.caltech.edu:443/workspace/TMP_iuigDB_3275149/Cutouts/262.29583_-31.87908_eq.v0001/results/mipsgal_cutouts/0001_262.29583000_-31.87908000_MG3560p015_covg_024.fits",
+        "https://irsa.ipac.caltech.edu:443/workspace/TMP_iuigDB_3275149/Cutouts/262.29583_-31.87908_eq.v0001/results/mipsgal_cutouts/0001_262.29583000_-31.87908000_MG3550p015_std_024.fits",
+        "https://irsa.ipac.caltech.edu:443/workspace/TMP_iuigDB_3275149/Cutouts/262.29583_-31.87908_eq.v0001/results/mipsgal_cutouts/0001_262.29583000_-31.87908000_MG3560p015_024.fits",
+        "https://irsa.ipac.caltech.edu:443/workspace/TMP_iuigDB_3275149/Cutouts/262.29583_-31.87908_eq.v0001/results/mipsgal_cutouts/0001_262.29583000_-31.87908000_MG3550p015_covg_024.fits",
+        "https://irsa.ipac.caltech.edu:443/workspace/TMP_iuigDB_3275149/Cutouts/262.29583_-31.87908_eq.v0001/results/mipsgal_cutouts/0001_262.29583000_-31.87908000_MG3550p015_maskcube_024.fits",
+        "https://irsa.ipac.caltech.edu:443/workspace/TMP_iuigDB_3275149/Cutouts/262.29583_-31.87908_eq.v0001/results/mipsgal_cutouts/0001_262.29583000_-31.87908000_MG3560p015_std_024.fits",
+        "https://irsa.ipac.caltech.edu:443/workspace/TMP_iuigDB_3275149/Cutouts/262.29583_-31.87908_eq.v0001/results/mipsgal_cutouts/0001_262.29583000_-31.87908000_MG3560p015_maskcube_024.fits",
+        "https://irsa.ipac.caltech.edu:443/workspace/TMP_iuigDB_3275149/Cutouts/262.29583_-31.87908_eq.v0001/results/mipsgal_cutouts/0001_262.29583000_-31.87908000_MG3550p015_024.fits"
+      ],
+      "science_fits_links": [
+        "https://irsa.ipac.caltech.edu:443/workspace/TMP_iuigDB_3275149/Cutouts/262.29583_-31.87908_eq.v0001/results/mipsgal_cutouts/0001_262.29583000_-31.87908000_MG3560p015_024.fits",
+        "https://irsa.ipac.caltech.edu:443/workspace/TMP_iuigDB_3275149/Cutouts/262.29583_-31.87908_eq.v0001/results/mipsgal_cutouts/0001_262.29583000_-31.87908000_MG3550p015_024.fits"
+      ],
+      "metadata_sha256": "8cc53d0093bd936d353125e953838fbb5b1722611bac4116a5bcedb3d1b5d7c2"
+    }
+  ],
+  "measurements": [
+    {
+      "id": 2187,
+      "png": "2187-1.png",
+      "tile": "MG0030p015_024.fits",
+      "xy": [
+        278.32854691219654,
+        302.6420924827998
+      ],
+      "shape": [
+        606,
+        582
+      ],
+      "pixel_scale_arcsec": 1.2499992,
+      "fit": {
+        "fwhm_arcsec": [
+          7.9,
+          7.48
+        ],
+        "offset_arcsec": 4.06,
+        "amplitude": 13.07,
+        "rms_fraction": 0.0277
+      },
+      "png_sha256": "1c0ce86cb2cafb16a9df5d8fcd81d65b6fe216fae8ba7e10603631104a49769b",
+      "fits_sha256": "55ee8a9896dd360fc1a268d120252ffcf1fac0fc53df4d8cae77eb1129fb2388"
+    },
+    {
+      "id": 2057,
+      "png": "2057-0.png",
+      "tile": "MG0000n015_024.fits",
+      "xy": [
+        302.9342240807558,
+        302.70976109797687
+      ],
+      "shape": [
+        606,
+        606
+      ],
+      "pixel_scale_arcsec": 1.2499992,
+      "fit": {
+        "fwhm_arcsec": [
+          10.41,
+          10.19
+        ],
+        "offset_arcsec": 2.37,
+        "amplitude": 96.39,
+        "rms_fraction": 0.0334
+      },
+      "png_sha256": "b06d7c9f797d13283f59ed14614cdac84a878ae18ae514ea8a167cee5bbf020a",
+      "fits_sha256": "4cca287fa15e1716b20a1e8e9ac5aa987579d0e0e299c9b55bd90198cfef95c8",
+      "neighbor_fit": {
+        "fwhm_arcsec": [
+          4.79,
+          5.28
+        ],
+        "offset_arcsec": 1.36,
+        "amplitude": 27.74,
+        "rms_fraction": 0.0494
+      }
+    },
+    {
+      "id": 2130,
+      "png": "2130-0.png",
+      "tile": "MG0020n015_024.fits",
+      "xy": [
+        303.33419374324535,
+        302.65683049454924
+      ],
+      "shape": [
+        606,
+        606
+      ],
+      "pixel_scale_arcsec": 1.2499992,
+      "fit": {
+        "fwhm_arcsec": [
+          8.07,
+          9.42
+        ],
+        "offset_arcsec": 0.95,
+        "amplitude": 180.98,
+        "rms_fraction": 0.0158
+      },
+      "png_sha256": "50ebd22b7806ee1ddb2ca666fb2bdc18c8f57c3e6ce59ba4b28b237026ed971a",
+      "fits_sha256": "956fbcd849362babf8542ccc743934335a34dc4ef569e7d0c3f23e0e9a6c2ba0"
+    },
+    {
+      "id": 2084,
+      "png": "2084-0.png",
+      "tile": "MG0010p015_024.fits",
+      "xy": [
+        302.5935399146363,
+        302.6809690250062
+      ],
+      "shape": [
+        606,
+        606
+      ],
+      "pixel_scale_arcsec": 1.2499992,
+      "fit": {
+        "fwhm_arcsec": [
+          5.71,
+          5.58
+        ],
+        "offset_arcsec": 0.32,
+        "amplitude": 103.45,
+        "rms_fraction": 0.023
+      },
+      "png_sha256": "807b0afe443c32f96a4b8f59a2788b6f384d0096c48316653c897ece9965c0d1",
+      "fits_sha256": "0bc3c21a436562bae17edaa354189b33bf8fb4e6592584473ee552c43213cfd6"
+    },
+    {
+      "id": 3234,
+      "png": "3234-1.png",
+      "tile": "MG3580p015_024.fits",
+      "xy": [
+        302.5440256597111,
+        302.7808427230987
+      ],
+      "shape": [
+        606,
+        606
+      ],
+      "pixel_scale_arcsec": 1.2499992,
+      "fit": {
+        "fwhm_arcsec": [
+          5.4,
+          5.82
+        ],
+        "offset_arcsec": 0.86,
+        "amplitude": 263.58,
+        "rms_fraction": 0.0189
+      },
+      "png_sha256": "8e0b64272176c42ea1054789715e63ec45a5f9e8b8b1d8022d73106587bd436f",
+      "fits_sha256": "4f9437c5c16e0395fc8aae826d920e11c62fea170d96e2504ad2aeadeb5b489b"
+    },
+    {
+      "id": 2127,
+      "png": "2127-0.png",
+      "tile": "MG0020n005_024.fits",
+      "xy": [
+        302.94724596999885,
+        253.85765337127327
+      ],
+      "shape": [
+        558,
+        606
+      ],
+      "pixel_scale_arcsec": 1.2499992,
+      "fit": {
+        "fwhm_arcsec": [
+          5.9,
+          5.24
+        ],
+        "offset_arcsec": 0.51,
+        "amplitude": 636.71,
+        "rms_fraction": 0.0375
+      },
+      "png_sha256": "81646764fa0785e47b4f5e9c5eec71523b063be95a2402c3436569859042e05b",
+      "fits_sha256": "0ed8da0ac5ad0aff052694bc3f7a8b9541e9ee9b7a5cdfddb983351e6a80bd6d"
+    },
+    {
+      "id": 2127,
+      "png": "2127-1.png",
+      "tile": "MG0020n015_024.fits",
+      "xy": [
+        302.6217557572631,
+        302.8672008946194
+      ],
+      "shape": [
+        337,
+        606
+      ],
+      "pixel_scale_arcsec": 1.2499992,
+      "fit": {
+        "fwhm_arcsec": [
+          5.79,
+          5.29
+        ],
+        "offset_arcsec": 0.58,
+        "amplitude": 625.1,
+        "rms_fraction": 0.0358
+      },
+      "png_sha256": "9d2909ae8c123787f6d6d7b8e5cabb2164a340e1adfd23c8a581e84b62e49ce4",
+      "fits_sha256": "8588701c1689adc29f347a2b13675af9839bc8d942aa37c477e0bfb9df02f394"
+    },
+    {
+      "id": 3176,
+      "png": "3176-0.png",
+      "tile": "MG3560p015_024.fits",
+      "xy": [
+        302.64882136367976,
+        302.64442233357585
+      ],
+      "shape": [
+        606,
+        606
+      ],
+      "pixel_scale_arcsec": 1.2499992,
+      "fit": {
+        "fwhm_arcsec": [
+          5.52,
+          5.72
+        ],
+        "offset_arcsec": 0.32,
+        "amplitude": 1609.9,
+        "rms_fraction": 0.0167
+      },
+      "png_sha256": "99cbe8f96fea99b61c379c10655c11324fdbc6af8abc08bb150f923a5ec6d7d0",
+      "fits_sha256": "450e1349d9ab6177966205cb350233657f73371eb093c4b3f33e31f466131005"
+    }
+  ],
+  "accepted": [
+    {
+      "id": 2057,
+      "png": "2057-0.png",
+      "name": "PPA J1751-2933",
+      "status": "L",
+      "ra": 267.75171,
+      "dec": -29.56416,
+      "major": 12,
+      "minor": 10,
+      "publishedMipsSize": 20,
+      "sepArcsec": 0.13779552260261618,
+      "tile": "MG0000n015_024.fits",
+      "xy": [
+        302.9342240807558,
+        302.70976109797687
+      ],
+      "shape": [
+        606,
+        606
+      ],
+      "pixel_scale_arcsec": 1.2499992,
+      "fit": {
+        "fwhm_arcsec": [
+          10.41,
+          10.19
+        ],
+        "offset_arcsec": 2.37,
+        "amplitude": 96.39,
+        "rms_fraction": 0.0334
+      },
+      "png_sha256": "b06d7c9f797d13283f59ed14614cdac84a878ae18ae514ea8a167cee5bbf020a",
+      "fits_sha256": "4cca287fa15e1716b20a1e8e9ac5aa987579d0e0e299c9b55bd90198cfef95c8",
+      "neighbor_fit": {
+        "fwhm_arcsec": [
+          4.79,
+          5.28
+        ],
+        "offset_arcsec": 1.36,
+        "amplitude": 27.74,
+        "rms_fraction": 0.0494
+      },
+      "path": "assets/pnmap-ppa-j1751-2933-mipsgal24.png",
+      "blob": "bc98237ad86c1865e179dd2000e449ff8ec7e98c",
+      "morphology": "round extended emission; adjacent distinct source",
+      "state": "accepted_limited"
+    },
+    {
+      "id": 2130,
+      "png": "2130-0.png",
+      "name": "MPA J1755-2741",
+      "status": "T",
+      "ra": 268.79333,
+      "dec": -27.69437,
+      "major": 8,
+      "minor": 8,
+      "publishedMipsSize": 31,
+      "sepArcsec": 0.26821054462247085,
+      "tile": "MG0020n015_024.fits",
+      "xy": [
+        303.33419374324535,
+        302.65683049454924
+      ],
+      "shape": [
+        606,
+        606
+      ],
+      "pixel_scale_arcsec": 1.2499992,
+      "fit": {
+        "fwhm_arcsec": [
+          8.07,
+          9.42
+        ],
+        "offset_arcsec": 0.95,
+        "amplitude": 180.98,
+        "rms_fraction": 0.0158
+      },
+      "png_sha256": "50ebd22b7806ee1ddb2ca666fb2bdc18c8f57c3e6ce59ba4b28b237026ed971a",
+      "fits_sha256": "956fbcd849362babf8542ccc743934335a34dc4ef569e7d0c3f23e0e9a6c2ba0",
+      "path": "assets/pnmap-mpa-j1755-2741-mipsgal24.png",
+      "blob": "89b581f9292cb331cc768748f65944f864795b07",
+      "morphology": "compact slightly elongated extended emission",
+      "state": "accepted_limited"
+    }
+  ],
+  "pending": [
+    {
+      "id": 2084,
+      "name": "PPA J1740-2708",
+      "reason": "core FWHM consistent with nominal ~6 arcsec PSF; Airy ring is not evidence of nebula"
+    },
+    {
+      "id": 2127,
+      "name": "K 5-35",
+      "reason": "core FWHM consistent with nominal ~6 arcsec PSF; Airy ring is not evidence of nebula"
+    },
+    {
+      "id": 2187,
+      "name": "PHR J1748-2515",
+      "reason": "marginal width, diffuse background and 4.06 arcsec offset; identity of extended emission not secure"
+    },
+    {
+      "id": 3176,
+      "name": "PPA J1729-3152",
+      "reason": "core FWHM consistent with nominal ~6 arcsec PSF; Airy ring is not evidence of nebula"
+    },
+    {
+      "id": 3234,
+      "name": "PPA J1734-3015",
+      "reason": "core FWHM consistent with nominal ~6 arcsec PSF; Airy ring is not evidence of nebula"
+    }
+  ],
+  "counts": {
+    "reviewed_objects": 7,
+    "reviewed_images": 8,
+    "registered": 2,
+    "replaced": 0,
+    "total": 1386,
+    "remaining": 3306,
+    "large_registered": 36,
+    "large_remaining": 52
+  }
+}
