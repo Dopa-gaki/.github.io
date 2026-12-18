@@ -13,8 +13,8 @@
   const draftById=new Map(),publishedCache=new Map(),objectUrls=new Set();
   async function getFull(entry){
     if(draftById.has(entry.id))return draftById.get(entry.id);
-    if(!publishedCache.has(entry.date))publishedCache.set(entry.date,Store.loadEntry(entry.date).catch(e=>{publishedCache.delete(entry.date);throw e;}));
-    return publishedCache.get(entry.date);
+    if(!publishedCache.has(entry.id))publishedCache.set(entry.id,Store.loadEntry(entry).catch(e=>{publishedCache.delete(entry.id);throw e;}));
+    return publishedCache.get(entry.id);
   }
   const basicMatch=entry=>(state.year==='all'||entry.date.startsWith(state.year+'-'))&&(state.tag==='all'||(entry.tags||[]).includes(state.tag));
   const searchText=entry=>normalized([entry.date,entry.title,entry.weather,entry.mood,...(entry.tags||[]),...(entry.body||[]),...(entry.photos||[]).flatMap(p=>[p.title||'',p.caption||''])].join(' '));
@@ -153,8 +153,8 @@
         const wanted=new URLSearchParams(location.search).get('id');
         const shown=wanted?drafts.filter(item=>item.id===wanted):drafts;
         for(const entry of shown)draftById.set(entry.id,entry);
-        const draftIds=new Set(shown.map(item=>item.id)),draftDates=new Set(shown.map(item=>item.date));
-        combined=[...shown,...published.filter(item=>!draftIds.has(item.id)&&!draftDates.has(item.date))];
+        const draftIds=new Set(shown.map(item=>item.id));
+        combined=[...shown,...published.filter(item=>!draftIds.has(item.id))];
       }catch(e){$('#entries').before(node('div','error-note','下書きを読み込めません：'+e.message));}
     }
     entries=combined.filter(item=>item&&Store.validDate(item.date)).sort((a,b)=>b.date.localeCompare(a.date));
