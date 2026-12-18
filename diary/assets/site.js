@@ -88,7 +88,7 @@
         }
       });
       await Promise.all(workers);
-      filtered=rows.sort((a,b)=>b.date.localeCompare(a.date));
+      filtered=rows.sort(Store.compareEntries);
     }
     if(id!==state.renderId)return;
     $('#results-count').textContent=filtered.length?'全'+filtered.length+'件':'';
@@ -154,10 +154,17 @@
         const shown=wanted?drafts.filter(item=>item.id===wanted):drafts;
         for(const entry of shown)draftById.set(entry.id,entry);
         const draftIds=new Set(shown.map(item=>item.id));
-        combined=[...shown,...published.filter(item=>!draftIds.has(item.id))];
+        // A new draft previews as the newest article on its date; editing retains the existing place.
+        const previewRows=shown.map(item=>{
+          const existing=published.find(row=>row.id===item.id);
+          const publishedOrder=existing&&existing.date===item.date?existing.publishedOrder:
+            Math.max(0,...published.filter(row=>row.date===item.date).map(row=>row.publishedOrder||0))+1;
+          return {...item,publishedOrder};
+        });
+        combined=[...previewRows,...published.filter(item=>!draftIds.has(item.id))];
       }catch(e){$('#entries').before(node('div','error-note','下書きを読み込めません：'+e.message));}
     }
-    entries=combined.filter(item=>item&&Store.validDate(item.date)).sort((a,b)=>b.date.localeCompare(a.date));
+    entries=combined.filter(item=>item&&Store.validDate(item.date)).sort(Store.compareEntries);
     $('#total-count').textContent=entries.length?entries.length+'件':'';
     for(const year of [...new Set(entries.map(item=>item.date.slice(0,4)))]){const opt=node('option','',year+'年');opt.value=year;$('#year-select').append(opt);}
     renderTags();render();
