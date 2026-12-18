@@ -144,11 +144,18 @@ async function loadManifest(token){
   if(!Array.isArray(rows))throw new PublicError(502,'記事一覧が不正です');
   return rows;
 }
-async function loadPost(token,date){
-  const result=await ghReq(token,'/contents/'+urlPath(DIR+'posts/'+date+'.json')+'?ref='+REPO_BRANCH);
+function postPath(row){
+  if(!row||!validDate(row.date)||!validId(row.id))throw new PublicError(502,'公開済み記事の情報が不正です');
+  const legacy='posts/'+row.date+'.json',unique='posts/'+row.date+'--'+row.id+'.json';
+  const path=row.path||legacy;
+  if(path!==legacy&&path!==unique)throw new PublicError(502,'記事ファイルの保存先が不正です');
+  return path;
+}
+async function loadPost(token,row){
+  const result=await ghReq(token,'/contents/'+urlPath(DIR+postPath(row))+'?ref='+REPO_BRANCH);
   return JSON.parse(decodeGitHubBase64(result.content));
 }
-function cleanIndexRow(post){return {id:post.id,date:post.date,title:post.title,weather:post.weather,mood:post.mood,tags:post.tags};}
+function cleanIndexRow(post,path){return {id:post.id,date:post.date,path,title:post.title,weather:post.weather,mood:post.mood,tags:post.tags};}
 function base64(bytes){return b64u(bytes).replace(/-/g,'+').replace(/_/g,'/')+'='.repeat((4-bytes.length%3)%3);}
 async function commitChanges(token,files,deletes,message){
   const ref=await ghReq(token,'/git/ref/heads/'+REPO_BRANCH);
@@ -184,16 +191,17 @@ async function publish(request,env){
   const token=await installationToken(env);
   const manifest=await loadManifest(token);
   const old=manifest.find(x=>x.id===post.id);
-  if(manifest.some(x=>x.date===post.date&&x.id!==post.id))throw new PublicError(409,'同じ日付に別の日記があります');
-  const previous=old?await loadPost(token,old.date):null;
-  if(!previous&&old)throw new PublicError(409,'過去の記事を取得できません');
+  const targetPath=old&&old.date===post.date?postPath(old):'posts/'+post.date+'--'+post.id+'.json';
+  if(manifest.some(x=>x.id!==post.id&&postPath(x)===targetPath))throw new PublicError(409,'記事ファイルの保存先が重複しています');
+  const previous=old?await loadPost(token,old):null;
+  if(previous&&previous.id!==post.id)throw new PublicError(409,'記事IDが一致しません');
   const oldImagePaths=new Set((previous?.photos||[]).map(x=>x.src).filter(x=>ownImage(x,post.id)));
   for(const p of post.photos){if(!oldImagePaths.has(p.src)&&!uploadPaths.has(p.src))throw new PublicError(400,'未アップロードの写真が指定されています');}
-  const files=[...fileData,{path:DIR+'posts/'+post.date+'.json',bytes:enc.encode(JSON.stringify(post,null,2)+'\n')}];
-  const next=manifest.filter(x=>x.id!==post.id);next.push(cleanIndexRow(post));next.sort((a,b)=>b.date.localeCompare(a.date));
+  const files=[...fileData,{path:DIR+targetPath,bytes:enc.encode(JSON.stringify(post,null,2)+'\n')}];
+  const next=manifest.filter(x=>x.id!==post.id);next.push(cleanIndexRow(post,targetPath));next.sort((a,b)=>b.date.localeCompare(a.date));
   files.push({path:DIR+'data/index.json',bytes:enc.encode(JSON.stringify(next,null,2)+'\n')});
   const deletes=[];
-  if(old&&old.date!==post.date)deletes.push(DIR+'posts/'+old.date+'.json');
+  if(old&&postPath(old)!==targetPath)deletes.push(DIR+postPath(old));
   for(const p of oldImagePaths)if(!post.photos.some(x=>x.src===p))deletes.push(DIR+p);
   const sha=await commitChanges(token,files,deletes,'日記を公開: '+post.date+' '+post.title);
   return {ok:true,commit:sha,index:next};
@@ -205,11 +213,11 @@ async function deletePost(request,env){
   const manifest=await loadManifest(token);
   const found=manifest.find(x=>x.id===data.id&&x.date===data.date);
   if(!found)throw new PublicError(409,'公開済み記事が見つかりません．再読み込みしてください');
-  const old=await loadPost(token,data.date);
+  const old=await loadPost(token,found);
   if(old.id!==data.id)throw new PublicError(409,'記事IDが一致しません');
   const next=manifest.filter(x=>x.id!==data.id);
   const files=[{path:DIR+'data/index.json',bytes:enc.encode(JSON.stringify(next,null,2)+'\n')}];
-  const deletes=[DIR+'posts/'+data.date+'.json'];
+  const deletes=[DIR+postPath(found)];
   for(const p of (old.photos||[]))if(ownImage(p.src,data.id))deletes.push(DIR+p.src);
   const sha=await commitChanges(token,files,deletes,'日記を削除: '+data.date);
   return {ok:true,commit:sha,index:next};
@@ -236,7 +244,7 @@ const EDITOR_ASSETS=new Set(['style.css','minimal.css','storage.js','site.js','a
 function editorResource(pathname){
   if(pathname==='/editor.html'||pathname==='/preview.html'||pathname==='/import.html')return pathname.slice(1);
   if(pathname==='/data/index.json'||pathname==='/data/site.json')return pathname.slice(1);
-  if(/^\/posts\/\d{4}-\d{2}-\d{2}\.json$/.test(pathname))return pathname.slice(1);
+  if(/^\/posts\/\d{4}-\d{2}-\d{2}(?:--[A-Za-z0-9_-]{8,110})?\.json$/.test(pathname))return pathname.slice(1);
   const asset=/^\/assets\/([A-Za-z0-9_-]+\.(?:js|css))$/.exec(pathname);
   if(asset&&EDITOR_ASSETS.has(asset[1]))return pathname.slice(1);
   if(/^\/images\/[A-Za-z0-9_-]+\/[A-Za-z0-9_-]+\.(?:webp|png|jpe?g)$/.test(pathname))return pathname.slice(1);
