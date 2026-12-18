@@ -1,0 +1,2608 @@
+{
+  "schemaVersion": 1,
+  "updatedDate": "2026-12-18",
+  "baseLedgerSha": "8fb3377795780d7e246834cd62560e2079225780",
+  "policy": "Independent pending delta; no adopted settings; merge by PNmap ID only after review.",
+  "records": [
+    {
+      "id": "000.0+02.0",
+      "hashId": 8,
+      "name": "K 6-4",
+      "majorArcsec": 6.9,
+      "priority300arcsec": false,
+      "status": "SEARCHED_UNCONFIRMED",
+      "verifiedOptimal": false,
+      "adopted": null,
+      "candidate": {
+        "query": "\"K 6-4\" \"K6-4\" \"PK 000+02 3\" \"PK000+02 3\" \"PN G000.0+02.0\" \"PNG 000.0+02.0\" \"IRAS 17345-2747\"",
+        "matchType": "ANY",
+        "terms": [
+          "K 6-4",
+          "K6-4",
+          "PK 000+02 3",
+          "PK000+02 3",
+          "PN G000.0+02.0",
+          "PNG 000.0+02.0",
+          "IRAS 17345-2747"
+        ],
+        "hold": []
+      },
+      "evidence": {
+        "id": "000.0+02.0",
+        "name": "K 6-4",
+        "terms": [
+          "K 6-4",
+          "K6-4",
+          "PK 000+02 3",
+          "PK000+02 3",
+          "PN G000.0+02.0",
+          "PNG 000.0+02.0",
+          "IRAS 17345-2747"
+        ],
+        "evidence": [],
+        "uniqueCandidatePosts": 0,
+        "nativeCount": null,
+        "verifiedOptimal": false,
+        "sourceType": "External indexed search; not native AstroBin results",
+        "searchQueries": [
+          "site:astrobin.com (\"K 6-4\" OR \"PN G000.0+02.0\" OR \"H 2-39\" OR \"PN G002.9-04.0\" OR \"M 2-47\" OR \"Minkowski 2-47\" OR \"PN G039.5-02.7\")"
+        ],
+        "supplementarySearchQueries": [],
+        "postUrls": [],
+        "annotationOnlyPostUrls": [],
+        "externalSources": [],
+        "externalIrrelevantPostUrls": [],
+        "note": "No dedicated target post identified in external indexed search. Grouped query does not mean every alias was tested individually."
+      },
+      "nativeCount": null,
+      "verifiedRelevantCount": null,
+      "irrelevantCount": null,
+      "precision": null,
+      "reviewDate": "2026-12-18",
+      "source": {
+        "branch": "main",
+        "mainHead": "32291dbdd48c221329979eaa2a588dc6f73226b6",
+        "seedSha": "3ba8fa062c85cf839d34d64fb4981c65f836586e",
+        "hashStatus": "T"
+      },
+      "notes": "Native ALL/ANY comparison and actual image inspection not performed; external index misses do not establish zero native hits. Candidate terms are provisional trials only; no adopted setting."
+    },
+    {
+      "id": "002.9-04.0",
+      "hashId": 109,
+      "name": "H 2-39",
+      "majorArcsec": 6.9,
+      "priority300arcsec": false,
+      "status": "SEARCHED_UNCONFIRMED",
+      "verifiedOptimal": false,
+      "adopted": null,
+      "candidate": {
+        "query": "\"H 2-39\" \"PN G002.9-04.0\" \"PNG 002.9-04.0\" \"ESO 456-58\" \"Haro 3-39\" \"PN G002.9-03.9\" \"PK 002-03 6\" \"Sa 2-301\"",
+        "matchType": "ANY",
+        "terms": [
+          "H 2-39",
+          "PN G002.9-04.0",
+          "PNG 002.9-04.0",
+          "ESO 456-58",
+          "Haro 3-39",
+          "PN G002.9-03.9",
+          "PK 002-03 6",
+          "Sa 2-301"
+        ],
+        "hold": [
+          "VV' 350",
+          "Hen 2-39"
+        ]
+      },
+      "evidence": {
+        "id": "002.9-04.0",
+        "name": "H 2-39",
+        "terms": [
+          "H 2-39",
+          "PN G002.9-04.0",
+          "PNG 002.9-04.0",
+          "ESO 456-58",
+          "Haro 3-39",
+          "PN G002.9-03.9",
+          "PK 002-03 6",
+          "Sa 2-301"
+        ],
+        "evidence": [],
+        "uniqueCandidatePosts": 0,
+        "nativeCount": null,
+        "verifiedOptimal": false,
+        "sourceType": "External indexed search; not native AstroBin results",
+        "searchQueries": [
+          "site:astrobin.com (\"K 6-4\" OR \"PN G000.0+02.0\" OR \"H 2-39\" OR \"PN G002.9-04.0\" OR \"M 2-47\" OR \"Minkowski 2-47\" OR \"PN G039.5-02.7\")"
+        ],
+        "supplementarySearchQueries": [
+          "\"H 2-39\" planetary nebula"
+        ],
+        "postUrls": [],
+        "annotationOnlyPostUrls": [],
+        "externalSources": [
+          "https://simbad.idia.ac.za/simbad/sim-id?Ident=%402432222&Name=PN+H++2-39&submit=submit"
+        ],
+        "externalIrrelevantPostUrls": [],
+        "note": "SIMBAD lists alternate formal PNG 002.9-03.9, measured Galactic (2.905410,-4.014468), consistent with PNmap ID; Hen 2-39 is a different PN and must not be used."
+      },
+      "nativeCount": null,
+      "verifiedRelevantCount": null,
+      "irrelevantCount": null,
+      "precision": null,
+      "reviewDate": "2026-12-18",
+      "source": {
+        "branch": "main",
+        "mainHead": "32291dbdd48c221329979eaa2a588dc6f73226b6",
+        "seedSha": "3ba8fa062c85cf839d34d64fb4981c65f836586e",
+        "hashStatus": "T"
+      },
+      "notes": "Native ALL/ANY comparison and actual image inspection not performed; external index misses do not establish zero native hits. Candidate terms are provisional trials only; no adopted setting."
+    },
+    {
+      "id": "039.5-02.7",
+      "hashId": 399,
+      "name": "M 2-47",
+      "majorArcsec": 6.9,
+      "priority300arcsec": false,
+      "status": "SEARCHED_UNCONFIRMED",
+      "verifiedOptimal": false,
+      "adopted": null,
+      "candidate": {
+        "query": "\"Minkowski 2-47\" \"ARO 147\" \"VV' 484\" \"PK 39-2.1\" \"PK39-2.1\" \"PK 039-02 1\" \"PK039-02 1\" \"PN G039.5-02.7\" \"PNG 039.5-02.7\" \"IRAS 19110+0432\" \"PK039-02.1\" \"VV 222\" \"VV 484\"",
+        "matchType": "ANY",
+        "terms": [
+          "Minkowski 2-47",
+          "ARO 147",
+          "VV' 484",
+          "PK 39-2.1",
+          "PK39-2.1",
+          "PK 039-02 1",
+          "PK039-02 1",
+          "PN G039.5-02.7",
+          "PNG 039.5-02.7",
+          "IRAS 19110+0432",
+          "PK039-02.1",
+          "VV 222",
+          "VV 484"
+        ],
+        "hold": [
+          "M 2-47",
+          "PN G113.8+00.6"
+        ]
+      },
+      "evidence": {
+        "id": "039.5-02.7",
+        "name": "M 2-47",
+        "terms": [
+          "Minkowski 2-47",
+          "ARO 147",
+          "VV' 484",
+          "PK 39-2.1",
+          "PK39-2.1",
+          "PK 039-02 1",
+          "PK039-02 1",
+          "PN G039.5-02.7",
+          "PNG 039.5-02.7",
+          "IRAS 19110+0432",
+          "PK039-02.1",
+          "VV 222",
+          "VV 484"
+        ],
+        "evidence": [],
+        "uniqueCandidatePosts": 0,
+        "nativeCount": null,
+        "verifiedOptimal": false,
+        "sourceType": "External indexed search; not native AstroBin results",
+        "searchQueries": [
+          "site:astrobin.com (\"K 6-4\" OR \"PN G000.0+02.0\" OR \"H 2-39\" OR \"PN G002.9-04.0\" OR \"M 2-47\" OR \"Minkowski 2-47\" OR \"PN G039.5-02.7\")",
+          "site:astrobin.com (\"Minkowski 2-47\" OR \"IRAS 19110+0432\" OR \"PK039-02.1\")"
+        ],
+        "supplementarySearchQueries": [
+          "\"M 2-47\" \"113.8+00.6\" SIMBAD",
+          "\"M 2-47\" \"039.5-02.7\""
+        ],
+        "postUrls": [],
+        "annotationOnlyPostUrls": [
+          "https://app.astrobin.com/i/yecf8t",
+          "https://app.astrobin.com/i/n89geo",
+          "https://app.astrobin.com/i/ctsbpx",
+          "https://app.astrobin.com/i/2h1ftd"
+        ],
+        "externalSources": [
+          "https://www.eso.org/sci/libraries/historicaldocuments/Strasbourg-ESO_catalogue/Strasbourg-ESO_Catalogue_of_Galactical_Planetary_Nebulae_Part_II.pdf#page=194",
+          "https://academic.oup.com/mnras/article-pdf/431/1/2/18750435/sts393.pdf#page=48",
+          "https://academic.oup.com/view-large/91812986"
+        ],
+        "externalIrrelevantPostUrls": [
+          "https://app.astrobin.com/i/pjctpy"
+        ],
+        "note": "Strasbourg-ESO and Frew et al. confirm PN G039.5-02.7 (J2000 19:13:34.6 +04:38:04) and PK 039-02 1. A different HST table associates M 2-47 with PN G113.8+00.6 at 23:32:44.79 +62:03:49.11; conflicting designation held, not used. PK039-02.1 explicitly appears in four wide-field annotations, no actual PN image verified. pjctpy has the opposite latitude sign PK039+02.1."
+      },
+      "nativeCount": null,
+      "verifiedRelevantCount": null,
+      "irrelevantCount": null,
+      "precision": null,
+      "reviewDate": "2026-12-18",
+      "source": {
+        "branch": "main",
+        "mainHead": "32291dbdd48c221329979eaa2a588dc6f73226b6",
+        "seedSha": "3ba8fa062c85cf839d34d64fb4981c65f836586e",
+        "hashStatus": "T"
+      },
+      "notes": "Native ALL/ANY comparison and actual image inspection not performed; external index misses do not establish zero native hits. Candidate terms are provisional trials only; no adopted setting."
+    },
+    {
+      "id": "319.2+06.8",
+      "hashId": 989,
+      "name": "Hen 2-112",
+      "majorArcsec": 6.9,
+      "priority300arcsec": false,
+      "status": "SEARCHED_UNCONFIRMED",
+      "verifiedOptimal": false,
+      "adopted": null,
+      "candidate": {
+        "query": "\"Hen 2-112\" \"Hen2-112\" \"He 2-112\" \"He2-112\" \"ESO 222-13\" \"Sa 2-107\" \"Wray 16-157\" \"WRAY 16-157\" \"PK 319+6.1\" \"PK319+6.1\" \"PK 319+06 1\" \"PK319+06 1\" \"PN G319.2+06.8\" \"PNG 319.2+06.8\" \"IRAS 14370-5222\" \"PN Y-C 2-15\" \"AT20G J144030-523456\" \"Henize 2-112\"",
+        "matchType": "ANY",
+        "terms": [
+          "Hen 2-112",
+          "Hen2-112",
+          "He 2-112",
+          "He2-112",
+          "ESO 222-13",
+          "Sa 2-107",
+          "Wray 16-157",
+          "WRAY 16-157",
+          "PK 319+6.1",
+          "PK319+6.1",
+          "PK 319+06 1",
+          "PK319+06 1",
+          "PN G319.2+06.8",
+          "PNG 319.2+06.8",
+          "IRAS 14370-5222",
+          "PN Y-C 2-15",
+          "AT20G J144030-523456",
+          "Henize 2-112"
+        ],
+        "hold": []
+      },
+      "evidence": {
+        "id": "319.2+06.8",
+        "name": "Hen 2-112",
+        "terms": [
+          "Hen 2-112",
+          "Hen2-112",
+          "He 2-112",
+          "He2-112",
+          "ESO 222-13",
+          "Sa 2-107",
+          "Wray 16-157",
+          "WRAY 16-157",
+          "PK 319+6.1",
+          "PK319+6.1",
+          "PK 319+06 1",
+          "PK319+06 1",
+          "PN G319.2+06.8",
+          "PNG 319.2+06.8",
+          "IRAS 14370-5222",
+          "PN Y-C 2-15",
+          "AT20G J144030-523456",
+          "Henize 2-112"
+        ],
+        "evidence": [],
+        "uniqueCandidatePosts": 0,
+        "nativeCount": null,
+        "verifiedOptimal": false,
+        "sourceType": "External indexed search; not native AstroBin results",
+        "searchQueries": [
+          "site:astrobin.com (\"Hen 2-112\" OR \"PN G319.2+06.8\" OR \"PN M 4-7\" OR \"PN G358.3-02.5\" OR \"Pe 1-18\" OR \"PN G027.3-02.1\")",
+          "site:astrobin.com (\"Hen 2-112\" OR \"Henize 2-112\" OR \"Wray 16-157\")"
+        ],
+        "supplementarySearchQueries": [
+          "\"Hen 2-112\" \"Wray 16-157\""
+        ],
+        "postUrls": [],
+        "annotationOnlyPostUrls": [],
+        "externalSources": [
+          "https://simbad.idia.ac.za/simbad/sim-id?Ident=%403423304&Name=WRAY+16-157&submit=submit"
+        ],
+        "externalIrrelevantPostUrls": [],
+        "note": "SIMBAD Wray 16-157 alias match; Henize spelling is a trial expansion, not independently confirmed as used in a post."
+      },
+      "nativeCount": null,
+      "verifiedRelevantCount": null,
+      "irrelevantCount": null,
+      "precision": null,
+      "reviewDate": "2026-12-18",
+      "source": {
+        "branch": "main",
+        "mainHead": "32291dbdd48c221329979eaa2a588dc6f73226b6",
+        "seedSha": "3ba8fa062c85cf839d34d64fb4981c65f836586e",
+        "hashStatus": "T"
+      },
+      "notes": "Native ALL/ANY comparison and actual image inspection not performed; external index misses do not establish zero native hits. Candidate terms are provisional trials only; no adopted setting."
+    },
+    {
+      "id": "358.3-02.5",
+      "hashId": 1271,
+      "name": "PN M 4-7",
+      "majorArcsec": 6.9,
+      "priority300arcsec": false,
+      "status": "SEARCHED_UNCONFIRMED",
+      "verifiedOptimal": false,
+      "adopted": null,
+      "candidate": {
+        "query": "\"PN M 4-7\" \"PN G358.3-02.5\" \"PNG 358.3-02.5\" \"IRAS 17484-3135\" \"ESO 455-54\" \"PN Al 2-P\" \"WISE J175144.71-313601.1\"",
+        "matchType": "ANY",
+        "terms": [
+          "PN M 4-7",
+          "PN G358.3-02.5",
+          "PNG 358.3-02.5",
+          "IRAS 17484-3135",
+          "ESO 455-54",
+          "PN Al 2-P",
+          "WISE J175144.71-313601.1"
+        ],
+        "hold": [
+          "PN G358.5-02.5",
+          "PK 358-02 1",
+          "PK 358-2.4",
+          "PK358-2.4"
+        ]
+      },
+      "evidence": {
+        "id": "358.3-02.5",
+        "name": "PN M 4-7",
+        "terms": [
+          "PN M 4-7",
+          "PN G358.3-02.5",
+          "PNG 358.3-02.5",
+          "IRAS 17484-3135",
+          "ESO 455-54",
+          "PN Al 2-P",
+          "WISE J175144.71-313601.1"
+        ],
+        "evidence": [],
+        "uniqueCandidatePosts": 0,
+        "nativeCount": null,
+        "verifiedOptimal": false,
+        "sourceType": "External indexed search; not native AstroBin results",
+        "searchQueries": [
+          "site:astrobin.com (\"Hen 2-112\" OR \"PN G319.2+06.8\" OR \"PN M 4-7\" OR \"PN G358.3-02.5\" OR \"Pe 1-18\" OR \"PN G027.3-02.1\")"
+        ],
+        "supplementarySearchQueries": [
+          "\"PN M 4-7\" \"17484-3135\""
+        ],
+        "postUrls": [],
+        "annotationOnlyPostUrls": [],
+        "externalSources": [
+          "https://simbad.idia.ac.za/simbad/sim-id?Ident=%402386542&Name=PN+M++4-7&submit=submit"
+        ],
+        "externalIrrelevantPostUrls": [],
+        "note": "SIMBAD lists PN G358.5-02.5 and PK 358-02 1; seed uses 358.3-02.5 and PK 358-2.4. Measured coordinates (358.397551,-2.505601) and IRAS consistent; conflicting PNG/PK alternatives held pending independent cross-check. PNmap ID unchanged."
+      },
+      "nativeCount": null,
+      "verifiedRelevantCount": null,
+      "irrelevantCount": null,
+      "precision": null,
+      "reviewDate": "2026-12-18",
+      "source": {
+        "branch": "main",
+        "mainHead": "32291dbdd48c221329979eaa2a588dc6f73226b6",
+        "seedSha": "3ba8fa062c85cf839d34d64fb4981c65f836586e",
+        "hashStatus": "T"
+      },
+      "notes": "Native ALL/ANY comparison and actual image inspection not performed; external index misses do not establish zero native hits. Candidate terms are provisional trials only; no adopted setting."
+    },
+    {
+      "id": "027.3-02.1",
+      "hashId": 334,
+      "name": "Pe 1-18",
+      "majorArcsec": 6.8,
+      "priority300arcsec": false,
+      "status": "SEARCHED_UNCONFIRMED",
+      "verifiedOptimal": false,
+      "adopted": null,
+      "candidate": {
+        "query": "\"Pe 1-18\" \"Sa 3-148\" \"VV' 455\" \"PK 27-2.1\" \"PK27-2.1\" \"PK 027-02 1\" \"PK027-02 1\" \"PN G027.3-02.1\" \"PNG 027.3-02.1\" \"IRAS 18461-0559\" \"AT20G J184846-055606\" \"MSX5C G027.3446-02.1124\" \"WISE J184846.44-055607.2\" \"Th 1-D\"",
+        "matchType": "ANY",
+        "terms": [
+          "Pe 1-18",
+          "Sa 3-148",
+          "VV' 455",
+          "PK 27-2.1",
+          "PK27-2.1",
+          "PK 027-02 1",
+          "PK027-02 1",
+          "PN G027.3-02.1",
+          "PNG 027.3-02.1",
+          "IRAS 18461-0559",
+          "AT20G J184846-055606",
+          "MSX5C G027.3446-02.1124",
+          "WISE J184846.44-055607.2",
+          "Th 1-D"
+        ],
+        "hold": [
+          "Th 1-0"
+        ]
+      },
+      "evidence": {
+        "id": "027.3-02.1",
+        "name": "Pe 1-18",
+        "terms": [
+          "Pe 1-18",
+          "Sa 3-148",
+          "VV' 455",
+          "PK 27-2.1",
+          "PK27-2.1",
+          "PK 027-02 1",
+          "PK027-02 1",
+          "PN G027.3-02.1",
+          "PNG 027.3-02.1",
+          "IRAS 18461-0559",
+          "AT20G J184846-055606",
+          "MSX5C G027.3446-02.1124",
+          "WISE J184846.44-055607.2",
+          "Th 1-D"
+        ],
+        "evidence": [],
+        "uniqueCandidatePosts": 0,
+        "nativeCount": null,
+        "verifiedOptimal": false,
+        "sourceType": "External indexed search; not native AstroBin results",
+        "searchQueries": [
+          "site:astrobin.com (\"Hen 2-112\" OR \"PN G319.2+06.8\" OR \"PN M 4-7\" OR \"PN G358.3-02.5\" OR \"Pe 1-18\" OR \"PN G027.3-02.1\")"
+        ],
+        "supplementarySearchQueries": [
+          "\"Pe 1-18\" \"18461-0559\""
+        ],
+        "postUrls": [],
+        "annotationOnlyPostUrls": [],
+        "externalSources": [
+          "https://simbad.idia.ac.za/simbad/sim-id?Ident=%402613519&Name=PN+Pe++1-18&submit=submit",
+          "https://www.eso.org/sci/libraries/historicaldocuments/Strasbourg-ESO_catalogue/Strasbourg-ESO_Catalogue_of_Galactical_Planetary_Nebulae_Part_II.pdf#page=148"
+        ],
+        "externalIrrelevantPostUrls": [],
+        "note": "SIMBAD radio/infrared identifiers and Strasbourg-ESO historic name Th 1-D; seed Th 1-0 held as likely transcription variation."
+      },
+      "nativeCount": null,
+      "verifiedRelevantCount": null,
+      "irrelevantCount": null,
+      "precision": null,
+      "reviewDate": "2026-12-18",
+      "source": {
+        "branch": "main",
+        "mainHead": "32291dbdd48c221329979eaa2a588dc6f73226b6",
+        "seedSha": "3ba8fa062c85cf839d34d64fb4981c65f836586e",
+        "hashStatus": "T"
+      },
+      "notes": "Native ALL/ANY comparison and actual image inspection not performed; external index misses do not establish zero native hits. Candidate terms are provisional trials only; no adopted setting."
+    },
+    {
+      "id": "355.4-04.3",
+      "hashId": 4220,
+      "name": "K 5-34",
+      "majorArcsec": 6.8,
+      "priority300arcsec": false,
+      "status": "SEARCHED_UNCONFIRMED",
+      "verifiedOptimal": false,
+      "adopted": null,
+      "candidate": {
+        "query": "\"K 5-34\" \"K5-34\" \"PN G355.4-04.3\" \"PNG 355.4-04.3\"",
+        "matchType": "ANY",
+        "terms": [
+          "K 5-34",
+          "K5-34",
+          "PN G355.4-04.3",
+          "PNG 355.4-04.3"
+        ],
+        "hold": []
+      },
+      "evidence": {
+        "id": "355.4-04.3",
+        "name": "K 5-34",
+        "terms": [
+          "K 5-34",
+          "K5-34",
+          "PN G355.4-04.3",
+          "PNG 355.4-04.3"
+        ],
+        "evidence": [],
+        "uniqueCandidatePosts": 0,
+        "nativeCount": null,
+        "verifiedOptimal": false,
+        "sourceType": "External indexed search; not native AstroBin results",
+        "searchQueries": [
+          "site:astrobin.com (\"K 5-34\" OR \"PN G355.4-04.3\" OR \"M 4-5\" OR \"Minkowski 4-5\" OR \"PN G000.7+03.2\" OR \"M 1-59\" OR \"Minkowski 1-59\" OR \"PN G023.9-02.3\")"
+        ],
+        "supplementarySearchQueries": [],
+        "postUrls": [],
+        "annotationOnlyPostUrls": [],
+        "externalSources": [],
+        "externalIrrelevantPostUrls": [],
+        "note": "No dedicated target post identified in external indexed search. Grouped query does not mean every alias was tested individually."
+      },
+      "nativeCount": null,
+      "verifiedRelevantCount": null,
+      "irrelevantCount": null,
+      "precision": null,
+      "reviewDate": "2026-12-18",
+      "source": {
+        "branch": "main",
+        "mainHead": "32291dbdd48c221329979eaa2a588dc6f73226b6",
+        "seedSha": "3ba8fa062c85cf839d34d64fb4981c65f836586e",
+        "hashStatus": "T"
+      },
+      "notes": "Native ALL/ANY comparison and actual image inspection not performed; external index misses do not establish zero native hits. Candidate terms are provisional trials only; no adopted setting."
+    },
+    {
+      "id": "000.7+03.2",
+      "hashId": 40,
+      "name": "M 4-5",
+      "majorArcsec": 6.7,
+      "priority300arcsec": false,
+      "status": "SEARCHED_UNCONFIRMED",
+      "verifiedOptimal": false,
+      "adopted": null,
+      "candidate": {
+        "query": "\"Minkowski 4-5\" \"He 2-250\" \"He2-250\" \"ESO 520-09\" \"Sa 3-64\" \"Wray 17-92\" \"Th 3-66\" \"ESO 520-9\" \"Hen 2-250\" \"Hen2-250\" \"WRAY 17-92\" \"PK 0+3.1\" \"PK0+3.1\" \"PK 000+03 1\" \"PK000+03 1\" \"PN G000.7+03.2\" \"PNG 000.7+03.2\" \"IRAS 17318-2634\"",
+        "matchType": "ANY",
+        "terms": [
+          "Minkowski 4-5",
+          "He 2-250",
+          "He2-250",
+          "ESO 520-09",
+          "Sa 3-64",
+          "Wray 17-92",
+          "Th 3-66",
+          "ESO 520-9",
+          "Hen 2-250",
+          "Hen2-250",
+          "WRAY 17-92",
+          "PK 0+3.1",
+          "PK0+3.1",
+          "PK 000+03 1",
+          "PK000+03 1",
+          "PN G000.7+03.2",
+          "PNG 000.7+03.2",
+          "IRAS 17318-2634"
+        ],
+        "hold": [
+          "M 4-5"
+        ]
+      },
+      "evidence": {
+        "id": "000.7+03.2",
+        "name": "M 4-5",
+        "terms": [
+          "Minkowski 4-5",
+          "He 2-250",
+          "He2-250",
+          "ESO 520-09",
+          "Sa 3-64",
+          "Wray 17-92",
+          "Th 3-66",
+          "ESO 520-9",
+          "Hen 2-250",
+          "Hen2-250",
+          "WRAY 17-92",
+          "PK 0+3.1",
+          "PK0+3.1",
+          "PK 000+03 1",
+          "PK000+03 1",
+          "PN G000.7+03.2",
+          "PNG 000.7+03.2",
+          "IRAS 17318-2634"
+        ],
+        "evidence": [],
+        "uniqueCandidatePosts": 0,
+        "nativeCount": null,
+        "verifiedOptimal": false,
+        "sourceType": "External indexed search; not native AstroBin results",
+        "searchQueries": [
+          "site:astrobin.com (\"K 5-34\" OR \"PN G355.4-04.3\" OR \"M 4-5\" OR \"Minkowski 4-5\" OR \"PN G000.7+03.2\" OR \"M 1-59\" OR \"Minkowski 1-59\" OR \"PN G023.9-02.3\")"
+        ],
+        "supplementarySearchQueries": [],
+        "postUrls": [],
+        "annotationOnlyPostUrls": [],
+        "externalSources": [],
+        "externalIrrelevantPostUrls": [],
+        "note": "No dedicated target post identified in external indexed search. Grouped query does not mean every alias was tested individually."
+      },
+      "nativeCount": null,
+      "verifiedRelevantCount": null,
+      "irrelevantCount": null,
+      "precision": null,
+      "reviewDate": "2026-12-18",
+      "source": {
+        "branch": "main",
+        "mainHead": "32291dbdd48c221329979eaa2a588dc6f73226b6",
+        "seedSha": "3ba8fa062c85cf839d34d64fb4981c65f836586e",
+        "hashStatus": "T"
+      },
+      "notes": "Native ALL/ANY comparison and actual image inspection not performed; external index misses do not establish zero native hits. Candidate terms are provisional trials only; no adopted setting."
+    },
+    {
+      "id": "023.9-02.3",
+      "hashId": 315,
+      "name": "M 1-59",
+      "majorArcsec": 6.7,
+      "priority300arcsec": false,
+      "status": "SEARCHED_UNCONFIRMED",
+      "verifiedOptimal": false,
+      "adopted": null,
+      "candidate": {
+        "query": "\"Minkowski 1-59\" \"Sa 2-358\" \"ARO 289\" \"VV' 442\" \"PK 23-2.1\" \"PK23-2.1\" \"PK 023-02 1\" \"PK023-02 1\" \"PN G023.9-02.3\" \"PNG 023.9-02.3\" \"IRAS 18405-0907\"",
+        "matchType": "ANY",
+        "terms": [
+          "Minkowski 1-59",
+          "Sa 2-358",
+          "ARO 289",
+          "VV' 442",
+          "PK 23-2.1",
+          "PK23-2.1",
+          "PK 023-02 1",
+          "PK023-02 1",
+          "PN G023.9-02.3",
+          "PNG 023.9-02.3",
+          "IRAS 18405-0907"
+        ],
+        "hold": [
+          "M 1-59"
+        ]
+      },
+      "evidence": {
+        "id": "023.9-02.3",
+        "name": "M 1-59",
+        "terms": [
+          "Minkowski 1-59",
+          "Sa 2-358",
+          "ARO 289",
+          "VV' 442",
+          "PK 23-2.1",
+          "PK23-2.1",
+          "PK 023-02 1",
+          "PK023-02 1",
+          "PN G023.9-02.3",
+          "PNG 023.9-02.3",
+          "IRAS 18405-0907"
+        ],
+        "evidence": [],
+        "uniqueCandidatePosts": 0,
+        "nativeCount": null,
+        "verifiedOptimal": false,
+        "sourceType": "External indexed search; not native AstroBin results",
+        "searchQueries": [
+          "site:astrobin.com (\"K 5-34\" OR \"PN G355.4-04.3\" OR \"M 4-5\" OR \"Minkowski 4-5\" OR \"PN G000.7+03.2\" OR \"M 1-59\" OR \"Minkowski 1-59\" OR \"PN G023.9-02.3\")"
+        ],
+        "supplementarySearchQueries": [],
+        "postUrls": [],
+        "annotationOnlyPostUrls": [],
+        "externalSources": [],
+        "externalIrrelevantPostUrls": [],
+        "note": "No dedicated target post identified in external indexed search. Grouped query does not mean every alias was tested individually."
+      },
+      "nativeCount": null,
+      "verifiedRelevantCount": null,
+      "irrelevantCount": null,
+      "precision": null,
+      "reviewDate": "2026-12-18",
+      "source": {
+        "branch": "main",
+        "mainHead": "32291dbdd48c221329979eaa2a588dc6f73226b6",
+        "seedSha": "3ba8fa062c85cf839d34d64fb4981c65f836586e",
+        "hashStatus": "T"
+      },
+      "notes": "Native ALL/ANY comparison and actual image inspection not performed; external index misses do not establish zero native hits. Candidate terms are provisional trials only; no adopted setting."
+    },
+    {
+      "id": "320.1-09.6",
+      "hashId": 991,
+      "name": "Hen 2-138",
+      "majorArcsec": 6.7,
+      "priority300arcsec": false,
+      "status": "SEARCHED_UNCONFIRMED",
+      "verifiedOptimal": false,
+      "adopted": null,
+      "candidate": {
+        "query": "\"Hen 2-138\" \"Hen2-138\" \"He 2-138\" \"He2-138\" \"ESO 100-03\" \"SaSt 2-10\" \"Wray 15-1377\" \"ESO 100-3\" \"WRAY 15-1377\" \"PK 320-9.1\" \"PK320-9.1\" \"PK 320-09 1\" \"PK320-09 1\" \"PN G320.1-09.6\" \"PNG 320.1-09.6\" \"IRAS 15513-6600\" \"PMN J1556-6609\" \"ATPMN J155601.7-660909\"",
+        "matchType": "ANY",
+        "terms": [
+          "Hen 2-138",
+          "Hen2-138",
+          "He 2-138",
+          "He2-138",
+          "ESO 100-03",
+          "SaSt 2-10",
+          "Wray 15-1377",
+          "ESO 100-3",
+          "WRAY 15-1377",
+          "PK 320-9.1",
+          "PK320-9.1",
+          "PK 320-09 1",
+          "PK320-09 1",
+          "PN G320.1-09.6",
+          "PNG 320.1-09.6",
+          "IRAS 15513-6600",
+          "PMN J1556-6609",
+          "ATPMN J155601.7-660909"
+        ],
+        "hold": [
+          "HD 141969",
+          "MM TrA"
+        ]
+      },
+      "evidence": {
+        "id": "320.1-09.6",
+        "name": "Hen 2-138",
+        "terms": [
+          "Hen 2-138",
+          "Hen2-138",
+          "He 2-138",
+          "He2-138",
+          "ESO 100-03",
+          "SaSt 2-10",
+          "Wray 15-1377",
+          "ESO 100-3",
+          "WRAY 15-1377",
+          "PK 320-9.1",
+          "PK320-9.1",
+          "PK 320-09 1",
+          "PK320-09 1",
+          "PN G320.1-09.6",
+          "PNG 320.1-09.6",
+          "IRAS 15513-6600",
+          "PMN J1556-6609",
+          "ATPMN J155601.7-660909"
+        ],
+        "evidence": [],
+        "uniqueCandidatePosts": 0,
+        "nativeCount": null,
+        "verifiedOptimal": false,
+        "sourceType": "External indexed search; not native AstroBin results",
+        "searchQueries": [
+          "site:astrobin.com (\"Hen 2-138\" OR \"PN G320.1-09.6\" OR \"M 1-27\" OR \"Minkowski 1-27\" OR \"PN G356.5-02.3\" OR \"H 1-14\" OR \"PN G001.7+05.7\")",
+          "site:astrobin.com (\"Hen 2-138\" OR \"Henize 2-138\" OR \"Wray 15-1377\")"
+        ],
+        "supplementarySearchQueries": [
+          "\"Hen 2-138\" \"Wray 15-1377\""
+        ],
+        "postUrls": [],
+        "annotationOnlyPostUrls": [],
+        "externalSources": [
+          "https://simbad.idia.ac.za/simbad/sim-id?Ident=%403398687&Name=HD+141969&submit=submit"
+        ],
+        "externalIrrelevantPostUrls": [],
+        "note": "SIMBAD cross-identifies radio sources; central-star names kept out of PN search terms due to possible stellar-only results."
+      },
+      "nativeCount": null,
+      "verifiedRelevantCount": null,
+      "irrelevantCount": null,
+      "precision": null,
+      "reviewDate": "2026-12-18",
+      "source": {
+        "branch": "main",
+        "mainHead": "32291dbdd48c221329979eaa2a588dc6f73226b6",
+        "seedSha": "3ba8fa062c85cf839d34d64fb4981c65f836586e",
+        "hashStatus": "T"
+      },
+      "notes": "Native ALL/ANY comparison and actual image inspection not performed; external index misses do not establish zero native hits. Candidate terms are provisional trials only; no adopted setting."
+    },
+    {
+      "id": "356.5-02.3",
+      "hashId": 1220,
+      "name": "M 1-27",
+      "majorArcsec": 6.7,
+      "priority300arcsec": false,
+      "status": "SEARCHED_UNCONFIRMED",
+      "verifiedOptimal": false,
+      "adopted": null,
+      "candidate": {
+        "query": "\"Minkowski 1-27\" \"Wray 16-308\" \"PK 356-2.2\" \"PK356-2.2\" \"PN G356.5-02.3\" \"PNG 356.5-02.3\" \"IRAS 17434-3307\"",
+        "matchType": "ANY",
+        "terms": [
+          "Minkowski 1-27",
+          "Wray 16-308",
+          "PK 356-2.2",
+          "PK356-2.2",
+          "PN G356.5-02.3",
+          "PNG 356.5-02.3",
+          "IRAS 17434-3307"
+        ],
+        "hold": [
+          "M 1-27"
+        ]
+      },
+      "evidence": {
+        "id": "356.5-02.3",
+        "name": "M 1-27",
+        "terms": [
+          "Minkowski 1-27",
+          "Wray 16-308",
+          "PK 356-2.2",
+          "PK356-2.2",
+          "PN G356.5-02.3",
+          "PNG 356.5-02.3",
+          "IRAS 17434-3307"
+        ],
+        "evidence": [],
+        "uniqueCandidatePosts": 0,
+        "nativeCount": null,
+        "verifiedOptimal": false,
+        "sourceType": "External indexed search; not native AstroBin results",
+        "searchQueries": [
+          "site:astrobin.com (\"Hen 2-138\" OR \"PN G320.1-09.6\" OR \"M 1-27\" OR \"Minkowski 1-27\" OR \"PN G356.5-02.3\" OR \"H 1-14\" OR \"PN G001.7+05.7\")"
+        ],
+        "supplementarySearchQueries": [],
+        "postUrls": [],
+        "annotationOnlyPostUrls": [],
+        "externalSources": [],
+        "externalIrrelevantPostUrls": [],
+        "note": "No dedicated target post identified in external indexed search. Grouped query does not mean every alias was tested individually."
+      },
+      "nativeCount": null,
+      "verifiedRelevantCount": null,
+      "irrelevantCount": null,
+      "precision": null,
+      "reviewDate": "2026-12-18",
+      "source": {
+        "branch": "main",
+        "mainHead": "32291dbdd48c221329979eaa2a588dc6f73226b6",
+        "seedSha": "3ba8fa062c85cf839d34d64fb4981c65f836586e",
+        "hashStatus": "T"
+      },
+      "notes": "Native ALL/ANY comparison and actual image inspection not performed; external index misses do not establish zero native hits. Candidate terms are provisional trials only; no adopted setting."
+    },
+    {
+      "id": "001.7+05.7",
+      "hashId": 73,
+      "name": "H 1-14",
+      "majorArcsec": 6.6,
+      "priority300arcsec": false,
+      "status": "SEARCHED_UNCONFIRMED",
+      "verifiedOptimal": false,
+      "adopted": null,
+      "candidate": {
+        "query": "\"H 1-14\" \"ESO 519-19\" \"Sa 2-200\" \"Hen 3-1408\" \"Hen3-1408\" \"PK 1+5.1\" \"PK1+5.1\" \"PK 001+05 1\" \"PK001+05 1\" \"PN G001.7+05.7\" \"PNG 001.7+05.7\" \"IRAS 17249-2423\"",
+        "matchType": "ANY",
+        "terms": [
+          "H 1-14",
+          "ESO 519-19",
+          "Sa 2-200",
+          "Hen 3-1408",
+          "Hen3-1408",
+          "PK 1+5.1",
+          "PK1+5.1",
+          "PK 001+05 1",
+          "PK001+05 1",
+          "PN G001.7+05.7",
+          "PNG 001.7+05.7",
+          "IRAS 17249-2423"
+        ],
+        "hold": []
+      },
+      "evidence": {
+        "id": "001.7+05.7",
+        "name": "H 1-14",
+        "terms": [
+          "H 1-14",
+          "ESO 519-19",
+          "Sa 2-200",
+          "Hen 3-1408",
+          "Hen3-1408",
+          "PK 1+5.1",
+          "PK1+5.1",
+          "PK 001+05 1",
+          "PK001+05 1",
+          "PN G001.7+05.7",
+          "PNG 001.7+05.7",
+          "IRAS 17249-2423"
+        ],
+        "evidence": [],
+        "uniqueCandidatePosts": 0,
+        "nativeCount": null,
+        "verifiedOptimal": false,
+        "sourceType": "External indexed search; not native AstroBin results",
+        "searchQueries": [
+          "site:astrobin.com (\"Hen 2-138\" OR \"PN G320.1-09.6\" OR \"M 1-27\" OR \"Minkowski 1-27\" OR \"PN G356.5-02.3\" OR \"H 1-14\" OR \"PN G001.7+05.7\")"
+        ],
+        "supplementarySearchQueries": [],
+        "postUrls": [],
+        "annotationOnlyPostUrls": [],
+        "externalSources": [],
+        "externalIrrelevantPostUrls": [],
+        "note": "No dedicated target post identified in external indexed search. Grouped query does not mean every alias was tested individually."
+      },
+      "nativeCount": null,
+      "verifiedRelevantCount": null,
+      "irrelevantCount": null,
+      "precision": null,
+      "reviewDate": "2026-12-18",
+      "source": {
+        "branch": "main",
+        "mainHead": "32291dbdd48c221329979eaa2a588dc6f73226b6",
+        "seedSha": "3ba8fa062c85cf839d34d64fb4981c65f836586e",
+        "hashStatus": "T"
+      },
+      "notes": "Native ALL/ANY comparison and actual image inspection not performed; external index misses do not establish zero native hits. Candidate terms are provisional trials only; no adopted setting."
+    },
+    {
+      "id": "002.1-02.2",
+      "hashId": 83,
+      "name": "M 3-20",
+      "majorArcsec": 6.6,
+      "priority300arcsec": false,
+      "status": "SEARCHED_UNCONFIRMED",
+      "verifiedOptimal": false,
+      "adopted": null,
+      "candidate": {
+        "query": "\"Minkowski 3-20\" \"He 2-319\" \"He2-319\" \"ESO 456-32\" \"Sa 2-276\" \"Wray 16-343\" \"VV' 307\" \"Hen 2-319\" \"Hen2-319\" \"WRAY 16-343\" \"PK 2-2.2\" \"PK2-2.2\" \"PK 002-02 2\" \"PK002-02 2\" \"PN G002.1-02.2\" \"PNG 002.1-02.2\" \"IRAS 17561-2813\"",
+        "matchType": "ANY",
+        "terms": [
+          "Minkowski 3-20",
+          "He 2-319",
+          "He2-319",
+          "ESO 456-32",
+          "Sa 2-276",
+          "Wray 16-343",
+          "VV' 307",
+          "Hen 2-319",
+          "Hen2-319",
+          "WRAY 16-343",
+          "PK 2-2.2",
+          "PK2-2.2",
+          "PK 002-02 2",
+          "PK002-02 2",
+          "PN G002.1-02.2",
+          "PNG 002.1-02.2",
+          "IRAS 17561-2813"
+        ],
+        "hold": [
+          "M 3-20"
+        ]
+      },
+      "evidence": {
+        "id": "002.1-02.2",
+        "name": "M 3-20",
+        "terms": [
+          "Minkowski 3-20",
+          "He 2-319",
+          "He2-319",
+          "ESO 456-32",
+          "Sa 2-276",
+          "Wray 16-343",
+          "VV' 307",
+          "Hen 2-319",
+          "Hen2-319",
+          "WRAY 16-343",
+          "PK 2-2.2",
+          "PK2-2.2",
+          "PK 002-02 2",
+          "PK002-02 2",
+          "PN G002.1-02.2",
+          "PNG 002.1-02.2",
+          "IRAS 17561-2813"
+        ],
+        "evidence": [],
+        "uniqueCandidatePosts": 0,
+        "nativeCount": null,
+        "verifiedOptimal": false,
+        "sourceType": "External indexed search; not native AstroBin results",
+        "searchQueries": [
+          "site:astrobin.com (\"M 3-20\" OR \"Minkowski 3-20\" OR \"PN G002.1-02.2\" OR \"H 1-59\" OR \"PN G003.8-04.3\" OR \"H 2-44\" OR \"PN G005.5-04.0\")"
+        ],
+        "supplementarySearchQueries": [],
+        "postUrls": [],
+        "annotationOnlyPostUrls": [],
+        "externalSources": [],
+        "externalIrrelevantPostUrls": [],
+        "note": "No dedicated target post identified in external indexed search. Grouped query does not mean every alias was tested individually."
+      },
+      "nativeCount": null,
+      "verifiedRelevantCount": null,
+      "irrelevantCount": null,
+      "precision": null,
+      "reviewDate": "2026-12-18",
+      "source": {
+        "branch": "main",
+        "mainHead": "32291dbdd48c221329979eaa2a588dc6f73226b6",
+        "seedSha": "3ba8fa062c85cf839d34d64fb4981c65f836586e",
+        "hashStatus": "T"
+      },
+      "notes": "Native ALL/ANY comparison and actual image inspection not performed; external index misses do not establish zero native hits. Candidate terms are provisional trials only; no adopted setting."
+    },
+    {
+      "id": "003.8-04.3",
+      "hashId": 131,
+      "name": "H 1-59",
+      "majorArcsec": 6.6,
+      "priority300arcsec": false,
+      "status": "SEARCHED_UNCONFIRMED",
+      "verifiedOptimal": false,
+      "adopted": null,
+      "candidate": {
+        "query": "\"H 1-59\" \"ESO 456-68\" \"Sa 2-306\" \"StWr 2-6\" \"VV' 356\" \"PK 3-4.3\" \"PK3-4.3\" \"PK 003-04 3\" \"PK003-04 3\" \"PN G003.8-04.3\" \"PNG 003.8-04.3\"",
+        "matchType": "ANY",
+        "terms": [
+          "H 1-59",
+          "ESO 456-68",
+          "Sa 2-306",
+          "StWr 2-6",
+          "VV' 356",
+          "PK 3-4.3",
+          "PK3-4.3",
+          "PK 003-04 3",
+          "PK003-04 3",
+          "PN G003.8-04.3",
+          "PNG 003.8-04.3"
+        ],
+        "hold": []
+      },
+      "evidence": {
+        "id": "003.8-04.3",
+        "name": "H 1-59",
+        "terms": [
+          "H 1-59",
+          "ESO 456-68",
+          "Sa 2-306",
+          "StWr 2-6",
+          "VV' 356",
+          "PK 3-4.3",
+          "PK3-4.3",
+          "PK 003-04 3",
+          "PK003-04 3",
+          "PN G003.8-04.3",
+          "PNG 003.8-04.3"
+        ],
+        "evidence": [],
+        "uniqueCandidatePosts": 0,
+        "nativeCount": null,
+        "verifiedOptimal": false,
+        "sourceType": "External indexed search; not native AstroBin results",
+        "searchQueries": [
+          "site:astrobin.com (\"M 3-20\" OR \"Minkowski 3-20\" OR \"PN G002.1-02.2\" OR \"H 1-59\" OR \"PN G003.8-04.3\" OR \"H 2-44\" OR \"PN G005.5-04.0\")"
+        ],
+        "supplementarySearchQueries": [],
+        "postUrls": [],
+        "annotationOnlyPostUrls": [],
+        "externalSources": [],
+        "externalIrrelevantPostUrls": [],
+        "note": "No dedicated target post identified in external indexed search. Grouped query does not mean every alias was tested individually."
+      },
+      "nativeCount": null,
+      "verifiedRelevantCount": null,
+      "irrelevantCount": null,
+      "precision": null,
+      "reviewDate": "2026-12-18",
+      "source": {
+        "branch": "main",
+        "mainHead": "32291dbdd48c221329979eaa2a588dc6f73226b6",
+        "seedSha": "3ba8fa062c85cf839d34d64fb4981c65f836586e",
+        "hashStatus": "T"
+      },
+      "notes": "Native ALL/ANY comparison and actual image inspection not performed; external index misses do not establish zero native hits. Candidate terms are provisional trials only; no adopted setting."
+    },
+    {
+      "id": "005.5-04.0",
+      "hashId": 165,
+      "name": "H 2-44",
+      "majorArcsec": 6.6,
+      "priority300arcsec": false,
+      "status": "SEARCHED_UNCONFIRMED",
+      "verifiedOptimal": false,
+      "adopted": null,
+      "candidate": {
+        "query": "\"H 2-44\" \"ESO 522-07\" \"Sa 3-124\" \"VV' 371\" \"ESO 522-7\" \"PK 5-4.1\" \"PK5-4.1\" \"PK 005-04 1\" \"PK005-04 1\" \"PN G005.5-04.0\" \"PNG 005.5-04.0\" \"IRAS 18105-2609\"",
+        "matchType": "ANY",
+        "terms": [
+          "H 2-44",
+          "ESO 522-07",
+          "Sa 3-124",
+          "VV' 371",
+          "ESO 522-7",
+          "PK 5-4.1",
+          "PK5-4.1",
+          "PK 005-04 1",
+          "PK005-04 1",
+          "PN G005.5-04.0",
+          "PNG 005.5-04.0",
+          "IRAS 18105-2609"
+        ],
+        "hold": []
+      },
+      "evidence": {
+        "id": "005.5-04.0",
+        "name": "H 2-44",
+        "terms": [
+          "H 2-44",
+          "ESO 522-07",
+          "Sa 3-124",
+          "VV' 371",
+          "ESO 522-7",
+          "PK 5-4.1",
+          "PK5-4.1",
+          "PK 005-04 1",
+          "PK005-04 1",
+          "PN G005.5-04.0",
+          "PNG 005.5-04.0",
+          "IRAS 18105-2609"
+        ],
+        "evidence": [],
+        "uniqueCandidatePosts": 0,
+        "nativeCount": null,
+        "verifiedOptimal": false,
+        "sourceType": "External indexed search; not native AstroBin results",
+        "searchQueries": [
+          "site:astrobin.com (\"M 3-20\" OR \"Minkowski 3-20\" OR \"PN G002.1-02.2\" OR \"H 1-59\" OR \"PN G003.8-04.3\" OR \"H 2-44\" OR \"PN G005.5-04.0\")"
+        ],
+        "supplementarySearchQueries": [],
+        "postUrls": [],
+        "annotationOnlyPostUrls": [],
+        "externalSources": [],
+        "externalIrrelevantPostUrls": [],
+        "note": "No dedicated target post identified in external indexed search. Grouped query does not mean every alias was tested individually."
+      },
+      "nativeCount": null,
+      "verifiedRelevantCount": null,
+      "irrelevantCount": null,
+      "precision": null,
+      "reviewDate": "2026-12-18",
+      "source": {
+        "branch": "main",
+        "mainHead": "32291dbdd48c221329979eaa2a588dc6f73226b6",
+        "seedSha": "3ba8fa062c85cf839d34d64fb4981c65f836586e",
+        "hashStatus": "T"
+      },
+      "notes": "Native ALL/ANY comparison and actual image inspection not performed; external index misses do not establish zero native hits. Candidate terms are provisional trials only; no adopted setting."
+    },
+    {
+      "id": "017.7-02.9",
+      "hashId": 281,
+      "name": "M 1-52",
+      "majorArcsec": 6.6,
+      "priority300arcsec": false,
+      "status": "SEARCHED_UNCONFIRMED",
+      "verifiedOptimal": false,
+      "adopted": null,
+      "candidate": {
+        "query": "\"Minkowski 1-52\" \"Sa 2-346\" \"ARO 283\" \"PK 17-2.1\" \"PK17-2.1\" \"PK 017-02 1\" \"PK017-02 1\" \"PN G017.7-02.9\" \"PNG 017.7-02.9\" \"IRAS 18311-1454\"",
+        "matchType": "ANY",
+        "terms": [
+          "Minkowski 1-52",
+          "Sa 2-346",
+          "ARO 283",
+          "PK 17-2.1",
+          "PK17-2.1",
+          "PK 017-02 1",
+          "PK017-02 1",
+          "PN G017.7-02.9",
+          "PNG 017.7-02.9",
+          "IRAS 18311-1454"
+        ],
+        "hold": [
+          "M 1-52"
+        ]
+      },
+      "evidence": {
+        "id": "017.7-02.9",
+        "name": "M 1-52",
+        "terms": [
+          "Minkowski 1-52",
+          "Sa 2-346",
+          "ARO 283",
+          "PK 17-2.1",
+          "PK17-2.1",
+          "PK 017-02 1",
+          "PK017-02 1",
+          "PN G017.7-02.9",
+          "PNG 017.7-02.9",
+          "IRAS 18311-1454"
+        ],
+        "evidence": [],
+        "uniqueCandidatePosts": 0,
+        "nativeCount": null,
+        "verifiedOptimal": false,
+        "sourceType": "External indexed search; not native AstroBin results",
+        "searchQueries": [
+          "site:astrobin.com (\"M 1-52\" OR \"Minkowski 1-52\" OR \"PN G017.7-02.9\" OR \"PB 8\" OR \"He 2-69\" OR \"PN G292.4+04.1\" OR \"Hen 2-175\" OR \"PN G345.6+06.7\")"
+        ],
+        "supplementarySearchQueries": [],
+        "postUrls": [],
+        "annotationOnlyPostUrls": [],
+        "externalSources": [],
+        "externalIrrelevantPostUrls": [],
+        "note": "No dedicated target post identified in external indexed search. Grouped query does not mean every alias was tested individually."
+      },
+      "nativeCount": null,
+      "verifiedRelevantCount": null,
+      "irrelevantCount": null,
+      "precision": null,
+      "reviewDate": "2026-12-18",
+      "source": {
+        "branch": "main",
+        "mainHead": "32291dbdd48c221329979eaa2a588dc6f73226b6",
+        "seedSha": "3ba8fa062c85cf839d34d64fb4981c65f836586e",
+        "hashStatus": "T"
+      },
+      "notes": "Native ALL/ANY comparison and actual image inspection not performed; external index misses do not establish zero native hits. Candidate terms are provisional trials only; no adopted setting."
+    },
+    {
+      "id": "292.4+04.1",
+      "hashId": 904,
+      "name": "PB 8",
+      "majorArcsec": 6.6,
+      "priority300arcsec": false,
+      "status": "SEARCHED_UNCONFIRMED",
+      "verifiedOptimal": false,
+      "adopted": null,
+      "candidate": {
+        "query": "\"He 2-69\" \"He2-69\" \"ESO 170-07\" \"Sa 2-77\" \"Wray 16-95\" \"Hen 2-69\" \"Hen2-69\" \"ESO 170-7\" \"WRAY 16-95\" \"PK 292+4.1\" \"PK292+4.1\" \"PK 292+04 1\" \"PK292+04 1\" \"PN G292.4+04.1\" \"PNG 292.4+04.1\" \"IRAS 11309-5649\" \"PN PB 8\" \"PK292+04.1\" \"WISE J113317.81-570614.6\"",
+        "matchType": "ANY",
+        "terms": [
+          "He 2-69",
+          "He2-69",
+          "ESO 170-07",
+          "Sa 2-77",
+          "Wray 16-95",
+          "Hen 2-69",
+          "Hen2-69",
+          "ESO 170-7",
+          "WRAY 16-95",
+          "PK 292+4.1",
+          "PK292+4.1",
+          "PK 292+04 1",
+          "PK292+04 1",
+          "PN G292.4+04.1",
+          "PNG 292.4+04.1",
+          "IRAS 11309-5649",
+          "PN PB 8",
+          "PK292+04.1",
+          "WISE J113317.81-570614.6"
+        ],
+        "hold": [
+          "PB 8",
+          "LLNS 5505",
+          "[M51] 68"
+        ]
+      },
+      "evidence": {
+        "id": "292.4+04.1",
+        "name": "PB 8",
+        "terms": [
+          "He 2-69",
+          "He2-69",
+          "ESO 170-07",
+          "Sa 2-77",
+          "Wray 16-95",
+          "Hen 2-69",
+          "Hen2-69",
+          "ESO 170-7",
+          "WRAY 16-95",
+          "PK 292+4.1",
+          "PK292+4.1",
+          "PK 292+04 1",
+          "PK292+04 1",
+          "PN G292.4+04.1",
+          "PNG 292.4+04.1",
+          "IRAS 11309-5649",
+          "PN PB 8",
+          "PK292+04.1",
+          "WISE J113317.81-570614.6"
+        ],
+        "evidence": [],
+        "uniqueCandidatePosts": 0,
+        "nativeCount": null,
+        "verifiedOptimal": false,
+        "sourceType": "External indexed search; not native AstroBin results",
+        "searchQueries": [
+          "site:astrobin.com (\"M 1-52\" OR \"Minkowski 1-52\" OR \"PN G017.7-02.9\" OR \"PB 8\" OR \"He 2-69\" OR \"PN G292.4+04.1\" OR \"Hen 2-175\" OR \"PN G345.6+06.7\")",
+          "site:astrobin.com (\"PB 8\" OR \"Hen 2-69\" OR \"Henize 2-69\" OR \"PK292+04.1\")"
+        ],
+        "supplementarySearchQueries": [
+          "\"PB 8\" \"Hen 2-69\""
+        ],
+        "postUrls": [],
+        "annotationOnlyPostUrls": [
+          "https://app.astrobin.com/i/l5eg4b",
+          "https://app.astrobin.com/i/78579",
+          "https://app.astrobin.com/i/2ew4hs",
+          "https://app.astrobin.com/i/omyor5",
+          "https://app.astrobin.com/i/j0m5vo"
+        ],
+        "externalSources": [
+          "https://simbad.harvard.edu/simbad/sim-id?Ident=PN+PB+8"
+        ],
+        "externalIrrelevantPostUrls": [],
+        "note": "SIMBAD confirms Hen 2-69 and WISE identifier. Five external index hits annotate PK292+04.1 in wide fields; none establishes a dedicated or visibly resolved PN image. PB 8 remains held as short ambiguous term; LLNS/[M51] held pending usefulness."
+      },
+      "nativeCount": null,
+      "verifiedRelevantCount": null,
+      "irrelevantCount": null,
+      "precision": null,
+      "reviewDate": "2026-12-18",
+      "source": {
+        "branch": "main",
+        "mainHead": "32291dbdd48c221329979eaa2a588dc6f73226b6",
+        "seedSha": "3ba8fa062c85cf839d34d64fb4981c65f836586e",
+        "hashStatus": "T"
+      },
+      "notes": "Native ALL/ANY comparison and actual image inspection not performed; external index misses do not establish zero native hits. Candidate terms are provisional trials only; no adopted setting."
+    },
+    {
+      "id": "345.6+06.7",
+      "hashId": 1126,
+      "name": "Hen 2-175",
+      "majorArcsec": 6.6,
+      "priority300arcsec": false,
+      "status": "SEARCHED_UNCONFIRMED",
+      "verifiedOptimal": false,
+      "adopted": null,
+      "candidate": {
+        "query": "\"Hen 2-175\" \"Hen2-175\" \"He 2-175\" \"He2-175\" \"ESO 391-01\" \"Sa 2-150\" \"Wray 16-229\" \"WRAY 16-229\" \"ESO 391-1\" \"PK 345+6.1\" \"PK345+6.1\" \"PK 345+06 1\" \"PK345+06 1\" \"PN G345.6+06.7\" \"PNG 345.6+06.7\" \"IRAS 16361-3628\"",
+        "matchType": "ANY",
+        "terms": [
+          "Hen 2-175",
+          "Hen2-175",
+          "He 2-175",
+          "He2-175",
+          "ESO 391-01",
+          "Sa 2-150",
+          "Wray 16-229",
+          "WRAY 16-229",
+          "ESO 391-1",
+          "PK 345+6.1",
+          "PK345+6.1",
+          "PK 345+06 1",
+          "PK345+06 1",
+          "PN G345.6+06.7",
+          "PNG 345.6+06.7",
+          "IRAS 16361-3628"
+        ],
+        "hold": []
+      },
+      "evidence": {
+        "id": "345.6+06.7",
+        "name": "Hen 2-175",
+        "terms": [
+          "Hen 2-175",
+          "Hen2-175",
+          "He 2-175",
+          "He2-175",
+          "ESO 391-01",
+          "Sa 2-150",
+          "Wray 16-229",
+          "WRAY 16-229",
+          "ESO 391-1",
+          "PK 345+6.1",
+          "PK345+6.1",
+          "PK 345+06 1",
+          "PK345+06 1",
+          "PN G345.6+06.7",
+          "PNG 345.6+06.7",
+          "IRAS 16361-3628"
+        ],
+        "evidence": [],
+        "uniqueCandidatePosts": 0,
+        "nativeCount": null,
+        "verifiedOptimal": false,
+        "sourceType": "External indexed search; not native AstroBin results",
+        "searchQueries": [
+          "site:astrobin.com (\"M 1-52\" OR \"Minkowski 1-52\" OR \"PN G017.7-02.9\" OR \"PB 8\" OR \"He 2-69\" OR \"PN G292.4+04.1\" OR \"Hen 2-175\" OR \"PN G345.6+06.7\")",
+          "site:astrobin.com (\"Hen 2-175\" OR \"Henize 2-175\" OR \"Wray 16-229\")"
+        ],
+        "supplementarySearchQueries": [
+          "\"Hen 2-175\" \"Wray 16-229\""
+        ],
+        "postUrls": [],
+        "annotationOnlyPostUrls": [],
+        "externalSources": [],
+        "externalIrrelevantPostUrls": [],
+        "note": "No dedicated target post identified in external indexed search. Grouped query does not mean every alias was tested individually."
+      },
+      "nativeCount": null,
+      "verifiedRelevantCount": null,
+      "irrelevantCount": null,
+      "precision": null,
+      "reviewDate": "2026-12-18",
+      "source": {
+        "branch": "main",
+        "mainHead": "32291dbdd48c221329979eaa2a588dc6f73226b6",
+        "seedSha": "3ba8fa062c85cf839d34d64fb4981c65f836586e",
+        "hashStatus": "T"
+      },
+      "notes": "Native ALL/ANY comparison and actual image inspection not performed; external index misses do not establish zero native hits. Candidate terms are provisional trials only; no adopted setting."
+    },
+    {
+      "id": "051.5+05.1",
+      "hashId": 4345,
+      "name": "Kn 4",
+      "majorArcsec": 6.6,
+      "priority300arcsec": false,
+      "status": "SEARCHED_UNCONFIRMED",
+      "verifiedOptimal": false,
+      "adopted": null,
+      "candidate": {
+        "query": "\"PN G051.5+05.1\" \"PNG 051.5+05.1\"",
+        "matchType": "ANY",
+        "terms": [
+          "PN G051.5+05.1",
+          "PNG 051.5+05.1"
+        ],
+        "hold": [
+          "Kn 4",
+          "Kronberger 4"
+        ]
+      },
+      "evidence": {
+        "id": "051.5+05.1",
+        "name": "Kn 4",
+        "terms": [
+          "PN G051.5+05.1",
+          "PNG 051.5+05.1"
+        ],
+        "evidence": [],
+        "uniqueCandidatePosts": 0,
+        "nativeCount": null,
+        "verifiedOptimal": false,
+        "sourceType": "External indexed search; not native AstroBin results",
+        "searchQueries": [
+          "site:astrobin.com (\"Kn 4\" OR \"PN G051.5+05.1\" OR \"CBSS 3\" OR \"PN G032.9-00.7\" OR \"PM 2-17\" OR \"PN G336.1+04.1\")",
+          "site:astrobin.com (\"Kronberger 4\" OR \"Kn 4\" OR \"PN G051.5+05.1\")"
+        ],
+        "supplementarySearchQueries": [
+          "\"Kn 4\" \"051.5+05.1\""
+        ],
+        "postUrls": [],
+        "annotationOnlyPostUrls": [],
+        "externalSources": [],
+        "externalIrrelevantPostUrls": [],
+        "note": "Expanded discovery name trial returned no reliable independent identification; retained as hold only."
+      },
+      "nativeCount": null,
+      "verifiedRelevantCount": null,
+      "irrelevantCount": null,
+      "precision": null,
+      "reviewDate": "2026-12-18",
+      "source": {
+        "branch": "main",
+        "mainHead": "32291dbdd48c221329979eaa2a588dc6f73226b6",
+        "seedSha": "3ba8fa062c85cf839d34d64fb4981c65f836586e",
+        "hashStatus": "T"
+      },
+      "notes": "Native ALL/ANY comparison and actual image inspection not performed; external index misses do not establish zero native hits. Candidate terms are provisional trials only; no adopted setting."
+    },
+    {
+      "id": "032.9-00.7",
+      "hashId": 366,
+      "name": "CBSS 3",
+      "majorArcsec": 6.5,
+      "priority300arcsec": false,
+      "status": "SEARCHED_UNCONFIRMED",
+      "verifiedOptimal": false,
+      "adopted": null,
+      "candidate": {
+        "query": "\"CBSS 3\" \"PK 032-00 1\" \"PK032-00 1\" \"PN G032.9-00.7\" \"PNG 032.9-00.7\" \"UWISH2 G032.94004-00.74662\"",
+        "matchType": "ANY",
+        "terms": [
+          "CBSS 3",
+          "PK 032-00 1",
+          "PK032-00 1",
+          "PN G032.9-00.7",
+          "PNG 032.9-00.7",
+          "UWISH2 G032.94004-00.74662"
+        ],
+        "hold": [
+          "GSC2 S300210225635"
+        ]
+      },
+      "evidence": {
+        "id": "032.9-00.7",
+        "name": "CBSS 3",
+        "terms": [
+          "CBSS 3",
+          "PK 032-00 1",
+          "PK032-00 1",
+          "PN G032.9-00.7",
+          "PNG 032.9-00.7",
+          "UWISH2 G032.94004-00.74662"
+        ],
+        "evidence": [],
+        "uniqueCandidatePosts": 0,
+        "nativeCount": null,
+        "verifiedOptimal": false,
+        "sourceType": "External indexed search; not native AstroBin results",
+        "searchQueries": [
+          "site:astrobin.com (\"Kn 4\" OR \"PN G051.5+05.1\" OR \"CBSS 3\" OR \"PN G032.9-00.7\" OR \"PM 2-17\" OR \"PN G336.1+04.1\")"
+        ],
+        "supplementarySearchQueries": [
+          "\"CBSS 3\" planetary nebula"
+        ],
+        "postUrls": [],
+        "annotationOnlyPostUrls": [],
+        "externalSources": [
+          "https://simbad.idia.ac.za/simbad/sim-id?Ident=%402642162&Name=PN+G032.9-00.7&submit=submit"
+        ],
+        "externalIrrelevantPostUrls": [],
+        "note": "SIMBAD positional identification, J2000 18:54:06.599 -00:20:00.35; stellar catalogue name held. Seed size unchanged despite SIMBAD size difference."
+      },
+      "nativeCount": null,
+      "verifiedRelevantCount": null,
+      "irrelevantCount": null,
+      "precision": null,
+      "reviewDate": "2026-12-18",
+      "source": {
+        "branch": "main",
+        "mainHead": "32291dbdd48c221329979eaa2a588dc6f73226b6",
+        "seedSha": "3ba8fa062c85cf839d34d64fb4981c65f836586e",
+        "hashStatus": "T"
+      },
+      "notes": "Native ALL/ANY comparison and actual image inspection not performed; external index misses do not establish zero native hits. Candidate terms are provisional trials only; no adopted setting."
+    },
+    {
+      "id": "336.1+04.1",
+      "hashId": 1069,
+      "name": "PM 2-17",
+      "majorArcsec": 6.5,
+      "priority300arcsec": false,
+      "status": "SEARCHED_UNCONFIRMED",
+      "verifiedOptimal": false,
+      "adopted": null,
+      "candidate": {
+        "query": "\"PM 2-17\" \"PK 336+04 1\" \"PK336+04 1\" \"PN G336.1+04.1\" \"PNG 336.1+04.1\"",
+        "matchType": "ANY",
+        "terms": [
+          "PM 2-17",
+          "PK 336+04 1",
+          "PK336+04 1",
+          "PN G336.1+04.1",
+          "PNG 336.1+04.1"
+        ],
+        "hold": []
+      },
+      "evidence": {
+        "id": "336.1+04.1",
+        "name": "PM 2-17",
+        "terms": [
+          "PM 2-17",
+          "PK 336+04 1",
+          "PK336+04 1",
+          "PN G336.1+04.1",
+          "PNG 336.1+04.1"
+        ],
+        "evidence": [],
+        "uniqueCandidatePosts": 0,
+        "nativeCount": null,
+        "verifiedOptimal": false,
+        "sourceType": "External indexed search; not native AstroBin results",
+        "searchQueries": [
+          "site:astrobin.com (\"Kn 4\" OR \"PN G051.5+05.1\" OR \"CBSS 3\" OR \"PN G032.9-00.7\" OR \"PM 2-17\" OR \"PN G336.1+04.1\")"
+        ],
+        "supplementarySearchQueries": [],
+        "postUrls": [],
+        "annotationOnlyPostUrls": [],
+        "externalSources": [],
+        "externalIrrelevantPostUrls": [],
+        "note": "No dedicated target post identified in external indexed search. Grouped query does not mean every alias was tested individually."
+      },
+      "nativeCount": null,
+      "verifiedRelevantCount": null,
+      "irrelevantCount": null,
+      "precision": null,
+      "reviewDate": "2026-12-18",
+      "source": {
+        "branch": "main",
+        "mainHead": "32291dbdd48c221329979eaa2a588dc6f73226b6",
+        "seedSha": "3ba8fa062c85cf839d34d64fb4981c65f836586e",
+        "hashStatus": "T"
+      },
+      "notes": "Native ALL/ANY comparison and actual image inspection not performed; external index misses do not establish zero native hits. Candidate terms are provisional trials only; no adopted setting."
+    },
+    {
+      "id": "346.3-06.8",
+      "hashId": 1131,
+      "name": "Fg 2",
+      "majorArcsec": 6.5,
+      "priority300arcsec": false,
+      "status": "SEARCHED_UNCONFIRMED",
+      "verifiedOptimal": false,
+      "adopted": null,
+      "candidate": {
+        "query": "\"He 2-257\" \"He2-257\" \"Wray 16-293\" \"StWr 2-31\" \"ESO 279-4\" \"Hen 2-257\" \"Hen2-257\" \"WRAY 16-293\" \"PK 346-6.1\" \"PK346-6.1\" \"PK 346-06 1\" \"PK346-06 1\" \"PN G346.3-06.8\" \"PNG 346.3-06.8\" \"IRAS 17356-4408\"",
+        "matchType": "ANY",
+        "terms": [
+          "He 2-257",
+          "He2-257",
+          "Wray 16-293",
+          "StWr 2-31",
+          "ESO 279-4",
+          "Hen 2-257",
+          "Hen2-257",
+          "WRAY 16-293",
+          "PK 346-6.1",
+          "PK346-6.1",
+          "PK 346-06 1",
+          "PK346-06 1",
+          "PN G346.3-06.8",
+          "PNG 346.3-06.8",
+          "IRAS 17356-4408"
+        ],
+        "hold": [
+          "Fg 2",
+          "VV 106",
+          "Fleming 2"
+        ]
+      },
+      "evidence": {
+        "id": "346.3-06.8",
+        "name": "Fg 2",
+        "terms": [
+          "He 2-257",
+          "He2-257",
+          "Wray 16-293",
+          "StWr 2-31",
+          "ESO 279-4",
+          "Hen 2-257",
+          "Hen2-257",
+          "WRAY 16-293",
+          "PK 346-6.1",
+          "PK346-6.1",
+          "PK 346-06 1",
+          "PK346-06 1",
+          "PN G346.3-06.8",
+          "PNG 346.3-06.8",
+          "IRAS 17356-4408"
+        ],
+        "evidence": [],
+        "uniqueCandidatePosts": 0,
+        "nativeCount": null,
+        "verifiedOptimal": false,
+        "sourceType": "External indexed search; not native AstroBin results",
+        "searchQueries": [
+          "site:astrobin.com (\"Fg 2\" OR \"He 2-257\" OR \"PN G346.3-06.8\" OR \"M 2-5\" OR \"Minkowski 2-5\" OR \"PN G351.2+05.2\" OR \"M 2-10\" OR \"Minkowski 2-10\" OR \"PN G354.2+04.3\")",
+          "site:astrobin.com (\"Fg 2\" OR \"Fleming 2\" OR \"Hen 2-257\")"
+        ],
+        "supplementarySearchQueries": [
+          "\"Fg 2\" \"Hen 2-257\""
+        ],
+        "postUrls": [],
+        "annotationOnlyPostUrls": [],
+        "externalSources": [],
+        "externalIrrelevantPostUrls": [],
+        "note": "Expanded short name search returned no reliable independent identification; retained as hold only."
+      },
+      "nativeCount": null,
+      "verifiedRelevantCount": null,
+      "irrelevantCount": null,
+      "precision": null,
+      "reviewDate": "2026-12-18",
+      "source": {
+        "branch": "main",
+        "mainHead": "32291dbdd48c221329979eaa2a588dc6f73226b6",
+        "seedSha": "3ba8fa062c85cf839d34d64fb4981c65f836586e",
+        "hashStatus": "T"
+      },
+      "notes": "Native ALL/ANY comparison and actual image inspection not performed; external index misses do not establish zero native hits. Candidate terms are provisional trials only; no adopted setting."
+    },
+    {
+      "id": "351.2+05.2",
+      "hashId": 1152,
+      "name": "M 2-5",
+      "majorArcsec": 6.5,
+      "priority300arcsec": false,
+      "status": "SEARCHED_UNCONFIRMED",
+      "verifiedOptimal": false,
+      "adopted": null,
+      "candidate": {
+        "query": "\"Minkowski 2-5\" \"He 2-190\" \"He2-190\" \"ESO 391-08\" \"SaSt 2-13\" \"Wray 16-246\" \"ESO 391-8\" \"Hen 2-190\" \"Hen2-190\" \"WRAY 16-246\" \"PK 351+5.1\" \"PK351+5.1\" \"PK 351+05 1\" \"PK351+05 1\" \"PN G351.2+05.2\" \"PNG 351.2+05.2\" \"IRAS 16590-3305\"",
+        "matchType": "ANY",
+        "terms": [
+          "Minkowski 2-5",
+          "He 2-190",
+          "He2-190",
+          "ESO 391-08",
+          "SaSt 2-13",
+          "Wray 16-246",
+          "ESO 391-8",
+          "Hen 2-190",
+          "Hen2-190",
+          "WRAY 16-246",
+          "PK 351+5.1",
+          "PK351+5.1",
+          "PK 351+05 1",
+          "PK351+05 1",
+          "PN G351.2+05.2",
+          "PNG 351.2+05.2",
+          "IRAS 16590-3305"
+        ],
+        "hold": [
+          "M 2-5"
+        ]
+      },
+      "evidence": {
+        "id": "351.2+05.2",
+        "name": "M 2-5",
+        "terms": [
+          "Minkowski 2-5",
+          "He 2-190",
+          "He2-190",
+          "ESO 391-08",
+          "SaSt 2-13",
+          "Wray 16-246",
+          "ESO 391-8",
+          "Hen 2-190",
+          "Hen2-190",
+          "WRAY 16-246",
+          "PK 351+5.1",
+          "PK351+5.1",
+          "PK 351+05 1",
+          "PK351+05 1",
+          "PN G351.2+05.2",
+          "PNG 351.2+05.2",
+          "IRAS 16590-3305"
+        ],
+        "evidence": [],
+        "uniqueCandidatePosts": 0,
+        "nativeCount": null,
+        "verifiedOptimal": false,
+        "sourceType": "External indexed search; not native AstroBin results",
+        "searchQueries": [
+          "site:astrobin.com (\"Fg 2\" OR \"He 2-257\" OR \"PN G346.3-06.8\" OR \"M 2-5\" OR \"Minkowski 2-5\" OR \"PN G351.2+05.2\" OR \"M 2-10\" OR \"Minkowski 2-10\" OR \"PN G354.2+04.3\")"
+        ],
+        "supplementarySearchQueries": [],
+        "postUrls": [],
+        "annotationOnlyPostUrls": [],
+        "externalSources": [],
+        "externalIrrelevantPostUrls": [],
+        "note": "No dedicated target post identified in external indexed search. Grouped query does not mean every alias was tested individually."
+      },
+      "nativeCount": null,
+      "verifiedRelevantCount": null,
+      "irrelevantCount": null,
+      "precision": null,
+      "reviewDate": "2026-12-18",
+      "source": {
+        "branch": "main",
+        "mainHead": "32291dbdd48c221329979eaa2a588dc6f73226b6",
+        "seedSha": "3ba8fa062c85cf839d34d64fb4981c65f836586e",
+        "hashStatus": "T"
+      },
+      "notes": "Native ALL/ANY comparison and actual image inspection not performed; external index misses do not establish zero native hits. Candidate terms are provisional trials only; no adopted setting."
+    },
+    {
+      "id": "354.2+04.3",
+      "hashId": 1182,
+      "name": "M 2-10",
+      "majorArcsec": 6.5,
+      "priority300arcsec": false,
+      "status": "SEARCHED_UNCONFIRMED",
+      "verifiedOptimal": false,
+      "adopted": null,
+      "candidate": {
+        "query": "\"Minkowski 2-10\" \"He 2-205\" \"He2-205\" \"Wray 15-1647\" \"VV' 169\" \"ESO 454-1\" \"Hen 2-205\" \"Hen2-205\" \"WRAY 15-1647\" \"PK 354+4.1\" \"PK354+4.1\" \"PK 354+04 1\" \"PK354+04 1\" \"PN G354.2+04.3\" \"PNG 354.2+04.3\" \"IRAS 17108-3116\"",
+        "matchType": "ANY",
+        "terms": [
+          "Minkowski 2-10",
+          "He 2-205",
+          "He2-205",
+          "Wray 15-1647",
+          "VV' 169",
+          "ESO 454-1",
+          "Hen 2-205",
+          "Hen2-205",
+          "WRAY 15-1647",
+          "PK 354+4.1",
+          "PK354+4.1",
+          "PK 354+04 1",
+          "PK354+04 1",
+          "PN G354.2+04.3",
+          "PNG 354.2+04.3",
+          "IRAS 17108-3116"
+        ],
+        "hold": [
+          "M 2-10"
+        ]
+      },
+      "evidence": {
+        "id": "354.2+04.3",
+        "name": "M 2-10",
+        "terms": [
+          "Minkowski 2-10",
+          "He 2-205",
+          "He2-205",
+          "Wray 15-1647",
+          "VV' 169",
+          "ESO 454-1",
+          "Hen 2-205",
+          "Hen2-205",
+          "WRAY 15-1647",
+          "PK 354+4.1",
+          "PK354+4.1",
+          "PK 354+04 1",
+          "PK354+04 1",
+          "PN G354.2+04.3",
+          "PNG 354.2+04.3",
+          "IRAS 17108-3116"
+        ],
+        "evidence": [],
+        "uniqueCandidatePosts": 0,
+        "nativeCount": null,
+        "verifiedOptimal": false,
+        "sourceType": "External indexed search; not native AstroBin results",
+        "searchQueries": [
+          "site:astrobin.com (\"Fg 2\" OR \"He 2-257\" OR \"PN G346.3-06.8\" OR \"M 2-5\" OR \"Minkowski 2-5\" OR \"PN G351.2+05.2\" OR \"M 2-10\" OR \"Minkowski 2-10\" OR \"PN G354.2+04.3\")"
+        ],
+        "supplementarySearchQueries": [],
+        "postUrls": [],
+        "annotationOnlyPostUrls": [],
+        "externalSources": [],
+        "externalIrrelevantPostUrls": [],
+        "note": "No dedicated target post identified in external indexed search. Grouped query does not mean every alias was tested individually."
+      },
+      "nativeCount": null,
+      "verifiedRelevantCount": null,
+      "irrelevantCount": null,
+      "precision": null,
+      "reviewDate": "2026-12-18",
+      "source": {
+        "branch": "main",
+        "mainHead": "32291dbdd48c221329979eaa2a588dc6f73226b6",
+        "seedSha": "3ba8fa062c85cf839d34d64fb4981c65f836586e",
+        "hashStatus": "T"
+      },
+      "notes": "Native ALL/ANY comparison and actual image inspection not performed; external index misses do not establish zero native hits. Candidate terms are provisional trials only; no adopted setting."
+    },
+    {
+      "id": "357.1+03.6",
+      "hashId": 1235,
+      "name": "M 3-7",
+      "majorArcsec": 6.5,
+      "priority300arcsec": false,
+      "status": "SEARCHED_UNCONFIRMED",
+      "verifiedOptimal": false,
+      "adopted": null,
+      "candidate": {
+        "query": "\"Minkowski 3-7\" \"He 2-218\" \"He2-218\" \"ESO 454-19\" \"Sa 2-194\" \"Wray 16-270\" \"Hen 2-218\" \"Hen2-218\" \"WRAY 16-270\" \"PK 357+3.1\" \"PK357+3.1\" \"PK 357+03 1\" \"PK357+03 1\" \"PN G357.1+03.6\" \"PNG 357.1+03.6\"",
+        "matchType": "ANY",
+        "terms": [
+          "Minkowski 3-7",
+          "He 2-218",
+          "He2-218",
+          "ESO 454-19",
+          "Sa 2-194",
+          "Wray 16-270",
+          "Hen 2-218",
+          "Hen2-218",
+          "WRAY 16-270",
+          "PK 357+3.1",
+          "PK357+3.1",
+          "PK 357+03 1",
+          "PK357+03 1",
+          "PN G357.1+03.6",
+          "PNG 357.1+03.6"
+        ],
+        "hold": [
+          "M 3-7"
+        ]
+      },
+      "evidence": {
+        "id": "357.1+03.6",
+        "name": "M 3-7",
+        "terms": [
+          "Minkowski 3-7",
+          "He 2-218",
+          "He2-218",
+          "ESO 454-19",
+          "Sa 2-194",
+          "Wray 16-270",
+          "Hen 2-218",
+          "Hen2-218",
+          "WRAY 16-270",
+          "PK 357+3.1",
+          "PK357+3.1",
+          "PK 357+03 1",
+          "PK357+03 1",
+          "PN G357.1+03.6",
+          "PNG 357.1+03.6"
+        ],
+        "evidence": [],
+        "uniqueCandidatePosts": 0,
+        "nativeCount": null,
+        "verifiedOptimal": false,
+        "sourceType": "External indexed search; not native AstroBin results",
+        "searchQueries": [
+          "site:astrobin.com (\"M 3-7\" OR \"Minkowski 3-7\" OR \"PN G357.1+03.6\" OR \"PHR J1758-2729\" OR \"PN G002.6-01.7\" OR \"PHR J1759-2630\" OR \"PN G003.6-01.3\")"
+        ],
+        "supplementarySearchQueries": [],
+        "postUrls": [],
+        "annotationOnlyPostUrls": [],
+        "externalSources": [],
+        "externalIrrelevantPostUrls": [],
+        "note": "No dedicated target post identified in external indexed search. Grouped query does not mean every alias was tested individually."
+      },
+      "nativeCount": null,
+      "verifiedRelevantCount": null,
+      "irrelevantCount": null,
+      "precision": null,
+      "reviewDate": "2026-12-18",
+      "source": {
+        "branch": "main",
+        "mainHead": "32291dbdd48c221329979eaa2a588dc6f73226b6",
+        "seedSha": "3ba8fa062c85cf839d34d64fb4981c65f836586e",
+        "hashStatus": "T"
+      },
+      "notes": "Native ALL/ANY comparison and actual image inspection not performed; external index misses do not establish zero native hits. Candidate terms are provisional trials only; no adopted setting."
+    },
+    {
+      "id": "002.6-01.7",
+      "hashId": 2162,
+      "name": "PHR J1758-2729",
+      "majorArcsec": 6.5,
+      "priority300arcsec": false,
+      "status": "SEARCHED_UNCONFIRMED",
+      "verifiedOptimal": false,
+      "adopted": null,
+      "candidate": {
+        "query": "\"PHR J1758-2729\" \"PHRJ1758-2729\" \"PN G002.6-01.7\" \"PNG 002.6-01.7\"",
+        "matchType": "ANY",
+        "terms": [
+          "PHR J1758-2729",
+          "PHRJ1758-2729",
+          "PN G002.6-01.7",
+          "PNG 002.6-01.7"
+        ],
+        "hold": []
+      },
+      "evidence": {
+        "id": "002.6-01.7",
+        "name": "PHR J1758-2729",
+        "terms": [
+          "PHR J1758-2729",
+          "PHRJ1758-2729",
+          "PN G002.6-01.7",
+          "PNG 002.6-01.7"
+        ],
+        "evidence": [],
+        "uniqueCandidatePosts": 0,
+        "nativeCount": null,
+        "verifiedOptimal": false,
+        "sourceType": "External indexed search; not native AstroBin results",
+        "searchQueries": [
+          "site:astrobin.com (\"M 3-7\" OR \"Minkowski 3-7\" OR \"PN G357.1+03.6\" OR \"PHR J1758-2729\" OR \"PN G002.6-01.7\" OR \"PHR J1759-2630\" OR \"PN G003.6-01.3\")"
+        ],
+        "supplementarySearchQueries": [],
+        "postUrls": [],
+        "annotationOnlyPostUrls": [],
+        "externalSources": [],
+        "externalIrrelevantPostUrls": [],
+        "note": "No dedicated target post identified in external indexed search. Grouped query does not mean every alias was tested individually."
+      },
+      "nativeCount": null,
+      "verifiedRelevantCount": null,
+      "irrelevantCount": null,
+      "precision": null,
+      "reviewDate": "2026-12-18",
+      "source": {
+        "branch": "main",
+        "mainHead": "32291dbdd48c221329979eaa2a588dc6f73226b6",
+        "seedSha": "3ba8fa062c85cf839d34d64fb4981c65f836586e",
+        "hashStatus": "T"
+      },
+      "notes": "Native ALL/ANY comparison and actual image inspection not performed; external index misses do not establish zero native hits. Candidate terms are provisional trials only; no adopted setting."
+    },
+    {
+      "id": "003.6-01.3",
+      "hashId": 2197,
+      "name": "PHR J1759-2630",
+      "majorArcsec": 6.5,
+      "priority300arcsec": false,
+      "status": "SEARCHED_UNCONFIRMED",
+      "verifiedOptimal": false,
+      "adopted": null,
+      "candidate": {
+        "query": "\"PHR J1759-2630\" \"PHRJ1759-2630\" \"PN G003.6-01.3\" \"PNG 003.6-01.3\" \"IRAS 17560-2630\"",
+        "matchType": "ANY",
+        "terms": [
+          "PHR J1759-2630",
+          "PHRJ1759-2630",
+          "PN G003.6-01.3",
+          "PNG 003.6-01.3",
+          "IRAS 17560-2630"
+        ],
+        "hold": []
+      },
+      "evidence": {
+        "id": "003.6-01.3",
+        "name": "PHR J1759-2630",
+        "terms": [
+          "PHR J1759-2630",
+          "PHRJ1759-2630",
+          "PN G003.6-01.3",
+          "PNG 003.6-01.3",
+          "IRAS 17560-2630"
+        ],
+        "evidence": [],
+        "uniqueCandidatePosts": 0,
+        "nativeCount": null,
+        "verifiedOptimal": false,
+        "sourceType": "External indexed search; not native AstroBin results",
+        "searchQueries": [
+          "site:astrobin.com (\"M 3-7\" OR \"Minkowski 3-7\" OR \"PN G357.1+03.6\" OR \"PHR J1758-2729\" OR \"PN G002.6-01.7\" OR \"PHR J1759-2630\" OR \"PN G003.6-01.3\")"
+        ],
+        "supplementarySearchQueries": [],
+        "postUrls": [],
+        "annotationOnlyPostUrls": [],
+        "externalSources": [],
+        "externalIrrelevantPostUrls": [],
+        "note": "No dedicated target post identified in external indexed search. Grouped query does not mean every alias was tested individually."
+      },
+      "nativeCount": null,
+      "verifiedRelevantCount": null,
+      "irrelevantCount": null,
+      "precision": null,
+      "reviewDate": "2026-12-18",
+      "source": {
+        "branch": "main",
+        "mainHead": "32291dbdd48c221329979eaa2a588dc6f73226b6",
+        "seedSha": "3ba8fa062c85cf839d34d64fb4981c65f836586e",
+        "hashStatus": "T"
+      },
+      "notes": "Native ALL/ANY comparison and actual image inspection not performed; external index misses do not establish zero native hits. Candidate terms are provisional trials only; no adopted setting."
+    },
+    {
+      "id": "355.2-02.0",
+      "hashId": 3158,
+      "name": "PPA J1741-3405",
+      "majorArcsec": 6.5,
+      "priority300arcsec": false,
+      "status": "SEARCHED_UNCONFIRMED",
+      "verifiedOptimal": false,
+      "adopted": null,
+      "candidate": {
+        "query": "\"PPA J1741-3405\" \"PN G355.2-02.0\" \"PNG 355.2-02.0\"",
+        "matchType": "ANY",
+        "terms": [
+          "PPA J1741-3405",
+          "PN G355.2-02.0",
+          "PNG 355.2-02.0"
+        ],
+        "hold": []
+      },
+      "evidence": {
+        "id": "355.2-02.0",
+        "name": "PPA J1741-3405",
+        "terms": [
+          "PPA J1741-3405",
+          "PN G355.2-02.0",
+          "PNG 355.2-02.0"
+        ],
+        "evidence": [],
+        "uniqueCandidatePosts": 0,
+        "nativeCount": null,
+        "verifiedOptimal": false,
+        "sourceType": "External indexed search; not native AstroBin results",
+        "searchQueries": [
+          "site:astrobin.com (\"PPA J1741-3405\" OR \"PN G355.2-02.0\" OR \"PPA J1744-3252\" OR \"PN G356.5-01.8\" OR \"PPA J1736-2804\" OR \"PN G359.7+02.0\")"
+        ],
+        "supplementarySearchQueries": [],
+        "postUrls": [],
+        "annotationOnlyPostUrls": [],
+        "externalSources": [],
+        "externalIrrelevantPostUrls": [],
+        "note": "No dedicated target post identified in external indexed search. Grouped query does not mean every alias was tested individually."
+      },
+      "nativeCount": null,
+      "verifiedRelevantCount": null,
+      "irrelevantCount": null,
+      "precision": null,
+      "reviewDate": "2026-12-18",
+      "source": {
+        "branch": "main",
+        "mainHead": "32291dbdd48c221329979eaa2a588dc6f73226b6",
+        "seedSha": "3ba8fa062c85cf839d34d64fb4981c65f836586e",
+        "hashStatus": "T"
+      },
+      "notes": "Native ALL/ANY comparison and actual image inspection not performed; external index misses do not establish zero native hits. Candidate terms are provisional trials only; no adopted setting."
+    },
+    {
+      "id": "356.5-01.8",
+      "hashId": 3205,
+      "name": "PPA J1744-3252",
+      "majorArcsec": 6.5,
+      "priority300arcsec": false,
+      "status": "SEARCHED_UNCONFIRMED",
+      "verifiedOptimal": false,
+      "adopted": null,
+      "candidate": {
+        "query": "\"PPA J1744-3252\" \"PN G356.5-01.8\" \"PNG 356.5-01.8\" \"IRAS 17411-3250\"",
+        "matchType": "ANY",
+        "terms": [
+          "PPA J1744-3252",
+          "PN G356.5-01.8",
+          "PNG 356.5-01.8",
+          "IRAS 17411-3250"
+        ],
+        "hold": []
+      },
+      "evidence": {
+        "id": "356.5-01.8",
+        "name": "PPA J1744-3252",
+        "terms": [
+          "PPA J1744-3252",
+          "PN G356.5-01.8",
+          "PNG 356.5-01.8",
+          "IRAS 17411-3250"
+        ],
+        "evidence": [],
+        "uniqueCandidatePosts": 0,
+        "nativeCount": null,
+        "verifiedOptimal": false,
+        "sourceType": "External indexed search; not native AstroBin results",
+        "searchQueries": [
+          "site:astrobin.com (\"PPA J1741-3405\" OR \"PN G355.2-02.0\" OR \"PPA J1744-3252\" OR \"PN G356.5-01.8\" OR \"PPA J1736-2804\" OR \"PN G359.7+02.0\")"
+        ],
+        "supplementarySearchQueries": [],
+        "postUrls": [],
+        "annotationOnlyPostUrls": [],
+        "externalSources": [],
+        "externalIrrelevantPostUrls": [],
+        "note": "No dedicated target post identified in external indexed search. Grouped query does not mean every alias was tested individually."
+      },
+      "nativeCount": null,
+      "verifiedRelevantCount": null,
+      "irrelevantCount": null,
+      "precision": null,
+      "reviewDate": "2026-12-18",
+      "source": {
+        "branch": "main",
+        "mainHead": "32291dbdd48c221329979eaa2a588dc6f73226b6",
+        "seedSha": "3ba8fa062c85cf839d34d64fb4981c65f836586e",
+        "hashStatus": "T"
+      },
+      "notes": "Native ALL/ANY comparison and actual image inspection not performed; external index misses do not establish zero native hits. Candidate terms are provisional trials only; no adopted setting."
+    },
+    {
+      "id": "359.7+02.0",
+      "hashId": 3285,
+      "name": "PPA J1736-2804",
+      "majorArcsec": 6.5,
+      "priority300arcsec": false,
+      "status": "SEARCHED_UNCONFIRMED",
+      "verifiedOptimal": false,
+      "adopted": null,
+      "candidate": {
+        "query": "\"PPA J1736-2804\" \"PN G359.7+02.0\" \"PNG 359.7+02.0\" \"IRAS 17337-2802\"",
+        "matchType": "ANY",
+        "terms": [
+          "PPA J1736-2804",
+          "PN G359.7+02.0",
+          "PNG 359.7+02.0",
+          "IRAS 17337-2802"
+        ],
+        "hold": []
+      },
+      "evidence": {
+        "id": "359.7+02.0",
+        "name": "PPA J1736-2804",
+        "terms": [
+          "PPA J1736-2804",
+          "PN G359.7+02.0",
+          "PNG 359.7+02.0",
+          "IRAS 17337-2802"
+        ],
+        "evidence": [],
+        "uniqueCandidatePosts": 0,
+        "nativeCount": null,
+        "verifiedOptimal": false,
+        "sourceType": "External indexed search; not native AstroBin results",
+        "searchQueries": [
+          "site:astrobin.com (\"PPA J1741-3405\" OR \"PN G355.2-02.0\" OR \"PPA J1744-3252\" OR \"PN G356.5-01.8\" OR \"PPA J1736-2804\" OR \"PN G359.7+02.0\")"
+        ],
+        "supplementarySearchQueries": [],
+        "postUrls": [],
+        "annotationOnlyPostUrls": [],
+        "externalSources": [],
+        "externalIrrelevantPostUrls": [],
+        "note": "No dedicated target post identified in external indexed search. Grouped query does not mean every alias was tested individually."
+      },
+      "nativeCount": null,
+      "verifiedRelevantCount": null,
+      "irrelevantCount": null,
+      "precision": null,
+      "reviewDate": "2026-12-18",
+      "source": {
+        "branch": "main",
+        "mainHead": "32291dbdd48c221329979eaa2a588dc6f73226b6",
+        "seedSha": "3ba8fa062c85cf839d34d64fb4981c65f836586e",
+        "hashStatus": "T"
+      },
+      "notes": "Native ALL/ANY comparison and actual image inspection not performed; external index misses do not establish zero native hits. Candidate terms are provisional trials only; no adopted setting."
+    },
+    {
+      "id": "354.4+03.7",
+      "hashId": 4158,
+      "name": "K 5-29",
+      "majorArcsec": 6.5,
+      "priority300arcsec": false,
+      "status": "SEARCHED_UNCONFIRMED",
+      "verifiedOptimal": false,
+      "adopted": null,
+      "candidate": {
+        "query": "\"K 5-29\" \"K5-29\" \"PN G354.4+03.7\" \"PNG 354.4+03.7\"",
+        "matchType": "ANY",
+        "terms": [
+          "K 5-29",
+          "K5-29",
+          "PN G354.4+03.7",
+          "PNG 354.4+03.7"
+        ],
+        "hold": []
+      },
+      "evidence": {
+        "id": "354.4+03.7",
+        "name": "K 5-29",
+        "terms": [
+          "K 5-29",
+          "K5-29",
+          "PN G354.4+03.7",
+          "PNG 354.4+03.7"
+        ],
+        "evidence": [],
+        "uniqueCandidatePosts": 0,
+        "nativeCount": null,
+        "verifiedOptimal": false,
+        "sourceType": "External indexed search; not native AstroBin results",
+        "searchQueries": [
+          "site:astrobin.com (\"K 5-29\" OR \"PN G354.4+03.7\" OR \"PBOZ 26\" OR \"PN G000.2+01.4\" OR \"PM 1-332\" OR \"PN G095.5+00.5\")"
+        ],
+        "supplementarySearchQueries": [],
+        "postUrls": [],
+        "annotationOnlyPostUrls": [],
+        "externalSources": [],
+        "externalIrrelevantPostUrls": [],
+        "note": "No dedicated target post identified in external indexed search. Grouped query does not mean every alias was tested individually."
+      },
+      "nativeCount": null,
+      "verifiedRelevantCount": null,
+      "irrelevantCount": null,
+      "precision": null,
+      "reviewDate": "2026-12-18",
+      "source": {
+        "branch": "main",
+        "mainHead": "32291dbdd48c221329979eaa2a588dc6f73226b6",
+        "seedSha": "3ba8fa062c85cf839d34d64fb4981c65f836586e",
+        "hashStatus": "T"
+      },
+      "notes": "Native ALL/ANY comparison and actual image inspection not performed; external index misses do not establish zero native hits. Candidate terms are provisional trials only; no adopted setting."
+    },
+    {
+      "id": "000.2+01.4",
+      "hashId": 4185,
+      "name": "PBOZ 26",
+      "majorArcsec": 6.5,
+      "priority300arcsec": false,
+      "status": "SEARCHED_UNCONFIRMED",
+      "verifiedOptimal": false,
+      "adopted": null,
+      "candidate": {
+        "query": "\"PBOZ 26\" \"PN G000.2+01.4\" \"PNG 000.2+01.4\" \"IRAS 17375-2759\" \"OHPN 7\" \"SCHB 117\" \"OH 000.207+01.413\" \"WISEA J174038.82-280102.8\"",
+        "matchType": "ANY",
+        "terms": [
+          "PBOZ 26",
+          "PN G000.2+01.4",
+          "PNG 000.2+01.4",
+          "IRAS 17375-2759",
+          "OHPN 7",
+          "SCHB 117",
+          "OH 000.207+01.413",
+          "WISEA J174038.82-280102.8"
+        ],
+        "hold": []
+      },
+      "evidence": {
+        "id": "000.2+01.4",
+        "name": "PBOZ 26",
+        "terms": [
+          "PBOZ 26",
+          "PN G000.2+01.4",
+          "PNG 000.2+01.4",
+          "IRAS 17375-2759",
+          "OHPN 7",
+          "SCHB 117",
+          "OH 000.207+01.413",
+          "WISEA J174038.82-280102.8"
+        ],
+        "evidence": [],
+        "uniqueCandidatePosts": 0,
+        "nativeCount": null,
+        "verifiedOptimal": false,
+        "sourceType": "External indexed search; not native AstroBin results",
+        "searchQueries": [
+          "site:astrobin.com (\"K 5-29\" OR \"PN G354.4+03.7\" OR \"PBOZ 26\" OR \"PN G000.2+01.4\" OR \"PM 1-332\" OR \"PN G095.5+00.5\")",
+          "site:astrobin.com (\"PBOZ 26\" OR \"IRAS 17375-2759\" OR \"PN G000.2+01.4\")"
+        ],
+        "supplementarySearchQueries": [
+          "\"PBOZ 26\" \"17375-2759\""
+        ],
+        "postUrls": [],
+        "annotationOnlyPostUrls": [],
+        "externalSources": [
+          "https://simbad.idia.ac.za/simbad/sim-id?Ident=%402493688&Name=IRAS+17375-2759&submit=submit"
+        ],
+        "externalIrrelevantPostUrls": [],
+        "note": "SIMBAD matches IRAS 17375-2759 with OHPN, SCHB, OH and WISEA aliases; these are trial terms only."
+      },
+      "nativeCount": null,
+      "verifiedRelevantCount": null,
+      "irrelevantCount": null,
+      "precision": null,
+      "reviewDate": "2026-12-18",
+      "source": {
+        "branch": "main",
+        "mainHead": "32291dbdd48c221329979eaa2a588dc6f73226b6",
+        "seedSha": "3ba8fa062c85cf839d34d64fb4981c65f836586e",
+        "hashStatus": "T"
+      },
+      "notes": "Native ALL/ANY comparison and actual image inspection not performed; external index misses do not establish zero native hits. Candidate terms are provisional trials only; no adopted setting."
+    },
+    {
+      "id": "095.5+00.5",
+      "hashId": 4491,
+      "name": "PM 1-332",
+      "majorArcsec": 6.5,
+      "priority300arcsec": false,
+      "status": "SEARCHED_UNCONFIRMED",
+      "verifiedOptimal": false,
+      "adopted": null,
+      "candidate": {
+        "query": "\"PM 1-332\" \"IPHASX J213423.2+523727\" \"IPHASXJ213423.2+523727\" \"PN G095.5+00.5\" \"PNG 095.5+00.5\" \"IRAS 21326+5224\"",
+        "matchType": "ANY",
+        "terms": [
+          "PM 1-332",
+          "IPHASX J213423.2+523727",
+          "IPHASXJ213423.2+523727",
+          "PN G095.5+00.5",
+          "PNG 095.5+00.5",
+          "IRAS 21326+5224"
+        ],
+        "hold": []
+      },
+      "evidence": {
+        "id": "095.5+00.5",
+        "name": "PM 1-332",
+        "terms": [
+          "PM 1-332",
+          "IPHASX J213423.2+523727",
+          "IPHASXJ213423.2+523727",
+          "PN G095.5+00.5",
+          "PNG 095.5+00.5",
+          "IRAS 21326+5224"
+        ],
+        "evidence": [],
+        "uniqueCandidatePosts": 0,
+        "nativeCount": null,
+        "verifiedOptimal": false,
+        "sourceType": "External indexed search; not native AstroBin results",
+        "searchQueries": [
+          "site:astrobin.com (\"K 5-29\" OR \"PN G354.4+03.7\" OR \"PBOZ 26\" OR \"PN G000.2+01.4\" OR \"PM 1-332\" OR \"PN G095.5+00.5\")",
+          "site:astrobin.com (\"PM 1-332\" OR \"PM1-332\" OR \"IPHASX J213423.2+523727\")"
+        ],
+        "supplementarySearchQueries": [
+          "\"PM 1-332\" \"213423\""
+        ],
+        "postUrls": [],
+        "annotationOnlyPostUrls": [],
+        "externalSources": [],
+        "externalIrrelevantPostUrls": [],
+        "note": "No dedicated target post identified in external indexed search. Grouped query does not mean every alias was tested individually."
+      },
+      "nativeCount": null,
+      "verifiedRelevantCount": null,
+      "irrelevantCount": null,
+      "precision": null,
+      "reviewDate": "2026-12-18",
+      "source": {
+        "branch": "main",
+        "mainHead": "32291dbdd48c221329979eaa2a588dc6f73226b6",
+        "seedSha": "3ba8fa062c85cf839d34d64fb4981c65f836586e",
+        "hashStatus": "T"
+      },
+      "notes": "Native ALL/ANY comparison and actual image inspection not performed; external index misses do not establish zero native hits. Candidate terms are provisional trials only; no adopted setting."
+    },
+    {
+      "id": "063.8+00.1",
+      "hashId": 4827,
+      "name": "K 3-48",
+      "majorArcsec": 6.5,
+      "priority300arcsec": false,
+      "status": "SEARCHED_UNCONFIRMED",
+      "verifiedOptimal": false,
+      "adopted": null,
+      "candidate": {
+        "query": "\"K 3-48\" \"K3-48\" \"IPHASX J195209.1+271831\" \"IPHASXJ195209.1+271831\" \"IPHASX J195209.1+271830\" \"IPHASXJ195209.1+271830\" \"PK 063+00 1\" \"PK063+00 1\" \"PN G063.8+00.1\" \"PNG 063.8+00.1\" \"IRAS 19500+2710\"",
+        "matchType": "ANY",
+        "terms": [
+          "K 3-48",
+          "K3-48",
+          "IPHASX J195209.1+271831",
+          "IPHASXJ195209.1+271831",
+          "IPHASX J195209.1+271830",
+          "IPHASXJ195209.1+271830",
+          "PK 063+00 1",
+          "PK063+00 1",
+          "PN G063.8+00.1",
+          "PNG 063.8+00.1",
+          "IRAS 19500+2710"
+        ],
+        "hold": []
+      },
+      "evidence": {
+        "id": "063.8+00.1",
+        "name": "K 3-48",
+        "terms": [
+          "K 3-48",
+          "K3-48",
+          "IPHASX J195209.1+271831",
+          "IPHASXJ195209.1+271831",
+          "IPHASX J195209.1+271830",
+          "IPHASXJ195209.1+271830",
+          "PK 063+00 1",
+          "PK063+00 1",
+          "PN G063.8+00.1",
+          "PNG 063.8+00.1",
+          "IRAS 19500+2710"
+        ],
+        "evidence": [],
+        "uniqueCandidatePosts": 0,
+        "nativeCount": null,
+        "verifiedOptimal": false,
+        "sourceType": "External indexed search; not native AstroBin results",
+        "searchQueries": [
+          "site:astrobin.com (\"K 3-48\" OR \"PN G063.8+00.1\" OR \"OL 17\" OR \"PN G030.9+05.4\" OR \"IPHAS XJ191345.6+174752\" OR \"PN G051.2+03.2\")",
+          "site:astrobin.com (\"K 3-48\" OR \"Kohoutek 3-48\" OR \"IPHASX J195209.1+271831\")"
+        ],
+        "supplementarySearchQueries": [
+          "\"K 3-48\" \"195209\""
+        ],
+        "postUrls": [],
+        "annotationOnlyPostUrls": [],
+        "externalSources": [],
+        "externalIrrelevantPostUrls": [],
+        "note": "No dedicated target post identified in external indexed search. Grouped query does not mean every alias was tested individually."
+      },
+      "nativeCount": null,
+      "verifiedRelevantCount": null,
+      "irrelevantCount": null,
+      "precision": null,
+      "reviewDate": "2026-12-18",
+      "source": {
+        "branch": "main",
+        "mainHead": "32291dbdd48c221329979eaa2a588dc6f73226b6",
+        "seedSha": "3ba8fa062c85cf839d34d64fb4981c65f836586e",
+        "hashStatus": "T"
+      },
+      "notes": "Native ALL/ANY comparison and actual image inspection not performed; external index misses do not establish zero native hits. Candidate terms are provisional trials only; no adopted setting."
+    },
+    {
+      "id": "030.9+05.4",
+      "hashId": 5239,
+      "name": "OL 17",
+      "majorArcsec": 6.5,
+      "priority300arcsec": false,
+      "status": "SEARCHED_UNCONFIRMED",
+      "verifiedOptimal": false,
+      "adopted": null,
+      "candidate": {
+        "query": "\"PN G030.9+05.4\" \"PNG 030.9+05.4\"",
+        "matchType": "ANY",
+        "terms": [
+          "PN G030.9+05.4",
+          "PNG 030.9+05.4"
+        ],
+        "hold": [
+          "OL 17",
+          "PN G030.9+05.1"
+        ]
+      },
+      "evidence": {
+        "id": "030.9+05.4",
+        "name": "OL 17",
+        "terms": [
+          "PN G030.9+05.4",
+          "PNG 030.9+05.4"
+        ],
+        "evidence": [],
+        "uniqueCandidatePosts": 0,
+        "nativeCount": null,
+        "verifiedOptimal": false,
+        "sourceType": "External indexed search; not native AstroBin results",
+        "searchQueries": [
+          "site:astrobin.com (\"K 3-48\" OR \"PN G063.8+00.1\" OR \"OL 17\" OR \"PN G030.9+05.4\" OR \"IPHAS XJ191345.6+174752\" OR \"PN G051.2+03.2\")",
+          "site:astrobin.com (\"OL 17\" OR \"PN G030.9+05.1\" OR \"PN G030.9+05.4\")"
+        ],
+        "supplementarySearchQueries": [
+          "\"OL 17\" \"030.9+05.4\""
+        ],
+        "postUrls": [],
+        "annotationOnlyPostUrls": [],
+        "externalSources": [],
+        "externalIrrelevantPostUrls": [],
+        "note": "Alternate PNG search did not confirm equivalence; alternate sign/coordinate identifier held."
+      },
+      "nativeCount": null,
+      "verifiedRelevantCount": null,
+      "irrelevantCount": null,
+      "precision": null,
+      "reviewDate": "2026-12-18",
+      "source": {
+        "branch": "main",
+        "mainHead": "32291dbdd48c221329979eaa2a588dc6f73226b6",
+        "seedSha": "3ba8fa062c85cf839d34d64fb4981c65f836586e",
+        "hashStatus": "T"
+      },
+      "notes": "Native ALL/ANY comparison and actual image inspection not performed; external index misses do not establish zero native hits. Candidate terms are provisional trials only; no adopted setting."
+    },
+    {
+      "id": "051.2+03.2",
+      "hashId": 8531,
+      "name": "IPHAS XJ191345.6+174752",
+      "majorArcsec": 6.5,
+      "priority300arcsec": false,
+      "status": "SEARCHED_UNCONFIRMED",
+      "verifiedOptimal": false,
+      "adopted": null,
+      "candidate": {
+        "query": "\"IPHAS XJ191345.6+174752\" \"IPHASX J191345.5+174752\" \"IPHASXJ191345.5+174752\" \"PN G051.2+03.2\" \"PNG 051.2+03.2\"",
+        "matchType": "ANY",
+        "terms": [
+          "IPHAS XJ191345.6+174752",
+          "IPHASX J191345.5+174752",
+          "IPHASXJ191345.5+174752",
+          "PN G051.2+03.2",
+          "PNG 051.2+03.2"
+        ],
+        "hold": []
+      },
+      "evidence": {
+        "id": "051.2+03.2",
+        "name": "IPHAS XJ191345.6+174752",
+        "terms": [
+          "IPHAS XJ191345.6+174752",
+          "IPHASX J191345.5+174752",
+          "IPHASXJ191345.5+174752",
+          "PN G051.2+03.2",
+          "PNG 051.2+03.2"
+        ],
+        "evidence": [],
+        "uniqueCandidatePosts": 0,
+        "nativeCount": null,
+        "verifiedOptimal": false,
+        "sourceType": "External indexed search; not native AstroBin results",
+        "searchQueries": [
+          "site:astrobin.com (\"K 3-48\" OR \"PN G063.8+00.1\" OR \"OL 17\" OR \"PN G030.9+05.4\" OR \"IPHAS XJ191345.6+174752\" OR \"PN G051.2+03.2\")"
+        ],
+        "supplementarySearchQueries": [
+          "\"IPHASX J191345.5+174752\" planetary nebula"
+        ],
+        "postUrls": [],
+        "annotationOnlyPostUrls": [],
+        "externalSources": [
+          "https://www.researchgate.net/publication/263582551_First_release_of_the_IPHAS_catalogue_of_new_extended_planetary_nebulae"
+        ],
+        "externalIrrelevantPostUrls": [],
+        "note": "IPHAS catalogue Table 3 no. 68 confirms IPHASX J191345.5+174752 and PNG051.2+03.2, diameter 7 arcsec; existing seed variation .6 retained."
+      },
+      "nativeCount": null,
+      "verifiedRelevantCount": null,
+      "irrelevantCount": null,
+      "precision": null,
+      "reviewDate": "2026-12-18",
+      "source": {
+        "branch": "main",
+        "mainHead": "32291dbdd48c221329979eaa2a588dc6f73226b6",
+        "seedSha": "3ba8fa062c85cf839d34d64fb4981c65f836586e",
+        "hashStatus": "T"
+      },
+      "notes": "Native ALL/ANY comparison and actual image inspection not performed; external index misses do not establish zero native hits. Candidate terms are provisional trials only; no adopted setting."
+    }
+  ]
+}
