@@ -88,7 +88,7 @@
         try{
           await leaveCurrent();
           const existing=await Store.getDraft(item.id);
-          const full=existing||await Store.loadEntry(item.date);
+          const full=existing||await Store.loadEntry(item);
           const candidate=existing||{...structuredClone(full),photos:(full.photos||[]).map(photo=>({...photo,id:Store.newId()})),updatedAt:new Date().toISOString()};
           await switchTo(candidate);
         }catch(e){showStatus(dom.status,e.message,'error');}
@@ -148,13 +148,13 @@
     if(!current.title.trim())throw new Error('タイトルを入力してください．');
     if(!current.body.length)throw new Error('本文を入力してください．');
   }
+  function publicationPath(existing){
+    const old=existing.find(item=>item.id===current.id);
+    return old&&old.date===current.date?Store.pathForEntry(old):'posts/'+current.date+'--'+current.id+'.json';
+  }
   function publishData(existing){
     const latest=[...existing];
-    // 1日1ファイル．他の記事と同じ日付への上書きは防止する．
-    if(latest.some(item=>item.date===current.date && item.id!==current.id)){
-      throw new Error(current.date+' は既に別の日記が公開されています．左側の「公開済みの記事」からその記事を編集してください．');
-    }
-    const row=Store.manifestEntry(Store.publishable(current));
+    const row=Store.manifestEntry(Store.publishable(current),publicationPath(latest));
     const i=latest.findIndex(item=>item.id===current.id);
     if(i>=0)latest[i]=row;else latest.push(row);
     latest.sort((a,b)=>b.date.localeCompare(a.date));
@@ -162,13 +162,13 @@
   }
   function previousPath(existing){
     const previous=existing.find(item=>item.id===current.id);
-    return previous&&previous.date!==current.date?Store.pathForDate(previous.date):null;
+    return previous&&Store.pathForEntry(previous)!==publicationPath(existing)?Store.pathForEntry(previous):null;
   }
   function filesForPublication(index){
     const post=Store.publishable(current);
     const files=[
       {path:'data/index.json',mime:'application/json',bytes:new TextEncoder().encode(JSON.stringify(index,null,2)+'\n')},
-      {path:Store.pathForDate(post.date),mime:'application/json',bytes:new TextEncoder().encode(JSON.stringify(post,null,2)+'\n')}
+      {path:Store.pathForEntry(index.find(item=>item.id===post.id)),mime:'application/json',bytes:new TextEncoder().encode(JSON.stringify(post,null,2)+'\n')}
     ];
     current.photos.forEach((photo,i)=>{
       if(photo.blob instanceof Blob)files.push({path:post.photos[i].src,blob:photo.blob,mime:photo.blob.type});
@@ -296,11 +296,11 @@
       showStatus(dom.publishStatus,'ZIPを書き出しています…');
       const files=filesForPublication(publishData(published));
       const oldPath=previousPath(published);
-      if(oldPath)files.push({path:'DELETE_OLD_FILE.txt',bytes:new TextEncoder().encode('日付を変更したため，GitHub上の '+oldPath+' を手動で削除してください．\n')});
+      if(oldPath)files.push({path:'DELETE_OLD_FILE.txt',bytes:new TextEncoder().encode('記事ファイルの保存先を変更したため，GitHub上の '+oldPath+' を手動で削除してください．\n')});
       const blob=await zipBundle(files),url=URL.createObjectURL(blob);
       const a=document.createElement('a');a.href=url;a.download='diary-publish-'+current.date+'.zip';document.body.append(a);a.click();a.remove();
       setTimeout(()=>URL.revokeObjectURL(url),60000);
-      showStatus(dom.publishStatus,'ZIPを出力しました．展開したdata/index.json・posts/日付.json・images/をGitHubへ配置してください．','success');
+      showStatus(dom.publishStatus,'ZIPを出力しました．展開したdata/index.json・posts/内の記事JSON・images/をGitHubへ配置してください．','success');
     }catch(error){showStatus(dom.publishStatus,'出力できません：'+error.message,'error');}
   }
   async function init(){
