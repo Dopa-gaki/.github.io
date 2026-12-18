@@ -81,7 +81,7 @@
     }
     dom.published.replaceChildren();
     if(!published.length)dom.published.append(node('p','muted-small','記事はありません'));
-    for(const item of [...published].sort((a,b)=>b.date.localeCompare(a.date))){
+    for(const item of [...published].sort(Store.compareEntries)){
       const btn=node('button','draft-item');btn.type='button';
       btn.append(node('strong','',item.title||'無題'),node('span','',shortDate(item.date)+' · 公開済み'));
       btn.addEventListener('click',async()=>{
@@ -154,10 +154,13 @@
   }
   function publishData(existing){
     const latest=[...existing];
-    const row=Store.manifestEntry(Store.publishable(current),publicationPath(latest));
+    const old=latest.find(item=>item.id===current.id);
+    const publishedOrder=old&&old.date===current.date&&Number.isSafeInteger(old.publishedOrder)?old.publishedOrder:
+      Math.max(0,...latest.filter(item=>item.id!==current.id&&item.date===current.date).map(item=>item.publishedOrder||0))+1;
+    const row=Store.manifestEntry(Store.publishable(current),publicationPath(latest),publishedOrder);
     const i=latest.findIndex(item=>item.id===current.id);
     if(i>=0)latest[i]=row;else latest.push(row);
-    latest.sort((a,b)=>b.date.localeCompare(a.date));
+    latest.sort(Store.compareEntries);
     return latest;
   }
   function previousPath(existing){
