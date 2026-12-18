@@ -155,7 +155,9 @@ async function loadPost(token,row){
   const result=await ghReq(token,'/contents/'+urlPath(DIR+postPath(row))+'?ref='+REPO_BRANCH);
   return JSON.parse(decodeGitHubBase64(result.content));
 }
-function cleanIndexRow(post,path){return {id:post.id,date:post.date,path,title:post.title,weather:post.weather,mood:post.mood,tags:post.tags};}
+function cleanIndexRow(post,path,publishedOrder){return {id:post.id,date:post.date,path,publishedOrder,title:post.title,weather:post.weather,mood:post.mood,tags:post.tags};}
+// Newest published article first within the same calendar day. Editing never updates the order.
+function compareEntries(a,b){return b.date.localeCompare(a.date)||(b.publishedOrder||0)-(a.publishedOrder||0);}
 function base64(bytes){return b64u(bytes).replace(/-/g,'+').replace(/_/g,'/')+'='.repeat((4-bytes.length%3)%3);}
 async function commitChanges(token,files,deletes,message){
   const ref=await ghReq(token,'/git/ref/heads/'+REPO_BRANCH);
@@ -198,7 +200,9 @@ async function publish(request,env){
   const oldImagePaths=new Set((previous?.photos||[]).map(x=>x.src).filter(x=>ownImage(x,post.id)));
   for(const p of post.photos){if(!oldImagePaths.has(p.src)&&!uploadPaths.has(p.src))throw new PublicError(400,'未アップロードの写真が指定されています');}
   const files=[...fileData,{path:DIR+targetPath,bytes:enc.encode(JSON.stringify(post,null,2)+'\n')}];
-  const next=manifest.filter(x=>x.id!==post.id);next.push(cleanIndexRow(post,targetPath));next.sort((a,b)=>b.date.localeCompare(a.date));
+  const existingOrder=old&&old.date===post.date&&Number.isSafeInteger(old.publishedOrder)&&old.publishedOrder>0?old.publishedOrder:null;
+  const publishedOrder=existingOrder??(Math.max(0,...manifest.filter(x=>x.id!==post.id&&x.date===post.date).map(x=>Number.isSafeInteger(x.publishedOrder)?x.publishedOrder:0))+1);
+  const next=manifest.filter(x=>x.id!==post.id);next.push(cleanIndexRow(post,targetPath,publishedOrder));next.sort(compareEntries);
   files.push({path:DIR+'data/index.json',bytes:enc.encode(JSON.stringify(next,null,2)+'\n')});
   const deletes=[];
   if(old&&postPath(old)!==targetPath)deletes.push(DIR+postPath(old));
@@ -276,7 +280,7 @@ async function serveEditorResource(request){
 export default {
   async fetch(request,env){
     const url=new URL(request.url),origin=request.headers.get('Origin');
-    if(url.pathname==='/editor-version'&&request.method==='GET')return json({isolated:true,version:5},200,'https://dopa-gaki.github.io');
+    if(url.pathname==='/editor-version'&&request.method==='GET')return json({isolated:true,version:6},200,'https://dopa-gaki.github.io');
     if((url.pathname==='/'||url.pathname==='/index.html')&&request.method==='GET')return redirect(DIARY_PUBLIC);
     if(editorResource(url.pathname))return serveEditorResource(request);
     if(url.pathname==='/auth/start'&&request.method==='GET')return oauthStart(request,env);
