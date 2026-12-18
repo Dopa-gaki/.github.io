@@ -94,7 +94,7 @@
     .entry-photos { display: grid; gap: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 20px; }
     .entry-photos figure { margin: 0; min-width: 0; }
     .entry-photos figure:first-child:nth-last-child(odd) { grid-column: 1/-1; }
-    .entry-photos img { display: block; width: 100%; height: auto; max-height: 510px; object-fit: cover; border-radius: 8px; background: var(--chip); }
+    .entry-photos img { display: block; width: 100%; height: auto; max-height: none; object-fit: contain; border-radius: 8px; background: var(--chip); }
     .entry-photos figcaption { margin-top: 6px; color: var(--muted); font-size: 10px; }
     .entry-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 21px; }
     .entry-tag { color: var(--forest); background: var(--chip); border: 0; border-radius: 4px; padding: 4px 9px; font-size: 10px; line-height: 1.8; }
