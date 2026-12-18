@@ -276,7 +276,7 @@ async function serveEditorResource(request){
 export default {
   async fetch(request,env){
     const url=new URL(request.url),origin=request.headers.get('Origin');
-    if(url.pathname==='/editor-version'&&request.method==='GET')return json({isolated:true,version:4},200,'https://dopa-gaki.github.io');
+    if(url.pathname==='/editor-version'&&request.method==='GET')return json({isolated:true,version:5},200,'https://dopa-gaki.github.io');
     if((url.pathname==='/'||url.pathname==='/index.html')&&request.method==='GET')return redirect(DIARY_PUBLIC);
     if(editorResource(url.pathname))return serveEditorResource(request);
     if(url.pathname==='/auth/start'&&request.method==='GET')return oauthStart(request,env);
