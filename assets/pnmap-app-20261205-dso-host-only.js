@@ -747,7 +747,8 @@ function astrobinAliasVariants(name){
  }
  return [...variants];
 }
-// Per-object AstroBin query refinements, public post metadata checked 2026-12-12.
+// Per-object AstroBin query refinements, public post metadata checked 2026-12-12;
+// Pa 161, Dr 24, Kn 121, DS 1 and Kn 63 native ANY searches checked 2026-12-18.
 // These are sample-based refinements, NOT verified full AstroBin result sets.
 // Review records cite a representative post; spelling variants are included conservatively.
 const astrobinReviewedTerms=new Map([
@@ -764,6 +765,11 @@ const astrobinReviewedTerms=new Map([
  ["164.8+31.1",["JnEr1","JnEr 1","Jones-Emberson 1","Jones Emberson 1","Headphone Nebula","Headphones Nebula","PK164+31.1","PK 164+31.1","PN G164.8+31.1"]], // https://app.astrobin.com/i/cbktw6
  ["205.1+14.2",["Abell 21","Abell21","Abell-21","Sh2-274","Sh 2-274","Sh2 274","Sharpless 2-274","PK205+14.1","PK 205+14.1","PN G205.1+14.2"]], // https://app.astrobin.com/i/b6ndf9
  ["219.1+31.2",["Abell 31","Abell31","Abell-31","Sh2-290","Sh 2-290","Sh2 290","Sharpless 2-290","PK219+31.1","PK 219+31.1","PN G219.1+31.2"]], // https://app.astrobin.com/i/42hyb3
+ ["026.1-17.6",["PN G026.1-17.6", "PN G 026.1-17.6", "PNG 026.1-17.6", "PN G26.1-17.6", "PN G 26.1-17.6", "PNG 26.1-17.6", "Pa 161", "Pa161", "Pa-161"]], // Pa 161 native ANY search checked 2026-12-18; pnmap-astrobin-audit/adoption-decisions-20261218.jsonl
+ ["058.7-07.4",["PN G058.7-07.4", "PN G 058.7-07.4", "PNG 058.7-07.4", "PN G058.7-7.4", "PN G 058.7-7.4", "PNG 058.7-7.4", "PN G58.7-07.4", "PN G 58.7-07.4", "PNG 58.7-07.4", "PN G58.7-7.4", "PN G 58.7-7.4", "PNG 58.7-7.4", "Dr 24", "Dr24", "Dr-24"]], // Dr 24 native ANY search checked 2026-12-18; pnmap-astrobin-audit/adoption-decisions-20261218.jsonl
+ ["058.8-16.9",["PN G058.8-16.9", "PN G 058.8-16.9", "PNG 058.8-16.9", "PN G58.8-16.9", "PN G 58.8-16.9", "PNG 58.8-16.9", "Kn 121", "Kn121", "Kn-121"]], // Kn 121 native ANY search checked 2026-12-18; pnmap-astrobin-audit/adoption-decisions-20261218.jsonl
+ ["283.9+09.7",["ESO 215-04", "ESO215-04", "PK 283+9.1", "PK283+9.1", "PN G283.9+09.7", "PN G 283.9+09.7", "PNG 283.9+09.7", "PN G283.9+9.7", "PN G 283.9+9.7", "PNG 283.9+9.7", "DS 1", "DS1", "DS-1"]], // DS 1 native ANY search checked 2026-12-18; pnmap-astrobin-audit/adoption-decisions-20261218.jsonl
+ ["200.5-13.1",["PN G200.5-13.1", "PN G 200.5-13.1", "PNG 200.5-13.1", "Kn 63", "Kn63", "Kn-63"]], // Kn 63 native ANY search checked 2026-12-18; pnmap-astrobin-audit/adoption-decisions-20261218.jsonl
 ]);
 function astrobinPNQuery(p){
  const id=p.hashMatchedAs||p.id,canonical=hashById.get(id)||p;
