@@ -23,6 +23,8 @@
     });
   }
   const getDrafts=async()=>(await transact('readonly',s=>s.getAll())).sort((a,b)=>(b.updatedAt||'').localeCompare(a.updatedAt||''));
+  // Publication order is assigned once per date and remains unchanged when an article is edited.
+  const compareEntries=(a,b)=>b.date.localeCompare(a.date)||(b.publishedOrder||0)-(a.publishedOrder||0);
   const getDraft=id=>transact('readonly',s=>s.get(id));
   const putDraft=entry=>transact('readwrite',s=>s.put(entry));
   const deleteDraft=id=>transact('readwrite',s=>s.delete(id));
@@ -48,7 +50,7 @@
     if(!Array.isArray(rows))throw new Error('data/index.jsonは配列である必要があります．');
     if(rows.some(row=>!row||!validDate(row.date)||typeof row.id!=='string'||typeof row.title!=='string'||!Array.isArray(row.tags)))throw new Error('data/index.jsonに不正な記事情報があります．');
     if(new Set(rows.map(row=>row.id)).size!==rows.length||new Set(rows.map(pathForEntry)).size!==rows.length)throw new Error('記事一覧に重複した記事IDまたは保存先があります．');
-    return rows.sort((a,b)=>b.date.localeCompare(a.date));
+    return rows.sort(compareEntries);
   }
   async function loadEntry(row){
     const entry=await fetchJSON(pathForEntry(row));
@@ -95,6 +97,6 @@
       }))
     };
   }
-  const manifestEntry=(entry,path)=>({id:entry.id,date:entry.date,path:pathForEntry({...entry,path}),title:entry.title,weather:entry.weather||'',mood:entry.mood||'',tags:entry.tags||[]});
-  window.JournalStore={getDrafts,getDraft,putDraft,deleteDraft,newId,localDate,validDate,pathForDate,pathForEntry,loadPublished,loadEntry,safeImageSrc,shrinkImage,publishable,manifestEntry};
+  const manifestEntry=(entry,path,publishedOrder)=>({id:entry.id,date:entry.date,path:pathForEntry({...entry,path}),publishedOrder,title:entry.title,weather:entry.weather||'',mood:entry.mood||'',tags:entry.tags||[]});
+  window.JournalStore={getDrafts,getDraft,putDraft,deleteDraft,newId,localDate,validDate,pathForDate,pathForEntry,compareEntries,loadPublished,loadEntry,safeImageSrc,shrinkImage,publishable,manifestEntry};
 })();
