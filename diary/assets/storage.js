@@ -30,6 +30,14 @@
   const localDate=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');};
   const validDate=date=>typeof date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(date)&&!Number.isNaN(new Date(date+'T12:00:00').getTime())&&new Date(date+'T12:00:00').getDate()===Number(date.slice(8));
   const pathForDate=date=>{if(!validDate(date))throw new Error('日付が正しくありません．');return 'posts/'+date+'.json';};
+  // Old posts use date.json; new posts use date--id.json to allow multiple entries per day.
+  const pathForEntry=entry=>{
+    if(!entry||!validDate(entry.date)||typeof entry.id!=='string'||!/^[A-Za-z0-9_-]{8,110}$/.test(entry.id))throw new Error('記事IDまたは日付が正しくありません．');
+    const legacy=pathForDate(entry.date),unique='posts/'+entry.date+'--'+entry.id+'.json';
+    const path=entry.path||legacy;
+    if(path!==legacy&&path!==unique)throw new Error('記事ファイルの保存先が不正です．');
+    return path;
+  };
   async function fetchJSON(path){
     const res=await fetch(path+'?v='+Date.now(),{cache:'no-store'});
     if(!res.ok)throw new Error(path+' が取得できません（HTTP '+res.status+'）');
@@ -39,12 +47,12 @@
     const rows=await fetchJSON('data/index.json');
     if(!Array.isArray(rows))throw new Error('data/index.jsonは配列である必要があります．');
     if(rows.some(row=>!row||!validDate(row.date)||typeof row.id!=='string'||typeof row.title!=='string'||!Array.isArray(row.tags)))throw new Error('data/index.jsonに不正な記事情報があります．');
-    if(new Set(rows.map(row=>row.date)).size!==rows.length)throw new Error('記事一覧に同じ日付が重複しています．');
+    if(new Set(rows.map(row=>row.id)).size!==rows.length||new Set(rows.map(pathForEntry)).size!==rows.length)throw new Error('記事一覧に重複した記事IDまたは保存先があります．');
     return rows.sort((a,b)=>b.date.localeCompare(a.date));
   }
-  async function loadEntry(date){
-    const entry=await fetchJSON(pathForDate(date));
-    if(!entry||entry.date!==date||typeof entry.title!=='string'||!Array.isArray(entry.body)||!Array.isArray(entry.photos))throw new Error(date+' の日記ファイルの形式が正しくありません．');
+  async function loadEntry(row){
+    const entry=await fetchJSON(pathForEntry(row));
+    if(!entry||entry.id!==row.id||entry.date!==row.date||typeof entry.title!=='string'||!Array.isArray(entry.body)||!Array.isArray(entry.photos))throw new Error(row.date+' の日記ファイルの形式が正しくありません．');
     return entry;
   }
   function safeImageSrc(src){
@@ -87,6 +95,6 @@
       }))
     };
   }
-  const manifestEntry=entry=>({id:entry.id,date:entry.date,title:entry.title,weather:entry.weather||'',mood:entry.mood||'',tags:entry.tags||[]});
-  window.JournalStore={getDrafts,getDraft,putDraft,deleteDraft,newId,localDate,validDate,pathForDate,loadPublished,loadEntry,safeImageSrc,shrinkImage,publishable,manifestEntry};
+  const manifestEntry=(entry,path)=>({id:entry.id,date:entry.date,path:pathForEntry({...entry,path}),title:entry.title,weather:entry.weather||'',mood:entry.mood||'',tags:entry.tags||[]});
+  window.JournalStore={getDrafts,getDraft,putDraft,deleteDraft,newId,localDate,validDate,pathForDate,pathForEntry,loadPublished,loadEntry,safeImageSrc,shrinkImage,publishable,manifestEntry};
 })();
