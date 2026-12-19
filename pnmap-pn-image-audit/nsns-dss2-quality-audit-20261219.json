@@ -1,0 +1,2834 @@
+{
+  "date": "2026-12-19 JST",
+  "scope": "NSNS DR0.2 OHS primary release images. DSS2 Color, same center and approximate angular field as NSNS. Actual browser zoom may vary.",
+  "method": "Visual comparison. high250 and high254 are percentages by R,G,B at or above 250 and 254 on the 8-bit rendered NSNS PNG, central 240x240 out of 640x640. white250 is all three at least 250. Not raw sensor saturation. Field stars included.",
+  "compared": 103,
+  "restore": {
+    "416": "DSS2の淡い円形星雲と星野を優先．NSNSは赤が上限付近に集中．",
+    "421": "DSS2で淡い殻と星像を分離でき，NSNSでは赤い円盤の階調に乏しい．",
+    "434": "DSS2では星が多いが殻と内部が分離．NSNSでは赤の上限付近への偏りと白い星のにじみが顕著．",
+    "466": "DSS2は左上に輝星があるが，星雲の弧と内部の階調がNSNSより明瞭．",
+    "551": "DSS2では淡い外縁と中央の明暗差が見える．NSNSでは赤一色に近い．",
+    "664": "DSS2では外縁と星が分離し，自然な色調．NSNSは赤の高輝度域が広く不鮮明．",
+    "712": "DSS2で淡い円盤と星が分離．NSNSは黄色の均一な塊で階調に乏しい．"
+  },
+  "flags": {
+    "270": "NSNSは橙一色に近く，DSS2では星雲が非常に淡い．",
+    "321": "赤の高輝度域と色残差が大きい．DSS2は星野優勢で別画像が必要．",
+    "430": "赤紫の背景ノイズが顕著．",
+    "560": "前景星と背景の色むら．",
+    "670": "赤桃色の背景と明部の階調に難あり．",
+    "684": "強い色ノイズが星雲と混在．",
+    "733": "強い青の背景と明るい桃色の中心．星雲の細部が不明瞭．",
+    "743": "明るい星のにじみが大きい．",
+    "744": "星雲周囲の強い色ノイズ．",
+    "754": "黄橙色の階調と星像の分離が弱い．",
+    "766": "橙色の面が広く細部が乏しい．",
+    "2400": "中心像が背景の色むらに埋没．",
+    "2514": "星雲に明るい前景星が重なり解像感が低い．",
+    "2519": "星の残差と色むらが強い．",
+    "4381": "色残差と明るい星のにじみ．",
+    "4418": "明るい星が星雲に重なる．",
+    "4426": "背景の色むらが目立つ．",
+    "8210": "星の残差と背景の色むらが支配的．",
+    "8557": "輝星のにじみが顕著．",
+    "8752": "赤紫色の背景ノイズが強い．",
+    "10890": "青と桃色の発光が低解像度で形態不明瞭．",
+    "10956": "画面上端に大きな輝星のにじみ．",
+    "15668": "青い背景の影響が大きく輪郭不鮮明．",
+    "23428": "低コントラストで輪郭不明瞭．",
+    "31977": "星雲が暗く背景に埋没．",
+    "32280": "強い色ノイズと低コントラスト．",
+    "32364": "淡い橙色斑の外縁が不明瞭．",
+    "32547": "拡張像と周囲の斑点を分離しづらい．",
+    "32874": "星の残差と色むらが目立つ．",
+    "33461": "青緑の背景色と星のにじみ．",
+    "33545": "青い背景に埋没し輪郭不明瞭．",
+    "33569": "星と背景の色むらに埋没．",
+    "34314": "前景星の白いにじみ．"
+  },
+  "registered": 2307,
+  "rows": [
+    {
+      "id": 31787,
+      "name": "Pre 8",
+      "png": "134.3-43.2",
+      "decision": "unchanged",
+      "note": null,
+      "nsns": {
+        "id": 31787,
+        "name": "Pre 8",
+        "sha256": "fa80bd7ed03498a50850981f0b58fb46b743ca2bbacbff6cc7a30cf99961f6e8",
+        "high250": [
+          0,
+          0,
+          0
+        ],
+        "high254": [
+          0,
+          0,
+          0
+        ],
+        "white250": 0
+      },
+      "dss2": {
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=640&height=640&projection=TAN&fov=0.069333&ra=21.6500000&dec=18.8555000&coordsys=icrs&format=jpg",
+        "sha256": "0831821537d091a4b8e510e41cb79b335dcb33e000e6b913f0725a701e08c88a"
+      }
+    },
+    {
+      "id": 8458,
+      "name": "Ou 1",
+      "png": "151.0-00.4",
+      "decision": "unchanged",
+      "note": null,
+      "nsns": {
+        "id": 8458,
+        "name": "Ou 1",
+        "sha256": "f4ce75c5efbc5d6fb75b4c61f477c7ef0796ef984053996861fd141c12e17bb7",
+        "high250": [
+          0,
+          0,
+          1.4
+        ],
+        "high254": [
+          0,
+          0,
+          0
+        ],
+        "white250": 0
+      },
+      "dss2": {
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=640&height=640&projection=TAN&fov=0.068611&ra=61.8399200&dec=51.4062200&coordsys=icrs&format=jpg",
+        "sha256": "efd7c202b36b1349ff3095c89e1ef54bd8debcd947e54b6c29d4847590aaf651"
+      }
+    },
+    {
+      "id": 321,
+      "name": "Abell 60",
+      "png": "025.0-11.6",
+      "decision": "flag",
+      "note": "赤の高輝度域と色残差が大きい．DSS2は星野優勢で別画像が必要．",
+      "nsns": {
+        "id": 321,
+        "name": "Abell 60",
+        "sha256": "6932b6e7d84829f463d3c886257e7333d2467693086329d2b965d7a0ffefb8d9",
+        "high250": [
+          46.39,
+          0,
+          0
+        ],
+        "high254": [
+          26.8,
+          0,
+          0
+        ],
+        "white250": 0
+      },
+      "dss2": {
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=640&height=640&projection=TAN&fov=0.067889&ra=289.8240000&dec=-12.2433300&coordsys=icrs&format=jpg",
+        "sha256": "93d9a414e6ae5e211f6a1da6038bfd6b5727a9e34bd191e7adc109eff5e1d6ae"
+      }
+    },
+    {
+      "id": 466,
+      "name": "Abell 59",
+      "png": "053.3+03.0",
+      "decision": "restore_dss2",
+      "note": "DSS2は左上に輝星があるが，星雲の弧と内部の階調がNSNSより明瞭．",
+      "nsns": {
+        "id": 466,
+        "name": "Abell 59",
+        "sha256": "2d9c2848956312b8e7fdac2d019bcbcb3a0a329e32ba7281d058ce37659818b5",
+        "high250": [
+          0,
+          0,
+          0.16
+        ],
+        "high254": [
+          0,
+          0,
+          0
+        ],
+        "white250": 0
+      },
+      "dss2": {
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=640&height=640&projection=TAN&fov=0.067889&ra=289.6667900&dec=19.5758300&coordsys=icrs&format=jpg",
+        "sha256": "c39e52b8f2871401656e16ff7197122d7af76d0a1ef5d5b4b905a0b7c920db74"
+      }
+    },
+    {
+      "id": 2542,
+      "name": "PHR J0722-1434",
+      "png": "229.3+00.0",
+      "decision": "unchanged",
+      "note": null,
+      "nsns": {
+        "id": 2542,
+        "name": "PHR J0722-1434",
+        "sha256": "f88c23822eb9272691a5abd7e60870a5b0211a261573e3329fcc6cb1fab7dabc",
+        "high250": [
+          0,
+          0,
+          0.01
+        ],
+        "high254": [
+          0,
+          0,
+          0
+        ],
+        "white250": 0
+      },
+      "dss2": {
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=640&height=640&projection=TAN&fov=0.067167&ra=110.5620400&dec=-14.5802800&coordsys=icrs&format=jpg",
+        "sha256": "e4b164591d7c1c6eeb23c81d5902d702e3a7f7aa859db1ef016fd8c1fa732b3d"
+      }
+    },
+    {
+      "id": 4381,
+      "name": "WHTZ 3",
+      "png": "045.0-12.4",
+      "decision": "flag",
+      "note": "色残差と明るい星のにじみ．",
+      "nsns": {
+        "id": 4381,
+        "name": "WHTZ 3",
+        "sha256": "760bafb3f2655ef52c79f24ae6cd205967a226e4cde9b4e9838deae64f8ef2af",
+        "high250": [
+          10.52,
+          0,
+          0
+        ],
+        "high254": [
+          0.97,
+          0,
+          0
+        ],
+        "white250": 0
+      },
+      "dss2": {
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=640&height=640&projection=TAN&fov=0.066444&ra=299.4970100&dec=4.7919400&coordsys=icrs&format=jpg",
+        "sha256": "f0bfc70e31c40f09eeda500726c80752d53d7e92e2b46d771fcfa1becec57714"
+      }
+    },
+    {
+      "id": 658,
+      "name": "KLSS 2-8",
+      "png": "129.6-05.6",
+      "decision": "unchanged",
+      "note": null,
+      "nsns": {
+        "id": 658,
+        "name": "KLSS 2-8",
+        "sha256": "85bd4b43eafca6c31e371d9dea737b09c1c20d2d8ae169fca8b00abf215120a2",
+        "high250": [
+          0,
+          0,
+          0
+        ],
+        "high254": [
+          0,
+          0,
+          0
+        ],
+        "white250": 0
+      },
+      "dss2": {
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=640&height=640&projection=TAN&fov=0.065000&ra=25.0243300&dec=56.5818300&coordsys=icrs&format=jpg",
+        "sha256": "a2264c39c2e229dc86ba673657736cada195c617eef41231e45225e543e04eae"
+      }
+    },
+    {
+      "id": 2523,
+      "name": "BMP J0736-0500",
+      "png": "222.5+07.6",
+      "decision": "unchanged",
+      "note": null,
+      "nsns": {
+        "id": 2523,
+        "name": "BMP J0736-0500",
+        "sha256": "f6b60d6a9528d3e8b4ac350021456226473434d5b02a72713079467e3474e3e2",
+        "high250": [
+          0,
+          0,
+          0
+        ],
+        "high254": [
+          0,
+          0,
+          0
+        ],
+        "white250": 0
+      },
+      "dss2": {
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=640&height=640&projection=TAN&fov=0.063556&ra=114.0960700&dec=-5.0056300&coordsys=icrs&format=jpg",
+        "sha256": "cc0f0fb510fd3c605f3f7b5805a65e24cb4018490bfa2b4ae0b8d9c43449f64a"
+      }
+    },
+    {
+      "id": 374,
+      "name": "HaWe 13",
+      "png": "034.1-10.5",
+      "decision": "unchanged",
+      "note": null,
+      "nsns": {
+        "id": 374,
+        "name": "HaWe 13",
+        "sha256": "d9e3610d98b862e6cfe911b7b314094c1240c7e37609e4d4f188da9f0f614d9d",
+        "high250": [
+          0,
+          0,
+          0.03
+        ],
+        "high254": [
+          0,
+          0,
+          0
+        ],
+        "white250": 0
+      },
+      "dss2": {
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=640&height=640&projection=TAN&fov=0.062111&ra=292.7800000&dec=-3.7087500&coordsys=icrs&format=jpg",
+        "sha256": "0e66afee829369e5d4f95168c6922a8e68b477be56b41fdedff9fbb7418bd5f0"
+      }
+    },
+    {
+      "id": 10890,
+      "name": "Kn 51",
+      "png": "164.8-09.8",
+      "decision": "flag",
+      "note": "青と桃色の発光が低解像度で形態不明瞭．",
+      "nsns": {
+        "id": 10890,
+        "name": "Kn 51",
+        "sha256": "d6976c8ef742d75fc55b4f2a1e65f15af08ee72d41f5d8f29af9538aead27d03",
+        "high250": [
+          0,
+          0,
+          5.28
+        ],
+        "high254": [
+          0,
+          0,
+          2.14
+        ],
+        "white250": 0
+      },
+      "dss2": {
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=640&height=640&projection=TAN&fov=0.060667&ra=66.3619200&dec=35.1021700&coordsys=icrs&format=jpg",
+        "sha256": "d3c80657067a7c81e8cac2d7eaaf7d0a5c5c7a7e0927573bf7c2a06384be30cc"
+      }
+    },
+    {
+      "id": 32364,
+      "name": "StDr 11",
+      "png": "069.4-03.8",
+      "decision": "flag",
+      "note": "淡い橙色斑の外縁が不明瞭．",
+      "nsns": {
+        "id": 32364,
+        "name": "StDr 11",
+        "sha256": "c9f8489c03ec0570a441de3cbdadc1b69661bef7b4868caceb0a23410eaa90a5",
+        "high250": [
+          0,
+          0,
+          0
+        ],
+        "high254": [
+          0,
+          0,
+          0
+        ],
+        "white250": 0
+      },
+      "dss2": {
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=640&height=640&projection=TAN&fov=0.060667&ra=305.2095800&dec=29.8308600&coordsys=icrs&format=jpg",
+        "sha256": "9713d5b54d6ad2c824d7cec94ec28274cc78f74e8445cb75e538d8182d6cb9e1"
+      }
+    },
+    {
+      "id": 4426,
+      "name": "WeSb 6",
+      "png": "110.6-01.2",
+      "decision": "flag",
+      "note": "背景の色むらが目立つ．",
+      "nsns": {
+        "id": 4426,
+        "name": "WeSb 6",
+        "sha256": "d0d36e5959f96ee5729644d1ad288c1268719da415cc2068527164fb81039f4b",
+        "high250": [
+          0,
+          0,
+          0
+        ],
+        "high254": [
+          0,
+          0,
+          0
+        ],
+        "white250": 0
+      },
+      "dss2": {
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=640&height=640&projection=TAN&fov=0.059222&ra=348.2667800&dec=59.2944100&coordsys=icrs&format=jpg",
+        "sha256": "bae5b451d323d4f6d8b1c87304c06a80471f26afb2e1064f75fda66fbc1480a7"
+      }
+    },
+    {
+      "id": 2514,
+      "name": "PHR J0723+0036",
+      "png": "216.0+07.4",
+      "decision": "flag",
+      "note": "星雲に明るい前景星が重なり解像感が低い．",
+      "nsns": {
+        "id": 2514,
+        "name": "PHR J0723+0036",
+        "sha256": "95db625b83506dc27f7ab78f8e40685eb45110b4bf1c6cb500a6172219feaad3",
+        "high250": [
+          4.69,
+          0.8,
+          0.36
+        ],
+        "high254": [
+          1.06,
+          0,
+          0
+        ],
+        "white250": 0.36
+      },
+      "dss2": {
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=640&height=640&projection=TAN&fov=0.057778&ra=110.9510800&dec=0.6087500&coordsys=icrs&format=jpg",
+        "sha256": "5d6cfbe20f9be81844f75cf3142786265f743e9ce3665433da4017cce0023a6e"
+      }
+    },
+    {
+      "id": 4369,
+      "name": "Kn 31",
+      "png": "109.4+07.7",
+      "decision": "unchanged",
+      "note": null,
+      "nsns": {
+        "id": 4369,
+        "name": "Kn 31",
+        "sha256": "4b0e1267737fbb384756cbfdb649445ad13e84844df6d4c9e0c53a77ec48f76d",
+        "high250": [
+          0.73,
+          0,
+          3.7
+        ],
+        "high254": [
+          0,
+          0,
+          0
+        ],
+        "white250": 0
+      },
+      "dss2": {
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=640&height=640&projection=TAN&fov=0.057778&ra=336.9132900&dec=66.7359700&coordsys=icrs&format=jpg",
+        "sha256": "3a429ebf9dc995d34c5895f3000484c2a5787924d73987c14d4b89e414cf6ef2"
+      }
+    },
+    {
+      "id": 4362,
+      "name": "Kn 25",
+      "png": "082.5-06.2",
+      "decision": "unchanged",
+      "note": null,
+      "nsns": {
+        "id": 4362,
+        "name": "Kn 25",
+        "sha256": "600fe4bf3b824b1a4ceb40768b1f6377ba66ae0a4cc8c2ce4974beeaeaf42383",
+        "high250": [
+          0,
+          0,
+          0
+        ],
+        "high254": [
+          0,
+          0,
+          0
+        ],
+        "white250": 0
+      },
+      "dss2": {
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=640&height=640&projection=TAN&fov=0.057056&ra=317.3340100&dec=38.6017000&coordsys=icrs&format=jpg",
+        "sha256": "ee17234fc0ce6f8e86ed99c529c8a2653948d1f22ff7bfc38ae7681d1dbf9fe2"
+      }
+    },
+    {
+      "id": 10956,
+      "name": "Ou 2",
+      "png": "120.4-01.3",
+      "decision": "flag",
+      "note": "画面上端に大きな輝星のにじみ．",
+      "nsns": {
+        "id": 10956,
+        "name": "Ou 2",
+        "sha256": "def0723252558f03b3a62af3d45455599167fcb1c59ae08b8daeef3b64ca6271",
+        "high250": [
+          4.24,
+          0,
+          0
+        ],
+        "high254": [
+          0,
+          0,
+          0
+        ],
+        "white250": 0
+      },
+      "dss2": {
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=640&height=640&projection=TAN&fov=0.054889&ra=7.7364200&dec=61.4095300&coordsys=icrs&format=jpg",
+        "sha256": "12a23155bbf6ee24d2ba0da8a468e9537a2ed5947eb44c83fdd4f7be9aede448"
+      }
+    },
+    {
+      "id": 733,
+      "name": "Abell 19",
+      "png": "200.7+08.4",
+      "decision": "flag",
+      "note": "強い青の背景と明るい桃色の中心．星雲の細部が不明瞭．",
+      "nsns": {
+        "id": 733,
+        "name": "Abell 19",
+        "sha256": "96233bb812da1d7914b528529f86e621b8cbc724cb31a82915df697e595c94ac",
+        "high250": [
+          25.35,
+          0,
+          8.06
+        ],
+        "high254": [
+          4.42,
+          0,
+          1.48
+        ],
+        "white250": 0
+      },
+      "dss2": {
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=640&height=640&projection=TAN&fov=0.054167&ra=104.9872200&dec=14.6092500&coordsys=icrs&format=jpg",
+        "sha256": "74684059928d9f550dbd3fa20250690dc12041f7f2fb02e4ca1e9b893369ea89"
+      }
+    },
+    {
+      "id": 416,
+      "name": "Abell 67",
+      "png": "043.5-13.4",
+      "decision": "restore_dss2",
+      "note": "DSS2の淡い円形星雲と星野を優先．NSNSは赤が上限付近に集中．",
+      "nsns": {
+        "id": 416,
+        "name": "Abell 67",
+        "sha256": "519e184264776ab67d63ef524fbd64335f57227b0cf0511abc39c22f7eeb85d6",
+        "high250": [
+          64.01,
+          0,
+          0
+        ],
+        "high254": [
+          38.11,
+          0,
+          0
+        ],
+        "white250": 0
+      },
+      "dss2": {
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=640&height=640&projection=TAN&fov=0.053444&ra=299.6130000&dec=3.0497700&coordsys=icrs&format=jpg",
+        "sha256": "30a5db62c9cf0040fa57910d046a7f45f650b203fec58ec9132a8c05af4cb8b3"
+      }
+    },
+    {
+      "id": 4356,
+      "name": "Kn 19",
+      "png": "066.9-07.8",
+      "decision": "unchanged",
+      "note": null,
+      "nsns": {
+        "id": 4356,
+        "name": "Kn 19",
+        "sha256": "f137f1da7570cb251213dd9ec81b7755b0947abf3405ea1b3b89e4709c007296",
+        "high250": [
+          0,
+          0,
+          0
+        ],
+        "high254": [
+          0,
+          0,
+          0
+        ],
+        "white250": 0
+      },
+      "dss2": {
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=640&height=640&projection=TAN&fov=0.053444&ra=307.3360000&dec=25.5444000&coordsys=icrs&format=jpg",
+        "sha256": "7cabd33f99b71c035d16cd9024244a871d41945c13cb8092f1c190a33bbdc598"
+      }
+    },
+    {
+      "id": 712,
+      "name": "Pu 1",
+      "png": "181.5+00.9",
+      "decision": "restore_dss2",
+      "note": "DSS2で淡い円盤と星が分離．NSNSは黄色の均一な塊で階調に乏しい．",
+      "nsns": {
+        "id": 712,
+        "name": "Pu 1",
+        "sha256": "cff4ac6a512550e0ab25c74271ccd881b505b2afb47a4044acb444179f9bdf4f",
+        "high250": [
+          25.78,
+          0,
+          0
+        ],
+        "high254": [
+          6.16,
+          0,
+          0
+        ],
+        "white250": 0
+      },
+      "dss2": {
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=640&height=640&projection=TAN&fov=0.052722&ra=88.2019200&dec=28.0997800&coordsys=icrs&format=jpg",
+        "sha256": "6f8b19afdfab390744dd22f29bab0ab7cb700fc2b24d7de9de04329247acaf01"
+      }
+    },
+    {
+      "id": 722,
+      "name": "KLSS 1-5",
+      "png": "192.9-04.5",
+      "decision": "unchanged",
+      "note": null,
+      "nsns": {
+        "id": 722,
+        "name": "KLSS 1-5",
+        "sha256": "f3d5adb5633bf422607ff85f0f748c8eec29677d477db8060f8bc5d28319bd5a",
+        "high250": [
+          0,
+          0,
+          0
+        ],
+        "high254": [
+          0,
+          0,
+          0
+        ],
+        "white250": 0
+      },
+      "dss2": {
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=640&height=640&projection=TAN&fov=0.052000&ra=89.2832500&dec=15.4252800&coordsys=icrs&format=jpg",
+        "sha256": "6911178a14acea2618ac570842202f3eae63f526890a0663a3643642eb0e1658"
+      }
+    },
+    {
+      "id": 33887,
+      "name": "Br 15",
+      "png": "184.8+06.7",
+      "decision": "unchanged",
+      "note": null,
+      "nsns": {
+        "id": 33887,
+        "name": "Br 15",
+        "sha256": "8800e97baaef4e0ad250091e23779767eb76b23a16a36cb198d592fef2c8e973",
+        "high250": [
+          0,
+          0,
+          0.21
+        ],
+        "high254": [
+          0,
+          0,
+          0
+        ],
+        "white250": 0
+      },
+      "dss2": {
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=640&height=640&projection=TAN&fov=0.052000&ra=95.7790800&dec=28.0122700&coordsys=icrs&format=jpg",
+        "sha256": "7241194cbd81647cacd7af85fd5b75161632c959e8cca246f7b3dc30bc20f0e2"
+      }
+    },
+    {
+      "id": 4339,
+      "name": "Ri 1",
+      "png": "204.8+02.7",
+      "decision": "unchanged",
+      "note": null,
+      "nsns": {
+        "id": 4339,
+        "name": "Ri 1",
+        "sha256": "45c525bdacaba816982c5b9aa2f7ba3de45883f160ce32361b7df51fccf6e97d",
+        "high250": [
+          0,
+          0,
+          0
+        ],
+        "high254": [
+          0,
+          0,
+          0
+        ],
+        "white250": 0
+      },
+      "dss2": {
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=640&height=640&projection=TAN&fov=0.050556&ra=101.6030000&dec=8.4838900&coordsys=icrs&format=jpg",
+        "sha256": "da29f99e6024a104d4369203f01776b81dfaa4665ac6820965ec3dcde697e44d"
+      }
+    },
+    {
+      "id": 8467,
+      "name": "IPHASX J060412.2+190031",
+      "png": "190.7-01.3",
+      "decision": "unchanged",
+      "note": null,
+      "nsns": {
+        "id": 8467,
+        "name": "IPHASX J060412.2+190031",
+        "sha256": "f2ac3f11c56abc850b926d4632ea60c9b64dea46173b4c132fc9e70466c779fb",
+        "high250": [
+          0,
+          0,
+          0
+        ],
+        "high254": [
+          0,
+          0,
+          0
+        ],
+        "white250": 0
+      },
+      "dss2": {
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=640&height=640&projection=TAN&fov=0.050556&ra=91.0510400&dec=19.0087400&coordsys=icrs&format=jpg",
+        "sha256": "0e88e9bc67c3f3a8167e234b006aa26e3e4f00eda8bfaa4c82badf950ce170ae"
+      }
+    },
+    {
+      "id": 4427,
+      "name": "Fe 1",
+      "png": "045.7-03.8",
+      "decision": "unchanged",
+      "note": null,
+      "nsns": {
+        "id": 4427,
+        "name": "Fe 1",
+        "sha256": "b016988a6b6a0031d8853ac967e5e76c7d71dae92df1b317f8bfc4df63fb7394",
+        "high250": [
+          0,
+          0,
+          0
+        ],
+        "high254": [
+          0,
+          0,
+          0
+        ],
+        "white250": 0
+      },
+      "dss2": {
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=640&height=640&projection=TAN&fov=0.049256&ra=292.1972500&dec=9.5772500&coordsys=icrs&format=jpg",
+        "sha256": "a72e1ddd7978bb5cb19b626cb3d0540675df069bcc9e83af380e24afe5770fab"
+      }
+    },
+    {
+      "id": 10877,
+      "name": "Kn 8",
+      "png": "058.2+04.5",
+      "decision": "unchanged",
+      "note": null,
+      "nsns": {
+        "id": 10877,
+        "name": "Kn 8",
+        "sha256": "2b8e111627f1f29bd4ab7ce6b1e07cd0f84e5aa9798878470e85f5099d6921c4",
+        "high250": [
+          0.03,
+          0.03,
+          0.16
+        ],
+        "high254": [
+          0,
+          0,
+          0
+        ],
+        "white250": 0.01
+      },
+      "dss2": {
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=640&height=640&projection=TAN&fov=0.049111&ra=290.6618200&dec=24.5502700&coordsys=icrs&format=jpg",
+        "sha256": "28e2ed696abfbd5526d74d851b064b92cc3ada3a428ebb441a694bbd3dc15433"
+      }
+    },
+    {
+      "id": 474,
+      "name": "Abell 54",
+      "png": "055.3+06.6",
+      "decision": "unchanged",
+      "note": null,
+      "nsns": {
+        "id": 474,
+        "name": "Abell 54",
+        "sha256": "9993155a7b16e0f27a29d51fac09e508b02da94619da084eeee0b0597107c4a3",
+        "high250": [
+          0,
+          0,
+          0
+        ],
+        "high254": [
+          0,
+          0,
+          0
+        ],
+        "white250": 0
+      },
+      "dss2": {
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=640&height=640&projection=TAN&fov=0.048389&ra=287.1649200&dec=22.9828800&coordsys=icrs&format=jpg",
+        "sha256": "74cccc287bc9b73f27f276644275face4ad85d91e46f2f4b151a83bc99a5743c"
+      }
+    },
+    {
+      "id": 664,
+      "name": "Abell 3",
+      "png": "131.5+02.6",
+      "decision": "restore_dss2",
+      "note": "DSS2では外縁と星が分離し，自然な色調．NSNSは赤の高輝度域が広く不鮮明．",
+      "nsns": {
+        "id": 664,
+        "name": "Abell 3",
+        "sha256": "9ec358984d0f16b0616d8dae54d97198aed3aa2864092fdd67b3d743d7da5f62",
+        "high250": [
+          50.85,
+          0,
+          0
+        ],
+        "high254": [
+          20.59,
+          0,
+          0
+        ],
+        "white250": 0
+      },
+      "dss2": {
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=640&height=640&projection=TAN&fov=0.045500&ra=33.0274800&dec=64.1502600&coordsys=icrs&format=jpg",
+        "sha256": "0e4fd119cf60508f97f94ed1d538ecc021af6ed80bc69419e985480d5b208903"
+      }
+    },
+    {
+      "id": 15668,
+      "name": "IPHASX J233841.2+614146",
+      "png": "114.4+00.0",
+      "decision": "flag",
+      "note": "青い背景の影響が大きく輪郭不鮮明．",
+      "nsns": {
+        "id": 15668,
+        "name": "IPHASX J233841.2+614146",
+        "sha256": "bf58cd275070923f1fc0b8a7738abc89a20873bf4e74243f62896a742af16d62",
+        "high250": [
+          0,
+          0,
+          0
+        ],
+        "high254": [
+          0,
+          0,
+          0
+        ],
+        "white250": 0
+      },
+      "dss2": {
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=640&height=640&projection=TAN&fov=0.044344&ra=354.6717100&dec=61.6961300&coordsys=icrs&format=jpg",
+        "sha256": "4748deb4ccb667638068aaadc53ee34ebbfa652dac33f1a610730b418c379d57"
+      }
+    },
+    {
+      "id": 270,
+      "name": "Abell 42",
+      "png": "016.0+13.5",
+      "decision": "flag",
+      "note": "NSNSは橙一色に近く，DSS2では星雲が非常に淡い．",
+      "nsns": {
+        "id": 270,
+        "name": "Abell 42",
+        "sha256": "41245dd1116ef8022d25ef571d9ad7000b80a97b4aef41c21dece1238ee21536",
+        "high250": [
+          0,
+          0,
+          0
+        ],
+        "high254": [
+          0,
+          0,
+          0
+        ],
+        "white250": 0
+      },
+      "dss2": {
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=640&height=640&projection=TAN&fov=0.043333&ra=262.8711200&dec=-8.3194900&coordsys=icrs&format=jpg",
+        "sha256": "ee15876c342457419019c0b606c108143e5674828444e39fe0a7752fc0af3af6"
+      }
+    },
+    {
+      "id": 4332,
+      "name": "Kn 34",
+      "png": "149.1+08.7",
+      "decision": "unchanged",
+      "note": null,
+      "nsns": {
+        "id": 4332,
+        "name": "Kn 34",
+        "sha256": "c074abbada2f0f3e3d7f6895833acd238c0613a91d6a82d6a102470e27201131",
+        "high250": [
+          0,
+          0,
+          0
+        ],
+        "high254": [
+          0,
+          0,
+          0
+        ],
+        "white250": 0
+      },
+      "dss2": {
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=640&height=640&projection=TAN&fov=0.043333&ra=71.3277100&dec=59.1568300&coordsys=icrs&format=jpg",
+        "sha256": "c40251643a23595d3121624ac20e5c5d29b02ebacb8fa2b7c8b318db8b4bf568"
+      }
+    },
+    {
+      "id": 32874,
+      "name": "StDr 96",
+      "png": "103.9-03.7",
+      "decision": "flag",
+      "note": "星の残差と色むらが目立つ．",
+      "nsns": {
+        "id": 32874,
+        "name": "StDr 96",
+        "sha256": "ff5d624b6baadd327736692eccfdc031ad9b3bb2084e662623862c50711bee18",
+        "high250": [
+          0.03,
+          0,
+          0
+        ],
+        "high254": [
+          0,
+          0,
+          0
+        ],
+        "white250": 0
+      },
+      "dss2": {
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=640&height=640&projection=TAN&fov=0.043333&ra=339.2510400&dec=54.0474100&coordsys=icrs&format=jpg",
+        "sha256": "5ae4a3d6cd7c79598bc3a35b0e17c85e896e93831f88c54ab7c9fb3a7cdc8a63"
+      }
+    },
+    {
+      "id": 602,
+      "name": "HaWe 15",
+      "png": "099.7-08.8",
+      "decision": "unchanged",
+      "note": null,
+      "nsns": {
+        "id": 602,
+        "name": "HaWe 15",
+        "sha256": "3056a5834b404fcb705a619fcfdf3aadd67fffec02e2a26a6d4bbf0d0c513bb1",
+        "high250": [
+          0.44,
+          0.03,
+          0.02
+        ],
+        "high254": [
+          0.1,
+          0,
+          0
+        ],
+        "white250": 0.02
+      },
+      "dss2": {
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=640&height=640&projection=TAN&fov=0.213056&ra=337.6392900&dec=47.5231400&coordsys=icrs&format=jpg",
+        "sha256": "f3509d157d3c19ef28b575d692f7a156e20b9fcefd700836f3513138ef49e112"
+      }
+    },
+    {
+      "id": 14465,
+      "name": "AMU 1",
+      "png": "075.9+11.6",
+      "decision": "unchanged",
+      "note": null,
+      "nsns": {
+        "id": 14465,
+        "name": "AMU 1",
+        "sha256": "8808fabe8e97d4c206f0f247e943bc41e69dfc545f39b95da4a529505f7d728a",
+        "high250": [
+          0.1,
+          0.03,
+          0.15
+        ],
+        "high254": [
+          0,
+          0,
+          0.05
+        ],
+        "white250": 0.02
+      },
+      "dss2": {
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=640&height=640&projection=TAN&fov=0.212333&ra=292.7870800&dec=43.4161100&coordsys=icrs&format=jpg",
+        "sha256": "44ba52d86df17fc908fe396cd1cc3ab96e3eb831e25b89256646040238384ac6"
+      }
+    },
+    {
+      "id": 8790,
+      "name": "Kn 131",
+      "png": "162.9-01.6",
+      "decision": "unchanged",
+      "note": null,
+      "nsns": {
+        "id": 8790,
+        "name": "Kn 131",
+        "sha256": "7647cdf1ecfa0b461c98aa8e179aa44377e6bd8979c9f81705bae9489f0d1c8f",
+        "high250": [
+          1.49,
+          0.01,
+          0.31
+        ],
+        "high254": [
+          0,
+          0,
+          0
+        ],
+        "white250": 0.01
+      },
+      "dss2": {
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=640&height=640&projection=TAN&fov=0.192111&ra=72.5737500&dec=41.9147800&coordsys=icrs&format=jpg",
+        "sha256": "27d0484f768ce1b4eb0e7444f99516dcfcf23b809de5694305eb5535a074d8af"
+      }
+    },
+    {
+      "id": 31977,
+      "name": "Hu 5",
+      "png": "213.3+11.4",
+      "decision": "flag",
+      "note": "星雲が暗く背景に埋没．",
+      "nsns": {
+        "id": 31977,
+        "name": "Hu 5",
+        "sha256": "7b47650cfa6c28a21b1199d0b8f032463f664aa98614d760f4694ba5d653f097",
+        "high250": [
+          0,
+          0,
+          0.04
+        ],
+        "high254": [
+          0,
+          0,
+          0
+        ],
+        "white250": 0
+      },
+      "dss2": {
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=640&height=640&projection=TAN&fov=0.190667&ra=113.2685800&dec=4.8674200&coordsys=icrs&format=jpg",
+        "sha256": "32ecaef98d6f5814ddb3dd53e3d5f882cad3cbc34290c0ed484b052e75d166dc"
+      }
+    },
+    {
+      "id": 33483,
+      "name": "StDr 141",
+      "png": "115.9-13.5",
+      "decision": "unchanged",
+      "note": null,
+      "nsns": {
+        "id": 33483,
+        "name": "StDr 141",
+        "sha256": "f37ec383e35a045ce96504e05c1c286b5062fe54d4ec6b97904c96f894ee9785",
+        "high250": [
+          0,
+          0,
+          0
+        ],
+        "high254": [
+          0,
+          0,
+          0
+        ],
+        "white250": 0
+      },
+      "dss2": {
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=640&height=640&projection=TAN&fov=0.182000&ra=2.5902900&dec=48.7866400&coordsys=icrs&format=jpg",
+        "sha256": "cee638a050432fb5fc7c1ce61c580c61d938aa5a7386dea0f45133baa1187d48"
+      }
+    },
+    {
+      "id": 677,
+      "name": "LTNF 1",
+      "png": "144.8+65.8",
+      "decision": "unchanged",
+      "note": null,
+      "nsns": {
+        "id": 677,
+        "name": "LTNF 1",
+        "sha256": "3f2ee82f98660ad3e478a2aa4eafcb3c447ebb64d630ef61150c4b9287bb4909",
+        "high250": [
+          0,
+          0,
+          0
+        ],
+        "high254": [
+          0,
+          0,
+          0
+        ],
+        "white250": 0
+      },
+      "dss2": {
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=640&height=640&projection=TAN&fov=0.166111&ra=179.4368100&dec=48.9384400&coordsys=icrs&format=jpg",
+        "sha256": "047e3647944c2bbfd957368d4d4438e515ce8d5595f10f03284d94dc955598ae"
+      }
+    },
+    {
+      "id": 8525,
+      "name": "IPHASX J191003.4+032224",
+      "png": "038.0-02.5",
+      "decision": "unchanged",
+      "note": null,
+      "nsns": {
+        "id": 8525,
+        "name": "IPHASX J191003.4+032224",
+        "sha256": "d9d7e453264792415c46d00fa0c7b71f0779cce9c7c5f8104291aaef7314d3df",
+        "high250": [
+          0.1,
+          0,
+          2.01
+        ],
+        "high254": [
+          0,
+          0,
+          0.84
+        ],
+        "white250": 0
+      },
+      "dss2": {
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=640&height=640&projection=TAN&fov=0.162500&ra=287.5141400&dec=3.3733500&coordsys=icrs&format=jpg",
+        "sha256": "ed88fc8f99144ee9069f1c07fa059bc37f41725ce18f41407b5849b6d9abcbed"
+      }
+    },
+    {
+      "id": 655,
+      "name": "We 2-5",
+      "png": "129.2-02.0",
+      "decision": "unchanged",
+      "note": null,
+      "nsns": {
+        "id": 655,
+        "name": "We 2-5",
+        "sha256": "eb1367528cf395577b6ded0c015051c657c30c1bba648d9530ab1de51d9f4753",
+        "high250": [
+          0.03,
+          0.02,
+          0.04
+        ],
+        "high254": [
+          0,
+          0,
+          0
+        ],
+        "white250": 0.02
+      },
+      "dss2": {
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=640&height=640&projection=TAN&fov=0.151667&ra=25.6578300&dec=60.1631100&coordsys=icrs&format=jpg",
+        "sha256": "152008779493fe253930d82029d3c1c809c7d9b961ad0980ab9a6428ff810cab"
+      }
+    },
+    {
+      "id": 2404,
+      "name": "MPA J1858-1430",
+      "png": "020.7-08.0",
+      "decision": "unchanged",
+      "note": null,
+      "nsns": {
+        "id": 2404,
+        "name": "MPA J1858-1430",
+        "sha256": "fc1987dd09f251b109174f088cb2d0b765fb546ebe0e3a9ac1e96f9e7c6435bc",
+        "high250": [
+          0,
+          0,
+          0
+        ],
+        "high254": [
+          0,
+          0,
+          0
+        ],
+        "white250": 0
+      },
+      "dss2": {
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=640&height=640&projection=TAN&fov=0.151667&ra=284.5803300&dec=-14.5071900&coordsys=icrs&format=jpg",
+        "sha256": "303d6367dec98df2f60db15609aa2fd3e265423e8ff7d4ae7f8e2f0aeabf7f6f"
+      }
+    },
+    {
+      "id": 390,
+      "name": "Abell 56",
+      "png": "037.9-03.4",
+      "decision": "unchanged",
+      "note": null,
+      "nsns": {
+        "id": 390,
+        "name": "Abell 56",
+        "sha256": "b9a100d1323ab6cb18120cf1d8fa22afde3d2ad7f7eba0644ed585acd25b15ff",
+        "high250": [
+          0.88,
+          1.23,
+          1.74
+        ],
+        "high254": [
+          0.4,
+          0.75,
+          0.49
+        ],
+        "white250": 0.63
+      },
+      "dss2": {
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=640&height=640&projection=TAN&fov=0.148778&ra=288.2755400&dec=2.8799700&coordsys=icrs&format=jpg",
+        "sha256": "cb698fc2e5bef3d1281123f3542c83de94e494929513e6094277acd919830767"
+      }
+    },
+    {
+      "id": 571,
+      "name": "We 1-10",
+      "png": "086.1+05.4",
+      "decision": "unchanged",
+      "note": null,
+      "nsns": {
+        "id": 571,
+        "name": "We 1-10",
+        "sha256": "38b849bc71088a09165031678f8299448e3dea8ebe0cf1ba1bd0a75210053cb7",
+        "high250": [
+          0.45,
+          0.02,
+          0.01
+        ],
+        "high254": [
+          0,
+          0,
+          0
+        ],
+        "white250": 0.01
+      },
+      "dss2": {
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=640&height=640&projection=TAN&fov=0.140833&ra=307.9681700&dec=48.8804700&coordsys=icrs&format=jpg",
+        "sha256": "f40cf8bca49872b51dd805f755b9a9a04d4664a815c875f7052b33c75d6123cc"
+      }
+    },
+    {
+      "id": 2420,
+      "name": "BMP J1857-1054",
+      "png": "023.8-06.2",
+      "decision": "unchanged",
+      "note": null,
+      "nsns": {
+        "id": 2420,
+        "name": "BMP J1857-1054",
+        "sha256": "554f8da3a914ff221d8dfff2011c719d4b5a77a0746963b799e3170553a4d57b",
+        "high250": [
+          0,
+          0,
+          0
+        ],
+        "high254": [
+          0,
+          0,
+          0
+        ],
+        "white250": 0
+      },
+      "dss2": {
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=640&height=640&projection=TAN&fov=0.140833&ra=284.2908300&dec=-10.9141700&coordsys=icrs&format=jpg",
+        "sha256": "5c2220866760f6cf3605237f074ae66e0ff4f07a3fc3a9d658c245cb6c027dd1"
+      }
+    },
+    {
+      "id": 2534,
+      "name": "PHR J0719-1222",
+      "png": "227.1+00.5",
+      "decision": "unchanged",
+      "note": null,
+      "nsns": {
+        "id": 2534,
+        "name": "PHR J0719-1222",
+        "sha256": "1fd6047a0ffa969d6065116a3da5fe1f89b808d6cc48184030f6e00da430dafd",
+        "high250": [
+          0,
+          0,
+          0.03
+        ],
+        "high254": [
+          0,
+          0,
+          0
+        ],
+        "white250": 0
+      },
+      "dss2": {
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=640&height=640&projection=TAN&fov=0.139389&ra=109.9445600&dec=-12.3797400&coordsys=icrs&format=jpg",
+        "sha256": "556c0b0d5bcc2b9fa377d1f9d294b251afa9a4c3d53ed8dd9ab9cd64ccb39924"
+      }
+    },
+    {
+      "id": 4418,
+      "name": "WHTZ 1",
+      "png": "040.8-09.7",
+      "decision": "flag",
+      "note": "明るい星が星雲に重なる．",
+      "nsns": {
+        "id": 4418,
+        "name": "WHTZ 1",
+        "sha256": "aac5470ba1e92ddc9ffde49f62d15c864ffaaa0fdeba2e98ed6850b530034e85",
+        "high250": [
+          7.52,
+          3.57,
+          3.46
+        ],
+        "high254": [
+          3.62,
+          2.18,
+          2.19
+        ],
+        "white250": 2.48
+      },
+      "dss2": {
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=640&height=640&projection=TAN&fov=0.139389&ra=295.1826700&dec=2.5088300&coordsys=icrs&format=jpg",
+        "sha256": "5fd95871e1b8bd392cdf61dc34ce9833df57a89e5ec4f3c0b57ef7cc1429be1f"
+      }
+    },
+    {
+      "id": 560,
+      "name": "Kn 24",
+      "png": "082.1-07.8",
+      "decision": "flag",
+      "note": "前景星と背景の色むら．",
+      "nsns": {
+        "id": 560,
+        "name": "Kn 24",
+        "sha256": "b5801f1bc39a6fb12897791426c20e14f53345641df95c92d0481dae02987d55",
+        "high250": [
+          3.57,
+          2.45,
+          2.86
+        ],
+        "high254": [
+          0,
+          0,
+          0
+        ],
+        "white250": 2.17
+      },
+      "dss2": {
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=640&height=640&projection=TAN&fov=0.137222&ra=318.4070100&dec=37.2604000&coordsys=icrs&format=jpg",
+        "sha256": "b0155551b5ece71f8d47e65582361dfed1d9345f9a6fc8367a96a43b0a086de9"
+      }
+    },
+    {
+      "id": 668,
+      "name": "Abell 6",
+      "png": "136.0+04.9",
+      "decision": "unchanged",
+      "note": null,
+      "nsns": {
+        "id": 668,
+        "name": "Abell 6",
+        "sha256": "00eeea556add50522356a429325a3bb2a22251cf41bd10caa65d6a0091719ce4",
+        "high250": [
+          0.64,
+          0,
+          0
+        ],
+        "high254": [
+          0,
+          0,
+          0
+        ],
+        "white250": 0
+      },
+      "dss2": {
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=640&height=640&projection=TAN&fov=0.135778&ra=44.6744700&dec=64.5017500&coordsys=icrs&format=jpg",
+        "sha256": "9f4a4e807df0f847ca01bdb91abfb105ab31974f2e12b3f7af9c41f1d8be9935"
+      }
+    },
+    {
+      "id": 31917,
+      "name": "Pa 165",
+      "png": "072.0-24.6",
+      "decision": "unchanged",
+      "note": null,
+      "nsns": {
+        "id": 31917,
+        "name": "Pa 165",
+        "sha256": "c113f55dc4b6e0f3245f3a68ddfaf2f6bff21f1438213f6d0f4d1fd8dfcdadd3",
+        "high250": [
+          0.13,
+          0,
+          0
+        ],
+        "high254": [
+          0,
+          0,
+          0
+        ],
+        "white250": 0
+      },
+      "dss2": {
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=640&height=640&projection=TAN&fov=0.135778&ra=324.7200000&dec=18.6708000&coordsys=icrs&format=jpg",
+        "sha256": "1d1aeb53659e5f10da946d8c49e5f8ae4400d5417c2997db8a5e1bd10bdcc152"
+      }
+    },
+    {
+      "id": 2528,
+      "name": "PHR J0652-1240",
+      "png": "224.3-05.5",
+      "decision": "unchanged",
+      "note": null,
+      "nsns": {
+        "id": 2528,
+        "name": "PHR J0652-1240",
+        "sha256": "06d3d7ec371e78061c20a95139a2908eb48761a0fa2ba1e39437edcdba40646e",
+        "high250": [
+          0,
+          0,
+          0
+        ],
+        "high254": [
+          0,
+          0,
+          0
+        ],
+        "white250": 0
+      },
+      "dss2": {
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=640&height=640&projection=TAN&fov=0.135056&ra=103.0822500&dec=-12.6781400&coordsys=icrs&format=jpg",
+        "sha256": "be37e9d9027d51626ad889d66f97b722a1aedc328d2f00f82e326ccb0376eec6"
+      }
+    },
+    {
+      "id": 651,
+      "name": "WeSb 1",
+      "png": "124.2-07.7",
+      "decision": "unchanged",
+      "note": null,
+      "nsns": {
+        "id": 651,
+        "name": "WeSb 1",
+        "sha256": "327a1936fc3491ca5b83c9a54cf126429640e0aa11c9019c639ebca44a7a9cb8",
+        "high250": [
+          0,
+          0,
+          0
+        ],
+        "high254": [
+          0,
+          0,
+          0
+        ],
+        "white250": 0
+      },
+      "dss2": {
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=640&height=640&projection=TAN&fov=0.133611&ra=15.2254200&dec=55.0666700&coordsys=icrs&format=jpg",
+        "sha256": "e6b653e5a7f88a851b2dff1c7e0665a8dacd3b2e6a6fc290bb787c9e9de3a46a"
+      }
+    },
+    {
+      "id": 10919,
+      "name": "Pa 4",
+      "png": "089.3+12.8",
+      "decision": "unchanged",
+      "note": null,
+      "nsns": {
+        "id": 10919,
+        "name": "Pa 4",
+        "sha256": "120847c2ebcf0946563d8e9c4b09a06f65685171e79a48b94768a99e38c33c36",
+        "high250": [
+          0,
+          0,
+          1.28
+        ],
+        "high254": [
+          0,
+          0,
+          0
+        ],
+        "white250": 0
+      },
+      "dss2": {
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=640&height=640&projection=TAN&fov=0.132889&ra=300.6139600&dec=55.5613900&coordsys=icrs&format=jpg",
+        "sha256": "7146ce6e826bd262f45d672f7c516b23b2e09313a0c76ba56225d87d439ef371"
+      }
+    },
+    {
+      "id": 485,
+      "name": "WeSb 5",
+      "png": "058.6-05.5",
+      "decision": "unchanged",
+      "note": null,
+      "nsns": {
+        "id": 485,
+        "name": "WeSb 5",
+        "sha256": "d7b1e58cc9802aece06fdb1542b737b5a619f588c1f0d2f1a4ae7d0c62566649",
+        "high250": [
+          0.93,
+          0.08,
+          0.14
+        ],
+        "high254": [
+          0.53,
+          0,
+          0
+        ],
+        "white250": 0.08
+      },
+      "dss2": {
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=640&height=640&projection=TAN&fov=0.127111&ra=300.4250400&dec=19.9111400&coordsys=icrs&format=jpg",
+        "sha256": "709b513d761de68917becc3a9cf0655208314e9a9879d2ddec84ed40842a15e1"
+      }
+    },
+    {
+      "id": 766,
+      "name": "Abell 25",
+      "png": "224.3+15.3",
+      "decision": "flag",
+      "note": "橙色の面が広く細部が乏しい．",
+      "nsns": {
+        "id": 766,
+        "name": "Abell 25",
+        "sha256": "2f42318c221801ba5f398e0ce6696be78aae9cb0c3be67730fed6e9e1f873178",
+        "high250": [
+          0.04,
+          0,
+          0
+        ],
+        "high254": [
+          0,
+          0,
+          0
+        ],
+        "white250": 0
+      },
+      "dss2": {
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=640&height=640&projection=TAN&fov=0.127111&ra=121.6937300&dec=-2.8764400&coordsys=icrs&format=jpg",
+        "sha256": "43294b336f3fdfa22e9b46b342a790955680053586f3b24992a67ab0a9b92c1c"
+      }
+    },
+    {
+      "id": 421,
+      "name": "We 3-1",
+      "png": "044.3+10.4",
+      "decision": "restore_dss2",
+      "note": "DSS2で淡い殻と星像を分離でき，NSNSでは赤い円盤の階調に乏しい．",
+      "nsns": {
+        "id": 421,
+        "name": "We 3-1",
+        "sha256": "22dbb66ac9ae8ef7c8bb0d4f0c58a3efbb462930fb7a116086433142e1d34219",
+        "high250": [
+          46.95,
+          0.65,
+          0.68
+        ],
+        "high254": [
+          14.6,
+          0.13,
+          0.27
+        ],
+        "white250": 0.55
+      },
+      "dss2": {
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=640&height=640&projection=TAN&fov=0.126389&ra=278.5110400&dec=14.8220600&coordsys=icrs&format=jpg",
+        "sha256": "6a3109722a6442dd8e65ba79488616043f46727fc236424f4d5466c78b14a5eb"
+      }
+    },
+    {
+      "id": 23428,
+      "name": "Pa 153",
+      "png": "155.9+07.7",
+      "decision": "flag",
+      "note": "低コントラストで輪郭不明瞭．",
+      "nsns": {
+        "id": 23428,
+        "name": "Pa 153",
+        "sha256": "2528e83f81adda3b39ea07ab6a7783fb264b532b528c26fb2f51f2255b562bc0",
+        "high250": [
+          0,
+          0,
+          0
+        ],
+        "high254": [
+          0,
+          0,
+          0
+        ],
+        "white250": 0
+      },
+      "dss2": {
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=640&height=640&projection=TAN&fov=0.120611&ra=77.2817500&dec=53.1745000&coordsys=icrs&format=jpg",
+        "sha256": "5c664c7a90baf7dc5d519125c16e66902b88e82ed716bf99fa3b48a01bd823af"
+      }
+    },
+    {
+      "id": 434,
+      "name": "Abell 62",
+      "png": "047.1-04.2",
+      "decision": "restore_dss2",
+      "note": "DSS2では星が多いが殻と内部が分離．NSNSでは赤の上限付近への偏りと白い星のにじみが顕著．",
+      "nsns": {
+        "id": 434,
+        "name": "Abell 62",
+        "sha256": "ec0f20aae8acd401f7a8ff609920cfd1bb2955bd168b5a1b36ed72a02e25261a",
+        "high250": [
+          50.99,
+          3.01,
+          3.31
+        ],
+        "high254": [
+          13.11,
+          1.4,
+          1.58
+        ],
+        "white250": 2.26
+      },
+      "dss2": {
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=640&height=640&projection=TAN&fov=0.119889&ra=293.3245400&dec=10.6165800&coordsys=icrs&format=jpg",
+        "sha256": "ec41fc555e55288a6b045c26974a3de4b177b56bc305539c5d9d4cd4aef78bb0"
+      }
+    },
+    {
+      "id": 33777,
+      "name": "PaElPos 1",
+      "png": "149.6-17.5",
+      "decision": "unchanged",
+      "note": null,
+      "nsns": {
+        "id": 33777,
+        "name": "PaElPos 1",
+        "sha256": "db6d9cfebde2cf514b05126f3fd7720813091557c73accb065bf340e1fbc6d0d",
+        "high250": [
+          0,
+          0,
+          0
+        ],
+        "high254": [
+          0,
+          0,
+          0
+        ],
+        "white250": 0
+      },
+      "dss2": {
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=640&height=640&projection=TAN&fov=0.119167&ra=46.0347100&dec=38.3858000&coordsys=icrs&format=jpg",
+        "sha256": "da60cba0ec01f89b3f79f9876749a1ffba1a4143809cb8155404fe0b9dbef799"
+      }
+    },
+    {
+      "id": 33461,
+      "name": "StDr 139",
+      "png": "082.3+07.2",
+      "decision": "flag",
+      "note": "青緑の背景色と星のにじみ．",
+      "nsns": {
+        "id": 33461,
+        "name": "StDr 139",
+        "sha256": "940a56cbaaa3aef20b5aece58b18362b5bc7035941d3bed5d892e9b2e43bf472",
+        "high250": [
+          0.48,
+          0.32,
+          0.71
+        ],
+        "high254": [
+          0,
+          0,
+          0
+        ],
+        "white250": 0.24
+      },
+      "dss2": {
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=640&height=640&projection=TAN&fov=0.117000&ra=302.5413300&dec=46.7219400&coordsys=icrs&format=jpg",
+        "sha256": "41c57085633c76584b06db8a67656b6b83e2b259e12a3950ef8070028e6c7856"
+      }
+    },
+    {
+      "id": 8210,
+      "name": "IPHASX J193849.6+313744",
+      "png": "066.1+04.7",
+      "decision": "flag",
+      "note": "星の残差と背景の色むらが支配的．",
+      "nsns": {
+        "id": 8210,
+        "name": "IPHASX J193849.6+313744",
+        "sha256": "c081cd3fa3fc65a4922dfb4182eecf306a8891590adc0a2c83fab0b9b68f1a0d",
+        "high250": [
+          1.04,
+          0.08,
+          2.73
+        ],
+        "high254": [
+          0,
+          0,
+          0
+        ],
+        "white250": 0.05
+      },
+      "dss2": {
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=640&height=640&projection=TAN&fov=0.115556&ra=294.7068900&dec=31.6291200&coordsys=icrs&format=jpg",
+        "sha256": "d7bcec38662014d86d1f88abf1d53868accab963d694053fd6f42ea952a054fa"
+      }
+    },
+    {
+      "id": 31913,
+      "name": "Kn 132",
+      "png": "166.6-14.7",
+      "decision": "unchanged",
+      "note": null,
+      "nsns": {
+        "id": 31913,
+        "name": "Kn 132",
+        "sha256": "b60566e9bcfd1ca1e1a7b204883291c76f739ecd806464b9b00418cc86d6b7e6",
+        "high250": [
+          0,
+          0,
+          0
+        ],
+        "high254": [
+          0,
+          0,
+          0
+        ],
+        "white250": 0
+      },
+      "dss2": {
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=640&height=640&projection=TAN&fov=0.114111&ra=63.5883000&dec=30.3919000&coordsys=icrs&format=jpg",
+        "sha256": "2caa02db01f1d89ff0f1086a0c1634c8810772ab571bcee5c1de8bf670a56a8d"
+      }
+    },
+    {
+      "id": 2544,
+      "name": "BMP J0739-1418",
+      "png": "231.1+03.9",
+      "decision": "unchanged",
+      "note": null,
+      "nsns": {
+        "id": 2544,
+        "name": "BMP J0739-1418",
+        "sha256": "50659a814ddb12d74ee22c2e245e38abeccfd34b92dd057ca3476366c0bc6d66",
+        "high250": [
+          0,
+          0,
+          0.18
+        ],
+        "high254": [
+          0,
+          0,
+          0
+        ],
+        "white250": 0
+      },
+      "dss2": {
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=640&height=640&projection=TAN&fov=0.110500&ra=114.9606100&dec=-14.3071500&coordsys=icrs&format=jpg",
+        "sha256": "bd4f6a415848bf6f061bfde5d2812c69ca9b664727294da3834013e17c7b146b"
+      }
+    },
+    {
+      "id": 31914,
+      "name": "Hu 4",
+      "png": "157.3+10.3",
+      "decision": "unchanged",
+      "note": null,
+      "nsns": {
+        "id": 31914,
+        "name": "Hu 4",
+        "sha256": "441b19c840d7633700af3799049e20ea92092d2ba0f190e8e9722fcc19ce818e",
+        "high250": [
+          0,
+          0,
+          0
+        ],
+        "high254": [
+          0,
+          0,
+          0
+        ],
+        "white250": 0
+      },
+      "dss2": {
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=640&height=640&projection=TAN&fov=0.108333&ra=82.0875000&dec=53.5222000&coordsys=icrs&format=jpg",
+        "sha256": "85829372b10dc391cf47e95a1aa43fcff4af53b13e012cacc8e62c44b8b72b0b"
+      }
+    },
+    {
+      "id": 2400,
+      "name": "MPA J1854-1420",
+      "png": "020.4-07.0",
+      "decision": "flag",
+      "note": "中心像が背景の色むらに埋没．",
+      "nsns": {
+        "id": 2400,
+        "name": "MPA J1854-1420",
+        "sha256": "3c814be1b334000821a5cb13c57eb03acc6fbc5f73181bc01e4ead40a82870ef",
+        "high250": [
+          0,
+          0,
+          0.02
+        ],
+        "high254": [
+          0,
+          0,
+          0
+        ],
+        "white250": 0
+      },
+      "dss2": {
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=640&height=640&projection=TAN&fov=0.107611&ra=283.5621300&dec=-14.3325600&coordsys=icrs&format=jpg",
+        "sha256": "1d34d0ffdd02bcf5e487f56e0c447a83933c6d1bf2d70ac48909a142c7b01fa6"
+      }
+    },
+    {
+      "id": 4349,
+      "name": "Te 1",
+      "png": "063.9-01.2",
+      "decision": "unchanged",
+      "note": null,
+      "nsns": {
+        "id": 4349,
+        "name": "Te 1",
+        "sha256": "5e1cffad10c1758763b4183d0ac54434097e80bfae5cca1da4c05a1cc2c85227",
+        "high250": [
+          0,
+          0,
+          0
+        ],
+        "high254": [
+          0,
+          0,
+          0
+        ],
+        "white250": 0
+      },
+      "dss2": {
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=640&height=640&projection=TAN&fov=0.105444&ra=299.3428800&dec=26.6522800&coordsys=icrs&format=jpg",
+        "sha256": "82140b40060deea59b428a7c11fd92c5ca19d84f9f3ea8367e199f0113cb2eb5"
+      }
+    },
+    {
+      "id": 8209,
+      "name": "IPHASX J193809.1+205412",
+      "png": "056.7-00.3",
+      "decision": "unchanged",
+      "note": null,
+      "nsns": {
+        "id": 8209,
+        "name": "IPHASX J193809.1+205412",
+        "sha256": "32e51cc2936b2434c9a4eece83ce4a2707d714ee0fb555259da2d3ac87ba5c6f",
+        "high250": [
+          0,
+          0,
+          0
+        ],
+        "high254": [
+          0,
+          0,
+          0
+        ],
+        "white250": 0
+      },
+      "dss2": {
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=640&height=640&projection=TAN&fov=0.105444&ra=294.5381700&dec=20.9033500&coordsys=icrs&format=jpg",
+        "sha256": "8e4280c6a3635dfe533e5fbc89d911bf2c99d502f2f6e03c09ca269c6194f328"
+      }
+    },
+    {
+      "id": 743,
+      "name": "TaWe 1",
+      "png": "208.9-07.8",
+      "decision": "flag",
+      "note": "明るい星のにじみが大きい．",
+      "nsns": {
+        "id": 743,
+        "name": "TaWe 1",
+        "sha256": "41b5eeb8b3192aa4479b203f979b106243877e7c11efc58aab12d4f6aa624761",
+        "high250": [
+          14.74,
+          4.42,
+          2.76
+        ],
+        "high254": [
+          0,
+          0,
+          0
+        ],
+        "white250": 2.76
+      },
+      "dss2": {
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=640&height=640&projection=TAN&fov=0.104722&ra=94.0640800&dec=-0.0069400&coordsys=icrs&format=jpg",
+        "sha256": "4bd064db8cd7958b8228ce7bd4317c1097b9f1ff063e53727459796613736814"
+      }
+    },
+    {
+      "id": 4359,
+      "name": "Kn 45",
+      "png": "066.5-14.8",
+      "decision": "unchanged",
+      "note": null,
+      "nsns": {
+        "id": 4359,
+        "name": "Kn 45",
+        "sha256": "4a5f53539a251c05ea9dfc6114aa7589625d71b5af1a53ab897ffff7140122b2",
+        "high250": [
+          2.27,
+          0.96,
+          0.88
+        ],
+        "high254": [
+          1.19,
+          0.4,
+          0.4
+        ],
+        "white250": 0.88
+      },
+      "dss2": {
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=640&height=640&projection=TAN&fov=0.104722&ra=313.2664200&dec=21.0030300&coordsys=icrs&format=jpg",
+        "sha256": "e84e1587b7117184566c0b56f28e158727366f4aa0d4fd359ffb963effb63792"
+      }
+    },
+    {
+      "id": 33569,
+      "name": "El 1",
+      "png": "081.6-17.5",
+      "decision": "flag",
+      "note": "星と背景の色むらに埋没．",
+      "nsns": {
+        "id": 33569,
+        "name": "El 1",
+        "sha256": "cc12dda146cb3dbbaf66ce33ebb512810f94be28f15be36d20c03c04bdd8c834",
+        "high250": [
+          0.36,
+          0.24,
+          0.22
+        ],
+        "high254": [
+          0,
+          0,
+          0
+        ],
+        "white250": 0.22
+      },
+      "dss2": {
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=640&height=640&projection=TAN&fov=0.104000&ra=326.2720000&dec=29.9997600&coordsys=icrs&format=jpg",
+        "sha256": "2f2c89b084053de3aabb904cebca5d43efd29b1ba8c12043806ce7014bf4cdbe"
+      }
+    },
+    {
+      "id": 754,
+      "name": "Abell 22",
+      "png": "215.6+11.1",
+      "decision": "flag",
+      "note": "黄橙色の階調と星像の分離が弱い．",
+      "nsns": {
+        "id": 754,
+        "name": "Abell 22",
+        "sha256": "cc52cbdab658db3018d0a52ac3080a10fe004a321169c03f57b1e953bfbc1c8c",
+        "high250": [
+          16.68,
+          0.1,
+          0.03
+        ],
+        "high254": [
+          1.83,
+          0,
+          0
+        ],
+        "white250": 0.01
+      },
+      "dss2": {
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=640&height=640&projection=TAN&fov=0.090278&ra=114.0330700&dec=2.7077100&coordsys=icrs&format=jpg",
+        "sha256": "8bca854a434307b00ee181fafdc8b916a3932c777ea1903b8ccbfda5c8c02ebe"
+      }
+    },
+    {
+      "id": 2519,
+      "name": "BMP J0713-0432",
+      "png": "219.5+02.8",
+      "decision": "flag",
+      "note": "星の残差と色むらが強い．",
+      "nsns": {
+        "id": 2519,
+        "name": "BMP J0713-0432",
+        "sha256": "13336468377447726c8278be2f80b0a8b301bb357a8dee037175e3b1175a5257",
+        "high250": [
+          1.84,
+          0.5,
+          1.46
+        ],
+        "high254": [
+          0.79,
+          0,
+          0.53
+        ],
+        "white250": 0.39
+      },
+      "dss2": {
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=640&height=640&projection=TAN&fov=0.090278&ra=108.4629900&dec=-4.5495200&coordsys=icrs&format=jpg",
+        "sha256": "9f1d0f134aa16180423b696635da52f77a8af555fe931d4650935001ab9cffb6"
+      }
+    },
+    {
+      "id": 696,
+      "name": "We 1-3",
+      "png": "163.1-00.8",
+      "decision": "unchanged",
+      "note": null,
+      "nsns": {
+        "id": 696,
+        "name": "We 1-3",
+        "sha256": "bdda2bf9a9c88a661b24d821ffbdf59a31efd72ff7a98b3b640d317f3514407e",
+        "high250": [
+          1.73,
+          1.13,
+          1.02
+        ],
+        "high254": [
+          0.55,
+          0.27,
+          0.27
+        ],
+        "white250": 0.88
+      },
+      "dss2": {
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=640&height=640&projection=TAN&fov=0.088833&ra=73.6291000&dec=42.2780300&coordsys=icrs&format=jpg",
+        "sha256": "1dd9ab74a902f443ea32cf647b92d3ce9c8004bd90cb426d0c33bcc50acfc0da"
+      }
+    },
+    {
+      "id": 4375,
+      "name": "Te 2",
+      "png": "177.0+00.5",
+      "decision": "unchanged",
+      "note": null,
+      "nsns": {
+        "id": 4375,
+        "name": "Te 2",
+        "sha256": "84c1f1b59709be3d2a94ad2f88ffb6df81f419bf88595aeb49c3b8087b586b2b",
+        "high250": [
+          0,
+          0,
+          0.78
+        ],
+        "high254": [
+          0,
+          0,
+          0
+        ],
+        "white250": 0
+      },
+      "dss2": {
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=640&height=640&projection=TAN&fov=0.088111&ra=85.1865000&dec=31.7420300&coordsys=icrs&format=jpg",
+        "sha256": "78e3a3d8f8e5c02721738f3e8d95f544e7ea7c694c1ef1c07212594adc4a5b15"
+      }
+    },
+    {
+      "id": 31771,
+      "name": "Hu 2",
+      "png": "121.7+11.4",
+      "decision": "unchanged",
+      "note": null,
+      "nsns": {
+        "id": 31771,
+        "name": "Hu 2",
+        "sha256": "960e6a16d81d102fdf3879ad47769d113befdb6e7eefbcca62632644da82a94d",
+        "high250": [
+          0,
+          0,
+          0
+        ],
+        "high254": [
+          0,
+          0,
+          0
+        ],
+        "white250": 0
+      },
+      "dss2": {
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=640&height=640&projection=TAN&fov=0.086667&ra=8.4891700&dec=74.3111100&coordsys=icrs&format=jpg",
+        "sha256": "60ceb9cf5b5d19a0b8632512a1be05798e72fdf457c46a0560b09a0e058e227b"
+      }
+    },
+    {
+      "id": 32547,
+      "name": "StDr 28",
+      "png": "054.4+03.9",
+      "decision": "flag",
+      "note": "拡張像と周囲の斑点を分離しづらい．",
+      "nsns": {
+        "id": 32547,
+        "name": "StDr 28",
+        "sha256": "3a4d51363ab1b4cf0804390518ea5c467cef94e68a0bfb338acca639aa540145",
+        "high250": [
+          0,
+          0,
+          0.01
+        ],
+        "high254": [
+          0,
+          0,
+          0
+        ],
+        "white250": 0
+      },
+      "dss2": {
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=640&height=640&projection=TAN&fov=0.086667&ra=289.3546200&dec=20.8753300&coordsys=icrs&format=jpg",
+        "sha256": "2cb41f12eebebe3f6cec01c57de2f3d34149569be75fea7ffe5989ab0bed6bba"
+      }
+    },
+    {
+      "id": 33916,
+      "name": "Pa J1944.6+1217",
+      "png": "049.9-05.9",
+      "decision": "unchanged",
+      "note": null,
+      "nsns": {
+        "id": 33916,
+        "name": "Pa J1944.6+1217",
+        "sha256": "c464e74e694f380dc74e5f15198b4f0db2817066856772db61aa4c7f30b44e30",
+        "high250": [
+          0.61,
+          0.07,
+          0.64
+        ],
+        "high254": [
+          0,
+          0,
+          0
+        ],
+        "white250": 0.07
+      },
+      "dss2": {
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=640&height=640&projection=TAN&fov=0.086667&ra=296.1507500&dec=12.2943100&coordsys=icrs&format=jpg",
+        "sha256": "e24716767b669b4febd3372cb3cf0526388806aaf7f32b4517e5e4da7a45e352"
+      }
+    },
+    {
+      "id": 34314,
+      "name": "ShaReb 1",
+      "png": "095.3-05.5",
+      "decision": "flag",
+      "note": "前景星の白いにじみ．",
+      "nsns": {
+        "id": 34314,
+        "name": "ShaReb 1",
+        "sha256": "66302d1262c7c4ec8fc8344833086676bf54b8cfec61aad15d00ea77eaeb361d",
+        "high250": [
+          9.08,
+          3.06,
+          7.46
+        ],
+        "high254": [
+          4.72,
+          0.95,
+          3.17
+        ],
+        "white250": 2.57
+      },
+      "dss2": {
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=640&height=640&projection=TAN&fov=0.082333&ra=329.5773300&dec=47.7900000&coordsys=icrs&format=jpg",
+        "sha256": "174ece097163ea30edf6a1a8ab3611a2883f073f91db41571f51d4d8296334e4"
+      }
+    },
+    {
+      "id": 4340,
+      "name": "Kn 39",
+      "png": "197.2+09.9",
+      "decision": "unchanged",
+      "note": null,
+      "nsns": {
+        "id": 4340,
+        "name": "Kn 39",
+        "sha256": "b4fc359db511311da201ca2d171b924b5e3bc6ddaad6337aece1ad5c5e7e0000",
+        "high250": [
+          0.97,
+          0.06,
+          0.02
+        ],
+        "high254": [
+          0.25,
+          0.01,
+          0.01
+        ],
+        "white250": 0.02
+      },
+      "dss2": {
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=640&height=640&projection=TAN&fov=0.080167&ra=104.8490000&dec=18.4469000&coordsys=icrs&format=jpg",
+        "sha256": "7585345166c32eff1070437df75eb6c9bd4373de6a2492a79ec5996a12a53f61"
+      }
+    },
+    {
+      "id": 33545,
+      "name": "StDr 159",
+      "png": "086.4+07.6",
+      "decision": "flag",
+      "note": "青い背景に埋没し輪郭不明瞭．",
+      "nsns": {
+        "id": 33545,
+        "name": "StDr 159",
+        "sha256": "c4132e60d60a82b40be87d1ff1d98cecab2430c40693fd6d18db6317560f4e25",
+        "high250": [
+          0,
+          0,
+          0.02
+        ],
+        "high254": [
+          0,
+          0,
+          0
+        ],
+        "white250": 0
+      },
+      "dss2": {
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=640&height=640&projection=TAN&fov=0.078000&ra=305.4222500&dec=50.3084800&coordsys=icrs&format=jpg",
+        "sha256": "cafe9e595b5719836cbf31f8ca33dcfd69a363d05ee0a708d83f71f1b23c5e8c"
+      }
+    },
+    {
+      "id": 721,
+      "name": "HaWe 8",
+      "png": "192.5+07.2",
+      "decision": "unchanged",
+      "note": null,
+      "nsns": {
+        "id": 721,
+        "name": "HaWe 8",
+        "sha256": "6cc0f9075b25f870ec367fd8c7d9001a0371562a547ca64eeb709cf3226a78b9",
+        "high250": [
+          3.37,
+          0,
+          0.06
+        ],
+        "high254": [
+          0,
+          0,
+          0
+        ],
+        "white250": 0
+      },
+      "dss2": {
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=640&height=640&projection=TAN&fov=0.075833&ra=100.0403800&dec=21.4171400&coordsys=icrs&format=jpg",
+        "sha256": "e6df48b7d09ff8108f06134d67ac29078b57128cf232f7be7f1a3a5702ecdc47"
+      }
+    },
+    {
+      "id": 2506,
+      "name": "PHR J0615-0025",
+      "png": "209.1-08.2",
+      "decision": "unchanged",
+      "note": null,
+      "nsns": {
+        "id": 2506,
+        "name": "PHR J0615-0025",
+        "sha256": "a5a70da41fd9886e2ad195de7bb430e3dd2e9e91f8246d3287fdbd66c54dbfe1",
+        "high250": [
+          0,
+          0,
+          0
+        ],
+        "high254": [
+          0,
+          0,
+          0
+        ],
+        "white250": 0
+      },
+      "dss2": {
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=640&height=640&projection=TAN&fov=0.075111&ra=93.8348300&dec=-0.4304200&coordsys=icrs&format=jpg",
+        "sha256": "471f4d0819fb895e793c9771a312ad9514122f5547d075663605e08045ef7cc5"
+      }
+    },
+    {
+      "id": 4126,
+      "name": "We 1-2",
+      "png": "160.5-00.5",
+      "decision": "unchanged",
+      "note": null,
+      "nsns": {
+        "id": 4126,
+        "name": "We 1-2",
+        "sha256": "97c9877bf4a1f266e2ff605c619afbeec28256a6b00e962c6cf1e17191f9cdc1",
+        "high250": [
+          0,
+          0,
+          0
+        ],
+        "high254": [
+          0,
+          0,
+          0
+        ],
+        "white250": 0
+      },
+      "dss2": {
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=640&height=640&projection=TAN&fov=0.075111&ra=71.6793300&dec=44.4671100&coordsys=icrs&format=jpg",
+        "sha256": "edccb30f95890f0aac8cb53b2e4b0098846ee2b64ac8d8055517ac70dd92a291"
+      }
+    },
+    {
+      "id": 8557,
+      "name": "IPHASX J193633.5+153345",
+      "png": "051.8-02.6",
+      "decision": "flag",
+      "note": "輝星のにじみが顕著．",
+      "nsns": {
+        "id": 8557,
+        "name": "IPHASX J193633.5+153345",
+        "sha256": "5bf7a59a0b08b4059f55e3978ca0129c94fe55bde05f0b34e71ee941266e9094",
+        "high250": [
+          0,
+          0,
+          4.72
+        ],
+        "high254": [
+          0,
+          0,
+          1.09
+        ],
+        "white250": 0
+      },
+      "dss2": {
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=640&height=640&projection=TAN&fov=0.074389&ra=294.1396000&dec=15.5625800&coordsys=icrs&format=jpg",
+        "sha256": "25d470907a73e39925b1954427072be9f2f7ee465837d3e3adf9930346cc9fe8"
+      }
+    },
+    {
+      "id": 15568,
+      "name": "Pa 41",
+      "png": "098.3-04.9",
+      "decision": "unchanged",
+      "note": null,
+      "nsns": {
+        "id": 15568,
+        "name": "Pa 41",
+        "sha256": "37cd48d425bb4df282ea13f64466b5863f6cbd923328c428b738789c9d9cf743",
+        "high250": [
+          0,
+          0,
+          0
+        ],
+        "high254": [
+          0,
+          0,
+          0
+        ],
+        "white250": 0
+      },
+      "dss2": {
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=640&height=640&projection=TAN&fov=0.073667&ra=332.5568300&dec=50.0759400&coordsys=icrs&format=jpg",
+        "sha256": "cb9fdbc1937063d87d26af0b5fba4861bbeafbe142063e6dfcf8a241e3dcd994"
+      }
+    },
+    {
+      "id": 691,
+      "name": "Abell 28",
+      "png": "158.8+37.1",
+      "decision": "unchanged",
+      "note": null,
+      "nsns": {
+        "id": 691,
+        "name": "Abell 28",
+        "sha256": "ba3fce6246d21a10a74abfd43d3fc88e23bf7257ce962a699ff90958fa881340",
+        "high250": [
+          0,
+          0,
+          0.03
+        ],
+        "high254": [
+          0,
+          0,
+          0
+        ],
+        "white250": 0
+      },
+      "dss2": {
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=640&height=640&projection=TAN&fov=0.238333&ra=130.3981900&dec=58.2301200&coordsys=icrs&format=jpg",
+        "sha256": "fb1d8115c47b3214ee1e164b9d2a15549c45d3442504eb10c285f44fccd370e2"
+      }
+    },
+    {
+      "id": 32548,
+      "name": "StDr 29",
+      "png": "065.4+20.2",
+      "decision": "unchanged",
+      "note": null,
+      "nsns": {
+        "id": 32548,
+        "name": "StDr 29",
+        "sha256": "840827d56cf08cd37a7489a23a651d7893b99fc14eb6de8a188df05a44f60ef8",
+        "high250": [
+          0.13,
+          0.18,
+          0.34
+        ],
+        "high254": [
+          0.05,
+          0.05,
+          0.05
+        ],
+        "white250": 0.12
+      },
+      "dss2": {
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=640&height=640&projection=TAN&fov=0.216667&ra=277.2587500&dec=37.3348200&coordsys=icrs&format=jpg",
+        "sha256": "39287025cc85c5978d640e39b76c6558ed18e393b4b261443fb95104af9d0a9e"
+      }
+    },
+    {
+      "id": 395,
+      "name": "YM 16",
+      "png": "038.7+01.9",
+      "decision": "unchanged",
+      "note": null,
+      "nsns": {
+        "id": 395,
+        "name": "YM 16",
+        "sha256": "572ea44651140b4d496da94591ab24a1beb7d5c9b9fb65d10be4913b2404917a",
+        "high250": [
+          0,
+          0,
+          0
+        ],
+        "high254": [
+          0,
+          0,
+          0
+        ],
+        "white250": 0
+      },
+      "dss2": {
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=640&height=640&projection=TAN&fov=0.270833&ra=283.7387700&dec=6.0419600&coordsys=icrs&format=jpg",
+        "sha256": "3d076079c294d2a47418b81c67bace4220f39565ad2649af414fa2fe04efe0c7"
+      }
+    },
+    {
+      "id": 430,
+      "name": "Sh 2-78",
+      "png": "046.8+03.8",
+      "decision": "flag",
+      "note": "赤紫の背景ノイズが顕著．",
+      "nsns": {
+        "id": 430,
+        "name": "Sh 2-78",
+        "sha256": "296121b1796b4db8a8bce746358a7b07ef14e959d68a46b7f5489009e7050cfe",
+        "high250": [
+          1.39,
+          0.8,
+          1.8
+        ],
+        "high254": [
+          0.82,
+          0.42,
+          0.93
+        ],
+        "white250": 0.73
+      },
+      "dss2": {
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=640&height=640&projection=TAN&fov=0.473056&ra=285.7920500&dec=14.1163600&coordsys=icrs&format=jpg",
+        "sha256": "2510d9b2d023f2526aeed315f4b36056b20fc8c7b4696343ede331afc50df24b"
+      }
+    },
+    {
+      "id": 551,
+      "name": "Abell 61",
+      "png": "077.6+14.7",
+      "decision": "restore_dss2",
+      "note": "DSS2では淡い外縁と中央の明暗差が見える．NSNSでは赤一色に近い．",
+      "nsns": {
+        "id": 551,
+        "name": "Abell 61",
+        "sha256": "606dce2006cda07b36cfeb25bef177642002f4e13cdd311093f5e62598bd78ac",
+        "high250": [
+          36.08,
+          0,
+          0
+        ],
+        "high254": [
+          0,
+          0,
+          0
+        ],
+        "white250": 0
+      },
+      "dss2": {
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=640&height=640&projection=TAN&fov=0.146611&ra=289.7926000&dec=46.2477900&coordsys=icrs&format=jpg",
+        "sha256": "0321c44b99432149e6789e7e4194048396b9ba50b7318562a8e1626d8a7b489a"
+      }
+    },
+    {
+      "id": 644,
+      "name": "Sh 2-176",
+      "png": "120.2-05.3",
+      "decision": "unchanged",
+      "note": null,
+      "nsns": {
+        "id": 644,
+        "name": "Sh 2-176",
+        "sha256": "3c20bd4aae56e2449d6226326437cc12ecd89f1554e33ec0083785e3fae8aa87",
+        "high250": [
+          0.24,
+          0.26,
+          0.3
+        ],
+        "high254": [
+          0.1,
+          0.11,
+          0.09
+        ],
+        "white250": 0.17
+      },
+      "dss2": {
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=640&height=640&projection=TAN&fov=0.476667&ra=7.9523000&dec=57.3828800&coordsys=icrs&format=jpg",
+        "sha256": "063ab40eb24cc8e9af8b83e3ec0db3094919c2906efc769664e6203ed23570a8"
+      }
+    },
+    {
+      "id": 670,
+      "name": "Sh 2-200",
+      "png": "138.1+04.1",
+      "decision": "flag",
+      "note": "赤桃色の背景と明部の階調に難あり．",
+      "nsns": {
+        "id": 670,
+        "name": "Sh 2-200",
+        "sha256": "6c311dc9a7786983fa19128cb91bf25a39d4d1390364b2bd8f1af52b4867a1cd",
+        "high250": [
+          46.15,
+          1.72,
+          1.69
+        ],
+        "high254": [
+          0,
+          0,
+          0
+        ],
+        "white250": 1.38
+      },
+      "dss2": {
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=640&height=640&projection=TAN&fov=0.260000&ra=47.7452500&dec=62.7985800&coordsys=icrs&format=jpg",
+        "sha256": "eaf73a274f89b2b46972dafadbce89b916d314452edc8a6a709c82dcbd5bce5a"
+      }
+    },
+    {
+      "id": 684,
+      "name": "IsWe 1",
+      "png": "149.7-03.3",
+      "decision": "flag",
+      "note": "強い色ノイズが星雲と混在．",
+      "nsns": {
+        "id": 684,
+        "name": "IsWe 1",
+        "sha256": "b4b1b7b91b2a6b0054a5e3e28dfc1d7393f74a06cfac9a5257b1e52017bd9cfc",
+        "high250": [
+          0.41,
+          0.18,
+          0.37
+        ],
+        "high254": [
+          0.19,
+          0.1,
+          0.12
+        ],
+        "white250": 0.18
+      },
+      "dss2": {
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=640&height=640&projection=TAN&fov=0.541667&ra=57.2745300&dec=50.0041200&coordsys=icrs&format=jpg",
+        "sha256": "b6db376dd4961c9892cae13168eea2a33aecf54183356031709b467e21f1562f"
+      }
+    },
+    {
+      "id": 744,
+      "name": "EGB 9",
+      "png": "209.4+09.4",
+      "decision": "flag",
+      "note": "星雲周囲の強い色ノイズ．",
+      "nsns": {
+        "id": 744,
+        "name": "EGB 9",
+        "sha256": "0b366e252ab0eb7911dbe9958845482ea8b265d661d1c6039c28abeca3fa03e4",
+        "high250": [
+          8.13,
+          0.01,
+          0.79
+        ],
+        "high254": [
+          0.35,
+          0,
+          0.14
+        ],
+        "white250": 0.01
+      },
+      "dss2": {
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=640&height=640&projection=TAN&fov=0.272278&ra=109.7410000&dec=7.3731100&coordsys=icrs&format=jpg",
+        "sha256": "90de675b61ac9a0338c15cd526bf07a704671180b0a6c6b1f65790a810caecdf"
+      }
+    },
+    {
+      "id": 745,
+      "name": "We 2-34",
+      "png": "210.0+03.9",
+      "decision": "unchanged",
+      "note": null,
+      "nsns": {
+        "id": 745,
+        "name": "We 2-34",
+        "sha256": "811c5db32f627a5dd9ae71e41d63c8317cfa590b6af1cdfc7ac6554d175483e8",
+        "high250": [
+          0.01,
+          0.01,
+          0
+        ],
+        "high254": [
+          0,
+          0,
+          0
+        ],
+        "white250": 0
+      },
+      "dss2": {
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=640&height=640&projection=TAN&fov=0.249167&ra=105.1182500&dec=4.3418100&coordsys=icrs&format=jpg",
+        "sha256": "4e0353c80f15b5ed48c7ece60306235136c83af9a329156d0b703298470e2bd7"
+      }
+    },
+    {
+      "id": 2445,
+      "name": "FP J1824-0319",
+      "png": "026.8+04.5",
+      "decision": "unchanged",
+      "note": null,
+      "nsns": {
+        "id": 2445,
+        "name": "FP J1824-0319",
+        "sha256": "aa889490406fd1aa19f158e3669b853aa4db2fed63481acb71a9a4acc02cd943",
+        "high250": [
+          0.04,
+          0.03,
+          0.06
+        ],
+        "high254": [
+          0.03,
+          0.02,
+          0.04
+        ],
+        "white250": 0.02
+      },
+      "dss2": {
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=640&height=640&projection=TAN&fov=1.372222&ra=276.0670800&dec=-3.3055600&coordsys=icrs&format=jpg",
+        "sha256": "657a0d1be43c2d8efdbd09bc34da32ece8ad7246f4f5267181c2689453246cb1"
+      }
+    },
+    {
+      "id": 2522,
+      "name": "PFP 1",
+      "png": "222.1+03.9",
+      "decision": "unchanged",
+      "note": null,
+      "nsns": {
+        "id": 2522,
+        "name": "PFP 1",
+        "sha256": "c71496f7d2a25fe6428d213ec7260a548a0217707a5f3ea72e611900048e6645",
+        "high250": [
+          0.7,
+          0.48,
+          0.72
+        ],
+        "high254": [
+          0.38,
+          0.27,
+          0.28
+        ],
+        "white250": 0.33
+      },
+      "dss2": {
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=640&height=640&projection=TAN&fov=0.830556&ra=110.5844600&dec=-6.3655600&coordsys=icrs&format=jpg",
+        "sha256": "d7584e1f17651a2726f72cb131aa58eda107aa70df6b1bb5cd9ed8804b13c503"
+      }
+    },
+    {
+      "id": 8748,
+      "name": "Fr 2-23",
+      "png": "146.1-08.1",
+      "decision": "unchanged",
+      "note": null,
+      "nsns": {
+        "id": 8748,
+        "name": "Fr 2-23",
+        "sha256": "6bdba5fa4212fcd173c11fa3f052cb3617ff62333c7b5f68fd4cb5e7b544164c",
+        "high250": [
+          0.63,
+          0.53,
+          1.04
+        ],
+        "high254": [
+          0.44,
+          0.35,
+          0.6
+        ],
+        "white250": 0.42
+      },
+      "dss2": {
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=640&height=640&projection=TAN&fov=1.191667&ra=48.6914600&dec=48.2016700&coordsys=icrs&format=jpg",
+        "sha256": "7982da1d98b401e6ab2d923d5ba57566bf1fb7a0fa184c84401d08f6b87c8306"
+      }
+    },
+    {
+      "id": 8752,
+      "name": "AlvKn 1",
+      "png": "227.3+12.9",
+      "decision": "flag",
+      "note": "赤紫色の背景ノイズが強い．",
+      "nsns": {
+        "id": 8752,
+        "name": "AlvKn 1",
+        "sha256": "3e583496f38d1cb24ec8658e48f1900a8b5ea761c2f59fcc37ce53d8868085a7",
+        "high250": [
+          0.51,
+          0.23,
+          0.54
+        ],
+        "high254": [
+          0.29,
+          0.13,
+          0.2
+        ],
+        "white250": 0.22
+      },
+      "dss2": {
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=640&height=640&projection=TAN&fov=0.729444&ra=121.0185000&dec=-6.5158300&coordsys=icrs&format=jpg",
+        "sha256": "634c9818fafebc8b000ca86ecd2e983127921ff30b13f517f1d853c8ec2f7da2"
+      }
+    },
+    {
+      "id": 17542,
+      "name": "Alves 5",
+      "png": "022.9+22.7",
+      "decision": "unchanged",
+      "note": null,
+      "nsns": {
+        "id": 17542,
+        "name": "Alves 5",
+        "sha256": "3836eec0cb156b201920c9511e348cf70b70ef781ed4d710236172acb28835d4",
+        "high250": [
+          0,
+          0,
+          0
+        ],
+        "high254": [
+          0,
+          0,
+          0
+        ],
+        "white250": 0
+      },
+      "dss2": {
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=640&height=640&projection=TAN&fov=0.260000&ra=258.1736300&dec=1.9258600&coordsys=icrs&format=jpg",
+        "sha256": "4f547efcab968d772194b88bbd68a599bcb5dcd47f1a0289d682db85b5b50ff5"
+      }
+    },
+    {
+      "id": 23436,
+      "name": "Pa 161",
+      "png": "026.1-17.6",
+      "decision": "unchanged",
+      "note": null,
+      "nsns": {
+        "id": 23436,
+        "name": "Pa 161",
+        "sha256": "4a708b385daabd73ce72e629919cf1cbe9545f76df9148c99f23c94dd065aac5",
+        "high250": [
+          0.8,
+          0.24,
+          1.09
+        ],
+        "high254": [
+          0.43,
+          0.08,
+          0.43
+        ],
+        "white250": 0.21
+      },
+      "dss2": {
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=640&height=640&projection=TAN&fov=0.379167&ra=295.8690800&dec=-13.7498300&coordsys=icrs&format=jpg",
+        "sha256": "fc9cc1107e80ccb4ee1894018e77d1461a358464694f0d45d89865ba77e1ef76"
+      }
+    },
+    {
+      "id": 32280,
+      "name": "Dr 21",
+      "png": "107.1-14.8",
+      "decision": "flag",
+      "note": "強い色ノイズと低コントラスト．",
+      "nsns": {
+        "id": 32280,
+        "name": "Dr 21",
+        "sha256": "ccb9f005ffd2731e0fb4ffc16b18422dca6e9f4fa5b8f5c502c1ebaec9f99681",
+        "high250": [
+          0,
+          0,
+          0
+        ],
+        "high254": [
+          0,
+          0,
+          0
+        ],
+        "white250": 0
+      },
+      "dss2": {
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=640&height=640&projection=TAN&fov=0.325000&ra=350.9578800&dec=45.2817900&coordsys=icrs&format=jpg",
+        "sha256": "477ce4e90f0d490b14e526b1ca2cbd954d379e3f403d65701a9c522b8cc86c2d"
+      }
+    },
+    {
+      "id": 32403,
+      "name": "Sh2-123",
+      "png": "091.0-06.3",
+      "decision": "unchanged",
+      "note": null,
+      "nsns": {
+        "id": 32403,
+        "name": "Sh2-123",
+        "sha256": "6283bd2b02198baae7297c5d130c680419564f6fb9b00f50f32fc46b7e9f1ecd",
+        "high250": [
+          0.66,
+          0.57,
+          0.61
+        ],
+        "high254": [
+          0.25,
+          0.26,
+          0.27
+        ],
+        "white250": 0.39
+      },
+      "dss2": {
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=640&height=640&projection=TAN&fov=0.652889&ra=325.5646800&dec=44.4678700&coordsys=icrs&format=jpg",
+        "sha256": "e1e4b5e45b6e66f654cca0fb339cb9d12bd5151528b58ddacec2ebb6ac8ecc9e"
+      }
+    },
+    {
+      "id": 33460,
+      "name": "StDr 138",
+      "png": "152.0-09.5",
+      "decision": "unchanged",
+      "note": null,
+      "nsns": {
+        "id": 33460,
+        "name": "StDr 138",
+        "sha256": "3e4d77543743586347b677992dc6c6b2dafbdb08cd58419c005901e9e12ea549",
+        "high250": [
+          0.04,
+          0.03,
+          0.06
+        ],
+        "high254": [
+          0.02,
+          0.02,
+          0.02
+        ],
+        "white250": 0.03
+      },
+      "dss2": {
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=640&height=640&projection=TAN&fov=0.520000&ra=54.4823300&dec=43.7377000&coordsys=icrs&format=jpg",
+        "sha256": "229f92c6d519109771a24d438e207e7ad5e3097323d0e483e5e8a2a425a180f9"
+      }
+    }
+  ]
+}
