@@ -1,0 +1,1211 @@
+{
+  "date": "2026-12-19 JST",
+  "run": 50424578208,
+  "artifact": 17282918605,
+  "digest": "sha256:f0ee514399eb7b3c65515a5ebfcee122918661d216c91635d73e94adb3b93bca",
+  "source": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&fmt=html&get=record",
+  "credit": "Pan-STARRS1 Science Consortium / MAST, STScI · HiPS: T. Boch, CDS / CNRS / Université de Strasbourg (ODbL 1.0) · DOI:10.26093/cds/aladin/598a-0e · unmodified cutout",
+  "method": "Visual comparison of NSNS (0), DSS2 (1) and PS1 (2), same center and field. rgb250pct and white250pct are percentages of central 240×240 at >=250 per channel and simultaneously. Includes stars. Not a raw saturation measurement.",
+  "reviewed": 33,
+  "replaced": 1,
+  "held": 32,
+  "previousRelease": {
+    "label": "Abell 60 · NSNS DR0.2 [O III] red / Hα green / [S II] blue · 640×640",
+    "credit": "NSNS DR0.2 (S. Ziegenbalg, simg.de), CC BY-NC-SA 4.0, via CDS HiPS · https://creativecommons.org/licenses/by-nc-sa/4.0/ · non-commercial use; unmodified cutout · DOI:10.3847/2515-5172/ad9478 · WHAM data used for background correction and intensity calibration",
+    "source": "https://dc.g-vo.org/nsns/q/ohs8/info",
+    "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=simg.de%2FP%2FNSNS%2FDR0_2%2Fohs8&width=640&height=640&projection=TAN&ra=289.8240000&dec=-12.2433300&fov=0.067889&coordsys=icrs&format=png",
+    "field": "4.07′ × 4.07′",
+    "surveyGenerated": true,
+    "reviewedSha256": "6932b6e7d84829f463d3c886257e7333d2467693086329d2b965d7a0ffefb8d9"
+  },
+  "rows": [
+    {
+      "target": {
+        "id": 270,
+        "png": "016.0+13.5",
+        "name": "Abell 42",
+        "status": "T",
+        "ra": 262.87112,
+        "dec": -8.31949,
+        "major": 60,
+        "minor": 60
+      },
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=640&height=640&projection=TAN&fov=0.043333&ra=262.8711200&dec=-8.3194900&coordsys=icrs&format=jpg",
+      "sha256": "695910af71efae97d89a6e265a488219c45b6aad7027886bc3cbfd1b32ffd5e3",
+      "original": "41245dd1116ef8022d25ef571d9ad7000b80a97b4aef41c21dece1238ee21536",
+      "baseline": "ee15876c342457419019c0b606c108143e5674828444e39fe0a7752fc0af3af6",
+      "rgb250pct0": [
+        0,
+        0,
+        0
+      ],
+      "white250pct0": 0,
+      "rgb250pct1": [
+        0,
+        0,
+        0
+      ],
+      "white250pct1": 0,
+      "rgb250pct2": [
+        0.047,
+        0,
+        0
+      ],
+      "white250pct2": 0,
+      "decision": "hold",
+      "reason": "左端の輝星の黒抜けと赤いにじみが強い"
+    },
+    {
+      "target": {
+        "id": 321,
+        "png": "025.0-11.6",
+        "name": "Abell 60",
+        "status": "T",
+        "ra": 289.824,
+        "dec": -12.24333,
+        "major": 94,
+        "minor": 72
+      },
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=640&height=640&projection=TAN&fov=0.067889&ra=289.8240000&dec=-12.2433300&coordsys=icrs&format=jpg",
+      "sha256": "121a7fdd5ebaa43050ef0231ec0d95587999e86b9f4ab418848750b3d8a8ea9d",
+      "original": "6932b6e7d84829f463d3c886257e7333d2467693086329d2b965d7a0ffefb8d9",
+      "baseline": "93d9a414e6ae5e211f6a1da6038bfd6b5727a9e34bd191e7adc109eff5e1d6ae",
+      "rgb250pct0": [
+        46.387,
+        0,
+        0
+      ],
+      "white250pct0": 0,
+      "rgb250pct1": [
+        0.165,
+        0,
+        0
+      ],
+      "white250pct1": 0,
+      "rgb250pct2": [
+        0.181,
+        0.033,
+        0.036
+      ],
+      "white250pct2": 0.016,
+      "decision": "replace",
+      "reason": "淡い青色の殻と個別の星を分離でき，DSS2より星雲が明瞭．NSNSの赤い階調偏りも改善．周辺の輝星には小さな欠損あり"
+    },
+    {
+      "target": {
+        "id": 430,
+        "png": "046.8+03.8",
+        "name": "Sh 2-78",
+        "status": "T",
+        "ra": 285.79205,
+        "dec": 14.11636,
+        "major": 655,
+        "minor": 535
+      },
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=640&height=640&projection=TAN&fov=0.473056&ra=285.7920500&dec=14.1163600&coordsys=icrs&format=jpg",
+      "sha256": "9e300c8e16a4a2ed35f6d2bc9331019c2d7f3f65afac5846af3c00f1bdb0e71d",
+      "original": "296121b1796b4db8a8bce746358a7b07ef14e959d68a46b7f5489009e7050cfe",
+      "baseline": "2510d9b2d023f2526aeed315f4b36056b20fc8c7b4696343ede331afc50df24b",
+      "rgb250pct0": [
+        1.394,
+        0.797,
+        1.795
+      ],
+      "white250pct0": 0.733,
+      "rgb250pct1": [
+        0.158,
+        0.241,
+        0.238
+      ],
+      "white250pct1": 0.085,
+      "rgb250pct2": [
+        0.033,
+        0.002,
+        0.049
+      ],
+      "white250pct2": 0,
+      "decision": "hold",
+      "reason": "密集星野から星雲の輪郭を識別しにくい"
+    },
+    {
+      "target": {
+        "id": 560,
+        "png": "082.1-07.8",
+        "name": "Kn 24",
+        "status": "T",
+        "ra": 318.40701,
+        "dec": 37.2604,
+        "major": 190,
+        "minor": 190
+      },
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=640&height=640&projection=TAN&fov=0.137222&ra=318.4070100&dec=37.2604000&coordsys=icrs&format=jpg",
+      "sha256": "64f01b81937fb23b69f8b1f6b1787fd55d98afb11ec7c87c5bbc223f20a29609",
+      "original": "b5801f1bc39a6fb12897791426c20e14f53345641df95c92d0481dae02987d55",
+      "baseline": "b0155551b5ece71f8d47e65582361dfed1d9345f9a6fc8367a96a43b0a086de9",
+      "rgb250pct0": [
+        3.573,
+        2.455,
+        2.859
+      ],
+      "white250pct0": 2.172,
+      "rgb250pct1": [
+        0.493,
+        0.236,
+        0.168
+      ],
+      "white250pct1": 0.122,
+      "rgb250pct2": [
+        0.288,
+        0.035,
+        0.123
+      ],
+      "white250pct2": 0.014,
+      "decision": "hold",
+      "reason": "中心付近の星の黒抜けと弱い星雲コントラスト"
+    },
+    {
+      "target": {
+        "id": 670,
+        "png": "138.1+04.1",
+        "name": "Sh 2-200",
+        "status": "T",
+        "ra": 47.74525,
+        "dec": 62.79858,
+        "major": 360,
+        "minor": 345
+      },
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=640&height=640&projection=TAN&fov=0.260000&ra=47.7452500&dec=62.7985800&coordsys=icrs&format=jpg",
+      "sha256": "284c36ab42f303c5fc70f4eeae55329300ed57c99e635b35def6380bea3a9fb5",
+      "original": "6c311dc9a7786983fa19128cb91bf25a39d4d1390364b2bd8f1af52b4867a1cd",
+      "baseline": "eaf73a274f89b2b46972dafadbce89b916d314452edc8a6a709c82dcbd5bce5a",
+      "rgb250pct0": [
+        46.149,
+        1.724,
+        1.693
+      ],
+      "white250pct0": 1.378,
+      "rgb250pct1": [
+        0.33,
+        0.113,
+        0.031
+      ],
+      "white250pct1": 0.026,
+      "rgb250pct2": [
+        0.113,
+        0.017,
+        0.061
+      ],
+      "white250pct2": 0.009,
+      "decision": "hold",
+      "reason": "左下に三角形の色異常，星雲が淡い"
+    },
+    {
+      "target": {
+        "id": 684,
+        "png": "149.7-03.3",
+        "name": "IsWe 1",
+        "status": "L",
+        "ra": 57.27453,
+        "dec": 50.00412,
+        "major": 750,
+        "minor": 700
+      },
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=640&height=640&projection=TAN&fov=0.541667&ra=57.2745300&dec=50.0041200&coordsys=icrs&format=jpg",
+      "sha256": "3034004141b2cac863565d5611e55c8488f9c0bede103debb5d87c949ae094e2",
+      "original": "b4b1b7b91b2a6b0054a5e3e28dfc1d7393f74a06cfac9a5257b1e52017bd9cfc",
+      "baseline": "b6db376dd4961c9892cae13168eea2a33aecf54183356031709b467e21f1562f",
+      "rgb250pct0": [
+        0.413,
+        0.184,
+        0.373
+      ],
+      "white250pct0": 0.177,
+      "rgb250pct1": [
+        0.08,
+        0.056,
+        0.024
+      ],
+      "white250pct1": 0.024,
+      "rgb250pct2": [
+        0.024,
+        0.003,
+        0.01
+      ],
+      "white250pct2": 0.002,
+      "decision": "hold",
+      "reason": "拡張像を明瞭に分離できない"
+    },
+    {
+      "target": {
+        "id": 733,
+        "png": "200.7+08.4",
+        "name": "Abell 19",
+        "status": "L",
+        "ra": 104.98722,
+        "dec": 14.60925,
+        "major": 75,
+        "minor": 52
+      },
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=640&height=640&projection=TAN&fov=0.054167&ra=104.9872200&dec=14.6092500&coordsys=icrs&format=jpg",
+      "sha256": "78ce0d9659eb608e2bd7e52df2f1afefbb440e05b8d16bfebd477b0eb6a9345e",
+      "original": "96233bb812da1d7914b528529f86e621b8cbc724cb31a82915df697e595c94ac",
+      "baseline": "74684059928d9f550dbd3fa20250690dc12041f7f2fb02e4ca1e9b893369ea89",
+      "rgb250pct0": [
+        25.345,
+        0,
+        8.059
+      ],
+      "white250pct0": 0,
+      "rgb250pct1": [
+        0.583,
+        0.745,
+        0.88
+      ],
+      "white250pct1": 0.453,
+      "rgb250pct2": [
+        0.139,
+        0.483,
+        0.408
+      ],
+      "white250pct2": 0.035,
+      "decision": "hold",
+      "reason": "中央の明るい星の黒抜けと緑のにじみ"
+    },
+    {
+      "target": {
+        "id": 743,
+        "png": "208.9-07.8",
+        "name": "TaWe 1",
+        "status": "T",
+        "ra": 94.06408,
+        "dec": -0.00694,
+        "major": 145,
+        "minor": 110
+      },
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=640&height=640&projection=TAN&fov=0.104722&ra=94.0640800&dec=-0.0069400&coordsys=icrs&format=jpg",
+      "sha256": "ea247d917315c61ecebb15008f4585c4b4877f43f7b4dfc1b0294ec3792f0e35",
+      "original": "41b5eeb8b3192aa4479b203f979b106243877e7c11efc58aab12d4f6aa624761",
+      "baseline": "4bd064db8cd7958b8228ce7bd4317c1097b9f1ff063e53727459796613736814",
+      "rgb250pct0": [
+        14.741,
+        4.424,
+        2.762
+      ],
+      "white250pct0": 2.762,
+      "rgb250pct1": [
+        0.615,
+        0.238,
+        0.139
+      ],
+      "white250pct1": 0.137,
+      "rgb250pct2": [
+        0.104,
+        0.024,
+        0.689
+      ],
+      "white250pct2": 0.007,
+      "decision": "hold",
+      "reason": "上部の輝星が大きく欠損"
+    },
+    {
+      "target": {
+        "id": 744,
+        "png": "209.4+09.4",
+        "name": "EGB 9",
+        "status": "L",
+        "ra": 109.741,
+        "dec": 7.37311,
+        "major": 377,
+        "minor": 234
+      },
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=640&height=640&projection=TAN&fov=0.272278&ra=109.7410000&dec=7.3731100&coordsys=icrs&format=jpg",
+      "sha256": "a47feac329fa4ec159c84bc834eebaf9b816c9edab82e1b10b3cda2e1959f0a9",
+      "original": "0b366e252ab0eb7911dbe9958845482ea8b265d661d1c6039c28abeca3fa03e4",
+      "baseline": "90de675b61ac9a0338c15cd526bf07a704671180b0a6c6b1f65790a810caecdf",
+      "rgb250pct0": [
+        8.128,
+        0.012,
+        0.786
+      ],
+      "white250pct0": 0.012,
+      "rgb250pct1": [
+        0.177,
+        0.118,
+        0.056
+      ],
+      "white250pct1": 0.035,
+      "rgb250pct2": [
+        0.123,
+        0.017,
+        0.026
+      ],
+      "white250pct2": 0.005,
+      "decision": "hold",
+      "reason": "淡い弧はあるが線状の欠損や色残差が複数"
+    },
+    {
+      "target": {
+        "id": 754,
+        "png": "215.6+11.1",
+        "name": "Abell 22",
+        "status": "T",
+        "ra": 114.03307,
+        "dec": 2.70771,
+        "major": 125,
+        "minor": 82
+      },
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=640&height=640&projection=TAN&fov=0.090278&ra=114.0330700&dec=2.7077100&coordsys=icrs&format=jpg",
+      "sha256": "004d6e8b22f7aa88f9ac2a63ecd0ba97b18e4547ee6a50a9343de1b7e3942979",
+      "original": "cc52cbdab658db3018d0a52ac3080a10fe004a321169c03f57b1e953bfbc1c8c",
+      "baseline": "8bca854a434307b00ee181fafdc8b916a3932c777ea1903b8ccbfda5c8c02ebe",
+      "rgb250pct0": [
+        16.684,
+        0.101,
+        0.028
+      ],
+      "white250pct0": 0.014,
+      "rgb250pct1": [
+        0.182,
+        0.149,
+        0.087
+      ],
+      "white250pct1": 0.038,
+      "rgb250pct2": [
+        0.111,
+        0.017,
+        0.106
+      ],
+      "white250pct2": 0,
+      "decision": "hold",
+      "reason": "星雲を横切る縦方向の筋と色むら"
+    },
+    {
+      "target": {
+        "id": 766,
+        "png": "224.3+15.3",
+        "name": "Abell 25",
+        "status": "T",
+        "ra": 121.69373,
+        "dec": -2.87644,
+        "major": 176,
+        "minor": 156
+      },
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=640&height=640&projection=TAN&fov=0.127111&ra=121.6937300&dec=-2.8764400&coordsys=icrs&format=jpg",
+      "sha256": "5265088f78ac27f2fb7cd039f6947b6f9bd914666a1ad93fb0851293f61fcc17",
+      "original": "2f42318c221801ba5f398e0ce6696be78aae9cb0c3be67730fed6e9e1f873178",
+      "baseline": "43294b336f3fdfa22e9b46b342a790955680053586f3b24992a67ab0a9b92c1c",
+      "rgb250pct0": [
+        0.038,
+        0,
+        0
+      ],
+      "white250pct0": 0,
+      "rgb250pct1": [
+        0.073,
+        0.01,
+        0.012
+      ],
+      "white250pct1": 0.005,
+      "rgb250pct2": [
+        0.069,
+        0,
+        0.035
+      ],
+      "white250pct2": 0,
+      "decision": "hold",
+      "reason": "淡い殻は見えるが左下の斜線と星の黒抜けが目立つ"
+    },
+    {
+      "target": {
+        "id": 2400,
+        "png": "020.4-07.0",
+        "name": "MPA J1854-1420",
+        "status": "T",
+        "ra": 283.56213,
+        "dec": -14.33256,
+        "major": 149,
+        "minor": 118
+      },
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=640&height=640&projection=TAN&fov=0.107611&ra=283.5621300&dec=-14.3325600&coordsys=icrs&format=jpg",
+      "sha256": "e023efb78f453cd100e4cddc9ae4a6f5a4ce4bca7005eee986a88abf4d0dd029",
+      "original": "3c814be1b334000821a5cb13c57eb03acc6fbc5f73181bc01e4ead40a82870ef",
+      "baseline": "1d34d0ffdd02bcf5e487f56e0c447a83933c6d1bf2d70ac48909a142c7b01fa6",
+      "rgb250pct0": [
+        0,
+        0,
+        0.016
+      ],
+      "white250pct0": 0,
+      "rgb250pct1": [
+        0.314,
+        0.012,
+        0.01
+      ],
+      "white250pct1": 0.005,
+      "rgb250pct2": [
+        0.144,
+        0.003,
+        0.076
+      ],
+      "white250pct2": 0.003,
+      "decision": "hold",
+      "reason": "密集星野で星雲を判別しにくい"
+    },
+    {
+      "target": {
+        "id": 2514,
+        "png": "216.0+07.4",
+        "name": "PHR J0723+0036",
+        "status": "L",
+        "ra": 110.95108,
+        "dec": 0.60875,
+        "major": 80,
+        "minor": 60
+      },
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=640&height=640&projection=TAN&fov=0.057778&ra=110.9510800&dec=0.6087500&coordsys=icrs&format=jpg",
+      "sha256": "5b4848c5e9bd3aeb2e81068456caabb24355ab7240400104dbd84d68fe9eed0c",
+      "original": "95db625b83506dc27f7ab78f8e40685eb45110b4bf1c6cb500a6172219feaad3",
+      "baseline": "5d6cfbe20f9be81844f75cf3142786265f743e9ce3665433da4017cce0023a6e",
+      "rgb250pct0": [
+        4.691,
+        0.802,
+        0.358
+      ],
+      "white250pct0": 0.358,
+      "rgb250pct1": [
+        0.424,
+        0.273,
+        0.17
+      ],
+      "white250pct1": 0.137,
+      "rgb250pct2": [
+        0.253,
+        0.047,
+        0.266
+      ],
+      "white250pct2": 0.016,
+      "decision": "hold",
+      "reason": "星雲に重なる星の黒抜けと斜線"
+    },
+    {
+      "target": {
+        "id": 2519,
+        "png": "219.5+02.8",
+        "name": "BMP J0713-0432",
+        "status": "T",
+        "ra": 108.46299,
+        "dec": -4.54952,
+        "major": 125,
+        "minor": null
+      },
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=640&height=640&projection=TAN&fov=0.090278&ra=108.4629900&dec=-4.5495200&coordsys=icrs&format=jpg",
+      "sha256": "edebcf214f57b4ca1f2eeae73a90290835ac760e5a6fece35ad4db0b6eb7d04b",
+      "original": "13336468377447726c8278be2f80b0a8b301bb357a8dee037175e3b1175a5257",
+      "baseline": "9f1d0f134aa16180423b696635da52f77a8af555fe931d4650935001ab9cffb6",
+      "rgb250pct0": [
+        1.835,
+        0.503,
+        1.464
+      ],
+      "white250pct0": 0.392,
+      "rgb250pct1": [
+        0.729,
+        0.477,
+        0.411
+      ],
+      "white250pct1": 0.182,
+      "rgb250pct2": [
+        0.326,
+        0.014,
+        0.234
+      ],
+      "white250pct2": 0.014,
+      "decision": "hold",
+      "reason": "星の中心欠損が多く星雲は不鮮明"
+    },
+    {
+      "target": {
+        "id": 4381,
+        "png": "045.0-12.4",
+        "name": "WHTZ 3",
+        "status": "T",
+        "ra": 299.49701,
+        "dec": 4.79194,
+        "major": 92,
+        "minor": 69
+      },
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=640&height=640&projection=TAN&fov=0.066444&ra=299.4970100&dec=4.7919400&coordsys=icrs&format=jpg",
+      "sha256": "e80cd1a8b24fe7b2fc84ff71dc2007f3a37f634f538b7401cfa9aeadcae9011f",
+      "original": "760bafb3f2655ef52c79f24ae6cd205967a226e4cde9b4e9838deae64f8ef2af",
+      "baseline": "f0bfc70e31c40f09eeda500726c80752d53d7e92e2b46d771fcfa1becec57714",
+      "rgb250pct0": [
+        10.521,
+        0,
+        0
+      ],
+      "white250pct0": 0,
+      "rgb250pct1": [
+        0.059,
+        0.014,
+        0.03
+      ],
+      "white250pct1": 0.003,
+      "rgb250pct2": [
+        0.163,
+        0.062,
+        0.153
+      ],
+      "white250pct2": 0.043,
+      "decision": "hold",
+      "reason": "緑の弧はあるが上の輝星に大きな黒抜け"
+    },
+    {
+      "target": {
+        "id": 4418,
+        "png": "040.8-09.7",
+        "name": "WHTZ 1",
+        "status": "T",
+        "ra": 295.18267,
+        "dec": 2.50883,
+        "major": 193,
+        "minor": 134
+      },
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=640&height=640&projection=TAN&fov=0.139389&ra=295.1826700&dec=2.5088300&coordsys=icrs&format=jpg",
+      "sha256": "a545b2b1f3c5357406f406f32832ba2e37dad3d45ef5c42522a4df861dd48e81",
+      "original": "aac5470ba1e92ddc9ffde49f62d15c864ffaaa0fdeba2e98ed6850b530034e85",
+      "baseline": "5fd95871e1b8bd392cdf61dc34ce9833df57a89e5ec4f3c0b57ef7cc1429be1f",
+      "rgb250pct0": [
+        7.523,
+        3.575,
+        3.457
+      ],
+      "white250pct0": 2.484,
+      "rgb250pct1": [
+        1.401,
+        0.283,
+        0.144
+      ],
+      "white250pct1": 0.09,
+      "rgb250pct2": [
+        1.292,
+        0.118,
+        0.108
+      ],
+      "white250pct2": 0.005,
+      "decision": "hold",
+      "reason": "明るい星の赤いにじみと黒抜けが強い"
+    },
+    {
+      "target": {
+        "id": 4426,
+        "png": "110.6-01.2",
+        "name": "WeSb 6",
+        "status": "T",
+        "ra": 348.26678,
+        "dec": 59.29441,
+        "major": 82,
+        "minor": 80
+      },
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=640&height=640&projection=TAN&fov=0.059222&ra=348.2667800&dec=59.2944100&coordsys=icrs&format=jpg",
+      "sha256": "27be1c1dbd14b1ba8e5837922c296eed3dc0d1586fd73521626c476395bc2d26",
+      "original": "d0d36e5959f96ee5729644d1ad288c1268719da415cc2068527164fb81039f4b",
+      "baseline": "bae5b451d323d4f6d8b1c87304c06a80471f26afb2e1064f75fda66fbc1480a7",
+      "rgb250pct0": [
+        0,
+        0,
+        0
+      ],
+      "white250pct0": 0,
+      "rgb250pct1": [
+        0.283,
+        0.181,
+        0.082
+      ],
+      "white250pct1": 0.082,
+      "rgb250pct2": [
+        0.196,
+        0.014,
+        0.149
+      ],
+      "white250pct2": 0.014,
+      "decision": "hold",
+      "reason": "星野が優勢で星雲の輪郭不明"
+    },
+    {
+      "target": {
+        "id": 8210,
+        "png": "066.1+04.7",
+        "name": "IPHASX J193849.6+313744",
+        "status": "T",
+        "ra": 294.70689,
+        "dec": 31.62912,
+        "major": 160,
+        "minor": null
+      },
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=640&height=640&projection=TAN&fov=0.115556&ra=294.7068900&dec=31.6291200&coordsys=icrs&format=jpg",
+      "sha256": "46c1c7e5b858e1857f76bd04000bc2adb4fad93ac2c7301896e22b237461fc91",
+      "original": "c081cd3fa3fc65a4922dfb4182eecf306a8891590adc0a2c83fab0b9b68f1a0d",
+      "baseline": "d7bcec38662014d86d1f88abf1d53868accab963d694053fd6f42ea952a054fa",
+      "rgb250pct0": [
+        1.042,
+        0.076,
+        2.726
+      ],
+      "white250pct0": 0.052,
+      "rgb250pct1": [
+        1.177,
+        0.762,
+        0.464
+      ],
+      "white250pct1": 0.293,
+      "rgb250pct2": [
+        0.259,
+        0.111,
+        0.307
+      ],
+      "white250pct2": 0.021,
+      "decision": "hold",
+      "reason": "混雑星野，中心の星雲を分離できない"
+    },
+    {
+      "target": {
+        "id": 8557,
+        "png": "051.8-02.6",
+        "name": "IPHASX J193633.5+153345",
+        "status": "T",
+        "ra": 294.1396,
+        "dec": 15.56258,
+        "major": 103,
+        "minor": null
+      },
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=640&height=640&projection=TAN&fov=0.074389&ra=294.1396000&dec=15.5625800&coordsys=icrs&format=jpg",
+      "sha256": "80baba7238e5f0100cc18ffd5bc4db557395379d96e0e0d68228a7b9e637d8fa",
+      "original": "5bf7a59a0b08b4059f55e3978ca0129c94fe55bde05f0b34e71ee941266e9094",
+      "baseline": "25d470907a73e39925b1954427072be9f2f7ee465837d3e3adf9930346cc9fe8",
+      "rgb250pct0": [
+        0,
+        0,
+        4.715
+      ],
+      "white250pct0": 0,
+      "rgb250pct1": [
+        0.882,
+        0.427,
+        0.252
+      ],
+      "white250pct1": 0.201,
+      "rgb250pct2": [
+        0.278,
+        0.061,
+        0.332
+      ],
+      "white250pct2": 0.03,
+      "decision": "hold",
+      "reason": "二つの明るい星に欠損，星雲が淡い"
+    },
+    {
+      "target": {
+        "id": 8752,
+        "png": "227.3+12.9",
+        "name": "AlvKn 1",
+        "status": "L",
+        "ra": 121.0185,
+        "dec": -6.51583,
+        "major": 1010,
+        "minor": 840
+      },
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=640&height=640&projection=TAN&fov=0.729444&ra=121.0185000&dec=-6.5158300&coordsys=icrs&format=jpg",
+      "sha256": "530dccf185cafc7660be3c4e5166c4506ca8556444348c3cfb5c7f16e1a92ee8",
+      "original": "3e583496f38d1cb24ec8658e48f1900a8b5ea761c2f59fcc37ce53d8868085a7",
+      "baseline": "634c9818fafebc8b000ca86ecd2e983127921ff30b13f517f1d853c8ec2f7da2",
+      "rgb250pct0": [
+        0.509,
+        0.233,
+        0.542
+      ],
+      "white250pct0": 0.215,
+      "rgb250pct1": [
+        0.042,
+        0.052,
+        0.064
+      ],
+      "white250pct1": 0.016,
+      "rgb250pct2": [
+        0.033,
+        0,
+        0.003
+      ],
+      "white250pct2": 0,
+      "decision": "hold",
+      "reason": "星雲の弧が不鮮明"
+    },
+    {
+      "target": {
+        "id": 10890,
+        "png": "164.8-09.8",
+        "name": "Kn 51",
+        "status": "T",
+        "ra": 66.36192,
+        "dec": 35.10217,
+        "major": 84,
+        "minor": 60
+      },
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=640&height=640&projection=TAN&fov=0.060667&ra=66.3619200&dec=35.1021700&coordsys=icrs&format=jpg",
+      "sha256": "15e6c07f86abb696479f0513ccfcebc394621e5d26131c27a84e131f91f23353",
+      "original": "d6976c8ef742d75fc55b4f2a1e65f15af08ee72d41f5d8f29af9538aead27d03",
+      "baseline": "d3c80657067a7c81e8cac2d7eaaf7d0a5c5c7a7e0927573bf7c2a06384be30cc",
+      "rgb250pct0": [
+        0,
+        0,
+        5.28
+      ],
+      "white250pct0": 0,
+      "rgb250pct1": [
+        0.509,
+        0.144,
+        0.054
+      ],
+      "white250pct1": 0.035,
+      "rgb250pct2": [
+        0.326,
+        0.049,
+        0.146
+      ],
+      "white250pct2": 0.031,
+      "decision": "hold",
+      "reason": "微弱な拡張発光と上部の緑色斑"
+    },
+    {
+      "target": {
+        "id": 10956,
+        "png": "120.4-01.3",
+        "name": "Ou 2",
+        "status": "T",
+        "ra": 7.73642,
+        "dec": 61.40953,
+        "major": 76,
+        "minor": null
+      },
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=640&height=640&projection=TAN&fov=0.054889&ra=7.7364200&dec=61.4095300&coordsys=icrs&format=jpg",
+      "sha256": "f6f88d2dda156ac439d2b8375b9fe1d444dcd57ab9a111a17088ce9fe97e2a32",
+      "original": "def0723252558f03b3a62af3d45455599167fcb1c59ae08b8daeef3b64ca6271",
+      "baseline": "12a23155bbf6ee24d2ba0da8a468e9537a2ed5947eb44c83fdd4f7be9aede448",
+      "rgb250pct0": [
+        4.245,
+        0,
+        0
+      ],
+      "white250pct0": 0,
+      "rgb250pct1": [
+        0.188,
+        0.054,
+        0
+      ],
+      "white250pct1": 0,
+      "rgb250pct2": [
+        0.325,
+        0.014,
+        0.071
+      ],
+      "white250pct2": 0.002,
+      "decision": "hold",
+      "reason": "上端に大きな赤紫の欠損"
+    },
+    {
+      "target": {
+        "id": 15668,
+        "png": "114.4+00.0",
+        "name": "IPHASX J233841.2+614146",
+        "status": "T",
+        "ra": 354.67171,
+        "dec": 61.69613,
+        "major": 61.4,
+        "minor": 45.7
+      },
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=640&height=640&projection=TAN&fov=0.044344&ra=354.6717100&dec=61.6961300&coordsys=icrs&format=jpg",
+      "sha256": "3fada412085826a769465e662ae4b20609df83a4532c848abf20cd9dd9d00683",
+      "original": "bf58cd275070923f1fc0b8a7738abc89a20873bf4e74243f62896a742af16d62",
+      "baseline": "4748deb4ccb667638068aaadc53ee34ebbfa652dac33f1a610730b418c379d57",
+      "rgb250pct0": [
+        0,
+        0,
+        0
+      ],
+      "white250pct0": 0,
+      "rgb250pct1": [
+        0.406,
+        0.286,
+        0.111
+      ],
+      "white250pct1": 0.102,
+      "rgb250pct2": [
+        0.385,
+        0,
+        0.222
+      ],
+      "white250pct2": 0,
+      "decision": "hold",
+      "reason": "中央の星のにじみと斜線が顕著"
+    },
+    {
+      "target": {
+        "id": 23428,
+        "png": "155.9+07.7",
+        "name": "Pa 153",
+        "status": "L",
+        "ra": 77.28175,
+        "dec": 53.1745,
+        "major": 167,
+        "minor": 165
+      },
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=640&height=640&projection=TAN&fov=0.120611&ra=77.2817500&dec=53.1745000&coordsys=icrs&format=jpg",
+      "sha256": "869afd96f30c62a32aeed0d8fa2b1bf7e4abe48d486a502b5b46a5c9e2fd2fc7",
+      "original": "2528e83f81adda3b39ea07ab6a7783fb264b532b528c26fb2f51f2255b562bc0",
+      "baseline": "5c664c7a90baf7dc5d519125c16e66902b88e82ed716bf99fa3b48a01bd823af",
+      "rgb250pct0": [
+        0,
+        0,
+        0
+      ],
+      "white250pct0": 0,
+      "rgb250pct1": [
+        0.087,
+        0,
+        0
+      ],
+      "white250pct1": 0,
+      "rgb250pct2": [
+        0.149,
+        0,
+        0.014
+      ],
+      "white250pct2": 0,
+      "decision": "hold",
+      "reason": "星雲の輪郭不明"
+    },
+    {
+      "target": {
+        "id": 31977,
+        "png": "213.3+11.4",
+        "name": "Hu 5",
+        "status": "L",
+        "ra": 113.26858,
+        "dec": 4.86742,
+        "major": 264,
+        "minor": 210
+      },
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=640&height=640&projection=TAN&fov=0.190667&ra=113.2685800&dec=4.8674200&coordsys=icrs&format=jpg",
+      "sha256": "d52eb024fa196a76ba79c26a95743222ab380ac946803ef650abf60dd0769de4",
+      "original": "7b47650cfa6c28a21b1199d0b8f032463f664aa98614d760f4694ba5d653f097",
+      "baseline": "32ecaef98d6f5814ddb3dd53e3d5f882cad3cbc34290c0ed484b052e75d166dc",
+      "rgb250pct0": [
+        0,
+        0,
+        0.036
+      ],
+      "white250pct0": 0,
+      "rgb250pct1": [
+        0.108,
+        0.076,
+        0.016
+      ],
+      "white250pct1": 0.009,
+      "rgb250pct2": [
+        0.059,
+        0.01,
+        0.028
+      ],
+      "white250pct2": 0.003,
+      "decision": "hold",
+      "reason": "暗い筋と背景の色むら"
+    },
+    {
+      "target": {
+        "id": 32280,
+        "png": "107.1-14.8",
+        "name": "Dr 21",
+        "status": "T",
+        "ra": 350.95788,
+        "dec": 45.28179,
+        "major": 450,
+        "minor": null
+      },
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=640&height=640&projection=TAN&fov=0.325000&ra=350.9578800&dec=45.2817900&coordsys=icrs&format=jpg",
+      "sha256": "52db70c89b67fc5a0153d96fd3bcb42814e7e3766f4efb2ddb696bed3943b8d1",
+      "original": "ccb9f005ffd2731e0fb4ffc16b18422dca6e9f4fa5b8f5c502c1ebaec9f99681",
+      "baseline": "477ce4e90f0d490b14e526b1ca2cbd954d379e3f403d65701a9c522b8cc86c2d",
+      "rgb250pct0": [
+        0,
+        0,
+        0.003
+      ],
+      "white250pct0": 0,
+      "rgb250pct1": [
+        0.024,
+        0.026,
+        0.028
+      ],
+      "white250pct1": 0.024,
+      "rgb250pct2": [
+        0.019,
+        0.002,
+        0
+      ],
+      "white250pct2": 0,
+      "decision": "hold",
+      "reason": "星雲の殻が不鮮明"
+    },
+    {
+      "target": {
+        "id": 32364,
+        "png": "069.4-03.8",
+        "name": "StDr 11",
+        "status": "T",
+        "ra": 305.20958,
+        "dec": 29.83086,
+        "major": 84,
+        "minor": null
+      },
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=640&height=640&projection=TAN&fov=0.060667&ra=305.2095800&dec=29.8308600&coordsys=icrs&format=jpg",
+      "sha256": "e5e15ed801241a6caaf1d1461fbfdd9dc815805548a340a1a777e45eea7b815b",
+      "original": "c9f8489c03ec0570a441de3cbdadc1b69661bef7b4868caceb0a23410eaa90a5",
+      "baseline": "9713d5b54d6ad2c824d7cec94ec28274cc78f74e8445cb75e538d8182d6cb9e1",
+      "rgb250pct0": [
+        0,
+        0,
+        0
+      ],
+      "white250pct0": 0,
+      "rgb250pct1": [
+        0.007,
+        0,
+        0
+      ],
+      "white250pct1": 0,
+      "rgb250pct2": [
+        0.196,
+        0.014,
+        0.003
+      ],
+      "white250pct2": 0.002,
+      "decision": "hold",
+      "reason": "明るい星の欠損と星雲の低コントラスト"
+    },
+    {
+      "target": {
+        "id": 32547,
+        "png": "054.4+03.9",
+        "name": "StDr 28",
+        "status": "T",
+        "ra": 289.35462,
+        "dec": 20.87533,
+        "major": 120,
+        "minor": null
+      },
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=640&height=640&projection=TAN&fov=0.086667&ra=289.3546200&dec=20.8753300&coordsys=icrs&format=jpg",
+      "sha256": "5e60f33691c07cf3460e74bf8dc6cd02e6d59e4b6b1f5ba71ac1235d18cd4be8",
+      "original": "3a4d51363ab1b4cf0804390518ea5c467cef94e68a0bfb338acca639aa540145",
+      "baseline": "2cb41f12eebebe3f6cec01c57de2f3d34149569be75fea7ffe5989ab0bed6bba",
+      "rgb250pct0": [
+        0,
+        0,
+        0.01
+      ],
+      "white250pct0": 0,
+      "rgb250pct1": [
+        0.057,
+        0.043,
+        0.028
+      ],
+      "white250pct1": 0.019,
+      "rgb250pct2": [
+        0.276,
+        0.009,
+        0.021
+      ],
+      "white250pct2": 0.002,
+      "decision": "hold",
+      "reason": "混雑星野で星雲の形態不明"
+    },
+    {
+      "target": {
+        "id": 32874,
+        "png": "103.9-03.7",
+        "name": "StDr 96",
+        "status": "L",
+        "ra": 339.25104,
+        "dec": 54.04741,
+        "major": 60,
+        "minor": null
+      },
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=640&height=640&projection=TAN&fov=0.043333&ra=339.2510400&dec=54.0474100&coordsys=icrs&format=jpg",
+      "sha256": "d8aea317b174258b279f2626601f059b135a6823e9042848d6e4b9eddb0fcab4",
+      "original": "ff5d624b6baadd327736692eccfdc031ad9b3bb2084e662623862c50711bee18",
+      "baseline": "5ae4a3d6cd7c79598bc3a35b0e17c85e896e93831f88c54ab7c9fb3a7cdc8a63",
+      "rgb250pct0": [
+        0.033,
+        0,
+        0
+      ],
+      "white250pct0": 0,
+      "rgb250pct1": [
+        0.161,
+        0.066,
+        0.033
+      ],
+      "white250pct1": 0.026,
+      "rgb250pct2": [
+        0.219,
+        0.005,
+        0.132
+      ],
+      "white250pct2": 0.005,
+      "decision": "hold",
+      "reason": "目立つ星の黒抜けと横筋"
+    },
+    {
+      "target": {
+        "id": 33461,
+        "png": "082.3+07.2",
+        "name": "StDr 139",
+        "status": "T",
+        "ra": 302.54133,
+        "dec": 46.72194,
+        "major": 162,
+        "minor": 144
+      },
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=640&height=640&projection=TAN&fov=0.117000&ra=302.5413300&dec=46.7219400&coordsys=icrs&format=jpg",
+      "sha256": "96e3f6d6f528707440ed14923ffe7765724971c6cd1c2d2fb7f6f4047864fe0d",
+      "original": "940a56cbaaa3aef20b5aece58b18362b5bc7035941d3bed5d892e9b2e43bf472",
+      "baseline": "41c57085633c76584b06db8a67656b6b83e2b259e12a3950ef8070028e6c7856",
+      "rgb250pct0": [
+        0.483,
+        0.319,
+        0.712
+      ],
+      "white250pct0": 0.24,
+      "rgb250pct1": [
+        0.304,
+        0.089,
+        0.012
+      ],
+      "white250pct1": 0.012,
+      "rgb250pct2": [
+        0.384,
+        0.021,
+        0.163
+      ],
+      "white250pct2": 0.017,
+      "decision": "hold",
+      "reason": "赤色の輝星と星野に埋没"
+    },
+    {
+      "target": {
+        "id": 33545,
+        "png": "086.4+07.6",
+        "name": "StDr 159",
+        "status": "T",
+        "ra": 305.42225,
+        "dec": 50.30848,
+        "major": 108,
+        "minor": null
+      },
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=640&height=640&projection=TAN&fov=0.078000&ra=305.4222500&dec=50.3084800&coordsys=icrs&format=jpg",
+      "sha256": "9f178095c42f32a455f74a28619df86ac6beaeb8d1440785cf11e4f027a2010c",
+      "original": "c4132e60d60a82b40be87d1ff1d98cecab2430c40693fd6d18db6317560f4e25",
+      "baseline": "cafe9e595b5719836cbf31f8ca33dcfd69a363d05ee0a708d83f71f1b23c5e8c",
+      "rgb250pct0": [
+        0,
+        0,
+        0.023
+      ],
+      "white250pct0": 0,
+      "rgb250pct1": [
+        0.023,
+        0,
+        0
+      ],
+      "white250pct1": 0,
+      "rgb250pct2": [
+        0.12,
+        0.002,
+        0.005
+      ],
+      "white250pct2": 0.002,
+      "decision": "hold",
+      "reason": "周辺の恒星が優勢で天体の形が不明"
+    },
+    {
+      "target": {
+        "id": 33569,
+        "png": "081.6-17.5",
+        "name": "El 1",
+        "status": "L",
+        "ra": 326.272,
+        "dec": 29.99976,
+        "major": 144,
+        "minor": null
+      },
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=640&height=640&projection=TAN&fov=0.104000&ra=326.2720000&dec=29.9997600&coordsys=icrs&format=jpg",
+      "sha256": "b9005476340851f97382c9e0ff681e979d3a593b419c20d0a3a5e4d4af582d2a",
+      "original": "cc12dda146cb3dbbaf66ce33ebb512810f94be28f15be36d20c03c04bdd8c834",
+      "baseline": "2f2c89b084053de3aabb904cebca5d43efd29b1ba8c12043806ce7014bf4cdbe",
+      "rgb250pct0": [
+        0.363,
+        0.243,
+        0.217
+      ],
+      "white250pct0": 0.217,
+      "rgb250pct1": [
+        0.252,
+        0.118,
+        0.08
+      ],
+      "white250pct1": 0.033,
+      "rgb250pct2": [
+        0.212,
+        0.023,
+        0.12
+      ],
+      "white250pct2": 0.003,
+      "decision": "hold",
+      "reason": "左下の輝星の欠損とにじみ"
+    },
+    {
+      "target": {
+        "id": 34314,
+        "png": "095.3-05.5",
+        "name": "ShaReb 1",
+        "status": "L",
+        "ra": 329.57733,
+        "dec": 47.79,
+        "major": 114,
+        "minor": null
+      },
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=640&height=640&projection=TAN&fov=0.082333&ra=329.5773300&dec=47.7900000&coordsys=icrs&format=jpg",
+      "sha256": "8b9eeca4c86f3b26c829660cab2d781ab9f9dd2bca2372503b6f175e085efba4",
+      "original": "66302d1262c7c4ec8fc8344833086676bf54b8cfec61aad15d00ea77eaeb361d",
+      "baseline": "174ece097163ea30edf6a1a8ab3611a2883f073f91db41571f51d4d8296334e4",
+      "rgb250pct0": [
+        9.083,
+        3.062,
+        7.458
+      ],
+      "white250pct0": 2.573,
+      "rgb250pct1": [
+        0.811,
+        1.016,
+        0.917
+      ],
+      "white250pct1": 0.462,
+      "rgb250pct2": [
+        0.132,
+        0.115,
+        0.363
+      ],
+      "white250pct2": 0.005,
+      "decision": "hold",
+      "reason": "中心近くの星の黒抜け，星雲不鮮明"
+    }
+  ]
+}
