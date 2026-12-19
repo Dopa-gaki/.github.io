@@ -1,0 +1,62 @@
+name: PNmap NSNS wave10 PN review
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/pnmap-nsns-wave10-review.yml']
+permissions:
+  contents: read
+concurrency:
+  group: pnmap-survey-review
+  cancel-in-progress: false
+jobs:
+  review:
+    strategy:
+      max-parallel: 1
+      matrix:
+        batch: [0, 1]
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            pnmap-pn-image-audit/survey_cutout_batch.py
+            pnmap-pn-image-audit/nsns-wave10-review-plan-20261219.json
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests numpy pillow
+      - name: Retrieve bounded NSNS cutouts for manual review only
+        run: |
+          python - <<'PY'
+          import sys,json,pathlib,time,concurrent.futures
+          sys.path.insert(0,'pnmap-pn-image-audit')
+          import survey_cutout_batch as b
+          plan=json.loads(pathlib.Path('pnmap-pn-image-audit/nsns-wave10-review-plan-20261219.json').read_text())
+          targets=plan['targets']
+          assert len(targets)==117 and len({t['id'] for t in targets})==117
+          assert all(((t['status'] in ('T','L') and 40<=t['major']<60) or (t['status']=='P' and t['major']>=60)) and t['dec']>=-15 for t in targets)
+          targets=[targets[:86],targets[86:]][${{ matrix.batch }}]
+          out=pathlib.Path('review');out.mkdir()
+          start=time.monotonic()
+          records=[]
+          with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
+              for i in range(0,len(targets),2):
+                  if b.STOP.is_set():break
+                  records.extend(pool.map(lambda t:b.process(t,'nsns',out),targets[i:i+2]))
+                  (out/'results.json').write_text(json.dumps(records,ensure_ascii=False,indent=2))
+          (out/'results.json').write_text(json.dumps(records,ensure_ascii=False,indent=2))
+          b.write_review(out,records)
+          b.write_contact_sheets(out,records)
+          b.write_candidate_profiles(out,records)
+          (out/'summary.json').write_text(json.dumps(dict(planned=len(targets),processed=len(records),review_pending=sum(r['state']=='review_pending' for r in records),elapsed_seconds=round(time.monotonic()-start,2),stopped=b.STOP.is_set())))
+          if b.STOP.is_set(): raise RuntimeError('Stopped on upstream failure')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pnmap-nsns-wave10-review-${{ matrix.batch }}
+          path: review/
+          retention-days: 7
