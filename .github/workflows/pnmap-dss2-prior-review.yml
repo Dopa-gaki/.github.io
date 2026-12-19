@@ -1,0 +1,91 @@
+name: PNmap DSS2 baseline PN review
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/pnmap-dss2-prior-review.yml']
+permissions:
+  contents: read
+concurrency:
+  group: pnmap-survey-review
+  cancel-in-progress: false
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            pnmap-pn-image-audit/survey_cutout_batch.py
+            pnmap-pn-image-audit/dss2-prior-review-plan-20261219.json
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests numpy pillow
+      - name: Retrieve bounded DSS2 cutouts for manual review only
+        run: |
+          python - <<'PY'
+          import sys,json,pathlib,time,concurrent.futures
+          sys.path.insert(0,'pnmap-pn-image-audit')
+          import survey_cutout_batch as b
+          plan=json.loads(pathlib.Path('pnmap-pn-image-audit/dss2-prior-review-plan-20261219.json').read_text())
+          targets=plan['targets']
+          assert len(targets)==71 and len({t['id'] for t in targets})==71
+          assert all(t['status'] in ('T','L') and 100<=t['major']<=4800 and t['dec']>=-15 for t in targets)
+          out=pathlib.Path('review');out.mkdir()
+          start=time.monotonic()
+          from urllib.parse import urlencode
+          import io
+          from PIL import Image
+          def get_baseline(t):
+              fov=t['major']*2.6/3600
+              url=b.ENDPOINT+'?'+urlencode(dict(hips='CDS/P/DSS2/color',width=640,height=640,projection='TAN',fov=f'{fov:.6f}',ra=f"{t['ra']:.7f}",dec=f"{t['dec']:.7f}",coordsys='icrs',format='jpg'))
+              rec=dict(target=t,url=url,state='failed')
+              try:
+                  with b.LOCK:
+                      time.sleep(max(0,b.NEXT_REQUEST-time.monotonic()))
+                      if b.STOP.is_set():return rec
+                      b.NEXT_REQUEST=time.monotonic()+1.5
+                  with b.requests.get(url,timeout=(8,25),stream=True) as r:
+                      if r.status_code in (429,503):b.STOP.set()
+                      r.raise_for_status()
+                      data=bytearray()
+                      for chunk in r.iter_content(65536):
+                          data.extend(chunk)
+                          if len(data)>b.MAX_BYTES: raise ValueError('size')
+                  im=Image.open(io.BytesIO(data))
+                  assert im.format=='JPEG' and im.size==(640,640)
+                  im.load()
+                  name=str(t['id'])+'.jpg'
+                  (out/name).write_bytes(data)
+                  rec.update(state='review_pending',sha256=b.hashlib.sha256(data).hexdigest(),image=name)
+              except Exception as e:
+                  if isinstance(e,(b.requests.ConnectionError,b.requests.Timeout)):b.STOP.set()
+                  rec['error']=str(e)[:200]
+              return rec
+          for t in targets:
+              if t['major']>=300:
+                  if b.STOP.is_set():break
+                  url,_=b.request_url(t,'nsns')
+                  assert t['url']==url
+                  data=b.fetch(url)
+                  if b.inspect(data)['sha256']!=t['sha']:continue
+                  (out/(str(t['id'])+'.png')).write_bytes(data)
+          records=[]
+          with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
+              for i in range(0,len(targets),2):
+                  if b.STOP.is_set():break
+                  records.extend(pool.map(get_baseline,targets[i:i+2]))
+                  (out/'results.json').write_text(json.dumps(records,ensure_ascii=False,indent=2))
+          (out/'results.json').write_text(json.dumps(records,ensure_ascii=False,indent=2))
+
+          (out/'summary.json').write_text(json.dumps(dict(planned=len(targets),processed=len(records),review_pending=sum(r['state']=='review_pending' for r in records),elapsed_seconds=round(time.monotonic()-start,2),stopped=b.STOP.is_set())))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pnmap-dss2-prior-review
+          path: review/
+          retention-days: 7
