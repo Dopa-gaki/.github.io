@@ -1,0 +1,3960 @@
+{
+  "date": "2026-12-21",
+  "workflowRun": 50823318577,
+  "artifact": {
+    "id": 17445789403,
+    "sha256": "74312fda89bebf9db780b689b288b933ffa98f99df3f318ee27b3892a17b420c"
+  },
+  "priorCoverageLedger": "all-survey-coverage-review-20261221.json",
+  "plan": "priority-gap-wave2-plan-20261221.json",
+  "eligible": 95,
+  "planned": 85,
+  "processed": 85,
+  "acquired": 84,
+  "visualReviewed": 84,
+  "adopted": 5,
+  "deferred": 79,
+  "acquisitionFailed": 1,
+  "priorDistinctAcquisitionAttempts": 88,
+  "priorDistinctActualReviewedTargets": 80,
+  "priorActualImagesReviewed": 96,
+  "cumulativeDistinctAttempts": 173,
+  "cumulativeDistinctActualReviewedTargets": 164,
+  "cumulativeActualImagesReviewed": 180,
+  "registered": 2313,
+  "total": 4692,
+  "largeRegistered": 55,
+  "largeTotal": 88,
+  "adoptionNote": "Three HASH True, two HASH Possible; uncertainty preserved. All 5 compared side-by-side with original DSS2 baseline. SHA256 for all 84 images and zip verified; center 64×64 px of all 5 has zero >=254 in any channel. Color images use measured PS1 i/r/g assigned RGB, not literal eye-color; unmodified. Not all surveys/targets exhausted.",
+  "records": [
+    {
+      "target": {
+        "id": 393,
+        "png": "038.4-03.3",
+        "name": "K 4-19",
+        "status": "T",
+        "ra": 288.34427,
+        "dec": 3.41675,
+        "major": null,
+        "minor": null,
+        "priorityGap": true,
+        "baseline": "baseline_no_secure_morphology",
+        "prior": {}
+      },
+      "source": "ps1",
+      "fov": 0.019444444444444445,
+      "options": [
+        "ps1"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=512&height=512&projection=TAN&ra=288.3442700&dec=3.4167500&fov=0.0194444&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/PanSTARRS/DR1/color-i-r-g",
+        "ext": "jpg",
+        "credit": "Pan-STARRS1 / STScI / University of Hawaii / CDS · public survey data, source acknowledgment; CDS HiPS ODbL 1.0",
+        "source": "https://registry.opendata.aws/mast-panstarrs/"
+      },
+      "state": "review_pending",
+      "image": "393-ps1.jpg",
+      "sha256": "3109b0bcdf9dcf3bf9d915dcfceed3e47451907bfb6a78de36c3064e4d3b4540",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.000034332275390625,
+        "nearWhite": 0.00096893310546875,
+        "centerChannelClip": [
+          0.007010704148284942,
+          0.006121541670941486,
+          0.012619267466912895
+        ]
+      },
+      "review": {
+        "outcome": "deferred",
+        "reason": "Compact point-like or color-clipped source; no reliably resolved PN shape",
+        "visualReviewed": true
+      }
+    },
+    {
+      "target": {
+        "id": 407,
+        "png": "042.0+05.4",
+        "name": "K 3-14",
+        "status": "T",
+        "ra": 282.13675,
+        "dec": 10.59743,
+        "major": null,
+        "minor": null,
+        "priorityGap": true,
+        "baseline": "baseline_no_secure_morphology",
+        "prior": {}
+      },
+      "source": "ps1",
+      "fov": 0.019444444444444445,
+      "options": [
+        "ps1"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=512&height=512&projection=TAN&ra=282.1367500&dec=10.5974300&fov=0.0194444&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/PanSTARRS/DR1/color-i-r-g",
+        "ext": "jpg",
+        "credit": "Pan-STARRS1 / STScI / University of Hawaii / CDS · public survey data, source acknowledgment; CDS HiPS ODbL 1.0",
+        "source": "https://registry.opendata.aws/mast-panstarrs/"
+      },
+      "state": "review_pending",
+      "image": "407-ps1.jpg",
+      "sha256": "467cef92738358d43f6a2572ed878011fcb5e5e480ee8141dddeddeeaa6756c9",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.0000152587890625,
+        "nearWhite": 0.000537872314453125,
+        "centerChannelClip": [
+          0.0009575595909852604,
+          0.008207653637016518,
+          0.010840942512225985
+        ]
+      },
+      "review": {
+        "outcome": "deferred",
+        "reason": "Saturation/false color, diffraction or survey artifact; no secure target morphology",
+        "visualReviewed": true
+      }
+    },
+    {
+      "target": {
+        "id": 419,
+        "png": "044.1+01.5",
+        "name": "PM 1-281",
+        "status": "T",
+        "ra": 286.63394,
+        "dec": 10.72331,
+        "major": null,
+        "minor": null,
+        "priorityGap": true,
+        "baseline": "baseline_no_secure_morphology",
+        "prior": {}
+      },
+      "source": "ps1",
+      "fov": 0.019444444444444445,
+      "options": [
+        "ps1"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=512&height=512&projection=TAN&ra=286.6339400&dec=10.7233100&fov=0.0194444&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/PanSTARRS/DR1/color-i-r-g",
+        "ext": "jpg",
+        "credit": "Pan-STARRS1 / STScI / University of Hawaii / CDS · public survey data, source acknowledgment; CDS HiPS ODbL 1.0",
+        "source": "https://registry.opendata.aws/mast-panstarrs/"
+      },
+      "state": "review_pending",
+      "image": "419-ps1.jpg",
+      "sha256": "788322ef1363f0296e2875722e214120ba537c7aa384c455750fa9d92f41c048",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.00005340576171875,
+        "nearWhite": 0.000392913818359375,
+        "centerChannelClip": [
+          0.0047535993981054,
+          0,
+          0
+        ]
+      },
+      "review": {
+        "outcome": "adopted",
+        "reason": "青緑色の分解された円盤．DSS2では形態不明．中心64×64pxに254以上の画素なし",
+        "visualReviewed": true
+      }
+    },
+    {
+      "target": {
+        "id": 447,
+        "png": "050.4-01.6",
+        "name": "K 4-28",
+        "status": "T",
+        "ra": 292.56946,
+        "dec": 14.7894,
+        "major": null,
+        "minor": null,
+        "priorityGap": true,
+        "baseline": "baseline_no_secure_morphology",
+        "prior": {}
+      },
+      "source": "ps1",
+      "fov": 0.019444444444444445,
+      "options": [
+        "ps1",
+        "sdss"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=512&height=512&projection=TAN&ra=292.5694600&dec=14.7894000&fov=0.0194444&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/PanSTARRS/DR1/color-i-r-g",
+        "ext": "jpg",
+        "credit": "Pan-STARRS1 / STScI / University of Hawaii / CDS · public survey data, source acknowledgment; CDS HiPS ODbL 1.0",
+        "source": "https://registry.opendata.aws/mast-panstarrs/"
+      },
+      "state": "review_pending",
+      "image": "447-ps1.jpg",
+      "sha256": "a26ed6d735814f4fd0735d695a3e7153c7d3f281637ae12abc154d275c15445c",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.00002288818359375,
+        "nearWhite": 0,
+        "centerChannelClip": [
+          0.00003419855682090216,
+          0,
+          0
+        ]
+      },
+      "review": {
+        "outcome": "deferred",
+        "reason": "Compact point-like or color-clipped source; no reliably resolved PN shape",
+        "visualReviewed": true
+      }
+    },
+    {
+      "target": {
+        "id": 470,
+        "png": "055.0+01.8",
+        "name": "KLSS 1-2",
+        "status": "T",
+        "ra": 291.66727,
+        "dec": 20.48751,
+        "major": null,
+        "minor": null,
+        "priorityGap": true,
+        "baseline": "baseline_no_secure_morphology",
+        "prior": {}
+      },
+      "source": "ps1",
+      "fov": 0.019444444444444445,
+      "options": [
+        "ps1"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=512&height=512&projection=TAN&ra=291.6672700&dec=20.4875100&fov=0.0194444&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/PanSTARRS/DR1/color-i-r-g",
+        "ext": "jpg",
+        "credit": "Pan-STARRS1 / STScI / University of Hawaii / CDS · public survey data, source acknowledgment; CDS HiPS ODbL 1.0",
+        "source": "https://registry.opendata.aws/mast-panstarrs/"
+      },
+      "state": "review_pending",
+      "image": "470-ps1.jpg",
+      "sha256": "63eb4099beeb5473c90f00392841516fefdb405b7e37888e623b670fa83a2556",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.0000457763671875,
+        "nearWhite": 0,
+        "centerChannelClip": [
+          0.00037618412502992375,
+          0,
+          0
+        ]
+      },
+      "review": {
+        "outcome": "adopted",
+        "reason": "緑色の明瞭な殻・中心減光．DSS2では形態不明．中心64×64pxに254以上の画素なし",
+        "visualReviewed": true
+      }
+    },
+    {
+      "target": {
+        "id": 530,
+        "png": "069.2+01.2",
+        "name": "KLW 5",
+        "status": "T",
+        "ra": 300.17514,
+        "dec": 32.46137,
+        "major": null,
+        "minor": null,
+        "priorityGap": true,
+        "baseline": "baseline_no_secure_morphology",
+        "prior": {}
+      },
+      "source": "ps1",
+      "fov": 0.019444444444444445,
+      "options": [
+        "ps1",
+        "sdss"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=512&height=512&projection=TAN&ra=300.1751400&dec=32.4613700&fov=0.0194444&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/PanSTARRS/DR1/color-i-r-g",
+        "ext": "jpg",
+        "credit": "Pan-STARRS1 / STScI / University of Hawaii / CDS · public survey data, source acknowledgment; CDS HiPS ODbL 1.0",
+        "source": "https://registry.opendata.aws/mast-panstarrs/"
+      },
+      "state": "review_pending",
+      "image": "530-ps1.jpg",
+      "sha256": "dc45acd769465866920e168bdfad5dea1b7303e603640d5f62ed8c9528b0d3ac",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.000011444091796875,
+        "nearWhite": 0,
+        "centerChannelClip": [
+          0.0002393898977463151,
+          0,
+          0
+        ]
+      },
+      "review": {
+        "outcome": "adopted",
+        "reason": "中心星を含む青緑色の楕円状星雲．DSS2では形態不明．中心64×64pxに254以上の画素なし",
+        "visualReviewed": true
+      }
+    },
+    {
+      "target": {
+        "id": 4167,
+        "png": "008.4+08.8",
+        "name": "IRAS 17292-1704",
+        "status": "T",
+        "ra": 263.02399,
+        "dec": -17.1144,
+        "major": null,
+        "minor": null,
+        "priorityGap": true,
+        "baseline": "baseline_no_secure_morphology",
+        "prior": {}
+      },
+      "source": "vphas",
+      "fov": 0.019444444444444445,
+      "options": [
+        "vphas",
+        "ps1",
+        "vphasha"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=512&height=512&projection=TAN&ra=263.0239900&dec=-17.1144000&fov=0.0194444&coordsys=icrs&format=png",
+      "metadata": {
+        "hips": "CDS/P/VPHAS/DR4/color",
+        "ext": "png",
+        "credit": "VPHAS+ collaboration / ESO Science Archive Facility (DOI 10.18727/archive/65) · CC BY 4.0 · CDS/CNRS/Université de Strasbourg HiPS, ODbL 1.0",
+        "source": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&fmt=html&get=record"
+      },
+      "state": "review_pending",
+      "image": "4167-vphas.png",
+      "sha256": "516a0f3821ebc4d4df18fe8b4c683bed141909acde4723e9583484e53a4a5e9d",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.000049591064453125,
+        "nearWhite": 0.0001678466796875,
+        "centerChannelClip": [
+          0.021784480694914676,
+          0.0008891624773434561,
+          0.0036250470230156286
+        ]
+      },
+      "review": {
+        "outcome": "deferred",
+        "reason": "Compact point-like or color-clipped source; no reliably resolved PN shape",
+        "visualReviewed": true
+      }
+    },
+    {
+      "target": {
+        "id": 4748,
+        "png": "016.1+07.7",
+        "name": "PTB 20",
+        "status": "T",
+        "ra": 268.06258,
+        "dec": -11.17688,
+        "major": null,
+        "minor": null,
+        "priorityGap": true,
+        "baseline": "baseline_no_secure_morphology",
+        "prior": {}
+      },
+      "source": "ps1",
+      "fov": 0.019444444444444445,
+      "options": [
+        "ps1"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=512&height=512&projection=TAN&ra=268.0625800&dec=-11.1768800&fov=0.0194444&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/PanSTARRS/DR1/color-i-r-g",
+        "ext": "jpg",
+        "credit": "Pan-STARRS1 / STScI / University of Hawaii / CDS · public survey data, source acknowledgment; CDS HiPS ODbL 1.0",
+        "source": "https://registry.opendata.aws/mast-panstarrs/"
+      },
+      "state": "review_pending",
+      "image": "4748-ps1.jpg",
+      "sha256": "fa4f46980272b65a23cef4234305467415582335bcb4a84b97d6ef7152cc4a63",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.00002288818359375,
+        "nearWhite": 0,
+        "centerChannelClip": [
+          0,
+          0,
+          0.00649772579597141
+        ]
+      },
+      "review": {
+        "outcome": "deferred",
+        "reason": "Compact point-like or color-clipped source; no reliably resolved PN shape",
+        "visualReviewed": true
+      }
+    },
+    {
+      "target": {
+        "id": 4764,
+        "png": "027.6+08.4",
+        "name": "PN PM 1-217",
+        "status": "T",
+        "ra": 272.91642,
+        "dec": -0.81728,
+        "major": null,
+        "minor": null,
+        "priorityGap": true,
+        "baseline": "baseline_no_secure_morphology",
+        "prior": {}
+      },
+      "source": "ps1",
+      "fov": 0.019444444444444445,
+      "options": [
+        "ps1",
+        "sdss"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=512&height=512&projection=TAN&ra=272.9164200&dec=-0.8172800&fov=0.0194444&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/PanSTARRS/DR1/color-i-r-g",
+        "ext": "jpg",
+        "credit": "Pan-STARRS1 / STScI / University of Hawaii / CDS · public survey data, source acknowledgment; CDS HiPS ODbL 1.0",
+        "source": "https://registry.opendata.aws/mast-panstarrs/"
+      },
+      "state": "review_pending",
+      "image": "4764-ps1.jpg",
+      "sha256": "f4fe55c640c4a6b3687e461d497323222f9c7ec8942c8992de7e8bbc7b679ccd",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.000030517578125,
+        "nearWhite": 0,
+        "centerChannelClip": [
+          0.0004787797954926302,
+          0.003693444136657433,
+          0
+        ]
+      },
+      "review": {
+        "outcome": "deferred",
+        "reason": "Compact point-like or color-clipped source; no reliably resolved PN shape",
+        "visualReviewed": true
+      }
+    },
+    {
+      "target": {
+        "id": 4822,
+        "png": "057.9+01.7",
+        "name": "K 4-30",
+        "status": "T",
+        "ra": 293.28762,
+        "dec": 22.97598,
+        "major": null,
+        "minor": null,
+        "priorityGap": true,
+        "baseline": "baseline_no_secure_morphology",
+        "prior": {}
+      },
+      "source": "ps1",
+      "fov": 0.019444444444444445,
+      "options": [
+        "ps1"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=512&height=512&projection=TAN&ra=293.2876200&dec=22.9759800&fov=0.0194444&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/PanSTARRS/DR1/color-i-r-g",
+        "ext": "jpg",
+        "credit": "Pan-STARRS1 / STScI / University of Hawaii / CDS · public survey data, source acknowledgment; CDS HiPS ODbL 1.0",
+        "source": "https://registry.opendata.aws/mast-panstarrs/"
+      },
+      "state": "review_pending",
+      "image": "4822-ps1.jpg",
+      "sha256": "1fa9f099c0dd81f24050e79c70009529d826200dde65cd1ea79f7791367010aa",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.00003814697265625,
+        "nearWhite": 0.000019073486328125,
+        "centerChannelClip": [
+          0.004992989295851715,
+          0,
+          0
+        ]
+      },
+      "review": {
+        "outcome": "deferred",
+        "reason": "Compact point-like or color-clipped source; no reliably resolved PN shape",
+        "visualReviewed": true
+      }
+    },
+    {
+      "target": {
+        "id": 10009,
+        "png": "049.0+01.7",
+        "name": "IPHAS J191508.90+150951.5",
+        "status": "T",
+        "ra": 288.78708,
+        "dec": 15.16431,
+        "major": null,
+        "minor": null,
+        "priorityGap": true,
+        "baseline": "baseline_no_secure_morphology",
+        "prior": {}
+      },
+      "source": "ps1",
+      "fov": 0.019444444444444445,
+      "options": [
+        "ps1",
+        "sdss"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=512&height=512&projection=TAN&ra=288.7870800&dec=15.1643100&fov=0.0194444&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/PanSTARRS/DR1/color-i-r-g",
+        "ext": "jpg",
+        "credit": "Pan-STARRS1 / STScI / University of Hawaii / CDS · public survey data, source acknowledgment; CDS HiPS ODbL 1.0",
+        "source": "https://registry.opendata.aws/mast-panstarrs/"
+      },
+      "state": "review_pending",
+      "image": "10009-ps1.jpg",
+      "sha256": "e444b6b527b1ec0398078f017f5451bfb51818d6b51ed2960ed15575d7dde9fd",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.00000762939453125,
+        "nearWhite": 0.000274658203125,
+        "centerChannelClip": [
+          0,
+          0,
+          0
+        ]
+      },
+      "review": {
+        "outcome": "deferred",
+        "reason": "Saturation/false color, diffraction or survey artifact; no secure target morphology",
+        "visualReviewed": true
+      }
+    },
+    {
+      "target": {
+        "id": 10018,
+        "png": "050.0+01.0",
+        "name": "IRAS 19171+1536",
+        "status": "T",
+        "ra": 289.84561,
+        "dec": 15.69367,
+        "major": null,
+        "minor": null,
+        "priorityGap": true,
+        "baseline": "baseline_no_secure_morphology",
+        "prior": {}
+      },
+      "source": "ps1",
+      "fov": 0.019444444444444445,
+      "options": [
+        "ps1",
+        "sdss"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=512&height=512&projection=TAN&ra=289.8456100&dec=15.6936700&fov=0.0194444&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/PanSTARRS/DR1/color-i-r-g",
+        "ext": "jpg",
+        "credit": "Pan-STARRS1 / STScI / University of Hawaii / CDS · public survey data, source acknowledgment; CDS HiPS ODbL 1.0",
+        "source": "https://registry.opendata.aws/mast-panstarrs/"
+      },
+      "state": "review_pending",
+      "image": "10018-ps1.jpg",
+      "sha256": "1d49394eb3e317d646437a4646bbb876502d0f93037c2fa3f563abebbe1d109e",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.00006103515625,
+        "nearWhite": 0.000926971435546875,
+        "centerChannelClip": [
+          0.016175917376286722,
+          0.00872063198933005,
+          0.0035224513525529224
+        ]
+      },
+      "review": {
+        "outcome": "deferred",
+        "reason": "Saturation/false color, diffraction or survey artifact; no secure target morphology",
+        "visualReviewed": true
+      }
+    },
+    {
+      "target": {
+        "id": 10025,
+        "png": "056.7+04.4",
+        "name": "IPHAS J192009.35+230816.6",
+        "status": "T",
+        "ra": 290.03897,
+        "dec": 23.13794,
+        "major": null,
+        "minor": null,
+        "priorityGap": true,
+        "baseline": "baseline_no_secure_morphology",
+        "prior": {}
+      },
+      "source": "ps1",
+      "fov": 0.019444444444444445,
+      "options": [
+        "ps1"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=512&height=512&projection=TAN&ra=290.0389700&dec=23.1379400&fov=0.0194444&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/PanSTARRS/DR1/color-i-r-g",
+        "ext": "jpg",
+        "credit": "Pan-STARRS1 / STScI / University of Hawaii / CDS · public survey data, source acknowledgment; CDS HiPS ODbL 1.0",
+        "source": "https://registry.opendata.aws/mast-panstarrs/"
+      },
+      "state": "review_pending",
+      "image": "10025-ps1.jpg",
+      "sha256": "dde6d15231c5903e3d766c3d2ccd53a2ce74f7ac017f5a6456d107006b1efe35",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.000019073486328125,
+        "nearWhite": 0.000469207763671875,
+        "centerChannelClip": [
+          0.0018809206251496186,
+          0.00027358845456721727,
+          0
+        ]
+      },
+      "review": {
+        "outcome": "deferred",
+        "reason": "Saturation/false color, diffraction or survey artifact; no secure target morphology",
+        "visualReviewed": true
+      }
+    },
+    {
+      "target": {
+        "id": 10035,
+        "png": "041.5-04.6",
+        "name": "IPHAS J192348.79+052759.9",
+        "status": "T",
+        "ra": 290.95328,
+        "dec": 5.46664,
+        "major": null,
+        "minor": null,
+        "priorityGap": true,
+        "baseline": "baseline_no_secure_morphology",
+        "prior": {}
+      },
+      "source": "ps1",
+      "fov": 0.019444444444444445,
+      "options": [
+        "ps1"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=512&height=512&projection=TAN&ra=290.9532800&dec=5.4666400&fov=0.0194444&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/PanSTARRS/DR1/color-i-r-g",
+        "ext": "jpg",
+        "credit": "Pan-STARRS1 / STScI / University of Hawaii / CDS · public survey data, source acknowledgment; CDS HiPS ODbL 1.0",
+        "source": "https://registry.opendata.aws/mast-panstarrs/"
+      },
+      "state": "review_pending",
+      "image": "10035-ps1.jpg",
+      "sha256": "3fcd02a9b094b4a240c604e1fd96d8e1f95595e1479f4f1840af64e9ee3fcef5",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.000003814697265625,
+        "nearWhite": 0.00022125244140625,
+        "centerChannelClip": [
+          0.0027358845456721724,
+          0,
+          0
+        ]
+      },
+      "review": {
+        "outcome": "deferred",
+        "reason": "Saturation/false color, diffraction or survey artifact; no secure target morphology",
+        "visualReviewed": true
+      }
+    },
+    {
+      "target": {
+        "id": 10083,
+        "png": "060.9-00.5",
+        "name": "IRAS 19461+2419",
+        "status": "T",
+        "ra": 297.05957,
+        "dec": 24.4575,
+        "major": null,
+        "minor": null,
+        "priorityGap": true,
+        "baseline": "baseline_no_secure_morphology",
+        "prior": {}
+      },
+      "source": "ps1",
+      "fov": 0.019444444444444445,
+      "options": [
+        "ps1"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=512&height=512&projection=TAN&ra=297.0595700&dec=24.4575000&fov=0.0194444&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/PanSTARRS/DR1/color-i-r-g",
+        "ext": "jpg",
+        "credit": "Pan-STARRS1 / STScI / University of Hawaii / CDS · public survey data, source acknowledgment; CDS HiPS ODbL 1.0",
+        "source": "https://registry.opendata.aws/mast-panstarrs/"
+      },
+      "state": "review_pending",
+      "image": "10083-ps1.jpg",
+      "sha256": "fb2df668d04ec0326e00a9870032aef0534ccf8d3aa117ece930b2dc1b9d2463",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.00000762939453125,
+        "nearWhite": 0,
+        "centerChannelClip": [
+          0.002838480216134879,
+          0,
+          0
+        ]
+      },
+      "review": {
+        "outcome": "deferred",
+        "reason": "Target morphology not securely resolved or distinguished from crowded/noisy field in actual displayed image",
+        "visualReviewed": true
+      }
+    },
+    {
+      "target": {
+        "id": 10193,
+        "png": "083.3+02.9",
+        "name": "IPHAS J203346.47+450840.1",
+        "status": "T",
+        "ra": 308.44363,
+        "dec": 45.14447,
+        "major": null,
+        "minor": null,
+        "priorityGap": true,
+        "baseline": "baseline_no_secure_morphology",
+        "prior": {}
+      },
+      "source": "ps1",
+      "fov": 0.019444444444444445,
+      "options": [
+        "ps1",
+        "sdss"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=512&height=512&projection=TAN&ra=308.4436300&dec=45.1444700&fov=0.0194444&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/PanSTARRS/DR1/color-i-r-g",
+        "ext": "jpg",
+        "credit": "Pan-STARRS1 / STScI / University of Hawaii / CDS · public survey data, source acknowledgment; CDS HiPS ODbL 1.0",
+        "source": "https://registry.opendata.aws/mast-panstarrs/"
+      },
+      "state": "review_pending",
+      "image": "10193-ps1.jpg",
+      "sha256": "b49e099ec34b8d81b70fd358d3f6fc3219182071d5157243bfb50fbe8808b5bc",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.000034332275390625,
+        "nearWhite": 0.000030517578125,
+        "centerChannelClip": [
+          0.006087343114120584,
+          0,
+          0
+        ]
+      },
+      "review": {
+        "outcome": "deferred",
+        "reason": "Target morphology not securely resolved or distinguished from crowded/noisy field in actual displayed image",
+        "visualReviewed": true
+      }
+    },
+    {
+      "target": {
+        "id": 10971,
+        "png": "101.9+17.0",
+        "name": "ETHOS 4",
+        "status": "T",
+        "ra": 305.90601,
+        "dec": 68.1205,
+        "major": null,
+        "minor": null,
+        "priorityGap": true,
+        "baseline": "baseline_no_secure_morphology",
+        "prior": {}
+      },
+      "source": "ps1",
+      "fov": 0.019444444444444445,
+      "options": [
+        "ps1"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=512&height=512&projection=TAN&ra=305.9060100&dec=68.1205000&fov=0.0194444&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/PanSTARRS/DR1/color-i-r-g",
+        "ext": "jpg",
+        "credit": "Pan-STARRS1 / STScI / University of Hawaii / CDS · public survey data, source acknowledgment; CDS HiPS ODbL 1.0",
+        "source": "https://registry.opendata.aws/mast-panstarrs/"
+      },
+      "state": "review_pending",
+      "image": "10971-ps1.jpg",
+      "sha256": "695469f95418bf5d48d99683938f4d9684949d5f8034251eadab90027e34936f",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.000041961669921875,
+        "nearWhite": 0,
+        "centerChannelClip": [
+          0.003214664341164803,
+          0.00010259567046270647,
+          0.027119455558975412
+        ]
+      },
+      "review": {
+        "outcome": "deferred",
+        "reason": "Compact point-like or color-clipped source; no reliably resolved PN shape",
+        "visualReviewed": true
+      }
+    },
+    {
+      "target": {
+        "id": 23961,
+        "png": "063.0+00.5",
+        "name": "FBP11",
+        "status": "T",
+        "ra": 297.097,
+        "dec": 26.82411,
+        "major": null,
+        "minor": null,
+        "priorityGap": true,
+        "baseline": "baseline_no_secure_morphology",
+        "prior": {}
+      },
+      "source": "ps1",
+      "fov": 0.019444444444444445,
+      "options": [
+        "ps1"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=512&height=512&projection=TAN&ra=297.0970000&dec=26.8241100&fov=0.0194444&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/PanSTARRS/DR1/color-i-r-g",
+        "ext": "jpg",
+        "credit": "Pan-STARRS1 / STScI / University of Hawaii / CDS · public survey data, source acknowledgment; CDS HiPS ODbL 1.0",
+        "source": "https://registry.opendata.aws/mast-panstarrs/"
+      },
+      "state": "review_pending",
+      "image": "23961-ps1.jpg",
+      "sha256": "095d1929430b66f65fa7f8a3c0661e1dc22ebe842979ccab0b583afe3cbacea5",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.000049591064453125,
+        "nearWhite": 0.00049591064453125,
+        "centerChannelClip": [
+          0.0035566499093738243,
+          0.0003077870113881194,
+          0.00027358845456721727
+        ]
+      },
+      "review": {
+        "outcome": "deferred",
+        "reason": "Saturation/false color, diffraction or survey artifact; no secure target morphology",
+        "visualReviewed": true
+      }
+    },
+    {
+      "target": {
+        "id": 17485,
+        "png": "006.9-30.2",
+        "name": "Fr 2-29",
+        "status": "P",
+        "ra": 302.40707,
+        "dec": -34.52539,
+        "major": 16400,
+        "minor": 14200,
+        "priorityGap": true,
+        "baseline": "baseline_no_secure_morphology",
+        "prior": {}
+      },
+      "source": "legacy10",
+      "fov": 5,
+      "options": [
+        "legacy10"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDESI-Legacy-Surveys%2FDR10%2Fcolor&width=512&height=512&projection=TAN&ra=302.4070700&dec=-34.5253900&fov=5.0000000&coordsys=icrs&format=png",
+      "metadata": {
+        "hips": "CDS/P/DESI-Legacy-Surveys/DR10/color",
+        "ext": "png",
+        "credit": "Legacy Surveys / D. Lang (Perimeter Institute) · CC BY 4.0 · CDS HiPS ODbL 1.0",
+        "source": "https://www.legacysurvey.org/acknowledgment/"
+      },
+      "state": "review_pending",
+      "image": "17485-legacy10.png",
+      "sha256": "0da846788734a2bf5e34f576299eddb731b8be803fc8559225a4c30d1495b162",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0,
+        "nearWhite": 0,
+        "centerChannelClip": [
+          0,
+          0,
+          0
+        ]
+      },
+      "review": {
+        "outcome": "deferred",
+        "reason": "Legacy DR10 huge-field cutout missing/mosaic seams and strong color imbalance",
+        "visualReviewed": true
+      }
+    },
+    {
+      "target": {
+        "id": 3048,
+        "png": "347.0+12.9",
+        "name": "BMP J1621-3121",
+        "status": "P",
+        "ra": 245.40802,
+        "dec": -31.35807,
+        "major": 38,
+        "minor": 27,
+        "priorityGap": true,
+        "baseline": "baseline_no_secure_morphology",
+        "prior": {}
+      },
+      "source": "ps1",
+      "fov": 0.029555555555555554,
+      "options": [
+        "ps1"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=512&height=512&projection=TAN&ra=245.4080200&dec=-31.3580700&fov=0.0295556&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/PanSTARRS/DR1/color-i-r-g",
+        "ext": "jpg",
+        "credit": "Pan-STARRS1 / STScI / University of Hawaii / CDS · public survey data, source acknowledgment; CDS HiPS ODbL 1.0",
+        "source": "https://registry.opendata.aws/mast-panstarrs/"
+      },
+      "state": "failed",
+      "error": "Blank or mostly zero",
+      "review": {
+        "outcome": "acquisition_failed",
+        "reason": "Blank or mostly zero",
+        "visualReviewed": false
+      }
+    },
+    {
+      "target": {
+        "id": 10946,
+        "png": "073.4-09.4",
+        "name": "Te 9",
+        "status": "P",
+        "ra": 313.12633,
+        "dec": 29.67389,
+        "major": 16,
+        "minor": 16,
+        "priorityGap": true,
+        "baseline": "baseline_no_secure_morphology",
+        "prior": {}
+      },
+      "source": "ps1",
+      "fov": 0.0125,
+      "options": [
+        "ps1"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=512&height=512&projection=TAN&ra=313.1263300&dec=29.6738900&fov=0.0125000&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/PanSTARRS/DR1/color-i-r-g",
+        "ext": "jpg",
+        "credit": "Pan-STARRS1 / STScI / University of Hawaii / CDS · public survey data, source acknowledgment; CDS HiPS ODbL 1.0",
+        "source": "https://registry.opendata.aws/mast-panstarrs/"
+      },
+      "state": "review_pending",
+      "image": "10946-ps1.jpg",
+      "sha256": "971a9041380a53b76432aa7bc171756f080c4174fc253430dd497385c1f7f7a9",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.000049591064453125,
+        "nearWhite": 0,
+        "centerChannelClip": [
+          0.001333743716015184,
+          0,
+          0.00006839711364180432
+        ]
+      },
+      "review": {
+        "outcome": "deferred",
+        "reason": "Target morphology not securely resolved or distinguished from crowded/noisy field in actual displayed image",
+        "visualReviewed": true
+      }
+    },
+    {
+      "target": {
+        "id": 23461,
+        "png": "101.8+04.3",
+        "name": "Pa 57",
+        "status": "P",
+        "ra": 327.75667,
+        "dec": 59.59056,
+        "major": 16,
+        "minor": 16,
+        "priorityGap": true,
+        "baseline": "baseline_no_secure_morphology",
+        "prior": {}
+      },
+      "source": "ps1",
+      "fov": 0.0125,
+      "options": [
+        "ps1"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=512&height=512&projection=TAN&ra=327.7566700&dec=59.5905600&fov=0.0125000&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/PanSTARRS/DR1/color-i-r-g",
+        "ext": "jpg",
+        "credit": "Pan-STARRS1 / STScI / University of Hawaii / CDS · public survey data, source acknowledgment; CDS HiPS ODbL 1.0",
+        "source": "https://registry.opendata.aws/mast-panstarrs/"
+      },
+      "state": "review_pending",
+      "image": "23461-ps1.jpg",
+      "sha256": "f9b8e2bc686eaa1937478613f36ba2c67ccd4bf1315331e733c3945e034e1acd",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.000064849853515625,
+        "nearWhite": 0,
+        "centerChannelClip": [
+          0.010464758387196061,
+          0,
+          0
+        ]
+      },
+      "review": {
+        "outcome": "deferred",
+        "reason": "Target morphology not securely resolved or distinguished from crowded/noisy field in actual displayed image",
+        "visualReviewed": true
+      }
+    },
+    {
+      "target": {
+        "id": 23398,
+        "png": "049.5+03.9",
+        "name": "Pa 123",
+        "status": "P",
+        "ra": 286.95833,
+        "dec": 16.53917,
+        "major": 15,
+        "minor": 12,
+        "priorityGap": true,
+        "baseline": "baseline_no_secure_morphology",
+        "prior": {}
+      },
+      "source": "ps1",
+      "fov": 0.0125,
+      "options": [
+        "ps1",
+        "sdss"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=512&height=512&projection=TAN&ra=286.9583300&dec=16.5391700&fov=0.0125000&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/PanSTARRS/DR1/color-i-r-g",
+        "ext": "jpg",
+        "credit": "Pan-STARRS1 / STScI / University of Hawaii / CDS · public survey data, source acknowledgment; CDS HiPS ODbL 1.0",
+        "source": "https://registry.opendata.aws/mast-panstarrs/"
+      },
+      "state": "review_pending",
+      "image": "23398-ps1.jpg",
+      "sha256": "8ab775cf43e23488c871602340cd01d4942985191d0c2b9808ca5385970bdac4",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.000072479248046875,
+        "nearWhite": 0,
+        "centerChannelClip": [
+          0.0020519134092541295,
+          0,
+          0.0019835162956123253
+        ]
+      },
+      "review": {
+        "outcome": "deferred",
+        "reason": "Target morphology not securely resolved or distinguished from crowded/noisy field in actual displayed image",
+        "visualReviewed": true
+      }
+    },
+    {
+      "target": {
+        "id": 23477,
+        "png": "014.4+06.9",
+        "name": "Pa 81",
+        "status": "P",
+        "ra": 267.97667,
+        "dec": -12.97111,
+        "major": 15,
+        "minor": 14,
+        "priorityGap": true,
+        "baseline": "baseline_no_secure_morphology",
+        "prior": {}
+      },
+      "source": "ps1",
+      "fov": 0.0125,
+      "options": [
+        "ps1"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=512&height=512&projection=TAN&ra=267.9766700&dec=-12.9711100&fov=0.0125000&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/PanSTARRS/DR1/color-i-r-g",
+        "ext": "jpg",
+        "credit": "Pan-STARRS1 / STScI / University of Hawaii / CDS · public survey data, source acknowledgment; CDS HiPS ODbL 1.0",
+        "source": "https://registry.opendata.aws/mast-panstarrs/"
+      },
+      "state": "review_pending",
+      "image": "23477-ps1.jpg",
+      "sha256": "d549cc093c4d488a2f20b113739ce51679b44137d56e89fb9ec40dec7bb09ed9",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.000003814697265625,
+        "nearWhite": 0,
+        "centerChannelClip": [
+          0,
+          0,
+          0
+        ]
+      },
+      "review": {
+        "outcome": "deferred",
+        "reason": "Target morphology not securely resolved or distinguished from crowded/noisy field in actual displayed image",
+        "visualReviewed": true
+      }
+    },
+    {
+      "target": {
+        "id": 32486,
+        "png": "095.7-00.7",
+        "name": "Pa J2141.2+5146",
+        "status": "P",
+        "ra": 325.31108,
+        "dec": 51.76643,
+        "major": 15,
+        "minor": 15,
+        "priorityGap": true,
+        "baseline": "baseline_no_secure_morphology",
+        "prior": {}
+      },
+      "source": "ps1",
+      "fov": 0.0125,
+      "options": [
+        "ps1"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=512&height=512&projection=TAN&ra=325.3110800&dec=51.7664300&fov=0.0125000&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/PanSTARRS/DR1/color-i-r-g",
+        "ext": "jpg",
+        "credit": "Pan-STARRS1 / STScI / University of Hawaii / CDS · public survey data, source acknowledgment; CDS HiPS ODbL 1.0",
+        "source": "https://registry.opendata.aws/mast-panstarrs/"
+      },
+      "state": "review_pending",
+      "image": "32486-ps1.jpg",
+      "sha256": "4302de9366829ba45de696e5a916e965207514d6f28e2c18583ffc3ad18f989f",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.0000152587890625,
+        "nearWhite": 0.00054168701171875,
+        "centerChannelClip": [
+          0.0010259567046270648,
+          0,
+          0
+        ]
+      },
+      "review": {
+        "outcome": "deferred",
+        "reason": "Saturation/false color, diffraction or survey artifact; no secure target morphology",
+        "visualReviewed": true
+      }
+    },
+    {
+      "target": {
+        "id": 10904,
+        "png": "007.3-15.7",
+        "name": "Kn J1905.2-2934",
+        "status": "P",
+        "ra": 286.32376,
+        "dec": -29.58167,
+        "major": 11,
+        "minor": null,
+        "priorityGap": true,
+        "baseline": "baseline_no_secure_morphology",
+        "prior": {}
+      },
+      "source": "ps1",
+      "fov": 0.0125,
+      "options": [
+        "ps1"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=512&height=512&projection=TAN&ra=286.3237600&dec=-29.5816700&fov=0.0125000&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/PanSTARRS/DR1/color-i-r-g",
+        "ext": "jpg",
+        "credit": "Pan-STARRS1 / STScI / University of Hawaii / CDS · public survey data, source acknowledgment; CDS HiPS ODbL 1.0",
+        "source": "https://registry.opendata.aws/mast-panstarrs/"
+      },
+      "state": "review_pending",
+      "image": "10904-ps1.jpg",
+      "sha256": "7f62afeab670430a047293f3ace317ce4a5db521f4ce1a882e506edb5cb4b403",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.000019073486328125,
+        "nearWhite": 0.000720977783203125,
+        "centerChannelClip": [
+          0,
+          0,
+          0
+        ]
+      },
+      "review": {
+        "outcome": "deferred",
+        "reason": "Saturation/false color, diffraction or survey artifact; no secure target morphology",
+        "visualReviewed": true
+      }
+    },
+    {
+      "target": {
+        "id": 2235,
+        "png": "005.0-10.1",
+        "name": "PPA J1837-2922",
+        "status": "P",
+        "ra": 279.39589,
+        "dec": -29.37834,
+        "major": 5.5,
+        "minor": 5.5,
+        "priorityGap": true,
+        "baseline": "baseline_no_secure_morphology",
+        "prior": {}
+      },
+      "source": "ps1",
+      "fov": 0.0125,
+      "options": [
+        "ps1"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=512&height=512&projection=TAN&ra=279.3958900&dec=-29.3783400&fov=0.0125000&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/PanSTARRS/DR1/color-i-r-g",
+        "ext": "jpg",
+        "credit": "Pan-STARRS1 / STScI / University of Hawaii / CDS · public survey data, source acknowledgment; CDS HiPS ODbL 1.0",
+        "source": "https://registry.opendata.aws/mast-panstarrs/"
+      },
+      "state": "review_pending",
+      "image": "2235-ps1.jpg",
+      "sha256": "989c0016c43b060a595051c6b25d01a451dc153136be06f4cb059efa7cd7b5a5",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.000026702880859375,
+        "nearWhite": 0.000698089599609375,
+        "centerChannelClip": [
+          0,
+          0,
+          0.006463527239150508
+        ]
+      },
+      "review": {
+        "outcome": "deferred",
+        "reason": "Saturation/false color, diffraction or survey artifact; no secure target morphology",
+        "visualReviewed": true
+      }
+    },
+    {
+      "target": {
+        "id": 404,
+        "png": "041.5+01.7",
+        "name": "PM 1-273",
+        "status": "L",
+        "ra": 285.27396,
+        "dec": 8.42667,
+        "major": null,
+        "minor": null,
+        "priorityGap": true,
+        "baseline": "baseline_no_secure_morphology",
+        "prior": {}
+      },
+      "source": "ps1",
+      "fov": 0.019444444444444445,
+      "options": [
+        "ps1"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=512&height=512&projection=TAN&ra=285.2739600&dec=8.4266700&fov=0.0194444&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/PanSTARRS/DR1/color-i-r-g",
+        "ext": "jpg",
+        "credit": "Pan-STARRS1 / STScI / University of Hawaii / CDS · public survey data, source acknowledgment; CDS HiPS ODbL 1.0",
+        "source": "https://registry.opendata.aws/mast-panstarrs/"
+      },
+      "state": "review_pending",
+      "image": "404-ps1.jpg",
+      "sha256": "8a31ab7dce52af254ae9a7fdb083b5bc9adea6dfbac74d050e85c71f47f3fc1d",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.00002288818359375,
+        "nearWhite": 0,
+        "centerChannelClip": [
+          0.0008891624773434561,
+          0,
+          0
+        ]
+      },
+      "review": {
+        "outcome": "deferred",
+        "reason": "Target morphology not securely resolved or distinguished from crowded/noisy field in actual displayed image",
+        "visualReviewed": true
+      }
+    },
+    {
+      "target": {
+        "id": 413,
+        "png": "043.2-02.0",
+        "name": "PM 2-40",
+        "status": "L",
+        "ra": 289.46066,
+        "dec": 8.25232,
+        "major": null,
+        "minor": null,
+        "priorityGap": true,
+        "baseline": "baseline_no_secure_morphology",
+        "prior": {}
+      },
+      "source": "ps1",
+      "fov": 0.019444444444444445,
+      "options": [
+        "ps1"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=512&height=512&projection=TAN&ra=289.4606600&dec=8.2523200&fov=0.0194444&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/PanSTARRS/DR1/color-i-r-g",
+        "ext": "jpg",
+        "credit": "Pan-STARRS1 / STScI / University of Hawaii / CDS · public survey data, source acknowledgment; CDS HiPS ODbL 1.0",
+        "source": "https://registry.opendata.aws/mast-panstarrs/"
+      },
+      "state": "review_pending",
+      "image": "413-ps1.jpg",
+      "sha256": "3fbecdc2ee3e5b292260570b7fa202b6a2df02af1b69ad839e29d514c33e7f5c",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.000041961669921875,
+        "nearWhite": 0.00037384033203125,
+        "centerChannelClip": [
+          0.006053144557299682,
+          0.004206422488970966,
+          0.00010259567046270647
+        ]
+      },
+      "review": {
+        "outcome": "deferred",
+        "reason": "Target morphology not securely resolved or distinguished from crowded/noisy field in actual displayed image",
+        "visualReviewed": true
+      }
+    },
+    {
+      "target": {
+        "id": 435,
+        "png": "047.2+01.7",
+        "name": "PM 1-286",
+        "status": "P",
+        "ra": 287.89929,
+        "dec": 13.51988,
+        "major": null,
+        "minor": null,
+        "priorityGap": true,
+        "baseline": "baseline_no_secure_morphology",
+        "prior": {}
+      },
+      "source": "ps1",
+      "fov": 0.019444444444444445,
+      "options": [
+        "ps1"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=512&height=512&projection=TAN&ra=287.8992900&dec=13.5198800&fov=0.0194444&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/PanSTARRS/DR1/color-i-r-g",
+        "ext": "jpg",
+        "credit": "Pan-STARRS1 / STScI / University of Hawaii / CDS · public survey data, source acknowledgment; CDS HiPS ODbL 1.0",
+        "source": "https://registry.opendata.aws/mast-panstarrs/"
+      },
+      "state": "review_pending",
+      "image": "435-ps1.jpg",
+      "sha256": "41536a7a869cc9887640097360463d81b1f74767704efb3499d7f05ab53fefa8",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.000026702880859375,
+        "nearWhite": 0,
+        "centerChannelClip": [
+          0,
+          0,
+          0
+        ]
+      },
+      "review": {
+        "outcome": "deferred",
+        "reason": "Target morphology not securely resolved or distinguished from crowded/noisy field in actual displayed image",
+        "visualReviewed": true
+      }
+    },
+    {
+      "target": {
+        "id": 443,
+        "png": "049.3+02.3",
+        "name": "PM 1-290",
+        "status": "L",
+        "ra": 288.32965,
+        "dec": 15.66104,
+        "major": null,
+        "minor": null,
+        "priorityGap": true,
+        "baseline": "baseline_no_secure_morphology",
+        "prior": {}
+      },
+      "source": "ps1",
+      "fov": 0.019444444444444445,
+      "options": [
+        "ps1",
+        "sdss"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=512&height=512&projection=TAN&ra=288.3296500&dec=15.6610400&fov=0.0194444&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/PanSTARRS/DR1/color-i-r-g",
+        "ext": "jpg",
+        "credit": "Pan-STARRS1 / STScI / University of Hawaii / CDS · public survey data, source acknowledgment; CDS HiPS ODbL 1.0",
+        "source": "https://registry.opendata.aws/mast-panstarrs/"
+      },
+      "state": "review_pending",
+      "image": "443-ps1.jpg",
+      "sha256": "a2b239c56c726f8b942d08fc2273d24bbbc621d8b17d11708b303d719c42fd21",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.000026702880859375,
+        "nearWhite": 0.00028228759765625,
+        "centerChannelClip": [
+          0,
+          0,
+          0
+        ]
+      },
+      "review": {
+        "outcome": "deferred",
+        "reason": "Saturation/false color, diffraction or survey artifact; no secure target morphology",
+        "visualReviewed": true
+      }
+    },
+    {
+      "target": {
+        "id": 536,
+        "png": "070.9+02.2",
+        "name": "PM 1-316",
+        "status": "P",
+        "ra": 300.22052,
+        "dec": 34.47283,
+        "major": null,
+        "minor": null,
+        "priorityGap": true,
+        "baseline": "baseline_no_secure_morphology",
+        "prior": {}
+      },
+      "source": "ps1",
+      "fov": 0.019444444444444445,
+      "options": [
+        "ps1",
+        "sdss"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=512&height=512&projection=TAN&ra=300.2205200&dec=34.4728300&fov=0.0194444&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/PanSTARRS/DR1/color-i-r-g",
+        "ext": "jpg",
+        "credit": "Pan-STARRS1 / STScI / University of Hawaii / CDS · public survey data, source acknowledgment; CDS HiPS ODbL 1.0",
+        "source": "https://registry.opendata.aws/mast-panstarrs/"
+      },
+      "state": "review_pending",
+      "image": "536-ps1.jpg",
+      "sha256": "a87804b22dd639dca8349aac4a5c5242139906961d16ab256473e412991c6b8c",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.000041961669921875,
+        "nearWhite": 0.00042724609375,
+        "centerChannelClip": [
+          0.0031120686707020962,
+          0.0020519134092541295,
+          0.00013679422728360863
+        ]
+      },
+      "review": {
+        "outcome": "deferred",
+        "reason": "Saturation/false color, diffraction or survey artifact; no secure target morphology",
+        "visualReviewed": true
+      }
+    },
+    {
+      "target": {
+        "id": 4623,
+        "png": "355.0-06.1",
+        "name": "PN PM 1-196",
+        "status": "P",
+        "ra": 269.72646,
+        "dec": -36.35456,
+        "major": null,
+        "minor": null,
+        "priorityGap": true,
+        "baseline": "baseline_no_secure_morphology",
+        "prior": {}
+      },
+      "source": "vphas",
+      "fov": 0.019444444444444445,
+      "options": [
+        "vphas",
+        "vphasha"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=512&height=512&projection=TAN&ra=269.7264600&dec=-36.3545600&fov=0.0194444&coordsys=icrs&format=png",
+      "metadata": {
+        "hips": "CDS/P/VPHAS/DR4/color",
+        "ext": "png",
+        "credit": "VPHAS+ collaboration / ESO Science Archive Facility (DOI 10.18727/archive/65) · CC BY 4.0 · CDS/CNRS/Université de Strasbourg HiPS, ODbL 1.0",
+        "source": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&fmt=html&get=record"
+      },
+      "state": "review_pending",
+      "image": "4623-vphas.png",
+      "sha256": "b3a8ffab531ed4d4306afdb199f4a53b0712c5c58d234f8ae75e1fbb4b755976",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.00037384033203125,
+        "nearWhite": 0,
+        "centerChannelClip": [
+          0.001060155261447967,
+          0,
+          0
+        ]
+      },
+      "review": {
+        "outcome": "deferred",
+        "reason": "Target morphology not securely resolved or distinguished from crowded/noisy field in actual displayed image",
+        "visualReviewed": true
+      }
+    },
+    {
+      "target": {
+        "id": 4624,
+        "png": "356.2-05.1",
+        "name": "K 5-37",
+        "status": "P",
+        "ra": 269.315,
+        "dec": -34.7929,
+        "major": null,
+        "minor": null,
+        "priorityGap": true,
+        "baseline": "baseline_no_secure_morphology",
+        "prior": {}
+      },
+      "source": "vphas",
+      "fov": 0.019444444444444445,
+      "options": [
+        "vphas",
+        "vphasha"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=512&height=512&projection=TAN&ra=269.3150000&dec=-34.7929000&fov=0.0194444&coordsys=icrs&format=png",
+      "metadata": {
+        "hips": "CDS/P/VPHAS/DR4/color",
+        "ext": "png",
+        "credit": "VPHAS+ collaboration / ESO Science Archive Facility (DOI 10.18727/archive/65) · CC BY 4.0 · CDS/CNRS/Université de Strasbourg HiPS, ODbL 1.0",
+        "source": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&fmt=html&get=record"
+      },
+      "state": "review_pending",
+      "image": "4624-vphas.png",
+      "sha256": "d868d2ac2acdaf35de5c342e08bc539396b2983c1e8c865f751c175985dbe258",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.00005340576171875,
+        "nearWhite": 0,
+        "centerChannelClip": [
+          0.00967819158031531,
+          0,
+          0
+        ]
+      },
+      "review": {
+        "outcome": "deferred",
+        "reason": "Compact point-like or color-clipped source; no reliably resolved PN shape",
+        "visualReviewed": true
+      }
+    },
+    {
+      "target": {
+        "id": 4689,
+        "png": "000.9-05.4",
+        "name": "PN PM 1-214",
+        "status": "P",
+        "ra": 272.40851,
+        "dec": -30.81486,
+        "major": null,
+        "minor": null,
+        "priorityGap": true,
+        "baseline": "baseline_no_secure_morphology",
+        "prior": {}
+      },
+      "source": "vphas",
+      "fov": 0.019444444444444445,
+      "options": [
+        "vphas",
+        "vphasha"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=512&height=512&projection=TAN&ra=272.4085100&dec=-30.8148600&fov=0.0194444&coordsys=icrs&format=png",
+      "metadata": {
+        "hips": "CDS/P/VPHAS/DR4/color",
+        "ext": "png",
+        "credit": "VPHAS+ collaboration / ESO Science Archive Facility (DOI 10.18727/archive/65) · CC BY 4.0 · CDS/CNRS/Université de Strasbourg HiPS, ODbL 1.0",
+        "source": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&fmt=html&get=record"
+      },
+      "state": "review_pending",
+      "image": "4689-vphas.png",
+      "sha256": "d5b439e1c662c1a8fa5043bb3e1066a3ff13a1fc5a716d09f1463c9047e34ff6",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.00028228759765625,
+        "nearWhite": 0.000392913818359375,
+        "centerChannelClip": [
+          0.00010259567046270647,
+          0,
+          0
+        ]
+      },
+      "review": {
+        "outcome": "deferred",
+        "reason": "Target morphology not securely resolved or distinguished from crowded/noisy field in actual displayed image",
+        "visualReviewed": true
+      }
+    },
+    {
+      "target": {
+        "id": 4784,
+        "png": "037.3+01.1",
+        "name": "PM 1-266",
+        "status": "P",
+        "ra": 283.83213,
+        "dec": 4.48975,
+        "major": null,
+        "minor": null,
+        "priorityGap": true,
+        "baseline": "baseline_no_secure_morphology",
+        "prior": {}
+      },
+      "source": "ps1",
+      "fov": 0.019444444444444445,
+      "options": [
+        "ps1"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=512&height=512&projection=TAN&ra=283.8321300&dec=4.4897500&fov=0.0194444&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/PanSTARRS/DR1/color-i-r-g",
+        "ext": "jpg",
+        "credit": "Pan-STARRS1 / STScI / University of Hawaii / CDS · public survey data, source acknowledgment; CDS HiPS ODbL 1.0",
+        "source": "https://registry.opendata.aws/mast-panstarrs/"
+      },
+      "state": "review_pending",
+      "image": "4784-ps1.jpg",
+      "sha256": "4ee0f5abe5ebead3083274da52947c132dfb5cc5c7b7823fce1bc0d1064a02a0",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.00002288818359375,
+        "nearWhite": 0,
+        "centerChannelClip": [
+          0.0003077870113881194,
+          0,
+          0
+        ]
+      },
+      "review": {
+        "outcome": "deferred",
+        "reason": "Target morphology not securely resolved or distinguished from crowded/noisy field in actual displayed image",
+        "visualReviewed": true
+      }
+    },
+    {
+      "target": {
+        "id": 4799,
+        "png": "042.6-00.8",
+        "name": "PM 1-288",
+        "status": "L",
+        "ra": 288.10615,
+        "dec": 8.25209,
+        "major": null,
+        "minor": null,
+        "priorityGap": true,
+        "baseline": "baseline_no_secure_morphology",
+        "prior": {}
+      },
+      "source": "ps1",
+      "fov": 0.019444444444444445,
+      "options": [
+        "ps1"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=512&height=512&projection=TAN&ra=288.1061500&dec=8.2520900&fov=0.0194444&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/PanSTARRS/DR1/color-i-r-g",
+        "ext": "jpg",
+        "credit": "Pan-STARRS1 / STScI / University of Hawaii / CDS · public survey data, source acknowledgment; CDS HiPS ODbL 1.0",
+        "source": "https://registry.opendata.aws/mast-panstarrs/"
+      },
+      "state": "review_pending",
+      "image": "4799-ps1.jpg",
+      "sha256": "1838676143a31486089add4258aed42070d2440eeda67af3f19b8c99327be1b6",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.000011444091796875,
+        "nearWhite": 0.000156402587890625,
+        "centerChannelClip": [
+          0.0038302383639410415,
+          0.0005813754659553367,
+          0.0004787797954926302
+        ]
+      },
+      "review": {
+        "outcome": "deferred",
+        "reason": "Target morphology not securely resolved or distinguished from crowded/noisy field in actual displayed image",
+        "visualReviewed": true
+      }
+    },
+    {
+      "target": {
+        "id": 4820,
+        "png": "057.8+01.4",
+        "name": "PM 1-306",
+        "status": "P",
+        "ra": 293.42252,
+        "dec": 22.70234,
+        "major": null,
+        "minor": null,
+        "priorityGap": true,
+        "baseline": "baseline_no_secure_morphology",
+        "prior": {}
+      },
+      "source": "ps1",
+      "fov": 0.019444444444444445,
+      "options": [
+        "ps1"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=512&height=512&projection=TAN&ra=293.4225200&dec=22.7023400&fov=0.0194444&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/PanSTARRS/DR1/color-i-r-g",
+        "ext": "jpg",
+        "credit": "Pan-STARRS1 / STScI / University of Hawaii / CDS · public survey data, source acknowledgment; CDS HiPS ODbL 1.0",
+        "source": "https://registry.opendata.aws/mast-panstarrs/"
+      },
+      "state": "review_pending",
+      "image": "4820-ps1.jpg",
+      "sha256": "6a503dfb1e52b3f967aa6e7a3b685ae1658303db60baad00cf10873eb3369676",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.00002288818359375,
+        "nearWhite": 0,
+        "centerChannelClip": [
+          0.0029752744434184877,
+          0.0009575595909852604,
+          0
+        ]
+      },
+      "review": {
+        "outcome": "deferred",
+        "reason": "Target morphology not securely resolved or distinguished from crowded/noisy field in actual displayed image",
+        "visualReviewed": true
+      }
+    },
+    {
+      "target": {
+        "id": 4821,
+        "png": "058.6+00.9",
+        "name": "PM 1-309",
+        "status": "P",
+        "ra": 294.37225,
+        "dec": 23.16294,
+        "major": null,
+        "minor": null,
+        "priorityGap": true,
+        "baseline": "baseline_no_secure_morphology",
+        "prior": {}
+      },
+      "source": "ps1",
+      "fov": 0.019444444444444445,
+      "options": [
+        "ps1"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=512&height=512&projection=TAN&ra=294.3722500&dec=23.1629400&fov=0.0194444&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/PanSTARRS/DR1/color-i-r-g",
+        "ext": "jpg",
+        "credit": "Pan-STARRS1 / STScI / University of Hawaii / CDS · public survey data, source acknowledgment; CDS HiPS ODbL 1.0",
+        "source": "https://registry.opendata.aws/mast-panstarrs/"
+      },
+      "state": "review_pending",
+      "image": "4821-ps1.jpg",
+      "sha256": "231a561bce386dac3069322769ba3744363f702d373c598f8b38edfe934aa82a",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.00005340576171875,
+        "nearWhite": 0.000553131103515625,
+        "centerChannelClip": [
+          0,
+          0,
+          0
+        ]
+      },
+      "review": {
+        "outcome": "deferred",
+        "reason": "Target morphology not securely resolved or distinguished from crowded/noisy field in actual displayed image",
+        "visualReviewed": true
+      }
+    },
+    {
+      "target": {
+        "id": 4823,
+        "png": "059.9+00.6",
+        "name": "PM 1-311",
+        "status": "P",
+        "ra": 295.31924,
+        "dec": 24.22413,
+        "major": null,
+        "minor": null,
+        "priorityGap": true,
+        "baseline": "baseline_no_secure_morphology",
+        "prior": {}
+      },
+      "source": "ps1",
+      "fov": 0.019444444444444445,
+      "options": [
+        "ps1",
+        "sdss"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=512&height=512&projection=TAN&ra=295.3192400&dec=24.2241300&fov=0.0194444&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/PanSTARRS/DR1/color-i-r-g",
+        "ext": "jpg",
+        "credit": "Pan-STARRS1 / STScI / University of Hawaii / CDS · public survey data, source acknowledgment; CDS HiPS ODbL 1.0",
+        "source": "https://registry.opendata.aws/mast-panstarrs/"
+      },
+      "state": "review_pending",
+      "image": "4823-ps1.jpg",
+      "sha256": "65cc92464dff36aa7c30366ae15ae50023c5132f5898cbf7526b2ddb5f7f04e1",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.000026702880859375,
+        "nearWhite": 0.000469207763671875,
+        "centerChannelClip": [
+          0.0009233610341643582,
+          0,
+          0
+        ]
+      },
+      "review": {
+        "outcome": "deferred",
+        "reason": "Target morphology not securely resolved or distinguished from crowded/noisy field in actual displayed image",
+        "visualReviewed": true
+      }
+    },
+    {
+      "target": {
+        "id": 4824,
+        "png": "061.2-00.0",
+        "name": "PM 1-314",
+        "status": "P",
+        "ra": 296.72325,
+        "dec": 24.88991,
+        "major": null,
+        "minor": null,
+        "priorityGap": true,
+        "baseline": "baseline_no_secure_morphology",
+        "prior": {}
+      },
+      "source": "ps1",
+      "fov": 0.019444444444444445,
+      "options": [
+        "ps1"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=512&height=512&projection=TAN&ra=296.7232500&dec=24.8899100&fov=0.0194444&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/PanSTARRS/DR1/color-i-r-g",
+        "ext": "jpg",
+        "credit": "Pan-STARRS1 / STScI / University of Hawaii / CDS · public survey data, source acknowledgment; CDS HiPS ODbL 1.0",
+        "source": "https://registry.opendata.aws/mast-panstarrs/"
+      },
+      "state": "review_pending",
+      "image": "4824-ps1.jpg",
+      "sha256": "9c83c5e4b941bbbe1b25d9bb94e0ca4dbed09b55d370ab1cb57179c3b46b74ec",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.00003814697265625,
+        "nearWhite": 0.000213623046875,
+        "centerChannelClip": [
+          0.0005471769091344345,
+          0,
+          0.00013679422728360863
+        ]
+      },
+      "review": {
+        "outcome": "deferred",
+        "reason": "Saturation/false color, diffraction or survey artifact; no secure target morphology",
+        "visualReviewed": true
+      }
+    },
+    {
+      "target": {
+        "id": 4829,
+        "png": "069.6-01.0",
+        "name": "PM 1-319",
+        "status": "L",
+        "ra": 302.65696,
+        "dec": 31.63239,
+        "major": null,
+        "minor": null,
+        "priorityGap": true,
+        "baseline": "baseline_no_secure_morphology",
+        "prior": {}
+      },
+      "source": "ps1",
+      "fov": 0.019444444444444445,
+      "options": [
+        "ps1",
+        "sdss"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=512&height=512&projection=TAN&ra=302.6569600&dec=31.6323900&fov=0.0194444&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/PanSTARRS/DR1/color-i-r-g",
+        "ext": "jpg",
+        "credit": "Pan-STARRS1 / STScI / University of Hawaii / CDS · public survey data, source acknowledgment; CDS HiPS ODbL 1.0",
+        "source": "https://registry.opendata.aws/mast-panstarrs/"
+      },
+      "state": "review_pending",
+      "image": "4829-ps1.jpg",
+      "sha256": "682ad88fff18780e803f4eec743fbd76d7253b35f11098c623b3b462fcc8a40a",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.000030517578125,
+        "nearWhite": 0.000518798828125,
+        "centerChannelClip": [
+          0,
+          0,
+          0
+        ]
+      },
+      "review": {
+        "outcome": "deferred",
+        "reason": "Compact point-like or color-clipped source; no reliably resolved PN shape",
+        "visualReviewed": true
+      }
+    },
+    {
+      "target": {
+        "id": 9597,
+        "png": "117.9+01.6",
+        "name": "IRAS 00032+6348",
+        "status": "P",
+        "ra": 1.47275,
+        "dec": 64.08767,
+        "major": null,
+        "minor": null,
+        "priorityGap": true,
+        "baseline": "baseline_no_secure_morphology",
+        "prior": {}
+      },
+      "source": "ps1",
+      "fov": 0.019444444444444445,
+      "options": [
+        "ps1"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=512&height=512&projection=TAN&ra=1.4727500&dec=64.0876700&fov=0.0194444&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/PanSTARRS/DR1/color-i-r-g",
+        "ext": "jpg",
+        "credit": "Pan-STARRS1 / STScI / University of Hawaii / CDS · public survey data, source acknowledgment; CDS HiPS ODbL 1.0",
+        "source": "https://registry.opendata.aws/mast-panstarrs/"
+      },
+      "state": "review_pending",
+      "image": "9597-ps1.jpg",
+      "sha256": "621ca95c3211ee664ddb9945bc2d9c5560c1e7b953ef398701c5446621cf5a6d",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.000057220458984375,
+        "nearWhite": 0.00075531005859375,
+        "centerChannelClip": [
+          0.012790260251017408,
+          0.005129783523135324,
+          0.018296227899182654
+        ]
+      },
+      "review": {
+        "outcome": "deferred",
+        "reason": "Compact point-like or color-clipped source; no reliably resolved PN shape",
+        "visualReviewed": true
+      }
+    },
+    {
+      "target": {
+        "id": 9710,
+        "png": "157.9-02.2a",
+        "name": "IRAS 04260+4513",
+        "status": "P",
+        "ra": 67.41333,
+        "dec": 45.33147,
+        "major": null,
+        "minor": null,
+        "priorityGap": true,
+        "baseline": "baseline_no_secure_morphology",
+        "prior": {}
+      },
+      "source": "ps1",
+      "fov": 0.019444444444444445,
+      "options": [
+        "ps1"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=512&height=512&projection=TAN&ra=67.4133300&dec=45.3314700&fov=0.0194444&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/PanSTARRS/DR1/color-i-r-g",
+        "ext": "jpg",
+        "credit": "Pan-STARRS1 / STScI / University of Hawaii / CDS · public survey data, source acknowledgment; CDS HiPS ODbL 1.0",
+        "source": "https://registry.opendata.aws/mast-panstarrs/"
+      },
+      "state": "review_pending",
+      "image": "9710-ps1.jpg",
+      "sha256": "764977a7be1c8ab860d506865cceaad2838266ea7804705d6eaa93a5a05a58aa",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.000030517578125,
+        "nearWhite": 0.000469207763671875,
+        "centerChannelClip": [
+          0,
+          0,
+          0
+        ]
+      },
+      "review": {
+        "outcome": "deferred",
+        "reason": "Target morphology not securely resolved or distinguished from crowded/noisy field in actual displayed image",
+        "visualReviewed": true
+      }
+    },
+    {
+      "target": {
+        "id": 9987,
+        "png": "044.9+02.5",
+        "name": "IPHAS J190414.21+115206.6",
+        "status": "P",
+        "ra": 286.0592,
+        "dec": 11.8685,
+        "major": null,
+        "minor": null,
+        "priorityGap": true,
+        "baseline": "baseline_no_secure_morphology",
+        "prior": {}
+      },
+      "source": "ps1",
+      "fov": 0.019444444444444445,
+      "options": [
+        "ps1"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=512&height=512&projection=TAN&ra=286.0592000&dec=11.8685000&fov=0.0194444&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/PanSTARRS/DR1/color-i-r-g",
+        "ext": "jpg",
+        "credit": "Pan-STARRS1 / STScI / University of Hawaii / CDS · public survey data, source acknowledgment; CDS HiPS ODbL 1.0",
+        "source": "https://registry.opendata.aws/mast-panstarrs/"
+      },
+      "state": "review_pending",
+      "image": "9987-ps1.jpg",
+      "sha256": "4a5fadbd68a923c6e467529a5141d47be2fd9570aebafafd50da2d458d0ce976",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.000087738037109375,
+        "nearWhite": 0.0001983642578125,
+        "centerChannelClip": [
+          0.0008207653637016518,
+          0,
+          0.0008549639205225539
+        ]
+      },
+      "review": {
+        "outcome": "deferred",
+        "reason": "Target morphology not securely resolved or distinguished from crowded/noisy field in actual displayed image",
+        "visualReviewed": true
+      }
+    },
+    {
+      "target": {
+        "id": 9996,
+        "png": "048.7+03.3",
+        "name": "IPHASX J190841.9+153332",
+        "status": "P",
+        "ra": 287.17437,
+        "dec": 15.55914,
+        "major": null,
+        "minor": null,
+        "priorityGap": true,
+        "baseline": "baseline_no_secure_morphology",
+        "prior": {}
+      },
+      "source": "ps1",
+      "fov": 0.019444444444444445,
+      "options": [
+        "ps1"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=512&height=512&projection=TAN&ra=287.1743700&dec=15.5591400&fov=0.0194444&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/PanSTARRS/DR1/color-i-r-g",
+        "ext": "jpg",
+        "credit": "Pan-STARRS1 / STScI / University of Hawaii / CDS · public survey data, source acknowledgment; CDS HiPS ODbL 1.0",
+        "source": "https://registry.opendata.aws/mast-panstarrs/"
+      },
+      "state": "review_pending",
+      "image": "9996-ps1.jpg",
+      "sha256": "963df50ef8491ab1809c8420c4818d40b526594e7ee5085f9c9d204a83be111e",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.000041961669921875,
+        "nearWhite": 0.00040435791015625,
+        "centerChannelClip": [
+          0,
+          0,
+          0
+        ]
+      },
+      "review": {
+        "outcome": "adopted",
+        "reason": "緑色の楕円状リングが中心座標に一致．HASH Possibleのまま．中心64×64px非飽和",
+        "visualReviewed": true
+      }
+    },
+    {
+      "target": {
+        "id": 10011,
+        "png": "050.0+01.7",
+        "name": "IPHAS J191701.33+155947.8",
+        "status": "P",
+        "ra": 289.25555,
+        "dec": 15.99661,
+        "major": null,
+        "minor": null,
+        "priorityGap": true,
+        "baseline": "baseline_no_secure_morphology",
+        "prior": {}
+      },
+      "source": "ps1",
+      "fov": 0.019444444444444445,
+      "options": [
+        "ps1",
+        "sdss"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=512&height=512&projection=TAN&ra=289.2555500&dec=15.9966100&fov=0.0194444&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/PanSTARRS/DR1/color-i-r-g",
+        "ext": "jpg",
+        "credit": "Pan-STARRS1 / STScI / University of Hawaii / CDS · public survey data, source acknowledgment; CDS HiPS ODbL 1.0",
+        "source": "https://registry.opendata.aws/mast-panstarrs/"
+      },
+      "state": "review_pending",
+      "image": "10011-ps1.jpg",
+      "sha256": "a5cb4ea1e8e725cd5a7fe4c0d0ebd8af2fd1d7237715537ae3d9aa1bd5ccb4f1",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.000026702880859375,
+        "nearWhite": 0,
+        "centerChannelClip": [
+          0.001504736500119695,
+          0,
+          0
+        ]
+      },
+      "review": {
+        "outcome": "deferred",
+        "reason": "Saturation/false color, diffraction or survey artifact; no secure target morphology",
+        "visualReviewed": true
+      }
+    },
+    {
+      "target": {
+        "id": 10014,
+        "png": "048.7+00.9",
+        "name": "IPHASX J191727.2+142735",
+        "status": "L",
+        "ra": 289.36362,
+        "dec": 14.45972,
+        "major": null,
+        "minor": null,
+        "priorityGap": true,
+        "baseline": "baseline_no_secure_morphology",
+        "prior": {}
+      },
+      "source": "ps1",
+      "fov": 0.019444444444444445,
+      "options": [
+        "ps1"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=512&height=512&projection=TAN&ra=289.3636200&dec=14.4597200&fov=0.0194444&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/PanSTARRS/DR1/color-i-r-g",
+        "ext": "jpg",
+        "credit": "Pan-STARRS1 / STScI / University of Hawaii / CDS · public survey data, source acknowledgment; CDS HiPS ODbL 1.0",
+        "source": "https://registry.opendata.aws/mast-panstarrs/"
+      },
+      "state": "review_pending",
+      "image": "10014-ps1.jpg",
+      "sha256": "c133873f31b4b44d07373ca538734be7bd073c38a743062218f6b9b63e334451",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.00006103515625,
+        "nearWhite": 0.0003814697265625,
+        "centerChannelClip": [
+          0.0016073321705824014,
+          0.0029410758865975857,
+          0.03560069765055915
+        ]
+      },
+      "review": {
+        "outcome": "deferred",
+        "reason": "Saturation/false color, diffraction or survey artifact; no secure target morphology",
+        "visualReviewed": true
+      }
+    },
+    {
+      "target": {
+        "id": 10017,
+        "png": "044.8-01.6",
+        "name": "IPHAS J191907.59+094849.8",
+        "status": "P",
+        "ra": 289.78162,
+        "dec": 9.81383,
+        "major": null,
+        "minor": null,
+        "priorityGap": true,
+        "baseline": "baseline_no_secure_morphology",
+        "prior": {}
+      },
+      "source": "ps1",
+      "fov": 0.019444444444444445,
+      "options": [
+        "ps1"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=512&height=512&projection=TAN&ra=289.7816200&dec=9.8138300&fov=0.0194444&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/PanSTARRS/DR1/color-i-r-g",
+        "ext": "jpg",
+        "credit": "Pan-STARRS1 / STScI / University of Hawaii / CDS · public survey data, source acknowledgment; CDS HiPS ODbL 1.0",
+        "source": "https://registry.opendata.aws/mast-panstarrs/"
+      },
+      "state": "review_pending",
+      "image": "10017-ps1.jpg",
+      "sha256": "6c227444dc9314398ed96f3282ca14d885e89e214095c39f2a83ad2ae83dd6a8",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.000011444091796875,
+        "nearWhite": 0,
+        "centerChannelClip": [
+          0,
+          0,
+          0
+        ]
+      },
+      "review": {
+        "outcome": "deferred",
+        "reason": "Saturation/false color, diffraction or survey artifact; no secure target morphology",
+        "visualReviewed": true
+      }
+    },
+    {
+      "target": {
+        "id": 10028,
+        "png": "051.8+01.7",
+        "name": "IRAS 19183+1727",
+        "status": "P",
+        "ra": 290.13174,
+        "dec": 17.54697,
+        "major": null,
+        "minor": null,
+        "priorityGap": true,
+        "baseline": "baseline_no_secure_morphology",
+        "prior": {}
+      },
+      "source": "ps1",
+      "fov": 0.019444444444444445,
+      "options": [
+        "ps1"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=512&height=512&projection=TAN&ra=290.1317400&dec=17.5469700&fov=0.0194444&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/PanSTARRS/DR1/color-i-r-g",
+        "ext": "jpg",
+        "credit": "Pan-STARRS1 / STScI / University of Hawaii / CDS · public survey data, source acknowledgment; CDS HiPS ODbL 1.0",
+        "source": "https://registry.opendata.aws/mast-panstarrs/"
+      },
+      "state": "review_pending",
+      "image": "10028-ps1.jpg",
+      "sha256": "504e19966b20e15142335ff11fd3993800ef7f66d1d046c2455e118161e14537",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.000064849853515625,
+        "nearWhite": 0.000244140625,
+        "centerChannelClip": [
+          0.006292534455045997,
+          0.0035224513525529224,
+          0.0020519134092541295
+        ]
+      },
+      "review": {
+        "outcome": "deferred",
+        "reason": "Target morphology not securely resolved or distinguished from crowded/noisy field in actual displayed image",
+        "visualReviewed": true
+      }
+    },
+    {
+      "target": {
+        "id": 10029,
+        "png": "052.0+01.7",
+        "name": "IPHAS J192054.53+174607.9",
+        "status": "L",
+        "ra": 290.2272,
+        "dec": 17.76886,
+        "major": null,
+        "minor": null,
+        "priorityGap": true,
+        "baseline": "baseline_no_secure_morphology",
+        "prior": {}
+      },
+      "source": "ps1",
+      "fov": 0.019444444444444445,
+      "options": [
+        "ps1"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=512&height=512&projection=TAN&ra=290.2272000&dec=17.7688600&fov=0.0194444&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/PanSTARRS/DR1/color-i-r-g",
+        "ext": "jpg",
+        "credit": "Pan-STARRS1 / STScI / University of Hawaii / CDS · public survey data, source acknowledgment; CDS HiPS ODbL 1.0",
+        "source": "https://registry.opendata.aws/mast-panstarrs/"
+      },
+      "state": "review_pending",
+      "image": "10029-ps1.jpg",
+      "sha256": "472ddcf285ff40af04384e60768f9f63438a3926ed5e831d78a85fa6a048812d",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.0000152587890625,
+        "nearWhite": 0.00008392333984375,
+        "centerChannelClip": [
+          0.005847953216374269,
+          0.0007523682500598475,
+          0.0008207653637016518
+        ]
+      },
+      "review": {
+        "outcome": "deferred",
+        "reason": "Saturation/false color, diffraction or survey artifact; no secure target morphology",
+        "visualReviewed": true
+      }
+    },
+    {
+      "target": {
+        "id": 10041,
+        "png": "044.3-04.1",
+        "name": "IPHAS J192717.94+081429.4",
+        "status": "P",
+        "ra": 291.82474,
+        "dec": 8.2415,
+        "major": null,
+        "minor": null,
+        "priorityGap": true,
+        "baseline": "baseline_no_secure_morphology",
+        "prior": {}
+      },
+      "source": "ps1",
+      "fov": 0.019444444444444445,
+      "options": [
+        "ps1"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=512&height=512&projection=TAN&ra=291.8247400&dec=8.2415000&fov=0.0194444&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/PanSTARRS/DR1/color-i-r-g",
+        "ext": "jpg",
+        "credit": "Pan-STARRS1 / STScI / University of Hawaii / CDS · public survey data, source acknowledgment; CDS HiPS ODbL 1.0",
+        "source": "https://registry.opendata.aws/mast-panstarrs/"
+      },
+      "state": "review_pending",
+      "image": "10041-ps1.jpg",
+      "sha256": "7f01976018115c4eb68c4b50340756b21a48f2c3264605aae1260b2ce49d6393",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.00003814697265625,
+        "nearWhite": 0.000141143798828125,
+        "centerChannelClip": [
+          0.0012311480455524776,
+          0,
+          0.002770083102493075
+        ]
+      },
+      "review": {
+        "outcome": "deferred",
+        "reason": "Target morphology not securely resolved or distinguished from crowded/noisy field in actual displayed image",
+        "visualReviewed": true
+      }
+    },
+    {
+      "target": {
+        "id": 10045,
+        "png": "056.0+01.7",
+        "name": "IPHAS J192847.9+211922",
+        "status": "L",
+        "ra": 292.19971,
+        "dec": 21.323,
+        "major": null,
+        "minor": null,
+        "priorityGap": true,
+        "baseline": "baseline_no_secure_morphology",
+        "prior": {}
+      },
+      "source": "ps1",
+      "fov": 0.019444444444444445,
+      "options": [
+        "ps1"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=512&height=512&projection=TAN&ra=292.1997100&dec=21.3230000&fov=0.0194444&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/PanSTARRS/DR1/color-i-r-g",
+        "ext": "jpg",
+        "credit": "Pan-STARRS1 / STScI / University of Hawaii / CDS · public survey data, source acknowledgment; CDS HiPS ODbL 1.0",
+        "source": "https://registry.opendata.aws/mast-panstarrs/"
+      },
+      "state": "review_pending",
+      "image": "10045-ps1.jpg",
+      "sha256": "39269a344b360839260db8e30c963c3d6be848ef1f131f35e65c7035d55f4560",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.0000457763671875,
+        "nearWhite": 0,
+        "centerChannelClip": [
+          0,
+          0,
+          0
+        ]
+      },
+      "review": {
+        "outcome": "deferred",
+        "reason": "Saturation/false color, diffraction or survey artifact; no secure target morphology",
+        "visualReviewed": true
+      }
+    },
+    {
+      "target": {
+        "id": 10065,
+        "png": "061.9+02.1",
+        "name": "IPHAS XJ193949.8+264047",
+        "status": "P",
+        "ra": 294.95746,
+        "dec": 26.67983,
+        "major": null,
+        "minor": null,
+        "priorityGap": true,
+        "baseline": "baseline_no_secure_morphology",
+        "prior": {}
+      },
+      "source": "ps1",
+      "fov": 0.019444444444444445,
+      "options": [
+        "ps1"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=512&height=512&projection=TAN&ra=294.9574600&dec=26.6798300&fov=0.0194444&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/PanSTARRS/DR1/color-i-r-g",
+        "ext": "jpg",
+        "credit": "Pan-STARRS1 / STScI / University of Hawaii / CDS · public survey data, source acknowledgment; CDS HiPS ODbL 1.0",
+        "source": "https://registry.opendata.aws/mast-panstarrs/"
+      },
+      "state": "review_pending",
+      "image": "10065-ps1.jpg",
+      "sha256": "fc05dfb32cf208b3abd530af5be1747c9ad9936392a5731621b0082b9bfa2e0c",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.00006866455078125,
+        "nearWhite": 0.000469207763671875,
+        "centerChannelClip": [
+          0.019527375944735133,
+          0.0014705379432987929,
+          0.008105057966553812
+        ]
+      },
+      "review": {
+        "outcome": "deferred",
+        "reason": "Saturation/false color, diffraction or survey artifact; no secure target morphology",
+        "visualReviewed": true
+      }
+    },
+    {
+      "target": {
+        "id": 10081,
+        "png": "060.7-00.5",
+        "name": "IPHAS J194727.51+241502.1",
+        "status": "P",
+        "ra": 296.86462,
+        "dec": 24.25058,
+        "major": null,
+        "minor": null,
+        "priorityGap": true,
+        "baseline": "baseline_no_secure_morphology",
+        "prior": {}
+      },
+      "source": "ps1",
+      "fov": 0.019444444444444445,
+      "options": [
+        "ps1",
+        "sdss"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=512&height=512&projection=TAN&ra=296.8646200&dec=24.2505800&fov=0.0194444&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/PanSTARRS/DR1/color-i-r-g",
+        "ext": "jpg",
+        "credit": "Pan-STARRS1 / STScI / University of Hawaii / CDS · public survey data, source acknowledgment; CDS HiPS ODbL 1.0",
+        "source": "https://registry.opendata.aws/mast-panstarrs/"
+      },
+      "state": "review_pending",
+      "image": "10081-ps1.jpg",
+      "sha256": "efd357fc16b7dabf3db02dd9d2a190534988efda63b50361a77cc9e2120bd80d",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.00005340576171875,
+        "nearWhite": 0.000152587890625,
+        "centerChannelClip": [
+          0,
+          0,
+          0
+        ]
+      },
+      "review": {
+        "outcome": "deferred",
+        "reason": "Target morphology not securely resolved or distinguished from crowded/noisy field in actual displayed image",
+        "visualReviewed": true
+      }
+    },
+    {
+      "target": {
+        "id": 10086,
+        "png": "058.3-02.9",
+        "name": "IPHAS J195116.18+205954.2",
+        "status": "P",
+        "ra": 297.81741,
+        "dec": 20.99839,
+        "major": null,
+        "minor": null,
+        "priorityGap": true,
+        "baseline": "baseline_no_secure_morphology",
+        "prior": {}
+      },
+      "source": "ps1",
+      "fov": 0.019444444444444445,
+      "options": [
+        "ps1"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=512&height=512&projection=TAN&ra=297.8174100&dec=20.9983900&fov=0.0194444&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/PanSTARRS/DR1/color-i-r-g",
+        "ext": "jpg",
+        "credit": "Pan-STARRS1 / STScI / University of Hawaii / CDS · public survey data, source acknowledgment; CDS HiPS ODbL 1.0",
+        "source": "https://registry.opendata.aws/mast-panstarrs/"
+      },
+      "state": "review_pending",
+      "image": "10086-ps1.jpg",
+      "sha256": "307a635c6a693c14aab80d3e1cf2dd2cbd2bbcb7a9a137c395bcc3e1d1a4d398",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.00002288818359375,
+        "nearWhite": 0.000026702880859375,
+        "centerChannelClip": [
+          0,
+          0,
+          0.00017099278410451078
+        ]
+      },
+      "review": {
+        "outcome": "deferred",
+        "reason": "Target morphology not securely resolved or distinguished from crowded/noisy field in actual displayed image",
+        "visualReviewed": true
+      }
+    },
+    {
+      "target": {
+        "id": 10089,
+        "png": "060.3-02.0",
+        "name": "IPHAS J195224.67+230856.2",
+        "status": "P",
+        "ra": 298.10278,
+        "dec": 23.14894,
+        "major": null,
+        "minor": null,
+        "priorityGap": true,
+        "baseline": "baseline_no_secure_morphology",
+        "prior": {}
+      },
+      "source": "ps1",
+      "fov": 0.019444444444444445,
+      "options": [
+        "ps1"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=512&height=512&projection=TAN&ra=298.1027800&dec=23.1489400&fov=0.0194444&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/PanSTARRS/DR1/color-i-r-g",
+        "ext": "jpg",
+        "credit": "Pan-STARRS1 / STScI / University of Hawaii / CDS · public survey data, source acknowledgment; CDS HiPS ODbL 1.0",
+        "source": "https://registry.opendata.aws/mast-panstarrs/"
+      },
+      "state": "review_pending",
+      "image": "10089-ps1.jpg",
+      "sha256": "bbc7232501065405812ea77fa421dae0bf83e85b8f440d00bfc47b2dbbd158c0",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.000087738037109375,
+        "nearWhite": 0.000514984130859375,
+        "centerChannelClip": [
+          0,
+          0,
+          0
+        ]
+      },
+      "review": {
+        "outcome": "deferred",
+        "reason": "Saturation/false color, diffraction or survey artifact; no secure target morphology",
+        "visualReviewed": true
+      }
+    },
+    {
+      "target": {
+        "id": 10093,
+        "png": "061.1-01.8",
+        "name": "IPHAS J195323.06+235533.4",
+        "status": "P",
+        "ra": 298.34607,
+        "dec": 23.92594,
+        "major": null,
+        "minor": null,
+        "priorityGap": true,
+        "baseline": "baseline_no_secure_morphology",
+        "prior": {}
+      },
+      "source": "ps1",
+      "fov": 0.019444444444444445,
+      "options": [
+        "ps1"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=512&height=512&projection=TAN&ra=298.3460700&dec=23.9259400&fov=0.0194444&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/PanSTARRS/DR1/color-i-r-g",
+        "ext": "jpg",
+        "credit": "Pan-STARRS1 / STScI / University of Hawaii / CDS · public survey data, source acknowledgment; CDS HiPS ODbL 1.0",
+        "source": "https://registry.opendata.aws/mast-panstarrs/"
+      },
+      "state": "review_pending",
+      "image": "10093-ps1.jpg",
+      "sha256": "170c45cb5a98c1530c8e4fb96deb373411cdf41fae11bae6e61e6155f25d8488",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.000030517578125,
+        "nearWhite": 0.000408172607421875,
+        "centerChannelClip": [
+          0,
+          0,
+          0
+        ]
+      },
+      "review": {
+        "outcome": "adopted",
+        "reason": "恒星PSFより広い緑色小円盤が中心座標に一致．HASH Possibleのまま．中心64×64px非飽和",
+        "visualReviewed": true
+      }
+    },
+    {
+      "target": {
+        "id": 10097,
+        "png": "068.1+01.9",
+        "name": "IPHAS J195509.17+315416.6",
+        "status": "P",
+        "ra": 298.78821,
+        "dec": 31.90461,
+        "major": null,
+        "minor": null,
+        "priorityGap": true,
+        "baseline": "baseline_no_secure_morphology",
+        "prior": {}
+      },
+      "source": "ps1",
+      "fov": 0.019444444444444445,
+      "options": [
+        "ps1"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=512&height=512&projection=TAN&ra=298.7882100&dec=31.9046100&fov=0.0194444&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/PanSTARRS/DR1/color-i-r-g",
+        "ext": "jpg",
+        "credit": "Pan-STARRS1 / STScI / University of Hawaii / CDS · public survey data, source acknowledgment; CDS HiPS ODbL 1.0",
+        "source": "https://registry.opendata.aws/mast-panstarrs/"
+      },
+      "state": "review_pending",
+      "image": "10097-ps1.jpg",
+      "sha256": "37012485fdcfc7c598879fd2bd58863d390ab8ec0a983e483f3f76126f152b24",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.00002288818359375,
+        "nearWhite": 0,
+        "centerChannelClip": [
+          0,
+          0,
+          0
+        ]
+      },
+      "review": {
+        "outcome": "deferred",
+        "reason": "Target morphology not securely resolved or distinguished from crowded/noisy field in actual displayed image",
+        "visualReviewed": true
+      }
+    },
+    {
+      "target": {
+        "id": 10099,
+        "png": "067.6+01.4",
+        "name": "IPHAS J195549.80+311340.0",
+        "status": "P",
+        "ra": 298.95749,
+        "dec": 31.22778,
+        "major": null,
+        "minor": null,
+        "priorityGap": true,
+        "baseline": "baseline_no_secure_morphology",
+        "prior": {}
+      },
+      "source": "ps1",
+      "fov": 0.019444444444444445,
+      "options": [
+        "ps1"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=512&height=512&projection=TAN&ra=298.9574900&dec=31.2277800&fov=0.0194444&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/PanSTARRS/DR1/color-i-r-g",
+        "ext": "jpg",
+        "credit": "Pan-STARRS1 / STScI / University of Hawaii / CDS · public survey data, source acknowledgment; CDS HiPS ODbL 1.0",
+        "source": "https://registry.opendata.aws/mast-panstarrs/"
+      },
+      "state": "review_pending",
+      "image": "10099-ps1.jpg",
+      "sha256": "ca41cc4a6e1844c952cbac11b951bd745208169d727e014da2cd92e98fb9a5ed",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.0000457763671875,
+        "nearWhite": 0.00017547607421875,
+        "centerChannelClip": [
+          0,
+          0,
+          0
+        ]
+      },
+      "review": {
+        "outcome": "deferred",
+        "reason": "Saturation/false color, diffraction or survey artifact; no secure target morphology",
+        "visualReviewed": true
+      }
+    },
+    {
+      "target": {
+        "id": 10102,
+        "png": "070.2+02.2",
+        "name": "IPHAS J195912.66+335003.9",
+        "status": "P",
+        "ra": 299.80276,
+        "dec": 33.83442,
+        "major": null,
+        "minor": null,
+        "priorityGap": true,
+        "baseline": "baseline_no_secure_morphology",
+        "prior": {}
+      },
+      "source": "ps1",
+      "fov": 0.019444444444444445,
+      "options": [
+        "ps1",
+        "sdss"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=512&height=512&projection=TAN&ra=299.8027600&dec=33.8344200&fov=0.0194444&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/PanSTARRS/DR1/color-i-r-g",
+        "ext": "jpg",
+        "credit": "Pan-STARRS1 / STScI / University of Hawaii / CDS · public survey data, source acknowledgment; CDS HiPS ODbL 1.0",
+        "source": "https://registry.opendata.aws/mast-panstarrs/"
+      },
+      "state": "review_pending",
+      "image": "10102-ps1.jpg",
+      "sha256": "83b60c2cce10bac94c9bfbd138572d2a4638770f27204a44a6c31536a8ecca01",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.00003814697265625,
+        "nearWhite": 0.000072479248046875,
+        "centerChannelClip": [
+          0,
+          0,
+          0
+        ]
+      },
+      "review": {
+        "outcome": "deferred",
+        "reason": "Saturation/false color, diffraction or survey artifact; no secure target morphology",
+        "visualReviewed": true
+      }
+    },
+    {
+      "target": {
+        "id": 10107,
+        "png": "070.0+01.8a",
+        "name": "IRAS 19581+3320",
+        "status": "P",
+        "ra": 300.02875,
+        "dec": 33.48361,
+        "major": null,
+        "minor": null,
+        "priorityGap": true,
+        "baseline": "baseline_no_secure_morphology",
+        "prior": {}
+      },
+      "source": "ps1",
+      "fov": 0.019444444444444445,
+      "options": [
+        "ps1",
+        "sdss"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=512&height=512&projection=TAN&ra=300.0287500&dec=33.4836100&fov=0.0194444&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/PanSTARRS/DR1/color-i-r-g",
+        "ext": "jpg",
+        "credit": "Pan-STARRS1 / STScI / University of Hawaii / CDS · public survey data, source acknowledgment; CDS HiPS ODbL 1.0",
+        "source": "https://registry.opendata.aws/mast-panstarrs/"
+      },
+      "state": "review_pending",
+      "image": "10107-ps1.jpg",
+      "sha256": "2c3eb0e3446c6742b8a5b275310573cb8359a8167ac166e8ce750fd9f727c730",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.00012969970703125,
+        "nearWhite": 0.000896453857421875,
+        "centerChannelClip": [
+          0.007831469511986594,
+          0.003283061454806607,
+          0.01627851304674943
+        ]
+      },
+      "review": {
+        "outcome": "deferred",
+        "reason": "Compact point-like or color-clipped source; no reliably resolved PN shape",
+        "visualReviewed": true
+      }
+    },
+    {
+      "target": {
+        "id": 10110,
+        "png": "070.2+01.6",
+        "name": "2MASS J20011443+3331220",
+        "status": "P",
+        "ra": 300.31012,
+        "dec": 33.52283,
+        "major": null,
+        "minor": null,
+        "priorityGap": true,
+        "baseline": "baseline_no_secure_morphology",
+        "prior": {}
+      },
+      "source": "ps1",
+      "fov": 0.019444444444444445,
+      "options": [
+        "ps1",
+        "sdss"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=512&height=512&projection=TAN&ra=300.3101200&dec=33.5228300&fov=0.0194444&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/PanSTARRS/DR1/color-i-r-g",
+        "ext": "jpg",
+        "credit": "Pan-STARRS1 / STScI / University of Hawaii / CDS · public survey data, source acknowledgment; CDS HiPS ODbL 1.0",
+        "source": "https://registry.opendata.aws/mast-panstarrs/"
+      },
+      "state": "review_pending",
+      "image": "10110-ps1.jpg",
+      "sha256": "b31252531cebec3bea73f6123d340f85d1e14411b1c7745fc7776035dd9d8712",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.000026702880859375,
+        "nearWhite": 0.000274658203125,
+        "centerChannelClip": [
+          0.00027358845456721727,
+          0,
+          0
+        ]
+      },
+      "review": {
+        "outcome": "deferred",
+        "reason": "Compact point-like or color-clipped source; no reliably resolved PN shape",
+        "visualReviewed": true
+      }
+    },
+    {
+      "target": {
+        "id": 10149,
+        "png": "073.7+00.0",
+        "name": "IPHAS J201714.26+353927.4",
+        "status": "P",
+        "ra": 304.30942,
+        "dec": 35.65761,
+        "major": null,
+        "minor": null,
+        "priorityGap": true,
+        "baseline": "baseline_no_secure_morphology",
+        "prior": {}
+      },
+      "source": "ps1",
+      "fov": 0.019444444444444445,
+      "options": [
+        "ps1"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=512&height=512&projection=TAN&ra=304.3094200&dec=35.6576100&fov=0.0194444&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/PanSTARRS/DR1/color-i-r-g",
+        "ext": "jpg",
+        "credit": "Pan-STARRS1 / STScI / University of Hawaii / CDS · public survey data, source acknowledgment; CDS HiPS ODbL 1.0",
+        "source": "https://registry.opendata.aws/mast-panstarrs/"
+      },
+      "state": "review_pending",
+      "image": "10149-ps1.jpg",
+      "sha256": "b8e5e56739a6e042922d45f912b97f05789ef6a258a5a807d064e7d3b4b6cc9f",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.0000152587890625,
+        "nearWhite": 0.00019073486328125,
+        "centerChannelClip": [
+          0,
+          0,
+          0
+        ]
+      },
+      "review": {
+        "outcome": "deferred",
+        "reason": "Target morphology not securely resolved or distinguished from crowded/noisy field in actual displayed image",
+        "visualReviewed": true
+      }
+    },
+    {
+      "target": {
+        "id": 10307,
+        "png": "102.7+03.7",
+        "name": "IPHAS J215919.15+594009.9",
+        "status": "P",
+        "ra": 329.8298,
+        "dec": 59.66942,
+        "major": null,
+        "minor": null,
+        "priorityGap": true,
+        "baseline": "baseline_no_secure_morphology",
+        "prior": {}
+      },
+      "source": "ps1",
+      "fov": 0.019444444444444445,
+      "options": [
+        "ps1"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=512&height=512&projection=TAN&ra=329.8298000&dec=59.6694200&fov=0.0194444&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/PanSTARRS/DR1/color-i-r-g",
+        "ext": "jpg",
+        "credit": "Pan-STARRS1 / STScI / University of Hawaii / CDS · public survey data, source acknowledgment; CDS HiPS ODbL 1.0",
+        "source": "https://registry.opendata.aws/mast-panstarrs/"
+      },
+      "state": "review_pending",
+      "image": "10307-ps1.jpg",
+      "sha256": "88563168774cc4df87165dfdf91011a18330cc4452b3a9ab056bda7bc5e0967a",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.000034332275390625,
+        "nearWhite": 0.0008392333984375,
+        "centerChannelClip": [
+          0.0034198556820902158,
+          0.0005471769091344345,
+          0.0007181696932389454
+        ]
+      },
+      "review": {
+        "outcome": "deferred",
+        "reason": "Target morphology not securely resolved or distinguished from crowded/noisy field in actual displayed image",
+        "visualReviewed": true
+      }
+    },
+    {
+      "target": {
+        "id": 10883,
+        "png": "079.8+08.6",
+        "name": "Kn 27",
+        "status": "P",
+        "ra": 299.00375,
+        "dec": 45.38806,
+        "major": null,
+        "minor": null,
+        "priorityGap": true,
+        "baseline": "baseline_no_secure_morphology",
+        "prior": {}
+      },
+      "source": "ps1",
+      "fov": 0.019444444444444445,
+      "options": [
+        "ps1"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=512&height=512&projection=TAN&ra=299.0037500&dec=45.3880600&fov=0.0194444&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/PanSTARRS/DR1/color-i-r-g",
+        "ext": "jpg",
+        "credit": "Pan-STARRS1 / STScI / University of Hawaii / CDS · public survey data, source acknowledgment; CDS HiPS ODbL 1.0",
+        "source": "https://registry.opendata.aws/mast-panstarrs/"
+      },
+      "state": "review_pending",
+      "image": "10883-ps1.jpg",
+      "sha256": "a881e3e10d38445e50f2bb193526904c1a92d10562efd601afe2353e07403ddd",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.0000457763671875,
+        "nearWhite": 0.000263214111328125,
+        "centerChannelClip": [
+          0.006292534455045997,
+          0.0019835162956123253,
+          0.004172223932150063
+        ]
+      },
+      "review": {
+        "outcome": "deferred",
+        "reason": "Target morphology not securely resolved or distinguished from crowded/noisy field in actual displayed image",
+        "visualReviewed": true
+      }
+    },
+    {
+      "target": {
+        "id": 10892,
+        "png": "015.6-18.9",
+        "name": "Kn 54",
+        "status": "P",
+        "ra": 293.00458,
+        "dec": -23.44944,
+        "major": null,
+        "minor": null,
+        "priorityGap": true,
+        "baseline": "baseline_no_secure_morphology",
+        "prior": {}
+      },
+      "source": "ps1",
+      "fov": 0.019444444444444445,
+      "options": [
+        "ps1"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=512&height=512&projection=TAN&ra=293.0045800&dec=-23.4494400&fov=0.0194444&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/PanSTARRS/DR1/color-i-r-g",
+        "ext": "jpg",
+        "credit": "Pan-STARRS1 / STScI / University of Hawaii / CDS · public survey data, source acknowledgment; CDS HiPS ODbL 1.0",
+        "source": "https://registry.opendata.aws/mast-panstarrs/"
+      },
+      "state": "review_pending",
+      "image": "10892-ps1.jpg",
+      "sha256": "0d1ad07b8604daf648a2eb8efa9d51850b7bfa99752d8733c00268b82ed91a05",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.0000762939453125,
+        "nearWhite": 0.00035858154296875,
+        "centerChannelClip": [
+          0.010259567046270648,
+          0.0010259567046270648,
+          0.0028726787729557814
+        ]
+      },
+      "review": {
+        "outcome": "deferred",
+        "reason": "Target morphology not securely resolved or distinguished from crowded/noisy field in actual displayed image",
+        "visualReviewed": true
+      }
+    },
+    {
+      "target": {
+        "id": 10893,
+        "png": "016.6-10.5",
+        "name": "Kn 55",
+        "status": "P",
+        "ra": 285.14291,
+        "dec": -19.23722,
+        "major": null,
+        "minor": null,
+        "priorityGap": true,
+        "baseline": "baseline_no_secure_morphology",
+        "prior": {}
+      },
+      "source": "ps1",
+      "fov": 0.019444444444444445,
+      "options": [
+        "ps1"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=512&height=512&projection=TAN&ra=285.1429100&dec=-19.2372200&fov=0.0194444&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/PanSTARRS/DR1/color-i-r-g",
+        "ext": "jpg",
+        "credit": "Pan-STARRS1 / STScI / University of Hawaii / CDS · public survey data, source acknowledgment; CDS HiPS ODbL 1.0",
+        "source": "https://registry.opendata.aws/mast-panstarrs/"
+      },
+      "state": "review_pending",
+      "image": "10893-ps1.jpg",
+      "sha256": "1faadc57413d4c8ba3b2d84ff18dee8546874281ebb3e8364a35629c974e2efd",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.0008392333984375,
+        "nearWhite": 0.00051116943359375,
+        "centerChannelClip": [
+          0.001094353818268869,
+          0,
+          0
+        ]
+      },
+      "review": {
+        "outcome": "deferred",
+        "reason": "Saturation/false color, diffraction or survey artifact; no secure target morphology",
+        "visualReviewed": true
+      }
+    },
+    {
+      "target": {
+        "id": 10909,
+        "png": "015.4-19.4",
+        "name": "Kn J1933.6-2347",
+        "status": "P",
+        "ra": 293.41458,
+        "dec": -23.78778,
+        "major": null,
+        "minor": null,
+        "priorityGap": true,
+        "baseline": "baseline_no_secure_morphology",
+        "prior": {}
+      },
+      "source": "ps1",
+      "fov": 0.019444444444444445,
+      "options": [
+        "ps1"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=512&height=512&projection=TAN&ra=293.4145800&dec=-23.7877800&fov=0.0194444&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/PanSTARRS/DR1/color-i-r-g",
+        "ext": "jpg",
+        "credit": "Pan-STARRS1 / STScI / University of Hawaii / CDS · public survey data, source acknowledgment; CDS HiPS ODbL 1.0",
+        "source": "https://registry.opendata.aws/mast-panstarrs/"
+      },
+      "state": "review_pending",
+      "image": "10909-ps1.jpg",
+      "sha256": "29b2e55826bad9a145dbb67e907e9edba96d4ede1b7bf0fb52e08d701d2fea62",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.000057220458984375,
+        "nearWhite": 0.000095367431640625,
+        "centerChannelClip": [
+          0.008207653637016518,
+          0,
+          0.002770083102493075
+        ]
+      },
+      "review": {
+        "outcome": "deferred",
+        "reason": "Target morphology not securely resolved or distinguished from crowded/noisy field in actual displayed image",
+        "visualReviewed": true
+      }
+    },
+    {
+      "target": {
+        "id": 10910,
+        "png": "016.7-16.6",
+        "name": "Kn J1924.3-2134",
+        "status": "P",
+        "ra": 291.09,
+        "dec": -21.58139,
+        "major": null,
+        "minor": null,
+        "priorityGap": true,
+        "baseline": "baseline_no_secure_morphology",
+        "prior": {}
+      },
+      "source": "ps1",
+      "fov": 0.019444444444444445,
+      "options": [
+        "ps1"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=512&height=512&projection=TAN&ra=291.0900000&dec=-21.5813900&fov=0.0194444&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/PanSTARRS/DR1/color-i-r-g",
+        "ext": "jpg",
+        "credit": "Pan-STARRS1 / STScI / University of Hawaii / CDS · public survey data, source acknowledgment; CDS HiPS ODbL 1.0",
+        "source": "https://registry.opendata.aws/mast-panstarrs/"
+      },
+      "state": "review_pending",
+      "image": "10910-ps1.jpg",
+      "sha256": "0ea65c02c273bd4e9e88400dccfb11ae6164d2443b15aa124cc7729990754617",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.00003814697265625,
+        "nearWhite": 0.00058746337890625,
+        "centerChannelClip": [
+          0.010806743955405082,
+          0.004103826818508259,
+          0.006155740227762389
+        ]
+      },
+      "review": {
+        "outcome": "deferred",
+        "reason": "Target morphology not securely resolved or distinguished from crowded/noisy field in actual displayed image",
+        "visualReviewed": true
+      }
+    },
+    {
+      "target": {
+        "id": 10914,
+        "png": "078.3+14.0",
+        "name": "Kn J1924.6+4628",
+        "status": "P",
+        "ra": 291.16333,
+        "dec": 46.47833,
+        "major": null,
+        "minor": null,
+        "priorityGap": true,
+        "baseline": "baseline_no_secure_morphology",
+        "prior": {}
+      },
+      "source": "ps1",
+      "fov": 0.019444444444444445,
+      "options": [
+        "ps1"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=512&height=512&projection=TAN&ra=291.1633300&dec=46.4783300&fov=0.0194444&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/PanSTARRS/DR1/color-i-r-g",
+        "ext": "jpg",
+        "credit": "Pan-STARRS1 / STScI / University of Hawaii / CDS · public survey data, source acknowledgment; CDS HiPS ODbL 1.0",
+        "source": "https://registry.opendata.aws/mast-panstarrs/"
+      },
+      "state": "review_pending",
+      "image": "10914-ps1.jpg",
+      "sha256": "55d6211e7f4b75f7721df2b05a580c3061ee59f3dc77faade143277acdb755fa",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.00003814697265625,
+        "nearWhite": 0.000591278076171875,
+        "centerChannelClip": [
+          0,
+          0,
+          0
+        ]
+      },
+      "review": {
+        "outcome": "deferred",
+        "reason": "Saturation/false color, diffraction or survey artifact; no secure target morphology",
+        "visualReviewed": true
+      }
+    },
+    {
+      "target": {
+        "id": 12627,
+        "png": "047.6-00.3",
+        "name": "PM 1-296",
+        "status": "P",
+        "ra": 289.98239,
+        "dec": 12.96062,
+        "major": null,
+        "minor": null,
+        "priorityGap": true,
+        "baseline": "baseline_no_secure_morphology",
+        "prior": {}
+      },
+      "source": "ps1",
+      "fov": 0.019444444444444445,
+      "options": [
+        "ps1"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=512&height=512&projection=TAN&ra=289.9823900&dec=12.9606200&fov=0.0194444&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/PanSTARRS/DR1/color-i-r-g",
+        "ext": "jpg",
+        "credit": "Pan-STARRS1 / STScI / University of Hawaii / CDS · public survey data, source acknowledgment; CDS HiPS ODbL 1.0",
+        "source": "https://registry.opendata.aws/mast-panstarrs/"
+      },
+      "state": "review_pending",
+      "image": "12627-ps1.jpg",
+      "sha256": "e1c88d4459e900de98fff9add27e4fb68e559f010e0587cf2dcb0c9821cd0c7e",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.000057220458984375,
+        "nearWhite": 0.000034332275390625,
+        "centerChannelClip": [
+          0,
+          0,
+          0
+        ]
+      },
+      "review": {
+        "outcome": "deferred",
+        "reason": "Target morphology not securely resolved or distinguished from crowded/noisy field in actual displayed image",
+        "visualReviewed": true
+      }
+    },
+    {
+      "target": {
+        "id": 14548,
+        "png": "076.3-02.5",
+        "name": "MaCCo 2",
+        "status": "P",
+        "ra": 308.81675,
+        "dec": 36.19731,
+        "major": null,
+        "minor": null,
+        "priorityGap": true,
+        "baseline": "baseline_no_secure_morphology",
+        "prior": {}
+      },
+      "source": "ps1",
+      "fov": 0.019444444444444445,
+      "options": [
+        "ps1",
+        "sdss"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=512&height=512&projection=TAN&ra=308.8167500&dec=36.1973100&fov=0.0194444&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/PanSTARRS/DR1/color-i-r-g",
+        "ext": "jpg",
+        "credit": "Pan-STARRS1 / STScI / University of Hawaii / CDS · public survey data, source acknowledgment; CDS HiPS ODbL 1.0",
+        "source": "https://registry.opendata.aws/mast-panstarrs/"
+      },
+      "state": "review_pending",
+      "image": "14548-ps1.jpg",
+      "sha256": "5e0439ce7a35025116d758ab5f15cbaca8037c7f5af7c967e8bd5ac27a26b978",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.00002288818359375,
+        "nearWhite": 0.00081634521484375,
+        "centerChannelClip": [
+          0.011011935296330495,
+          0.00444581238671728,
+          0.017509661092301905
+        ]
+      },
+      "review": {
+        "outcome": "deferred",
+        "reason": "Saturation/false color, diffraction or survey artifact; no secure target morphology",
+        "visualReviewed": true
+      }
+    },
+    {
+      "target": {
+        "id": 15156,
+        "png": "353.2+05.9",
+        "name": "PM 1-125",
+        "status": "P",
+        "ra": 256.3488,
+        "dec": -31.22196,
+        "major": null,
+        "minor": null,
+        "priorityGap": true,
+        "baseline": "baseline_no_secure_morphology",
+        "prior": {}
+      },
+      "source": "vphas",
+      "fov": 0.019444444444444445,
+      "options": [
+        "vphas",
+        "vphasha"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=512&height=512&projection=TAN&ra=256.3488000&dec=-31.2219600&fov=0.0194444&coordsys=icrs&format=png",
+      "metadata": {
+        "hips": "CDS/P/VPHAS/DR4/color",
+        "ext": "png",
+        "credit": "VPHAS+ collaboration / ESO Science Archive Facility (DOI 10.18727/archive/65) · CC BY 4.0 · CDS/CNRS/Université de Strasbourg HiPS, ODbL 1.0",
+        "source": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&fmt=html&get=record"
+      },
+      "state": "review_pending",
+      "image": "15156-vphas.png",
+      "sha256": "7268e403f18ada0432163b207643b6136192c8b31b9773c8a575c9ac389dc9d3",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.0000457763671875,
+        "nearWhite": 0,
+        "centerChannelClip": [
+          0.0014705379432987929,
+          0,
+          0
+        ]
+      },
+      "review": {
+        "outcome": "deferred",
+        "reason": "Target morphology not securely resolved or distinguished from crowded/noisy field in actual displayed image",
+        "visualReviewed": true
+      }
+    },
+    {
+      "target": {
+        "id": 15374,
+        "png": "037.9+00.4",
+        "name": "IRAS 18564+0436",
+        "status": "L",
+        "ra": 284.75241,
+        "dec": 4.6811,
+        "major": null,
+        "minor": null,
+        "priorityGap": true,
+        "baseline": "baseline_no_secure_morphology",
+        "prior": {}
+      },
+      "source": "ps1",
+      "fov": 0.019444444444444445,
+      "options": [
+        "ps1"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=512&height=512&projection=TAN&ra=284.7524100&dec=4.6811000&fov=0.0194444&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/PanSTARRS/DR1/color-i-r-g",
+        "ext": "jpg",
+        "credit": "Pan-STARRS1 / STScI / University of Hawaii / CDS · public survey data, source acknowledgment; CDS HiPS ODbL 1.0",
+        "source": "https://registry.opendata.aws/mast-panstarrs/"
+      },
+      "state": "review_pending",
+      "image": "15374-ps1.jpg",
+      "sha256": "8a8ce3dba5f2ea18d5aeefded17059ac7e300876888a2915b235e9cee8356197",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.000026702880859375,
+        "nearWhite": 0,
+        "centerChannelClip": [
+          0,
+          0,
+          0
+        ]
+      },
+      "review": {
+        "outcome": "deferred",
+        "reason": "Target morphology not securely resolved or distinguished from crowded/noisy field in actual displayed image",
+        "visualReviewed": true
+      }
+    },
+    {
+      "target": {
+        "id": 17425,
+        "png": "043.5+00.0",
+        "name": "1631-598D",
+        "status": "P",
+        "ra": 287.73579,
+        "dec": 9.47683,
+        "major": null,
+        "minor": null,
+        "priorityGap": true,
+        "baseline": "baseline_no_secure_morphology",
+        "prior": {}
+      },
+      "source": "ps1",
+      "fov": 0.019444444444444445,
+      "options": [
+        "ps1"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=512&height=512&projection=TAN&ra=287.7357900&dec=9.4768300&fov=0.0194444&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/PanSTARRS/DR1/color-i-r-g",
+        "ext": "jpg",
+        "credit": "Pan-STARRS1 / STScI / University of Hawaii / CDS · public survey data, source acknowledgment; CDS HiPS ODbL 1.0",
+        "source": "https://registry.opendata.aws/mast-panstarrs/"
+      },
+      "state": "review_pending",
+      "image": "17425-ps1.jpg",
+      "sha256": "25f5a4743beb5de942de22a08c703917fec50bb48488df99670bc3df6e47a1aa",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.00003814697265625,
+        "nearWhite": 0.0000152587890625,
+        "centerChannelClip": [
+          0,
+          0,
+          0
+        ]
+      },
+      "review": {
+        "outcome": "deferred",
+        "reason": "Target morphology not securely resolved or distinguished from crowded/noisy field in actual displayed image",
+        "visualReviewed": true
+      }
+    },
+    {
+      "target": {
+        "id": 17426,
+        "png": "045.2-00.6",
+        "name": "1648-2717",
+        "status": "P",
+        "ra": 289.12708,
+        "dec": 10.68231,
+        "major": null,
+        "minor": null,
+        "priorityGap": true,
+        "baseline": "baseline_no_secure_morphology",
+        "prior": {}
+      },
+      "source": "ps1",
+      "fov": 0.019444444444444445,
+      "options": [
+        "ps1"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=512&height=512&projection=TAN&ra=289.1270800&dec=10.6823100&fov=0.0194444&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/PanSTARRS/DR1/color-i-r-g",
+        "ext": "jpg",
+        "credit": "Pan-STARRS1 / STScI / University of Hawaii / CDS · public survey data, source acknowledgment; CDS HiPS ODbL 1.0",
+        "source": "https://registry.opendata.aws/mast-panstarrs/"
+      },
+      "state": "review_pending",
+      "image": "17426-ps1.jpg",
+      "sha256": "2cb868a42682b50941f3e087666eda939bfdbbff8c6c9b2052eea825149119d3",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.000030517578125,
+        "nearWhite": 0.00016021728515625,
+        "centerChannelClip": [
+          0,
+          0,
+          0
+        ]
+      },
+      "review": {
+        "outcome": "deferred",
+        "reason": "Target morphology not securely resolved or distinguished from crowded/noisy field in actual displayed image",
+        "visualReviewed": true
+      }
+    },
+    {
+      "target": {
+        "id": 23136,
+        "png": "009.5-07.0",
+        "name": "Pa 109",
+        "status": "P",
+        "ra": 278.46438,
+        "dec": -24.04728,
+        "major": null,
+        "minor": null,
+        "priorityGap": true,
+        "baseline": "baseline_no_secure_morphology",
+        "prior": {}
+      },
+      "source": "vphas",
+      "fov": 0.019444444444444445,
+      "options": [
+        "vphas",
+        "ps1",
+        "vphasha"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=512&height=512&projection=TAN&ra=278.4643800&dec=-24.0472800&fov=0.0194444&coordsys=icrs&format=png",
+      "metadata": {
+        "hips": "CDS/P/VPHAS/DR4/color",
+        "ext": "png",
+        "credit": "VPHAS+ collaboration / ESO Science Archive Facility (DOI 10.18727/archive/65) · CC BY 4.0 · CDS/CNRS/Université de Strasbourg HiPS, ODbL 1.0",
+        "source": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&fmt=html&get=record"
+      },
+      "state": "review_pending",
+      "image": "23136-vphas.png",
+      "sha256": "865c82e1385b03e4da208a4a7ab582776a0af9b11a3e03524e1702acdf652412",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0,
+        "nearWhite": 0.00096893310546875,
+        "centerChannelClip": [
+          0.025751513286139324,
+          0.008344447864300126,
+          0.012687664580554701
+        ]
+      },
+      "review": {
+        "outcome": "deferred",
+        "reason": "Saturation/false color, diffraction or survey artifact; no secure target morphology",
+        "visualReviewed": true
+      }
+    },
+    {
+      "target": {
+        "id": 23346,
+        "png": "355.2+06.8",
+        "name": "Kn 123",
+        "status": "P",
+        "ra": 256.85958,
+        "dec": -29.06722,
+        "major": null,
+        "minor": null,
+        "priorityGap": true,
+        "baseline": "baseline_no_secure_morphology",
+        "prior": {}
+      },
+      "source": "vphas",
+      "fov": 0.019444444444444445,
+      "options": [
+        "vphas",
+        "ps1",
+        "vphasha"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=512&height=512&projection=TAN&ra=256.8595800&dec=-29.0672200&fov=0.0194444&coordsys=icrs&format=png",
+      "metadata": {
+        "hips": "CDS/P/VPHAS/DR4/color",
+        "ext": "png",
+        "credit": "VPHAS+ collaboration / ESO Science Archive Facility (DOI 10.18727/archive/65) · CC BY 4.0 · CDS/CNRS/Université de Strasbourg HiPS, ODbL 1.0",
+        "source": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&fmt=html&get=record"
+      },
+      "state": "review_pending",
+      "image": "23346-vphas.png",
+      "sha256": "0ff7a1235a53af7d85d7496cc51484c76d6346c03ff2afae1e81e6ca048ec552",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.000530242919921875,
+        "nearWhite": 0,
+        "centerChannelClip": [
+          0.011114530966793202,
+          0,
+          0.0007181696932389454
+        ]
+      },
+      "review": {
+        "outcome": "deferred",
+        "reason": "Compact point-like or color-clipped source; no reliably resolved PN shape",
+        "visualReviewed": true
+      }
+    },
+    {
+      "target": {
+        "id": 23348,
+        "png": "356.7+05.4",
+        "name": "Kn 125",
+        "status": "P",
+        "ra": 259.15375,
+        "dec": -28.63972,
+        "major": null,
+        "minor": null,
+        "priorityGap": true,
+        "baseline": "baseline_no_secure_morphology",
+        "prior": {}
+      },
+      "source": "vphas",
+      "fov": 0.019444444444444445,
+      "options": [
+        "vphas",
+        "ps1",
+        "vphasha"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=512&height=512&projection=TAN&ra=259.1537500&dec=-28.6397200&fov=0.0194444&coordsys=icrs&format=png",
+      "metadata": {
+        "hips": "CDS/P/VPHAS/DR4/color",
+        "ext": "png",
+        "credit": "VPHAS+ collaboration / ESO Science Archive Facility (DOI 10.18727/archive/65) · CC BY 4.0 · CDS/CNRS/Université de Strasbourg HiPS, ODbL 1.0",
+        "source": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&fmt=html&get=record"
+      },
+      "state": "review_pending",
+      "image": "23348-vphas.png",
+      "sha256": "ccb089014aa30af3d51d591228c861a342d8f201f0465802e410ea483e6f04e9",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.000118255615234375,
+        "nearWhite": 0.00002288818359375,
+        "centerChannelClip": [
+          0.0022913033070004448,
+          0.00044458123867172804,
+          0.00020519134092541295
+        ]
+      },
+      "review": {
+        "outcome": "deferred",
+        "reason": "Compact point-like or color-clipped source; no reliably resolved PN shape",
+        "visualReviewed": true
+      }
+    },
+    {
+      "target": {
+        "id": 23387,
+        "png": "008.9-05.3",
+        "name": "Pa 103",
+        "status": "L",
+        "ra": 276.52583,
+        "dec": -23.77778,
+        "major": null,
+        "minor": null,
+        "priorityGap": true,
+        "baseline": "baseline_no_secure_morphology",
+        "prior": {}
+      },
+      "source": "vphas",
+      "fov": 0.019444444444444445,
+      "options": [
+        "vphas",
+        "ps1",
+        "vphasha"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=512&height=512&projection=TAN&ra=276.5258300&dec=-23.7777800&fov=0.0194444&coordsys=icrs&format=png",
+      "metadata": {
+        "hips": "CDS/P/VPHAS/DR4/color",
+        "ext": "png",
+        "credit": "VPHAS+ collaboration / ESO Science Archive Facility (DOI 10.18727/archive/65) · CC BY 4.0 · CDS/CNRS/Université de Strasbourg HiPS, ODbL 1.0",
+        "source": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&fmt=html&get=record"
+      },
+      "state": "review_pending",
+      "image": "23387-vphas.png",
+      "sha256": "7d3f5b62f4087b6f48fd882129cb79bc852ad15b87bc5c6ae8b89f584f6f0df1",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.00000762939453125,
+        "nearWhite": 0,
+        "centerChannelClip": [
+          0.0009575595909852604,
+          0,
+          0
+        ]
+      },
+      "review": {
+        "outcome": "deferred",
+        "reason": "Target morphology not securely resolved or distinguished from crowded/noisy field in actual displayed image",
+        "visualReviewed": true
+      }
+    },
+    {
+      "target": {
+        "id": 23402,
+        "png": "045.3+00.9",
+        "name": "Pa 127",
+        "status": "L",
+        "ra": 287.7125,
+        "dec": 11.49722,
+        "major": null,
+        "minor": null,
+        "priorityGap": true,
+        "baseline": "baseline_no_secure_morphology",
+        "prior": {}
+      },
+      "source": "ps1",
+      "fov": 0.019444444444444445,
+      "options": [
+        "ps1"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=512&height=512&projection=TAN&ra=287.7125000&dec=11.4972200&fov=0.0194444&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/PanSTARRS/DR1/color-i-r-g",
+        "ext": "jpg",
+        "credit": "Pan-STARRS1 / STScI / University of Hawaii / CDS · public survey data, source acknowledgment; CDS HiPS ODbL 1.0",
+        "source": "https://registry.opendata.aws/mast-panstarrs/"
+      },
+      "state": "review_pending",
+      "image": "23402-ps1.jpg",
+      "sha256": "99861892d4ad537401dfeb0c72874805af29f6f6cc39f3fb8361f5f9bb4dc71e",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.00000762939453125,
+        "nearWhite": 0.000507354736328125,
+        "centerChannelClip": [
+          0.0011285523750897712,
+          0,
+          0
+        ]
+      },
+      "review": {
+        "outcome": "deferred",
+        "reason": "Target morphology not securely resolved or distinguished from crowded/noisy field in actual displayed image",
+        "visualReviewed": true
+      }
+    },
+    {
+      "target": {
+        "id": 23489,
+        "png": "024.0+05.7",
+        "name": "Pa 97",
+        "status": "P",
+        "ra": 273.64083,
+        "dec": -5.17111,
+        "major": null,
+        "minor": null,
+        "priorityGap": true,
+        "baseline": "baseline_no_secure_morphology",
+        "prior": {}
+      },
+      "source": "ps1",
+      "fov": 0.019444444444444445,
+      "options": [
+        "ps1"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=512&height=512&projection=TAN&ra=273.6408300&dec=-5.1711100&fov=0.0194444&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/PanSTARRS/DR1/color-i-r-g",
+        "ext": "jpg",
+        "credit": "Pan-STARRS1 / STScI / University of Hawaii / CDS · public survey data, source acknowledgment; CDS HiPS ODbL 1.0",
+        "source": "https://registry.opendata.aws/mast-panstarrs/"
+      },
+      "state": "review_pending",
+      "image": "23489-ps1.jpg",
+      "sha256": "1f6148df7edb371071b165280e1929befea2b85fd357c36467203d9ce9b5e1ec",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.000087738037109375,
+        "nearWhite": 0.000011444091796875,
+        "centerChannelClip": [
+          0.0010259567046270648,
+          0,
+          0
+        ]
+      },
+      "review": {
+        "outcome": "deferred",
+        "reason": "Target morphology not securely resolved or distinguished from crowded/noisy field in actual displayed image",
+        "visualReviewed": true
+      }
+    },
+    {
+      "target": {
+        "id": 23715,
+        "png": "046.9+00.2",
+        "name": "",
+        "status": "P",
+        "ra": 289.121,
+        "dec": 12.5975,
+        "major": null,
+        "minor": null,
+        "priorityGap": true,
+        "baseline": "baseline_no_secure_morphology",
+        "prior": {}
+      },
+      "source": "ps1",
+      "fov": 0.019444444444444445,
+      "options": [
+        "ps1"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=512&height=512&projection=TAN&ra=289.1210000&dec=12.5975000&fov=0.0194444&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/PanSTARRS/DR1/color-i-r-g",
+        "ext": "jpg",
+        "credit": "Pan-STARRS1 / STScI / University of Hawaii / CDS · public survey data, source acknowledgment; CDS HiPS ODbL 1.0",
+        "source": "https://registry.opendata.aws/mast-panstarrs/"
+      },
+      "state": "review_pending",
+      "image": "23715-ps1.jpg",
+      "sha256": "e48d89949b08e7665a221a5db88bbe379ecdac7f1575c285cf3a2b191f4972d7",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.000034332275390625,
+        "nearWhite": 0.000274658203125,
+        "centerChannelClip": [
+          0.0065319243527923124,
+          0.00222290619335864,
+          0.0043090181594336715
+        ]
+      },
+      "review": {
+        "outcome": "deferred",
+        "reason": "Compact point-like or color-clipped source; no reliably resolved PN shape",
+        "visualReviewed": true
+      }
+    },
+    {
+      "target": {
+        "id": 23890,
+        "png": "036.5+00.2",
+        "name": "",
+        "status": "P",
+        "ra": 284.327,
+        "dec": 3.30172,
+        "major": null,
+        "minor": null,
+        "priorityGap": true,
+        "baseline": "baseline_no_secure_morphology",
+        "prior": {}
+      },
+      "source": "ps1",
+      "fov": 0.019444444444444445,
+      "options": [
+        "ps1"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=512&height=512&projection=TAN&ra=284.3270000&dec=3.3017200&fov=0.0194444&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/PanSTARRS/DR1/color-i-r-g",
+        "ext": "jpg",
+        "credit": "Pan-STARRS1 / STScI / University of Hawaii / CDS · public survey data, source acknowledgment; CDS HiPS ODbL 1.0",
+        "source": "https://registry.opendata.aws/mast-panstarrs/"
+      },
+      "state": "review_pending",
+      "image": "23890-ps1.jpg",
+      "sha256": "4dad512f34fed268be12776f7fa55a6e0a6221ee1819ae8865219dd14be53abf",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.000019073486328125,
+        "nearWhite": 0,
+        "centerChannelClip": [
+          0.005676960432269758,
+          0,
+          0
+        ]
+      },
+      "review": {
+        "outcome": "deferred",
+        "reason": "Target morphology not securely resolved or distinguished from crowded/noisy field in actual displayed image",
+        "visualReviewed": true
+      }
+    }
+  ]
+}
