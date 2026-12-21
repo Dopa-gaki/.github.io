@@ -1,0 +1,35 @@
+name: PNmap DeMCELS SIA pilot
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/pnmap-demcels-sia-pilot.yml']
+permissions:
+  contents: read
+concurrency:
+  group: pnmap-survey-review
+  cancel-in-progress: false
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            pnmap-pn-image-audit/demcels_sia_review.py
+            pnmap-pn-image-audit/demcels-sia-pilot-20261221.json
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install astropy numpy pillow requests
+      - run: |
+          python -m py_compile pnmap-pn-image-audit/demcels_sia_review.py
+          python pnmap-pn-image-audit/demcels_sia_review.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pnmap-demcels-sia-pilot
+          path: review/
+          retention-days: 7
