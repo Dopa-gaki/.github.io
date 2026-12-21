@@ -1,0 +1,37 @@
+name: PNmap multi-survey coverage-first review
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/pnmap-all-survey-coverage-review.yml']
+permissions:
+  contents: read
+concurrency:
+  group: pnmap-survey-review
+  cancel-in-progress: false
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            pnmap-pn-image-audit/survey_cutout_batch.py
+            pnmap-pn-image-audit/all_survey_coverage_review.py
+            pnmap-pn-image-audit/all-survey-coverage-plan-20261221.json
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install requests numpy pillow astropy mocpy
+      - name: Check actual MOC coverage and retrieve bounded first batch
+        run: |
+          python -m py_compile pnmap-pn-image-audit/all_survey_coverage_review.py
+          python pnmap-pn-image-audit/all_survey_coverage_review.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pnmap-multi-survey-coverage-first-review
+          path: review/
+          retention-days: 7
