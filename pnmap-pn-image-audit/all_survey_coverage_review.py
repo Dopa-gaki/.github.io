@@ -43,17 +43,48 @@ def fov(t,s):
     small=s['key'].startswith('hst')
     if not major:major=6 if small else 25
     return min(5,max(10 if small else 45,2.8*major)/3600)
+# Discover exact published HiPS service roots once; the direct Moc.fits files are spatial MOCs.
+# The MocServer get=smoc endpoint returned SF-MOCs/HTTP 413 in the initial run.
+registry_url='https://alasky.cds.unistra.fr/hipslist'
+registry_data=fetch(registry_url)
+(out/'hipslist.txt').write_bytes(registry_data)
+registry={}
+for block in registry_data.decode('utf-8',errors='replace').replace('\r','').split('\n\n'):
+    props={}
+    for line in block.splitlines():
+        if '=' not in line or line.lstrip().startswith('#'):continue
+        k,v=line.split('=',1);props[k.strip()]=v.strip()
+    name=props.get('creator_did','').removeprefix('ivo://')
+    if name:registry[name]=props
+known={
+'hstcolor':'https://alasky.cds.unistra.fr/HST-hips/color',
+'hstha':'https://alasky.cds.unistra.fr/HST-hips/filter_Halpha_hips',
+'legacy10':'https://alasky.cds.unistra.fr/DESI-legacy-surveys/DR10/CDS_P_DESI-Legacy-Surveys_DR10_color',
+'sdss':'https://alasky.cds.unistra.fr/SDSS/DR9/color-alt',
+'sky':'https://alasky.cds.unistra.fr/Skymapper/DR4/CDS_P_Skymapper_DR4_color',
+'nsns':'https://alasky.cds.unistra.fr/simg.de/simg.de_P_NSNS_DR0_2_ohs8'}
+# Fix catalog identifier confirmed by the existing SDSS registry/plan.
+sources['sdss']['hips']='CDS/P/SDSS9/color-alt'
 coverage={}
 coordinates=SkyCoord([t['ra'] for t in targets]*u.deg,[t['dec'] for t in targets]*u.deg)
 for s in plan['sources']:
     if b.STOP.is_set():break
     key=s['key']
-    url='https://alasky.cds.unistra.fr/MocServer/query?'+urlencode(dict(ID=s['hips'],get='smoc',fmt='fits'))
+    props=registry.get(s['hips'],{})
+    mirrors=[v for k,v in props.items() if k.startswith('hips_service_url') and v.startswith('https://alasky.cds.unistra.fr/')]
+    base=mirrors[0] if mirrors else known.get(key)
+    url=base.rstrip('/')+'/Moc.fits' if base else None
     rec=dict(source=s,mocUrl=url,state='failed')
     try:
+        if not url:raise ValueError('Exact HiPS service root not found in CDS registry')
         data=fetch(url)
         path=out/(key+'-moc.fits');path.write_bytes(data)
         moc=MOC.from_fits(path)
+        if float(moc.sky_fraction)<=0:raise ValueError('Empty MOC; do not treat as no coverage')
+        expected=props.get('moc_sky_fraction')
+        if expected:
+            estimate=float(expected)
+            if estimate>0 and not (0.7*estimate<=float(moc.sky_fraction)<=1.3*estimate):raise ValueError('Unexpected MOC coverage relative to registry')
         fv=np.array([fov(t,s) for t in targets])
         # Nine-point coverage test, not a guarantee that pixels are finite.
         half=np.repeat(fv/2,9)
