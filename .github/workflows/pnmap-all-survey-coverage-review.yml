@@ -25,7 +25,7 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install requests numpy pillow astropy mocpy
-      - name: Check actual MOC coverage and retrieve bounded first batch
+      - name: Check direct spatial MOC coverage and retrieve bounded first batch
         run: |
           python -m py_compile pnmap-pn-image-audit/all_survey_coverage_review.py
           python pnmap-pn-image-audit/all_survey_coverage_review.py
