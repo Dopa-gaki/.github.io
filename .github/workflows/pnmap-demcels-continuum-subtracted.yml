@@ -1,0 +1,79 @@
+name: PNmap DeMCELS continuum subtracted pilot
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/pnmap-demcels-continuum-subtracted.yml']
+permissions:
+  contents: read
+concurrency:
+  group: pnmap-survey-review
+  cancel-in-progress: false
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            pnmap-pn-image-audit/demcels-continuum-subtracted-plan-20261221.json
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install requests numpy pillow astropy
+      - name: Retrieve exact continuum-subtracted FITS, no repeated SIA queries
+        run: |
+          python - <<'PY'
+          import json,io,time,pathlib,hashlib,requests,numpy as np
+          from astropy.io import fits
+          from astropy.wcs import WCS
+          from astropy.coordinates import SkyCoord
+          from astropy.nddata import Cutout2D
+          import astropy.units as u
+          from PIL import Image
+          from urllib.parse import urlparse
+          plan=json.loads(pathlib.Path('pnmap-pn-image-audit/demcels-continuum-subtracted-plan-20261221.json').read_text())
+          out=pathlib.Path('review');out.mkdir()
+          records=[];stopped=False;last=0.
+          for job in plan['jobs']:
+              if stopped:break
+              t=job['target'];k=job['band'];url=job['url'];rec=dict(**job,state='failed')
+              records.append(rec)
+              try:
+                  assert urlparse(url).scheme=='https' and urlparse(url).hostname=='datalab.noirlab.edu'
+                  time.sleep(max(0,last+1.5-time.monotonic()));last=time.monotonic()
+                  with requests.get(url,timeout=(10,45),stream=True) as r:
+                      if r.status_code in (429,503):stopped=True
+                      r.raise_for_status();data=bytearray()
+                      for c in r.iter_content(65536):
+                          data.extend(c)
+                          if len(data)>8*1024*1024:raise ValueError('Size cap')
+                  data=bytes(data);name=f"{t['id']}-{k}.fits";(out/name).write_bytes(data)
+                  with fits.open(io.BytesIO(data)) as h:
+                      hd=next(x for x in h if x.data is not None and x.data.ndim==2)
+                      w=WCS(hd.header).celestial
+                      c=SkyCoord(t['ra']*u.deg,t['dec']*u.deg)
+                      xx,yy=w.world_to_pixel(c)
+                      cut=Cutout2D(np.asarray(hd.data,dtype=float),c,30*u.arcsec,wcs=w,mode='strict')
+                      vals=cut.data[np.isfinite(cut.data)]
+                      if len(vals)<.95*cut.data.size:raise ValueError('Invalid coverage')
+                      # Robust background asinh visualization of measured continuum-subtracted data.
+                      lo,hi=np.percentile(vals,[40,99.99]);hi=max(hi,lo+1e-10)
+                      z=np.arcsinh(12*np.clip((cut.data-lo)/(hi-lo),0,1))/np.arcsinh(12)
+                      img=Image.fromarray(np.uint8(np.nan_to_num(z[::-1])*255)).resize((320,320),Image.Resampling.NEAREST)
+                      png=f"{t['id']}-{k}.png";img.save(out/png)
+                      rec.update(state='review_pending',fits=name,sha256=hashlib.sha256(data).hexdigest(),image=png,imageSha256=hashlib.sha256((out/png).read_bytes()).hexdigest(),targetPixel=[float(xx),float(yy)],nativeShape=list(cut.data.shape),stretch=[float(lo),float(hi)],finiteFraction=len(vals)/cut.data.size)
+              except Exception as e:
+                  if isinstance(e,(requests.ConnectionError,requests.Timeout)):stopped=True
+                  rec['error']=str(e)[:250]
+              (out/'results.json').write_text(json.dumps(records,ensure_ascii=False,indent=2))
+          (out/'summary.json').write_text(json.dumps(dict(planned=len(plan['jobs']),attempted=len(records),images=sum(r['state']=='review_pending' for r in records),stopped=stopped)))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pnmap-demcels-continuum-subtracted-review
+          path: review/
+          retention-days: 7
