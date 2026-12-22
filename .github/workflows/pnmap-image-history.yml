@@ -1,0 +1,46 @@
+name: PNmap image registration history
+on:
+  push:
+    paths: ['.github/workflows/pnmap-image-history.yml']
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  history:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - run: |
+          python - <<'PY'
+          import json,re,subprocess
+          path='assets/pnmap-app-20261205-dso-host-only.js'
+          def git(*args):
+              return subprocess.check_output(['git',*args]).decode()
+          history=git('log','--reverse','--first-parent','--format=%H %ct','--',path).splitlines()
+          previous={};dates={}
+          for entry in history:
+              sha,ts=entry.split()
+              src=git('show',sha+':'+path)
+              current={}
+              for key,pattern in [('pnOverviewProfiles',r'^\s*(\d+)\s*:\s*\{(.*)'),('featuredImages',r'''^\s*['"]([^'"]+)['"]\s*:\s*\{(.*)''')]:
+                  m=re.search(r'const\s+'+key+r'\s*=\s*\{(.*?)\n\};',src,re.S)
+                  if not m: continue
+                  for id,body in re.findall(pattern,m[1],re.M):
+                      if key=='pnOverviewProfiles' and 'releases' not in body:continue
+                      url=re.search(r'''(?:["']?url["']?)\s*:\s*["']([^"']+)''',body)
+                      if url:current[id]=url[1]
+              for id,url in current.items():
+                  if previous.get(id)!=url: dates[id]=int(ts)
+              previous=current
+          json.dump({k:dates[k] for k in previous},open('dates.json','w'))
+          print(len(history),len(previous))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: image-dates
+          path: dates.json
+          retention-days: 1
