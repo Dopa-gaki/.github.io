@@ -1,0 +1,77 @@
+name: PNmap large and medium nebula survey review
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/pnmap-large-next-20261222.yml']
+permissions:
+  contents: read
+concurrency:
+  group: pnmap-survey-review
+  cancel-in-progress: false
+jobs:
+  optical:
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            pnmap-pn-image-audit/survey_cutout_batch.py
+            pnmap-pn-image-audit/large-next-plan-20261222.json
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install requests numpy pillow
+      - name: Retrieve new survey images for 51 large and medium nebulae
+        run: |
+          python - <<'PY'
+          import json,sys,pathlib,time,concurrent.futures,io,hashlib,requests,numpy as np
+          from PIL import Image
+          from urllib.parse import urlencode
+          sys.path.insert(0,'pnmap-pn-image-audit')
+          import survey_cutout_batch as b
+          p=json.loads(pathlib.Path('pnmap-pn-image-audit/large-next-plan-20261222.json').read_text())['optical']
+          jobs=p['groups'][0];assert len(jobs)==51 and len({j['target']['id'] for j in jobs})==len(jobs)
+          out=pathlib.Path('review-opt1');out.mkdir();start=time.monotonic()
+          def go(j):
+              t=j['target'];key=j['source'];s=p['sources'][key];f=j['fov'];n=512
+              url=b.ENDPOINT+'?'+urlencode(dict(hips=s['hips'],width=n,height=n,projection='TAN',ra=f"{t['ra']:.7f}",dec=f"{t['dec']:.7f}",fov=f"{f:.7f}",coordsys='icrs',format=s['ext']))
+              rec=dict(**j,url=url,metadata=s,state='failed')
+              try:
+                  with b.LOCK:
+                      time.sleep(max(0,b.NEXT_REQUEST-time.monotonic()))
+                      if b.STOP.is_set():return rec
+                      b.NEXT_REQUEST=time.monotonic()+1.5
+                  with requests.get(url,timeout=(10,30),stream=True,headers={'User-Agent':'PNmap-survey-review/1.0 (bounded manual review)'}) as r:
+                      if r.status_code in (429,503):b.STOP.set()
+                      r.raise_for_status();data=bytearray()
+                      for c in r.iter_content(65536):
+                          data.extend(c)
+                          if len(data)>8*1024*1024:raise ValueError('size cap')
+                  im=Image.open(io.BytesIO(data));im.load();assert im.size==(n,n) and im.format==('JPEG' if s['ext']=='jpg' else 'PNG')
+                  a=np.asarray(im.convert('RGBA'));valid=a[:,:,3]>=250;lum=a[:,:,:3].max(axis=2);mid=np.s_[n//3:2*n//3,n//3:2*n//3]
+                  if valid.mean()<.95 or valid[mid].mean()<.99:raise ValueError('Incomplete coverage')
+                  if np.std(lum)<1 or np.ptp(lum)<3 or (lum==0).mean()>.75:raise ValueError('Blank or mostly zero')
+                  name=f"{t['id']}-{key}.{s['ext']}";(out/name).write_bytes(data)
+                  rec.update(state='review_pending',image=name,sha256=hashlib.sha256(data).hexdigest(),size=n,quality=dict(opaque=float(valid.mean()),zero=float((lum==0).mean()),nearWhite=float((a[:,:,:3].min(axis=2)>=249).mean()),centerChannelClip=(a[mid][:,:,:3]>=250).mean(axis=(0,1)).tolist()))
+              except Exception as e:
+                  if isinstance(e,(requests.ConnectionError,requests.Timeout)):b.STOP.set()
+                  rec['error']=str(e)[:200]
+              return rec
+          records=[]
+          with concurrent.futures.ThreadPoolExecutor(max_workers=2) as ex:
+              for i in range(0,len(jobs),2):
+                  if b.STOP.is_set():break
+                  records.extend(ex.map(go,jobs[i:i+2]))
+                  (out/'results.json').write_text(json.dumps(records,ensure_ascii=False))
+          (out/'results.json').write_text(json.dumps(records,ensure_ascii=False))
+          (out/'summary.json').write_text(json.dumps(dict(planned=len(jobs),processed=len(records),images=sum(r['state']=='review_pending' for r in records),stopped=b.STOP.is_set(),elapsedSeconds=round(time.monotonic()-start,2))))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pnmap-large-next-optical
+          path: review-opt1/
+          retention-days: 7
