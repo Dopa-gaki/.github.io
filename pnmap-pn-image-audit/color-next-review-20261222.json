@@ -1,0 +1,6973 @@
+{
+  "date": "2026-12-22 JST",
+  "artifacts": [
+    {
+      "id": 17526151137,
+      "run": 51009225349,
+      "sha256": "sha256:1e36af536e30fbdc16b2b53bd75d29faa1d972aac73090ff69aefecda87a3edf"
+    },
+    {
+      "id": 17527045124,
+      "run": 51009435564,
+      "sha256": "sha256:3fca60ee57ab653a0f6378a734ace37f150e4e316bc28fd08a3f47ffe9125fe7"
+    }
+  ],
+  "summary": {
+    "targets": 72,
+    "requests": 96,
+    "visualImages": 94,
+    "visualTargets": 71,
+    "adopted": 2,
+    "heldTargets": 68,
+    "baselineOnly": 1,
+    "noImage": 1,
+    "registered": 2351,
+    "total": 4692,
+    "large": 55
+  },
+  "method": "All images visually checked. RGB max and clip count at 254 within catalog radius, display only. Approximate red half-peak equivalent widths for target followed by three comparison stars, in display pixels. No detector saturation inference. DSS2 reference only, 23 matched NSNS pairs.",
+  "records": [
+    {
+      "target": {
+        "id": 9954,
+        "png": "032.8+01.5",
+        "name": "IPHAS J184546.74+003630.9",
+        "status": "T",
+        "ra": 281.44468,
+        "dec": 0.60878,
+        "major": 4,
+        "minor": null,
+        "priorityGap": false,
+        "baseline": null,
+        "prior": {
+          "ps1": {
+            "state": "previous_review_record",
+            "ledger": "multi-survey-expansion-review-20261218-wave3.json"
+          }
+        }
+      },
+      "source": "vphas",
+      "fov": 0.0125,
+      "options": [
+        "vphas",
+        "vphasha"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=512&height=512&projection=TAN&ra=281.4446800&dec=0.6087800&fov=0.0125000&coordsys=icrs&format=png",
+      "metadata": {
+        "hips": "CDS/P/VPHAS/DR4/color",
+        "ext": "png",
+        "credit": "VPHAS+ collaboration / ESO Science Archive Facility (DOI 10.18727/archive/65) · CC BY 4.0 · CDS/CNRS/Université de Strasbourg HiPS, ODbL 1.0",
+        "source": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&fmt=html&get=record"
+      },
+      "state": "review_pending",
+      "image": "9954-vphas.png",
+      "sha256": "316e499c24afc656ec0efc941090e837ca86c225c35bbf83ccefb84f2ce8312f",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.000080108642578125,
+        "nearWhite": 0,
+        "centerChannelClip": [
+          0,
+          0,
+          0
+        ]
+      },
+      "visualReviewed": true,
+      "roi": {
+        "radiusPx": 23,
+        "max": [
+          131,
+          44,
+          36
+        ],
+        "clip254Count": [
+          0,
+          0,
+          0
+        ],
+        "p98": [
+          123,
+          34,
+          30
+        ],
+        "central64max": [
+          131,
+          44,
+          36
+        ]
+      },
+      "decision": "adopted",
+      "reason": "Compact round red emission at coordinates, wider than nearby field stars. Internal structure limited.",
+      "redHalfPeakEquivalentWidthsPx": [
+        24.12,
+        20.12,
+        14.67,
+        10.7
+      ]
+    },
+    {
+      "target": {
+        "id": 4400,
+        "png": "033.4-00.6",
+        "name": "GLMP 844",
+        "status": "T",
+        "ra": 283.645,
+        "dec": 0.18462,
+        "major": 3.5,
+        "minor": null,
+        "priorityGap": false,
+        "baseline": null,
+        "prior": {
+          "ps1": {
+            "state": "previous_review_record",
+            "ledger": "multi-survey-expansion-review-20261218-wave3.json"
+          }
+        }
+      },
+      "source": "vphas",
+      "fov": 0.0125,
+      "options": [
+        "vphas",
+        "vphasha"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=512&height=512&projection=TAN&ra=283.6450000&dec=0.1846200&fov=0.0125000&coordsys=icrs&format=png",
+      "metadata": {
+        "hips": "CDS/P/VPHAS/DR4/color",
+        "ext": "png",
+        "credit": "VPHAS+ collaboration / ESO Science Archive Facility (DOI 10.18727/archive/65) · CC BY 4.0 · CDS/CNRS/Université de Strasbourg HiPS, ODbL 1.0",
+        "source": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&fmt=html&get=record"
+      },
+      "state": "review_pending",
+      "image": "4400-vphas.png",
+      "sha256": "78842bb8d9dd4927ec185294aa1fc37fe3e9f60b59b55f3c1e32b3355ed5d1a9",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.000148773193359375,
+        "nearWhite": 0,
+        "centerChannelClip": [
+          0,
+          0,
+          0
+        ]
+      },
+      "visualReviewed": true,
+      "roi": {
+        "radiusPx": 20,
+        "max": [
+          207,
+          57,
+          49
+        ],
+        "clip254Count": [
+          0,
+          0,
+          0
+        ],
+        "p98": [
+          201,
+          51,
+          36.7
+        ],
+        "central64max": [
+          207,
+          57,
+          49
+        ]
+      },
+      "decision": "adopted",
+      "reason": "Compact round red emission at coordinates, wider than nearby field stars. Internal structure limited.",
+      "redHalfPeakEquivalentWidthsPx": [
+        23.48,
+        16.47,
+        18.16,
+        15.26
+      ]
+    },
+    {
+      "target": {
+        "id": 23397,
+        "png": "035.9-02.1",
+        "name": "Pa 122",
+        "status": "L",
+        "ra": 286.10258,
+        "dec": 1.70683,
+        "major": 10,
+        "minor": 8,
+        "priorityGap": false,
+        "baseline": null,
+        "prior": {
+          "ps1": {
+            "state": "previous_review_record",
+            "ledger": "multi-survey-expansion-review-20261218-wave2.json"
+          }
+        }
+      },
+      "source": "vphas",
+      "fov": 0.0125,
+      "options": [
+        "vphas",
+        "vphasha"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=512&height=512&projection=TAN&ra=286.1025800&dec=1.7068300&fov=0.0125000&coordsys=icrs&format=png",
+      "metadata": {
+        "hips": "CDS/P/VPHAS/DR4/color",
+        "ext": "png",
+        "credit": "VPHAS+ collaboration / ESO Science Archive Facility (DOI 10.18727/archive/65) · CC BY 4.0 · CDS/CNRS/Université de Strasbourg HiPS, ODbL 1.0",
+        "source": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&fmt=html&get=record"
+      },
+      "state": "review_pending",
+      "image": "23397-vphas.png",
+      "sha256": "8b002b9812b749724cee386daf4181bc8f2c836e7ee2e7e7a224f56332096eb7",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0,
+        "nearWhite": 0,
+        "centerChannelClip": [
+          0,
+          0,
+          0
+        ]
+      },
+      "visualReviewed": true,
+      "roi": {
+        "radiusPx": 57,
+        "max": [
+          71,
+          45,
+          47
+        ],
+        "clip254Count": [
+          0,
+          0,
+          0
+        ],
+        "p98": [
+          52,
+          33,
+          31
+        ],
+        "central64max": [
+          71,
+          45,
+          47
+        ]
+      },
+      "decision": "held",
+      "reason": "No securely distinguishable extended morphology"
+    },
+    {
+      "target": {
+        "id": 23454,
+        "png": "035.9-02.9",
+        "name": "Pa 50",
+        "status": "L",
+        "ra": 286.88083,
+        "dec": 1.30611,
+        "major": 18,
+        "minor": 18,
+        "priorityGap": false,
+        "baseline": null,
+        "prior": {
+          "ps1": {
+            "state": "previous_review_record",
+            "ledger": "ps1-batch5-review-20261213.json"
+          }
+        }
+      },
+      "source": "vphas",
+      "fov": 0.014,
+      "options": [
+        "vphas",
+        "vphasha"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=512&height=512&projection=TAN&ra=286.8808300&dec=1.3061100&fov=0.0140000&coordsys=icrs&format=png",
+      "metadata": {
+        "hips": "CDS/P/VPHAS/DR4/color",
+        "ext": "png",
+        "credit": "VPHAS+ collaboration / ESO Science Archive Facility (DOI 10.18727/archive/65) · CC BY 4.0 · CDS/CNRS/Université de Strasbourg HiPS, ODbL 1.0",
+        "source": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&fmt=html&get=record"
+      },
+      "state": "review_pending",
+      "image": "23454-vphas.png",
+      "sha256": "ed54b5e8fc710e5b2fdd57829249b758af5f96e7ca9aacf5f0e06a1b947a6c4e",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0,
+        "nearWhite": 0,
+        "centerChannelClip": [
+          0.0021545090797168358,
+          0,
+          0
+        ]
+      },
+      "visualReviewed": true,
+      "roi": {
+        "radiusPx": 91,
+        "max": [
+          251,
+          210,
+          183
+        ],
+        "clip254Count": [
+          0,
+          0,
+          0
+        ],
+        "p98": [
+          131,
+          91,
+          68
+        ],
+        "central64max": [
+          209,
+          178,
+          164
+        ]
+      },
+      "decision": "held",
+      "reason": "No securely distinguishable extended morphology"
+    },
+    {
+      "target": {
+        "id": 11548,
+        "png": "034.8+01.3",
+        "name": "UWISH2 PN 1",
+        "status": "L",
+        "ra": 282.5587,
+        "dec": 2.3022,
+        "major": 7.5,
+        "minor": null,
+        "priorityGap": false,
+        "baseline": null,
+        "prior": {
+          "ps1": {
+            "state": "previous_review_record",
+            "ledger": "multi-survey-expansion-review-20261218-wave2.json"
+          }
+        }
+      },
+      "source": "vphas",
+      "fov": 0.0125,
+      "options": [
+        "vphas",
+        "vphasha"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=512&height=512&projection=TAN&ra=282.5587000&dec=2.3022000&fov=0.0125000&coordsys=icrs&format=png",
+      "metadata": {
+        "hips": "CDS/P/VPHAS/DR4/color",
+        "ext": "png",
+        "credit": "VPHAS+ collaboration / ESO Science Archive Facility (DOI 10.18727/archive/65) · CC BY 4.0 · CDS/CNRS/Université de Strasbourg HiPS, ODbL 1.0",
+        "source": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&fmt=html&get=record"
+      },
+      "state": "review_pending",
+      "image": "11548-vphas.png",
+      "sha256": "00a3fe326e2345a4a27858a7b304197b4e0dce3f137750c6dae30691dd2abace",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.000087738037109375,
+        "nearWhite": 0,
+        "centerChannelClip": [
+          0,
+          0,
+          0
+        ]
+      },
+      "visualReviewed": true,
+      "roi": {
+        "radiusPx": 43,
+        "max": [
+          44,
+          25,
+          36
+        ],
+        "clip254Count": [
+          0,
+          0,
+          0
+        ],
+        "p98": [
+          32,
+          17,
+          24
+        ],
+        "central64max": [
+          44,
+          21,
+          32
+        ]
+      },
+      "decision": "held",
+      "reason": "No securely distinguishable extended morphology"
+    },
+    {
+      "target": {
+        "id": 32830,
+        "png": "035.2-01.6",
+        "name": "Ra 73",
+        "status": "L",
+        "ra": 285.38308,
+        "dec": 1.34475,
+        "major": 6,
+        "minor": null,
+        "priorityGap": false,
+        "baseline": null,
+        "prior": {
+          "ps1": {
+            "state": "previous_review_record",
+            "ledger": "multi-survey-expansion-review-20261218-wave2.json"
+          }
+        }
+      },
+      "source": "vphas",
+      "fov": 0.0125,
+      "options": [
+        "vphas",
+        "vphasha"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=512&height=512&projection=TAN&ra=285.3830800&dec=1.3447500&fov=0.0125000&coordsys=icrs&format=png",
+      "metadata": {
+        "hips": "CDS/P/VPHAS/DR4/color",
+        "ext": "png",
+        "credit": "VPHAS+ collaboration / ESO Science Archive Facility (DOI 10.18727/archive/65) · CC BY 4.0 · CDS/CNRS/Université de Strasbourg HiPS, ODbL 1.0",
+        "source": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&fmt=html&get=record"
+      },
+      "state": "review_pending",
+      "image": "32830-vphas.png",
+      "sha256": "e0473a3f845ba07477eb311c67df758c9731162f949116eb1ee3a42ce1b48fed",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.003421783447265625,
+        "nearWhite": 0,
+        "centerChannelClip": [
+          0,
+          0,
+          0
+        ]
+      },
+      "visualReviewed": true,
+      "roi": {
+        "radiusPx": 34,
+        "max": [
+          80,
+          34,
+          31
+        ],
+        "clip254Count": [
+          0,
+          0,
+          0
+        ],
+        "p98": [
+          49.4,
+          27,
+          23
+        ],
+        "central64max": [
+          80,
+          34,
+          34
+        ]
+      },
+      "decision": "held",
+      "reason": "No securely distinguishable extended morphology"
+    },
+    {
+      "target": {
+        "id": 23395,
+        "png": "033.2+01.3",
+        "name": "Pa 117",
+        "status": "L",
+        "ra": 281.80042,
+        "dec": 0.89694,
+        "major": 4,
+        "minor": 4,
+        "priorityGap": false,
+        "baseline": null,
+        "prior": {
+          "ps1": {
+            "state": "previous_review_record",
+            "ledger": "multi-survey-expansion-review-20261218-wave3.json"
+          }
+        }
+      },
+      "source": "vphas",
+      "fov": 0.0125,
+      "options": [
+        "vphas",
+        "vphasha"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=512&height=512&projection=TAN&ra=281.8004200&dec=0.8969400&fov=0.0125000&coordsys=icrs&format=png",
+      "metadata": {
+        "hips": "CDS/P/VPHAS/DR4/color",
+        "ext": "png",
+        "credit": "VPHAS+ collaboration / ESO Science Archive Facility (DOI 10.18727/archive/65) · CC BY 4.0 · CDS/CNRS/Université de Strasbourg HiPS, ODbL 1.0",
+        "source": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&fmt=html&get=record"
+      },
+      "state": "review_pending",
+      "image": "23395-vphas.png",
+      "sha256": "4b6cbb313284b1c15f5286f8e4b50739c0c52d40a74395fe751b022824c5f2b0",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.00025177001953125,
+        "nearWhite": 0,
+        "centerChannelClip": [
+          0,
+          0,
+          0
+        ]
+      },
+      "visualReviewed": true,
+      "roi": {
+        "radiusPx": 23,
+        "max": [
+          55,
+          30,
+          38
+        ],
+        "clip254Count": [
+          0,
+          0,
+          0
+        ],
+        "p98": [
+          38,
+          21,
+          30.7
+        ],
+        "central64max": [
+          55,
+          33,
+          41
+        ]
+      },
+      "decision": "held",
+      "reason": "No securely distinguishable extended morphology"
+    },
+    {
+      "target": {
+        "id": 11550,
+        "png": "035.7-01.2",
+        "name": "UWISH2 PN 3",
+        "status": "L",
+        "ra": 285.2629,
+        "dec": 1.9578,
+        "major": 25,
+        "minor": null,
+        "priorityGap": false,
+        "baseline": null,
+        "prior": {
+          "ps1": {
+            "state": "previous_review_record",
+            "ledger": "ps1-batch4-review-20261213.json"
+          }
+        }
+      },
+      "source": "vphas",
+      "fov": 0.019444444444444445,
+      "options": [
+        "vphas",
+        "vphasha"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=512&height=512&projection=TAN&ra=285.2629000&dec=1.9578000&fov=0.0194444&coordsys=icrs&format=png",
+      "metadata": {
+        "hips": "CDS/P/VPHAS/DR4/color",
+        "ext": "png",
+        "credit": "VPHAS+ collaboration / ESO Science Archive Facility (DOI 10.18727/archive/65) · CC BY 4.0 · CDS/CNRS/Université de Strasbourg HiPS, ODbL 1.0",
+        "source": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&fmt=html&get=record"
+      },
+      "state": "review_pending",
+      "image": "11550-vphas.png",
+      "sha256": "c64e594cddf99b3af72d32f3180c565d16f2f09c5e05fc976b907d6d28439d2f",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0,
+        "nearWhite": 0,
+        "centerChannelClip": [
+          0,
+          0,
+          0
+        ]
+      },
+      "visualReviewed": true,
+      "roi": {
+        "radiusPx": 91,
+        "max": [
+          176,
+          141,
+          110
+        ],
+        "clip254Count": [
+          0,
+          0,
+          0
+        ],
+        "p98": [
+          41,
+          27,
+          23
+        ],
+        "central64max": [
+          42,
+          26,
+          34
+        ]
+      },
+      "decision": "held",
+      "reason": "No securely distinguishable extended morphology"
+    },
+    {
+      "target": {
+        "id": 2453,
+        "png": "027.7+05.1",
+        "name": "PHR J1823-0214",
+        "status": "L",
+        "ra": 275.94808,
+        "dec": -2.24203,
+        "major": 33,
+        "minor": 24,
+        "priorityGap": false,
+        "baseline": null,
+        "prior": {
+          "ps1": {
+            "state": "previous_review_record",
+            "ledger": "ps1-batch4-review-20261213.json"
+          }
+        }
+      },
+      "source": "vphas",
+      "fov": 0.025666666666666664,
+      "options": [
+        "vphas",
+        "vphasha"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=512&height=512&projection=TAN&ra=275.9480800&dec=-2.2420300&fov=0.0256667&coordsys=icrs&format=png",
+      "metadata": {
+        "hips": "CDS/P/VPHAS/DR4/color",
+        "ext": "png",
+        "credit": "VPHAS+ collaboration / ESO Science Archive Facility (DOI 10.18727/archive/65) · CC BY 4.0 · CDS/CNRS/Université de Strasbourg HiPS, ODbL 1.0",
+        "source": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&fmt=html&get=record"
+      },
+      "state": "review_pending",
+      "image": "2453-vphas.png",
+      "sha256": "fc8008c01808facd466e8b88a13997ef9d6dd91170871ad8cb827fa6e241cf0f",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0,
+        "nearWhite": 0,
+        "centerChannelClip": [
+          0,
+          0,
+          0
+        ]
+      },
+      "visualReviewed": true,
+      "roi": {
+        "radiusPx": 91,
+        "max": [
+          143,
+          118,
+          73
+        ],
+        "clip254Count": [
+          0,
+          0,
+          0
+        ],
+        "p98": [
+          37,
+          30,
+          33
+        ],
+        "central64max": [
+          143,
+          118,
+          73
+        ]
+      },
+      "decision": "held",
+      "reason": "No securely distinguishable extended morphology"
+    },
+    {
+      "target": {
+        "id": 5741,
+        "png": "035.7-00.2",
+        "name": "MGE 035.7017-00.2975",
+        "status": "P",
+        "ra": 284.38792,
+        "dec": 2.32917,
+        "major": 19,
+        "minor": null,
+        "priorityGap": false,
+        "baseline": null,
+        "prior": {
+          "ps1": {
+            "state": "previous_review_record",
+            "ledger": "multi-survey-expansion-review-20261218-wave5.json"
+          }
+        }
+      },
+      "source": "vphas",
+      "fov": 0.014777777777777777,
+      "options": [
+        "vphas",
+        "vphasha"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=512&height=512&projection=TAN&ra=284.3879200&dec=2.3291700&fov=0.0147778&coordsys=icrs&format=png",
+      "metadata": {
+        "hips": "CDS/P/VPHAS/DR4/color",
+        "ext": "png",
+        "credit": "VPHAS+ collaboration / ESO Science Archive Facility (DOI 10.18727/archive/65) · CC BY 4.0 · CDS/CNRS/Université de Strasbourg HiPS, ODbL 1.0",
+        "source": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&fmt=html&get=record"
+      },
+      "state": "review_pending",
+      "image": "5741-vphas.png",
+      "sha256": "3fbbecd444464198d56f15f310515f9b4b0b6a901c3c352e5e3c2f68209f2f3a",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.000011444091796875,
+        "nearWhite": 0,
+        "centerChannelClip": [
+          0,
+          0,
+          0
+        ]
+      },
+      "visualReviewed": true,
+      "roi": {
+        "radiusPx": 91,
+        "max": [
+          208,
+          182,
+          168
+        ],
+        "clip254Count": [
+          0,
+          0,
+          0
+        ],
+        "p98": [
+          57,
+          43,
+          31
+        ],
+        "central64max": [
+          50,
+          69,
+          35
+        ]
+      },
+      "decision": "held",
+      "reason": "No securely distinguishable extended morphology"
+    },
+    {
+      "target": {
+        "id": 11549,
+        "png": "035.8-00.2",
+        "name": "UWISH2 PN 2",
+        "status": "P",
+        "ra": 284.3992,
+        "dec": 2.4506,
+        "major": 21,
+        "minor": null,
+        "priorityGap": false,
+        "baseline": null,
+        "prior": {
+          "ps1": {
+            "state": "previous_review_record",
+            "ledger": "multi-survey-expansion-review-20261218-wave5.json"
+          }
+        }
+      },
+      "source": "vphas",
+      "fov": 0.01633333333333333,
+      "options": [
+        "vphas",
+        "vphasha"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=512&height=512&projection=TAN&ra=284.3992000&dec=2.4506000&fov=0.0163333&coordsys=icrs&format=png",
+      "metadata": {
+        "hips": "CDS/P/VPHAS/DR4/color",
+        "ext": "png",
+        "credit": "VPHAS+ collaboration / ESO Science Archive Facility (DOI 10.18727/archive/65) · CC BY 4.0 · CDS/CNRS/Université de Strasbourg HiPS, ODbL 1.0",
+        "source": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&fmt=html&get=record"
+      },
+      "state": "review_pending",
+      "image": "11549-vphas.png",
+      "sha256": "1f4776962b08aaa3706be3f3e66be5a0c6128bfedb26416a208a295883f30841",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.000003814697265625,
+        "nearWhite": 0,
+        "centerChannelClip": [
+          0,
+          0,
+          0
+        ]
+      },
+      "visualReviewed": true,
+      "roi": {
+        "radiusPx": 91,
+        "max": [
+          137,
+          105,
+          48
+        ],
+        "clip254Count": [
+          0,
+          0,
+          0
+        ],
+        "p98": [
+          52,
+          33,
+          31
+        ],
+        "central64max": [
+          117,
+          81,
+          48
+        ]
+      },
+      "decision": "held",
+      "reason": "No securely distinguishable extended morphology"
+    },
+    {
+      "target": {
+        "id": 5412,
+        "png": "032.9+00.2",
+        "name": "[GKF2010] MN93",
+        "status": "P",
+        "ra": 282.66542,
+        "dec": 0.07944,
+        "major": 45,
+        "minor": null,
+        "priorityGap": false,
+        "baseline": null,
+        "prior": {
+          "ps1": {
+            "state": "previous_review_record",
+            "ledger": "multi-survey-expansion-review-20261218-wave5.json"
+          }
+        }
+      },
+      "source": "vphas",
+      "fov": 0.034999999999999996,
+      "options": [
+        "vphas",
+        "vphasha",
+        "nsns"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=512&height=512&projection=TAN&ra=282.6654200&dec=0.0794400&fov=0.0350000&coordsys=icrs&format=png",
+      "metadata": {
+        "hips": "CDS/P/VPHAS/DR4/color",
+        "ext": "png",
+        "credit": "VPHAS+ collaboration / ESO Science Archive Facility (DOI 10.18727/archive/65) · CC BY 4.0 · CDS/CNRS/Université de Strasbourg HiPS, ODbL 1.0",
+        "source": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&fmt=html&get=record"
+      },
+      "state": "review_pending",
+      "image": "5412-vphas.png",
+      "sha256": "a87e216d90cc4677efaefeed76f805f57e7214acbbb7cfa9bdf12636fac279f1",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.000102996826171875,
+        "nearWhite": 0,
+        "centerChannelClip": [
+          0,
+          0,
+          0
+        ]
+      },
+      "visualReviewed": true,
+      "roi": {
+        "radiusPx": 91,
+        "max": [
+          167,
+          110,
+          58
+        ],
+        "clip254Count": [
+          0,
+          0,
+          0
+        ],
+        "p98": [
+          28,
+          17,
+          29
+        ],
+        "central64max": [
+          86,
+          57,
+          40
+        ]
+      },
+      "decision": "held",
+      "reason": "No securely distinguishable extended morphology"
+    },
+    {
+      "target": {
+        "id": 17063,
+        "png": "209.5-04.0",
+        "name": "",
+        "status": "P",
+        "ra": 97.762,
+        "dec": 1.15139,
+        "major": 125,
+        "minor": null,
+        "priorityGap": false,
+        "baseline": null,
+        "prior": {
+          "ps1": {
+            "state": "previous_review_record",
+            "ledger": "multi-survey-expansion-review-20261218-wave5.json"
+          }
+        }
+      },
+      "source": "vphas",
+      "fov": 0.09722222222222222,
+      "options": [
+        "vphas",
+        "vphasha",
+        "nsns"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=512&height=512&projection=TAN&ra=97.7620000&dec=1.1513900&fov=0.0972222&coordsys=icrs&format=png",
+      "metadata": {
+        "hips": "CDS/P/VPHAS/DR4/color",
+        "ext": "png",
+        "credit": "VPHAS+ collaboration / ESO Science Archive Facility (DOI 10.18727/archive/65) · CC BY 4.0 · CDS/CNRS/Université de Strasbourg HiPS, ODbL 1.0",
+        "source": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&fmt=html&get=record"
+      },
+      "state": "review_pending",
+      "image": "17063-vphas.png",
+      "sha256": "19589e8d9b1a4ef7b9c1974e20a77754ed375116d31766e15035b05859047a03",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0,
+        "nearWhite": 0.0003509521484375,
+        "centerChannelClip": [
+          0.0006155740227762388,
+          0.00027358845456721727,
+          0.0003077870113881194
+        ]
+      },
+      "visualReviewed": true,
+      "roi": {
+        "radiusPx": 91,
+        "max": [
+          255,
+          255,
+          255
+        ],
+        "clip254Count": [
+          11,
+          6,
+          6
+        ],
+        "p98": [
+          55,
+          30,
+          27
+        ],
+        "central64max": [
+          241,
+          176,
+          150
+        ]
+      },
+      "decision": "held",
+      "reason": "No securely distinguishable extended morphology"
+    },
+    {
+      "target": {
+        "id": 15650,
+        "png": "033.8+00.1",
+        "name": "IPHASX J185225.8+005250",
+        "status": "P",
+        "ra": 283.10757,
+        "dec": 0.88057,
+        "major": 480,
+        "minor": null,
+        "priorityGap": false,
+        "baseline": null,
+        "prior": {
+          "ps1": {
+            "state": "previous_review_record",
+            "ledger": "multi-survey-expansion-review-20261218-wave5.json"
+          }
+        }
+      },
+      "source": "vphas",
+      "fov": 0.37333333333333335,
+      "options": [
+        "vphas",
+        "vphasha",
+        "nsns"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=512&height=512&projection=TAN&ra=283.1075700&dec=0.8805700&fov=0.3733333&coordsys=icrs&format=png",
+      "metadata": {
+        "hips": "CDS/P/VPHAS/DR4/color",
+        "ext": "png",
+        "credit": "VPHAS+ collaboration / ESO Science Archive Facility (DOI 10.18727/archive/65) · CC BY 4.0 · CDS/CNRS/Université de Strasbourg HiPS, ODbL 1.0",
+        "source": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&fmt=html&get=record"
+      },
+      "state": "review_pending",
+      "image": "15650-vphas.png",
+      "sha256": "a3eb427cd13343ba4ffbf262b7602247475f9db3e086bfc91d648cea21b6df46",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.000019073486328125,
+        "nearWhite": 0.000034332275390625,
+        "centerChannelClip": [
+          0.00027358845456721727,
+          0.00006839711364180432,
+          0.00006839711364180432
+        ]
+      },
+      "visualReviewed": true,
+      "roi": {
+        "radiusPx": 91,
+        "max": [
+          255,
+          251,
+          251
+        ],
+        "clip254Count": [
+          1,
+          0,
+          0
+        ],
+        "p98": [
+          54,
+          38,
+          29
+        ],
+        "central64max": [
+          245,
+          202,
+          165
+        ]
+      },
+      "decision": "held",
+      "reason": "No securely distinguishable extended morphology"
+    },
+    {
+      "target": {
+        "id": 3181,
+        "png": "355.8+01.7",
+        "name": "MPA J1728-3132",
+        "status": "T",
+        "ra": 262.12972,
+        "dec": -31.53578,
+        "major": 4,
+        "minor": 4,
+        "priorityGap": false,
+        "baseline": null,
+        "prior": {
+          "vphas": {
+            "state": "previous_review_record",
+            "ledger": "multi-survey-expansion-review-20261218-wave5.json"
+          }
+        }
+      },
+      "source": "ps1",
+      "fov": 0.0125,
+      "options": [
+        "ps1",
+        "vphasha"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=512&height=512&projection=TAN&ra=262.1297200&dec=-31.5357800&fov=0.0125000&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/PanSTARRS/DR1/color-i-r-g",
+        "ext": "jpg",
+        "credit": "Pan-STARRS1 / STScI / University of Hawaii / CDS · public survey data, source acknowledgment; CDS HiPS ODbL 1.0",
+        "source": "https://registry.opendata.aws/mast-panstarrs/"
+      },
+      "state": "failed",
+      "error": "Blank or mostly zero",
+      "visualReviewed": false,
+      "decision": "failed",
+      "reason": "Blank or mostly zero"
+    },
+    {
+      "target": {
+        "id": 4180,
+        "png": "358.6+00.7",
+        "name": "JaSt 16",
+        "status": "T",
+        "ra": 264.84429,
+        "dec": -29.69597,
+        "major": 4,
+        "minor": null,
+        "priorityGap": false,
+        "baseline": null,
+        "prior": {
+          "vphas": {
+            "state": "previous_review_record",
+            "ledger": "multi-survey-expansion-review-20261218-wave5.json"
+          }
+        }
+      },
+      "source": "ps1",
+      "fov": 0.0125,
+      "options": [
+        "ps1",
+        "vphasha"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=512&height=512&projection=TAN&ra=264.8442900&dec=-29.6959700&fov=0.0125000&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/PanSTARRS/DR1/color-i-r-g",
+        "ext": "jpg",
+        "credit": "Pan-STARRS1 / STScI / University of Hawaii / CDS · public survey data, source acknowledgment; CDS HiPS ODbL 1.0",
+        "source": "https://registry.opendata.aws/mast-panstarrs/"
+      },
+      "state": "review_pending",
+      "image": "4180-ps1.jpg",
+      "sha256": "49b9636ef3085af05fd18ffe2a70bf5cae9d1a0a0569fe45cd688715395e3835",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.000034332275390625,
+        "nearWhite": 0.001071929931640625,
+        "centerChannelClip": [
+          0,
+          0,
+          0
+        ]
+      },
+      "visualReviewed": true,
+      "roi": {
+        "radiusPx": 23,
+        "max": [
+          109,
+          82,
+          65
+        ],
+        "clip254Count": [
+          0,
+          0,
+          0
+        ],
+        "p98": [
+          93,
+          64,
+          55
+        ],
+        "central64max": [
+          150,
+          92,
+          73
+        ]
+      },
+      "decision": "held",
+      "reason": "Crowding, image artifacts or unresolved emission"
+    },
+    {
+      "target": {
+        "id": 3239,
+        "png": "357.7+01.3",
+        "name": "PPA J1734-3004",
+        "status": "T",
+        "ra": 263.6942,
+        "dec": -30.07251,
+        "major": 3.6,
+        "minor": 3.1,
+        "priorityGap": false,
+        "baseline": null,
+        "prior": {
+          "vphas": {
+            "state": "previous_review_record",
+            "ledger": "multi-survey-expansion-review-20261218-wave5.json"
+          }
+        }
+      },
+      "source": "ps1",
+      "fov": 0.0125,
+      "options": [
+        "ps1",
+        "vphasha"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=512&height=512&projection=TAN&ra=263.6942000&dec=-30.0725100&fov=0.0125000&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/PanSTARRS/DR1/color-i-r-g",
+        "ext": "jpg",
+        "credit": "Pan-STARRS1 / STScI / University of Hawaii / CDS · public survey data, source acknowledgment; CDS HiPS ODbL 1.0",
+        "source": "https://registry.opendata.aws/mast-panstarrs/"
+      },
+      "state": "review_pending",
+      "image": "3239-ps1.jpg",
+      "sha256": "e91ef9d142f0d14d9d8526c2fb1461039cca21c998992e508dc4bf7b5c295ed9",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.00002288818359375,
+        "nearWhite": 0.00101470947265625,
+        "centerChannelClip": [
+          0.00034198556820902155,
+          0,
+          0
+        ]
+      },
+      "visualReviewed": true,
+      "roi": {
+        "radiusPx": 20,
+        "max": [
+          114,
+          165,
+          131
+        ],
+        "clip254Count": [
+          0,
+          0,
+          0
+        ],
+        "p98": [
+          110,
+          162,
+          124
+        ],
+        "central64max": [
+          151,
+          165,
+          131
+        ]
+      },
+      "decision": "held",
+      "reason": "Crowding, image artifacts or unresolved emission"
+    },
+    {
+      "target": {
+        "id": 8785,
+        "png": "000.0-01.8a",
+        "name": "JaSt 83",
+        "status": "T",
+        "ra": 268.18763,
+        "dec": -29.84983,
+        "major": 3.3,
+        "minor": 3.3,
+        "priorityGap": false,
+        "baseline": null,
+        "prior": {
+          "vphas": {
+            "state": "previous_review_record",
+            "ledger": "multi-survey-expansion-review-20261218-wave5.json"
+          }
+        }
+      },
+      "source": "ps1",
+      "fov": 0.0125,
+      "options": [
+        "ps1",
+        "vphasha"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=512&height=512&projection=TAN&ra=268.1876300&dec=-29.8498300&fov=0.0125000&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/PanSTARRS/DR1/color-i-r-g",
+        "ext": "jpg",
+        "credit": "Pan-STARRS1 / STScI / University of Hawaii / CDS · public survey data, source acknowledgment; CDS HiPS ODbL 1.0",
+        "source": "https://registry.opendata.aws/mast-panstarrs/"
+      },
+      "state": "review_pending",
+      "image": "8785-ps1.jpg",
+      "sha256": "76b9beccf54001edc76deaa33aa5b8678e3969b528c1face96ea9f2d1cb88511",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.00106048583984375,
+        "nearWhite": 0.000003814697265625,
+        "centerChannelClip": [
+          0.00020519134092541295,
+          0,
+          0.0005129783523135324
+        ]
+      },
+      "visualReviewed": true,
+      "roi": {
+        "radiusPx": 19,
+        "max": [
+          95,
+          101,
+          126
+        ],
+        "clip254Count": [
+          0,
+          0,
+          0
+        ],
+        "p98": [
+          64,
+          95,
+          120
+        ],
+        "central64max": [
+          163,
+          134,
+          134
+        ]
+      },
+      "decision": "held",
+      "reason": "Crowding, image artifacts or unresolved emission"
+    },
+    {
+      "target": {
+        "id": 4475,
+        "png": "000.0-00.9",
+        "name": "JaSt 67",
+        "status": "T",
+        "ra": 267.36679,
+        "dec": -29.34663,
+        "major": 1.7,
+        "minor": null,
+        "priorityGap": false,
+        "baseline": null,
+        "prior": {
+          "vphas": {
+            "state": "previous_review_record",
+            "ledger": "multi-survey-expansion-review-20261218-wave7.json"
+          }
+        }
+      },
+      "source": "ps1",
+      "fov": 0.0125,
+      "options": [
+        "ps1",
+        "vphasha"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=512&height=512&projection=TAN&ra=267.3667900&dec=-29.3466300&fov=0.0125000&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/PanSTARRS/DR1/color-i-r-g",
+        "ext": "jpg",
+        "credit": "Pan-STARRS1 / STScI / University of Hawaii / CDS · public survey data, source acknowledgment; CDS HiPS ODbL 1.0",
+        "source": "https://registry.opendata.aws/mast-panstarrs/"
+      },
+      "state": "review_pending",
+      "image": "4475-ps1.jpg",
+      "sha256": "e1961ec085580f2790a2383ed7e372765806991a6cb31a8fd29043f5f764569b",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.000064849853515625,
+        "nearWhite": 0.00164794921875,
+        "centerChannelClip": [
+          0.0025306932047467596,
+          0,
+          0
+        ]
+      },
+      "visualReviewed": true,
+      "roi": {
+        "radiusPx": 10,
+        "max": [
+          59,
+          39,
+          28
+        ],
+        "clip254Count": [
+          0,
+          0,
+          0
+        ],
+        "p98": [
+          57.7,
+          35,
+          23.7
+        ],
+        "central64max": [
+          96,
+          74,
+          36
+        ]
+      },
+      "decision": "held",
+      "reason": "Crowding, image artifacts or unresolved emission"
+    },
+    {
+      "target": {
+        "id": 705,
+        "png": "170.7+04.6",
+        "name": "K 3-69",
+        "status": "T",
+        "ra": 85.34228,
+        "dec": 39.25225,
+        "major": null,
+        "minor": null,
+        "priorityGap": false,
+        "baseline": null,
+        "prior": {
+          "hstoiii": {
+            "state": "previous_review_record",
+            "ledger": "multi-survey-expansion-review-20261218-wave5.json"
+          },
+          "hstnii": {
+            "state": "previous_review_record",
+            "ledger": "multi-survey-expansion-review-20261218-wave5.json"
+          }
+        }
+      },
+      "source": "ps1",
+      "fov": 0.019444444444444445,
+      "options": [
+        "ps1"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=512&height=512&projection=TAN&ra=85.3422800&dec=39.2522500&fov=0.0194444&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/PanSTARRS/DR1/color-i-r-g",
+        "ext": "jpg",
+        "credit": "Pan-STARRS1 / STScI / University of Hawaii / CDS · public survey data, source acknowledgment; CDS HiPS ODbL 1.0",
+        "source": "https://registry.opendata.aws/mast-panstarrs/"
+      },
+      "state": "review_pending",
+      "image": "705-ps1.jpg",
+      "sha256": "4bb88ec051b44b397614e0012b09359bca884cc74b4857a4f4e98ed9b84279b7",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.000041961669921875,
+        "nearWhite": 0.000469207763671875,
+        "centerChannelClip": [
+          0,
+          0.0019835162956123253,
+          0.005813754659553367
+        ]
+      },
+      "visualReviewed": true,
+      "roi": {
+        "radiusPx": 37,
+        "max": [
+          245,
+          255,
+          255
+        ],
+        "clip254Count": [
+          0,
+          31,
+          92
+        ],
+        "p98": [
+          228,
+          245,
+          254
+        ],
+        "central64max": [
+          245,
+          255,
+          255
+        ]
+      },
+      "decision": "held",
+      "reason": "Crowding, image artifacts or unresolved emission"
+    },
+    {
+      "target": {
+        "id": 17897,
+        "png": "025.3-18.4",
+        "name": "KD S33",
+        "status": "T",
+        "ra": 296.27979,
+        "dec": -14.79206,
+        "major": null,
+        "minor": null,
+        "priorityGap": false,
+        "baseline": null,
+        "prior": {
+          "legacy10": {
+            "state": "previous_review_record",
+            "ledger": "multi-survey-expansion-review-20261218-wave7.json"
+          }
+        }
+      },
+      "source": "ps1",
+      "fov": 0.019444444444444445,
+      "options": [
+        "ps1"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=512&height=512&projection=TAN&ra=296.2797900&dec=-14.7920600&fov=0.0194444&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/PanSTARRS/DR1/color-i-r-g",
+        "ext": "jpg",
+        "credit": "Pan-STARRS1 / STScI / University of Hawaii / CDS · public survey data, source acknowledgment; CDS HiPS ODbL 1.0",
+        "source": "https://registry.opendata.aws/mast-panstarrs/"
+      },
+      "state": "review_pending",
+      "image": "17897-ps1.jpg",
+      "sha256": "a1790f46360771c36401943e91787d23115d88bc9af4a86dba54d96562b8a254",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.000766754150390625,
+        "nearWhite": 0,
+        "centerChannelClip": [
+          0,
+          0,
+          0
+        ]
+      },
+      "visualReviewed": true,
+      "roi": {
+        "radiusPx": 37,
+        "max": [
+          244,
+          171,
+          208
+        ],
+        "clip254Count": [
+          0,
+          0,
+          0
+        ],
+        "p98": [
+          190,
+          144,
+          148
+        ],
+        "central64max": [
+          244,
+          171,
+          208
+        ]
+      },
+      "decision": "held",
+      "reason": "Crowding, image artifacts or unresolved emission"
+    },
+    {
+      "target": {
+        "id": 4446,
+        "png": "358.1+00.5",
+        "name": "JaSt 11",
+        "status": "L",
+        "ra": 264.75229,
+        "dec": -30.19306,
+        "major": 16,
+        "minor": null,
+        "priorityGap": false,
+        "baseline": null,
+        "prior": {
+          "vphas": {
+            "state": "previous_review_record",
+            "ledger": "multi-survey-expansion-review-20261218-wave3.json"
+          }
+        }
+      },
+      "source": "ps1",
+      "fov": 0.0125,
+      "options": [
+        "ps1",
+        "vphasha"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=512&height=512&projection=TAN&ra=264.7522900&dec=-30.1930600&fov=0.0125000&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/PanSTARRS/DR1/color-i-r-g",
+        "ext": "jpg",
+        "credit": "Pan-STARRS1 / STScI / University of Hawaii / CDS · public survey data, source acknowledgment; CDS HiPS ODbL 1.0",
+        "source": "https://registry.opendata.aws/mast-panstarrs/"
+      },
+      "state": "review_pending",
+      "image": "4446-ps1.jpg",
+      "sha256": "78ff078e296ead04f2804960f277dfe5ca468f0e48a120c78876f275880db3e6",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.001529693603515625,
+        "nearWhite": 0,
+        "centerChannelClip": [
+          0,
+          0,
+          0
+        ]
+      },
+      "visualReviewed": true,
+      "roi": {
+        "radiusPx": 91,
+        "max": [
+          51,
+          118,
+          238
+        ],
+        "clip254Count": [
+          0,
+          0,
+          0
+        ],
+        "p98": [
+          22,
+          59,
+          82
+        ],
+        "central64max": [
+          31,
+          65,
+          79
+        ]
+      },
+      "decision": "held",
+      "reason": "Crowding, image artifacts or unresolved emission"
+    },
+    {
+      "target": {
+        "id": 32996,
+        "png": "357.0+01.6",
+        "name": "PNG357.06+01.62",
+        "status": "L",
+        "ra": 263.01545,
+        "dec": -30.55424,
+        "major": 10.5,
+        "minor": null,
+        "priorityGap": false,
+        "baseline": null,
+        "prior": {
+          "vphas": {
+            "state": "previous_review_record",
+            "ledger": "multi-survey-expansion-review-20261218-wave3.json"
+          }
+        }
+      },
+      "source": "ps1",
+      "fov": 0.0125,
+      "options": [
+        "ps1",
+        "vphasha"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=512&height=512&projection=TAN&ra=263.0154500&dec=-30.5542400&fov=0.0125000&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/PanSTARRS/DR1/color-i-r-g",
+        "ext": "jpg",
+        "credit": "Pan-STARRS1 / STScI / University of Hawaii / CDS · public survey data, source acknowledgment; CDS HiPS ODbL 1.0",
+        "source": "https://registry.opendata.aws/mast-panstarrs/"
+      },
+      "state": "review_pending",
+      "image": "32996-ps1.jpg",
+      "sha256": "b8c3cbf6858f7de242da9f309ae551d02b800408b0089840f389e615b93321df",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.000110626220703125,
+        "nearWhite": 0.000102996826171875,
+        "centerChannelClip": [
+          0.0004787797954926302,
+          0.002838480216134879,
+          0.019561574501556035
+        ]
+      },
+      "visualReviewed": true,
+      "roi": {
+        "radiusPx": 60,
+        "max": [
+          211,
+          211,
+          240
+        ],
+        "clip254Count": [
+          0,
+          0,
+          0
+        ],
+        "p98": [
+          163,
+          161,
+          206.9
+        ],
+        "central64max": [
+          92,
+          102,
+          110
+        ]
+      },
+      "decision": "held",
+      "reason": "Crowding, image artifacts or unresolved emission"
+    },
+    {
+      "target": {
+        "id": 32732,
+        "png": "357.9+00.8",
+        "name": "Kn J1737.2-3014",
+        "status": "L",
+        "ra": 264.31708,
+        "dec": -30.23639,
+        "major": 7,
+        "minor": null,
+        "priorityGap": false,
+        "baseline": null,
+        "prior": {
+          "vphas": {
+            "state": "previous_review_record",
+            "ledger": "multi-survey-expansion-review-20261218-wave4.json"
+          }
+        }
+      },
+      "source": "ps1",
+      "fov": 0.0125,
+      "options": [
+        "ps1",
+        "vphasha"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=512&height=512&projection=TAN&ra=264.3170800&dec=-30.2363900&fov=0.0125000&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/PanSTARRS/DR1/color-i-r-g",
+        "ext": "jpg",
+        "credit": "Pan-STARRS1 / STScI / University of Hawaii / CDS · public survey data, source acknowledgment; CDS HiPS ODbL 1.0",
+        "source": "https://registry.opendata.aws/mast-panstarrs/"
+      },
+      "state": "review_pending",
+      "image": "32732-ps1.jpg",
+      "sha256": "b424f0177ed2f30e0841261a652a81e6496cf8aba35a193ec3d029fff869c760",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.000003814697265625,
+        "nearWhite": 0,
+        "centerChannelClip": [
+          0,
+          0,
+          0
+        ]
+      },
+      "visualReviewed": true,
+      "roi": {
+        "radiusPx": 40,
+        "max": [
+          225,
+          113,
+          87
+        ],
+        "clip254Count": [
+          0,
+          0,
+          0
+        ],
+        "p98": [
+          178,
+          85,
+          70
+        ],
+        "central64max": [
+          225,
+          113,
+          87
+        ]
+      },
+      "decision": "held",
+      "reason": "Crowding, image artifacts or unresolved emission"
+    },
+    {
+      "target": {
+        "id": 31819,
+        "png": "359.4-02.0",
+        "name": "CTIOJ175234.11-302619.6",
+        "status": "L",
+        "ra": 268.14212,
+        "dec": -30.43878,
+        "major": 6,
+        "minor": null,
+        "priorityGap": false,
+        "baseline": null,
+        "prior": {
+          "vphas": {
+            "state": "previous_review_record",
+            "ledger": "multi-survey-expansion-review-20261218-wave4.json"
+          }
+        }
+      },
+      "source": "ps1",
+      "fov": 0.0125,
+      "options": [
+        "ps1",
+        "vphasha"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=512&height=512&projection=TAN&ra=268.1421200&dec=-30.4387800&fov=0.0125000&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/PanSTARRS/DR1/color-i-r-g",
+        "ext": "jpg",
+        "credit": "Pan-STARRS1 / STScI / University of Hawaii / CDS · public survey data, source acknowledgment; CDS HiPS ODbL 1.0",
+        "source": "https://registry.opendata.aws/mast-panstarrs/"
+      },
+      "state": "review_pending",
+      "image": "31819-ps1.jpg",
+      "sha256": "6d1addfba2d32299fc577cdb39c496ad46d90fb1f8dfe7ee9c8eedc0376ed9fa",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.000003814697265625,
+        "nearWhite": 0,
+        "centerChannelClip": [
+          0.00006839711364180432,
+          0,
+          0.0014705379432987929
+        ]
+      },
+      "visualReviewed": true,
+      "roi": {
+        "radiusPx": 34,
+        "max": [
+          186,
+          180,
+          200
+        ],
+        "clip254Count": [
+          0,
+          0,
+          0
+        ],
+        "p98": [
+          139,
+          133.2,
+          176.2
+        ],
+        "central64max": [
+          169,
+          160,
+          188
+        ]
+      },
+      "decision": "held",
+      "reason": "Crowding, image artifacts or unresolved emission"
+    },
+    {
+      "target": {
+        "id": 212,
+        "png": "009.0+00.4",
+        "name": "GLMP 707",
+        "status": "T",
+        "ra": 271.035,
+        "dec": -20.9515,
+        "major": 4,
+        "minor": null,
+        "priorityGap": false,
+        "baseline": null,
+        "prior": {
+          "ps1": {
+            "state": "previous_review_record",
+            "ledger": "multi-survey-expansion-review-20261218-wave3.json"
+          },
+          "vphas": {
+            "state": "previous_review_record",
+            "ledger": "multi-survey-expansion-review-20261218-wave5.json"
+          }
+        }
+      },
+      "source": "sdss",
+      "fov": 0.0125,
+      "options": [
+        "sdss",
+        "vphasha"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FSDSS9%2Fcolor-alt&width=512&height=512&projection=TAN&ra=271.0350000&dec=-20.9515000&fov=0.0125000&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/SDSS9/color-alt",
+        "ext": "jpg",
+        "credit": "SDSS collaboration / CDS P. Fernique · SDSS public data; source credit · CDS HiPS ODbL 1.0",
+        "source": "https://sdss.org/collaboration/image-use-policy/"
+      },
+      "state": "review_pending",
+      "image": "212-sdss.jpg",
+      "sha256": "3ef2bc62e693c2940b804f4fc2d70a3f041ac800684b0a187128179a10fa9000",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.20174407958984375,
+        "nearWhite": 0,
+        "centerChannelClip": [
+          0,
+          0,
+          0
+        ]
+      },
+      "visualReviewed": true,
+      "roi": {
+        "radiusPx": 23,
+        "max": [
+          152,
+          149,
+          21
+        ],
+        "clip254Count": [
+          0,
+          0,
+          0
+        ],
+        "p98": [
+          146,
+          145,
+          18
+        ],
+        "central64max": [
+          152,
+          149,
+          22
+        ]
+      },
+      "decision": "held",
+      "reason": "Insufficiently resolved or low contrast"
+    },
+    {
+      "target": {
+        "id": 491,
+        "png": "059.3-00.7",
+        "name": "PM 1-313",
+        "status": "T",
+        "ra": 296.3925,
+        "dec": 22.97572,
+        "major": 4,
+        "minor": null,
+        "priorityGap": false,
+        "baseline": null,
+        "prior": {
+          "ps1": {
+            "state": "previous_review_record",
+            "ledger": "multi-survey-expansion-review-20261218-wave3.json"
+          }
+        }
+      },
+      "source": "sdss",
+      "fov": 0.0125,
+      "options": [
+        "sdss"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FSDSS9%2Fcolor-alt&width=512&height=512&projection=TAN&ra=296.3925000&dec=22.9757200&fov=0.0125000&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/SDSS9/color-alt",
+        "ext": "jpg",
+        "credit": "SDSS collaboration / CDS P. Fernique · SDSS public data; source credit · CDS HiPS ODbL 1.0",
+        "source": "https://sdss.org/collaboration/image-use-policy/"
+      },
+      "state": "review_pending",
+      "image": "491-sdss.jpg",
+      "sha256": "be476fef6e190aecce69871abc0bff40ff450d3ab6494de0124e02914d86b58c",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.16801071166992188,
+        "nearWhite": 0.002895355224609375,
+        "centerChannelClip": [
+          0.02185287780855648,
+          0.018535617796928968,
+          0.010225368489449745
+        ]
+      },
+      "visualReviewed": true,
+      "roi": {
+        "radiusPx": 23,
+        "max": [
+          253,
+          236,
+          156
+        ],
+        "clip254Count": [
+          0,
+          0,
+          0
+        ],
+        "p98": [
+          246,
+          229,
+          147
+        ],
+        "central64max": [
+          253,
+          236,
+          156
+        ]
+      },
+      "decision": "held",
+      "reason": "Insufficiently resolved or low contrast"
+    },
+    {
+      "target": {
+        "id": 734,
+        "png": "201.7+02.5",
+        "name": "K 4-48",
+        "status": "T",
+        "ra": 99.98283,
+        "dec": 11.10853,
+        "major": 4,
+        "minor": null,
+        "priorityGap": false,
+        "baseline": null,
+        "prior": {
+          "ps1": {
+            "state": "previous_review_record",
+            "ledger": "multi-survey-expansion-review-20261218-wave3.json"
+          }
+        }
+      },
+      "source": "sdss",
+      "fov": 0.0125,
+      "options": [
+        "sdss"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FSDSS9%2Fcolor-alt&width=512&height=512&projection=TAN&ra=99.9828300&dec=11.1085300&fov=0.0125000&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/SDSS9/color-alt",
+        "ext": "jpg",
+        "credit": "SDSS collaboration / CDS P. Fernique · SDSS public data; source credit · CDS HiPS ODbL 1.0",
+        "source": "https://sdss.org/collaboration/image-use-policy/"
+      },
+      "state": "review_pending",
+      "image": "734-sdss.jpg",
+      "sha256": "b447d9a7a52dee32fedf546bcc2dd9bdb4c628d4834a3701c84d8ad13994459b",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.10614013671875,
+        "nearWhite": 0.028644561767578125,
+        "centerChannelClip": [
+          0.0005471769091344345,
+          0.047912178106083926,
+          0.04633904449232242
+        ]
+      },
+      "visualReviewed": true,
+      "roi": {
+        "radiusPx": 23,
+        "max": [
+          238,
+          255,
+          255
+        ],
+        "clip254Count": [
+          0,
+          396,
+          420
+        ],
+        "p98": [
+          237,
+          255,
+          255
+        ],
+        "central64max": [
+          238,
+          255,
+          255
+        ]
+      },
+      "decision": "held",
+      "reason": "Insufficiently resolved or low contrast"
+    },
+    {
+      "target": {
+        "id": 15561,
+        "png": "060.5+05.6",
+        "name": "Pa 21",
+        "status": "T",
+        "ra": 290.81265,
+        "dec": 27.12621,
+        "major": 4,
+        "minor": 2,
+        "priorityGap": false,
+        "baseline": null,
+        "prior": {
+          "ps1": {
+            "state": "previous_review_record",
+            "ledger": "multi-survey-expansion-review-20261218-wave3.json"
+          }
+        }
+      },
+      "source": "sdss",
+      "fov": 0.0125,
+      "options": [
+        "sdss"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FSDSS9%2Fcolor-alt&width=512&height=512&projection=TAN&ra=290.8126500&dec=27.1262100&fov=0.0125000&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/SDSS9/color-alt",
+        "ext": "jpg",
+        "credit": "SDSS collaboration / CDS P. Fernique · SDSS public data; source credit · CDS HiPS ODbL 1.0",
+        "source": "https://sdss.org/collaboration/image-use-policy/"
+      },
+      "state": "review_pending",
+      "image": "15561-sdss.jpg",
+      "sha256": "fba7491cbec3050ab49e1bd4696c53bb344ef52ef86ee88b49e5b792542a7806",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.15071487426757812,
+        "nearWhite": 0.000713348388671875,
+        "centerChannelClip": [
+          0,
+          0,
+          0
+        ]
+      },
+      "visualReviewed": true,
+      "roi": {
+        "radiusPx": 23,
+        "max": [
+          141,
+          220,
+          224
+        ],
+        "clip254Count": [
+          0,
+          0,
+          0
+        ],
+        "p98": [
+          135,
+          216,
+          219
+        ],
+        "central64max": [
+          183,
+          220,
+          224
+        ]
+      },
+      "decision": "held",
+      "reason": "Insufficiently resolved or low contrast"
+    },
+    {
+      "target": {
+        "id": 10080,
+        "png": "056.6-02.7",
+        "name": "IPHASX J194648.2+193608",
+        "status": "T",
+        "ra": 296.70154,
+        "dec": 19.60308,
+        "major": 3,
+        "minor": null,
+        "priorityGap": false,
+        "baseline": null,
+        "prior": {
+          "ps1": {
+            "state": "previous_review_record",
+            "ledger": "multi-survey-expansion-review-20261218-wave3.json"
+          }
+        }
+      },
+      "source": "sdss",
+      "fov": 0.0125,
+      "options": [
+        "sdss"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FSDSS9%2Fcolor-alt&width=512&height=512&projection=TAN&ra=296.7015400&dec=19.6030800&fov=0.0125000&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/SDSS9/color-alt",
+        "ext": "jpg",
+        "credit": "SDSS collaboration / CDS P. Fernique · SDSS public data; source credit · CDS HiPS ODbL 1.0",
+        "source": "https://sdss.org/collaboration/image-use-policy/"
+      },
+      "state": "review_pending",
+      "image": "10080-sdss.jpg",
+      "sha256": "7578607e8aaeb71940035cdae068c590baca16f570643b07c7a3b2e937acc148",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.0001983642578125,
+        "nearWhite": 0.002796173095703125,
+        "centerChannelClip": [
+          0.002393898977463151,
+          0.0011285523750897712,
+          0
+        ]
+      },
+      "visualReviewed": true,
+      "roi": {
+        "radiusPx": 17,
+        "max": [
+          86,
+          158,
+          153
+        ],
+        "clip254Count": [
+          0,
+          0,
+          0
+        ],
+        "p98": [
+          83,
+          152,
+          148
+        ],
+        "central64max": [
+          86,
+          158,
+          153
+        ]
+      },
+      "decision": "held",
+      "reason": "Insufficiently resolved or low contrast"
+    },
+    {
+      "target": {
+        "id": 15555,
+        "png": "048.8+08.4",
+        "name": "Kn 66",
+        "status": "T",
+        "ra": 282.47876,
+        "dec": 17.95417,
+        "major": 2,
+        "minor": 2,
+        "priorityGap": false,
+        "baseline": null,
+        "prior": {
+          "ps1": {
+            "state": "previous_review_record",
+            "ledger": "multi-survey-expansion-review-20261218-wave5.json"
+          }
+        }
+      },
+      "source": "sdss",
+      "fov": 0.0125,
+      "options": [
+        "sdss"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FSDSS9%2Fcolor-alt&width=512&height=512&projection=TAN&ra=282.4787600&dec=17.9541700&fov=0.0125000&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/SDSS9/color-alt",
+        "ext": "jpg",
+        "credit": "SDSS collaboration / CDS P. Fernique · SDSS public data; source credit · CDS HiPS ODbL 1.0",
+        "source": "https://sdss.org/collaboration/image-use-policy/"
+      },
+      "state": "review_pending",
+      "image": "15555-sdss.jpg",
+      "sha256": "c15e89b751f050ceb1a7c63aff9b2832d594e37937d088e0677b6df6a2880443",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.5845870971679688,
+        "nearWhite": 0.00420379638671875,
+        "centerChannelClip": [
+          0,
+          0.0040012311480455524,
+          0.018569816353749873
+        ]
+      },
+      "visualReviewed": true,
+      "roi": {
+        "radiusPx": 11,
+        "max": [
+          219,
+          255,
+          255
+        ],
+        "clip254Count": [
+          0,
+          33,
+          194
+        ],
+        "p98": [
+          219,
+          255,
+          255
+        ],
+        "central64max": [
+          219,
+          255,
+          255
+        ]
+      },
+      "decision": "held",
+      "reason": "Insufficiently resolved or low contrast"
+    },
+    {
+      "target": {
+        "id": 4769,
+        "png": "031.1+03.4",
+        "name": "PM 1-246",
+        "status": "L",
+        "ra": 279.00991,
+        "dec": -0.04087,
+        "major": 16,
+        "minor": 16,
+        "priorityGap": false,
+        "baseline": null,
+        "prior": {
+          "vphas": {
+            "state": "previous_review_record",
+            "ledger": "multi-survey-expansion-review-20261218-wave3.json"
+          },
+          "ps1": {
+            "state": "previous_review_record",
+            "ledger": "ps1-batch5-review-20261213.json"
+          }
+        }
+      },
+      "source": "sdss",
+      "fov": 0.0125,
+      "options": [
+        "sdss",
+        "vphasha"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FSDSS9%2Fcolor-alt&width=512&height=512&projection=TAN&ra=279.0099100&dec=-0.0408700&fov=0.0125000&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/SDSS9/color-alt",
+        "ext": "jpg",
+        "credit": "SDSS collaboration / CDS P. Fernique · SDSS public data; source credit · CDS HiPS ODbL 1.0",
+        "source": "https://sdss.org/collaboration/image-use-policy/"
+      },
+      "state": "review_pending",
+      "image": "4769-sdss.jpg",
+      "sha256": "e74e92f5e3552aa446b5ccee7db765cdf92518fff6a9525142c6425a8af6a0a5",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.6920700073242188,
+        "nearWhite": 0,
+        "centerChannelClip": [
+          0,
+          0,
+          0
+        ]
+      },
+      "visualReviewed": true,
+      "roi": {
+        "radiusPx": 91,
+        "max": [
+          161,
+          72,
+          12
+        ],
+        "clip254Count": [
+          0,
+          0,
+          0
+        ],
+        "p98": [
+          48,
+          18,
+          4
+        ],
+        "central64max": [
+          81,
+          44,
+          12
+        ]
+      },
+      "decision": "held",
+      "reason": "Insufficiently resolved or low contrast"
+    },
+    {
+      "target": {
+        "id": 34323,
+        "png": "110.7+08.5",
+        "name": "Ek 16",
+        "status": "L",
+        "ra": 338.69638,
+        "dec": 68.09898,
+        "major": 18,
+        "minor": null,
+        "priorityGap": false,
+        "baseline": null,
+        "prior": {
+          "ps1": {
+            "state": "previous_review_record",
+            "ledger": "ps1-batch5-review-20261213.json"
+          }
+        }
+      },
+      "source": "sdss",
+      "fov": 0.014,
+      "options": [
+        "sdss"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FSDSS9%2Fcolor-alt&width=512&height=512&projection=TAN&ra=338.6963800&dec=68.0989800&fov=0.0140000&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/SDSS9/color-alt",
+        "ext": "jpg",
+        "credit": "SDSS collaboration / CDS P. Fernique · SDSS public data; source credit · CDS HiPS ODbL 1.0",
+        "source": "https://sdss.org/collaboration/image-use-policy/"
+      },
+      "state": "review_pending",
+      "image": "34323-sdss.jpg",
+      "sha256": "2d5f9ef1725a3d2e2491ad84f2781f19687f37ac0525063df0902d0450b31654",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.7449607849121094,
+        "nearWhite": 0,
+        "centerChannelClip": [
+          0,
+          0,
+          0
+        ]
+      },
+      "visualReviewed": true,
+      "roi": {
+        "radiusPx": 91,
+        "max": [
+          19,
+          18,
+          16
+        ],
+        "clip254Count": [
+          0,
+          0,
+          0
+        ],
+        "p98": [
+          6,
+          13,
+          8
+        ],
+        "central64max": [
+          19,
+          17,
+          16
+        ]
+      },
+      "decision": "held",
+      "reason": "Insufficiently resolved or low contrast"
+    },
+    {
+      "target": {
+        "id": 23458,
+        "png": "049.6-07.7",
+        "name": "Pa 54",
+        "status": "L",
+        "ra": 297.60167,
+        "dec": 11.04417,
+        "major": 19,
+        "minor": 17,
+        "priorityGap": false,
+        "baseline": null,
+        "prior": {
+          "ps1": {
+            "state": "previous_review_record",
+            "ledger": "ps1-batch5-review-20261213.json"
+          }
+        }
+      },
+      "source": "sdss",
+      "fov": 0.014777777777777777,
+      "options": [
+        "sdss"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FSDSS9%2Fcolor-alt&width=512&height=512&projection=TAN&ra=297.6016700&dec=11.0441700&fov=0.0147778&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/SDSS9/color-alt",
+        "ext": "jpg",
+        "credit": "SDSS collaboration / CDS P. Fernique · SDSS public data; source credit · CDS HiPS ODbL 1.0",
+        "source": "https://sdss.org/collaboration/image-use-policy/"
+      },
+      "state": "review_pending",
+      "image": "23458-sdss.jpg",
+      "sha256": "a8eb1067d156fca4d70c13421b9d3960d1408272b6211ac521189e8076ec3338",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.4704856872558594,
+        "nearWhite": 0.0016021728515625,
+        "centerChannelClip": [
+          0.005813754659553367,
+          0.007352689716493964,
+          0.007386888273314866
+        ]
+      },
+      "visualReviewed": true,
+      "roi": {
+        "radiusPx": 91,
+        "max": [
+          255,
+          255,
+          255
+        ],
+        "clip254Count": [
+          29,
+          53,
+          84
+        ],
+        "p98": [
+          191,
+          199,
+          174
+        ],
+        "central64max": [
+          90,
+          96,
+          125
+        ]
+      },
+      "decision": "held",
+      "reason": "Insufficiently resolved or low contrast"
+    },
+    {
+      "target": {
+        "id": 23289,
+        "png": "203.1-03.0",
+        "name": "Ra 25",
+        "status": "L",
+        "ra": 95.64708,
+        "dec": 7.31592,
+        "major": 19.4,
+        "minor": null,
+        "priorityGap": false,
+        "baseline": null,
+        "prior": {
+          "ps1": {
+            "state": "previous_review_record",
+            "ledger": "ps1-batch5-review-20261213.json"
+          }
+        }
+      },
+      "source": "sdss",
+      "fov": 0.015088888888888888,
+      "options": [
+        "sdss"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FSDSS9%2Fcolor-alt&width=512&height=512&projection=TAN&ra=95.6470800&dec=7.3159200&fov=0.0150889&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/SDSS9/color-alt",
+        "ext": "jpg",
+        "credit": "SDSS collaboration / CDS P. Fernique · SDSS public data; source credit · CDS HiPS ODbL 1.0",
+        "source": "https://sdss.org/collaboration/image-use-policy/"
+      },
+      "state": "review_pending",
+      "image": "23289-sdss.jpg",
+      "sha256": "03bb1596dd4233d40c23fb55b6a52a362a5dbc03cef4885d30b870f17a701395",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.5392684936523438,
+        "nearWhite": 0.002658843994140625,
+        "centerChannelClip": [
+          0,
+          0,
+          0
+        ]
+      },
+      "visualReviewed": true,
+      "roi": {
+        "radiusPx": 91,
+        "max": [
+          229,
+          238,
+          215
+        ],
+        "clip254Count": [
+          0,
+          0,
+          0
+        ],
+        "p98": [
+          146,
+          153,
+          136.9
+        ],
+        "central64max": [
+          14,
+          26,
+          27
+        ]
+      },
+      "decision": "held",
+      "reason": "Insufficiently resolved or low contrast"
+    },
+    {
+      "target": {
+        "id": 23435,
+        "png": "059.8+05.1",
+        "name": "Pa 160",
+        "status": "L",
+        "ra": 290.94458,
+        "dec": 26.22667,
+        "major": 20,
+        "minor": 20,
+        "priorityGap": false,
+        "baseline": null,
+        "prior": {
+          "ps1": {
+            "state": "previous_review_record",
+            "ledger": "ps1-batch4-review-20261213.json"
+          }
+        }
+      },
+      "source": "sdss",
+      "fov": 0.015555555555555555,
+      "options": [
+        "sdss"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FSDSS9%2Fcolor-alt&width=512&height=512&projection=TAN&ra=290.9445800&dec=26.2266700&fov=0.0155556&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/SDSS9/color-alt",
+        "ext": "jpg",
+        "credit": "SDSS collaboration / CDS P. Fernique · SDSS public data; source credit · CDS HiPS ODbL 1.0",
+        "source": "https://sdss.org/collaboration/image-use-policy/"
+      },
+      "state": "review_pending",
+      "image": "23435-sdss.jpg",
+      "sha256": "248426d2dcc3c906a95d07fb4278b5ea3dda004d3f00477cb10f35f17471da0c",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.399810791015625,
+        "nearWhite": 0.000003814697265625,
+        "centerChannelClip": [
+          0.005369173420881639,
+          0.00427481960261277,
+          0.0009233610341643582
+        ]
+      },
+      "visualReviewed": true,
+      "roi": {
+        "radiusPx": 91,
+        "max": [
+          255,
+          255,
+          191
+        ],
+        "clip254Count": [
+          43,
+          3,
+          0
+        ],
+        "p98": [
+          179,
+          160,
+          99
+        ],
+        "central64max": [
+          73,
+          45,
+          50
+        ]
+      },
+      "decision": "held",
+      "reason": "Insufficiently resolved or low contrast"
+    },
+    {
+      "target": {
+        "id": 3257,
+        "png": "358.8+03.4",
+        "name": "MPA J1729-2804",
+        "status": "T",
+        "ra": 262.36166,
+        "dec": -28.07662,
+        "major": 14,
+        "minor": 14,
+        "priorityGap": false,
+        "baseline": null,
+        "prior": {
+          "ps1": {
+            "state": "previous_review_record",
+            "ledger": "multi-survey-expansion-review-20261218-wave1.json"
+          },
+          "vphas": {
+            "state": "previous_review_record",
+            "ledger": "multi-survey-expansion-review-20261218-wave2.json"
+          }
+        }
+      },
+      "source": "vphasha",
+      "fov": 0.0125,
+      "options": [
+        "vphasha"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&width=512&height=512&projection=TAN&ra=262.3616600&dec=-28.0766200&fov=0.0125000&coordsys=icrs&format=png",
+      "metadata": {
+        "hips": "CDS/P/VPHAS/DR4/Halpha",
+        "ext": "png",
+        "credit": "VPHAS+ collaboration / ESO Science Archive Facility (DOI 10.18727/archive/65) · CC BY 4.0 · CDS HiPS ODbL 1.0",
+        "source": "https://www.eso.org/cms/eso-data-access-policy.html"
+      },
+      "state": "review_pending",
+      "image": "3257-vphasha.png",
+      "sha256": "149deb3d7e20339e2d6212d5fb05da97d6b17c91dd44be1cf6942053772434e2",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.007289886474609375,
+        "nearWhite": 0.0056304931640625,
+        "centerChannelClip": [
+          0.002393898977463151,
+          0.002393898977463151,
+          0.002393898977463151
+        ]
+      },
+      "visualReviewed": true,
+      "roi": {
+        "radiusPx": 80,
+        "max": [
+          255,
+          255,
+          255
+        ],
+        "clip254Count": [
+          46,
+          46,
+          46
+        ],
+        "p98": [
+          126,
+          126,
+          126
+        ],
+        "central64max": [
+          255,
+          255,
+          255
+        ]
+      },
+      "decision": "held",
+      "reason": "Faint, noisy or confused emission with field stars"
+    },
+    {
+      "target": {
+        "id": 3259,
+        "png": "358.8+03.8",
+        "name": "PHR J1727-2747",
+        "status": "T",
+        "ra": 261.99787,
+        "dec": -27.79863,
+        "major": 14,
+        "minor": 14,
+        "priorityGap": false,
+        "baseline": null,
+        "prior": {
+          "ps1": {
+            "state": "previous_review_record",
+            "ledger": "multi-survey-expansion-review-20261218-wave1.json"
+          },
+          "vphas": {
+            "state": "previous_review_record",
+            "ledger": "multi-survey-expansion-review-20261218-wave2.json"
+          }
+        }
+      },
+      "source": "vphasha",
+      "fov": 0.0125,
+      "options": [
+        "vphasha"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&width=512&height=512&projection=TAN&ra=261.9978700&dec=-27.7986300&fov=0.0125000&coordsys=icrs&format=png",
+      "metadata": {
+        "hips": "CDS/P/VPHAS/DR4/Halpha",
+        "ext": "png",
+        "credit": "VPHAS+ collaboration / ESO Science Archive Facility (DOI 10.18727/archive/65) · CC BY 4.0 · CDS HiPS ODbL 1.0",
+        "source": "https://www.eso.org/cms/eso-data-access-policy.html"
+      },
+      "state": "review_pending",
+      "image": "3259-vphasha.png",
+      "sha256": "0c5fa3934a4057c75e7670bbe9cd9657d8351d4fd18666e99b1cec700d6673ad",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.00722503662109375,
+        "nearWhite": 0.005496978759765625,
+        "centerChannelClip": [
+          0.007899866625628398,
+          0.007899866625628398,
+          0.007899866625628398
+        ]
+      },
+      "visualReviewed": true,
+      "roi": {
+        "radiusPx": 80,
+        "max": [
+          255,
+          255,
+          255
+        ],
+        "clip254Count": [
+          112,
+          112,
+          112
+        ],
+        "p98": [
+          142.9,
+          142.9,
+          142.9
+        ],
+        "central64max": [
+          255,
+          255,
+          255
+        ]
+      },
+      "decision": "held",
+      "reason": "Faint, noisy or confused emission with field stars"
+    },
+    {
+      "target": {
+        "id": 3281,
+        "png": "359.7+06.0",
+        "name": "BMP J1721-2554",
+        "status": "T",
+        "ra": 260.49209,
+        "dec": -25.90669,
+        "major": 14,
+        "minor": 12,
+        "priorityGap": false,
+        "baseline": null,
+        "prior": {
+          "ps1": {
+            "state": "previous_review_record",
+            "ledger": "multi-survey-expansion-review-20261218-wave1.json"
+          },
+          "vphas": {
+            "state": "previous_review_record",
+            "ledger": "multi-survey-expansion-review-20261218-wave2.json"
+          }
+        }
+      },
+      "source": "vphasha",
+      "fov": 0.0125,
+      "options": [
+        "vphasha"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&width=512&height=512&projection=TAN&ra=260.4920900&dec=-25.9066900&fov=0.0125000&coordsys=icrs&format=png",
+      "metadata": {
+        "hips": "CDS/P/VPHAS/DR4/Halpha",
+        "ext": "png",
+        "credit": "VPHAS+ collaboration / ESO Science Archive Facility (DOI 10.18727/archive/65) · CC BY 4.0 · CDS HiPS ODbL 1.0",
+        "source": "https://www.eso.org/cms/eso-data-access-policy.html"
+      },
+      "state": "review_pending",
+      "image": "3281-vphasha.png",
+      "sha256": "a5e7acdca2411f2bfe9bff67262953c0aecd5339d8827caffcf25d0af157743f",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.024383544921875,
+        "nearWhite": 0.00530242919921875,
+        "centerChannelClip": [
+          0,
+          0,
+          0
+        ]
+      },
+      "visualReviewed": true,
+      "roi": {
+        "radiusPx": 80,
+        "max": [
+          95,
+          95,
+          95
+        ],
+        "clip254Count": [
+          0,
+          0,
+          0
+        ],
+        "p98": [
+          30,
+          30,
+          30
+        ],
+        "central64max": [
+          24,
+          24,
+          24
+        ]
+      },
+      "decision": "held",
+      "reason": "Faint, noisy or confused emission with field stars"
+    },
+    {
+      "target": {
+        "id": 4222,
+        "png": "000.9-01.2",
+        "name": "JaSt 84",
+        "status": "T",
+        "ra": 268.19,
+        "dec": -28.8108,
+        "major": 13.8,
+        "minor": 3.6,
+        "priorityGap": false,
+        "baseline": null,
+        "prior": {
+          "ps1": {
+            "state": "previous_review_record",
+            "ledger": "multi-survey-expansion-review-20261218-wave1.json"
+          },
+          "vphas": {
+            "state": "previous_review_record",
+            "ledger": "multi-survey-expansion-review-20261218-wave2.json"
+          }
+        }
+      },
+      "source": "vphasha",
+      "fov": 0.0125,
+      "options": [
+        "vphasha"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&width=512&height=512&projection=TAN&ra=268.1900000&dec=-28.8108000&fov=0.0125000&coordsys=icrs&format=png",
+      "metadata": {
+        "hips": "CDS/P/VPHAS/DR4/Halpha",
+        "ext": "png",
+        "credit": "VPHAS+ collaboration / ESO Science Archive Facility (DOI 10.18727/archive/65) · CC BY 4.0 · CDS HiPS ODbL 1.0",
+        "source": "https://www.eso.org/cms/eso-data-access-policy.html"
+      },
+      "state": "review_pending",
+      "image": "4222-vphasha.png",
+      "sha256": "afa88d12d48362e785a92f3d6d8d160aff913ff38843d5e5071c11b47833aaf5",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.0168914794921875,
+        "nearWhite": 0.00533294677734375,
+        "centerChannelClip": [
+          0,
+          0,
+          0
+        ]
+      },
+      "visualReviewed": true,
+      "roi": {
+        "radiusPx": 79,
+        "max": [
+          154,
+          154,
+          154
+        ],
+        "clip254Count": [
+          0,
+          0,
+          0
+        ],
+        "p98": [
+          34,
+          34,
+          34
+        ],
+        "central64max": [
+          30,
+          30,
+          30
+        ]
+      },
+      "decision": "held",
+      "reason": "Faint, noisy or confused emission with field stars"
+    },
+    {
+      "target": {
+        "id": 2077,
+        "png": "000.6+03.1",
+        "name": "PHR J1734-2644",
+        "status": "T",
+        "ra": 263.733,
+        "dec": -26.7379,
+        "major": 15,
+        "minor": 15,
+        "priorityGap": false,
+        "baseline": null,
+        "prior": {
+          "vphas": {
+            "state": "previous_review_record",
+            "ledger": "multi-survey-expansion-review-20261218-wave2.json"
+          },
+          "ps1": {
+            "state": "previous_review_record",
+            "ledger": "ps1-batch4-review-20261213.json"
+          }
+        }
+      },
+      "source": "vphasha",
+      "fov": 0.0125,
+      "options": [
+        "vphasha"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&width=512&height=512&projection=TAN&ra=263.7330000&dec=-26.7379000&fov=0.0125000&coordsys=icrs&format=png",
+      "metadata": {
+        "hips": "CDS/P/VPHAS/DR4/Halpha",
+        "ext": "png",
+        "credit": "VPHAS+ collaboration / ESO Science Archive Facility (DOI 10.18727/archive/65) · CC BY 4.0 · CDS HiPS ODbL 1.0",
+        "source": "https://www.eso.org/cms/eso-data-access-policy.html"
+      },
+      "state": "review_pending",
+      "image": "2077-vphasha.png",
+      "sha256": "ef4220b0d680b9d15b1871aa1035c26db0ca02a6066249cc2de33c57df6dc6fa",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.007656097412109375,
+        "nearWhite": 0.005390167236328125,
+        "centerChannelClip": [
+          0.003659245579836531,
+          0.003659245579836531,
+          0.003659245579836531
+        ]
+      },
+      "visualReviewed": true,
+      "roi": {
+        "radiusPx": 85,
+        "max": [
+          255,
+          255,
+          255
+        ],
+        "clip254Count": [
+          98,
+          98,
+          98
+        ],
+        "p98": [
+          150,
+          150,
+          150
+        ],
+        "central64max": [
+          255,
+          255,
+          255
+        ]
+      },
+      "decision": "held",
+      "reason": "Faint, noisy or confused emission with field stars"
+    },
+    {
+      "target": {
+        "id": 2406,
+        "png": "021.0-04.0",
+        "name": "PHR J1844-1226",
+        "status": "T",
+        "ra": 281.03175,
+        "dec": -12.44725,
+        "major": 15,
+        "minor": 14,
+        "priorityGap": false,
+        "baseline": null,
+        "prior": {
+          "vphas": {
+            "state": "previous_review_record",
+            "ledger": "multi-survey-expansion-review-20261218-wave2.json"
+          },
+          "ps1": {
+            "state": "previous_review_record",
+            "ledger": "ps1-batch4-review-20261213.json"
+          }
+        }
+      },
+      "source": "vphasha",
+      "fov": 0.0125,
+      "options": [
+        "vphasha"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&width=512&height=512&projection=TAN&ra=281.0317500&dec=-12.4472500&fov=0.0125000&coordsys=icrs&format=png",
+      "metadata": {
+        "hips": "CDS/P/VPHAS/DR4/Halpha",
+        "ext": "png",
+        "credit": "VPHAS+ collaboration / ESO Science Archive Facility (DOI 10.18727/archive/65) · CC BY 4.0 · CDS HiPS ODbL 1.0",
+        "source": "https://www.eso.org/cms/eso-data-access-policy.html"
+      },
+      "state": "review_pending",
+      "image": "2406-vphasha.png",
+      "sha256": "6621694e7b9005e551c4452cc63169d4fab85b46f4233c698843ec9356b72b14",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.00690460205078125,
+        "nearWhite": 0.0053863525390625,
+        "centerChannelClip": [
+          0.010875141069046886,
+          0.010875141069046886,
+          0.010875141069046886
+        ]
+      },
+      "visualReviewed": true,
+      "roi": {
+        "radiusPx": 85,
+        "max": [
+          255,
+          255,
+          255
+        ],
+        "clip254Count": [
+          307,
+          307,
+          307
+        ],
+        "p98": [
+          209,
+          209,
+          209
+        ],
+        "central64max": [
+          255,
+          255,
+          255
+        ]
+      },
+      "decision": "held",
+      "reason": "Faint, noisy or confused emission with field stars"
+    },
+    {
+      "target": {
+        "id": 2597,
+        "png": "262.6-01.4",
+        "name": "PHR J0838-4340",
+        "status": "T",
+        "ra": 129.60574,
+        "dec": -43.67665,
+        "major": 13,
+        "minor": 12,
+        "priorityGap": false,
+        "baseline": null,
+        "prior": {
+          "vphas": {
+            "state": "previous_review_record",
+            "ledger": "multi-survey-expansion-review-20261218-wave2.json"
+          }
+        }
+      },
+      "source": "vphasha",
+      "fov": 0.0125,
+      "options": [
+        "vphasha"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&width=512&height=512&projection=TAN&ra=129.6057400&dec=-43.6766500&fov=0.0125000&coordsys=icrs&format=png",
+      "metadata": {
+        "hips": "CDS/P/VPHAS/DR4/Halpha",
+        "ext": "png",
+        "credit": "VPHAS+ collaboration / ESO Science Archive Facility (DOI 10.18727/archive/65) · CC BY 4.0 · CDS HiPS ODbL 1.0",
+        "source": "https://www.eso.org/cms/eso-data-access-policy.html"
+      },
+      "state": "review_pending",
+      "image": "2597-vphasha.png",
+      "sha256": "57c6b56f8d9c88d23ea22d57d60c570a38d6f6eb0cc7728671a74a78036b153a",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.01007080078125,
+        "nearWhite": 0.0052337646484375,
+        "centerChannelClip": [
+          0.0068739099210013335,
+          0.0068739099210013335,
+          0.0068739099210013335
+        ]
+      },
+      "visualReviewed": true,
+      "roi": {
+        "radiusPx": 74,
+        "max": [
+          255,
+          255,
+          255
+        ],
+        "clip254Count": [
+          155,
+          155,
+          155
+        ],
+        "p98": [
+          135,
+          135,
+          135
+        ],
+        "central64max": [
+          38,
+          38,
+          38
+        ]
+      },
+      "decision": "held",
+      "reason": "Faint, noisy or confused emission with field stars"
+    },
+    {
+      "target": {
+        "id": 2720,
+        "png": "296.8-00.9",
+        "name": "PHR J1157-6312",
+        "status": "T",
+        "ra": 179.26327,
+        "dec": -63.21218,
+        "major": 15,
+        "minor": 13,
+        "priorityGap": false,
+        "baseline": null,
+        "prior": {
+          "vphas": {
+            "state": "previous_review_record",
+            "ledger": "multi-survey-expansion-review-20261218-wave2.json"
+          }
+        }
+      },
+      "source": "vphasha",
+      "fov": 0.0125,
+      "options": [
+        "vphasha"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&width=512&height=512&projection=TAN&ra=179.2632700&dec=-63.2121800&fov=0.0125000&coordsys=icrs&format=png",
+      "metadata": {
+        "hips": "CDS/P/VPHAS/DR4/Halpha",
+        "ext": "png",
+        "credit": "VPHAS+ collaboration / ESO Science Archive Facility (DOI 10.18727/archive/65) · CC BY 4.0 · CDS HiPS ODbL 1.0",
+        "source": "https://www.eso.org/cms/eso-data-access-policy.html"
+      },
+      "state": "review_pending",
+      "image": "2720-vphasha.png",
+      "sha256": "be2317c52b04da063eb147feaca0a90036a15b7c5942ba16f378a6928fb06d90",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.01390838623046875,
+        "nearWhite": 0.005382537841796875,
+        "centerChannelClip": [
+          0.006463527239150508,
+          0.006463527239150508,
+          0.006463527239150508
+        ]
+      },
+      "visualReviewed": true,
+      "roi": {
+        "radiusPx": 85,
+        "max": [
+          255,
+          255,
+          255
+        ],
+        "clip254Count": [
+          31,
+          31,
+          31
+        ],
+        "p98": [
+          45,
+          45,
+          45
+        ],
+        "central64max": [
+          35,
+          35,
+          35
+        ]
+      },
+      "decision": "held",
+      "reason": "Faint, noisy or confused emission with field stars"
+    },
+    {
+      "target": {
+        "id": 2726,
+        "png": "297.6-01.6",
+        "name": "PHR J1203-6403",
+        "status": "T",
+        "ra": 180.80168,
+        "dec": -64.0614,
+        "major": 15,
+        "minor": 12,
+        "priorityGap": false,
+        "baseline": null,
+        "prior": {
+          "vphas": {
+            "state": "previous_review_record",
+            "ledger": "multi-survey-expansion-review-20261218-wave2.json"
+          }
+        }
+      },
+      "source": "vphasha",
+      "fov": 0.0125,
+      "options": [
+        "vphasha"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&width=512&height=512&projection=TAN&ra=180.8016800&dec=-64.0614000&fov=0.0125000&coordsys=icrs&format=png",
+      "metadata": {
+        "hips": "CDS/P/VPHAS/DR4/Halpha",
+        "ext": "png",
+        "credit": "VPHAS+ collaboration / ESO Science Archive Facility (DOI 10.18727/archive/65) · CC BY 4.0 · CDS HiPS ODbL 1.0",
+        "source": "https://www.eso.org/cms/eso-data-access-policy.html"
+      },
+      "state": "review_pending",
+      "image": "2726-vphasha.png",
+      "sha256": "555cb02fdd0e1ca11dbf7425d11b6929e8687cbd78a5fe5ed4dae033412a5106",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.0071868896484375,
+        "nearWhite": 0.005329132080078125,
+        "centerChannelClip": [
+          0.0068739099210013335,
+          0.0068739099210013335,
+          0.0068739099210013335
+        ]
+      },
+      "visualReviewed": true,
+      "roi": {
+        "radiusPx": 85,
+        "max": [
+          255,
+          255,
+          255
+        ],
+        "clip254Count": [
+          100,
+          100,
+          100
+        ],
+        "p98": [
+          107,
+          107,
+          107
+        ],
+        "central64max": [
+          118,
+          118,
+          118
+        ]
+      },
+      "decision": "held",
+      "reason": "Faint, noisy or confused emission with field stars"
+    },
+    {
+      "target": {
+        "id": 2800,
+        "png": "308.5+02.4",
+        "name": "PHR J1336-5953",
+        "status": "T",
+        "ra": 204.096,
+        "dec": -59.89011,
+        "major": 13,
+        "minor": 11,
+        "priorityGap": false,
+        "baseline": null,
+        "prior": {
+          "vphas": {
+            "state": "previous_review_record",
+            "ledger": "multi-survey-expansion-review-20261218-wave2.json"
+          }
+        }
+      },
+      "source": "vphasha",
+      "fov": 0.0125,
+      "options": [
+        "vphasha"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&width=512&height=512&projection=TAN&ra=204.0960000&dec=-59.8901100&fov=0.0125000&coordsys=icrs&format=png",
+      "metadata": {
+        "hips": "CDS/P/VPHAS/DR4/Halpha",
+        "ext": "png",
+        "credit": "VPHAS+ collaboration / ESO Science Archive Facility (DOI 10.18727/archive/65) · CC BY 4.0 · CDS HiPS ODbL 1.0",
+        "source": "https://www.eso.org/cms/eso-data-access-policy.html"
+      },
+      "state": "review_pending",
+      "image": "2800-vphasha.png",
+      "sha256": "e62236f5ecfe0d14e815516789dda69ce43ab371868d959f9df63f4c9cacdf3e",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.005748748779296875,
+        "nearWhite": 0.005474090576171875,
+        "centerChannelClip": [
+          0.0110803324099723,
+          0.0110803324099723,
+          0.0110803324099723
+        ]
+      },
+      "visualReviewed": true,
+      "roi": {
+        "radiusPx": 74,
+        "max": [
+          255,
+          255,
+          255
+        ],
+        "clip254Count": [
+          68,
+          68,
+          68
+        ],
+        "p98": [
+          154,
+          154,
+          154
+        ],
+        "central64max": [
+          255,
+          255,
+          255
+        ]
+      },
+      "decision": "held",
+      "reason": "Faint, noisy or confused emission with field stars"
+    },
+    {
+      "target": {
+        "id": 3289,
+        "png": "359.8+03.5",
+        "name": "PHR J1731-2709",
+        "status": "T",
+        "ra": 262.94915,
+        "dec": -27.15524,
+        "major": 15,
+        "minor": 13,
+        "priorityGap": false,
+        "baseline": null,
+        "prior": {
+          "vphas": {
+            "state": "previous_review_record",
+            "ledger": "multi-survey-expansion-review-20261218-wave2.json"
+          },
+          "ps1": {
+            "state": "previous_review_record",
+            "ledger": "ps1-batch4-review-20261213.json"
+          }
+        }
+      },
+      "source": "vphasha",
+      "fov": 0.0125,
+      "options": [
+        "vphasha"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&width=512&height=512&projection=TAN&ra=262.9491500&dec=-27.1552400&fov=0.0125000&coordsys=icrs&format=png",
+      "metadata": {
+        "hips": "CDS/P/VPHAS/DR4/Halpha",
+        "ext": "png",
+        "credit": "VPHAS+ collaboration / ESO Science Archive Facility (DOI 10.18727/archive/65) · CC BY 4.0 · CDS HiPS ODbL 1.0",
+        "source": "https://www.eso.org/cms/eso-data-access-policy.html"
+      },
+      "state": "review_pending",
+      "image": "3289-vphasha.png",
+      "sha256": "a0a09b006abf02c7e1e53ea5d081591bc58a1a77b4e2174cd771a6ff95d17870",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.0066375732421875,
+        "nearWhite": 0.005397796630859375,
+        "centerChannelClip": [
+          0.0017099278410451079,
+          0.0017099278410451079,
+          0.0017099278410451079
+        ]
+      },
+      "visualReviewed": true,
+      "roi": {
+        "radiusPx": 85,
+        "max": [
+          255,
+          255,
+          255
+        ],
+        "clip254Count": [
+          46,
+          46,
+          46
+        ],
+        "p98": [
+          128,
+          128,
+          128
+        ],
+        "central64max": [
+          181,
+          181,
+          181
+        ]
+      },
+      "decision": "held",
+      "reason": "Faint, noisy or confused emission with field stars"
+    },
+    {
+      "target": {
+        "id": 4224,
+        "png": "001.0-01.2",
+        "name": "JaSt 87",
+        "status": "T",
+        "ra": 268.25,
+        "dec": -28.7349,
+        "major": 15,
+        "minor": null,
+        "priorityGap": false,
+        "baseline": null,
+        "prior": {
+          "vphas": {
+            "state": "previous_review_record",
+            "ledger": "multi-survey-expansion-review-20261218-wave2.json"
+          },
+          "ps1": {
+            "state": "previous_review_record",
+            "ledger": "ps1-batch5-review-20261213.json"
+          }
+        }
+      },
+      "source": "vphasha",
+      "fov": 0.0125,
+      "options": [
+        "vphasha"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&width=512&height=512&projection=TAN&ra=268.2500000&dec=-28.7349000&fov=0.0125000&coordsys=icrs&format=png",
+      "metadata": {
+        "hips": "CDS/P/VPHAS/DR4/Halpha",
+        "ext": "png",
+        "credit": "VPHAS+ collaboration / ESO Science Archive Facility (DOI 10.18727/archive/65) · CC BY 4.0 · CDS HiPS ODbL 1.0",
+        "source": "https://www.eso.org/cms/eso-data-access-policy.html"
+      },
+      "state": "review_pending",
+      "image": "4224-vphasha.png",
+      "sha256": "aa654661c58e2ad330a6ac270d229b3a4a162beea806dfe1b161b9ec7c598d83",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.00975799560546875,
+        "nearWhite": 0.005413055419921875,
+        "centerChannelClip": [
+          0.005403371977702541,
+          0.005403371977702541,
+          0.005403371977702541
+        ]
+      },
+      "visualReviewed": true,
+      "roi": {
+        "radiusPx": 85,
+        "max": [
+          255,
+          255,
+          255
+        ],
+        "clip254Count": [
+          13,
+          13,
+          13
+        ],
+        "p98": [
+          96,
+          96,
+          96
+        ],
+        "central64max": [
+          140,
+          140,
+          140
+        ]
+      },
+      "decision": "held",
+      "reason": "Faint, noisy or confused emission with field stars"
+    },
+    {
+      "target": {
+        "id": 266,
+        "png": "014.9+06.4",
+        "name": "K 2-5",
+        "status": "T",
+        "ra": 268.60971,
+        "dec": -12.80944,
+        "major": 52,
+        "minor": null,
+        "priorityGap": false,
+        "baseline": null,
+        "prior": {
+          "ps1": {
+            "state": "previous_review_record",
+            "ledger": "ps1-batch2-review-20261213.json"
+          }
+        }
+      },
+      "source": "nsns",
+      "fov": 0.043333333333333335,
+      "options": [
+        "nsns"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=simg.de%2FP%2FNSNS%2FDR0_2%2Fohs8&width=512&height=512&projection=TAN&ra=268.6097100&dec=-12.8094400&fov=0.0433333&coordsys=icrs&format=png",
+      "metadata": {
+        "hips": "simg.de/P/NSNS/DR0_2/ohs8",
+        "ext": "png",
+        "credit": "NSNS DR0.2 (S. Ziegenbalg, simg.de), CC BY-NC-SA 4.0, via CDS HiPS",
+        "source": "https://www.simg.de/nebulae3/dr0_2/"
+      },
+      "state": "review_pending",
+      "image": "266-nsns.png",
+      "sha256": "d9a147da9136888cb05a57ceb8840535d2f413ddf432dc5e2b8c43f675d4c4c1",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0,
+        "nearWhite": 0,
+        "centerChannelClip": [
+          0,
+          0,
+          0
+        ]
+      },
+      "visualReviewed": true,
+      "roi": {
+        "radiusPx": 85,
+        "max": [
+          239,
+          155,
+          136
+        ],
+        "clip254Count": [
+          0,
+          0,
+          0
+        ],
+        "p98": [
+          239,
+          151,
+          125
+        ],
+        "central64max": [
+          239,
+          155,
+          136
+        ]
+      },
+      "decision": "held",
+      "reason": "Insufficient resolution or color residuals for representative display compared with DSS2"
+    },
+    {
+      "target": {
+        "id": 266,
+        "png": "014.9+06.4",
+        "name": "K 2-5",
+        "status": "T",
+        "ra": 268.60971,
+        "dec": -12.80944,
+        "major": 52,
+        "minor": null,
+        "priorityGap": false,
+        "baseline": null,
+        "prior": {
+          "ps1": {
+            "state": "previous_review_record",
+            "ledger": "ps1-batch2-review-20261213.json"
+          }
+        }
+      },
+      "source": "dss",
+      "fov": 0.043333333333333335,
+      "options": [
+        "nsns"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=512&height=512&projection=TAN&ra=268.6097100&dec=-12.8094400&fov=0.0433333&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/DSS2/color",
+        "ext": "jpg",
+        "credit": "DSS2 / CDS, baseline review only"
+      },
+      "state": "review_pending",
+      "image": "266-dss.jpg",
+      "sha256": "46c20023b7a231d720167a9b7bb688cbd10934f801f6db8dc7902ed32d243a36",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.07638168334960938,
+        "nearWhite": 0,
+        "centerChannelClip": [
+          0.0027016859888512705,
+          0,
+          0
+        ]
+      },
+      "visualReviewed": true,
+      "roi": {
+        "radiusPx": 85,
+        "max": [
+          255,
+          244,
+          230
+        ],
+        "clip254Count": [
+          50,
+          0,
+          0
+        ],
+        "p98": [
+          183,
+          135,
+          98
+        ],
+        "central64max": [
+          255,
+          190,
+          134
+        ]
+      },
+      "decision": "baseline",
+      "reason": "Comparison frame only"
+    },
+    {
+      "target": {
+        "id": 2460,
+        "png": "028.5-01.4",
+        "name": "PHR J1848-0435",
+        "status": "T",
+        "ra": 282.169,
+        "dec": -4.59842,
+        "major": 44,
+        "minor": 42,
+        "priorityGap": false,
+        "baseline": null,
+        "prior": {
+          "ps1": {
+            "state": "previous_review_record",
+            "ledger": "ps1-batch3-review-20261213.json"
+          },
+          "vphas": {
+            "state": "previous_review_record",
+            "ledger": "vphas-color-batch2-review-20261213.json"
+          }
+        }
+      },
+      "source": "nsns",
+      "fov": 0.03666666666666667,
+      "options": [
+        "vphasha",
+        "nsns"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=simg.de%2FP%2FNSNS%2FDR0_2%2Fohs8&width=512&height=512&projection=TAN&ra=282.1690000&dec=-4.5984200&fov=0.0366667&coordsys=icrs&format=png",
+      "metadata": {
+        "hips": "simg.de/P/NSNS/DR0_2/ohs8",
+        "ext": "png",
+        "credit": "NSNS DR0.2 (S. Ziegenbalg, simg.de), CC BY-NC-SA 4.0, via CDS HiPS",
+        "source": "https://www.simg.de/nebulae3/dr0_2/"
+      },
+      "state": "review_pending",
+      "image": "2460-nsns.png",
+      "sha256": "42c954d1683603b54d05ea48ab1475261cc080c70052a6679ca57024c4416f92",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0,
+        "nearWhite": 0,
+        "centerChannelClip": [
+          0,
+          0,
+          0
+        ]
+      },
+      "visualReviewed": true,
+      "roi": {
+        "radiusPx": 85,
+        "max": [
+          51,
+          126,
+          228
+        ],
+        "clip254Count": [
+          0,
+          0,
+          0
+        ],
+        "p98": [
+          44,
+          124,
+          184
+        ],
+        "central64max": [
+          47,
+          126,
+          156
+        ]
+      },
+      "decision": "held",
+      "reason": "Insufficient resolution or color residuals for representative display compared with DSS2"
+    },
+    {
+      "target": {
+        "id": 2460,
+        "png": "028.5-01.4",
+        "name": "PHR J1848-0435",
+        "status": "T",
+        "ra": 282.169,
+        "dec": -4.59842,
+        "major": 44,
+        "minor": 42,
+        "priorityGap": false,
+        "baseline": null,
+        "prior": {
+          "ps1": {
+            "state": "previous_review_record",
+            "ledger": "ps1-batch3-review-20261213.json"
+          },
+          "vphas": {
+            "state": "previous_review_record",
+            "ledger": "vphas-color-batch2-review-20261213.json"
+          }
+        }
+      },
+      "source": "dss",
+      "fov": 0.03666666666666667,
+      "options": [
+        "vphasha",
+        "nsns"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=512&height=512&projection=TAN&ra=282.1690000&dec=-4.5984200&fov=0.0366667&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/DSS2/color",
+        "ext": "jpg",
+        "credit": "DSS2 / CDS, baseline review only"
+      },
+      "state": "review_pending",
+      "image": "2460-dss.jpg",
+      "sha256": "9d3bcb1a76e31da8d9c48ed09c3602911ad272ede7bcebfcb00f50c138df55c3",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.000118255615234375,
+        "nearWhite": 0,
+        "centerChannelClip": [
+          0.004787797954926302,
+          0,
+          0
+        ]
+      },
+      "visualReviewed": true,
+      "roi": {
+        "radiusPx": 85,
+        "max": [
+          255,
+          209,
+          167
+        ],
+        "clip254Count": [
+          88,
+          0,
+          0
+        ],
+        "p98": [
+          219,
+          162,
+          103
+        ],
+        "central64max": [
+          255,
+          208,
+          153
+        ]
+      },
+      "decision": "baseline",
+      "reason": "Comparison frame only"
+    },
+    {
+      "target": {
+        "id": 2505,
+        "png": "039.8-06.9",
+        "name": "PHR J1928+0253",
+        "status": "T",
+        "ra": 292.21367,
+        "dec": 2.89861,
+        "major": 40.6,
+        "minor": null,
+        "priorityGap": false,
+        "baseline": null,
+        "prior": {
+          "ps1": {
+            "state": "previous_review_record",
+            "ledger": "ps1-batch2-review-20261213.json"
+          }
+        }
+      },
+      "source": "nsns",
+      "fov": 0.03383333333333333,
+      "options": [
+        "nsns"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=simg.de%2FP%2FNSNS%2FDR0_2%2Fohs8&width=512&height=512&projection=TAN&ra=292.2136700&dec=2.8986100&fov=0.0338333&coordsys=icrs&format=png",
+      "metadata": {
+        "hips": "simg.de/P/NSNS/DR0_2/ohs8",
+        "ext": "png",
+        "credit": "NSNS DR0.2 (S. Ziegenbalg, simg.de), CC BY-NC-SA 4.0, via CDS HiPS",
+        "source": "https://www.simg.de/nebulae3/dr0_2/"
+      },
+      "state": "review_pending",
+      "image": "2505-nsns.png",
+      "sha256": "5d69f327282ef7a266a4df89ffab70b817f59d90b37f99d3ad31c4bbf4fdd76e",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0,
+        "nearWhite": 0,
+        "centerChannelClip": [
+          0.01138811942136042,
+          0,
+          0
+        ]
+      },
+      "visualReviewed": true,
+      "roi": {
+        "radiusPx": 85,
+        "max": [
+          250,
+          142,
+          198
+        ],
+        "clip254Count": [
+          0,
+          0,
+          0
+        ],
+        "p98": [
+          249,
+          140,
+          148
+        ],
+        "central64max": [
+          250,
+          140,
+          117
+        ]
+      },
+      "decision": "held",
+      "reason": "Insufficient resolution or color residuals for representative display compared with DSS2"
+    },
+    {
+      "target": {
+        "id": 2505,
+        "png": "039.8-06.9",
+        "name": "PHR J1928+0253",
+        "status": "T",
+        "ra": 292.21367,
+        "dec": 2.89861,
+        "major": 40.6,
+        "minor": null,
+        "priorityGap": false,
+        "baseline": null,
+        "prior": {
+          "ps1": {
+            "state": "previous_review_record",
+            "ledger": "ps1-batch2-review-20261213.json"
+          }
+        }
+      },
+      "source": "dss",
+      "fov": 0.03383333333333333,
+      "options": [
+        "nsns"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=512&height=512&projection=TAN&ra=292.2136700&dec=2.8986100&fov=0.0338333&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/DSS2/color",
+        "ext": "jpg",
+        "credit": "DSS2 / CDS, baseline review only"
+      },
+      "state": "review_pending",
+      "image": "2505-dss.jpg",
+      "sha256": "286163aca6af0cec9930640d5143e9841d6cc0f8adf6709c19958340eea2581e",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0,
+        "nearWhite": 0.00000762939453125,
+        "centerChannelClip": [
+          0.004719400841284498,
+          0,
+          0
+        ]
+      },
+      "visualReviewed": true,
+      "roi": {
+        "radiusPx": 85,
+        "max": [
+          255,
+          245,
+          233
+        ],
+        "clip254Count": [
+          47,
+          0,
+          0
+        ],
+        "p98": [
+          222,
+          184,
+          150.9
+        ],
+        "central64max": [
+          89,
+          87,
+          86
+        ]
+      },
+      "decision": "baseline",
+      "reason": "Comparison frame only"
+    },
+    {
+      "target": {
+        "id": 2533,
+        "png": "226.4-01.3",
+        "name": "PHR J0711-1238",
+        "status": "T",
+        "ra": 107.935,
+        "dec": -12.6347,
+        "major": 56.5,
+        "minor": 55,
+        "priorityGap": false,
+        "baseline": null,
+        "prior": {
+          "ps1": {
+            "state": "previous_review_record",
+            "ledger": "ps1-batch3-review-20261213.json"
+          },
+          "vphas": {
+            "state": "previous_review_record",
+            "ledger": "vphas-color-pilot-review-20261213.json"
+          }
+        }
+      },
+      "source": "nsns",
+      "fov": 0.04708333333333333,
+      "options": [
+        "vphasha",
+        "nsns"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=simg.de%2FP%2FNSNS%2FDR0_2%2Fohs8&width=512&height=512&projection=TAN&ra=107.9350000&dec=-12.6347000&fov=0.0470833&coordsys=icrs&format=png",
+      "metadata": {
+        "hips": "simg.de/P/NSNS/DR0_2/ohs8",
+        "ext": "png",
+        "credit": "NSNS DR0.2 (S. Ziegenbalg, simg.de), CC BY-NC-SA 4.0, via CDS HiPS",
+        "source": "https://www.simg.de/nebulae3/dr0_2/"
+      },
+      "state": "review_pending",
+      "image": "2533-nsns.png",
+      "sha256": "d19702364c42b170f10de045b739e81442dbdc7c9afeb90d2b88bac386d85573",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0,
+        "nearWhite": 0,
+        "centerChannelClip": [
+          0,
+          0,
+          0.028282206490886086
+        ]
+      },
+      "visualReviewed": true,
+      "roi": {
+        "radiusPx": 85,
+        "max": [
+          244,
+          181,
+          253
+        ],
+        "clip254Count": [
+          0,
+          0,
+          0
+        ],
+        "p98": [
+          242,
+          159,
+          252
+        ],
+        "central64max": [
+          237,
+          146,
+          202
+        ]
+      },
+      "decision": "held",
+      "reason": "Insufficient resolution or color residuals for representative display compared with DSS2"
+    },
+    {
+      "target": {
+        "id": 2533,
+        "png": "226.4-01.3",
+        "name": "PHR J0711-1238",
+        "status": "T",
+        "ra": 107.935,
+        "dec": -12.6347,
+        "major": 56.5,
+        "minor": 55,
+        "priorityGap": false,
+        "baseline": null,
+        "prior": {
+          "ps1": {
+            "state": "previous_review_record",
+            "ledger": "ps1-batch3-review-20261213.json"
+          },
+          "vphas": {
+            "state": "previous_review_record",
+            "ledger": "vphas-color-pilot-review-20261213.json"
+          }
+        }
+      },
+      "source": "dss",
+      "fov": 0.04708333333333333,
+      "options": [
+        "vphasha",
+        "nsns"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=512&height=512&projection=TAN&ra=107.9350000&dec=-12.6347000&fov=0.0470833&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/DSS2/color",
+        "ext": "jpg",
+        "credit": "DSS2 / CDS, baseline review only"
+      },
+      "state": "review_pending",
+      "image": "2533-dss.jpg",
+      "sha256": "9809f8a1a163c08177def3e5707080811958fca88ec5c59ad29986567a5305cd",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.00009918212890625,
+        "nearWhite": 0,
+        "centerChannelClip": [
+          0.013440032830614549,
+          0,
+          0
+        ]
+      },
+      "visualReviewed": true,
+      "roi": {
+        "radiusPx": 85,
+        "max": [
+          255,
+          226,
+          201
+        ],
+        "clip254Count": [
+          212,
+          0,
+          0
+        ],
+        "p98": [
+          246,
+          170,
+          115
+        ],
+        "central64max": [
+          191,
+          126,
+          104
+        ]
+      },
+      "decision": "baseline",
+      "reason": "Comparison frame only"
+    },
+    {
+      "target": {
+        "id": 2545,
+        "png": "232.1-00.1",
+        "name": "PHR J0727-1707",
+        "status": "T",
+        "ra": 111.78454,
+        "dec": -17.12057,
+        "major": 44,
+        "minor": 31.5,
+        "priorityGap": false,
+        "baseline": null,
+        "prior": {
+          "ps1": {
+            "state": "previous_review_record",
+            "ledger": "ps1-batch4-review-20261213.json"
+          },
+          "vphas": {
+            "state": "previous_review_record",
+            "ledger": "vphas-color-batch2-review-20261213.json"
+          }
+        }
+      },
+      "source": "nsns",
+      "fov": 0.03666666666666667,
+      "options": [
+        "vphasha",
+        "nsns"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=simg.de%2FP%2FNSNS%2FDR0_2%2Fohs8&width=512&height=512&projection=TAN&ra=111.7845400&dec=-17.1205700&fov=0.0366667&coordsys=icrs&format=png",
+      "metadata": {
+        "hips": "simg.de/P/NSNS/DR0_2/ohs8",
+        "ext": "png",
+        "credit": "NSNS DR0.2 (S. Ziegenbalg, simg.de), CC BY-NC-SA 4.0, via CDS HiPS",
+        "source": "https://www.simg.de/nebulae3/dr0_2/"
+      },
+      "state": "failed",
+      "error": "Incomplete coverage",
+      "visualReviewed": false,
+      "decision": "failed",
+      "reason": "Incomplete coverage"
+    },
+    {
+      "target": {
+        "id": 2545,
+        "png": "232.1-00.1",
+        "name": "PHR J0727-1707",
+        "status": "T",
+        "ra": 111.78454,
+        "dec": -17.12057,
+        "major": 44,
+        "minor": 31.5,
+        "priorityGap": false,
+        "baseline": null,
+        "prior": {
+          "ps1": {
+            "state": "previous_review_record",
+            "ledger": "ps1-batch4-review-20261213.json"
+          },
+          "vphas": {
+            "state": "previous_review_record",
+            "ledger": "vphas-color-batch2-review-20261213.json"
+          }
+        }
+      },
+      "source": "dss",
+      "fov": 0.03666666666666667,
+      "options": [
+        "vphasha",
+        "nsns"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=512&height=512&projection=TAN&ra=111.7845400&dec=-17.1205700&fov=0.0366667&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/DSS2/color",
+        "ext": "jpg",
+        "credit": "DSS2 / CDS, baseline review only"
+      },
+      "state": "review_pending",
+      "image": "2545-dss.jpg",
+      "sha256": "dbeee01f601b9e94b92b605a66301dc3b2b068084b1d3709ebf97e081fd1efde",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.09529876708984375,
+        "nearWhite": 0,
+        "centerChannelClip": [
+          0.0008207653637016518,
+          0,
+          0
+        ]
+      },
+      "visualReviewed": true,
+      "roi": {
+        "radiusPx": 85,
+        "max": [
+          255,
+          184,
+          127
+        ],
+        "clip254Count": [
+          10,
+          0,
+          0
+        ],
+        "p98": [
+          119,
+          80,
+          43
+        ],
+        "central64max": [
+          186,
+          138,
+          95
+        ]
+      },
+      "decision": "baseline",
+      "reason": "Comparison frame only"
+    },
+    {
+      "target": {
+        "id": 4123,
+        "png": "119.4+06.5",
+        "name": "Abell 1",
+        "status": "T",
+        "ra": 3.22917,
+        "dec": 69.17333,
+        "major": 47,
+        "minor": 47,
+        "priorityGap": false,
+        "baseline": null,
+        "prior": {
+          "ps1": {
+            "state": "previous_review_record",
+            "ledger": "ps1-batch2-review-20261213.json"
+          }
+        }
+      },
+      "source": "nsns",
+      "fov": 0.03916666666666667,
+      "options": [
+        "nsns"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=simg.de%2FP%2FNSNS%2FDR0_2%2Fohs8&width=512&height=512&projection=TAN&ra=3.2291700&dec=69.1733300&fov=0.0391667&coordsys=icrs&format=png",
+      "metadata": {
+        "hips": "simg.de/P/NSNS/DR0_2/ohs8",
+        "ext": "png",
+        "credit": "NSNS DR0.2 (S. Ziegenbalg, simg.de), CC BY-NC-SA 4.0, via CDS HiPS",
+        "source": "https://www.simg.de/nebulae3/dr0_2/"
+      },
+      "state": "review_pending",
+      "image": "4123-nsns.png",
+      "sha256": "b55f97d11691992b75e98a31ccfcf56c13581f23f223067f1d832e82f49e8c59",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0,
+        "nearWhite": 0,
+        "centerChannelClip": [
+          0,
+          0,
+          0
+        ]
+      },
+      "visualReviewed": true,
+      "roi": {
+        "radiusPx": 85,
+        "max": [
+          246,
+          162,
+          189
+        ],
+        "clip254Count": [
+          0,
+          0,
+          0
+        ],
+        "p98": [
+          245,
+          161,
+          176
+        ],
+        "central64max": [
+          246,
+          161,
+          145
+        ]
+      },
+      "decision": "held",
+      "reason": "Insufficient resolution or color residuals for representative display compared with DSS2"
+    },
+    {
+      "target": {
+        "id": 4123,
+        "png": "119.4+06.5",
+        "name": "Abell 1",
+        "status": "T",
+        "ra": 3.22917,
+        "dec": 69.17333,
+        "major": 47,
+        "minor": 47,
+        "priorityGap": false,
+        "baseline": null,
+        "prior": {
+          "ps1": {
+            "state": "previous_review_record",
+            "ledger": "ps1-batch2-review-20261213.json"
+          }
+        }
+      },
+      "source": "dss",
+      "fov": 0.03916666666666667,
+      "options": [
+        "nsns"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=512&height=512&projection=TAN&ra=3.2291700&dec=69.1733300&fov=0.0391667&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/DSS2/color",
+        "ext": "jpg",
+        "credit": "DSS2 / CDS, baseline review only"
+      },
+      "state": "review_pending",
+      "image": "4123-dss.jpg",
+      "sha256": "5a1ebf3eedc3b34e2d2845f0361307dbca918160f01fa31f673f3f6fecd732d4",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.004375457763671875,
+        "nearWhite": 0,
+        "centerChannelClip": [
+          0,
+          0,
+          0
+        ]
+      },
+      "visualReviewed": true,
+      "roi": {
+        "radiusPx": 85,
+        "max": [
+          93,
+          89,
+          78
+        ],
+        "clip254Count": [
+          0,
+          0,
+          0
+        ],
+        "p98": [
+          36,
+          28,
+          21
+        ],
+        "central64max": [
+          93,
+          89,
+          78
+        ]
+      },
+      "decision": "baseline",
+      "reason": "Comparison frame only"
+    },
+    {
+      "target": {
+        "id": 4333,
+        "png": "154.8+05.9",
+        "name": "Kn 36",
+        "status": "T",
+        "ra": 73.85208,
+        "dec": 52.9875,
+        "major": 59,
+        "minor": 50,
+        "priorityGap": false,
+        "baseline": null,
+        "prior": {
+          "ps1": {
+            "state": "previous_review_record",
+            "ledger": "ps1-batch2-review-20261213.json"
+          }
+        }
+      },
+      "source": "nsns",
+      "fov": 0.049166666666666664,
+      "options": [
+        "nsns"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=simg.de%2FP%2FNSNS%2FDR0_2%2Fohs8&width=512&height=512&projection=TAN&ra=73.8520800&dec=52.9875000&fov=0.0491667&coordsys=icrs&format=png",
+      "metadata": {
+        "hips": "simg.de/P/NSNS/DR0_2/ohs8",
+        "ext": "png",
+        "credit": "NSNS DR0.2 (S. Ziegenbalg, simg.de), CC BY-NC-SA 4.0, via CDS HiPS",
+        "source": "https://www.simg.de/nebulae3/dr0_2/"
+      },
+      "state": "review_pending",
+      "image": "4333-nsns.png",
+      "sha256": "17c4f2f41eac5aa74d29a3b5a353ed4027b01a11a3447a0a876b5526ccf6498c",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.006946563720703125,
+        "nearWhite": 0,
+        "centerChannelClip": [
+          0,
+          0,
+          0
+        ]
+      },
+      "visualReviewed": true,
+      "roi": {
+        "radiusPx": 85,
+        "max": [
+          220,
+          111,
+          38
+        ],
+        "clip254Count": [
+          0,
+          0,
+          0
+        ],
+        "p98": [
+          219,
+          109,
+          32
+        ],
+        "central64max": [
+          220,
+          109,
+          26
+        ]
+      },
+      "decision": "held",
+      "reason": "Insufficient resolution or color residuals for representative display compared with DSS2"
+    },
+    {
+      "target": {
+        "id": 4333,
+        "png": "154.8+05.9",
+        "name": "Kn 36",
+        "status": "T",
+        "ra": 73.85208,
+        "dec": 52.9875,
+        "major": 59,
+        "minor": 50,
+        "priorityGap": false,
+        "baseline": null,
+        "prior": {
+          "ps1": {
+            "state": "previous_review_record",
+            "ledger": "ps1-batch2-review-20261213.json"
+          }
+        }
+      },
+      "source": "dss",
+      "fov": 0.049166666666666664,
+      "options": [
+        "nsns"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=512&height=512&projection=TAN&ra=73.8520800&dec=52.9875000&fov=0.0491667&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/DSS2/color",
+        "ext": "jpg",
+        "credit": "DSS2 / CDS, baseline review only"
+      },
+      "state": "review_pending",
+      "image": "4333-dss.jpg",
+      "sha256": "aeab96da537027e48bf4771c00ba596a5327b5b21776ed241c614713b4e72395",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0,
+        "nearWhite": 0,
+        "centerChannelClip": [
+          0,
+          0,
+          0
+        ]
+      },
+      "visualReviewed": true,
+      "roi": {
+        "radiusPx": 85,
+        "max": [
+          97,
+          90,
+          80
+        ],
+        "clip254Count": [
+          0,
+          0,
+          0
+        ],
+        "p98": [
+          26,
+          25,
+          24
+        ],
+        "central64max": [
+          21,
+          22,
+          24
+        ]
+      },
+      "decision": "baseline",
+      "reason": "Comparison frame only"
+    },
+    {
+      "target": {
+        "id": 4334,
+        "png": "189.1-07.6",
+        "name": "Pa 9",
+        "status": "T",
+        "ra": 84.49171,
+        "dec": 17.105,
+        "major": 53,
+        "minor": 53,
+        "priorityGap": false,
+        "baseline": null,
+        "prior": {
+          "ps1": {
+            "state": "previous_review_record",
+            "ledger": "ps1-batch2-review-20261213.json"
+          }
+        }
+      },
+      "source": "nsns",
+      "fov": 0.04416666666666667,
+      "options": [
+        "nsns"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=simg.de%2FP%2FNSNS%2FDR0_2%2Fohs8&width=512&height=512&projection=TAN&ra=84.4917100&dec=17.1050000&fov=0.0441667&coordsys=icrs&format=png",
+      "metadata": {
+        "hips": "simg.de/P/NSNS/DR0_2/ohs8",
+        "ext": "png",
+        "credit": "NSNS DR0.2 (S. Ziegenbalg, simg.de), CC BY-NC-SA 4.0, via CDS HiPS",
+        "source": "https://www.simg.de/nebulae3/dr0_2/"
+      },
+      "state": "review_pending",
+      "image": "4334-nsns.png",
+      "sha256": "9353975ff0b06761f73fdc7eeb569dd6185c0dd47132de921501570c9113af54",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0,
+        "nearWhite": 0,
+        "centerChannelClip": [
+          0.005163982079956226,
+          0,
+          0
+        ]
+      },
+      "visualReviewed": true,
+      "roi": {
+        "radiusPx": 85,
+        "max": [
+          250,
+          132,
+          207
+        ],
+        "clip254Count": [
+          0,
+          0,
+          0
+        ],
+        "p98": [
+          249,
+          131,
+          139
+        ],
+        "central64max": [
+          249,
+          132,
+          117
+        ]
+      },
+      "decision": "held",
+      "reason": "Insufficient resolution or color residuals for representative display compared with DSS2"
+    },
+    {
+      "target": {
+        "id": 4334,
+        "png": "189.1-07.6",
+        "name": "Pa 9",
+        "status": "T",
+        "ra": 84.49171,
+        "dec": 17.105,
+        "major": 53,
+        "minor": 53,
+        "priorityGap": false,
+        "baseline": null,
+        "prior": {
+          "ps1": {
+            "state": "previous_review_record",
+            "ledger": "ps1-batch2-review-20261213.json"
+          }
+        }
+      },
+      "source": "dss",
+      "fov": 0.04416666666666667,
+      "options": [
+        "nsns"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=512&height=512&projection=TAN&ra=84.4917100&dec=17.1050000&fov=0.0441667&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/DSS2/color",
+        "ext": "jpg",
+        "credit": "DSS2 / CDS, baseline review only"
+      },
+      "state": "review_pending",
+      "image": "4334-dss.jpg",
+      "sha256": "9782180569fdf0a5eace1234d1d78cb0e90e599435a4d114a7d4c015ed004acb",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.00028228759765625,
+        "nearWhite": 0,
+        "centerChannelClip": [
+          0,
+          0,
+          0
+        ]
+      },
+      "visualReviewed": true,
+      "roi": {
+        "radiusPx": 85,
+        "max": [
+          140,
+          136,
+          137
+        ],
+        "clip254Count": [
+          0,
+          0,
+          0
+        ],
+        "p98": [
+          53,
+          53,
+          53
+        ],
+        "central64max": [
+          25,
+          36,
+          47
+        ]
+      },
+      "decision": "baseline",
+      "reason": "Comparison frame only"
+    },
+    {
+      "target": {
+        "id": 4342,
+        "png": "040.9+08.3",
+        "name": "Kn 1",
+        "status": "T",
+        "ra": 278.96425,
+        "dec": 10.95539,
+        "major": 57,
+        "minor": 53,
+        "priorityGap": false,
+        "baseline": null,
+        "prior": {
+          "ps1": {
+            "state": "previous_review_record",
+            "ledger": "ps1-batch2-review-20261213.json"
+          }
+        }
+      },
+      "source": "nsns",
+      "fov": 0.0475,
+      "options": [
+        "nsns"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=simg.de%2FP%2FNSNS%2FDR0_2%2Fohs8&width=512&height=512&projection=TAN&ra=278.9642500&dec=10.9553900&fov=0.0475000&coordsys=icrs&format=png",
+      "metadata": {
+        "hips": "simg.de/P/NSNS/DR0_2/ohs8",
+        "ext": "png",
+        "credit": "NSNS DR0.2 (S. Ziegenbalg, simg.de), CC BY-NC-SA 4.0, via CDS HiPS",
+        "source": "https://www.simg.de/nebulae3/dr0_2/"
+      },
+      "state": "review_pending",
+      "image": "4342-nsns.png",
+      "sha256": "4740e2ca308c808a9f544cd00c7840c4177d31b9e9bc23c2f5f66d42516ec89d",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.02571868896484375,
+        "nearWhite": 0.0080718994140625,
+        "centerChannelClip": [
+          0,
+          0,
+          0
+        ]
+      },
+      "visualReviewed": true,
+      "roi": {
+        "radiusPx": 85,
+        "max": [
+          244,
+          126,
+          146
+        ],
+        "clip254Count": [
+          0,
+          0,
+          0
+        ],
+        "p98": [
+          243,
+          124,
+          132
+        ],
+        "central64max": [
+          243,
+          119,
+          99
+        ]
+      },
+      "decision": "held",
+      "reason": "Insufficient resolution or color residuals for representative display compared with DSS2"
+    },
+    {
+      "target": {
+        "id": 4342,
+        "png": "040.9+08.3",
+        "name": "Kn 1",
+        "status": "T",
+        "ra": 278.96425,
+        "dec": 10.95539,
+        "major": 57,
+        "minor": 53,
+        "priorityGap": false,
+        "baseline": null,
+        "prior": {
+          "ps1": {
+            "state": "previous_review_record",
+            "ledger": "ps1-batch2-review-20261213.json"
+          }
+        }
+      },
+      "source": "dss",
+      "fov": 0.0475,
+      "options": [
+        "nsns"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=512&height=512&projection=TAN&ra=278.9642500&dec=10.9553900&fov=0.0475000&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/DSS2/color",
+        "ext": "jpg",
+        "credit": "DSS2 / CDS, baseline review only"
+      },
+      "state": "review_pending",
+      "image": "4342-dss.jpg",
+      "sha256": "b63fd4e1c653c9bf4fad17048c5e210c8edac8e2b468dba5c05a6cf0889f530a",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.00139617919921875,
+        "nearWhite": 0.003269195556640625,
+        "centerChannelClip": [
+          0,
+          0,
+          0
+        ]
+      },
+      "visualReviewed": true,
+      "roi": {
+        "radiusPx": 85,
+        "max": [
+          235,
+          225,
+          218
+        ],
+        "clip254Count": [
+          0,
+          0,
+          0
+        ],
+        "p98": [
+          121,
+          112,
+          104
+        ],
+        "central64max": [
+          235,
+          225,
+          218
+        ]
+      },
+      "decision": "baseline",
+      "reason": "Comparison frame only"
+    },
+    {
+      "target": {
+        "id": 4351,
+        "png": "052.4-09.9",
+        "name": "Kn 5",
+        "status": "T",
+        "ra": 300.93442,
+        "dec": 12.37378,
+        "major": 47,
+        "minor": 47,
+        "priorityGap": false,
+        "baseline": null,
+        "prior": {
+          "ps1": {
+            "state": "previous_review_record",
+            "ledger": "ps1-batch2-review-20261213.json"
+          }
+        }
+      },
+      "source": "nsns",
+      "fov": 0.03916666666666667,
+      "options": [
+        "nsns"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=simg.de%2FP%2FNSNS%2FDR0_2%2Fohs8&width=512&height=512&projection=TAN&ra=300.9344200&dec=12.3737800&fov=0.0391667&coordsys=icrs&format=png",
+      "metadata": {
+        "hips": "simg.de/P/NSNS/DR0_2/ohs8",
+        "ext": "png",
+        "credit": "NSNS DR0.2 (S. Ziegenbalg, simg.de), CC BY-NC-SA 4.0, via CDS HiPS",
+        "source": "https://www.simg.de/nebulae3/dr0_2/"
+      },
+      "state": "review_pending",
+      "image": "4351-nsns.png",
+      "sha256": "4ab86da3dd4051edc6749e1eacf950487156b8f915f7e127a2c69a7996213113",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0,
+        "nearWhite": 0,
+        "centerChannelClip": [
+          0,
+          0,
+          0
+        ]
+      },
+      "visualReviewed": true,
+      "roi": {
+        "radiusPx": 85,
+        "max": [
+          232,
+          82,
+          162
+        ],
+        "clip254Count": [
+          0,
+          0,
+          0
+        ],
+        "p98": [
+          231,
+          82,
+          66
+        ],
+        "central64max": [
+          229,
+          81,
+          20
+        ]
+      },
+      "decision": "held",
+      "reason": "Insufficient resolution or color residuals for representative display compared with DSS2"
+    },
+    {
+      "target": {
+        "id": 4351,
+        "png": "052.4-09.9",
+        "name": "Kn 5",
+        "status": "T",
+        "ra": 300.93442,
+        "dec": 12.37378,
+        "major": 47,
+        "minor": 47,
+        "priorityGap": false,
+        "baseline": null,
+        "prior": {
+          "ps1": {
+            "state": "previous_review_record",
+            "ledger": "ps1-batch2-review-20261213.json"
+          }
+        }
+      },
+      "source": "dss",
+      "fov": 0.03916666666666667,
+      "options": [
+        "nsns"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=512&height=512&projection=TAN&ra=300.9344200&dec=12.3737800&fov=0.0391667&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/DSS2/color",
+        "ext": "jpg",
+        "credit": "DSS2 / CDS, baseline review only"
+      },
+      "state": "review_pending",
+      "image": "4351-dss.jpg",
+      "sha256": "cd2e463da94e519f74c30b795df41dfa8f87e49990192fee1883a546befd0047",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.02264404296875,
+        "nearWhite": 0.00064849853515625,
+        "centerChannelClip": [
+          0.0008207653637016518,
+          0.00017099278410451078,
+          0
+        ]
+      },
+      "visualReviewed": true,
+      "roi": {
+        "radiusPx": 85,
+        "max": [
+          255,
+          252,
+          244
+        ],
+        "clip254Count": [
+          13,
+          0,
+          0
+        ],
+        "p98": [
+          90,
+          89,
+          87
+        ],
+        "central64max": [
+          246,
+          238,
+          227
+        ]
+      },
+      "decision": "baseline",
+      "reason": "Comparison frame only"
+    },
+    {
+      "target": {
+        "id": 4352,
+        "png": "060.5-05.8",
+        "name": "Kn 13",
+        "status": "T",
+        "ra": 301.70401,
+        "dec": 21.3572,
+        "major": 50,
+        "minor": 48,
+        "priorityGap": false,
+        "baseline": null,
+        "prior": {
+          "ps1": {
+            "state": "previous_review_record",
+            "ledger": "ps1-batch2-review-20261213.json"
+          }
+        }
+      },
+      "source": "nsns",
+      "fov": 0.041666666666666664,
+      "options": [
+        "nsns"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=simg.de%2FP%2FNSNS%2FDR0_2%2Fohs8&width=512&height=512&projection=TAN&ra=301.7040100&dec=21.3572000&fov=0.0416667&coordsys=icrs&format=png",
+      "metadata": {
+        "hips": "simg.de/P/NSNS/DR0_2/ohs8",
+        "ext": "png",
+        "credit": "NSNS DR0.2 (S. Ziegenbalg, simg.de), CC BY-NC-SA 4.0, via CDS HiPS",
+        "source": "https://www.simg.de/nebulae3/dr0_2/"
+      },
+      "state": "review_pending",
+      "image": "4352-nsns.png",
+      "sha256": "5f3f0e735e54b5d5a2cca358507cbab5ad73c36cfdbf46d37e5228a092391095",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0,
+        "nearWhite": 0,
+        "centerChannelClip": [
+          0,
+          0,
+          0
+        ]
+      },
+      "visualReviewed": true,
+      "roi": {
+        "radiusPx": 85,
+        "max": [
+          232,
+          119,
+          211
+        ],
+        "clip254Count": [
+          0,
+          0,
+          0
+        ],
+        "p98": [
+          231,
+          112,
+          118.9
+        ],
+        "central64max": [
+          230,
+          113,
+          70
+        ]
+      },
+      "decision": "held",
+      "reason": "Insufficient resolution or color residuals for representative display compared with DSS2"
+    },
+    {
+      "target": {
+        "id": 4352,
+        "png": "060.5-05.8",
+        "name": "Kn 13",
+        "status": "T",
+        "ra": 301.70401,
+        "dec": 21.3572,
+        "major": 50,
+        "minor": 48,
+        "priorityGap": false,
+        "baseline": null,
+        "prior": {
+          "ps1": {
+            "state": "previous_review_record",
+            "ledger": "ps1-batch2-review-20261213.json"
+          }
+        }
+      },
+      "source": "dss",
+      "fov": 0.041666666666666664,
+      "options": [
+        "nsns"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=512&height=512&projection=TAN&ra=301.7040100&dec=21.3572000&fov=0.0416667&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/DSS2/color",
+        "ext": "jpg",
+        "credit": "DSS2 / CDS, baseline review only"
+      },
+      "state": "review_pending",
+      "image": "4352-dss.jpg",
+      "sha256": "213bbe3df9d88da24fe679c57c41b19a96fb49d86745a41c64c9a544508c569e",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.0014801025390625,
+        "nearWhite": 0.00066375732421875,
+        "centerChannelClip": [
+          0,
+          0,
+          0
+        ]
+      },
+      "visualReviewed": true,
+      "roi": {
+        "radiusPx": 85,
+        "max": [
+          208,
+          195,
+          192
+        ],
+        "clip254Count": [
+          0,
+          0,
+          0
+        ],
+        "p98": [
+          76,
+          75,
+          80
+        ],
+        "central64max": [
+          64,
+          80,
+          100
+        ]
+      },
+      "decision": "baseline",
+      "reason": "Comparison frame only"
+    },
+    {
+      "target": {
+        "id": 4355,
+        "png": "064.5-06.9",
+        "name": "Kn 16",
+        "status": "T",
+        "ra": 305.048,
+        "dec": 24.0772,
+        "major": 48,
+        "minor": 47,
+        "priorityGap": false,
+        "baseline": null,
+        "prior": {
+          "ps1": {
+            "state": "previous_review_record",
+            "ledger": "ps1-batch2-review-20261213.json"
+          }
+        }
+      },
+      "source": "nsns",
+      "fov": 0.04,
+      "options": [
+        "nsns"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=simg.de%2FP%2FNSNS%2FDR0_2%2Fohs8&width=512&height=512&projection=TAN&ra=305.0480000&dec=24.0772000&fov=0.0400000&coordsys=icrs&format=png",
+      "metadata": {
+        "hips": "simg.de/P/NSNS/DR0_2/ohs8",
+        "ext": "png",
+        "credit": "NSNS DR0.2 (S. Ziegenbalg, simg.de), CC BY-NC-SA 4.0, via CDS HiPS",
+        "source": "https://www.simg.de/nebulae3/dr0_2/"
+      },
+      "state": "review_pending",
+      "image": "4355-nsns.png",
+      "sha256": "c245afac958706e02fb7d70904ce5d8ff076a1b8534f829e9752e4dc27e28016",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0,
+        "nearWhite": 0,
+        "centerChannelClip": [
+          0,
+          0,
+          0
+        ]
+      },
+      "visualReviewed": true,
+      "roi": {
+        "radiusPx": 85,
+        "max": [
+          213,
+          89,
+          42
+        ],
+        "clip254Count": [
+          0,
+          0,
+          0
+        ],
+        "p98": [
+          213,
+          87,
+          32
+        ],
+        "central64max": [
+          213,
+          89,
+          26
+        ]
+      },
+      "decision": "held",
+      "reason": "Insufficient resolution or color residuals for representative display compared with DSS2"
+    },
+    {
+      "target": {
+        "id": 4355,
+        "png": "064.5-06.9",
+        "name": "Kn 16",
+        "status": "T",
+        "ra": 305.048,
+        "dec": 24.0772,
+        "major": 48,
+        "minor": 47,
+        "priorityGap": false,
+        "baseline": null,
+        "prior": {
+          "ps1": {
+            "state": "previous_review_record",
+            "ledger": "ps1-batch2-review-20261213.json"
+          }
+        }
+      },
+      "source": "dss",
+      "fov": 0.04,
+      "options": [
+        "nsns"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=512&height=512&projection=TAN&ra=305.0480000&dec=24.0772000&fov=0.0400000&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/DSS2/color",
+        "ext": "jpg",
+        "credit": "DSS2 / CDS, baseline review only"
+      },
+      "state": "review_pending",
+      "image": "4355-dss.jpg",
+      "sha256": "3831fe49a8690f29e872de99d7ce4619d27ba1527ed9c25a2fa1231e6a447063",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.05800628662109375,
+        "nearWhite": 0.00018310546875,
+        "centerChannelClip": [
+          0.00034198556820902155,
+          0,
+          0
+        ]
+      },
+      "visualReviewed": true,
+      "roi": {
+        "radiusPx": 85,
+        "max": [
+          252,
+          232,
+          218
+        ],
+        "clip254Count": [
+          0,
+          0,
+          0
+        ],
+        "p98": [
+          124.9,
+          110,
+          103
+        ],
+        "central64max": [
+          99,
+          92,
+          87
+        ]
+      },
+      "decision": "baseline",
+      "reason": "Comparison frame only"
+    },
+    {
+      "target": {
+        "id": 4385,
+        "png": "095.9+03.5",
+        "name": "Kn 28",
+        "status": "T",
+        "ra": 320.504,
+        "dec": 55.075,
+        "major": 56,
+        "minor": 34,
+        "priorityGap": false,
+        "baseline": null,
+        "prior": {
+          "ps1": {
+            "state": "previous_review_record",
+            "ledger": "ps1-batch3-review-20261213.json"
+          }
+        }
+      },
+      "source": "nsns",
+      "fov": 0.04666666666666667,
+      "options": [
+        "nsns"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=simg.de%2FP%2FNSNS%2FDR0_2%2Fohs8&width=512&height=512&projection=TAN&ra=320.5040000&dec=55.0750000&fov=0.0466667&coordsys=icrs&format=png",
+      "metadata": {
+        "hips": "simg.de/P/NSNS/DR0_2/ohs8",
+        "ext": "png",
+        "credit": "NSNS DR0.2 (S. Ziegenbalg, simg.de), CC BY-NC-SA 4.0, via CDS HiPS",
+        "source": "https://www.simg.de/nebulae3/dr0_2/"
+      },
+      "state": "review_pending",
+      "image": "4385-nsns.png",
+      "sha256": "36cebd3a23d3c27280bced28627cd209304efa67476250e0ff10f685f0210165",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0,
+        "nearWhite": 0,
+        "centerChannelClip": [
+          0,
+          0,
+          0.0022913033070004448
+        ]
+      },
+      "visualReviewed": true,
+      "roi": {
+        "radiusPx": 85,
+        "max": [
+          216,
+          145,
+          252
+        ],
+        "clip254Count": [
+          0,
+          0,
+          0
+        ],
+        "p98": [
+          215,
+          139,
+          235
+        ],
+        "central64max": [
+          216,
+          145,
+          159
+        ]
+      },
+      "decision": "held",
+      "reason": "Insufficient resolution or color residuals for representative display compared with DSS2"
+    },
+    {
+      "target": {
+        "id": 4385,
+        "png": "095.9+03.5",
+        "name": "Kn 28",
+        "status": "T",
+        "ra": 320.504,
+        "dec": 55.075,
+        "major": 56,
+        "minor": 34,
+        "priorityGap": false,
+        "baseline": null,
+        "prior": {
+          "ps1": {
+            "state": "previous_review_record",
+            "ledger": "ps1-batch3-review-20261213.json"
+          }
+        }
+      },
+      "source": "dss",
+      "fov": 0.04666666666666667,
+      "options": [
+        "nsns"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=512&height=512&projection=TAN&ra=320.5040000&dec=55.0750000&fov=0.0466667&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/DSS2/color",
+        "ext": "jpg",
+        "credit": "DSS2 / CDS, baseline review only"
+      },
+      "state": "review_pending",
+      "image": "4385-dss.jpg",
+      "sha256": "3b8679c89583b6848f18634aa23a04f6296ea7eaa7933c7e42e225181292fb10",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.0000457763671875,
+        "nearWhite": 0.00031280517578125,
+        "centerChannelClip": [
+          0.0024964946479258576,
+          0.0029410758865975857,
+          0.0024622960911049553
+        ]
+      },
+      "visualReviewed": true,
+      "roi": {
+        "radiusPx": 85,
+        "max": [
+          255,
+          255,
+          255
+        ],
+        "clip254Count": [
+          48,
+          15,
+          52
+        ],
+        "p98": [
+          129,
+          116,
+          101.9
+        ],
+        "central64max": [
+          138,
+          115,
+          88
+        ]
+      },
+      "decision": "baseline",
+      "reason": "Comparison frame only"
+    },
+    {
+      "target": {
+        "id": 4398,
+        "png": "172.1+00.8",
+        "name": "Abell 9",
+        "status": "T",
+        "ra": 82.23658,
+        "dec": 36.05097,
+        "major": 40,
+        "minor": 34,
+        "priorityGap": false,
+        "baseline": null,
+        "prior": {
+          "ps1": {
+            "state": "previous_review_record",
+            "ledger": "ps1-batch3-review-20261213.json"
+          }
+        }
+      },
+      "source": "nsns",
+      "fov": 0.03333333333333333,
+      "options": [
+        "nsns"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=simg.de%2FP%2FNSNS%2FDR0_2%2Fohs8&width=512&height=512&projection=TAN&ra=82.2365800&dec=36.0509700&fov=0.0333333&coordsys=icrs&format=png",
+      "metadata": {
+        "hips": "simg.de/P/NSNS/DR0_2/ohs8",
+        "ext": "png",
+        "credit": "NSNS DR0.2 (S. Ziegenbalg, simg.de), CC BY-NC-SA 4.0, via CDS HiPS",
+        "source": "https://www.simg.de/nebulae3/dr0_2/"
+      },
+      "state": "review_pending",
+      "image": "4398-nsns.png",
+      "sha256": "f9e1b8dae7a8f37f3bfe2ccebe8d7c6a61eadb5ffa10a085c101ee672d230aea",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0,
+        "nearWhite": 0,
+        "centerChannelClip": [
+          0,
+          0,
+          0
+        ]
+      },
+      "visualReviewed": true,
+      "roi": {
+        "radiusPx": 85,
+        "max": [
+          245,
+          157,
+          240
+        ],
+        "clip254Count": [
+          0,
+          0,
+          0
+        ],
+        "p98": [
+          244,
+          152,
+          225
+        ],
+        "central64max": [
+          245,
+          154,
+          177
+        ]
+      },
+      "decision": "held",
+      "reason": "Insufficient resolution or color residuals for representative display compared with DSS2"
+    },
+    {
+      "target": {
+        "id": 4398,
+        "png": "172.1+00.8",
+        "name": "Abell 9",
+        "status": "T",
+        "ra": 82.23658,
+        "dec": 36.05097,
+        "major": 40,
+        "minor": 34,
+        "priorityGap": false,
+        "baseline": null,
+        "prior": {
+          "ps1": {
+            "state": "previous_review_record",
+            "ledger": "ps1-batch3-review-20261213.json"
+          }
+        }
+      },
+      "source": "dss",
+      "fov": 0.03333333333333333,
+      "options": [
+        "nsns"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=512&height=512&projection=TAN&ra=82.2365800&dec=36.0509700&fov=0.0333333&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/DSS2/color",
+        "ext": "jpg",
+        "credit": "DSS2 / CDS, baseline review only"
+      },
+      "state": "review_pending",
+      "image": "4398-dss.jpg",
+      "sha256": "00063e03652c2d9218609b4ec2caa14d8ef4c550f11c2d6494d7d87a91a557e3",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.00168609619140625,
+        "nearWhite": 0.002140045166015625,
+        "centerChannelClip": [
+          0.0035224513525529224,
+          0.0007181696932389454,
+          0
+        ]
+      },
+      "visualReviewed": true,
+      "roi": {
+        "radiusPx": 85,
+        "max": [
+          255,
+          255,
+          243
+        ],
+        "clip254Count": [
+          38,
+          5,
+          0
+        ],
+        "p98": [
+          172,
+          161,
+          153
+        ],
+        "central64max": [
+          51,
+          40,
+          33
+        ]
+      },
+      "decision": "baseline",
+      "reason": "Comparison frame only"
+    },
+    {
+      "target": {
+        "id": 8232,
+        "png": "067.3-02.6",
+        "name": "IPHASX J201058.0+284455",
+        "status": "T",
+        "ra": 302.74175,
+        "dec": 28.74861,
+        "major": 48,
+        "minor": 36,
+        "priorityGap": false,
+        "baseline": null,
+        "prior": {
+          "ps1": {
+            "state": "previous_review_record",
+            "ledger": "ps1-batch3-review-20261213.json"
+          }
+        }
+      },
+      "source": "nsns",
+      "fov": 0.04,
+      "options": [
+        "nsns"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=simg.de%2FP%2FNSNS%2FDR0_2%2Fohs8&width=512&height=512&projection=TAN&ra=302.7417500&dec=28.7486100&fov=0.0400000&coordsys=icrs&format=png",
+      "metadata": {
+        "hips": "simg.de/P/NSNS/DR0_2/ohs8",
+        "ext": "png",
+        "credit": "NSNS DR0.2 (S. Ziegenbalg, simg.de), CC BY-NC-SA 4.0, via CDS HiPS",
+        "source": "https://www.simg.de/nebulae3/dr0_2/"
+      },
+      "state": "review_pending",
+      "image": "8232-nsns.png",
+      "sha256": "9853731e06d5fd34ece241982a7a28b113a514787d4bee075fc95d2fa52c51dd",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0,
+        "nearWhite": 0,
+        "centerChannelClip": [
+          0,
+          0,
+          0
+        ]
+      },
+      "visualReviewed": true,
+      "roi": {
+        "radiusPx": 85,
+        "max": [
+          94,
+          108,
+          163
+        ],
+        "clip254Count": [
+          0,
+          0,
+          0
+        ],
+        "p98": [
+          86,
+          99,
+          103
+        ],
+        "central64max": [
+          69,
+          95,
+          75
+        ]
+      },
+      "decision": "held",
+      "reason": "Insufficient resolution or color residuals for representative display compared with DSS2"
+    },
+    {
+      "target": {
+        "id": 8232,
+        "png": "067.3-02.6",
+        "name": "IPHASX J201058.0+284455",
+        "status": "T",
+        "ra": 302.74175,
+        "dec": 28.74861,
+        "major": 48,
+        "minor": 36,
+        "priorityGap": false,
+        "baseline": null,
+        "prior": {
+          "ps1": {
+            "state": "previous_review_record",
+            "ledger": "ps1-batch3-review-20261213.json"
+          }
+        }
+      },
+      "source": "dss",
+      "fov": 0.04,
+      "options": [
+        "nsns"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=512&height=512&projection=TAN&ra=302.7417500&dec=28.7486100&fov=0.0400000&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/DSS2/color",
+        "ext": "jpg",
+        "credit": "DSS2 / CDS, baseline review only"
+      },
+      "state": "review_pending",
+      "image": "8232-dss.jpg",
+      "sha256": "a9c2aff19cb13a77ce3c656ef657bd622152dae8ab3c95b2a1f5a11648e9bf6c",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.056163787841796875,
+        "nearWhite": 0.000164031982421875,
+        "centerChannelClip": [
+          0,
+          0,
+          0
+        ]
+      },
+      "visualReviewed": true,
+      "roi": {
+        "radiusPx": 85,
+        "max": [
+          229,
+          185,
+          146
+        ],
+        "clip254Count": [
+          0,
+          0,
+          0
+        ],
+        "p98": [
+          95,
+          69,
+          43
+        ],
+        "central64max": [
+          177,
+          143,
+          116
+        ]
+      },
+      "decision": "baseline",
+      "reason": "Comparison frame only"
+    },
+    {
+      "target": {
+        "id": 8466,
+        "png": "193.5-03.1",
+        "name": "IPHASX J060328.1+154108",
+        "status": "T",
+        "ra": 90.86723,
+        "dec": 15.6857,
+        "major": 55,
+        "minor": null,
+        "priorityGap": false,
+        "baseline": null,
+        "prior": {
+          "ps1": {
+            "state": "previous_review_record",
+            "ledger": "ps1-batch3-review-20261213.json"
+          }
+        }
+      },
+      "source": "nsns",
+      "fov": 0.04583333333333333,
+      "options": [
+        "nsns"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=simg.de%2FP%2FNSNS%2FDR0_2%2Fohs8&width=512&height=512&projection=TAN&ra=90.8672300&dec=15.6857000&fov=0.0458333&coordsys=icrs&format=png",
+      "metadata": {
+        "hips": "simg.de/P/NSNS/DR0_2/ohs8",
+        "ext": "png",
+        "credit": "NSNS DR0.2 (S. Ziegenbalg, simg.de), CC BY-NC-SA 4.0, via CDS HiPS",
+        "source": "https://www.simg.de/nebulae3/dr0_2/"
+      },
+      "state": "review_pending",
+      "image": "8466-nsns.png",
+      "sha256": "0d831388a692e4dae4bc6c01f65f585eaa6841d35e4ac852311e3940baa35ee7",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0,
+        "nearWhite": 0,
+        "centerChannelClip": [
+          0,
+          0,
+          0
+        ]
+      },
+      "visualReviewed": true,
+      "roi": {
+        "radiusPx": 85,
+        "max": [
+          22,
+          106,
+          217
+        ],
+        "clip254Count": [
+          0,
+          0,
+          0
+        ],
+        "p98": [
+          18,
+          101,
+          181
+        ],
+        "central64max": [
+          22,
+          99,
+          118
+        ]
+      },
+      "decision": "held",
+      "reason": "Insufficient resolution or color residuals for representative display compared with DSS2"
+    },
+    {
+      "target": {
+        "id": 8466,
+        "png": "193.5-03.1",
+        "name": "IPHASX J060328.1+154108",
+        "status": "T",
+        "ra": 90.86723,
+        "dec": 15.6857,
+        "major": 55,
+        "minor": null,
+        "priorityGap": false,
+        "baseline": null,
+        "prior": {
+          "ps1": {
+            "state": "previous_review_record",
+            "ledger": "ps1-batch3-review-20261213.json"
+          }
+        }
+      },
+      "source": "dss",
+      "fov": 0.04583333333333333,
+      "options": [
+        "nsns"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=512&height=512&projection=TAN&ra=90.8672300&dec=15.6857000&fov=0.0458333&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/DSS2/color",
+        "ext": "jpg",
+        "credit": "DSS2 / CDS, baseline review only"
+      },
+      "state": "review_pending",
+      "image": "8466-dss.jpg",
+      "sha256": "a648705cebdb328bcb37cd126605e0cc396f5a893553aee931d5a98f7e085c1e",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.00005340576171875,
+        "nearWhite": 0.000003814697265625,
+        "centerChannelClip": [
+          0.00010259567046270647,
+          0,
+          0
+        ]
+      },
+      "visualReviewed": true,
+      "roi": {
+        "radiusPx": 85,
+        "max": [
+          253,
+          221,
+          187
+        ],
+        "clip254Count": [
+          0,
+          0,
+          0
+        ],
+        "p98": [
+          63,
+          51,
+          41
+        ],
+        "central64max": [
+          33,
+          28,
+          26
+        ]
+      },
+      "decision": "baseline",
+      "reason": "Comparison frame only"
+    },
+    {
+      "target": {
+        "id": 8536,
+        "png": "052.0+02.7",
+        "name": "IPHASX J191716.5+181518",
+        "status": "T",
+        "ra": 289.319,
+        "dec": 18.25506,
+        "major": 46.1,
+        "minor": 46.1,
+        "priorityGap": false,
+        "baseline": null,
+        "prior": {
+          "ps1": {
+            "state": "previous_review_record",
+            "ledger": "ps1-batch3-review-20261213.json"
+          }
+        }
+      },
+      "source": "nsns",
+      "fov": 0.03841666666666667,
+      "options": [
+        "nsns"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=simg.de%2FP%2FNSNS%2FDR0_2%2Fohs8&width=512&height=512&projection=TAN&ra=289.3190000&dec=18.2550600&fov=0.0384167&coordsys=icrs&format=png",
+      "metadata": {
+        "hips": "simg.de/P/NSNS/DR0_2/ohs8",
+        "ext": "png",
+        "credit": "NSNS DR0.2 (S. Ziegenbalg, simg.de), CC BY-NC-SA 4.0, via CDS HiPS",
+        "source": "https://www.simg.de/nebulae3/dr0_2/"
+      },
+      "state": "review_pending",
+      "image": "8536-nsns.png",
+      "sha256": "4d7c0a0bb5bdb8cde56f5d8535bd98912c0c26afb4d094c305502f9b415ca5d7",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.03566741943359375,
+        "nearWhite": 0,
+        "centerChannelClip": [
+          0,
+          0,
+          0
+        ]
+      },
+      "visualReviewed": true,
+      "roi": {
+        "radiusPx": 85,
+        "max": [
+          200,
+          110,
+          176
+        ],
+        "clip254Count": [
+          0,
+          0,
+          0
+        ],
+        "p98": [
+          198,
+          107,
+          155
+        ],
+        "central64max": [
+          192,
+          103,
+          152
+        ]
+      },
+      "decision": "held",
+      "reason": "Insufficient resolution or color residuals for representative display compared with DSS2"
+    },
+    {
+      "target": {
+        "id": 8536,
+        "png": "052.0+02.7",
+        "name": "IPHASX J191716.5+181518",
+        "status": "T",
+        "ra": 289.319,
+        "dec": 18.25506,
+        "major": 46.1,
+        "minor": 46.1,
+        "priorityGap": false,
+        "baseline": null,
+        "prior": {
+          "ps1": {
+            "state": "previous_review_record",
+            "ledger": "ps1-batch3-review-20261213.json"
+          }
+        }
+      },
+      "source": "dss",
+      "fov": 0.03841666666666667,
+      "options": [
+        "nsns"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=512&height=512&projection=TAN&ra=289.3190000&dec=18.2550600&fov=0.0384167&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/DSS2/color",
+        "ext": "jpg",
+        "credit": "DSS2 / CDS, baseline review only"
+      },
+      "state": "review_pending",
+      "image": "8536-dss.jpg",
+      "sha256": "c2ebfe6036fdda889ac0043258b2421ee8d063b3b48f8312caedf074e851d12f",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0,
+        "nearWhite": 0.0000152587890625,
+        "centerChannelClip": [
+          0.0028726787729557814,
+          0.002359700420642249,
+          0.00010259567046270647
+        ]
+      },
+      "visualReviewed": true,
+      "roi": {
+        "radiusPx": 85,
+        "max": [
+          255,
+          255,
+          250
+        ],
+        "clip254Count": [
+          37,
+          14,
+          0
+        ],
+        "p98": [
+          172.9,
+          157,
+          147.9
+        ],
+        "central64max": [
+          214,
+          176,
+          139
+        ]
+      },
+      "decision": "baseline",
+      "reason": "Comparison frame only"
+    },
+    {
+      "target": {
+        "id": 8537,
+        "png": "042.7-02.5",
+        "name": "IPHASX J191840.4+073131",
+        "status": "T",
+        "ra": 289.66846,
+        "dec": 7.52531,
+        "major": 41.2,
+        "minor": 41.2,
+        "priorityGap": false,
+        "baseline": null,
+        "prior": {
+          "ps1": {
+            "state": "previous_review_record",
+            "ledger": "ps1-batch3-review-20261213.json"
+          }
+        }
+      },
+      "source": "nsns",
+      "fov": 0.034333333333333334,
+      "options": [
+        "nsns"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=simg.de%2FP%2FNSNS%2FDR0_2%2Fohs8&width=512&height=512&projection=TAN&ra=289.6684600&dec=7.5253100&fov=0.0343333&coordsys=icrs&format=png",
+      "metadata": {
+        "hips": "simg.de/P/NSNS/DR0_2/ohs8",
+        "ext": "png",
+        "credit": "NSNS DR0.2 (S. Ziegenbalg, simg.de), CC BY-NC-SA 4.0, via CDS HiPS",
+        "source": "https://www.simg.de/nebulae3/dr0_2/"
+      },
+      "state": "review_pending",
+      "image": "8537-nsns.png",
+      "sha256": "4f0cc0d90f7ec4a0859f1d47919d4f52fbeec07dcf91cc4063f7761efa862993",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.057773590087890625,
+        "nearWhite": 0,
+        "centerChannelClip": [
+          0,
+          0,
+          0
+        ]
+      },
+      "visualReviewed": true,
+      "roi": {
+        "radiusPx": 85,
+        "max": [
+          4,
+          53,
+          45
+        ],
+        "clip254Count": [
+          0,
+          0,
+          0
+        ],
+        "p98": [
+          3,
+          49,
+          45
+        ],
+        "central64max": [
+          1,
+          50,
+          45
+        ]
+      },
+      "decision": "held",
+      "reason": "Insufficient resolution or color residuals for representative display compared with DSS2"
+    },
+    {
+      "target": {
+        "id": 8537,
+        "png": "042.7-02.5",
+        "name": "IPHASX J191840.4+073131",
+        "status": "T",
+        "ra": 289.66846,
+        "dec": 7.52531,
+        "major": 41.2,
+        "minor": 41.2,
+        "priorityGap": false,
+        "baseline": null,
+        "prior": {
+          "ps1": {
+            "state": "previous_review_record",
+            "ledger": "ps1-batch3-review-20261213.json"
+          }
+        }
+      },
+      "source": "dss",
+      "fov": 0.034333333333333334,
+      "options": [
+        "nsns"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=512&height=512&projection=TAN&ra=289.6684600&dec=7.5253100&fov=0.0343333&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/DSS2/color",
+        "ext": "jpg",
+        "credit": "DSS2 / CDS, baseline review only"
+      },
+      "state": "review_pending",
+      "image": "8537-dss.jpg",
+      "sha256": "0652f8b512557467d0eccceba585e32d5c05028b7a5554863869828bf1c67d85",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.4512481689453125,
+        "nearWhite": 0,
+        "centerChannelClip": [
+          0,
+          0,
+          0
+        ]
+      },
+      "visualReviewed": true,
+      "roi": {
+        "radiusPx": 85,
+        "max": [
+          32,
+          21,
+          13
+        ],
+        "clip254Count": [
+          0,
+          0,
+          0
+        ],
+        "p98": [
+          15,
+          9,
+          4
+        ],
+        "central64max": [
+          11,
+          8,
+          6
+        ]
+      },
+      "decision": "baseline",
+      "reason": "Comparison frame only"
+    },
+    {
+      "target": {
+        "id": 8569,
+        "png": "059.8-00.6",
+        "name": "IPHASX J194556.2+232833",
+        "status": "T",
+        "ra": 296.48432,
+        "dec": 23.47601,
+        "major": 53.6,
+        "minor": 29.3,
+        "priorityGap": false,
+        "baseline": null,
+        "prior": {
+          "ps1": {
+            "state": "previous_review_record",
+            "ledger": "ps1-batch3-review-20261213.json"
+          }
+        }
+      },
+      "source": "nsns",
+      "fov": 0.04466666666666667,
+      "options": [
+        "nsns"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=simg.de%2FP%2FNSNS%2FDR0_2%2Fohs8&width=512&height=512&projection=TAN&ra=296.4843200&dec=23.4760100&fov=0.0446667&coordsys=icrs&format=png",
+      "metadata": {
+        "hips": "simg.de/P/NSNS/DR0_2/ohs8",
+        "ext": "png",
+        "credit": "NSNS DR0.2 (S. Ziegenbalg, simg.de), CC BY-NC-SA 4.0, via CDS HiPS",
+        "source": "https://www.simg.de/nebulae3/dr0_2/"
+      },
+      "state": "review_pending",
+      "image": "8569-nsns.png",
+      "sha256": "82cb478ec482ec84929a870e7c1c9213da9155660d63a8bd614807d0c266fd12",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0,
+        "nearWhite": 0.00836944580078125,
+        "centerChannelClip": [
+          0,
+          0,
+          0
+        ]
+      },
+      "visualReviewed": true,
+      "roi": {
+        "radiusPx": 85,
+        "max": [
+          100,
+          148,
+          236
+        ],
+        "clip254Count": [
+          0,
+          0,
+          0
+        ],
+        "p98": [
+          95,
+          143,
+          218
+        ],
+        "central64max": [
+          91,
+          148,
+          186
+        ]
+      },
+      "decision": "held",
+      "reason": "Insufficient resolution or color residuals for representative display compared with DSS2"
+    },
+    {
+      "target": {
+        "id": 8569,
+        "png": "059.8-00.6",
+        "name": "IPHASX J194556.2+232833",
+        "status": "T",
+        "ra": 296.48432,
+        "dec": 23.47601,
+        "major": 53.6,
+        "minor": 29.3,
+        "priorityGap": false,
+        "baseline": null,
+        "prior": {
+          "ps1": {
+            "state": "previous_review_record",
+            "ledger": "ps1-batch3-review-20261213.json"
+          }
+        }
+      },
+      "source": "dss",
+      "fov": 0.04466666666666667,
+      "options": [
+        "nsns"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=512&height=512&projection=TAN&ra=296.4843200&dec=23.4760100&fov=0.0446667&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/DSS2/color",
+        "ext": "jpg",
+        "credit": "DSS2 / CDS, baseline review only"
+      },
+      "state": "review_pending",
+      "image": "8569-dss.jpg",
+      "sha256": "96b22008599739ec31e1fbac78b5aafeeb5bbfc92c1e7b2b39a2f7a92d32978f",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.00179290771484375,
+        "nearWhite": 0.001377105712890625,
+        "centerChannelClip": [
+          0,
+          0,
+          0
+        ]
+      },
+      "visualReviewed": true,
+      "roi": {
+        "radiusPx": 85,
+        "max": [
+          138,
+          117,
+          97
+        ],
+        "clip254Count": [
+          0,
+          0,
+          0
+        ],
+        "p98": [
+          66,
+          44,
+          24
+        ],
+        "central64max": [
+          99,
+          65,
+          37
+        ]
+      },
+      "decision": "baseline",
+      "reason": "Comparison frame only"
+    },
+    {
+      "target": {
+        "id": 8581,
+        "png": "067.9+02.4",
+        "name": "IPHASX J195221.6+315859",
+        "status": "T",
+        "ra": 298.09039,
+        "dec": 31.98329,
+        "major": 42,
+        "minor": null,
+        "priorityGap": false,
+        "baseline": null,
+        "prior": {
+          "ps1": {
+            "state": "previous_review_record",
+            "ledger": "ps1-batch3-review-20261213.json"
+          }
+        }
+      },
+      "source": "nsns",
+      "fov": 0.035,
+      "options": [
+        "nsns"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=simg.de%2FP%2FNSNS%2FDR0_2%2Fohs8&width=512&height=512&projection=TAN&ra=298.0903900&dec=31.9832900&fov=0.0350000&coordsys=icrs&format=png",
+      "metadata": {
+        "hips": "simg.de/P/NSNS/DR0_2/ohs8",
+        "ext": "png",
+        "credit": "NSNS DR0.2 (S. Ziegenbalg, simg.de), CC BY-NC-SA 4.0, via CDS HiPS",
+        "source": "https://www.simg.de/nebulae3/dr0_2/"
+      },
+      "state": "review_pending",
+      "image": "8581-nsns.png",
+      "sha256": "c56240f3519ea86d309a3ac1f3db7655c3b55df29512d3715c01760a9c033166",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0,
+        "nearWhite": 0,
+        "centerChannelClip": [
+          0,
+          0,
+          0
+        ]
+      },
+      "visualReviewed": true,
+      "roi": {
+        "radiusPx": 85,
+        "max": [
+          198,
+          102,
+          187
+        ],
+        "clip254Count": [
+          0,
+          0,
+          0
+        ],
+        "p98": [
+          198,
+          100,
+          185
+        ],
+        "central64max": [
+          198,
+          98,
+          187
+        ]
+      },
+      "decision": "held",
+      "reason": "Insufficient resolution or color residuals for representative display compared with DSS2"
+    },
+    {
+      "target": {
+        "id": 8581,
+        "png": "067.9+02.4",
+        "name": "IPHASX J195221.6+315859",
+        "status": "T",
+        "ra": 298.09039,
+        "dec": 31.98329,
+        "major": 42,
+        "minor": null,
+        "priorityGap": false,
+        "baseline": null,
+        "prior": {
+          "ps1": {
+            "state": "previous_review_record",
+            "ledger": "ps1-batch3-review-20261213.json"
+          }
+        }
+      },
+      "source": "dss",
+      "fov": 0.035,
+      "options": [
+        "nsns"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=512&height=512&projection=TAN&ra=298.0903900&dec=31.9832900&fov=0.0350000&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/DSS2/color",
+        "ext": "jpg",
+        "credit": "DSS2 / CDS, baseline review only"
+      },
+      "state": "review_pending",
+      "image": "8581-dss.jpg",
+      "sha256": "9c4371eac60ee122b47175f35d80915fe96979d6923452b036725f29ab2e7d7f",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0,
+        "nearWhite": 0.00075531005859375,
+        "centerChannelClip": [
+          0.016073321705824015,
+          0.0035224513525529224,
+          0.00006839711364180432
+        ]
+      },
+      "visualReviewed": true,
+      "roi": {
+        "radiusPx": 85,
+        "max": [
+          255,
+          255,
+          250
+        ],
+        "clip254Count": [
+          288,
+          20,
+          0
+        ],
+        "p98": [
+          250,
+          215.9,
+          189
+        ],
+        "central64max": [
+          255,
+          249,
+          223
+        ]
+      },
+      "decision": "baseline",
+      "reason": "Comparison frame only"
+    },
+    {
+      "target": {
+        "id": 10889,
+        "png": "097.4+12.3",
+        "name": "KnFe 1",
+        "status": "T",
+        "ra": 309.53829,
+        "dec": 61.91747,
+        "major": 42,
+        "minor": 36,
+        "priorityGap": false,
+        "baseline": null,
+        "prior": {
+          "ps1": {
+            "state": "previous_review_record",
+            "ledger": "ps1-batch2-review-20261213.json"
+          }
+        }
+      },
+      "source": "nsns",
+      "fov": 0.035,
+      "options": [
+        "nsns"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=simg.de%2FP%2FNSNS%2FDR0_2%2Fohs8&width=512&height=512&projection=TAN&ra=309.5382900&dec=61.9174700&fov=0.0350000&coordsys=icrs&format=png",
+      "metadata": {
+        "hips": "simg.de/P/NSNS/DR0_2/ohs8",
+        "ext": "png",
+        "credit": "NSNS DR0.2 (S. Ziegenbalg, simg.de), CC BY-NC-SA 4.0, via CDS HiPS",
+        "source": "https://www.simg.de/nebulae3/dr0_2/"
+      },
+      "state": "review_pending",
+      "image": "10889-nsns.png",
+      "sha256": "b6eb1dc25d929ff206354b780db1db4265747406236c5b78c71f009e7c0700c0",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0,
+        "nearWhite": 0,
+        "centerChannelClip": [
+          0.37905680380287954,
+          0,
+          0
+        ]
+      },
+      "visualReviewed": true,
+      "roi": {
+        "radiusPx": 85,
+        "max": [
+          252,
+          153,
+          146
+        ],
+        "clip254Count": [
+          0,
+          0,
+          0
+        ],
+        "p98": [
+          252,
+          147,
+          114
+        ],
+        "central64max": [
+          252,
+          149,
+          125
+        ]
+      },
+      "decision": "held",
+      "reason": "Insufficient resolution or color residuals for representative display compared with DSS2"
+    },
+    {
+      "target": {
+        "id": 10889,
+        "png": "097.4+12.3",
+        "name": "KnFe 1",
+        "status": "T",
+        "ra": 309.53829,
+        "dec": 61.91747,
+        "major": 42,
+        "minor": 36,
+        "priorityGap": false,
+        "baseline": null,
+        "prior": {
+          "ps1": {
+            "state": "previous_review_record",
+            "ledger": "ps1-batch2-review-20261213.json"
+          }
+        }
+      },
+      "source": "dss",
+      "fov": 0.035,
+      "options": [
+        "nsns"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=512&height=512&projection=TAN&ra=309.5382900&dec=61.9174700&fov=0.0350000&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/DSS2/color",
+        "ext": "jpg",
+        "credit": "DSS2 / CDS, baseline review only"
+      },
+      "state": "review_pending",
+      "image": "10889-dss.jpg",
+      "sha256": "7f9e818c5baf98e23ed14c099d4fba2d03fa0727d689c0e678e51002caf0051b",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.00034332275390625,
+        "nearWhite": 0.000152587890625,
+        "centerChannelClip": [
+          0,
+          0,
+          0
+        ]
+      },
+      "visualReviewed": true,
+      "roi": {
+        "radiusPx": 85,
+        "max": [
+          243,
+          227,
+          212
+        ],
+        "clip254Count": [
+          0,
+          0,
+          0
+        ],
+        "p98": [
+          71,
+          62,
+          55
+        ],
+        "central64max": [
+          61,
+          60,
+          58
+        ]
+      },
+      "decision": "baseline",
+      "reason": "Comparison frame only"
+    },
+    {
+      "target": {
+        "id": 15565,
+        "png": "075.3+05.5",
+        "name": "Pa 22",
+        "status": "T",
+        "ra": 299.5545,
+        "dec": 39.91133,
+        "major": 49,
+        "minor": 45,
+        "priorityGap": false,
+        "baseline": null,
+        "prior": {
+          "ps1": {
+            "state": "previous_review_record",
+            "ledger": "ps1-batch2-review-20261213.json"
+          }
+        }
+      },
+      "source": "nsns",
+      "fov": 0.04083333333333333,
+      "options": [
+        "nsns"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=simg.de%2FP%2FNSNS%2FDR0_2%2Fohs8&width=512&height=512&projection=TAN&ra=299.5545000&dec=39.9113300&fov=0.0408333&coordsys=icrs&format=png",
+      "metadata": {
+        "hips": "simg.de/P/NSNS/DR0_2/ohs8",
+        "ext": "png",
+        "credit": "NSNS DR0.2 (S. Ziegenbalg, simg.de), CC BY-NC-SA 4.0, via CDS HiPS",
+        "source": "https://www.simg.de/nebulae3/dr0_2/"
+      },
+      "state": "review_pending",
+      "image": "15565-nsns.png",
+      "sha256": "88b8394b4fc5cba85b58a81d24ee225904837b0a250798a9e41494d830765f41",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0,
+        "nearWhite": 0,
+        "centerChannelClip": [
+          0,
+          0,
+          0
+        ]
+      },
+      "visualReviewed": true,
+      "roi": {
+        "radiusPx": 85,
+        "max": [
+          227,
+          131,
+          158
+        ],
+        "clip254Count": [
+          0,
+          0,
+          0
+        ],
+        "p98": [
+          223,
+          125,
+          136
+        ],
+        "central64max": [
+          224,
+          125,
+          139
+        ]
+      },
+      "decision": "held",
+      "reason": "Insufficient resolution or color residuals for representative display compared with DSS2"
+    },
+    {
+      "target": {
+        "id": 15565,
+        "png": "075.3+05.5",
+        "name": "Pa 22",
+        "status": "T",
+        "ra": 299.5545,
+        "dec": 39.91133,
+        "major": 49,
+        "minor": 45,
+        "priorityGap": false,
+        "baseline": null,
+        "prior": {
+          "ps1": {
+            "state": "previous_review_record",
+            "ledger": "ps1-batch2-review-20261213.json"
+          }
+        }
+      },
+      "source": "dss",
+      "fov": 0.04083333333333333,
+      "options": [
+        "nsns"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=512&height=512&projection=TAN&ra=299.5545000&dec=39.9113300&fov=0.0408333&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/DSS2/color",
+        "ext": "jpg",
+        "credit": "DSS2 / CDS, baseline review only"
+      },
+      "state": "review_pending",
+      "image": "15565-dss.jpg",
+      "sha256": "00bd65666f9b0aca4ad744dee4b0b521664cf7a2a5af75d493aed7ebcb4982b3",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.0000457763671875,
+        "nearWhite": 0.0005035400390625,
+        "centerChannelClip": [
+          0,
+          0,
+          0
+        ]
+      },
+      "visualReviewed": true,
+      "roi": {
+        "radiusPx": 85,
+        "max": [
+          245,
+          248,
+          249
+        ],
+        "clip254Count": [
+          0,
+          0,
+          0
+        ],
+        "p98": [
+          110,
+          114,
+          118
+        ],
+        "central64max": [
+          223,
+          211,
+          197
+        ]
+      },
+      "decision": "baseline",
+      "reason": "Comparison frame only"
+    },
+    {
+      "target": {
+        "id": 32155,
+        "png": "017.4-02.6",
+        "name": "DeGaPe 51",
+        "status": "T",
+        "ra": 278.03254,
+        "dec": -14.97858,
+        "major": 53,
+        "minor": null,
+        "priorityGap": false,
+        "baseline": null,
+        "prior": {
+          "ps1": {
+            "state": "previous_review_record",
+            "ledger": "ps1-batch3-review-20261213.json"
+          },
+          "vphas": {
+            "state": "previous_review_record",
+            "ledger": "vphas-color-batch2-review-20261213.json"
+          }
+        }
+      },
+      "source": "nsns",
+      "fov": 0.04416666666666667,
+      "options": [
+        "vphasha",
+        "nsns"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=simg.de%2FP%2FNSNS%2FDR0_2%2Fohs8&width=512&height=512&projection=TAN&ra=278.0325400&dec=-14.9785800&fov=0.0441667&coordsys=icrs&format=png",
+      "metadata": {
+        "hips": "simg.de/P/NSNS/DR0_2/ohs8",
+        "ext": "png",
+        "credit": "NSNS DR0.2 (S. Ziegenbalg, simg.de), CC BY-NC-SA 4.0, via CDS HiPS",
+        "source": "https://www.simg.de/nebulae3/dr0_2/"
+      },
+      "state": "review_pending",
+      "image": "32155-nsns.png",
+      "sha256": "7a37b86c7fc1c17657a6d7d3bfff5bf3510cafdee318cbcf19a97a4c4b617991",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0,
+        "nearWhite": 0,
+        "centerChannelClip": [
+          0,
+          0,
+          0
+        ]
+      },
+      "visualReviewed": true,
+      "roi": {
+        "radiusPx": 85,
+        "max": [
+          138,
+          135,
+          220
+        ],
+        "clip254Count": [
+          0,
+          0,
+          0
+        ],
+        "p98": [
+          127,
+          128,
+          177
+        ],
+        "central64max": [
+          138,
+          126,
+          87
+        ]
+      },
+      "decision": "held",
+      "reason": "Insufficient resolution or color residuals for representative display compared with DSS2"
+    },
+    {
+      "target": {
+        "id": 32155,
+        "png": "017.4-02.6",
+        "name": "DeGaPe 51",
+        "status": "T",
+        "ra": 278.03254,
+        "dec": -14.97858,
+        "major": 53,
+        "minor": null,
+        "priorityGap": false,
+        "baseline": null,
+        "prior": {
+          "ps1": {
+            "state": "previous_review_record",
+            "ledger": "ps1-batch3-review-20261213.json"
+          },
+          "vphas": {
+            "state": "previous_review_record",
+            "ledger": "vphas-color-batch2-review-20261213.json"
+          }
+        }
+      },
+      "source": "dss",
+      "fov": 0.04416666666666667,
+      "options": [
+        "vphasha",
+        "nsns"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=512&height=512&projection=TAN&ra=278.0325400&dec=-14.9785800&fov=0.0441667&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/DSS2/color",
+        "ext": "jpg",
+        "credit": "DSS2 / CDS, baseline review only"
+      },
+      "state": "review_pending",
+      "image": "32155-dss.jpg",
+      "sha256": "7d9a9c06885d93e7538cba08258600e764a97c2967464aacbe8a7086a59d6cf8",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.00011444091796875,
+        "nearWhite": 0,
+        "centerChannelClip": [
+          0.025888307513422932,
+          0,
+          0
+        ]
+      },
+      "visualReviewed": true,
+      "roi": {
+        "radiusPx": 85,
+        "max": [
+          255,
+          243,
+          230
+        ],
+        "clip254Count": [
+          345,
+          0,
+          0
+        ],
+        "p98": [
+          252,
+          215,
+          178
+        ],
+        "central64max": [
+          255,
+          225,
+          193
+        ]
+      },
+      "decision": "baseline",
+      "reason": "Comparison frame only"
+    },
+    {
+      "target": {
+        "id": 32250,
+        "png": "104.2+04.8",
+        "name": "StDr 12",
+        "status": "T",
+        "ra": 330.87771,
+        "dec": 61.49539,
+        "major": 48,
+        "minor": null,
+        "priorityGap": false,
+        "baseline": null,
+        "prior": {
+          "ps1": {
+            "state": "previous_review_record",
+            "ledger": "ps1-batch3-review-20261213.json"
+          }
+        }
+      },
+      "source": "nsns",
+      "fov": 0.04,
+      "options": [
+        "nsns"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=simg.de%2FP%2FNSNS%2FDR0_2%2Fohs8&width=512&height=512&projection=TAN&ra=330.8777100&dec=61.4953900&fov=0.0400000&coordsys=icrs&format=png",
+      "metadata": {
+        "hips": "simg.de/P/NSNS/DR0_2/ohs8",
+        "ext": "png",
+        "credit": "NSNS DR0.2 (S. Ziegenbalg, simg.de), CC BY-NC-SA 4.0, via CDS HiPS",
+        "source": "https://www.simg.de/nebulae3/dr0_2/"
+      },
+      "state": "review_pending",
+      "image": "32250-nsns.png",
+      "sha256": "5e7c2af1c71f9e91387f76cef6c6324be80b326c5aa0dc55c718f1fe121f37da",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0,
+        "nearWhite": 0.00157928466796875,
+        "centerChannelClip": [
+          0,
+          0,
+          0
+        ]
+      },
+      "visualReviewed": true,
+      "roi": {
+        "radiusPx": 85,
+        "max": [
+          230,
+          135,
+          115
+        ],
+        "clip254Count": [
+          0,
+          0,
+          0
+        ],
+        "p98": [
+          229,
+          134,
+          107
+        ],
+        "central64max": [
+          230,
+          135,
+          102
+        ]
+      },
+      "decision": "held",
+      "reason": "Insufficient resolution or color residuals for representative display compared with DSS2"
+    },
+    {
+      "target": {
+        "id": 32250,
+        "png": "104.2+04.8",
+        "name": "StDr 12",
+        "status": "T",
+        "ra": 330.87771,
+        "dec": 61.49539,
+        "major": 48,
+        "minor": null,
+        "priorityGap": false,
+        "baseline": null,
+        "prior": {
+          "ps1": {
+            "state": "previous_review_record",
+            "ledger": "ps1-batch3-review-20261213.json"
+          }
+        }
+      },
+      "source": "dss",
+      "fov": 0.04,
+      "options": [
+        "nsns"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=512&height=512&projection=TAN&ra=330.8777100&dec=61.4953900&fov=0.0400000&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/DSS2/color",
+        "ext": "jpg",
+        "credit": "DSS2 / CDS, baseline review only"
+      },
+      "state": "review_pending",
+      "image": "32250-dss.jpg",
+      "sha256": "dd3568416a99adf089e87315c5c632a2e8b64f056d6de42bf009f714ce47eaef",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0,
+        "nearWhite": 0.00000762939453125,
+        "centerChannelClip": [
+          0.0030778701138811943,
+          0,
+          0
+        ]
+      },
+      "visualReviewed": true,
+      "roi": {
+        "radiusPx": 85,
+        "max": [
+          255,
+          248,
+          234
+        ],
+        "clip254Count": [
+          45,
+          0,
+          0
+        ],
+        "p98": [
+          113,
+          101,
+          92
+        ],
+        "central64max": [
+          46,
+          46,
+          45
+        ]
+      },
+      "decision": "baseline",
+      "reason": "Comparison frame only"
+    }
+  ]
+}
