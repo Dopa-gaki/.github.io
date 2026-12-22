@@ -1,0 +1,1291 @@
+{
+  "optical": {
+    "sources": {
+      "vphas": {
+        "hips": "CDS/P/VPHAS/DR4/color",
+        "ext": "png",
+        "credit": "VPHAS+ collaboration / ESO Science Archive Facility (DOI 10.18727/archive/65) · CC BY 4.0 · CDS/CNRS/Université de Strasbourg HiPS, ODbL 1.0",
+        "source": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&fmt=html&get=record"
+      },
+      "ps1": {
+        "hips": "CDS/P/PanSTARRS/DR1/color-i-r-g",
+        "ext": "jpg",
+        "credit": "Pan-STARRS1 / STScI / University of Hawaii / CDS · public survey data, source acknowledgment; CDS HiPS ODbL 1.0",
+        "source": "https://registry.opendata.aws/mast-panstarrs/"
+      },
+      "sdss": {
+        "hips": "CDS/P/SDSS9/color-alt",
+        "ext": "jpg",
+        "credit": "SDSS collaboration / CDS P. Fernique · SDSS public data; source credit · CDS HiPS ODbL 1.0",
+        "source": "https://sdss.org/collaboration/image-use-policy/"
+      },
+      "vphasha": {
+        "hips": "CDS/P/VPHAS/DR4/Halpha",
+        "ext": "png",
+        "credit": "VPHAS+ collaboration / ESO Science Archive Facility (DOI 10.18727/archive/65) · CC BY 4.0 · CDS HiPS ODbL 1.0",
+        "source": "https://www.eso.org/cms/eso-data-access-policy.html"
+      },
+      "nsns": {
+        "hips": "simg.de/P/NSNS/DR0_2/ohs8",
+        "ext": "png",
+        "credit": "NSNS DR0.2 (S. Ziegenbalg, simg.de), CC BY-NC-SA 4.0, via CDS HiPS",
+        "source": "https://www.simg.de/nebulae3/dr0_2/"
+      },
+      "legacy10": {
+        "hips": "CDS/P/DESI-Legacy-Surveys/DR10/color",
+        "ext": "png",
+        "credit": "Legacy Surveys / D. Lang (Perimeter Institute) · CC BY 4.0 · CDS HiPS ODbL 1.0",
+        "source": "https://www.legacysurvey.org/acknowledgment/"
+      },
+      "dss": {
+        "hips": "CDS/P/DSS2/color",
+        "ext": "jpg",
+        "credit": "DSS2 / CDS, baseline review only"
+      }
+    },
+    "groups": [
+      [
+        {
+          "target": {
+            "id": 266,
+            "png": "014.9+06.4",
+            "name": "K 2-5",
+            "status": "T",
+            "ra": 268.60971,
+            "dec": -12.80944,
+            "major": 52,
+            "minor": null,
+            "priorityGap": false,
+            "baseline": null,
+            "prior": {
+              "ps1": {
+                "state": "previous_review_record",
+                "ledger": "ps1-batch2-review-20261213.json"
+              }
+            }
+          },
+          "source": "nsns",
+          "fov": 0.043333333333333335,
+          "options": [
+            "nsns"
+          ]
+        },
+        {
+          "target": {
+            "id": 266,
+            "png": "014.9+06.4",
+            "name": "K 2-5",
+            "status": "T",
+            "ra": 268.60971,
+            "dec": -12.80944,
+            "major": 52,
+            "minor": null,
+            "priorityGap": false,
+            "baseline": null,
+            "prior": {
+              "ps1": {
+                "state": "previous_review_record",
+                "ledger": "ps1-batch2-review-20261213.json"
+              }
+            }
+          },
+          "source": "dss",
+          "fov": 0.043333333333333335,
+          "options": [
+            "nsns"
+          ]
+        },
+        {
+          "target": {
+            "id": 2460,
+            "png": "028.5-01.4",
+            "name": "PHR J1848-0435",
+            "status": "T",
+            "ra": 282.169,
+            "dec": -4.59842,
+            "major": 44,
+            "minor": 42,
+            "priorityGap": false,
+            "baseline": null,
+            "prior": {
+              "ps1": {
+                "state": "previous_review_record",
+                "ledger": "ps1-batch3-review-20261213.json"
+              },
+              "vphas": {
+                "state": "previous_review_record",
+                "ledger": "vphas-color-batch2-review-20261213.json"
+              }
+            }
+          },
+          "source": "nsns",
+          "fov": 0.03666666666666667,
+          "options": [
+            "vphasha",
+            "nsns"
+          ]
+        },
+        {
+          "target": {
+            "id": 2460,
+            "png": "028.5-01.4",
+            "name": "PHR J1848-0435",
+            "status": "T",
+            "ra": 282.169,
+            "dec": -4.59842,
+            "major": 44,
+            "minor": 42,
+            "priorityGap": false,
+            "baseline": null,
+            "prior": {
+              "ps1": {
+                "state": "previous_review_record",
+                "ledger": "ps1-batch3-review-20261213.json"
+              },
+              "vphas": {
+                "state": "previous_review_record",
+                "ledger": "vphas-color-batch2-review-20261213.json"
+              }
+            }
+          },
+          "source": "dss",
+          "fov": 0.03666666666666667,
+          "options": [
+            "vphasha",
+            "nsns"
+          ]
+        },
+        {
+          "target": {
+            "id": 2505,
+            "png": "039.8-06.9",
+            "name": "PHR J1928+0253",
+            "status": "T",
+            "ra": 292.21367,
+            "dec": 2.89861,
+            "major": 40.6,
+            "minor": null,
+            "priorityGap": false,
+            "baseline": null,
+            "prior": {
+              "ps1": {
+                "state": "previous_review_record",
+                "ledger": "ps1-batch2-review-20261213.json"
+              }
+            }
+          },
+          "source": "nsns",
+          "fov": 0.03383333333333333,
+          "options": [
+            "nsns"
+          ]
+        },
+        {
+          "target": {
+            "id": 2505,
+            "png": "039.8-06.9",
+            "name": "PHR J1928+0253",
+            "status": "T",
+            "ra": 292.21367,
+            "dec": 2.89861,
+            "major": 40.6,
+            "minor": null,
+            "priorityGap": false,
+            "baseline": null,
+            "prior": {
+              "ps1": {
+                "state": "previous_review_record",
+                "ledger": "ps1-batch2-review-20261213.json"
+              }
+            }
+          },
+          "source": "dss",
+          "fov": 0.03383333333333333,
+          "options": [
+            "nsns"
+          ]
+        },
+        {
+          "target": {
+            "id": 2533,
+            "png": "226.4-01.3",
+            "name": "PHR J0711-1238",
+            "status": "T",
+            "ra": 107.935,
+            "dec": -12.6347,
+            "major": 56.5,
+            "minor": 55,
+            "priorityGap": false,
+            "baseline": null,
+            "prior": {
+              "ps1": {
+                "state": "previous_review_record",
+                "ledger": "ps1-batch3-review-20261213.json"
+              },
+              "vphas": {
+                "state": "previous_review_record",
+                "ledger": "vphas-color-pilot-review-20261213.json"
+              }
+            }
+          },
+          "source": "nsns",
+          "fov": 0.04708333333333333,
+          "options": [
+            "vphasha",
+            "nsns"
+          ]
+        },
+        {
+          "target": {
+            "id": 2533,
+            "png": "226.4-01.3",
+            "name": "PHR J0711-1238",
+            "status": "T",
+            "ra": 107.935,
+            "dec": -12.6347,
+            "major": 56.5,
+            "minor": 55,
+            "priorityGap": false,
+            "baseline": null,
+            "prior": {
+              "ps1": {
+                "state": "previous_review_record",
+                "ledger": "ps1-batch3-review-20261213.json"
+              },
+              "vphas": {
+                "state": "previous_review_record",
+                "ledger": "vphas-color-pilot-review-20261213.json"
+              }
+            }
+          },
+          "source": "dss",
+          "fov": 0.04708333333333333,
+          "options": [
+            "vphasha",
+            "nsns"
+          ]
+        },
+        {
+          "target": {
+            "id": 2545,
+            "png": "232.1-00.1",
+            "name": "PHR J0727-1707",
+            "status": "T",
+            "ra": 111.78454,
+            "dec": -17.12057,
+            "major": 44,
+            "minor": 31.5,
+            "priorityGap": false,
+            "baseline": null,
+            "prior": {
+              "ps1": {
+                "state": "previous_review_record",
+                "ledger": "ps1-batch4-review-20261213.json"
+              },
+              "vphas": {
+                "state": "previous_review_record",
+                "ledger": "vphas-color-batch2-review-20261213.json"
+              }
+            }
+          },
+          "source": "nsns",
+          "fov": 0.03666666666666667,
+          "options": [
+            "vphasha",
+            "nsns"
+          ]
+        },
+        {
+          "target": {
+            "id": 2545,
+            "png": "232.1-00.1",
+            "name": "PHR J0727-1707",
+            "status": "T",
+            "ra": 111.78454,
+            "dec": -17.12057,
+            "major": 44,
+            "minor": 31.5,
+            "priorityGap": false,
+            "baseline": null,
+            "prior": {
+              "ps1": {
+                "state": "previous_review_record",
+                "ledger": "ps1-batch4-review-20261213.json"
+              },
+              "vphas": {
+                "state": "previous_review_record",
+                "ledger": "vphas-color-batch2-review-20261213.json"
+              }
+            }
+          },
+          "source": "dss",
+          "fov": 0.03666666666666667,
+          "options": [
+            "vphasha",
+            "nsns"
+          ]
+        },
+        {
+          "target": {
+            "id": 4123,
+            "png": "119.4+06.5",
+            "name": "Abell 1",
+            "status": "T",
+            "ra": 3.22917,
+            "dec": 69.17333,
+            "major": 47,
+            "minor": 47,
+            "priorityGap": false,
+            "baseline": null,
+            "prior": {
+              "ps1": {
+                "state": "previous_review_record",
+                "ledger": "ps1-batch2-review-20261213.json"
+              }
+            }
+          },
+          "source": "nsns",
+          "fov": 0.03916666666666667,
+          "options": [
+            "nsns"
+          ]
+        },
+        {
+          "target": {
+            "id": 4123,
+            "png": "119.4+06.5",
+            "name": "Abell 1",
+            "status": "T",
+            "ra": 3.22917,
+            "dec": 69.17333,
+            "major": 47,
+            "minor": 47,
+            "priorityGap": false,
+            "baseline": null,
+            "prior": {
+              "ps1": {
+                "state": "previous_review_record",
+                "ledger": "ps1-batch2-review-20261213.json"
+              }
+            }
+          },
+          "source": "dss",
+          "fov": 0.03916666666666667,
+          "options": [
+            "nsns"
+          ]
+        },
+        {
+          "target": {
+            "id": 4333,
+            "png": "154.8+05.9",
+            "name": "Kn 36",
+            "status": "T",
+            "ra": 73.85208,
+            "dec": 52.9875,
+            "major": 59,
+            "minor": 50,
+            "priorityGap": false,
+            "baseline": null,
+            "prior": {
+              "ps1": {
+                "state": "previous_review_record",
+                "ledger": "ps1-batch2-review-20261213.json"
+              }
+            }
+          },
+          "source": "nsns",
+          "fov": 0.049166666666666664,
+          "options": [
+            "nsns"
+          ]
+        },
+        {
+          "target": {
+            "id": 4333,
+            "png": "154.8+05.9",
+            "name": "Kn 36",
+            "status": "T",
+            "ra": 73.85208,
+            "dec": 52.9875,
+            "major": 59,
+            "minor": 50,
+            "priorityGap": false,
+            "baseline": null,
+            "prior": {
+              "ps1": {
+                "state": "previous_review_record",
+                "ledger": "ps1-batch2-review-20261213.json"
+              }
+            }
+          },
+          "source": "dss",
+          "fov": 0.049166666666666664,
+          "options": [
+            "nsns"
+          ]
+        },
+        {
+          "target": {
+            "id": 4334,
+            "png": "189.1-07.6",
+            "name": "Pa 9",
+            "status": "T",
+            "ra": 84.49171,
+            "dec": 17.105,
+            "major": 53,
+            "minor": 53,
+            "priorityGap": false,
+            "baseline": null,
+            "prior": {
+              "ps1": {
+                "state": "previous_review_record",
+                "ledger": "ps1-batch2-review-20261213.json"
+              }
+            }
+          },
+          "source": "nsns",
+          "fov": 0.04416666666666667,
+          "options": [
+            "nsns"
+          ]
+        },
+        {
+          "target": {
+            "id": 4334,
+            "png": "189.1-07.6",
+            "name": "Pa 9",
+            "status": "T",
+            "ra": 84.49171,
+            "dec": 17.105,
+            "major": 53,
+            "minor": 53,
+            "priorityGap": false,
+            "baseline": null,
+            "prior": {
+              "ps1": {
+                "state": "previous_review_record",
+                "ledger": "ps1-batch2-review-20261213.json"
+              }
+            }
+          },
+          "source": "dss",
+          "fov": 0.04416666666666667,
+          "options": [
+            "nsns"
+          ]
+        },
+        {
+          "target": {
+            "id": 4342,
+            "png": "040.9+08.3",
+            "name": "Kn 1",
+            "status": "T",
+            "ra": 278.96425,
+            "dec": 10.95539,
+            "major": 57,
+            "minor": 53,
+            "priorityGap": false,
+            "baseline": null,
+            "prior": {
+              "ps1": {
+                "state": "previous_review_record",
+                "ledger": "ps1-batch2-review-20261213.json"
+              }
+            }
+          },
+          "source": "nsns",
+          "fov": 0.0475,
+          "options": [
+            "nsns"
+          ]
+        },
+        {
+          "target": {
+            "id": 4342,
+            "png": "040.9+08.3",
+            "name": "Kn 1",
+            "status": "T",
+            "ra": 278.96425,
+            "dec": 10.95539,
+            "major": 57,
+            "minor": 53,
+            "priorityGap": false,
+            "baseline": null,
+            "prior": {
+              "ps1": {
+                "state": "previous_review_record",
+                "ledger": "ps1-batch2-review-20261213.json"
+              }
+            }
+          },
+          "source": "dss",
+          "fov": 0.0475,
+          "options": [
+            "nsns"
+          ]
+        },
+        {
+          "target": {
+            "id": 4351,
+            "png": "052.4-09.9",
+            "name": "Kn 5",
+            "status": "T",
+            "ra": 300.93442,
+            "dec": 12.37378,
+            "major": 47,
+            "minor": 47,
+            "priorityGap": false,
+            "baseline": null,
+            "prior": {
+              "ps1": {
+                "state": "previous_review_record",
+                "ledger": "ps1-batch2-review-20261213.json"
+              }
+            }
+          },
+          "source": "nsns",
+          "fov": 0.03916666666666667,
+          "options": [
+            "nsns"
+          ]
+        },
+        {
+          "target": {
+            "id": 4351,
+            "png": "052.4-09.9",
+            "name": "Kn 5",
+            "status": "T",
+            "ra": 300.93442,
+            "dec": 12.37378,
+            "major": 47,
+            "minor": 47,
+            "priorityGap": false,
+            "baseline": null,
+            "prior": {
+              "ps1": {
+                "state": "previous_review_record",
+                "ledger": "ps1-batch2-review-20261213.json"
+              }
+            }
+          },
+          "source": "dss",
+          "fov": 0.03916666666666667,
+          "options": [
+            "nsns"
+          ]
+        },
+        {
+          "target": {
+            "id": 4352,
+            "png": "060.5-05.8",
+            "name": "Kn 13",
+            "status": "T",
+            "ra": 301.70401,
+            "dec": 21.3572,
+            "major": 50,
+            "minor": 48,
+            "priorityGap": false,
+            "baseline": null,
+            "prior": {
+              "ps1": {
+                "state": "previous_review_record",
+                "ledger": "ps1-batch2-review-20261213.json"
+              }
+            }
+          },
+          "source": "nsns",
+          "fov": 0.041666666666666664,
+          "options": [
+            "nsns"
+          ]
+        },
+        {
+          "target": {
+            "id": 4352,
+            "png": "060.5-05.8",
+            "name": "Kn 13",
+            "status": "T",
+            "ra": 301.70401,
+            "dec": 21.3572,
+            "major": 50,
+            "minor": 48,
+            "priorityGap": false,
+            "baseline": null,
+            "prior": {
+              "ps1": {
+                "state": "previous_review_record",
+                "ledger": "ps1-batch2-review-20261213.json"
+              }
+            }
+          },
+          "source": "dss",
+          "fov": 0.041666666666666664,
+          "options": [
+            "nsns"
+          ]
+        },
+        {
+          "target": {
+            "id": 4355,
+            "png": "064.5-06.9",
+            "name": "Kn 16",
+            "status": "T",
+            "ra": 305.048,
+            "dec": 24.0772,
+            "major": 48,
+            "minor": 47,
+            "priorityGap": false,
+            "baseline": null,
+            "prior": {
+              "ps1": {
+                "state": "previous_review_record",
+                "ledger": "ps1-batch2-review-20261213.json"
+              }
+            }
+          },
+          "source": "nsns",
+          "fov": 0.04,
+          "options": [
+            "nsns"
+          ]
+        },
+        {
+          "target": {
+            "id": 4355,
+            "png": "064.5-06.9",
+            "name": "Kn 16",
+            "status": "T",
+            "ra": 305.048,
+            "dec": 24.0772,
+            "major": 48,
+            "minor": 47,
+            "priorityGap": false,
+            "baseline": null,
+            "prior": {
+              "ps1": {
+                "state": "previous_review_record",
+                "ledger": "ps1-batch2-review-20261213.json"
+              }
+            }
+          },
+          "source": "dss",
+          "fov": 0.04,
+          "options": [
+            "nsns"
+          ]
+        },
+        {
+          "target": {
+            "id": 4385,
+            "png": "095.9+03.5",
+            "name": "Kn 28",
+            "status": "T",
+            "ra": 320.504,
+            "dec": 55.075,
+            "major": 56,
+            "minor": 34,
+            "priorityGap": false,
+            "baseline": null,
+            "prior": {
+              "ps1": {
+                "state": "previous_review_record",
+                "ledger": "ps1-batch3-review-20261213.json"
+              }
+            }
+          },
+          "source": "nsns",
+          "fov": 0.04666666666666667,
+          "options": [
+            "nsns"
+          ]
+        },
+        {
+          "target": {
+            "id": 4385,
+            "png": "095.9+03.5",
+            "name": "Kn 28",
+            "status": "T",
+            "ra": 320.504,
+            "dec": 55.075,
+            "major": 56,
+            "minor": 34,
+            "priorityGap": false,
+            "baseline": null,
+            "prior": {
+              "ps1": {
+                "state": "previous_review_record",
+                "ledger": "ps1-batch3-review-20261213.json"
+              }
+            }
+          },
+          "source": "dss",
+          "fov": 0.04666666666666667,
+          "options": [
+            "nsns"
+          ]
+        },
+        {
+          "target": {
+            "id": 4398,
+            "png": "172.1+00.8",
+            "name": "Abell 9",
+            "status": "T",
+            "ra": 82.23658,
+            "dec": 36.05097,
+            "major": 40,
+            "minor": 34,
+            "priorityGap": false,
+            "baseline": null,
+            "prior": {
+              "ps1": {
+                "state": "previous_review_record",
+                "ledger": "ps1-batch3-review-20261213.json"
+              }
+            }
+          },
+          "source": "nsns",
+          "fov": 0.03333333333333333,
+          "options": [
+            "nsns"
+          ]
+        },
+        {
+          "target": {
+            "id": 4398,
+            "png": "172.1+00.8",
+            "name": "Abell 9",
+            "status": "T",
+            "ra": 82.23658,
+            "dec": 36.05097,
+            "major": 40,
+            "minor": 34,
+            "priorityGap": false,
+            "baseline": null,
+            "prior": {
+              "ps1": {
+                "state": "previous_review_record",
+                "ledger": "ps1-batch3-review-20261213.json"
+              }
+            }
+          },
+          "source": "dss",
+          "fov": 0.03333333333333333,
+          "options": [
+            "nsns"
+          ]
+        },
+        {
+          "target": {
+            "id": 8232,
+            "png": "067.3-02.6",
+            "name": "IPHASX J201058.0+284455",
+            "status": "T",
+            "ra": 302.74175,
+            "dec": 28.74861,
+            "major": 48,
+            "minor": 36,
+            "priorityGap": false,
+            "baseline": null,
+            "prior": {
+              "ps1": {
+                "state": "previous_review_record",
+                "ledger": "ps1-batch3-review-20261213.json"
+              }
+            }
+          },
+          "source": "nsns",
+          "fov": 0.04,
+          "options": [
+            "nsns"
+          ]
+        },
+        {
+          "target": {
+            "id": 8232,
+            "png": "067.3-02.6",
+            "name": "IPHASX J201058.0+284455",
+            "status": "T",
+            "ra": 302.74175,
+            "dec": 28.74861,
+            "major": 48,
+            "minor": 36,
+            "priorityGap": false,
+            "baseline": null,
+            "prior": {
+              "ps1": {
+                "state": "previous_review_record",
+                "ledger": "ps1-batch3-review-20261213.json"
+              }
+            }
+          },
+          "source": "dss",
+          "fov": 0.04,
+          "options": [
+            "nsns"
+          ]
+        },
+        {
+          "target": {
+            "id": 8466,
+            "png": "193.5-03.1",
+            "name": "IPHASX J060328.1+154108",
+            "status": "T",
+            "ra": 90.86723,
+            "dec": 15.6857,
+            "major": 55,
+            "minor": null,
+            "priorityGap": false,
+            "baseline": null,
+            "prior": {
+              "ps1": {
+                "state": "previous_review_record",
+                "ledger": "ps1-batch3-review-20261213.json"
+              }
+            }
+          },
+          "source": "nsns",
+          "fov": 0.04583333333333333,
+          "options": [
+            "nsns"
+          ]
+        },
+        {
+          "target": {
+            "id": 8466,
+            "png": "193.5-03.1",
+            "name": "IPHASX J060328.1+154108",
+            "status": "T",
+            "ra": 90.86723,
+            "dec": 15.6857,
+            "major": 55,
+            "minor": null,
+            "priorityGap": false,
+            "baseline": null,
+            "prior": {
+              "ps1": {
+                "state": "previous_review_record",
+                "ledger": "ps1-batch3-review-20261213.json"
+              }
+            }
+          },
+          "source": "dss",
+          "fov": 0.04583333333333333,
+          "options": [
+            "nsns"
+          ]
+        },
+        {
+          "target": {
+            "id": 8536,
+            "png": "052.0+02.7",
+            "name": "IPHASX J191716.5+181518",
+            "status": "T",
+            "ra": 289.319,
+            "dec": 18.25506,
+            "major": 46.1,
+            "minor": 46.1,
+            "priorityGap": false,
+            "baseline": null,
+            "prior": {
+              "ps1": {
+                "state": "previous_review_record",
+                "ledger": "ps1-batch3-review-20261213.json"
+              }
+            }
+          },
+          "source": "nsns",
+          "fov": 0.03841666666666667,
+          "options": [
+            "nsns"
+          ]
+        },
+        {
+          "target": {
+            "id": 8536,
+            "png": "052.0+02.7",
+            "name": "IPHASX J191716.5+181518",
+            "status": "T",
+            "ra": 289.319,
+            "dec": 18.25506,
+            "major": 46.1,
+            "minor": 46.1,
+            "priorityGap": false,
+            "baseline": null,
+            "prior": {
+              "ps1": {
+                "state": "previous_review_record",
+                "ledger": "ps1-batch3-review-20261213.json"
+              }
+            }
+          },
+          "source": "dss",
+          "fov": 0.03841666666666667,
+          "options": [
+            "nsns"
+          ]
+        },
+        {
+          "target": {
+            "id": 8537,
+            "png": "042.7-02.5",
+            "name": "IPHASX J191840.4+073131",
+            "status": "T",
+            "ra": 289.66846,
+            "dec": 7.52531,
+            "major": 41.2,
+            "minor": 41.2,
+            "priorityGap": false,
+            "baseline": null,
+            "prior": {
+              "ps1": {
+                "state": "previous_review_record",
+                "ledger": "ps1-batch3-review-20261213.json"
+              }
+            }
+          },
+          "source": "nsns",
+          "fov": 0.034333333333333334,
+          "options": [
+            "nsns"
+          ]
+        },
+        {
+          "target": {
+            "id": 8537,
+            "png": "042.7-02.5",
+            "name": "IPHASX J191840.4+073131",
+            "status": "T",
+            "ra": 289.66846,
+            "dec": 7.52531,
+            "major": 41.2,
+            "minor": 41.2,
+            "priorityGap": false,
+            "baseline": null,
+            "prior": {
+              "ps1": {
+                "state": "previous_review_record",
+                "ledger": "ps1-batch3-review-20261213.json"
+              }
+            }
+          },
+          "source": "dss",
+          "fov": 0.034333333333333334,
+          "options": [
+            "nsns"
+          ]
+        },
+        {
+          "target": {
+            "id": 8569,
+            "png": "059.8-00.6",
+            "name": "IPHASX J194556.2+232833",
+            "status": "T",
+            "ra": 296.48432,
+            "dec": 23.47601,
+            "major": 53.6,
+            "minor": 29.3,
+            "priorityGap": false,
+            "baseline": null,
+            "prior": {
+              "ps1": {
+                "state": "previous_review_record",
+                "ledger": "ps1-batch3-review-20261213.json"
+              }
+            }
+          },
+          "source": "nsns",
+          "fov": 0.04466666666666667,
+          "options": [
+            "nsns"
+          ]
+        },
+        {
+          "target": {
+            "id": 8569,
+            "png": "059.8-00.6",
+            "name": "IPHASX J194556.2+232833",
+            "status": "T",
+            "ra": 296.48432,
+            "dec": 23.47601,
+            "major": 53.6,
+            "minor": 29.3,
+            "priorityGap": false,
+            "baseline": null,
+            "prior": {
+              "ps1": {
+                "state": "previous_review_record",
+                "ledger": "ps1-batch3-review-20261213.json"
+              }
+            }
+          },
+          "source": "dss",
+          "fov": 0.04466666666666667,
+          "options": [
+            "nsns"
+          ]
+        },
+        {
+          "target": {
+            "id": 8581,
+            "png": "067.9+02.4",
+            "name": "IPHASX J195221.6+315859",
+            "status": "T",
+            "ra": 298.09039,
+            "dec": 31.98329,
+            "major": 42,
+            "minor": null,
+            "priorityGap": false,
+            "baseline": null,
+            "prior": {
+              "ps1": {
+                "state": "previous_review_record",
+                "ledger": "ps1-batch3-review-20261213.json"
+              }
+            }
+          },
+          "source": "nsns",
+          "fov": 0.035,
+          "options": [
+            "nsns"
+          ]
+        },
+        {
+          "target": {
+            "id": 8581,
+            "png": "067.9+02.4",
+            "name": "IPHASX J195221.6+315859",
+            "status": "T",
+            "ra": 298.09039,
+            "dec": 31.98329,
+            "major": 42,
+            "minor": null,
+            "priorityGap": false,
+            "baseline": null,
+            "prior": {
+              "ps1": {
+                "state": "previous_review_record",
+                "ledger": "ps1-batch3-review-20261213.json"
+              }
+            }
+          },
+          "source": "dss",
+          "fov": 0.035,
+          "options": [
+            "nsns"
+          ]
+        },
+        {
+          "target": {
+            "id": 10889,
+            "png": "097.4+12.3",
+            "name": "KnFe 1",
+            "status": "T",
+            "ra": 309.53829,
+            "dec": 61.91747,
+            "major": 42,
+            "minor": 36,
+            "priorityGap": false,
+            "baseline": null,
+            "prior": {
+              "ps1": {
+                "state": "previous_review_record",
+                "ledger": "ps1-batch2-review-20261213.json"
+              }
+            }
+          },
+          "source": "nsns",
+          "fov": 0.035,
+          "options": [
+            "nsns"
+          ]
+        },
+        {
+          "target": {
+            "id": 10889,
+            "png": "097.4+12.3",
+            "name": "KnFe 1",
+            "status": "T",
+            "ra": 309.53829,
+            "dec": 61.91747,
+            "major": 42,
+            "minor": 36,
+            "priorityGap": false,
+            "baseline": null,
+            "prior": {
+              "ps1": {
+                "state": "previous_review_record",
+                "ledger": "ps1-batch2-review-20261213.json"
+              }
+            }
+          },
+          "source": "dss",
+          "fov": 0.035,
+          "options": [
+            "nsns"
+          ]
+        },
+        {
+          "target": {
+            "id": 15565,
+            "png": "075.3+05.5",
+            "name": "Pa 22",
+            "status": "T",
+            "ra": 299.5545,
+            "dec": 39.91133,
+            "major": 49,
+            "minor": 45,
+            "priorityGap": false,
+            "baseline": null,
+            "prior": {
+              "ps1": {
+                "state": "previous_review_record",
+                "ledger": "ps1-batch2-review-20261213.json"
+              }
+            }
+          },
+          "source": "nsns",
+          "fov": 0.04083333333333333,
+          "options": [
+            "nsns"
+          ]
+        },
+        {
+          "target": {
+            "id": 15565,
+            "png": "075.3+05.5",
+            "name": "Pa 22",
+            "status": "T",
+            "ra": 299.5545,
+            "dec": 39.91133,
+            "major": 49,
+            "minor": 45,
+            "priorityGap": false,
+            "baseline": null,
+            "prior": {
+              "ps1": {
+                "state": "previous_review_record",
+                "ledger": "ps1-batch2-review-20261213.json"
+              }
+            }
+          },
+          "source": "dss",
+          "fov": 0.04083333333333333,
+          "options": [
+            "nsns"
+          ]
+        },
+        {
+          "target": {
+            "id": 32155,
+            "png": "017.4-02.6",
+            "name": "DeGaPe 51",
+            "status": "T",
+            "ra": 278.03254,
+            "dec": -14.97858,
+            "major": 53,
+            "minor": null,
+            "priorityGap": false,
+            "baseline": null,
+            "prior": {
+              "ps1": {
+                "state": "previous_review_record",
+                "ledger": "ps1-batch3-review-20261213.json"
+              },
+              "vphas": {
+                "state": "previous_review_record",
+                "ledger": "vphas-color-batch2-review-20261213.json"
+              }
+            }
+          },
+          "source": "nsns",
+          "fov": 0.04416666666666667,
+          "options": [
+            "vphasha",
+            "nsns"
+          ]
+        },
+        {
+          "target": {
+            "id": 32155,
+            "png": "017.4-02.6",
+            "name": "DeGaPe 51",
+            "status": "T",
+            "ra": 278.03254,
+            "dec": -14.97858,
+            "major": 53,
+            "minor": null,
+            "priorityGap": false,
+            "baseline": null,
+            "prior": {
+              "ps1": {
+                "state": "previous_review_record",
+                "ledger": "ps1-batch3-review-20261213.json"
+              },
+              "vphas": {
+                "state": "previous_review_record",
+                "ledger": "vphas-color-batch2-review-20261213.json"
+              }
+            }
+          },
+          "source": "dss",
+          "fov": 0.04416666666666667,
+          "options": [
+            "vphasha",
+            "nsns"
+          ]
+        },
+        {
+          "target": {
+            "id": 32250,
+            "png": "104.2+04.8",
+            "name": "StDr 12",
+            "status": "T",
+            "ra": 330.87771,
+            "dec": 61.49539,
+            "major": 48,
+            "minor": null,
+            "priorityGap": false,
+            "baseline": null,
+            "prior": {
+              "ps1": {
+                "state": "previous_review_record",
+                "ledger": "ps1-batch3-review-20261213.json"
+              }
+            }
+          },
+          "source": "nsns",
+          "fov": 0.04,
+          "options": [
+            "nsns"
+          ]
+        },
+        {
+          "target": {
+            "id": 32250,
+            "png": "104.2+04.8",
+            "name": "StDr 12",
+            "status": "T",
+            "ra": 330.87771,
+            "dec": 61.49539,
+            "major": 48,
+            "minor": null,
+            "priorityGap": false,
+            "baseline": null,
+            "prior": {
+              "ps1": {
+                "state": "previous_review_record",
+                "ledger": "ps1-batch3-review-20261213.json"
+              }
+            }
+          },
+          "source": "dss",
+          "fov": 0.04,
+          "options": [
+            "nsns"
+          ]
+        }
+      ]
+    ]
+  }
+}
