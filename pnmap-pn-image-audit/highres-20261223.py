@@ -13,7 +13,7 @@ targets={i:dict(id=i,name=n,ra=a,dec=b,major=m,status=s) for i,n,a,b,m,s in cat}
 out=pathlib.Path('review');out.mkdir()
 def dump(name,val):(out/name).write_text(json.dumps(val,ensure_ascii=False))
 def rows(table):return [{str(k):str(r[k]) for k in table.colnames} for r in table]
-def xyz(a,b):return SkyCoord(a,b,unit='deg').cartesian.xyz.value.T
+def xyz(a,b):return SkyCoord(np.asarray(a,float),np.asarray(b,float),unit='deg').cartesian.xyz.value.T
 tree=cKDTree(xyz(*zip(*[(r[2],r[3]) for r in cat])))
 mission=sys.argv[1]
 matches={}
@@ -42,6 +42,7 @@ for l in range(0,360,30):
         if len(err)>=3:break
     time.sleep(1)
 dump('errors.json',err);dump('all.json',matches)
+if err:print(err,flush=True)
 if mission!='HST' or not matches:sys.exit()
 prior=set()
 for f in pathlib.Path('pnmap-pn-image-audit').glob('*review*.json'):

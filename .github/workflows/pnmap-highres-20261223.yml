@@ -25,7 +25,7 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install astroquery astropy scipy pillow pyvo
-      - run: python pnmap-pn-image-audit/highres-20261223.py ${{ matrix.mission }}
+      - run: python -u pnmap-pn-image-audit/highres-20261223.py ${{ matrix.mission }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
