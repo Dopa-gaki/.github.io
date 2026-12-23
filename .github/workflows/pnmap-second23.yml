@@ -1,4 +1,4 @@
-name: PNmap second H-alpha and DSS2 comparison 20261223
+name: PNmap additional H-alpha and DSS2 comparison 20261223
 on:
   push:
     branches: [main]
@@ -10,14 +10,14 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        mission: [dss, ha]
+        mission: [dss]
     runs-on: ubuntu-latest
     timeout-minutes: 18
     steps:
       - uses: actions/checkout@v4
         with:
           sparse-checkout: |
-            pnmap-pn-image-audit/second23.*
+            pnmap-pn-image-audit/compare23.*
             
           sparse-checkout-cone-mode: false
           persist-credentials: false
@@ -25,7 +25,7 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install astropy requests pillow
-      - run: python -u pnmap-pn-image-audit/second23.py ${{ matrix.mission }}
+      - run: python -u pnmap-pn-image-audit/compare23.py ${{ matrix.mission }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:
