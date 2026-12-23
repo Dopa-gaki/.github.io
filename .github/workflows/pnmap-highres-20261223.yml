@@ -1,0 +1,34 @@
+name: PNmap public archive crossmatch 20261223
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/pnmap-highres-20261223.yml']
+permissions:
+  contents: read
+jobs:
+  survey:
+    strategy:
+      fail-fast: false
+      matrix:
+        mission: [HST, JWST, ESO]
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            pnmap-pn-image-audit/highres-20261223.*
+            pnmap-pn-image-audit/*review*.json
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install astroquery astropy scipy pillow pyvo
+      - run: python pnmap-pn-image-audit/highres-20261223.py ${{ matrix.mission }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pnmap-highres-${{ matrix.mission }}
+          path: review/
+          retention-days: 7
