@@ -24,7 +24,7 @@ if mission=='ESO':
     svc=pyvo.dal.TAPService('https://archive.eso.org/tap_obs')
     t=Table(rows=[(i,a,b) for i,n,a,b,m,s in cat],names=['hid','ra0','dec0'])
     q="""SELECT TOP 200000 obs_publisher_did,instrument_name,target_name,s_ra,s_dec,access_url,em_min,em_max,s_resolution,t_exptime FROM ivoa.ObsCore WHERE dataproduct_type='image' AND calib_level>=2 AND data_rights='public' AND instrument_name IN ('FORS2','FORS1','HAWKI','NACO','SPHERE','VISIR','SOFI','EFOSC2','WFI') AND s_ra IS NOT NULL AND s_dec IS NOT NULL"""
-    tab=svc.run_async(q,maxrec=200000).to_table()
+    tab=svc.run_sync(q,maxrec=200000).to_table()
     print(len(tab))
     if len(tab):
         d,idx=tree.query(xyz(tab['s_ra'],tab['s_dec']),k=2)
