@@ -23,8 +23,18 @@ if mission=='ESO':
     from astropy.table import Table
     svc=pyvo.dal.TAPService('https://archive.eso.org/tap_obs')
     t=Table(rows=[(i,a,b) for i,n,a,b,m,s in cat],names=['hid','ra0','dec0'])
-    q="""SELECT t.hid,o.obs_publisher_did,o.instrument_name,o.target_name,o.s_ra,o.s_dec,o.access_url,o.em_min,o.em_max,o.s_resolution,o.t_exptime FROM ivoa.ObsCore AS o JOIN TAP_UPLOAD.cat AS t ON o.s_dec BETWEEN t.dec0-0.005 AND t.dec0+0.005 AND o.s_ra BETWEEN t.ra0-0.02 AND t.ra0+0.02 WHERE o.dataproduct_type='image' AND o.calib_level>=2 AND o.data_rights='public' AND o.instrument_name IN ('FORS2','FORS1','HAWKI','NACO','SPHERE','VISIR','SOFI','EFOSC2','WFI')"""
-    dump('eso.json',rows(svc.run_async(q,uploads={'cat':t},maxrec=50000).to_table()))
+    q="""SELECT TOP 200000 obs_publisher_did,instrument_name,target_name,s_ra,s_dec,access_url,em_min,em_max,s_resolution,t_exptime FROM ivoa.ObsCore WHERE dataproduct_type='image' AND calib_level>=2 AND data_rights='public' AND instrument_name IN ('FORS2','FORS1','HAWKI','NACO','SPHERE','VISIR','SOFI','EFOSC2','WFI') AND s_ra IS NOT NULL AND s_dec IS NOT NULL"""
+    tab=svc.run_async(q,maxrec=200000).to_table()
+    print(len(tab))
+    if len(tab):
+        d,idx=tree.query(xyz(tab['s_ra'],tab['s_dec']),k=2)
+        for j in np.where(d[:,0]*206265<100)[0]:
+            i=cat[idx[j,0]][0]
+            r={k:str(tab[k][j]) for k in tab.colnames}
+            r.update(distanceArcsec=float(d[j,0]*206265),nextDistanceArcsec=float(d[j,1]*206265))
+            matches.setdefault(i,[]).append(r)
+    dump('eso.json',matches)
+    dump('count.json',len(tab))
     sys.exit()
 for l in range(0,360,30):
     try:
