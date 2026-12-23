@@ -1,0 +1,34 @@
+name: PNmap north/south H-alpha and DSS2 comparison 20261223
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/pnmap-dss-final23.yml']
+permissions:
+  contents: read
+jobs:
+  survey:
+    strategy:
+      fail-fast: false
+      matrix:
+        mission: [dss]
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            pnmap-pn-image-audit/dss-final23.*
+            
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install astropy requests pillow
+      - run: python -u pnmap-pn-image-audit/dss-final23.py ${{ matrix.mission }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pnmap-highres-${{ matrix.mission }}
+          path: review/
+          retention-days: 7
