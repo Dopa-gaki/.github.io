@@ -23,8 +23,8 @@ if mission=='ESO':
     from astropy.table import Table
     svc=pyvo.dal.TAPService('https://archive.eso.org/tap_obs')
     t=Table(rows=[(i,a,b) for i,n,a,b,m,s in cat],names=['hid','ra0','dec0'])
-    q="""SELECT t.hid,o.obs_publisher_did,o.instrument_name,o.target_name,o.s_ra,o.s_dec,o.access_url,o.em_min,o.em_max,o.s_resolution,o.t_exptime FROM ivoa.ObsCore AS o JOIN TAP_UPLOAD.cat AS t ON 1=CONTAINS(POINT('ICRS',t.ra0,t.dec0),o.s_region) WHERE o.dataproduct_type='image' AND o.calib_level>=2 AND o.data_rights='public'"""
-    dump('eso.json',rows(svc.run_sync(q,uploads={'cat':t},maxrec=50000).to_table()))
+    q="""SELECT t.hid,o.obs_publisher_did,o.instrument_name,o.target_name,o.s_ra,o.s_dec,o.access_url,o.em_min,o.em_max,o.s_resolution,o.t_exptime FROM ivoa.ObsCore AS o JOIN TAP_UPLOAD.cat AS t ON o.s_dec BETWEEN t.dec0-0.005 AND t.dec0+0.005 AND o.s_ra BETWEEN t.ra0-0.02 AND t.ra0+0.02 WHERE o.dataproduct_type='image' AND o.calib_level>=2 AND o.data_rights='public' AND o.instrument_name IN ('FORS2','FORS1','HAWKI','NACO','SPHERE','VISIR','SOFI','EFOSC2','WFI')"""
+    dump('eso.json',rows(svc.run_async(q,uploads={'cat':t},maxrec=50000).to_table()))
     sys.exit()
 for l in range(0,360,30):
     try:
