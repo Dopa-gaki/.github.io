@@ -1,0 +1,31 @@
+name: PNmap JWST imaging review 20261223
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/pnmap-jw23.yml']
+permissions:
+  contents: read
+jobs:
+  survey:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            pnmap-pn-image-audit/jw23.*
+            pnmap-pn-image-audit/highres-20261223.json
+            
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install requests astroquery astropy pillow scipy
+      - run: python -u pnmap-pn-image-audit/jw23.py 
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pnmap-jw23
+          path: review/
+          retention-days: 7
