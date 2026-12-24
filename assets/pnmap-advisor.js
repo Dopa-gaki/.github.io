@@ -219,18 +219,16 @@ function mountPNAdvisor(api) {
     return best;
   }
   function builds(c) {
-    const own = api
-      .gear()
-      .map((g, i) => ({
-        name: g.name,
-        D: c["D" + i],
-        f: g.focal,
-        pix: g.pixel,
-        w: g.width,
-        h: g.height,
-        own: true,
-        id: "o" + i,
-      }));
+    const own = api.gear().map((g, i) => ({
+      name: g.name,
+      D: c["D" + i],
+      f: g.focal,
+      pix: g.pixel,
+      w: g.width,
+      h: g.height,
+      own: true,
+      id: "o" + i,
+    }));
     const optics = [...scopes, ["Custom", c.dia, c.focal]],
       sensors = [...cameras, ["Custom", c.pixel, c.width, c.height]];
     const rigs = [];
@@ -261,7 +259,120 @@ function mountPNAdvisor(api) {
     if (!cache.has(k)) cache.set(k, api.metric(p, samples, c.alt, c.moon));
     return cache.get(k);
   }
-  function open() {
+  const chart = document.getElementById("chartpanel"),
+    bar = chart.querySelector(".projection-toggle");
+  const explore = document.createElement("button");
+  explore.id = "modeExplore";
+  explore.type = "button";
+  explore.setAttribute("aria-pressed", "false");
+  bar.append(explore);
+  const style = document.createElement("style");
+  style.textContent = `
+    body[data-pn-layout="mobile"] #chartpanel .projection-toggle button[id]{padding-inline:clamp(3px,1.6vw,12px)!important}
+    @container (max-width:720px){#chartpanel .projection-toggle button[id]{padding-inline:5px;font-size:11px}}
+    #chartpanel.exploring > :not(.projection-toggle):not(#pnAdvisor){visibility:hidden!important;pointer-events:none!important}
+    #chartpanel.exploring > .projection-toggle{z-index:21}
+    #chartpanel.exploring #pnAdvisor{position:absolute;inset:68px 0 0;width:100%;height:calc(100% - 68px);max-width:none;max-height:none;border:0;border-radius:0;z-index:20}
+    body[data-pn-layout="mobile"] #chartpanel.exploring > :not(.projection-toggle):not(#pnAdvisor){display:none!important}
+    body[data-pn-layout="mobile"] #chartpanel.exploring #pnAdvisor{position:relative;inset:auto;height:auto;max-height:78dvh}
+  `;
+  document.head.append(style);
+  let exploring = false,
+    previous,
+    full = false;
+  function localize() {
+    const ja = api.ja(),
+      small = document.body.dataset.pnLayout === "mobile";
+    explore.textContent = ja ? (small ? "探索" : "探索モード") : "Explore";
+    explore.setAttribute("aria-label", ja ? "探索モード" : "Explore");
+  }
+  localize();
+  new MutationObserver(() => {
+    localize();
+    if (root.open && currentJa !== api.ja()) open(exploring, tab);
+  }).observe(document.getElementById("modeSky"), { childList: true });
+  function markMode() {
+    if (!exploring) return;
+    for (const b of bar.querySelectorAll("button")) {
+      b.classList.toggle("active", b === explore);
+      b.setAttribute("aria-pressed", String(b === explore));
+    }
+  }
+  new MutationObserver(() => {
+    if (exploring && bar.querySelector("button.active:not(#modeExplore)"))
+      markMode();
+  }).observe(bar, {
+    subtree: true,
+    attributes: true,
+    attributeFilter: ["class"],
+  });
+  for (const id of [
+    "pnObsNightPrev",
+    "pnObsNightNext",
+    "pnObsNightToday",
+    "pnObsNightDate",
+    "pnAltDate",
+    "pnAltElevation",
+    "pnAltMoonAvoid",
+    "obsLat",
+    "obsLon",
+    "obsUTC",
+  ]) {
+    const n = document.getElementById(id);
+    n?.addEventListener(n.tagName === "BUTTON" ? "click" : "change", () => {
+      if (!exploring) return;
+      if (id === "pnAltElevation")
+        root.querySelector("[name=alt]").value = api.alt();
+      if (id === "pnAltMoonAvoid")
+        root.querySelector("[name=moon]").value = api.moon();
+      night = api.night();
+      samples = api.samples(night, 10);
+      cache.clear();
+      page = 0;
+      render();
+    });
+  }
+  function leave() {
+    if (!exploring) return;
+    root.close();
+    exploring = false;
+    chart.classList.remove("exploring");
+    explore.classList.remove("active");
+    explore.setAttribute("aria-pressed", "false");
+    if (previous) {
+      previous.classList.add("active");
+      previous.setAttribute("aria-pressed", "true");
+    }
+    document.body.append(root);
+  }
+  bar.addEventListener(
+    "click",
+    (e) => {
+      if (e.target.closest("button") && e.target !== explore) leave();
+    },
+    true,
+  );
+  explore.onclick = () => {
+    if (!exploring) open(true, 3);
+  };
+  let currentJa;
+  function open(isExplore = false, start) {
+    currentJa = api.ja();
+    if (root.open) root.close();
+    if (isExplore) {
+      if (!exploring) {
+        if (document.getElementById("modeDSO").classList.contains("active"))
+          document.getElementById("modeSky").click();
+        previous = bar.querySelector(".active");
+        previous?.classList.remove("active");
+        previous?.setAttribute("aria-pressed", "false");
+        exploring = true;
+        chart.classList.add("exploring");
+        chart.append(root);
+        explore.classList.add("active");
+        explore.setAttribute("aria-pressed", "true");
+      }
+    } else leave();
     t = (ja, en) => (api.ja() ? ja : en);
     night = api.night();
     samples = api.samples(night, 10);
@@ -269,12 +380,12 @@ function mountPNAdvisor(api) {
     page = 0;
     objects = api.objects;
     target = api.current() || null;
-    tab = target ? 0 : 3;
+    tab = start ?? (target ? 0 : 3);
     const labels = [
-      "Ideal Setup",
-      "My Equipment",
-      "Equipment Explorer",
-      "Target Matching",
+      t("おすすめ", "Recommendation"),
+      t("登録機材", "My equipment"),
+      t("機材を探す", "Find equipment"),
+      t("天体を探す", "Find targets"),
     ];
     const options = (list) => [
       ["*", t("すべて", "All")],
@@ -302,7 +413,7 @@ function mountPNAdvisor(api) {
       })
       .join("");
     root.innerHTML = `<style>
-  #pnAdvisor{color-scheme:dark;background:#0b1829;color:#e0edf9;border:1px solid #406078;width:min(1080px,96vw);max-width:96vw;max-height:93dvh;padding:0;border-radius:14px;font:14px/1.5 system-ui;text-align:left;overflow:auto;margin:auto}
+  #pnAdvisor{color-scheme:dark;background:#0b1829;color:#e0edf9;border:1px solid #406078;width:min(780px,96vw);max-width:96vw;max-height:93dvh;padding:0;border-radius:14px;font:14px/1.5 system-ui;text-align:left;overflow:auto;margin:auto}
   #pnAdvisor::backdrop{background:#020811bd}
   #pnAdvisor *{box-sizing:border-box}
   #pnAdvisor header,#pnAdvisor nav,#pnAdvisor .bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
@@ -328,16 +439,45 @@ function mountPNAdvisor(api) {
   #pnAdvisor .warn{color:#ffca87}
   #pnAdvisor [hidden]{display:none!important}
   @media(max-width:600px){#pnAdvisor main{padding:10px}#pnAdvisor nav button{flex:1 0 44%}#pnAdvisor header{font-size:12px}#pnAdvisor .grid{grid-template-columns:1fr 1fr}#pnAdvisor input,#pnAdvisor select{font-size:16px}}
+  #pnAdvisor nav{gap:0;border-bottom:1px solid #304861;margin-bottom:16px}
+  #pnAdvisor nav button{flex:1;background:none;border:none;border-radius:0;padding:10px 4px;color:#abc1d5}
+  #pnAdvisor nav button.active{background:transparent;color:#86ebdc;border-bottom:2px solid #63dec8;font-weight:650}
+  #pnAdvisor main{max-width:960px;margin:auto}
+  #pnAdvisor .tools{display:flex;gap:10px;align-items:end;flex-wrap:wrap;margin:10px 0 16px}
+  #pnAdvisor .tools label{flex:1;min-width:120px}
+  #pnAdvisor .tools button{font-size:13px;min-height:36px}
+  #pnAdvisor .lead{padding:18px 16px;background:#122c3d;border-left:3px solid #55cfbe;border-radius:6px;margin:14px 0}
+  #pnAdvisor .lead b{margin:5px 0;font-size:clamp(17px,2vw,23px);overflow-wrap:anywhere}
+  #pnAdvisor .row{display:flex;align-items:center;gap:12px;border-bottom:1px solid #25394d;padding:13px 3px}
+  #pnAdvisor .row button{flex:1;min-width:0;text-align:left;overflow-wrap:anywhere;background:none;border:0;padding:0;font-weight:550}
+  #pnAdvisor .row button:hover{color:#8aefdf;text-decoration:underline}
+  #pnAdvisor .row span{font-size:13px;color:#b2c9df;text-align:right}
+  #pnAdvisor .row strong{min-width:38px;text-align:right}
+  #pnAdvisor .bar{justify-content:space-between;margin:16px 0 6px}
+  #pnAdvisor .bar button{font-size:13px}
+  #pnAdvisor #ia-settings{background:#101f31;border-radius:8px;padding:12px}
+  #pnAdvisor #ia-reverse{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end}
+  #pnAdvisor #ia-reverse input{font-size:13px}
+  #pnAdvisor #ia-reverse label{font-size:13px}
+  #pnAdvisor #ia-title{max-width:52%;overflow-wrap:anywhere}
+  #pnAdvisor header{flex-wrap:nowrap}
+  #pnAdvisor .grid{grid-template-columns:repeat(auto-fit,minmax(min(145px,100%),1fr))}
+  @media(max-width:560px){#pnAdvisor #ia-reverse{grid-template-columns:1fr}#pnAdvisor .row{gap:7px}#pnAdvisor .row button{font-size:13px}#pnAdvisor .lead{padding:12px}#pnAdvisor header{padding:8px}}
   </style>
-  <header><strong>Imaging Advisor</strong><span id="ia-title"></span><button id="ia-close" aria-label="Close">✕</button></header>
-  <main><nav>${labels.map((n, i) => `<button data-tab="${i}">${n}</button>`).join("")}</nav>
-  <div class="grid">
+  <header ${exploring ? "hidden" : ""}><strong>Imaging Advisor</strong><span id="ia-title"></span><button id="ia-close" aria-label="Close">✕</button></header>
+  <main><nav>${(exploring ? [3, 2] : [0, 1]).map((i) => `<button data-tab="${i}">${labels[i]}</button>`).join("")}</nav>
+  <div class="tools">
   ${choice(
     "mode",
     t("撮影目的", "Goal"),
-    Object.keys(modes).map((m) => [m, m]),
+    Object.keys(modes).map((m, i) => [
+      m,
+      t(["総合", "淡い構造", "微細構造", "ハロー", "広域", "撮影効率"][i], m),
+    ]),
     "Balanced",
   )}
+  <button id="ia-config" aria-expanded="false" aria-controls="ia-settings">${t("条件を変更", "Settings")}</button></div>
+  <div id="ia-settings" hidden><div class="grid">
   ${field("seeing", t("シーイング ″", "Seeing ″"), 2.5, 0.1, 30)}
   ${field("guide", t("追尾誤差 FWHM ″", "Guiding FWHM ″"), 0.5, 0, 30)}
   ${field("fill", t("目標占有率 %", "Desired fill %"), 70, 5, 100)}
@@ -377,12 +517,13 @@ function mountPNAdvisor(api) {
   ${field("halo", t("ハロー径の倍率", "Halo diameter ×"), 2, 1, 20)}</div>
   <div id="ia-lines" class="grid"></div>
   <p>${t("輝線比はこの天体の観測値のみ入力．空はフィルター帯域内の光子数です．効率は遮蔽・透過率・量子効率・ベイヤー配列を含みます．初期値は全機材共通の例です．", "Enter observed ratios for this object only. Efficiency includes obstruction, transmission, QE and Bayer sampling. Defaults are illustrative and shared by all rigs.")}</p></details>
-  <div id="ia-reverse"><label>${t("比較に使う機材", "Rank with")}<select id="ia-rig"></select></label><div class="grid">
+  <div id="ia-filters" class="grid">
   ${field("budget", t("撮影枠 h", "Budget h"), 3, 0.01, 1000)}
   ${check("tonight", t("観測可能な天体のみ", "Visible that night"))}
   ${check("within", t("撮影枠と観測可能時間内に完了", "Fits budget and night"))}
   ${check("fits", t("単写画角内のみ", "Fits one frame"))}
-  </div><input id="ia-search" aria-label="Search PN" placeholder="PN G / HASH ID / name"></div>
+  </div></div>
+  <div id="ia-reverse"><label>${t("機材", "Equipment")}<select id="ia-rig"></select></label><label>${t("天体名・番号", "Search")}<input id="ia-search" aria-label="Search PN" placeholder="PN G / HASH ID / name"></label></div>
   <div id="ia-result"></div>
   <details><summary>${t("計算方法と制限", "Methods and limitations")}</summary><p>${t(
     "長径を画面長辺に合わせ，短径不明時は円と仮定．Wide Field は径の2倍，Halo は指定倍率の領域を評価します．理想機材は口径上限とセンサー寸法の範囲で F値上限15，画素1–9 µm を探索した一案です．",
@@ -391,6 +532,14 @@ function mountPNAdvisor(api) {
   <p>${t("適合度は構図・解像度・感度・サンプリングの加重評価で，検出確率ではありません．逆検索では観測時間も加味します．", "Fit weights framing, resolution, sensitivity and sampling. It is not a detection probability. Reverse search also weights observing time.")} <span id="ia-weights"></span></p>
   <p>FWHM ≈ √(seeing² + guiding² + (0.212 λ[nm]/D[mm])²) · S/N = S√t / √(S + B + n(d + RN²/sub))</p>
   <p>${t("S，B は出力画素の天体と空の電子数/秒，n は合算画素数．平均 Hβ は既存の logF − log₁₀(πθ²)（θ は半径，単位は秒角）．露光は均一面の目安で，消光，恒星飽和，較正誤差，撮影間隔を含みません．ハロー，測光不足，出力画素未満の天体は算出対象外です．", "S and B are object and sky electrons/s per output pixel, n is native pixels combined. Mean Hβ uses logF − log₁₀(πθ²), radius in arcsec. Uniform surface only. Excludes extinction, saturation, calibration errors and overheads. No time for halos, missing photometry or subpixel targets.")}</p></details></main>`;
+    el("config").onclick = () => {
+      const a = el("settings");
+      a.hidden = !a.hidden;
+      el("config").setAttribute("aria-expanded", String(!a.hidden));
+      el("config").textContent = a.hidden
+        ? t("条件を変更", "Settings")
+        : t("条件を閉じる", "Hide settings");
+    };
     el("close").onclick = () => root.close();
     el("search").oninput = () => {
       page = 0;
@@ -410,16 +559,25 @@ function mountPNAdvisor(api) {
     };
     root.onclick = click;
     root.onkeydown = (e) => e.stopPropagation();
-    root.showModal();
+    if (exploring) root.show();
+    else root.showModal();
     root.scrollTop = 0;
     switchTab(tab);
   }
   function switchTab(i) {
+    if (exploring !== i >= 2) {
+      open(i >= 2, i);
+      return;
+    }
+    if (!el("settings").hidden) el("config").click();
+    full = false;
     tab = i;
+    root.scrollTop = 0;
+    el("filters").hidden = i !== 3;
     page = 0;
     root
       .querySelectorAll("[data-tab]")
-      .forEach((b, j) => b.classList.toggle("active", i === j));
+      .forEach((b) => b.classList.toggle("active", i === +b.dataset.tab));
     for (const [j, k] of ["design", "own", "presets", "reverse"].entries()) {
       el(k).hidden = j !== i && !(i === 3 && j > 0);
       if (j < 3) el(k).open = j === i;
@@ -434,6 +592,11 @@ function mountPNAdvisor(api) {
       switchTab(+d.tab);
       root.scrollTop = 0;
     }
+    if (d.full != null) {
+      full = !full;
+      page = 0;
+      render();
+    }
     if (d.page != null) {
       page += +d.page;
       render();
@@ -441,16 +604,20 @@ function mountPNAdvisor(api) {
     if (d.rig) {
       el("search").value = "";
       el("rig").value = d.rig;
+
       switchTab(3);
     }
     if (d.pick != null) {
       target = items[+d.pick].p;
-      switchTab(0);
+      api.select(target);
+      switchTab(2);
       root.scrollTop = 0;
     }
     if (d.show != null && target) {
+      leave();
       root.close();
       api.select(target);
+      document.getElementById("modeSky").click();
     }
   }
   function render() {
@@ -499,7 +666,7 @@ function mountPNAdvisor(api) {
     }
     lines.hidden = !target || tab === 3;
     const c = conditions(saved);
-    if (c.sw < c.sh) {
+    if (tab === 0 && c.sw < c.sh) {
       out.textContent = t(
         "センサー長辺と短辺を確認してください．",
         "Long side must exceed short side.",
@@ -535,12 +702,20 @@ function mountPNAdvisor(api) {
           : "—";
     const nightInfo = `<p>${esc(night?.date || "—")} · ${esc(api.location())} · ≥ ${c.alt}° · ☾ ≥ ${c.moon}° · ${t("目標", "Goal")} ${fmt(c.scale, 3)}″/px</p>`;
     if (tab !== 3 && !target) {
-      out.innerHTML =
-        nightInfo +
-        `<button data-tab="3">${t("天体を選択", "Select a PN")}</button>`;
+      out.innerHTML = `<p>${t("天体を選ぶと，その天体に合う機材を比較できます．", "Choose a target to compare equipment.")}</p><button data-tab="3">${t("天体を選択", "Select a PN")}</button>`;
       return;
     }
-    let intro = nightInfo;
+    let intro = "",
+      context = nightInfo;
+    const reason = (r) =>
+      r.occupancy > 1
+        ? t("画角に収まりません", "Exceeds field")
+        : t("画面占有率 ", "Frame fill ") + fmt(100 * r.occupancy) + "%";
+
+    const exposure = (r) =>
+      r.hours
+        ? t("総露光の目安 ", "Estimated exposure ") + time(r.hours)
+        : t("露光時間は推定不可", "Exposure unavailable");
     if (tab !== 3) {
       const [a, b] = dim(target),
         m = metric(target, c),
@@ -557,7 +732,9 @@ function mountPNAdvisor(api) {
               " by photon count among supplied lines",
             )
           : t("未判定．Hα と [O III] を試写", "Unknown. Test Hα and [O III]");
-      intro += `<div class="bar"><button data-show>${t("マップで開く", "Show on map")}</button> ${name(target)} · ${fmt(a)}″ × ${fmt(b)}″ · ${t("撮影可能", "Available")} ${fmt(m.available, 2)} h</div>
+      if (exploring)
+        intro = `<div class="bar"><strong>${esc(api.name(target))}</strong><button data-show>${t("天球で表示", "Show on sky")}</button></div>`;
+      context += `<p>${name(target)} · ${fmt(a)}″ × ${fmt(b)}″ · ${t("撮影可能", "Available")} ${fmt(m.available, 2)} h</p>
    <p>log Hβ / arcsec² ${fmt(sb, 2)} · ${t("フィルター候補", "Filter")} ${filter} · ${t("露光試算", "Estimate")} ${c.line} nm · S/N ${c.snr}</p>`;
       if (!a) {
         out.innerHTML =
@@ -571,7 +748,13 @@ function mountPNAdvisor(api) {
         const card = (k, v) => `<div class="card">${k}<b>${v}</b></div>`;
         out.innerHTML =
           intro +
-          `<div class="grid">${[
+          `<div class="lead"><strong>${t("推奨する光学系", "Suggested optics")}</strong>
+          <b>${t("口径 ", "Aperture ")}${fmt(D)} mm　F${fmt(f / D, 1)}</b>
+          ${t("焦点距離 ", "Focal length ")}${fmt(f, 0)} mm · ${t("画素 ", "Pixel ")}${fmt(pix, 2)} µm
+          <p class="${r.occupancy > 1 ? "warn" : ""}">${reason(r)} · ${exposure(r)}</p></div>
+          <button data-tab="2">${t("この天体に合う機材を探す", "Find equipment for this PN")} →</button>
+          <details><summary>${t("計算結果の詳細", "Calculation details")}</summary>${context}
+          <div class="grid">${[
             card(t("口径", "Aperture"), fmt(D) + " mm"),
             card(t("焦点距離", "Focal length"), fmt(f) + " mm"),
             card("F", fmt(f / D, 2)),
@@ -586,7 +769,7 @@ function mountPNAdvisor(api) {
             card(t("総露光の目安", "Estimated time"), time(r.hours)),
           ].join("")}</div>
     <p class="${r.occupancy > 1 ? "warn" : ""}">${t("必要画角", "Desired field")} ${fmt((a * c.region) / 60 / c.fill, 2)}′ × ${fmt((b * c.region) / 60 / c.fill, 2)}′ · ${fmt(r.occupancy * 100)}% · ${r.occupancy > 1 ? t("モザイクまたはセンサー拡大が必要", "Mosaic or larger sensor needed") : r.occupancy > c.fill * 1.001 ? t("目標余白不足", "Reduced margin") : t("画角内", "Fits")} · ${t("推奨出力倍率", "Output scale")} ${fmt(100 / r.bin)}%</p>
-    <p>${t("口径上限と構図を変えると候補を再計算します．露光欄の — は推定不可です．", "Change aperture and framing to recalculate. — means no reliable exposure estimate.")}</p><button data-tab="2">Equipment Explorer →</button>`;
+    </details>`;
         return;
       }
       items = setups
@@ -618,10 +801,10 @@ function mountPNAdvisor(api) {
         r.score *= 0.65 + 0.35 * Math.min(1, m.weightedHours / c.budget);
         items.push(r);
       }
-      intro += `<p>${t("★ 登録機材．視直径不明は評価なし．時間内フィルターは露光推定不能の天体を除外します．", "★ Saved rig. Unknown sizes are unranked. Time filter excludes unknown exposures.")} · ${esc(e.name)} · ${fmt(e.D)} / ${fmt(e.f)} mm</p>`;
+      context += `<p>${t("★ 登録機材．視直径不明は評価なし．時間内フィルターは露光推定不能の天体を除外します．", "★ Saved rig. Unknown sizes are unranked. Time filter excludes unknown exposures.")} · ${esc(e.name)} · ${fmt(e.D)} / ${fmt(e.f)} mm</p>`;
     }
     items.sort((a, b) => b.score - a.score);
-    const per = 30,
+    const per = full ? 30 : 6,
       last = Math.max(0, Math.ceil(items.length / per) - 1);
     page = Math.min(page, last);
     const rows = items
@@ -641,13 +824,54 @@ function mountPNAdvisor(api) {
    <td>${fmt(psf, 2)}″</td><td>${time(hours)}</td><td>${s <= c.scale * 1.001 && c.sky + c.rn + c.dark > 0 ? fmt(r.relative, 3) + "×" : "—"}</td></tr>`;
       })
       .join("");
+    const top = items[0];
+    if (tab === 3 && !full)
+      intro += `<p>${esc(night?.date || "")} · ${t("高度", "Altitude")} ≥ ${c.alt}° · ${t("月との離角", "Moon separation")} ≥ ${c.moon}°</p>`;
+    if (top && tab !== 3 && !page && !full)
+      intro += `<div class="lead"><strong>${top.occupancy > 1 ? t("画角不足", "Insufficient field") : t("おすすめ", "Best fit")}</strong><b>${esc(top.e.name)}</b>${reason(top)} · ${exposure(top)}</div>`;
+    const list = items
+      .slice(page * per, (page + 1) * per)
+      .map((r, j) => {
+        const reverse = tab === 3;
+        return `<div class="row"><button ${reverse ? 'data-pick="' + (page * per + j) + '"' : 'data-rig="' + r.e.id + '"'}>${esc(reverse ? api.name(r.p) : r.e.name)}</button>
+      <span>${reverse ? fmt(r.m.available, 1) + " h" : r.occupancy > 1 ? t("画角不足", "Crop") : fmt(100 * r.occupancy) + "%"}</span><strong>${dim(r.p)[0] ? fmt(r.score, 0) : "—"}</strong></div>`;
+      })
+      .join("");
+    const pager = last
+      ? `<div class="bar"><button data-page="-1" ${page ? "" : "disabled"}>←</button>${page + 1} / ${last + 1}<button data-page="1" ${page < last ? "" : "disabled"}>→</button></div>`
+      : "";
     out.innerHTML =
       intro +
-      `<div class="bar"><strong>${items.length} / ${tab === 3 ? objects.length : tab === 1 ? api.gear().length : items.length}</strong>
-  <button data-page="-1" ${page ? "" : "disabled"}>←</button> ${page + 1} / ${last + 1} <button data-page="1" ${page < last ? "" : "disabled"}>→</button>
-  ${tab === 3 ? t("天体名から設計へ", "Select a PN for its design") : t("機材名から逆検索へ", "Select a rig to rank targets")}</div>
+      `<div class="bar"><span>${tab === 3 ? t("撮影可能時間・適合度", "Hours · Fit") : t("占有率・適合度", "Fill · Fit")}　${items.length}${t("件", " results")}</span><button data-full>${full ? t("簡易表示", "Compact") : t("詳細比較", "Compare details")}</button></div>`;
+    if (!items.length) {
+      out.innerHTML +=
+        "<p>" +
+        t(
+          "該当なし．条件を変更してください．",
+          "No results. Adjust settings.",
+        ) +
+        "</p>";
+      return;
+    }
+    if (!full) {
+      out.innerHTML += list + pager;
+      return;
+    }
+    out.innerHTML +=
+      context +
+      `
   <p>${t("露光は出力画素あたりの例．— は推定不可．相対時間は目標画素スケールでの微弱信号について，口径200 mm・縮小なしを1倍とした値です．粗い行は対象外です．", "Exposure per output pixel. — unavailable. Relative time for faint emission vs a 200 mm aperture at target sampling without resizing. Excludes coarse rows.")}</p>
-  <div class="scroll"><table><thead><tr><th>${tab === 3 ? "PN" : t("機材", "Setup")}</th><th>${t("適合度", "Fit")}</th>${tab === 3 ? "<th>" + t("時間 / 高度", "Time / peak") + "</th>" : ""}<th>${t("占有率 / 画角", "Fill / FoV")}</th><th>″/px · ${t("出力倍率", "Resize")}</th><th>FWHM</th><th>${t("総露光", "Time")}</th><th>${t("相対時間", "Relative time")}</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  <div class="scroll"><table><thead><tr><th>${tab === 3 ? "PN" : t("機材", "Setup")}</th><th>${t("適合度", "Fit")}</th>${tab === 3 ? "<th>" + t("時間 / 高度", "Time / peak") + "</th>" : ""}<th>${t("占有率 / 画角", "Fill / FoV")}</th><th>″/px · ${t("出力倍率", "Resize")}</th><th>FWHM</th><th>${t("総露光", "Time")}</th><th>${t("相対時間", "Relative time")}</th></tr></thead><tbody>${rows}</tbody></table></div>${pager}`;
   }
-  launch.onclick = open;
+  launch.onclick = () => open(!api.current());
+  root.addEventListener("keydown", (e) => {
+    if (exploring && e.key === "Escape") leave();
+  });
+  new MutationObserver(() => {
+    if (exploring && root.open && api.current() !== target && api.current()) {
+      target = api.current();
+      page = 0;
+      render();
+    }
+  }).observe(document.getElementById("photoTitle"), { childList: true });
 }
