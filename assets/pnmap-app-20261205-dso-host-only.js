@@ -794,6 +794,8 @@ const astrobinReviewedTerms=new Map([
   ["139.3+04.8",["PN G139.3+04.8","PN G 139.3+04.8","PNG 139.3+04.8","PN G139.3+4.8","PN G 139.3+4.8","PNG 139.3+4.8","KK 26","KK26","KK-26"]], // KK 26: native ANY checked 2026-12-25; pnmap-astrobin-audit/dot-adoption-decisions-20261225-b06.jsonl
   ["059.1-00.7",["PN G059.1-00.7","PN G 059.1-00.7","PNG 059.1-00.7","PN G059.1-0.7","PN G 059.1-0.7","PNG 059.1-0.7","PN G59.1-00.7","PN G 59.1-00.7","PNG 59.1-00.7","PN G59.1-0.7","PN G 59.1-0.7","PNG 59.1-0.7","Kn 9","Kn9","Kn-9","Kronberger 9","Kronberger9"]], // Kn 9: native ANY checked 2026-12-25; pnmap-astrobin-audit/dot-adoption-decisions-20261225-b06.jsonl
   ["356.8-11.7",["PN G356.8-11.7","PN G 356.8-11.7","PNG 356.8-11.7","PK 356 - 11.1","Longmore 17","Longmore17"]], // Lo 17: native ANY checked 2026-12-25; pnmap-astrobin-audit/lo17-wide-field-followup-20261225-b06.json
+  ["248.4+02.1",["PN G248.4+02.1","PN G 248.4+02.1","PNG 248.4+02.1","PN G248.4+2.1","PN G 248.4+2.1","PNG 248.4+2.1","planetary nebula Dr 3","Drechsler Dr 3"]], // Dr 3: native ANY checked 2026-12-25; pnmap-astrobin-audit/dot-adoption-decisions-20261225-b07.jsonl
+  ["100.3+02.8",["PN G100.3+02.8","PN G 100.3+02.8","PNG 100.3+02.8","PN G100.3+2.8","PN G 100.3+2.8","PNG 100.3+2.8","IRAS 21475+5713","IRAS21475+5713","planetary nebula Cr1"]], // Cr 1: native ANY checked 2026-12-25; pnmap-astrobin-audit/dot-adoption-decisions-20261225-b07.jsonl
 ]);
 function astrobinPNQuery(p){
  const id=p.hashMatchedAs||p.id,canonical=hashById.get(id)||p;
