@@ -1,0 +1,1257 @@
+{
+  "date": "2026-12-24T12:42:52.149Z",
+  "baseCommit": "466cf256ad3738170c54f6f17a0a52fc65044541",
+  "prior": 2621,
+  "after": 2628,
+  "method": "13 previously clipped VPHAS color candidates, 52 actual 320×320 calibrated survey FITS cutouts (i/r/g/Halpha); all FITS headers checked for identical TAN celestial WCS (CTYPE, CRVAL, CRPIX, CDELT/CD/PC) and complete finite coverage, FITS SHA256 recorded. No invented pixels or spatial smoothing. Background median removed and 0.8 robust MAD sigma display threshold per band; per-band flux scale from median of ≥3 local star aperture flux ratios relative to r (aperture radius5 px, background annulus6–8 px, center exclusion40 px; fallback 99.6th percentile or 8 MAD sigma). R=0.35 i+0.65 Halpha, G=r, B=g; shared intensity factor asinh(5*I)/I, then per-pixel hue-preserving bounded tone compression 250/(peak+k) with k=45% of 99.6th percentile peak. 8-bit output max below 250, symmetric crop. Approximate survey-filter colors, not photometrically calibrated natural color. Target H-alpha half-maximum equivalent diameter compared to local stellar peaks; not physical diameter estimate. Color render and existing H-alpha/DSS2 visually inspected, only clear extended targets adopted. CC BY 4.0, source and ODbL HiPS credits retained.",
+  "adopted": [
+    {
+      "target": {
+        "id": 2496,
+        "png": "034.0-02.2",
+        "name": "MPA J1901+0000",
+        "status": "T",
+        "ra": 285.40012,
+        "dec": 0.00302,
+        "major": 7,
+        "minor": 7,
+        "priorityGap": false,
+        "baseline": null,
+        "prior": {
+          "ps1": {
+            "state": "previous_review_record",
+            "ledger": "multi-survey-expansion-review-20261218-wave2.json"
+          }
+        }
+      },
+      "source": "vphas",
+      "fov": 0.0125,
+      "options": [
+        "vphas",
+        "vphasha"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=512&height=512&projection=TAN&ra=285.4001200&dec=0.0030200&fov=0.0125000&coordsys=icrs&format=png",
+      "metadata": {
+        "hips": "CDS/P/VPHAS/DR4/color",
+        "ext": "png",
+        "credit": "VPHAS+ collaboration / ESO Science Archive Facility (DOI 10.18727/archive/65) · CC BY 4.0 · CDS/CNRS/Université de Strasbourg HiPS, ODbL 1.0",
+        "source": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&fmt=html&get=record"
+      },
+      "state": "review_pending",
+      "image": "2496-vphas.png",
+      "sha256": "309efec77a0d484f0621f90a7168870d76e1c98cf77961d3afc599d063f7c72b",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.00002288818359375,
+        "nearWhite": 0.000453948974609375,
+        "centerChannelClip": [
+          0.007831469511986594,
+          0,
+          0
+        ]
+      },
+      "artifactId": 17523393142,
+      "dssURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=512&height=512&projection=TAN&ra=285.40012&dec=0.00302&fov=0.0125&coordsys=icrs&format=jpg",
+      "dssSHA": "d0ef2754613cc988efbbe7dcb8c835a290a616e51096813663f77de51c64af75",
+      "displayMax": 214,
+      "imageSHA": "8dbc446b205c583a4251e42afda68b1893afa0f20158a8b6751c8453ebcdba29",
+      "displayToneK": 1.8044276178422132,
+      "id": 2496,
+      "name": "MPA J1901+0000",
+      "fieldFinal": 36,
+      "reason": "Resolved round nebular disk at catalog center; FITS render avoids clipped red channel in survey display.",
+      "crop": [
+        32,
+        32,
+        256,
+        256
+      ],
+      "uncroppedImageSHA": "817a9d8d17733d0a43e60d4d9ace8aadd2d1fb3bdc3de44f97d4c52804f55d89",
+      "assetName": "HASH-2496.png",
+      "sourceType": "VPHAS+ DR4 Hα-enhanced FITS color",
+      "HalphaPeakDiameterPx": 12.6,
+      "referenceStarMedianDiameterPx": 4.4,
+      "referenceStarCount": 6,
+      "bands": {
+        "i": {
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fi&width=320&height=320&projection=TAN&ra=285.40012&dec=0.00302&fov=0.0125&coordsys=icrs&format=fits",
+          "sha256": "c40912b179b34aa9333ec2c0f2f48001b58487d2f4ddf3004d5e1c565d433f80",
+          "backgroundMedian": 67.43838882446289,
+          "normalization": 1845.4637161459782,
+          "starRatio": 1.3784046199178799,
+          "starReferenceCount": 54,
+          "displayNoiseFloor": 4.801014700012207
+        },
+        "r": {
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fr&width=320&height=320&projection=TAN&ra=285.40012&dec=0.00302&fov=0.0125&coordsys=icrs&format=fits",
+          "sha256": "d343398b1b1dd20c09dc1ff3db53cba88a96c87626085210131813da9d1711d1",
+          "backgroundMedian": 53.369882583618164,
+          "normalization": 1338.8403444671594,
+          "starRatio": 1,
+          "starReferenceCount": 54,
+          "displayNoiseFloor": 3.584538866271973
+        },
+        "g": {
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fg&width=320&height=320&projection=TAN&ra=285.40012&dec=0.00302&fov=0.0125&coordsys=icrs&format=fits",
+          "sha256": "461eedf7cfbcf4e50b006f88272b1667ffc7c2fcc8a18d0903d28e932444771c",
+          "backgroundMedian": 29.525665283203125,
+          "normalization": 355.99843354636533,
+          "starRatio": 0.26590058703978475,
+          "starReferenceCount": 46,
+          "displayNoiseFloor": 2.306666208343506
+        },
+        "Halpha": {
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&width=320&height=320&projection=TAN&ra=285.40012&dec=0.00302&fov=0.0125&coordsys=icrs&format=fits",
+          "sha256": "3cc042cc9934ce83cc11b638e2da0e9313a8f59f06e662b52cc760d1fbf55841",
+          "backgroundMedian": 27.465039253234863,
+          "normalization": 558.6504103699806,
+          "starRatio": 0.41726439801327914,
+          "starReferenceCount": 53,
+          "displayNoiseFloor": 2.492699298248291
+        }
+      }
+    },
+    {
+      "target": {
+        "id": 4248,
+        "png": "354.3-06.8",
+        "name": "K 5-38",
+        "status": "L",
+        "ra": 270.01801,
+        "dec": -37.2837,
+        "major": null,
+        "minor": null,
+        "priorityGap": false,
+        "baseline": null,
+        "prior": {}
+      },
+      "source": "vphas",
+      "fov": 0.019444444444444445,
+      "options": [
+        "vphas",
+        "vphasha"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=512&height=512&projection=TAN&ra=270.0180100&dec=-37.2837000&fov=0.0194444&coordsys=icrs&format=png",
+      "metadata": {
+        "hips": "CDS/P/VPHAS/DR4/color",
+        "ext": "png",
+        "credit": "VPHAS+ collaboration / ESO Science Archive Facility (DOI 10.18727/archive/65) · CC BY 4.0 · CDS/CNRS/Université de Strasbourg HiPS, ODbL 1.0",
+        "source": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&fmt=html&get=record"
+      },
+      "state": "review_pending",
+      "image": "4248-vphas.png",
+      "sha256": "12dcfa264ac046eca25a1e42b334d6c2c87af0106e9e2247c17024046bf5fe16",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0,
+        "nearWhite": 0.000087738037109375,
+        "centerChannelClip": [
+          0.00222290619335864,
+          0,
+          0
+        ]
+      },
+      "artifactId": 17521218645,
+      "dssURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=512&height=512&projection=TAN&ra=270.01801&dec=-37.2837&fov=0.019444444444444445&coordsys=icrs&format=jpg",
+      "dssSHA": "7c92db429f31c6367969e498c50d5b37b7c6a4fb77f481798695c014435ef9cb",
+      "displayMax": 219,
+      "imageSHA": "d0be367b65ef16c90aa93732505fe2640181ecb39d24128b7b3115a67709132d",
+      "displayToneK": 1.2306910310186838,
+      "id": 4248,
+      "name": "K 5-38",
+      "fieldFinal": 42,
+      "reason": "Resolved broad circular nebular disk, much wider than nearby stars; source display had red clipping.",
+      "crop": [
+        64,
+        64,
+        192,
+        192
+      ],
+      "uncroppedImageSHA": "d849ef307bd46ed955ff18f3cd502f93ee1d05f47aa06b97fdecf189cb489474",
+      "assetName": "HASH-4248.png",
+      "sourceType": "VPHAS+ DR4 Hα-enhanced FITS color",
+      "HalphaPeakDiameterPx": 17.7,
+      "referenceStarMedianDiameterPx": 3.4,
+      "referenceStarCount": 64,
+      "bands": {
+        "i": {
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fi&width=320&height=320&projection=TAN&ra=270.01801&dec=-37.2837&fov=0.019444444444444445&coordsys=icrs&format=fits",
+          "sha256": "4886ada5f55e0bee53eb83c2bc9c78e0d73e18ee26b1662131e7ccc2424778c6",
+          "backgroundMedian": 76.72968292236328,
+          "normalization": 966.7420093025667,
+          "starRatio": 0.9363024180875946,
+          "starReferenceCount": 155,
+          "displayNoiseFloor": 6.689010875244141
+        },
+        "r": {
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fr&width=320&height=320&projection=TAN&ra=270.01801&dec=-37.2837&fov=0.019444444444444445&coordsys=icrs&format=fits",
+          "sha256": "af7423e032731f6dba27d8a6ea5929a331101af5a4a20a326d4febfafdabb1fb",
+          "backgroundMedian": 66.09702682495117,
+          "normalization": 1032.510426788329,
+          "starRatio": 1,
+          "starReferenceCount": 155,
+          "displayNoiseFloor": 7.132236697082519
+        },
+        "g": {
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fg&width=320&height=320&projection=TAN&ra=270.01801&dec=-37.2837&fov=0.019444444444444445&coordsys=icrs&format=fits",
+          "sha256": "91616e4cbbbb483a4b15cd89d3ded5ff1c8abe25a21669c81adaa41ea3102527",
+          "backgroundMedian": 49.183359146118164,
+          "normalization": 799.264972991044,
+          "starRatio": 0.7740986940705232,
+          "starReferenceCount": 155,
+          "displayNoiseFloor": 6.509289513244629
+        },
+        "Halpha": {
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&width=320&height=320&projection=TAN&ra=270.01801&dec=-37.2837&fov=0.019444444444444445&coordsys=icrs&format=fits",
+          "sha256": "78a660d86f0a94f495b94a2ec32880e2439440dc99effda01464c4d7b1279ac5",
+          "backgroundMedian": 22.4309139251709,
+          "normalization": 414.6111460014987,
+          "starRatio": 0.4015563768117729,
+          "starReferenceCount": 154,
+          "displayNoiseFloor": 3.8836717858886716
+        }
+      }
+    },
+    {
+      "target": {
+        "id": 31182,
+        "png": "BOJnvss10",
+        "name": "",
+        "status": "L",
+        "ra": 119.73215,
+        "dec": -35.2478,
+        "major": null,
+        "minor": null,
+        "priorityGap": false,
+        "baseline": null,
+        "prior": {}
+      },
+      "source": "vphas",
+      "fov": 0.019444444444444445,
+      "options": [
+        "vphas",
+        "vphasha"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=512&height=512&projection=TAN&ra=119.7321500&dec=-35.2478000&fov=0.0194444&coordsys=icrs&format=png",
+      "metadata": {
+        "hips": "CDS/P/VPHAS/DR4/color",
+        "ext": "png",
+        "credit": "VPHAS+ collaboration / ESO Science Archive Facility (DOI 10.18727/archive/65) · CC BY 4.0 · CDS/CNRS/Université de Strasbourg HiPS, ODbL 1.0",
+        "source": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&fmt=html&get=record"
+      },
+      "state": "review_pending",
+      "image": "31182-vphas.png",
+      "sha256": "a21f859db316402f807e6b43d5a972372d0e2e1931bd2e8e0e50aa43ca0d5856",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.000049591064453125,
+        "nearWhite": 0,
+        "centerChannelClip": [
+          0.010191169932628844,
+          0,
+          0
+        ]
+      },
+      "artifactId": 17523393142,
+      "dssURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=512&height=512&projection=TAN&ra=119.73215&dec=-35.2478&fov=0.019444444444444445&coordsys=icrs&format=jpg",
+      "dssSHA": "73685d437f7d25108c46b6b6f1906c6736eb50ce57f79cc559c8435395fd32ca",
+      "displayMax": 201,
+      "imageSHA": "d74b56d1ae43cbb92115b9c630196af9030e740fbcfef3bfb1d1d30cdb225b94",
+      "displayToneK": 2.3475346431650856,
+      "id": 31182,
+      "name": "PN GBOJnvss10",
+      "fieldFinal": 42,
+      "reason": "Resolved circular disk in H-alpha, clearly broader than nearby point source; original red channel clipped; size remains unknown in catalog.",
+      "crop": [
+        64,
+        64,
+        192,
+        192
+      ],
+      "uncroppedImageSHA": "0fb58d0d1610d3803cb71c863a90c4a9ec2c1d41090b43285cd89a9e5bce00ba",
+      "assetName": "HASH-31182.png",
+      "sourceType": "VPHAS+ DR4 Hα-enhanced FITS color",
+      "HalphaPeakDiameterPx": 14.8,
+      "referenceStarMedianDiameterPx": 4.7,
+      "referenceStarCount": 1,
+      "bands": {
+        "i": {
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fi&width=320&height=320&projection=TAN&ra=119.73215&dec=-35.2478&fov=0.019444444444444445&coordsys=icrs&format=fits",
+          "sha256": "ba6c846701327ef39d2a85c700e545eb7d2b4281bf367aafec57bd74798337b1",
+          "backgroundMedian": 62.1622257232666,
+          "normalization": 106.04625887252571,
+          "starRatio": 1.7130552335819738,
+          "starReferenceCount": 11,
+          "displayNoiseFloor": 2.8850749896240235
+        },
+        "r": {
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fr&width=320&height=320&projection=TAN&ra=119.73215&dec=-35.2478&fov=0.019444444444444445&coordsys=icrs&format=fits",
+          "sha256": "4a88fe271f854b74997a890ea69168b95310226cc4b4c3640c9b483756fa4729",
+          "backgroundMedian": 44.39720344543457,
+          "normalization": 61.90475169372357,
+          "starRatio": 1,
+          "starReferenceCount": 12,
+          "displayNoiseFloor": 1.7339968011474607
+        },
+        "g": {
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fg&width=320&height=320&projection=TAN&ra=119.73215&dec=-35.2478&fov=0.019444444444444445&coordsys=icrs&format=fits",
+          "sha256": "953a50967101f56c38758fafe8424670c70096e447efa52f501af92b3f9a9ba5",
+          "backgroundMedian": 26.437743186950684,
+          "normalization": 21.394307329193516,
+          "starRatio": 0.3456004061698329,
+          "starReferenceCount": 10,
+          "displayNoiseFloor": 1.1650725787353515
+        },
+        "Halpha": {
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&width=320&height=320&projection=TAN&ra=119.73215&dec=-35.2478&fov=0.019444444444444445&coordsys=icrs&format=fits",
+          "sha256": "818eab3170dfbfa93919063863e602dc9dceab985e053ecd95c516285b79d417",
+          "backgroundMedian": 20.823725700378418,
+          "normalization": 27.731965591474257,
+          "starRatio": 0.4479779796012971,
+          "starReferenceCount": 11,
+          "displayNoiseFloor": 1.713888631439209
+        }
+      }
+    },
+    {
+      "target": {
+        "id": 4193,
+        "png": "353.4-03.3",
+        "name": "IRAS 17393-3612",
+        "status": "T",
+        "ra": 265.71072,
+        "dec": -36.22643,
+        "major": null,
+        "minor": null,
+        "priorityGap": false,
+        "baseline": null,
+        "prior": {}
+      },
+      "source": "vphas",
+      "fov": 0.019444444444444445,
+      "options": [
+        "vphas",
+        "vphasha"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=512&height=512&projection=TAN&ra=265.7107200&dec=-36.2264300&fov=0.0194444&coordsys=icrs&format=png",
+      "metadata": {
+        "hips": "CDS/P/VPHAS/DR4/color",
+        "ext": "png",
+        "credit": "VPHAS+ collaboration / ESO Science Archive Facility (DOI 10.18727/archive/65) · CC BY 4.0 · CDS/CNRS/Université de Strasbourg HiPS, ODbL 1.0",
+        "source": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&fmt=html&get=record"
+      },
+      "state": "review_pending",
+      "image": "4193-vphas.png",
+      "sha256": "8cbcbe01104bcb3652f85769bffe604efaeaabf11bf5e1ac84c99321fcb76acc",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.000019073486328125,
+        "nearWhite": 0,
+        "centerChannelClip": [
+          0.006908108477822236,
+          0,
+          0
+        ]
+      },
+      "artifactId": 17521218645,
+      "dssURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=512&height=512&projection=TAN&ra=265.71072&dec=-36.22643&fov=0.019444444444444445&coordsys=icrs&format=jpg",
+      "dssSHA": "efa6491193dea4ad6432f205718ca2ba3b556a7f5e496af0c56aee42f80a03a2",
+      "displayMax": 199,
+      "imageSHA": "c2f18eb1109a8931360ad908184e1ced782be26c072a4a34d2e7012f71024edd",
+      "displayToneK": 1.4098571916216158,
+      "id": 4193,
+      "name": "IRAS 17393-3612",
+      "fieldFinal": 42,
+      "reason": "Compact resolved nebular emission, broader than local stars and corroborated in H-alpha.",
+      "crop": [
+        64,
+        64,
+        192,
+        192
+      ],
+      "uncroppedImageSHA": "ab716d121134b4f487a19e1f55cf6219fbb26a8da0c895461345acbd343af299",
+      "assetName": "HASH-4193.png",
+      "sourceType": "VPHAS+ DR4 Hα-enhanced FITS color",
+      "HalphaPeakDiameterPx": 6.6,
+      "referenceStarMedianDiameterPx": 3.6,
+      "referenceStarCount": 11,
+      "bands": {
+        "i": {
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fi&width=320&height=320&projection=TAN&ra=265.71072&dec=-36.22643&fov=0.019444444444444445&coordsys=icrs&format=fits",
+          "sha256": "8a8080b472e6a756aa0b3ce23a8bf3b5973b2d4cee9bb590c2e7600b82ff2448",
+          "backgroundMedian": 80.4485092163086,
+          "normalization": 373.4704127237744,
+          "starRatio": 1.426073504148121,
+          "starReferenceCount": 119,
+          "displayNoiseFloor": 7.063886791992187
+        },
+        "r": {
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fr&width=320&height=320&projection=TAN&ra=265.71072&dec=-36.22643&fov=0.019444444444444445&coordsys=icrs&format=fits",
+          "sha256": "9c8da04b9589892fc1ddddfd6bf7094f6415eb3eb3cb0cddf63dd7fe825197a6",
+          "backgroundMedian": 61.37422561645508,
+          "normalization": 261.88721102904907,
+          "starRatio": 1,
+          "starReferenceCount": 119,
+          "displayNoiseFloor": 5.07920806640625
+        },
+        "g": {
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fg&width=320&height=320&projection=TAN&ra=265.71072&dec=-36.22643&fov=0.019444444444444445&coordsys=icrs&format=fits",
+          "sha256": "138e55bab578b2e99e40f24c44989f9b87dea7225a9c651ec881ec0e896c2094",
+          "backgroundMedian": 37.037139892578125,
+          "normalization": 93.21508213149968,
+          "starRatio": 0.3559359839116393,
+          "starReferenceCount": 118,
+          "displayNoiseFloor": 2.633096785583496
+        },
+        "Halpha": {
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&width=320&height=320&projection=TAN&ra=265.71072&dec=-36.22643&fov=0.019444444444444445&coordsys=icrs&format=fits",
+          "sha256": "835eb7def72be712469c8bd1510a818402a4e49c3b4f055efb43abe4fd84b171",
+          "backgroundMedian": 19.041217803955078,
+          "normalization": 115.1967997515799,
+          "starRatio": 0.4398718032046324,
+          "starReferenceCount": 119,
+          "displayNoiseFloor": 3.032353165283203
+        }
+      }
+    },
+    {
+      "target": {
+        "id": 4247,
+        "png": "358.4-04.5",
+        "name": "K 6-38",
+        "status": "T",
+        "ra": 269.996,
+        "dec": -32.5995,
+        "major": null,
+        "minor": null,
+        "priorityGap": false,
+        "baseline": null,
+        "prior": {}
+      },
+      "source": "vphas",
+      "fov": 0.019444444444444445,
+      "options": [
+        "vphas",
+        "vphasha"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=512&height=512&projection=TAN&ra=269.9960000&dec=-32.5995000&fov=0.0194444&coordsys=icrs&format=png",
+      "metadata": {
+        "hips": "CDS/P/VPHAS/DR4/color",
+        "ext": "png",
+        "credit": "VPHAS+ collaboration / ESO Science Archive Facility (DOI 10.18727/archive/65) · CC BY 4.0 · CDS/CNRS/Université de Strasbourg HiPS, ODbL 1.0",
+        "source": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&fmt=html&get=record"
+      },
+      "state": "review_pending",
+      "image": "4247-vphas.png",
+      "sha256": "de83b77f985ae337f3320ed421ba5467a34ab0a7e9ec68897098d0c4d1bf67a8",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0,
+        "nearWhite": 0,
+        "centerChannelClip": [
+          0.008789029102971855,
+          0,
+          0
+        ]
+      },
+      "artifactId": 17521218645,
+      "dssURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=512&height=512&projection=TAN&ra=269.996&dec=-32.5995&fov=0.019444444444444445&coordsys=icrs&format=jpg",
+      "dssSHA": "7232b911ec36758821594cb524877d9d72279df02bab9972c09cd0a968016a28",
+      "displayMax": 212,
+      "imageSHA": "c21aaf3b0821f0ccbc8db6e606fd5e0df87326f08fda1c448b48949139a8b29e",
+      "displayToneK": 1.386321836878779,
+      "id": 4247,
+      "name": "K 6-38",
+      "fieldFinal": 42,
+      "reason": "Elongated compact emission, clearly wider than stars; unclipped FITS composite.",
+      "crop": [
+        64,
+        64,
+        192,
+        192
+      ],
+      "uncroppedImageSHA": "aed7bf97f8a7737bb12a7097d3145f7131e578e772c13e68674d83327f9c3b4f",
+      "assetName": "HASH-4247.png",
+      "sourceType": "VPHAS+ DR4 Hα-enhanced FITS color",
+      "HalphaPeakDiameterPx": 6.1,
+      "referenceStarMedianDiameterPx": 3.7,
+      "referenceStarCount": 34,
+      "bands": {
+        "i": {
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fi&width=320&height=320&projection=TAN&ra=269.996&dec=-32.5995&fov=0.019444444444444445&coordsys=icrs&format=fits",
+          "sha256": "3a847ef593c72eef8111f39f0b474a36856e6545cf58ebb3dc912e1c379af91f",
+          "backgroundMedian": 95.67887496948242,
+          "normalization": 1613.6801212177959,
+          "starRatio": 1.4310691550691816,
+          "starReferenceCount": 98,
+          "displayNoiseFloor": 12.872133365478517
+        },
+        "r": {
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fr&width=320&height=320&projection=TAN&ra=269.996&dec=-32.5995&fov=0.019444444444444445&coordsys=icrs&format=fits",
+          "sha256": "14c2e9741d55789e3730756ad04846b28ed436792871a49f39b3fec152a34bf3",
+          "backgroundMedian": 76.95685195922852,
+          "normalization": 1127.6045713806097,
+          "starRatio": 1,
+          "starReferenceCount": 98,
+          "displayNoiseFloor": 10.357210676879882
+        },
+        "g": {
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fg&width=320&height=320&projection=TAN&ra=269.996&dec=-32.5995&fov=0.019444444444444445&coordsys=icrs&format=fits",
+          "sha256": "1b8dfdf2c22c72a0d57e50f13d12f74c91a293e09a58ae4bd4cc72ee24dc50c9",
+          "backgroundMedian": 42.26721000671387,
+          "normalization": 412.94165208541017,
+          "starRatio": 0.36621140297419613,
+          "starReferenceCount": 98,
+          "displayNoiseFloor": 5.169196565551758
+        },
+        "Halpha": {
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&width=320&height=320&projection=TAN&ra=269.996&dec=-32.5995&fov=0.019444444444444445&coordsys=icrs&format=fits",
+          "sha256": "4f8b215ea8d83190fb6b0b4f1055d6ec5be4d3003f35d76d527a718dbe42e561",
+          "backgroundMedian": 25.639507293701172,
+          "normalization": 509.5967296101001,
+          "starRatio": 0.4519285772193732,
+          "starReferenceCount": 98,
+          "displayNoiseFloor": 4.855753669281006
+        }
+      }
+    },
+    {
+      "target": {
+        "id": 4147,
+        "png": "349.3+02.4",
+        "name": "K 6-18",
+        "status": "T",
+        "ra": 256.86899,
+        "dec": -36.3955,
+        "major": null,
+        "minor": null,
+        "priorityGap": false,
+        "baseline": null,
+        "prior": {}
+      },
+      "source": "vphas",
+      "fov": 0.019444444444444445,
+      "options": [
+        "vphas",
+        "vphasha"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=512&height=512&projection=TAN&ra=256.8689900&dec=-36.3955000&fov=0.0194444&coordsys=icrs&format=png",
+      "metadata": {
+        "hips": "CDS/P/VPHAS/DR4/color",
+        "ext": "png",
+        "credit": "VPHAS+ collaboration / ESO Science Archive Facility (DOI 10.18727/archive/65) · CC BY 4.0 · CDS/CNRS/Université de Strasbourg HiPS, ODbL 1.0",
+        "source": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&fmt=html&get=record"
+      },
+      "state": "review_pending",
+      "image": "4147-vphas.png",
+      "sha256": "7a73de6c2bfc99e4cd6dcd6c4578b1b14d763e6e41d21235214638f203ccb23d",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.00006103515625,
+        "nearWhite": 0,
+        "centerChannelClip": [
+          0.0046168051708217915,
+          0,
+          0
+        ]
+      },
+      "artifactId": 17521218645,
+      "dssURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=512&height=512&projection=TAN&ra=256.86899&dec=-36.3955&fov=0.019444444444444445&coordsys=icrs&format=jpg",
+      "dssSHA": "f65502f1e555ff24cad3241962340510766c4274d1682a9772db5548b41a83fd",
+      "displayMax": 211,
+      "imageSHA": "1c15cd2df7daaaa66d0536539f6d1b89dcac6e98ac2f0e1b5e9a63550fb4eabc",
+      "displayToneK": 1.6097762036803394,
+      "id": 4147,
+      "name": "K 6-18",
+      "fieldFinal": 42,
+      "reason": "Resolved elongated emission, approximately twice local stellar width; unclipped FITS composite.",
+      "crop": [
+        64,
+        64,
+        192,
+        192
+      ],
+      "uncroppedImageSHA": "8b19ddcbd54c0b8c430f99feba76d588253ccdfef1cd077f351d31a5122c43a9",
+      "assetName": "HASH-4147.png",
+      "sourceType": "VPHAS+ DR4 Hα-enhanced FITS color",
+      "HalphaPeakDiameterPx": 8.4,
+      "referenceStarMedianDiameterPx": 4.4,
+      "referenceStarCount": 8,
+      "bands": {
+        "i": {
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fi&width=320&height=320&projection=TAN&ra=256.86899&dec=-36.3955&fov=0.019444444444444445&coordsys=icrs&format=fits",
+          "sha256": "ecf6cf9192f5ba573f4fe88dda7d7575c0d2153b1cc2b9e26f6c6c3f3a604c36",
+          "backgroundMedian": 71.84140396118164,
+          "normalization": 325.0302211093956,
+          "starRatio": 1.69950245148015,
+          "starReferenceCount": 66,
+          "displayNoiseFloor": 3.870763284301758
+        },
+        "r": {
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fr&width=320&height=320&projection=TAN&ra=256.86899&dec=-36.3955&fov=0.019444444444444445&coordsys=icrs&format=fits",
+          "sha256": "4e3d70c83d67fbe8796d3a5f24eac54d44244b309b37bff94f403be07b86857b",
+          "backgroundMedian": 51.401092529296875,
+          "normalization": 191.25022198486184,
+          "starRatio": 1,
+          "starReferenceCount": 66,
+          "displayNoiseFloor": 2.3295795904541015
+        },
+        "g": {
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fg&width=320&height=320&projection=TAN&ra=256.86899&dec=-36.3955&fov=0.019444444444444445&coordsys=icrs&format=fits",
+          "sha256": "447c416efbeb687343bb3c4819ac5526d10f293578f2eb02b23a03ad87117d80",
+          "backgroundMedian": 33.02434539794922,
+          "normalization": 48.33437145738499,
+          "starRatio": 0.25272844630324576,
+          "starReferenceCount": 60,
+          "displayNoiseFloor": 1.5838183978271485
+        },
+        "Halpha": {
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&width=320&height=320&projection=TAN&ra=256.86899&dec=-36.3955&fov=0.019444444444444445&coordsys=icrs&format=fits",
+          "sha256": "e1f0f11807c2f72771e7e0041a3877b9feff4358fa6198386c1c4cc116279ab7",
+          "backgroundMedian": 28.008426666259766,
+          "normalization": 87.23432100638716,
+          "starRatio": 0.4561266392323042,
+          "starReferenceCount": 65,
+          "displayNoiseFloor": 2.0763413031005857
+        }
+      }
+    },
+    {
+      "target": {
+        "id": 4993,
+        "png": "336.0-02.3",
+        "name": "VRMF 104",
+        "status": "T",
+        "ra": 250.526,
+        "dec": -49.75156,
+        "major": null,
+        "minor": null,
+        "priorityGap": false,
+        "baseline": null,
+        "prior": {}
+      },
+      "source": "vphas",
+      "fov": 0.019444444444444445,
+      "options": [
+        "vphas",
+        "vphasha"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=512&height=512&projection=TAN&ra=250.5260000&dec=-49.7515600&fov=0.0194444&coordsys=icrs&format=png",
+      "metadata": {
+        "hips": "CDS/P/VPHAS/DR4/color",
+        "ext": "png",
+        "credit": "VPHAS+ collaboration / ESO Science Archive Facility (DOI 10.18727/archive/65) · CC BY 4.0 · CDS/CNRS/Université de Strasbourg HiPS, ODbL 1.0",
+        "source": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&fmt=html&get=record"
+      },
+      "state": "review_pending",
+      "image": "4993-vphas.png",
+      "sha256": "f117edc86e30c7b5865fdabd69efffe3d41fccbfc14f9e8327279c9e45a58c1b",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.000026702880859375,
+        "nearWhite": 0.000331878662109375,
+        "centerChannelClip": [
+          0.007831469511986594,
+          0,
+          0
+        ]
+      },
+      "artifactId": 17521218645,
+      "dssURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=512&height=512&projection=TAN&ra=250.526&dec=-49.75156&fov=0.019444444444444445&coordsys=icrs&format=jpg",
+      "dssSHA": "ac8d018b1f0a4164c813f5b3808633f0669ea79e07bdc075553834c866e327ae",
+      "displayMax": 215,
+      "imageSHA": "818ec34bc4410220a9c76cf9df7e7c778854c35182b08840b4136697fe8bcdd4",
+      "displayToneK": 1.9094051000690704,
+      "id": 4993,
+      "name": "VRMF 104",
+      "fieldFinal": 26.25,
+      "reason": "Compact resolved red disk wider than local point sources, with the original clipped red channel replaced by a bounded FITS display.",
+      "crop": [
+        100,
+        100,
+        120,
+        120
+      ],
+      "uncroppedImageSHA": "4af6c9646a4a4c2cebe05ecc8d3316ef2ed3a88031f2358ffc4b8cc5c4b75d40",
+      "assetName": "HASH-4993.png",
+      "sourceType": "VPHAS+ DR4 Hα-enhanced FITS color",
+      "HalphaPeakDiameterPx": 8.1,
+      "referenceStarMedianDiameterPx": 4.5,
+      "referenceStarCount": 4,
+      "bands": {
+        "i": {
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fi&width=320&height=320&projection=TAN&ra=250.526&dec=-49.75156&fov=0.019444444444444445&coordsys=icrs&format=fits",
+          "sha256": "565c8bb1b407d7a1323a331f7a390fc2daffc4c5f55c9b7e5c351c1a2f8f9749",
+          "backgroundMedian": 71.09177780151367,
+          "normalization": 706.5338061158991,
+          "starRatio": 1.5526415665982034,
+          "starReferenceCount": 57,
+          "displayNoiseFloor": 5.157220118408203
+        },
+        "r": {
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fr&width=320&height=320&projection=TAN&ra=250.526&dec=-49.75156&fov=0.019444444444444445&coordsys=icrs&format=fits",
+          "sha256": "e4fa3a548d8bd02792103218dbab87c1c08b840d561958f67e90bb5b8e1319b6",
+          "backgroundMedian": 53.06724548339844,
+          "normalization": 455.05274450683163,
+          "starRatio": 1,
+          "starReferenceCount": 57,
+          "displayNoiseFloor": 3.457218419494629
+        },
+        "g": {
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fg&width=320&height=320&projection=TAN&ra=250.526&dec=-49.75156&fov=0.019444444444444445&coordsys=icrs&format=fits",
+          "sha256": "fd3850f943e25241c081a8ebe3bfb14a0215eade50e9d9a2069e7dc0dab16ee3",
+          "backgroundMedian": 42.585453033447266,
+          "normalization": 168.88060364178514,
+          "starRatio": 0.3711231405159666,
+          "starReferenceCount": 56,
+          "displayNoiseFloor": 2.441380878295899
+        },
+        "Halpha": {
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&width=320&height=320&projection=TAN&ra=250.526&dec=-49.75156&fov=0.019444444444444445&coordsys=icrs&format=fits",
+          "sha256": "0e187935f152e7e7ff792d55e8ff404d7b607b8a9d28d01969836c538b191b15",
+          "backgroundMedian": 26.66603946685791,
+          "normalization": 204.8467303277091,
+          "starRatio": 0.4501604106348463,
+          "starReferenceCount": 57,
+          "displayNoiseFloor": 2.4667420344543456
+        }
+      }
+    }
+  ],
+  "held": [
+    {
+      "target": {
+        "id": 23399,
+        "png": "037.1-02.6",
+        "name": "Pa 124",
+        "status": "T",
+        "ra": 287.09871,
+        "dec": 2.55067,
+        "major": 18,
+        "minor": 18,
+        "priorityGap": false,
+        "baseline": null,
+        "prior": {
+          "ps1": {
+            "state": "previous_review_record",
+            "ledger": "ps1-batch5-review-20261213.json"
+          }
+        }
+      },
+      "source": "vphas",
+      "fov": 0.014,
+      "options": [
+        "vphas",
+        "vphasha"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=512&height=512&projection=TAN&ra=287.0987100&dec=2.5506700&fov=0.0140000&coordsys=icrs&format=png",
+      "metadata": {
+        "hips": "CDS/P/VPHAS/DR4/color",
+        "ext": "png",
+        "credit": "VPHAS+ collaboration / ESO Science Archive Facility (DOI 10.18727/archive/65) · CC BY 4.0 · CDS/CNRS/Université de Strasbourg HiPS, ODbL 1.0",
+        "source": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&fmt=html&get=record"
+      },
+      "state": "review_pending",
+      "image": "23399-vphas.png",
+      "sha256": "08615035f5eb3d127df602bb1bc49df501d4d383cfaa89bc1bfac895c8ae9d3e",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.000091552734375,
+        "nearWhite": 0,
+        "centerChannelClip": [
+          0.004548408057179987,
+          0,
+          0
+        ]
+      },
+      "artifactId": 17523393142,
+      "dssURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=512&height=512&projection=TAN&ra=287.09871&dec=2.55067&fov=0.014&coordsys=icrs&format=jpg",
+      "dssSHA": "c976a568d83d7be1bdc998fb17f6ea3e3b2a6cf9fe2ef2440e6bb8dadf7421e8",
+      "displayMax": 212,
+      "imageSHA": "90d4d61f171e8594f15462ff8b1476367ea8bdd72e97bcb58a73fff275e29df7",
+      "displayToneK": 1.3110343726416092,
+      "bands": {
+        "i": {
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fi&width=320&height=320&projection=TAN&ra=287.09871&dec=2.55067&fov=0.014&coordsys=icrs&format=fits",
+          "sha256": "48d5e45d746e0a1a0a3c3a45515e5419f9eeb99f1fc93ebf7c82c1f93936338a",
+          "backgroundMedian": 63.98675537109375,
+          "normalization": 823.924533271272,
+          "starRatio": 1.5980243283346873,
+          "starReferenceCount": 63,
+          "displayNoiseFloor": 5.1662239453125
+        },
+        "r": {
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fr&width=320&height=320&projection=TAN&ra=287.09871&dec=2.55067&fov=0.014&coordsys=icrs&format=fits",
+          "sha256": "1474c90e24e01786201fa369502129cb4ecc77fae76fa6c20365beab614368cb",
+          "backgroundMedian": 52.26557540893555,
+          "normalization": 515.5894804992673,
+          "starRatio": 1,
+          "starReferenceCount": 63,
+          "displayNoiseFloor": 3.5371511370849613
+        },
+        "g": {
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fg&width=320&height=320&projection=TAN&ra=287.09871&dec=2.55067&fov=0.014&coordsys=icrs&format=fits",
+          "sha256": "9f47b1ad20047044d7fe6b0ab227cec8127a2d082073b0b283ee9934dcce13ae",
+          "backgroundMedian": 23.8694486618042,
+          "normalization": 231.45619588070005,
+          "starRatio": 0.448915667667562,
+          "starReferenceCount": 62,
+          "displayNoiseFloor": 3.078412943115234
+        },
+        "Halpha": {
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&width=320&height=320&projection=TAN&ra=287.09871&dec=2.55067&fov=0.014&coordsys=icrs&format=fits",
+          "sha256": "b10687440c710f7ce7885a10f46be738305f47be73a0bf49790d334d7f390781",
+          "backgroundMedian": 27.10945415496826,
+          "normalization": 239.4022947684756,
+          "starRatio": 0.4643273453458595,
+          "starReferenceCount": 63,
+          "displayNoiseFloor": 3.0024290144348145
+        }
+      },
+      "reason": "Unresolved or ambiguous point source/offset nebula, very low contrast or possible source-color artifact; not adopted."
+    },
+    {
+      "target": {
+        "id": 4989,
+        "png": "331.0+03.9",
+        "name": "Sa 2-128",
+        "status": "T",
+        "ra": 238.36898,
+        "dec": -48.72298,
+        "major": null,
+        "minor": null,
+        "priorityGap": false,
+        "baseline": null,
+        "prior": {}
+      },
+      "source": "vphas",
+      "fov": 0.019444444444444445,
+      "options": [
+        "vphas",
+        "vphasha"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=512&height=512&projection=TAN&ra=238.3689800&dec=-48.7229800&fov=0.0194444&coordsys=icrs&format=png",
+      "metadata": {
+        "hips": "CDS/P/VPHAS/DR4/color",
+        "ext": "png",
+        "credit": "VPHAS+ collaboration / ESO Science Archive Facility (DOI 10.18727/archive/65) · CC BY 4.0 · CDS/CNRS/Université de Strasbourg HiPS, ODbL 1.0",
+        "source": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&fmt=html&get=record"
+      },
+      "state": "review_pending",
+      "image": "4989-vphas.png",
+      "sha256": "f7d49dd4045d42c0292c29aab1ac3d0d2e69f8f326fffacad2c5eea57a4b799b",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.000064849853515625,
+        "nearWhite": 0,
+        "centerChannelClip": [
+          0.00902841900071817,
+          0,
+          0
+        ]
+      },
+      "artifactId": 17521218645,
+      "dssURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=512&height=512&projection=TAN&ra=238.36898&dec=-48.72298&fov=0.019444444444444445&coordsys=icrs&format=jpg",
+      "dssSHA": "77310c2eb4988562f4a0ba5b4066ce2df49e863dd1924058c6f33d1b138be95f",
+      "displayMax": 216,
+      "imageSHA": "b8015f0102c5444b72050fa472acb6f51cf9a6241676648693dfa3f08d568663",
+      "displayToneK": 1.866488860399707,
+      "bands": {
+        "i": {
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fi&width=320&height=320&projection=TAN&ra=238.36898&dec=-48.72298&fov=0.019444444444444445&coordsys=icrs&format=fits",
+          "sha256": "604c18bb3a1764fd109bf30202a9fdcf0a087bf5c129a7317f3106727a4482d3",
+          "backgroundMedian": 69.2464370727539,
+          "normalization": 392.15972182878414,
+          "starRatio": 1.6746619119351824,
+          "starReferenceCount": 59,
+          "displayNoiseFloor": 3.8214051196289063
+        },
+        "r": {
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fr&width=320&height=320&projection=TAN&ra=238.36898&dec=-48.72298&fov=0.019444444444444445&coordsys=icrs&format=fits",
+          "sha256": "1f33dd7fc96ce2b79c473092e1e523de252d47ba12c29e3acf1c6b5e02f02118",
+          "backgroundMedian": 56.6377010345459,
+          "normalization": 234.17247328185644,
+          "starRatio": 1,
+          "starReferenceCount": 59,
+          "displayNoiseFloor": 2.6123630987548827
+        },
+        "g": {
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fg&width=320&height=320&projection=TAN&ra=238.36898&dec=-48.72298&fov=0.019444444444444445&coordsys=icrs&format=fits",
+          "sha256": "eb48dc137ec5d27b6f8654219d9ac68923e1d73d707e2d96af5768a42f028b5c",
+          "backgroundMedian": 39.870290756225586,
+          "normalization": 73.24339616447752,
+          "starRatio": 0.31277543059606217,
+          "starReferenceCount": 30,
+          "displayNoiseFloor": 2.288055660095215
+        },
+        "Halpha": {
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&width=320&height=320&projection=TAN&ra=238.36898&dec=-48.72298&fov=0.019444444444444445&coordsys=icrs&format=fits",
+          "sha256": "2f65a94cfb03647b9bcc226d5bec4108dcaa73802d869d25c79b05224b61b21b",
+          "backgroundMedian": 31.35843276977539,
+          "normalization": 114.581652095794,
+          "starRatio": 0.48930453050252565,
+          "starReferenceCount": 48,
+          "displayNoiseFloor": 2.5763319552612303
+        }
+      },
+      "reason": "Unresolved or ambiguous point source/offset nebula, very low contrast or possible source-color artifact; not adopted."
+    },
+    {
+      "target": {
+        "id": 5017,
+        "png": "355.5-02.8",
+        "name": "MPA J1746-3412",
+        "status": "T",
+        "ra": 266.577,
+        "dec": -34.2103,
+        "major": null,
+        "minor": null,
+        "priorityGap": false,
+        "baseline": null,
+        "prior": {}
+      },
+      "source": "vphas",
+      "fov": 0.019444444444444445,
+      "options": [
+        "vphas",
+        "vphasha"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=512&height=512&projection=TAN&ra=266.5770000&dec=-34.2103000&fov=0.0194444&coordsys=icrs&format=png",
+      "metadata": {
+        "hips": "CDS/P/VPHAS/DR4/color",
+        "ext": "png",
+        "credit": "VPHAS+ collaboration / ESO Science Archive Facility (DOI 10.18727/archive/65) · CC BY 4.0 · CDS/CNRS/Université de Strasbourg HiPS, ODbL 1.0",
+        "source": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&fmt=html&get=record"
+      },
+      "state": "review_pending",
+      "image": "5017-vphas.png",
+      "sha256": "ae19f21b516fe14a9085f7b64fc81dbffee094354c970e3c0bfae574287ec689",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0,
+        "nearWhite": 0,
+        "centerChannelClip": [
+          0.03074450258199104,
+          0,
+          0.0007865668068807497
+        ]
+      },
+      "artifactId": 17521218645,
+      "dssURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=512&height=512&projection=TAN&ra=266.577&dec=-34.2103&fov=0.019444444444444445&coordsys=icrs&format=jpg",
+      "dssSHA": "04b8e3d5d2d2d1e3105329296e10f6f1626b4cf67f1b5512a678862295b99f29",
+      "displayMax": 203,
+      "imageSHA": "5b2bf92e2e3f0353290a3084c4d87c17e467efa2be691272ee074af56c04b3d2",
+      "displayToneK": 1.6296759695132306,
+      "bands": {
+        "i": {
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fi&width=320&height=320&projection=TAN&ra=266.577&dec=-34.2103&fov=0.019444444444444445&coordsys=icrs&format=fits",
+          "sha256": "29605b5b607d6bd1c73f557b11b061248b0cd6c58ffe7aacb941ef2d49d834d2",
+          "backgroundMedian": 105.58480072021484,
+          "normalization": 1471.587652865276,
+          "starRatio": 1.3380258916590582,
+          "starReferenceCount": 120,
+          "displayNoiseFloor": 16.074328568115234
+        },
+        "r": {
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fr&width=320&height=320&projection=TAN&ra=266.577&dec=-34.2103&fov=0.019444444444444445&coordsys=icrs&format=fits",
+          "sha256": "58b562d94600ea3f68e3179534baefcb96142e82878c536b9a002bd9f8ef88f3",
+          "backgroundMedian": 83.54365158081055,
+          "normalization": 1099.8200124816797,
+          "starRatio": 1,
+          "starReferenceCount": 120,
+          "displayNoiseFloor": 12.767417501220704
+        },
+        "g": {
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fg&width=320&height=320&projection=TAN&ra=266.577&dec=-34.2103&fov=0.019444444444444445&coordsys=icrs&format=fits",
+          "sha256": "0b616bb5d16e6d639b7efe15edaa79ab0eb514ba652d64ee0ee8dd8946cef60f",
+          "backgroundMedian": 46.32289123535156,
+          "normalization": 440.30029047115534,
+          "starRatio": 0.40033849673060906,
+          "starReferenceCount": 120,
+          "displayNoiseFloor": 6.1540772305297855
+        },
+        "Halpha": {
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&width=320&height=320&projection=TAN&ra=266.577&dec=-34.2103&fov=0.019444444444444445&coordsys=icrs&format=fits",
+          "sha256": "08dcb5ab00f5650127ef5bd3ef64f9df649c614841ab9c6cbea08b9153116f4c",
+          "backgroundMedian": 30.72075366973877,
+          "normalization": 464.8347772535356,
+          "starRatio": 0.42264622572621047,
+          "starReferenceCount": 120,
+          "displayNoiseFloor": 6.136156674041748
+        }
+      },
+      "reason": "Unresolved or ambiguous point source/offset nebula, very low contrast or possible source-color artifact; not adopted."
+    },
+    {
+      "target": {
+        "id": 4640,
+        "png": "355.9-01.4",
+        "name": "PN RPZM 33",
+        "status": "P",
+        "ra": 265.36755,
+        "dec": -33.17257,
+        "major": null,
+        "minor": null,
+        "priorityGap": false,
+        "baseline": null,
+        "prior": {}
+      },
+      "source": "vphas",
+      "fov": 0.019444444444444445,
+      "options": [
+        "vphas",
+        "vphasha"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=512&height=512&projection=TAN&ra=265.3675500&dec=-33.1725700&fov=0.0194444&coordsys=icrs&format=png",
+      "metadata": {
+        "hips": "CDS/P/VPHAS/DR4/color",
+        "ext": "png",
+        "credit": "VPHAS+ collaboration / ESO Science Archive Facility (DOI 10.18727/archive/65) · CC BY 4.0 · CDS/CNRS/Université de Strasbourg HiPS, ODbL 1.0",
+        "source": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&fmt=html&get=record"
+      },
+      "state": "review_pending",
+      "image": "4640-vphas.png",
+      "sha256": "9c6319364607124473dee92fcc01f50ac6c7f513174baedfe8d7ab3d3970075d",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.000003814697265625,
+        "nearWhite": 0,
+        "centerChannelClip": [
+          0.0052665777504189324,
+          0,
+          0
+        ]
+      },
+      "artifactId": 17523393142,
+      "dssURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=512&height=512&projection=TAN&ra=265.36755&dec=-33.17257&fov=0.019444444444444445&coordsys=icrs&format=jpg",
+      "dssSHA": "22ea1f06406821255e1277b02c1f78ad63abb1ed494ef1aa9099b6a623f742c0",
+      "displayMax": 217,
+      "imageSHA": "5cef085ac5ba0964cb6196341c574afab06b15f35817a4a491df0aea61af767c",
+      "displayToneK": 1.6161599265584377,
+      "bands": {
+        "i": {
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fi&width=320&height=320&projection=TAN&ra=265.36755&dec=-33.17257&fov=0.019444444444444445&coordsys=icrs&format=fits",
+          "sha256": "77842c8e5ff333131fc884a2e51fb6c9b1c641e58c59670c07d6244dd2cc91d7",
+          "backgroundMedian": 72.90091705322266,
+          "normalization": 465.3280010493809,
+          "starRatio": 2.9130221852724847,
+          "starReferenceCount": 107,
+          "displayNoiseFloor": 5.844334273681641
+        },
+        "r": {
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fr&width=320&height=320&projection=TAN&ra=265.36755&dec=-33.17257&fov=0.019444444444444445&coordsys=icrs&format=fits",
+          "sha256": "49eef3f4dac1a9d461daa2f81557a2ed2c349e29d8852ae99d7abcc913e0cdf0",
+          "backgroundMedian": 55.667686462402344,
+          "normalization": 159.74063067626585,
+          "starRatio": 1,
+          "starReferenceCount": 107,
+          "displayNoiseFloor": 2.9188574386596677
+        },
+        "g": {
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fg&width=320&height=320&projection=TAN&ra=265.36755&dec=-33.17257&fov=0.019444444444444445&coordsys=icrs&format=fits",
+          "sha256": "68ed7a8fc6046a8d3b1400e8594eed08a67588b3ae3ce082fdffe87e388e59a7",
+          "backgroundMedian": 32.21010208129883,
+          "normalization": 24.689722208063277,
+          "starRatio": 0.15456131670157264,
+          "starReferenceCount": 34,
+          "displayNoiseFloor": 1.80804875289917
+        },
+        "Halpha": {
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&width=320&height=320&projection=TAN&ra=265.36755&dec=-33.17257&fov=0.019444444444444445&coordsys=icrs&format=fits",
+          "sha256": "248a66d819363b044621908d5d8e9a848f45fdf6697f12022848229903899c5c",
+          "backgroundMedian": 16.93550205230713,
+          "normalization": 74.9165074332592,
+          "starRatio": 0.4689884290308504,
+          "starReferenceCount": 106,
+          "displayNoiseFloor": 2.3980488301849365
+        }
+      },
+      "reason": "Unresolved or ambiguous point source/offset nebula, very low contrast or possible source-color artifact; not adopted."
+    },
+    {
+      "target": {
+        "id": 4955,
+        "png": "311.5-02.7",
+        "name": "WRAY 16-146",
+        "status": "T",
+        "ra": 212.94263,
+        "dec": -64.2734,
+        "major": null,
+        "minor": null,
+        "priorityGap": false,
+        "baseline": null,
+        "prior": {}
+      },
+      "source": "vphas",
+      "fov": 0.019444444444444445,
+      "options": [
+        "vphas",
+        "vphasha"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=512&height=512&projection=TAN&ra=212.9426300&dec=-64.2734000&fov=0.0194444&coordsys=icrs&format=png",
+      "metadata": {
+        "hips": "CDS/P/VPHAS/DR4/color",
+        "ext": "png",
+        "credit": "VPHAS+ collaboration / ESO Science Archive Facility (DOI 10.18727/archive/65) · CC BY 4.0 · CDS/CNRS/Université de Strasbourg HiPS, ODbL 1.0",
+        "source": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&fmt=html&get=record"
+      },
+      "state": "review_pending",
+      "image": "4955-vphas.png",
+      "sha256": "6356a44027a6dccff9ab724984a3cdf15476517f0fd0c0db43da68d1d0ddb401",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.000003814697265625,
+        "nearWhite": 0.0004119873046875,
+        "centerChannelClip": [
+          0.009575595909852604,
+          0,
+          0.0003077870113881194
+        ]
+      },
+      "artifactId": 17521218645,
+      "dssURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=512&height=512&projection=TAN&ra=212.94263&dec=-64.2734&fov=0.019444444444444445&coordsys=icrs&format=jpg",
+      "dssSHA": "57eb84073f223268b05a4c9f302939be522cf5cf87e0ed83e60aa1ecd8a6bf62",
+      "displayMax": 215,
+      "imageSHA": "81fa7bf14e5d5a26fde615672322b78d871f522f1d6536a0d34b72ffc8e44d21",
+      "displayToneK": 1.7983975828917713,
+      "bands": {
+        "i": {
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fi&width=320&height=320&projection=TAN&ra=212.94263&dec=-64.2734&fov=0.019444444444444445&coordsys=icrs&format=fits",
+          "sha256": "69bf0bb0d7489bb3e6eed9b79f3b7a848028c667ae97a112ca962afcd92cac26",
+          "backgroundMedian": 90.53039169311523,
+          "normalization": 950.3402166146632,
+          "starRatio": 1.2362484689585633,
+          "starReferenceCount": 73,
+          "displayNoiseFloor": 5.0686116027832036
+        },
+        "r": {
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fr&width=320&height=320&projection=TAN&ra=212.94263&dec=-64.2734&fov=0.019444444444444445&coordsys=icrs&format=fits",
+          "sha256": "e99be1cae0b8cb27a7cf1ab34704128986d22b7cedf6a71428ba430bb9fa49c5",
+          "backgroundMedian": 71.47757339477539,
+          "normalization": 768.7291353454584,
+          "starRatio": 1,
+          "starReferenceCount": 73,
+          "displayNoiseFloor": 3.796022471923828
+        },
+        "g": {
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fg&width=320&height=320&projection=TAN&ra=212.94263&dec=-64.2734&fov=0.019444444444444445&coordsys=icrs&format=fits",
+          "sha256": "dcaaf9a14220f1b31b783e26c55b74a261133d30505c22a2936dde1ea336a276",
+          "backgroundMedian": 59.45799255371094,
+          "normalization": 434.38823354218175,
+          "starRatio": 0.5650732014300102,
+          "starReferenceCount": 72,
+          "displayNoiseFloor": 2.893986063537598
+        },
+        "Halpha": {
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&width=320&height=320&projection=TAN&ra=212.94263&dec=-64.2734&fov=0.019444444444444445&coordsys=icrs&format=fits",
+          "sha256": "e83a101c82acf7929090c7451d04e922041767e33d21b0582c573b29a696298f",
+          "backgroundMedian": 23.9268798828125,
+          "normalization": 368.5768889263764,
+          "starRatio": 0.47946262471337453,
+          "starReferenceCount": 73,
+          "displayNoiseFloor": 2.613151499176025
+        }
+      },
+      "reason": "Unresolved or ambiguous point source/offset nebula, very low contrast or possible source-color artifact; not adopted."
+    },
+    {
+      "target": {
+        "id": 14557,
+        "png": "352.4+04.0",
+        "name": "WRAY 16-255",
+        "status": "T",
+        "ra": 257.55722,
+        "dec": -32.98079,
+        "major": null,
+        "minor": null,
+        "priorityGap": false,
+        "baseline": null,
+        "prior": {}
+      },
+      "source": "vphas",
+      "fov": 0.019444444444444445,
+      "options": [
+        "vphas",
+        "vphasha"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=512&height=512&projection=TAN&ra=257.5572200&dec=-32.9807900&fov=0.0194444&coordsys=icrs&format=png",
+      "metadata": {
+        "hips": "CDS/P/VPHAS/DR4/color",
+        "ext": "png",
+        "credit": "VPHAS+ collaboration / ESO Science Archive Facility (DOI 10.18727/archive/65) · CC BY 4.0 · CDS/CNRS/Université de Strasbourg HiPS, ODbL 1.0",
+        "source": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&fmt=html&get=record"
+      },
+      "state": "review_pending",
+      "image": "14557-vphas.png",
+      "sha256": "02c391b32aba5699caba1cbe3502373ec9f011c511e9dec2065ba557c5d1b642",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.000217437744140625,
+        "nearWhite": 0.000225067138671875,
+        "centerChannelClip": [
+          0.030094730002393898,
+          0.002017714852433227,
+          0.00427481960261277
+        ]
+      },
+      "artifactId": 17521218645,
+      "dssURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=512&height=512&projection=TAN&ra=257.55722&dec=-32.98079&fov=0.019444444444444445&coordsys=icrs&format=jpg",
+      "dssSHA": "eff60ac18cb6cd21d5ae1bdd05cf982b7ff421c073aace98d2e832b5ac2d774f",
+      "displayMax": 214,
+      "imageSHA": "ad7b2e9c0c120d39d46e1f2e1c6bbfbff99d4a27848b9ef86e65cb46aee63028",
+      "displayToneK": 1.5831680867024718,
+      "bands": {
+        "i": {
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fi&width=320&height=320&projection=TAN&ra=257.55722&dec=-32.98079&fov=0.019444444444444445&coordsys=icrs&format=fits",
+          "sha256": "2c672f742a8bf3bdf687001b57661a50ecb358c2c38a2b75ed39720d1e100cf7",
+          "backgroundMedian": 87.57364273071289,
+          "normalization": 972.9366471062465,
+          "starRatio": 1.0253774310947565,
+          "starReferenceCount": 126,
+          "displayNoiseFloor": 10.241373502807617
+        },
+        "r": {
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fr&width=320&height=320&projection=TAN&ra=257.55722&dec=-32.98079&fov=0.019444444444444445&coordsys=icrs&format=fits",
+          "sha256": "2335ee0c7df4a9b77560341ece1ce9bd6575962b234ba8f0e704387ebd281ce8",
+          "backgroundMedian": 68.03729629516602,
+          "normalization": 948.8570916442728,
+          "starRatio": 1,
+          "starReferenceCount": 128,
+          "displayNoiseFloor": 8.4713862789917
+        },
+        "g": {
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fg&width=320&height=320&projection=TAN&ra=257.55722&dec=-32.98079&fov=0.019444444444444445&coordsys=icrs&format=fits",
+          "sha256": "bd92cb13901639dc0dd71119d55abbba2f2cfe91830b60859811afc96e22af3b",
+          "backgroundMedian": 42.105621337890625,
+          "normalization": 549.0390717554625,
+          "starRatio": 0.5786319948392161,
+          "starReferenceCount": 127,
+          "displayNoiseFloor": 5.076443574829102
+        },
+        "Halpha": {
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&width=320&height=320&projection=TAN&ra=257.55722&dec=-32.98079&fov=0.019444444444444445&coordsys=icrs&format=fits",
+          "sha256": "3001d32e8caefeb77b1033c1bf91b487ea7474370d677a20c210f1c2399098a6",
+          "backgroundMedian": 34.93198776245117,
+          "normalization": 358.009535827256,
+          "starRatio": 0.3773060653494847,
+          "starReferenceCount": 121,
+          "displayNoiseFloor": 5.024809568481445
+        }
+      },
+      "reason": "Unresolved or ambiguous point source/offset nebula, very low contrast or possible source-color artifact; not adopted."
+    }
+  ]
+}
