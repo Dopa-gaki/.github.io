@@ -1,0 +1,4988 @@
+{
+  "date": "2026-12-24T12:36:22.297Z",
+  "baseCommit": "84fb10d826c737de91fc4cf66c6d888cff817dd2",
+  "prior": 2615,
+  "after": 2621,
+  "method": "Re-reviewed 344 archived optical survey images (344 unique HASH targets), original image SHA-256 matched archived results.json; compared 34 with same-field DSS2 and existing H-alpha where available. Adopted five SDSS and one VPHAS color images with resolved morphology; catalog classifications unchanged. SDSS image-use policy https://sdss.org/collaboration/image-use-policy/ and CDS color metadata https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FSDSS9%2Fcolor-alt&fmt=html&get=record; VPHAS color metadata and CC BY 4.0 license https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&fmt=html&get=record.",
+  "adopted": [
+    {
+      "target": {
+        "id": 8200,
+        "png": "049.7-00.7",
+        "name": "IPHASX J192543.2+143546",
+        "status": "L",
+        "ra": 291.43009,
+        "dec": 14.59619,
+        "major": 176,
+        "minor": null,
+        "priorityGap": false,
+        "baseline": null,
+        "prior": {
+          "nsns": {
+            "state": "previous_review_record",
+            "ledger": "multi-survey-expansion-review-20261218-wave8.json"
+          },
+          "ps1": {
+            "state": "previous_review_record",
+            "ledger": "ps1-batch5-review-20261213.json"
+          }
+        }
+      },
+      "source": "sdss",
+      "fov": 0.13688888888888887,
+      "options": [
+        "sdss"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FSDSS9%2Fcolor-alt&width=512&height=512&projection=TAN&ra=291.4300900&dec=14.5961900&fov=0.1368889&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/SDSS9/color-alt",
+        "ext": "jpg",
+        "credit": "SDSS collaboration / CDS P. Fernique · SDSS public data; source credit · CDS HiPS ODbL 1.0",
+        "source": "https://sdss.org/collaboration/image-use-policy/"
+      },
+      "state": "review_pending",
+      "image": "8200-sdss.jpg",
+      "sha256": "79f6ef6b4bf8771c199904dc924f0b85caed001df6a0668e0d9dd7ec70879011",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.048004150390625,
+        "nearWhite": 0.000553131103515625,
+        "centerChannelClip": [
+          0.00728429260285216,
+          0.008344447864300126,
+          0.005642761875448856
+        ]
+      },
+      "artifactId": 17523579972,
+      "dssURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=512&height=512&projection=TAN&ra=291.43009&dec=14.59619&fov=0.13688888888888887&coordsys=icrs&format=jpg",
+      "dssSHA": "8c458b0fea32c599e789da315756de420c06bde9e71efe58f740e5f4f41e243a",
+      "id": 8200,
+      "name": "IPHASX J192543.2+143546",
+      "fieldFinal": 492.7999999999999,
+      "reason": "Resolved green diffuse nebula centered and distinct from DSS2; bright foreground star partly clipped but nebular emission is not.",
+      "crop": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "imageSHA": "79f6ef6b4bf8771c199904dc924f0b85caed001df6a0668e0d9dd7ec70879011",
+      "assetName": "HASH-8200.jpg",
+      "sourceType": "SDSS optical color"
+    },
+    {
+      "target": {
+        "id": 4431,
+        "png": "095.1+00.9",
+        "name": "KKR 62",
+        "status": "T",
+        "ra": 322.68917,
+        "dec": 52.69639,
+        "major": 56,
+        "minor": 45,
+        "priorityGap": false,
+        "baseline": null,
+        "prior": {
+          "ps1": {
+            "state": "previous_review_record",
+            "ledger": "ps1-batch3-review-20261213.json"
+          }
+        }
+      },
+      "source": "sdss",
+      "fov": 0.04355555555555555,
+      "options": [
+        "sdss",
+        "nsns"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FSDSS9%2Fcolor-alt&width=512&height=512&projection=TAN&ra=322.6891700&dec=52.6963900&fov=0.0435556&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/SDSS9/color-alt",
+        "ext": "jpg",
+        "credit": "SDSS collaboration / CDS P. Fernique · SDSS public data; source credit · CDS HiPS ODbL 1.0",
+        "source": "https://sdss.org/collaboration/image-use-policy/"
+      },
+      "state": "review_pending",
+      "image": "4431-sdss.jpg",
+      "sha256": "bb7abc480a605ac4b64eaad9c81ce43cf3c783fb2a74608f879e94b01feb615d",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.214080810546875,
+        "nearWhite": 0.001983642578125,
+        "centerChannelClip": [
+          0.0006155740227762388,
+          0.0005813754659553367,
+          0
+        ]
+      },
+      "artifactId": 17524807189,
+      "dssURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=512&height=512&projection=TAN&ra=322.68917&dec=52.69639&fov=0.04355555555555555&coordsys=icrs&format=jpg",
+      "dssSHA": "f08d77ab1507d0639b0adcb9ce4578bcec8bc6b3ff48e89fd43f4200cd6f6812",
+      "id": 4431,
+      "name": "KKR 62",
+      "fieldFinal": 156.79999999999998,
+      "reason": "Resolved circular green emission matched to H-alpha disk; DSS2 does not show morphology. Small clipped field stars do not affect nebula.",
+      "crop": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "imageSHA": "bb7abc480a605ac4b64eaad9c81ce43cf3c783fb2a74608f879e94b01feb615d",
+      "assetName": "HASH-4431.jpg",
+      "sourceType": "SDSS optical color"
+    },
+    {
+      "target": {
+        "id": 4382,
+        "png": "070.2-08.7",
+        "name": "Kn 21",
+        "status": "T",
+        "ra": 310.32501,
+        "dec": 27.585,
+        "major": 29,
+        "minor": 25,
+        "priorityGap": false,
+        "baseline": null,
+        "prior": {
+          "ps1": {
+            "state": "previous_review_record",
+            "ledger": "ps1-batch2-review-20261213.json"
+          }
+        }
+      },
+      "source": "sdss",
+      "fov": 0.02255555555555555,
+      "options": [
+        "sdss"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FSDSS9%2Fcolor-alt&width=512&height=512&projection=TAN&ra=310.3250100&dec=27.5850000&fov=0.0225556&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/SDSS9/color-alt",
+        "ext": "jpg",
+        "credit": "SDSS collaboration / CDS P. Fernique · SDSS public data; source credit · CDS HiPS ODbL 1.0",
+        "source": "https://sdss.org/collaboration/image-use-policy/"
+      },
+      "state": "review_pending",
+      "image": "4382-sdss.jpg",
+      "sha256": "11f57b37d73d25ca586352029913a16f3d383e3387a1f86d68125bf6804866c2",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.248046875,
+        "nearWhite": 0.0017242431640625,
+        "centerChannelClip": [
+          0.003761841250299237,
+          0.0020861119660750315,
+          0
+        ]
+      },
+      "artifactId": 17524807189,
+      "dssURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=512&height=512&projection=TAN&ra=310.32501&dec=27.585&fov=0.02255555555555555&coordsys=icrs&format=jpg",
+      "dssSHA": "9553ae2ab9a14064a4d93ed7c61f18067363143fefcabd45e1da442804ce5da2",
+      "id": 4382,
+      "name": "Kn 21",
+      "fieldFinal": 81.19999999999999,
+      "reason": "Faint blue ring enclosing central star; DSS2 barely resolves central emission, SDSS clearly shows rim. Bright field stars clipped outside ring.",
+      "crop": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "imageSHA": "11f57b37d73d25ca586352029913a16f3d383e3387a1f86d68125bf6804866c2",
+      "assetName": "HASH-4382.jpg",
+      "sourceType": "SDSS optical color"
+    },
+    {
+      "target": {
+        "id": 15666,
+        "png": "077.4-04.0",
+        "name": "IPHASX J204414.1+360737",
+        "status": "T",
+        "ra": 311.05913,
+        "dec": 36.12701,
+        "major": 19,
+        "minor": null,
+        "priorityGap": false,
+        "baseline": null,
+        "prior": {
+          "ps1": {
+            "state": "previous_review_record",
+            "ledger": "ps1-batch4-review-20261213.json"
+          }
+        }
+      },
+      "source": "sdss",
+      "fov": 0.014777777777777777,
+      "options": [
+        "sdss"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FSDSS9%2Fcolor-alt&width=512&height=512&projection=TAN&ra=311.0591300&dec=36.1270100&fov=0.0147778&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/SDSS9/color-alt",
+        "ext": "jpg",
+        "credit": "SDSS collaboration / CDS P. Fernique · SDSS public data; source credit · CDS HiPS ODbL 1.0",
+        "source": "https://sdss.org/collaboration/image-use-policy/"
+      },
+      "state": "review_pending",
+      "image": "15666-sdss.jpg",
+      "sha256": "8cbd141b92a1484373e8da03a01f4b5145007ab2b57e2bf0b7a6848bc6867274",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.051593780517578125,
+        "nearWhite": 0.19783401489257812,
+        "centerChannelClip": [
+          0,
+          0,
+          0
+        ]
+      },
+      "artifactId": 17524807189,
+      "dssURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=512&height=512&projection=TAN&ra=311.05913&dec=36.12701&fov=0.014777777777777777&coordsys=icrs&format=jpg",
+      "dssSHA": "9c7d7441cbc8b4d5b8c469e54bc8a571717dd77dfeb4046e535abafae79e7f89",
+      "id": 15666,
+      "name": "IPHASX J204414.1+360737",
+      "fieldFinal": 28.2625,
+      "reason": "Resolved round green nebula; symmetric crop excludes left blank survey edge while retaining nebula.",
+      "crop": [
+        120,
+        120,
+        272,
+        272
+      ],
+      "imageSHA": "b4a92dc5ee0c5bbe1aabc10d38577dc10462c62c3a975b68de02ff680382edb3",
+      "assetName": "HASH-15666.jpg",
+      "sourceType": "SDSS optical color"
+    },
+    {
+      "target": {
+        "id": 23281,
+        "png": "048.9+02.5",
+        "name": "LDuPa 1",
+        "status": "T",
+        "ra": 287.98428,
+        "dec": 15.42367,
+        "major": 6,
+        "minor": 4,
+        "priorityGap": false,
+        "baseline": null,
+        "prior": {
+          "ps1": {
+            "state": "previous_review_record",
+            "ledger": "multi-survey-expansion-review-20261218-wave2.json"
+          }
+        }
+      },
+      "source": "sdss",
+      "fov": 0.0125,
+      "options": [
+        "sdss"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FSDSS9%2Fcolor-alt&width=512&height=512&projection=TAN&ra=287.9842800&dec=15.4236700&fov=0.0125000&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/SDSS9/color-alt",
+        "ext": "jpg",
+        "credit": "SDSS collaboration / CDS P. Fernique · SDSS public data; source credit · CDS HiPS ODbL 1.0",
+        "source": "https://sdss.org/collaboration/image-use-policy/"
+      },
+      "state": "review_pending",
+      "image": "23281-sdss.jpg",
+      "sha256": "3fa24d53d410e7ab3d56cdc790fc9b7fe8f5471f24914b77b14cd0dffd77c695",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.05672454833984375,
+        "nearWhite": 0.000370025634765625,
+        "centerChannelClip": [
+          0.002359700420642249,
+          0.0039670325912246505,
+          0.0007181696932389454
+        ]
+      },
+      "artifactId": 17524147362,
+      "dssURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=512&height=512&projection=TAN&ra=287.98428&dec=15.42367&fov=0.0125&coordsys=icrs&format=jpg",
+      "dssSHA": "83cc7c94919b10f16a25b836d0e7394bd97abdee02180d3ffaa4881b09427ece",
+      "id": 23281,
+      "name": "LDuPa 1",
+      "fieldFinal": 45,
+      "reason": "Small resolved green emission at catalog center, corroborated by H-alpha disk crossing survey seam. SDSS avoids seam and target emission is not saturated.",
+      "crop": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "imageSHA": "3fa24d53d410e7ab3d56cdc790fc9b7fe8f5471f24914b77b14cd0dffd77c695",
+      "assetName": "HASH-23281.jpg",
+      "sourceType": "SDSS optical color"
+    },
+    {
+      "target": {
+        "id": 23369,
+        "png": "338.4+03.6",
+        "name": "Kn 86",
+        "status": "L",
+        "ra": 246.4825,
+        "dec": -43.96528,
+        "major": null,
+        "minor": null,
+        "priorityGap": false,
+        "baseline": null,
+        "prior": {}
+      },
+      "source": "vphas",
+      "fov": 0.019444444444444445,
+      "options": [
+        "vphas",
+        "vphasha"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=512&height=512&projection=TAN&ra=246.4825000&dec=-43.9652800&fov=0.0194444&coordsys=icrs&format=png",
+      "metadata": {
+        "hips": "CDS/P/VPHAS/DR4/color",
+        "ext": "png",
+        "credit": "VPHAS+ collaboration / ESO Science Archive Facility (DOI 10.18727/archive/65) · CC BY 4.0 · CDS/CNRS/Université de Strasbourg HiPS, ODbL 1.0",
+        "source": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&fmt=html&get=record"
+      },
+      "state": "review_pending",
+      "image": "23369-vphas.png",
+      "sha256": "0a92a6e9c610391261e001486b4cf8e439daac7f8bf1cb8b659101627deee36f",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0,
+        "nearWhite": 0.000026702880859375,
+        "centerChannelClip": [
+          0.0004103826818508259,
+          0,
+          0
+        ]
+      },
+      "artifactId": 17523393142,
+      "dssURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=512&height=512&projection=TAN&ra=246.4825&dec=-43.96528&fov=0.019444444444444445&coordsys=icrs&format=jpg",
+      "dssSHA": "9ddaa8aa5bb49457649708827001f62338eff6f8ddadc66b6abf46c35b99ba43",
+      "id": 23369,
+      "name": "Kn 86",
+      "fieldFinal": 70,
+      "reason": "Small elongated pink emission clearly resolved relative to stars, corroborated by archived H-alpha; no material clipping in nebular region.",
+      "crop": [
+        0,
+        0,
+        512,
+        512
+      ],
+      "imageSHA": "0a92a6e9c610391261e001486b4cf8e439daac7f8bf1cb8b659101627deee36f",
+      "assetName": "HASH-23369.png",
+      "sourceType": "VPHAS+ DR4 optical/Hα composite"
+    }
+  ],
+  "screened": [
+    {
+      "id": 2573,
+      "source": "ps1",
+      "artifactId": 17521218645,
+      "sha": "38d8bfedccd902f25d099e5efbd7c18da59a2570e20af911a3ce4db8897bb31e"
+    },
+    {
+      "id": 8559,
+      "source": "sdss",
+      "artifactId": 17523579972,
+      "sha": "b82e3d117b0eb0e7230dedaf489594c89d9df0f3047a8e688ca7606ecec2841b"
+    },
+    {
+      "id": 8200,
+      "source": "sdss",
+      "artifactId": 17523579972,
+      "sha": "79f6ef6b4bf8771c199904dc924f0b85caed001df6a0668e0d9dd7ec70879011"
+    },
+    {
+      "id": 2599,
+      "source": "vphas",
+      "artifactId": 17521218645,
+      "sha": "08e9c2b2a3971bc48635a34c2e2eb1fde08d2f85da1ced74fdcc99e9dbe4b577"
+    },
+    {
+      "id": 32594,
+      "source": "sdss",
+      "artifactId": 17523579972,
+      "sha": "7d579b73975b4748ec3234982afbc92889e87b8e8fbb29130a391705defdcfa1"
+    },
+    {
+      "id": 10959,
+      "source": "sdss",
+      "artifactId": 17524147362,
+      "sha": "1fc6db129891476eea810802ace839474a60d066f4cf50d52588737d7bcf9cfd"
+    },
+    {
+      "id": 17063,
+      "source": "vphas",
+      "artifactId": 17526151137,
+      "sha": "19589e8d9b1a4ef7b9c1974e20a77754ed375116d31766e15035b05859047a03"
+    },
+    {
+      "id": 31969,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "76dfb3149475e699ba9d7336cfad3329fc74546e96ff2d11d30d4618df44f30e"
+    },
+    {
+      "id": 1125,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "482016b4651739a59b37fa9b6d9e282d7fc7f05950378f7d7c1d967539129699"
+    },
+    {
+      "id": 33773,
+      "source": "vphas",
+      "artifactId": 17521218645,
+      "sha": "63339aed5d4b512111d0b50fc16ddd292c1b4c388105be802cb53da4da0380f3"
+    },
+    {
+      "id": 8553,
+      "source": "sdss",
+      "artifactId": 17524147362,
+      "sha": "14c91597339bce557043441e4f75de88921c8294ce148a01d19699450a86819f"
+    },
+    {
+      "id": 31737,
+      "source": "sdss",
+      "artifactId": 17524147362,
+      "sha": "91d771722b5d6d86d9bfb4a03137b009aa99baa54084aab39698769cd378764b"
+    },
+    {
+      "id": 4431,
+      "source": "sdss",
+      "artifactId": 17524807189,
+      "sha": "bb7abc480a605ac4b64eaad9c81ce43cf3c783fb2a74608f879e94b01feb615d"
+    },
+    {
+      "id": 2612,
+      "source": "vphas",
+      "artifactId": 17521218645,
+      "sha": "046b4927ebd989cb3fff0677f059162bc0842c7f1094f39118e172d5d68e155c"
+    },
+    {
+      "id": 5374,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "bc286755cd03732caa04b8d52bee5bd9a272f0475707fd11e8cd397e678592be"
+    },
+    {
+      "id": 2095,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "afaffe090c2be0092713379e50e9ed52729841da2bc080e9c8a47b9ad1ffd281"
+    },
+    {
+      "id": 633,
+      "source": "sdss",
+      "artifactId": 17524807189,
+      "sha": "67a06a060199a458620530c7cf5b084bbaa60cf72f6983971eae180bbf9551b6"
+    },
+    {
+      "id": 5412,
+      "source": "vphas",
+      "artifactId": 17526151137,
+      "sha": "a87e216d90cc4677efaefeed76f805f57e7214acbbb7cfa9bdf12636fac279f1"
+    },
+    {
+      "id": 2623,
+      "source": "vphas",
+      "artifactId": 17521218645,
+      "sha": "b13f43000f6a998a915f530d06c249a9aa5ccad13ccc3b52d3b0602ecea16f52"
+    },
+    {
+      "id": 3179,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "b138f33d55a9669b8ba8ae891f87b772cb5e6c3d2ca72732bcc4095be9b3262b"
+    },
+    {
+      "id": 3279,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "ab5c046680e276ff5e7bc0340dbbd3d3e67d7a38ae3c1d0ba59c3c79901c7aea"
+    },
+    {
+      "id": 4288,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "6f680ce8c5a8a87148d5d913a151944c4f7d2904c870b8e01cc9136b1c6eaa47"
+    },
+    {
+      "id": 8273,
+      "source": "sdss",
+      "artifactId": 17524807189,
+      "sha": "e7e0b4238b29b73ceadbfb3bb8e0e32440c7e9adf64fa22ffa6c8c37b1ea25ae"
+    },
+    {
+      "id": 2085,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "fbc9aef60dfa13073f62ed95040e1ac42a37e6620844ed53fadb19398008e909"
+    },
+    {
+      "id": 2453,
+      "source": "vphas",
+      "artifactId": 17526151137,
+      "sha": "fc8008c01808facd466e8b88a13997ef9d6dd91170871ad8cb827fa6e241cf0f"
+    },
+    {
+      "id": 22850,
+      "source": "sdss",
+      "artifactId": 17524807189,
+      "sha": "f96f5946b518bff72799f3c720f921b35da4ba84d1ccbcf56ec4f71f6777d532"
+    },
+    {
+      "id": 22858,
+      "source": "sdss",
+      "artifactId": 17524807189,
+      "sha": "e66dc61a0e1335e7b036a317412711f0d8bb0203ea58fa25dbebaa136a0744da"
+    },
+    {
+      "id": 4382,
+      "source": "sdss",
+      "artifactId": 17524807189,
+      "sha": "11f57b37d73d25ca586352029913a16f3d383e3387a1f86d68125bf6804866c2"
+    },
+    {
+      "id": 2323,
+      "source": "sdss",
+      "artifactId": 17524147362,
+      "sha": "09d8640b032799cb3943aa39b6aa86284580156ba58dabb7656be07f399e2171"
+    },
+    {
+      "id": 2076,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "73b15000c59abaf0ad6e1f6450ac3bf6438e7f4c87b38035e18d5270bffd360b"
+    },
+    {
+      "id": 2097,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "bc05fc65bf46e192098e94469c113f27ff6bea5a55833c1bde3ab8d178711737"
+    },
+    {
+      "id": 2654,
+      "source": "vphas",
+      "artifactId": 17521218645,
+      "sha": "748cb3a94b45aae40f3d909fdde79c3c9862869bae6eed5599df6851196e47a1"
+    },
+    {
+      "id": 23419,
+      "source": "sdss",
+      "artifactId": 17524807189,
+      "sha": "c437d9448aabf6654fc26b9a27b8d1cb5b3e1352fa0f5291f4ed897a9be843ce"
+    },
+    {
+      "id": 32032,
+      "source": "sdss",
+      "artifactId": 17524147362,
+      "sha": "dd7671ffeccaa0a10cc2f97df4eb2cf3cdc7ddd5f89270a3dea6226c7d222368"
+    },
+    {
+      "id": 11550,
+      "source": "vphas",
+      "artifactId": 17526151137,
+      "sha": "c64e594cddf99b3af72d32f3180c565d16f2f09c5e05fc976b907d6d28439d2f"
+    },
+    {
+      "id": 32,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "135304658000ad444ce2c20c8b975246ca6be0ef191e4bf5f7a34c881f501398"
+    },
+    {
+      "id": 3173,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "3fd1878e274fa56225ebeef359e173b5c24988d3fc3995ed076d913b81b9c122"
+    },
+    {
+      "id": 8545,
+      "source": "sdss",
+      "artifactId": 17524807189,
+      "sha": "0fa520ec561eaa42ed3dbaa634a8c1cce8340be86dd805f52736ef27f024e316"
+    },
+    {
+      "id": 3187,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "387d39857835e1d9843fc0d0a9109828fcc6564ec5f86fb79ebef0cac785b00b"
+    },
+    {
+      "id": 4286,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "2a000c8113dc54721602bdd1cbce4d73853553c45cfb06b303a67358b80c00fa"
+    },
+    {
+      "id": 3292,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "bd1c8d45cda25bc6414570c287974858ed40c282de5f2f4a606e842b397b188c"
+    },
+    {
+      "id": 11549,
+      "source": "vphas",
+      "artifactId": 17526151137,
+      "sha": "1f4776962b08aaa3706be3f3e66be5a0c6128bfedb26416a208a295883f30841"
+    },
+    {
+      "id": 2337,
+      "source": "vphas",
+      "artifactId": 17523393142,
+      "sha": "364196ce794545caa7794b75421e8b39859e52c8d1c901863d0aedc4c98da408"
+    },
+    {
+      "id": 23435,
+      "source": "sdss",
+      "artifactId": 17526151137,
+      "sha": "248426d2dcc3c906a95d07fb4278b5ea3dda004d3f00477cb10f35f17471da0c"
+    },
+    {
+      "id": 2112,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "8a7807346b6a16c811e39adbec6b4d596fd08916352bcb84c0a5d204af3b2dca"
+    },
+    {
+      "id": 5741,
+      "source": "vphas",
+      "artifactId": 17526151137,
+      "sha": "3fbbecd444464198d56f15f310515f9b4b0b6a901c3c352e5e3c2f68209f2f3a"
+    },
+    {
+      "id": 23458,
+      "source": "sdss",
+      "artifactId": 17526151137,
+      "sha": "a8eb1067d156fca4d70c13421b9d3960d1408272b6211ac521189e8076ec3338"
+    },
+    {
+      "id": 3118,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "f3a3e81a1180a153fdd81fc0b297d61da313e00859ff23e6d803c8111983cbbe"
+    },
+    {
+      "id": 15666,
+      "source": "sdss",
+      "artifactId": 17524807189,
+      "sha": "8cbd141b92a1484373e8da03a01f4b5145007ab2b57e2bf0b7a6848bc6867274"
+    },
+    {
+      "id": 23454,
+      "source": "vphas",
+      "artifactId": 17526151137,
+      "sha": "ed54b5e8fc710e5b2fdd57829249b758af5f96e7ca9aacf5f0e06a1b947a6c4e"
+    },
+    {
+      "id": 34323,
+      "source": "sdss",
+      "artifactId": 17526151137,
+      "sha": "2d5f9ef1725a3d2e2491ad84f2781f19687f37ac0525063df0902d0450b31654"
+    },
+    {
+      "id": 23399,
+      "source": "vphas",
+      "artifactId": 17523393142,
+      "sha": "08615035f5eb3d127df602bb1bc49df501d4d383cfaa89bc1bfac895c8ae9d3e"
+    },
+    {
+      "id": 5673,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "66533f1bab376ec610299af30d94488e10bc5da8dacff07bb6c6b41298091b95"
+    },
+    {
+      "id": 23478,
+      "source": "sdss",
+      "artifactId": 17524147362,
+      "sha": "8d424efc5f4399bd85bce65b2bee02e1da879a99562787e1155100436decb81e"
+    },
+    {
+      "id": 4446,
+      "source": "ps1",
+      "artifactId": 17526151137,
+      "sha": "78ff078e296ead04f2804960f277dfe5ca468f0e48a120c78876f275880db3e6"
+    },
+    {
+      "id": 4769,
+      "source": "sdss",
+      "artifactId": 17526151137,
+      "sha": "e74e92f5e3552aa446b5ccee7db765cdf92518fff6a9525142c6425a8af6a0a5"
+    },
+    {
+      "id": 5385,
+      "source": "vphas",
+      "artifactId": 17523393142,
+      "sha": "bba98b6e8b74fffa7262b0e7d65c6072beb2494721dd8b64d9a3cfeaa9eec8fe"
+    },
+    {
+      "id": 2285,
+      "source": "vphas",
+      "artifactId": 17523393142,
+      "sha": "b2dec7f1b2a643d95b63a813627369a09f99ce6cc365cb00808c63e2fbbb7261"
+    },
+    {
+      "id": 32904,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "0e3834948e689bcfcd09a36adc308b84cb7d3007908eda857146d1801b01c3e2"
+    },
+    {
+      "id": 4318,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "4e2ba0fc0635f98b511d652453cb52d902160a193e66a06e90179d4da7e7d223"
+    },
+    {
+      "id": 5646,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "877dbd577502fced4293e3e904d67b72ec867c8c352155108e0507fe193d2523"
+    },
+    {
+      "id": 3065,
+      "source": "vphas",
+      "artifactId": 17521218645,
+      "sha": "2b279dfb59012b9bede07935c96c315f34faa6150181ccf4f34c41b3c9d54e21"
+    },
+    {
+      "id": 23476,
+      "source": "sdss",
+      "artifactId": 17524807189,
+      "sha": "11fae26ad4053cba31cab93698e4a98cd97721789f5fedf655c94f170464c9d2"
+    },
+    {
+      "id": 3244,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "dbd42a7aa86c32f12be12d4c47397bc3ba0f220ffb5efeaad65763ddde18bc0b"
+    },
+    {
+      "id": 4455,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "8b562d72902bf6f0a55ed5c34e8acab878e1dcfa3f5cb9e22c7c33a606b00bca"
+    },
+    {
+      "id": 32996,
+      "source": "ps1",
+      "artifactId": 17526151137,
+      "sha": "b8c3cbf6858f7de242da9f309ae551d02b800408b0089840f389e615b93321df"
+    },
+    {
+      "id": 23397,
+      "source": "vphas",
+      "artifactId": 17526151137,
+      "sha": "8b002b9812b749724cee386daf4181bc8f2c836e7ee2e7e7a224f56332096eb7"
+    },
+    {
+      "id": 4223,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "6b5d77f3e1e83d56c592558488a497f0a4d57aa4d15e4f95a641a0e68ca5301c"
+    },
+    {
+      "id": 11548,
+      "source": "vphas",
+      "artifactId": 17526151137,
+      "sha": "00a3fe326e2345a4a27858a7b304197b4e0dce3f137750c6dae30691dd2abace"
+    },
+    {
+      "id": 4169,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "6cda368fb583e26cad7be38c4fa633d43002ca4f0e185d50317c41a71406989c"
+    },
+    {
+      "id": 32732,
+      "source": "ps1",
+      "artifactId": 17526151137,
+      "sha": "b424f0177ed2f30e0841261a652a81e6496cf8aba35a193ec3d029fff869c760"
+    },
+    {
+      "id": 2496,
+      "source": "vphas",
+      "artifactId": 17523393142,
+      "sha": "309efec77a0d484f0621f90a7168870d76e1c98cf77961d3afc599d063f7c72b"
+    },
+    {
+      "id": 3217,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "25e1317406e6237dde89dbf5c365b254a822fea7dae925da7fafd4e6fb8d1281"
+    },
+    {
+      "id": 3234,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "21b209ccf4363a7334dc3cf0ba49a26dbe9f1317a433cdca7ac8ca3936afbd0c"
+    },
+    {
+      "id": 5239,
+      "source": "sdss",
+      "artifactId": 17524147362,
+      "sha": "9c849f666351e7f34ea20e67f339dfdca14b536e9b22b95f90c7dfc72cf20496"
+    },
+    {
+      "id": 32830,
+      "source": "vphas",
+      "artifactId": 17526151137,
+      "sha": "e0473a3f845ba07477eb311c67df758c9731162f949116eb1ee3a42ce1b48fed"
+    },
+    {
+      "id": 31819,
+      "source": "ps1",
+      "artifactId": 17526151137,
+      "sha": "6d1addfba2d32299fc577cdb39c496ad46d90fb1f8dfe7ee9c8eedc0376ed9fa"
+    },
+    {
+      "id": 2134,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "a387648469de000ea71f09b205ddb8650746355a71333c9599d2ddba68b4ee19"
+    },
+    {
+      "id": 23281,
+      "source": "sdss",
+      "artifactId": 17524147362,
+      "sha": "3fa24d53d410e7ab3d56cdc790fc9b7fe8f5471f24914b77b14cd0dffd77c695"
+    },
+    {
+      "id": 2067,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "3c25986923e714382b0578a4b9783eea64e93579bdf848072da1cf28877e2cfb"
+    },
+    {
+      "id": 3195,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "3e5efaa5c6154135e1aa122138f73b02206f4d4ef0f45e2657684e9fbc444c20"
+    },
+    {
+      "id": 3200,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "5e48367432c4651e3e2ab4661371327c1a64201f64364c8ca137d63149f97669"
+    },
+    {
+      "id": 4208,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "572675090bb05231f9c7803fe3325c12cbbda67e333b63b6027b60353c9c671f"
+    },
+    {
+      "id": 4476,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "eb74b93b896dc5bf5cbced6af44a0cee07b4d68327131fb80ce02e1cee156734"
+    },
+    {
+      "id": 31813,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "422de3dc8b0b68795cd165de2dbb9894790345d7d292dd3a4f33f974e4556410"
+    },
+    {
+      "id": 23395,
+      "source": "vphas",
+      "artifactId": 17526151137,
+      "sha": "4b6cbb313284b1c15f5286f8e4b50739c0c52d40a74395fe751b022824c5f2b0"
+    },
+    {
+      "id": 212,
+      "source": "sdss",
+      "artifactId": 17526151137,
+      "sha": "3ef2bc62e693c2940b804f4fc2d70a3f041ac800684b0a187128179a10fa9000"
+    },
+    {
+      "id": 491,
+      "source": "sdss",
+      "artifactId": 17526151137,
+      "sha": "be476fef6e190aecce69871abc0bff40ff450d3ab6494de0124e02914d86b58c"
+    },
+    {
+      "id": 734,
+      "source": "sdss",
+      "artifactId": 17526151137,
+      "sha": "b447d9a7a52dee32fedf546bcc2dd9bdb4c628d4834a3701c84d8ad13994459b"
+    },
+    {
+      "id": 15561,
+      "source": "sdss",
+      "artifactId": 17526151137,
+      "sha": "fba7491cbec3050ab49e1bd4696c53bb344ef52ef86ee88b49e5b792542a7806"
+    },
+    {
+      "id": 3239,
+      "source": "ps1",
+      "artifactId": 17526151137,
+      "sha": "e91ef9d142f0d14d9d8526c2fb1461039cca21c998992e508dc4bf7b5c295ed9"
+    },
+    {
+      "id": 8785,
+      "source": "ps1",
+      "artifactId": 17526151137,
+      "sha": "76b9beccf54001edc76deaa33aa5b8678e3969b528c1face96ea9f2d1cb88511"
+    },
+    {
+      "id": 10080,
+      "source": "sdss",
+      "artifactId": 17526151137,
+      "sha": "7578607e8aaeb71940035cdae068c590baca16f570643b07c7a3b2e937acc148"
+    },
+    {
+      "id": 15555,
+      "source": "sdss",
+      "artifactId": 17526151137,
+      "sha": "c15e89b751f050ceb1a7c63aff9b2832d594e37937d088e0677b6df6a2880443"
+    },
+    {
+      "id": 23892,
+      "source": "ps1",
+      "artifactId": 17521218645,
+      "sha": "5cbf78e0e182cf43c5ebbde64be86cfd3376bf7d249606ebd8afd79c253399c6"
+    },
+    {
+      "id": 23893,
+      "source": "ps1",
+      "artifactId": 17521218645,
+      "sha": "55955218ca83173a40ffbf280367cab34ca909f02c0c3aa8f68b0691a6dc085b"
+    },
+    {
+      "id": 23894,
+      "source": "ps1",
+      "artifactId": 17521218645,
+      "sha": "c2090907bb2bf1bdd9c7ca6a5326080c71b3670b9d73dc8415f0f3b77255033a"
+    },
+    {
+      "id": 23951,
+      "source": "ps1",
+      "artifactId": 17521218645,
+      "sha": "3cc099115148624b01c267cc556e555f002a86116b4a9b474be5244d76049c9e"
+    },
+    {
+      "id": 23953,
+      "source": "ps1",
+      "artifactId": 17521218645,
+      "sha": "40f7ada7043ac7834e081cff678476cf6da34bfeae46192b684f0f5692ab27d7"
+    },
+    {
+      "id": 23954,
+      "source": "ps1",
+      "artifactId": 17521218645,
+      "sha": "413445144edf84643ac10cdb3d577accc61e4160c6f192326d321729fc05b693"
+    },
+    {
+      "id": 23958,
+      "source": "ps1",
+      "artifactId": 17521218645,
+      "sha": "7aee6c1946ea66bf317530e4dcef423339bd6b18363111bc6a1d75cf52bed61c"
+    },
+    {
+      "id": 24030,
+      "source": "ps1",
+      "artifactId": 17521218645,
+      "sha": "f9214165aafb43b5c1e339706124d9b4ab3c8378fd43fcd36b33ea74bafbd1b4"
+    },
+    {
+      "id": 24040,
+      "source": "ps1",
+      "artifactId": 17521218645,
+      "sha": "aa937e2ad505b019c65dff8967cd846c1741159f6626fc940fb807c2098f321f"
+    },
+    {
+      "id": 33697,
+      "source": "vphas",
+      "artifactId": 17521218645,
+      "sha": "89e13bd27994d8fd452918a8c3e551a263a3ef8072836a22335762ec2c83e429"
+    },
+    {
+      "id": 33,
+      "source": "ps1",
+      "artifactId": 17521218645,
+      "sha": "f8ecf730f431a2033ca15bb6f3a66d642d494588cdfb75051a171a8f32f58794"
+    },
+    {
+      "id": 175,
+      "source": "ps1",
+      "artifactId": 17521218645,
+      "sha": "1b692fbcf638037f56468e45e40dba2c93a919070cee0d76a97607b0cb8c43ba"
+    },
+    {
+      "id": 362,
+      "source": "ps1",
+      "artifactId": 17521218645,
+      "sha": "46bb8fa820d69fe19625a83487a4a8755e7a798b4237e4e9d80b6268413e527a"
+    },
+    {
+      "id": 968,
+      "source": "vphas",
+      "artifactId": 17521218645,
+      "sha": "6910a966b009699bd9b53d2b36255c80b09d0415d2b0607c712ada0bc56bd439"
+    },
+    {
+      "id": 4143,
+      "source": "vphas",
+      "artifactId": 17521218645,
+      "sha": "ed9dbd1530f740380ed7d148e0169cab4b848cfb1b05c1da63b7214e2a37896f"
+    },
+    {
+      "id": 4147,
+      "source": "vphas",
+      "artifactId": 17521218645,
+      "sha": "7a73de6c2bfc99e4cd6dcd6c4578b1b14d763e6e41d21235214638f203ccb23d"
+    },
+    {
+      "id": 4155,
+      "source": "vphas",
+      "artifactId": 17521218645,
+      "sha": "b24b9b6c4fb3009e70259e27391ac9e751760beca6511f83f222034ffdc8d627"
+    },
+    {
+      "id": 4162,
+      "source": "ps1",
+      "artifactId": 17521218645,
+      "sha": "7a9cb922a6b750c2652445230e9b51f414bc7c56b1c5f9d8b33d15f84bc16c16"
+    },
+    {
+      "id": 4193,
+      "source": "vphas",
+      "artifactId": 17521218645,
+      "sha": "8cbcbe01104bcb3652f85769bffe604efaeaabf11bf5e1ac84c99321fcb76acc"
+    },
+    {
+      "id": 4247,
+      "source": "vphas",
+      "artifactId": 17521218645,
+      "sha": "de83b77f985ae337f3320ed421ba5467a34ab0a7e9ec68897098d0c4d1bf67a8"
+    },
+    {
+      "id": 4264,
+      "source": "ps1",
+      "artifactId": 17521218645,
+      "sha": "f79c21da1cf7d3c73f2b9862f870caceb6a8b2af2aad22e78c1fe1d76c10e8b6"
+    },
+    {
+      "id": 4268,
+      "source": "ps1",
+      "artifactId": 17521218645,
+      "sha": "8a8a9ace70f807ca66e03b3d6f6757a0abf1669d38119e7f05de2adfd6b9d4ef"
+    },
+    {
+      "id": 4302,
+      "source": "ps1",
+      "artifactId": 17521218645,
+      "sha": "11a7523172ac4c541a8228336defdc05bf6e085e3b399eadb9068a85be37625a"
+    },
+    {
+      "id": 4320,
+      "source": "ps1",
+      "artifactId": 17521218645,
+      "sha": "a9b162194cdfe885a796751f29ab3149a22163af0b6aabbfc54b91e193fcffdf"
+    },
+    {
+      "id": 4594,
+      "source": "vphas",
+      "artifactId": 17521218645,
+      "sha": "804e7365b241d0c1fcb7c177dbc439b5c9375ff94b50bb531ac91463dd9de02a"
+    },
+    {
+      "id": 4704,
+      "source": "ps1",
+      "artifactId": 17521218645,
+      "sha": "0c17501751b0615bcd3df3f7f394a5f0f5ddce025c6daee56d0bb45947d35538"
+    },
+    {
+      "id": 4735,
+      "source": "ps1",
+      "artifactId": 17521218645,
+      "sha": "9cf5fe075815be074364922093f24a5e71e3bf81ba498ca51b496baebf152675"
+    },
+    {
+      "id": 4760,
+      "source": "ps1",
+      "artifactId": 17521218645,
+      "sha": "c6bd0e36e264a0c6bc1101e58a66fea7bafd558c7f712c69c1d58fa0b895d306"
+    },
+    {
+      "id": 4945,
+      "source": "vphas",
+      "artifactId": 17521218645,
+      "sha": "6c87832f5f5580bd006cc34e70977b9c138cc457f12d2997bbbc3f37301433e8"
+    },
+    {
+      "id": 4955,
+      "source": "vphas",
+      "artifactId": 17521218645,
+      "sha": "6356a44027a6dccff9ab724984a3cdf15476517f0fd0c0db43da68d1d0ddb401"
+    },
+    {
+      "id": 4985,
+      "source": "vphas",
+      "artifactId": 17521218645,
+      "sha": "a8bffaaf201285848dce8cb0a9365ef9f5049770346968a77b3a9140b56b2263"
+    },
+    {
+      "id": 4989,
+      "source": "vphas",
+      "artifactId": 17521218645,
+      "sha": "f7d49dd4045d42c0292c29aab1ac3d0d2e69f8f326fffacad2c5eea57a4b799b"
+    },
+    {
+      "id": 4993,
+      "source": "vphas",
+      "artifactId": 17521218645,
+      "sha": "f117edc86e30c7b5865fdabd69efffe3d41fccbfc14f9e8327279c9e45a58c1b"
+    },
+    {
+      "id": 5017,
+      "source": "vphas",
+      "artifactId": 17521218645,
+      "sha": "ae19f21b516fe14a9085f7b64fc81dbffee094354c970e3c0bfae574287ec689"
+    },
+    {
+      "id": 5229,
+      "source": "vphas",
+      "artifactId": 17521218645,
+      "sha": "0b0b48de055b2f115d5ecee00573f5f179a2e79000ea96926832157ead8e9c86"
+    },
+    {
+      "id": 5310,
+      "source": "vphas",
+      "artifactId": 17521218645,
+      "sha": "1359797ea76ffb32bd1c3f3bcb8be3395875563e0ad2e25e8186fff8fe62f8d5"
+    },
+    {
+      "id": 5320,
+      "source": "vphas",
+      "artifactId": 17521218645,
+      "sha": "df188e22fe5ee7fe322d11bdc3a0b72b5dcc2bc104280a5170c7ffe7a6c78fa4"
+    },
+    {
+      "id": 5330,
+      "source": "ps1",
+      "artifactId": 17521218645,
+      "sha": "6d03eba3e6517c866ce071ede9b34228ca9a789d828b87721caedf8ed43315af"
+    },
+    {
+      "id": 9960,
+      "source": "ps1",
+      "artifactId": 17521218645,
+      "sha": "273da45420a65f343db03d6aa18f545bc4221b34cea921ad2d16cf8e9f3885a2"
+    },
+    {
+      "id": 14557,
+      "source": "vphas",
+      "artifactId": 17521218645,
+      "sha": "02c391b32aba5699caba1cbe3502373ec9f011c511e9dec2065ba557c5d1b642"
+    },
+    {
+      "id": 15150,
+      "source": "vphas",
+      "artifactId": 17521218645,
+      "sha": "ace55459e2ddac64abdc536187437f79ba791111a3577555b93136cd161b4944"
+    },
+    {
+      "id": 15371,
+      "source": "ps1",
+      "artifactId": 17521218645,
+      "sha": "91dc47f300e67a5b5b646ef4725ed7365d5589e142aec5ce99cbb30d3da75424"
+    },
+    {
+      "id": 23910,
+      "source": "ps1",
+      "artifactId": 17521218645,
+      "sha": "e2f0b113a080b9cede485419f6609f04d81d73d86227bc6e1afe6e72b3f37fac"
+    },
+    {
+      "id": 31812,
+      "source": "ps1",
+      "artifactId": 17521218645,
+      "sha": "8d9760fb95c3ce2e1c261a62ac7e822b63f13bd3fe8969b352738a4fb0411d82"
+    },
+    {
+      "id": 32934,
+      "source": "vphas",
+      "artifactId": 17521218645,
+      "sha": "da92e5417e45a37f2f0a748acfb55c7e06e8ceb9e7943b266808a0ba52a50aa5"
+    },
+    {
+      "id": 4248,
+      "source": "vphas",
+      "artifactId": 17521218645,
+      "sha": "12dcfa264ac046eca25a1e42b334d6c2c87af0106e9e2247c17024046bf5fe16"
+    },
+    {
+      "id": 4277,
+      "source": "ps1",
+      "artifactId": 17521218645,
+      "sha": "21913f315612d137664730d7cb813010c2691c94c6eade9301b8628b4e112bdd"
+    },
+    {
+      "id": 4322,
+      "source": "ps1",
+      "artifactId": 17521218645,
+      "sha": "bb36ab153064c647c5de6cc2c83a36a9c6f9d44b9ee13a9170d28871feecf871"
+    },
+    {
+      "id": 705,
+      "source": "ps1",
+      "artifactId": 17526151137,
+      "sha": "4bb88ec051b44b397614e0012b09359bca884cc74b4857a4f4e98ed9b84279b7"
+    },
+    {
+      "id": 17897,
+      "source": "ps1",
+      "artifactId": 17526151137,
+      "sha": "a1790f46360771c36401943e91787d23115d88bc9af4a86dba54d96562b8a254"
+    },
+    {
+      "id": 4453,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "44f51b686f885a7e9fec97ce2f97224f0b25420eaa27f781ce4c4f2ad0101e44"
+    },
+    {
+      "id": 4478,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "7f8640391c1f1db751ca6d6cbd44b0ddbc8ff72d2d2c6e755c9593e5ca9d1218"
+    },
+    {
+      "id": 5005,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "fc1d14b62972b494c0cebce0a96d3b0844f0cbf0a3fa92c9991e7bf552fb2924"
+    },
+    {
+      "id": 5313,
+      "source": "vphas",
+      "artifactId": 17523393142,
+      "sha": "46ee1ceac740e5d3261878f7bea9d65cc82ed38e89ac5d51df87d36dac028d18"
+    },
+    {
+      "id": 8789,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "3b2ac604e92556b49c493f0184004b0d6b1bc2a46c20e2514f9c7de2e3a1eba3"
+    },
+    {
+      "id": 15367,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "75d2355b4900a52f469c61050bfc6d54fb7d0e7ea8b630a7c8ebcfff24e0848e"
+    },
+    {
+      "id": 17408,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "8a198815da674c8a9e938b10ec80f70ec9386d795af60c2303e38578ac8da39c"
+    },
+    {
+      "id": 23338,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "1972d2ba75c17ca3d304ad6aafe53c04a1aa6576d4486fb55e86629cf9de48f4"
+    },
+    {
+      "id": 23369,
+      "source": "vphas",
+      "artifactId": 17523393142,
+      "sha": "0a92a6e9c610391261e001486b4cf8e439daac7f8bf1cb8b659101627deee36f"
+    },
+    {
+      "id": 23483,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "66c49960ae09ef0d169564ecc004ecaf00a8767c1f8f85f4998bfb3a6320676a"
+    },
+    {
+      "id": 24024,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "0f2a9efbff92d9fad0aaf99d496757eeed4ab5e08e5a450504d198cc3ff8d4d2"
+    },
+    {
+      "id": 24026,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "25c32533bc496db10fcec6a7225d4d3b06781ff741cd08f130fa5834da25231f"
+    },
+    {
+      "id": 31182,
+      "source": "vphas",
+      "artifactId": 17523393142,
+      "sha": "a21f859db316402f807e6b43d5a972372d0e2e1931bd2e8e0e50aa43ca0d5856"
+    },
+    {
+      "id": 31513,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "68339e3ba20c2fc5f3de1f4e8d9a9d156f6a106305038a65fe6f92308d8b3eb5"
+    },
+    {
+      "id": 31889,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "e48a7510eb93222f47905bc9a8ac7f7cfdef925d76edfbf233e314d03d206659"
+    },
+    {
+      "id": 31912,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "1c2b08d0f9dd1f110490cae9ad13c39dc0adc586cbe63e392f29f21bfc7a9a4c"
+    },
+    {
+      "id": 32984,
+      "source": "vphas",
+      "artifactId": 17523393142,
+      "sha": "625efc5fb2a140627ccc069e71a76ddf54147712de09406bcc1489f8dc28c8cf"
+    },
+    {
+      "id": 32985,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "c91b9e56ef5869caea5f42e60099d4e32d5328b2b2a39091b4b60f27d91f37bd"
+    },
+    {
+      "id": 33004,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "0efa7216df32858b563c9a280957c0ff5d7aff7af23f1c3c9df15a6dbfa445db"
+    },
+    {
+      "id": 1174,
+      "source": "vphas",
+      "artifactId": 17523393142,
+      "sha": "025aacd1794f0721927184db2d10d9661673685643017999c9098b4148ef7ec4"
+    },
+    {
+      "id": 4469,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "f5093d21d7f2b626bff962d30be8b951209a275dbc3c1e92b71921883681b28e"
+    },
+    {
+      "id": 4592,
+      "source": "vphas",
+      "artifactId": 17523393142,
+      "sha": "6704e2e94bafdc66d36104caf5f8ab0c9751070546d0f78214555f23e7171891"
+    },
+    {
+      "id": 4593,
+      "source": "vphas",
+      "artifactId": 17523393142,
+      "sha": "71f807c166036692072271ce4e6ff8e5ed20574e25db53d898e4dc8328c47f18"
+    },
+    {
+      "id": 4603,
+      "source": "vphas",
+      "artifactId": 17523393142,
+      "sha": "d9a3fd61d78c152e4907e7f1d621a003f1afc16b733536fd6e5e8d4f89795fed"
+    },
+    {
+      "id": 4607,
+      "source": "vphas",
+      "artifactId": 17523393142,
+      "sha": "446f2344e2106751b795b0488bb6d3a9eccda0a4043c1552a6416fd1c0ca4edc"
+    },
+    {
+      "id": 4633,
+      "source": "vphas",
+      "artifactId": 17523393142,
+      "sha": "f6b8f62c31aa9ca2b0003e70f62e30623f7c7cc261f8d1d000e37c6a51d1757e"
+    },
+    {
+      "id": 4636,
+      "source": "vphas",
+      "artifactId": 17523393142,
+      "sha": "33e4d0e651e58f2f6050eceadf1a99bdfe866e3fcea96f6188dff01db5f05838"
+    },
+    {
+      "id": 4640,
+      "source": "vphas",
+      "artifactId": 17523393142,
+      "sha": "9c6319364607124473dee92fcc01f50ac6c7f513174baedfe8d7ab3d3970075d"
+    },
+    {
+      "id": 4643,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "ea32a48b9c3f3192fa8f06c2daad2f005017b42835b051c84ce0004f42a862cc"
+    },
+    {
+      "id": 4644,
+      "source": "vphas",
+      "artifactId": 17523393142,
+      "sha": "20fb6ecc3a9f331ffcbc6c9ee92d2a5141c4c3f3824fa75d74882ca7f32de7e1"
+    },
+    {
+      "id": 4648,
+      "source": "vphas",
+      "artifactId": 17523393142,
+      "sha": "32496dbdeb2b4f1a413cc5ba36b30d5ba071ca91857a999f20ae4e60b67ac4d0"
+    },
+    {
+      "id": 4668,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "af20d09a638f1b37b4c4bc3257e0a1b37a93f689b98c67054acfb9c7d25c8b52"
+    },
+    {
+      "id": 4673,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "778811629504c86443bbe8bda1c8075b103ba00419fcae686dce3e496ea9e18e"
+    },
+    {
+      "id": 4678,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "101e20cf9023f2035af34ab4e132ce8eb478de102b10f4b04639822fcf66437c"
+    },
+    {
+      "id": 4679,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "3838bc95920a118bdc85bd9406e06ee5602372985b714269ce84558552fb024e"
+    },
+    {
+      "id": 4698,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "c84e06d2f4700fada26b0f1134127ffba5c4bf5289b7fe17da8d26adecf192e5"
+    },
+    {
+      "id": 4701,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "0db8699172796253d29501668f13e86aab5f1febf6b34ad03ef0404d222500e9"
+    },
+    {
+      "id": 4710,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "eb1e9a6730d560ec0d5f202241774fbcc0f1ce7ecf12792495d419634453de9a"
+    },
+    {
+      "id": 4734,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "511e926351af9d31d972d7301a57ae076e9dd4d2a3d13c96b804b5b3d89ce062"
+    },
+    {
+      "id": 4737,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "3f1dbe5ac8394d992cd9ef4a3140a608dd2fd562aab77508d3132961d2493ff5"
+    },
+    {
+      "id": 4742,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "ff7656785d55a66b267fed161088e9e76708f91861f1dfc85ae257134c1cb7bb"
+    },
+    {
+      "id": 4750,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "4dc3afb19b823ea98306054c4d747c5b4f39be24dcea712c77692b7fb9dfc153"
+    },
+    {
+      "id": 4752,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "35453dd27a94489770de3ba2025a107c1bf4b467b658a46cbe8d89921f2e0667"
+    },
+    {
+      "id": 4757,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "2acd60ef5dc881e4a667b4adfd7c06ae1ad2ad86cd16add2fc0ee0ca39142f74"
+    },
+    {
+      "id": 4758,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "3c2ddb8b0aacdc0c41d219f3be0d377da578c6e656199f6b53a733afa921d40d"
+    },
+    {
+      "id": 4761,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "dd03c9dd2451cef80b613acf4a0eba8b1a9f14b570de59c22117c14bc8097590"
+    },
+    {
+      "id": 4773,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "81ec5cc1ad2e2a6f78a3951c4349e37331107079103f6b95c97ebefc7cfb04d8"
+    },
+    {
+      "id": 4777,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "a886b48b29da5532689ba7fa7d0ea35792d6a88f553c3166aa7c857ca541826c"
+    },
+    {
+      "id": 4779,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "7a135325ef3a9db425a9ffb2f614e9a3b36fd864c0359ef43b19c83438cf0c4e"
+    },
+    {
+      "id": 4781,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "cdf3013401b4c6f596af2104fd3f289b13fc6cce04ec4af31827a765e8f6e407"
+    },
+    {
+      "id": 4860,
+      "source": "vphas",
+      "artifactId": 17523393142,
+      "sha": "34b7e87d3066ae02b4b44542ca676d1fa46acf45c97095f4a95c05cb973ae109"
+    },
+    {
+      "id": 4905,
+      "source": "vphas",
+      "artifactId": 17523393142,
+      "sha": "fd19ce7f1daa0edc6c91bd2d7231635f872634ae8bf6ca0231cfc2712bef03f5"
+    },
+    {
+      "id": 4934,
+      "source": "vphas",
+      "artifactId": 17523393142,
+      "sha": "130af5e8f98b5335b241336991e932ac632e02b56d7a18eaf71375bd342a5f95"
+    },
+    {
+      "id": 4971,
+      "source": "vphas",
+      "artifactId": 17523393142,
+      "sha": "3868464898aa93aa6f97688d91aed55312a2add24618b152155f7fa1321685b6"
+    },
+    {
+      "id": 5012,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "88901fc4e4db6ffb22d39642d05972f45842308b9a414ba69229578720b6fdd5"
+    },
+    {
+      "id": 5034,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "5310d1d585e783feec889877bc8c13458d5203c3d31330d722251d2a3a41dacd"
+    },
+    {
+      "id": 5035,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "ed16bd6aa379f7e2f4032cac1285882aaff4d530135539ca49e5eae3323596af"
+    },
+    {
+      "id": 5037,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "6903808d484656e620dd54ae41cd78ee329542db0f306dad21940577c37a8ea5"
+    },
+    {
+      "id": 23914,
+      "source": "ps1",
+      "artifactId": 17524147362,
+      "sha": "a73a143fef2751a46b87cd02e971e0d50820cb5a8e7b1b098e6016e77d830c6c"
+    },
+    {
+      "id": 23915,
+      "source": "ps1",
+      "artifactId": 17524147362,
+      "sha": "8f1b405b52b2c770c1ecf188d08a52af1ef04efe9cb03b4223d1a552d2720270"
+    },
+    {
+      "id": 23917,
+      "source": "ps1",
+      "artifactId": 17524147362,
+      "sha": "6c0dd1a7e95e253fbb6bf67657e1e16f35ea1967fcfff371f6e0bb98f1b99700"
+    },
+    {
+      "id": 23918,
+      "source": "ps1",
+      "artifactId": 17524147362,
+      "sha": "7df751a5baeec46252a489d77473041b0d1cfa2a543fe175809a084f9afec18c"
+    },
+    {
+      "id": 23919,
+      "source": "ps1",
+      "artifactId": 17524147362,
+      "sha": "56ffb059811ec58ea8560d281a5a2e65799f9284b8ea8cc3a623dadbaa7749f1"
+    },
+    {
+      "id": 23921,
+      "source": "ps1",
+      "artifactId": 17524147362,
+      "sha": "8169390fed6d756a2b8d24111869d50c782e906369d1f17910efce3aa6716114"
+    },
+    {
+      "id": 23923,
+      "source": "ps1",
+      "artifactId": 17524147362,
+      "sha": "92c5bdbf5840f4ee17b502e259175c902a53fa0e00aabd28e4b8184f9df61fd5"
+    },
+    {
+      "id": 23927,
+      "source": "ps1",
+      "artifactId": 17524147362,
+      "sha": "d99a3e25f889f967a59413564c41fbd3a675c24a0cccf0a3833341f87957bfda"
+    },
+    {
+      "id": 23930,
+      "source": "ps1",
+      "artifactId": 17524147362,
+      "sha": "dfee1172c0ab2b7df6e740687e4eab12870d5348815cfc8394a8f6e96b0b9d08"
+    },
+    {
+      "id": 23931,
+      "source": "ps1",
+      "artifactId": 17524147362,
+      "sha": "fa0cbece1dc57b08de704b41e6ccb9cc02e99847a0e32b028bcea34c02f4baf3"
+    },
+    {
+      "id": 23932,
+      "source": "ps1",
+      "artifactId": 17524147362,
+      "sha": "f09c146174409ae7f97342028e75ec7eb6e9627be1640fc6d6931a745a70090f"
+    },
+    {
+      "id": 23933,
+      "source": "ps1",
+      "artifactId": 17524147362,
+      "sha": "3db96f81e1f846d65751d41d9e6d45c3be10c3a0e60edfb2e00374cd5203eba1"
+    },
+    {
+      "id": 23934,
+      "source": "ps1",
+      "artifactId": 17524147362,
+      "sha": "7ffdd5f51959095a6c259fa371fc5f35123b8743972810e6b8e5e16fb951e398"
+    },
+    {
+      "id": 23939,
+      "source": "ps1",
+      "artifactId": 17524147362,
+      "sha": "aae555e6690eab6f8c73af5830e1e681c30ed83580e515b66a2672cac13f2257"
+    },
+    {
+      "id": 23941,
+      "source": "ps1",
+      "artifactId": 17524147362,
+      "sha": "98072bcda31518a30b770dbb7ee2ebeaf8f6c5f74a62791393b197b77a96966b"
+    },
+    {
+      "id": 23944,
+      "source": "ps1",
+      "artifactId": 17524147362,
+      "sha": "5f5de42af1b1d8c16a59e11168bfe593692bfafbf7b925ac5ce35e2bec5a07b6"
+    },
+    {
+      "id": 23945,
+      "source": "ps1",
+      "artifactId": 17524147362,
+      "sha": "2b29e41914789c12dfc769443bdbe5706a45c92e2ce6a52895f286b84e8c2733"
+    },
+    {
+      "id": 23946,
+      "source": "ps1",
+      "artifactId": 17524147362,
+      "sha": "4f6c9713c6025e677ba61865a084e67a79e5c5a177c91d62fcd0bc060daf326a"
+    },
+    {
+      "id": 24029,
+      "source": "ps1",
+      "artifactId": 17524147362,
+      "sha": "f324e298736dfd8d294ceb99dc55b21a0adf2d70037c1b21e969c2c748e27822"
+    },
+    {
+      "id": 24033,
+      "source": "vphas",
+      "artifactId": 17524147362,
+      "sha": "2ff4d89b808a8359db19dc2d9c162ece787464fcbaa4edd5d8f6e1ce9e2d1226"
+    },
+    {
+      "id": 24035,
+      "source": "ps1",
+      "artifactId": 17524147362,
+      "sha": "88725ad91ed1ac0a4b1ef556cb02252cd675b872be176ad61ac1f8a5bffc430f"
+    },
+    {
+      "id": 24043,
+      "source": "ps1",
+      "artifactId": 17524147362,
+      "sha": "d240ff70bde69a00aee8116c17da4753f7fdb0f2fb06b97bbfe62a1abf66e1db"
+    },
+    {
+      "id": 24130,
+      "source": "ps1",
+      "artifactId": 17524147362,
+      "sha": "513525d263d58bb9e3714e3ead20995784147f8170ad989651afd341d613b500"
+    },
+    {
+      "id": 31862,
+      "source": "vphas",
+      "artifactId": 17524147362,
+      "sha": "9b291c2111563bd362fe985fd2c02bd244e8d2c47f5c2f1216ad71d268d0cc4a"
+    },
+    {
+      "id": 31888,
+      "source": "ps1",
+      "artifactId": 17524147362,
+      "sha": "9a2e2914ecd3e9defd26a97250395fdb4d15987a440376afb11df3715082c7ce"
+    },
+    {
+      "id": 32925,
+      "source": "vphas",
+      "artifactId": 17524147362,
+      "sha": "0db0e796412f04cdc9a1f3f843008c32dd6a80541631e71ba4a4295ac3580701"
+    },
+    {
+      "id": 32981,
+      "source": "ps1",
+      "artifactId": 17524147362,
+      "sha": "8602134a7c96b0ad5a6befd3dc73a895effe6262828fa858fe9e0a7b03f45fda"
+    },
+    {
+      "id": 32982,
+      "source": "vphas",
+      "artifactId": 17524147362,
+      "sha": "83232f3b0fe5c0044e44cd100bd117034086b122807f6ffa3c8cd6391f6b8d39"
+    },
+    {
+      "id": 32983,
+      "source": "vphas",
+      "artifactId": 17524147362,
+      "sha": "8109701814a039829e495b7bd8fe85ead8604eb272f11b3dd82d79b699849362"
+    },
+    {
+      "id": 33193,
+      "source": "ps1",
+      "artifactId": 17524147362,
+      "sha": "9a422f9f45b7c62029904afa8e1af9919db39b2a81cd015b5803fe31b8d9842c"
+    },
+    {
+      "id": 33281,
+      "source": "ps1",
+      "artifactId": 17524147362,
+      "sha": "2bf985a23ce48501eeda1b9effefa4d08152be64b36e0aff7f8806c4f4304c41"
+    },
+    {
+      "id": 33354,
+      "source": "ps1",
+      "artifactId": 17524147362,
+      "sha": "b5c8cae0fc2a080b6b112ae891033c799f9f7482dd893e66a703d20420755420"
+    },
+    {
+      "id": 33702,
+      "source": "vphas",
+      "artifactId": 17524147362,
+      "sha": "91e66590c9bf043c028122a0e56f5bc97c0e66365b72071d7baeeb3310086c67"
+    },
+    {
+      "id": 33705,
+      "source": "ps1",
+      "artifactId": 17524147362,
+      "sha": "48193cfcad3489735143ba3c5f97e1a332e4f59745d2d1a4a8cc4a8a0ab05654"
+    },
+    {
+      "id": 5041,
+      "source": "vphas",
+      "artifactId": 17524807189,
+      "sha": "02b13b959add08fe5dcae2778bc1d2b20cbc9e95c6be15084e7beb6a0c7931c7"
+    },
+    {
+      "id": 5044,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "eb74d5cd06d735f6d7f79d3e2e9db0e333ad268db3780953c3f1adeb4a24eed1"
+    },
+    {
+      "id": 5049,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "ba4ccfe2787121ad151da37b055137464ee587440d2b413f28ca628063b86e48"
+    },
+    {
+      "id": 5057,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "a111372ee5aab073a9cb5268d1b1b2da02b399881b3f9c14372db2ca27c3fcf1"
+    },
+    {
+      "id": 5062,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "eb6af145b83bb8e76b773ef79858609d742aacdcd941936c5063cd44c69ce686"
+    },
+    {
+      "id": 5237,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "b03ac87d301e144f8a281030007c0776760ec503290e78832ac4b539cb65a81e"
+    },
+    {
+      "id": 5258,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "a20a07d583ed487308b69f31c682d177149d9c5474cfc605db9feb2ad5c8acd3"
+    },
+    {
+      "id": 5263,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "44d8a6ea716ed9b0324039f6905c07d9ca4e5ed448df06a88971d5891a36ee07"
+    },
+    {
+      "id": 5264,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "5b5ba3ae547719ab0ad99c4f7fb7d95ae4ee3dd63d0014049854f9d9a2196878"
+    },
+    {
+      "id": 5302,
+      "source": "vphas",
+      "artifactId": 17524807189,
+      "sha": "e95f44c0a1024a99523dc5a29eb9e0a9fa6ddc38531e8c41c0d41cc63f4a20a8"
+    },
+    {
+      "id": 5307,
+      "source": "vphas",
+      "artifactId": 17524807189,
+      "sha": "2986cc10c2501e870d8381cc3bad63d049bfea777a547d99a381096adef4fcb5"
+    },
+    {
+      "id": 9900,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "1c038e9eeb6114effd8e7a3915400e3e2ba51b481f137834d4a6471ce7dbf399"
+    },
+    {
+      "id": 9944,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "fed678352b7fd76f0c6675e4dee8ff370a7f30bf8ca36313c37fc85499071961"
+    },
+    {
+      "id": 9947,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "38e8a157fa672f70089348f3e7f056e7ab4284e14188d93cfee7dbd0d05310cf"
+    },
+    {
+      "id": 9948,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "5dedf0451eab9cfddd5a1c1f92da82d7787a445736dae192bc3810b12ce2bc76"
+    },
+    {
+      "id": 11309,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "253ae17cb8c7eac07ad2c25762454495178417aeeafc98a9724b945cac8df9fa"
+    },
+    {
+      "id": 11341,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "775a8ba3597c900b747370aa16885ac325d8260d9a01523273766ea34cd35cf1"
+    },
+    {
+      "id": 12625,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "76d988d398277c28b3a729b9fb6ad70e4d7ebb549f8a202c21e161fab75299c1"
+    },
+    {
+      "id": 12702,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "9277f9414e67866954b1648ef265c99764ab95182cd09bdb0764552bd73b86b7"
+    },
+    {
+      "id": 14466,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "3e06298c848c9f824b3bd75961f48e95a571a52f193b988282fc12951a6e0711"
+    },
+    {
+      "id": 14934,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "aeb96cc0a9a0edee11e309154d1b1c97480537bcc6bf1bad3a97f9e04f6d4081"
+    },
+    {
+      "id": 14967,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "7339255d7e8a3b310d68b21758cc8601024fccfc8061a34c2607cc9bd6c383af"
+    },
+    {
+      "id": 14973,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "b38b243211d6ea6b55b0e91018d41f64e141fd011a426153dc97bc8ffbd18ccb"
+    },
+    {
+      "id": 15159,
+      "source": "vphas",
+      "artifactId": 17524807189,
+      "sha": "bc234d573962bcc0d30f6b3c21a06a696c2ac1788dfb84bbc7188973c28a69c5"
+    },
+    {
+      "id": 15160,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "d2f4991e1e74121f732e26640bba87725943ce18874f4d108e7e9584fdf84c09"
+    },
+    {
+      "id": 15163,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "8b0b13d2f88e1612e2a637920510a14c38b91881c0c410e975b1f429e35d30d7"
+    },
+    {
+      "id": 15164,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "13206467bbfeb3d2622ff04c94730d13ad398eb81d3ae92f19635485925fddbb"
+    },
+    {
+      "id": 15172,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "72ca50ceb94001b2a3b9b2aca7962ca97879c067adc2714bdfe692258c09b2c8"
+    },
+    {
+      "id": 15368,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "edd9fa68340cfe06754202b83e0528cfc57a686810a6e9f58ab81608315847f9"
+    },
+    {
+      "id": 15373,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "7524f229c346090bd7e69317a7dbd32eca0e916f46c46925e46169f9287440f9"
+    },
+    {
+      "id": 15388,
+      "source": "vphas",
+      "artifactId": 17524807189,
+      "sha": "08db7579f62b2121b6196c8f7c534291b9301900fd70a46ed89273f65083308e"
+    },
+    {
+      "id": 15390,
+      "source": "vphas",
+      "artifactId": 17524807189,
+      "sha": "415864ca3219b5eb581115e0f39ba4edba536ac95bf5e39e741558fcbb981c21"
+    },
+    {
+      "id": 15391,
+      "source": "vphas",
+      "artifactId": 17524807189,
+      "sha": "531fd45ecd4e3e2b7d9b086ae7863c61519fc3ff9b3075566378e05fbb4c700d"
+    },
+    {
+      "id": 17407,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "7972c31c4881f8fb12ed9b14e70b191e253c10ad69a719e79ae5c75c8800029e"
+    },
+    {
+      "id": 17410,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "5449929f621ee7830b316c54433e1be4982c7aae6866afe791005c7ebec612ad"
+    },
+    {
+      "id": 17423,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "f261924f4906e223d88115a9048155891ff3551f1354b417ddff791cc3552808"
+    },
+    {
+      "id": 23141,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "9a74062b9b86a34fabe502276a969a8da5518722e4984423493b9ec57dc3bcc6"
+    },
+    {
+      "id": 23335,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "32eb70ca491f00043b0263c8293e8befdac5b941cf86fd6b6e5219f2c7fb011d"
+    },
+    {
+      "id": 23339,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "c314fd72e1c0206524619747aafaa32e14e589f51854a18fdccf41791f9a24ee"
+    },
+    {
+      "id": 23349,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "5032ce5fbbb5a7ed1fac3fb3b25f0395a87cbdf28d480b4f8a95808d43730298"
+    },
+    {
+      "id": 23350,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "a1845d441573df76d34dd188bba705e5f6871076da2b89e9a03b4a0653515728"
+    },
+    {
+      "id": 23380,
+      "source": "vphas",
+      "artifactId": 17524807189,
+      "sha": "4ee002f93f2b960a432a38ae6dd137b2d1704df7c1eae390d17ae7cfe7eb0115"
+    },
+    {
+      "id": 23626,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "d081f71a3fd0cdf6b0d234446f1b3672f4cd1386d21e66fe8dd050e3e5b678e1"
+    },
+    {
+      "id": 23633,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "4e10dcde47e839e374ad5bfe351c16a61f163087279a6d186038c50f944ebc3b"
+    },
+    {
+      "id": 23643,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "fcaf89850f4f197d297809a1ac5fc33186e68ac7a57b7fcf8930373dd91f627f"
+    },
+    {
+      "id": 23671,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "6ee62a45ae3ec2ad039f4936892e2bb84b1a03e56dbc0e8fd89a9cc97c791f8e"
+    },
+    {
+      "id": 23674,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "0df6158cfac7cec96faa53c5ce800caff0c1c729d765701f0f1efdc2b18043a8"
+    },
+    {
+      "id": 23685,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "c39255a1c4f1be1cd0912a9bb8c08a5ff12e8a04dd05f583c397e1e4b80b9985"
+    },
+    {
+      "id": 23885,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "9ce86a3372fdf26ab24718d31632be52d0b1f10825bc068c406d627b722851cb"
+    },
+    {
+      "id": 23886,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "68bd3e1fabf2f89a069ffc63d0ca731317f784619fe4da9f1cf9498b7fb558a1"
+    },
+    {
+      "id": 23887,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "6b69c2ebf1c6ca5b6269423b87e83b626a9d8af98363cb35432c9be3a72c4b12"
+    },
+    {
+      "id": 23889,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "cf40608d04ccbf050d54fc824552637102b3aa4f96d0696bdc08b3af2de5d59f"
+    },
+    {
+      "id": 23895,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "58fd9d0e4dc9e39b5577f343fa9a850f0f13b4e36687727d94af249ad419803c"
+    },
+    {
+      "id": 23898,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "e3250eceb4f8445abbc31b3b9278918b567f07fdcd6550134d421124bbb3a585"
+    },
+    {
+      "id": 23901,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "4c34129cc60ac4e2a448fa3373c3f38f7de71a3869e8aa1b18801211c941c8c5"
+    },
+    {
+      "id": 23903,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "e71c96e43f168babc3b4e96680e0ed405da65e7b6c986b63b78ad170006c0334"
+    },
+    {
+      "id": 23904,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "d576fb22fde88e1c4a909650c69944ae8350f988111874441a7e7d3377268d03"
+    },
+    {
+      "id": 23906,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "9bdb6c7a89bf44b920b8d1c0132ff1b3f5848a5b6459e7115fbdadd2c562227a"
+    },
+    {
+      "id": 23907,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "e37a9f9faac58d2b1b541d222d144d567277cf3aa3928244862b78ffe8426d00"
+    },
+    {
+      "id": 23908,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "76c9714b7ce8a188f02787feb7eabe4e047227a203d1d2f7079924193fe665e0"
+    },
+    {
+      "id": 23909,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "a31d50dd73ec6892423bd8ae0eed61794561353a73078cdd590b1adde682db25"
+    },
+    {
+      "id": 23911,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "9040bb7068d86952d5f0a381325aefbdb42a1a62598df0dadc3b7546fb68c1b2"
+    },
+    {
+      "id": 23912,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "a283aacd85fabe2847534695c82307220a1364cb3b8b890702c6cbef667f96f6"
+    },
+    {
+      "id": 23913,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "6f0637a9ac1066ff5be99375974b74df7a37905e7f80b1997f77339dd0e38860"
+    },
+    {
+      "id": 2695,
+      "source": "vphasha",
+      "artifactId": 17523579972,
+      "sha": "f5aaff66d08e78ac3c45016b1e0ab695372f76545e83209cb89afd06d0a74c14"
+    },
+    {
+      "id": 2600,
+      "source": "vphasha",
+      "artifactId": 17523579972,
+      "sha": "ae6e3b8b74efe4be11629a7516c0ccf2afe79be155f808daae6ffeb71c9fe029"
+    },
+    {
+      "id": 2829,
+      "source": "vphasha",
+      "artifactId": 17523579972,
+      "sha": "8ee454c839ed372a26c42aabfccd69508341b5d4dfeca66ac184884205411cb1"
+    },
+    {
+      "id": 2555,
+      "source": "vphasha",
+      "artifactId": 17523579972,
+      "sha": "eda24d97a55b0afffa1141d922de763d9dfce9eb4af9b14342d81dd2e1c45b2b"
+    },
+    {
+      "id": 33798,
+      "source": "vphasha",
+      "artifactId": 17523579972,
+      "sha": "349c7087aa0da1c02cbbab82081c3bf6f47a9b20b81004e36fd626b837838575"
+    },
+    {
+      "id": 3286,
+      "source": "vphasha",
+      "artifactId": 17523579972,
+      "sha": "2c3ed2ce442d4915292a271811f17c02868f4040808d2855a21d9cdd26d0a7d7"
+    },
+    {
+      "id": 2537,
+      "source": "vphasha",
+      "artifactId": 17523579972,
+      "sha": "796edc46ce9311ce6fc2acbde0a85ea01bef0b2f4dccd69a7400e305e4b1e7ed"
+    },
+    {
+      "id": 2659,
+      "source": "vphasha",
+      "artifactId": 17523579972,
+      "sha": "5c5bef6131caddf1b30e328bd982e27db763d7fc5eb4c3aaa541d87f7bb45e3a"
+    },
+    {
+      "id": 2572,
+      "source": "vphasha",
+      "artifactId": 17523579972,
+      "sha": "0a04f72aa131d1927e4d60767856e3c9000be9f9172acc2a22cf608d799fcb9b"
+    },
+    {
+      "id": 2904,
+      "source": "vphasha",
+      "artifactId": 17523579972,
+      "sha": "f893e51fb915c4206d8faf2c02fc90d6b5b654a88be612ac77d7eb8b5e04d335"
+    },
+    {
+      "id": 2091,
+      "source": "vphasha",
+      "artifactId": 17523579972,
+      "sha": "75e8237e3ea6f4860c7cf18f3cf19cfb96fd22632abb9a5bbdb3f189455f83e0"
+    },
+    {
+      "id": 3080,
+      "source": "vphasha",
+      "artifactId": 17523579972,
+      "sha": "fabe9af49eb0cf27e8d08858a478ee48edd8523b8363819f7a259e6732bb304e"
+    },
+    {
+      "id": 2292,
+      "source": "vphasha",
+      "artifactId": 17523579972,
+      "sha": "1c00edf615350b86e82c8b20dd938838a26623fa89d373af86846b5815e3c9f1"
+    },
+    {
+      "id": 2653,
+      "source": "vphasha",
+      "artifactId": 17523579972,
+      "sha": "82c98132be9176a795a02c79b89aaaa12e1667e30fddf6d9c1e21fe890756adc"
+    },
+    {
+      "id": 2490,
+      "source": "vphasha",
+      "artifactId": 17523579972,
+      "sha": "c7031a2ae5ceddc88f433d118cc81f2655e437b0b6e4c911bf616c63ed6d55e8"
+    },
+    {
+      "id": 33879,
+      "source": "vphasha",
+      "artifactId": 17523579972,
+      "sha": "ba7aac49260322c7fe4b5595048aa8dd9ad1afab52f46b5ae0820f069587c225"
+    },
+    {
+      "id": 2793,
+      "source": "vphasha",
+      "artifactId": 17523579972,
+      "sha": "315fec1cff8bc981fd2765c12492aa1231ba88970cdb8215bafabb8f1984d6e3"
+    },
+    {
+      "id": 2832,
+      "source": "vphasha",
+      "artifactId": 17523579972,
+      "sha": "ee0e7619959eff431f53059015b0a4b4a75bedc6ad0e246040c65951e4ebe322"
+    },
+    {
+      "id": 3255,
+      "source": "vphasha",
+      "artifactId": 17523579972,
+      "sha": "019ab55bcf1b7e21725368cf570d71529c0f73b84a055be8ee9d1d39ae8d4d81"
+    },
+    {
+      "id": 2449,
+      "source": "vphasha",
+      "artifactId": 17523579972,
+      "sha": "af96eb79553c6e987652304e724eb10ac90b6008774a16177ff48923df19aeea"
+    },
+    {
+      "id": 3081,
+      "source": "vphasha",
+      "artifactId": 17523579972,
+      "sha": "f4b38a2f9e0e4de52a7509ecbbcafcdb77e3093aad424bce8a59f7a0b062b1d6"
+    },
+    {
+      "id": 3066,
+      "source": "vphasha",
+      "artifactId": 17523579972,
+      "sha": "4f9e2c4e4139476d076b38df10f7b27afb3f20b0404d44832f0b70abc56b8151"
+    },
+    {
+      "id": 2459,
+      "source": "vphasha",
+      "artifactId": 17523579972,
+      "sha": "27c57801231fd6a3abb5dac279c6f526f6c9608cd3f1bf5a49be707b99ea62cd"
+    },
+    {
+      "id": 2838,
+      "source": "vphasha",
+      "artifactId": 17523579972,
+      "sha": "44198352cbf632ecf6282b8de0a3ee2916b6aebc3dcb522c9060a5652b142ec9"
+    },
+    {
+      "id": 996,
+      "source": "vphasha",
+      "artifactId": 17524147362,
+      "sha": "cff99bef71bd26f707f179bbcc709a89ddd2bc7b0e3799918d79d009cef5ac3b"
+    },
+    {
+      "id": 2915,
+      "source": "vphasha",
+      "artifactId": 17524147362,
+      "sha": "3c762f5dd639bb541e06e33517d94fb6fa6680330ec6fd5b7794343a8688cc9c"
+    },
+    {
+      "id": 2605,
+      "source": "vphasha",
+      "artifactId": 17524147362,
+      "sha": "f3a1b8ea6570bc2390b6d85a4056e5406e23c0f3bd3add945b5d9d42deed602d"
+    },
+    {
+      "id": 32326,
+      "source": "vphasha",
+      "artifactId": 17524147362,
+      "sha": "4f41d1d52153b80554e90a53ca8746366a639a5fa117548761df05c92e1b1b34"
+    },
+    {
+      "id": 33886,
+      "source": "vphasha",
+      "artifactId": 17524147362,
+      "sha": "04a0c70795597a52b6773d29c8ca29b433e53939a8bc79b36dbb94e9e4383c8a"
+    },
+    {
+      "id": 2614,
+      "source": "vphasha",
+      "artifactId": 17524147362,
+      "sha": "254a3d9b6fa939b32c527b4a5ab71ca8823dafb2f127e048775430138326d719"
+    },
+    {
+      "id": 2745,
+      "source": "vphasha",
+      "artifactId": 17524147362,
+      "sha": "ae413c154c934d2307a01bde62768547dd9e581b111af30492b9be0f253ad168"
+    },
+    {
+      "id": 2693,
+      "source": "vphasha",
+      "artifactId": 17524147362,
+      "sha": "3efb05fc512d1e9df94272e66d8759f78fe0d4157a02b75b3b77b8b6374c492e"
+    },
+    {
+      "id": 2660,
+      "source": "vphasha",
+      "artifactId": 17524147362,
+      "sha": "c2e014b917b7a6668b367fd738aca26946e870e7f38d045cda3f6bf097fc3051"
+    },
+    {
+      "id": 32033,
+      "source": "vphasha",
+      "artifactId": 17524147362,
+      "sha": "c42b8fec615b41c2b7c3595f15bc25048587dfd8281d03f80cacbd03e11f3373"
+    },
+    {
+      "id": 2937,
+      "source": "vphasha",
+      "artifactId": 17524147362,
+      "sha": "970c8b32c6403310757e27474160805e2513167b3cfae838a9c9c810bbd8c042"
+    },
+    {
+      "id": 23464,
+      "source": "vphasha",
+      "artifactId": 17524147362,
+      "sha": "78cc03ed525d0770fee42427f040e0d296960807db11f8a935ea4e110456dd91"
+    },
+    {
+      "id": 2955,
+      "source": "vphasha",
+      "artifactId": 17524147362,
+      "sha": "0c143ac872c8a7a2d9ecfa839873c1f3bc3005385ca1cca123955f8bd7e4c45b"
+    },
+    {
+      "id": 31823,
+      "source": "vphasha",
+      "artifactId": 17524147362,
+      "sha": "15723ff9bcb514e751dbfe0a31a18bb75dcd20522ad101fecbe0c5eedb1d9b98"
+    },
+    {
+      "id": 2077,
+      "source": "vphasha",
+      "artifactId": 17526151137,
+      "sha": "ef4220b0d680b9d15b1871aa1035c26db0ca02a6066249cc2de33c57df6dc6fa"
+    },
+    {
+      "id": 4224,
+      "source": "vphasha",
+      "artifactId": 17526151137,
+      "sha": "aa654661c58e2ad330a6ac270d229b3a4a162beea806dfe1b161b9ec7c598d83"
+    },
+    {
+      "id": 3257,
+      "source": "vphasha",
+      "artifactId": 17526151137,
+      "sha": "149deb3d7e20339e2d6212d5fb05da97d6b17c91dd44be1cf6942053772434e2"
+    },
+    {
+      "id": 3281,
+      "source": "vphasha",
+      "artifactId": 17526151137,
+      "sha": "a5e7acdca2411f2bfe9bff67262953c0aecd5339d8827caffcf25d0af157743f"
+    },
+    {
+      "id": 4222,
+      "source": "vphasha",
+      "artifactId": 17526151137,
+      "sha": "afa88d12d48362e785a92f3d6d8d160aff913ff38843d5e5071c11b47833aaf5"
+    },
+    {
+      "id": 2800,
+      "source": "vphasha",
+      "artifactId": 17526151137,
+      "sha": "e62236f5ecfe0d14e815516789dda69ce43ab371868d959f9df63f4c9cacdf3e"
+    }
+  ],
+  "compared": [
+    {
+      "id": 8200,
+      "sha": "8c458b0fea32c599e789da315756de420c06bde9e71efe58f740e5f4f41e243a",
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=512&height=512&projection=TAN&ra=291.43009&dec=14.59619&fov=0.13688888888888887&coordsys=icrs&format=jpg"
+    },
+    {
+      "id": 4431,
+      "sha": "f08d77ab1507d0639b0adcb9ce4578bcec8bc6b3ff48e89fd43f4200cd6f6812",
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=512&height=512&projection=TAN&ra=322.68917&dec=52.69639&fov=0.04355555555555555&coordsys=icrs&format=jpg"
+    },
+    {
+      "id": 4382,
+      "sha": "9553ae2ab9a14064a4d93ed7c61f18067363143fefcabd45e1da442804ce5da2",
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=512&height=512&projection=TAN&ra=310.32501&dec=27.585&fov=0.02255555555555555&coordsys=icrs&format=jpg"
+    },
+    {
+      "id": 23419,
+      "sha": "46b81d1e678d1ca94ca7b2655224cda8d7153f69af2056b31a5f44308edf370b",
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=512&height=512&projection=TAN&ra=301.63254&dec=9.43911&fov=0.020999999999999998&coordsys=icrs&format=jpg"
+    },
+    {
+      "id": 15666,
+      "sha": "9c7d7441cbc8b4d5b8c469e54bc8a571717dd77dfeb4046e535abafae79e7f89",
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=512&height=512&projection=TAN&ra=311.05913&dec=36.12701&fov=0.014777777777777777&coordsys=icrs&format=jpg"
+    },
+    {
+      "id": 23399,
+      "sha": "c976a568d83d7be1bdc998fb17f6ea3e3b2a6cf9fe2ef2440e6bb8dadf7421e8",
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=512&height=512&projection=TAN&ra=287.09871&dec=2.55067&fov=0.014&coordsys=icrs&format=jpg"
+    },
+    {
+      "id": 2496,
+      "sha": "d0ef2754613cc988efbbe7dcb8c835a290a616e51096813663f77de51c64af75",
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=512&height=512&projection=TAN&ra=285.40012&dec=0.00302&fov=0.0125&coordsys=icrs&format=jpg"
+    },
+    {
+      "id": 4248,
+      "sha": "7c92db429f31c6367969e498c50d5b37b7c6a4fb77f481798695c014435ef9cb",
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=512&height=512&projection=TAN&ra=270.01801&dec=-37.2837&fov=0.019444444444444445&coordsys=icrs&format=jpg"
+    },
+    {
+      "id": 31182,
+      "sha": "73685d437f7d25108c46b6b6f1906c6736eb50ce57f79cc559c8435395fd32ca",
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=512&height=512&projection=TAN&ra=119.73215&dec=-35.2478&fov=0.019444444444444445&coordsys=icrs&format=jpg"
+    },
+    {
+      "id": 4193,
+      "sha": "efa6491193dea4ad6432f205718ca2ba3b556a7f5e496af0c56aee42f80a03a2",
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=512&height=512&projection=TAN&ra=265.71072&dec=-36.22643&fov=0.019444444444444445&coordsys=icrs&format=jpg"
+    },
+    {
+      "id": 4247,
+      "sha": "7232b911ec36758821594cb524877d9d72279df02bab9972c09cd0a968016a28",
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=512&height=512&projection=TAN&ra=269.996&dec=-32.5995&fov=0.019444444444444445&coordsys=icrs&format=jpg"
+    },
+    {
+      "id": 4147,
+      "sha": "f65502f1e555ff24cad3241962340510766c4274d1682a9772db5548b41a83fd",
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=512&height=512&projection=TAN&ra=256.86899&dec=-36.3955&fov=0.019444444444444445&coordsys=icrs&format=jpg"
+    },
+    {
+      "id": 4989,
+      "sha": "77310c2eb4988562f4a0ba5b4066ce2df49e863dd1924058c6f33d1b138be95f",
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=512&height=512&projection=TAN&ra=238.36898&dec=-48.72298&fov=0.019444444444444445&coordsys=icrs&format=jpg"
+    },
+    {
+      "id": 4993,
+      "sha": "ac8d018b1f0a4164c813f5b3808633f0669ea79e07bdc075553834c866e327ae",
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=512&height=512&projection=TAN&ra=250.526&dec=-49.75156&fov=0.019444444444444445&coordsys=icrs&format=jpg"
+    },
+    {
+      "id": 5017,
+      "sha": "04b8e3d5d2d2d1e3105329296e10f6f1626b4cf67f1b5512a678862295b99f29",
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=512&height=512&projection=TAN&ra=266.577&dec=-34.2103&fov=0.019444444444444445&coordsys=icrs&format=jpg"
+    },
+    {
+      "id": 4640,
+      "sha": "22ea1f06406821255e1277b02c1f78ad63abb1ed494ef1aa9099b6a623f742c0",
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=512&height=512&projection=TAN&ra=265.36755&dec=-33.17257&fov=0.019444444444444445&coordsys=icrs&format=jpg"
+    },
+    {
+      "id": 1174,
+      "sha": "07896bbe1f89f4ccd1e9cf15e135c8ff1d733eff69cbc0aec6321bcc73767275",
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=512&height=512&projection=TAN&ra=264.82144&dec=-35.78302&fov=0.019444444444444445&coordsys=icrs&format=jpg"
+    },
+    {
+      "id": 734,
+      "sha": "9c40ce63f459235014bfb0fa8cbb46c0cf7281276ff373448a5b63d46ddbca2f",
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=512&height=512&projection=TAN&ra=99.98283&dec=11.10853&fov=0.0125&coordsys=icrs&format=jpg"
+    },
+    {
+      "id": 23281,
+      "sha": "83cc7c94919b10f16a25b836d0e7394bd97abdee02180d3ffaa4881b09427ece",
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=512&height=512&projection=TAN&ra=287.98428&dec=15.42367&fov=0.0125&coordsys=icrs&format=jpg"
+    },
+    {
+      "id": 23458,
+      "sha": "eb742a291ebdcf25e5a8ec7efbe38b96ee4cc9d48857ab1f5ab32b2415b23eb9",
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=512&height=512&projection=TAN&ra=297.60167&dec=11.04417&fov=0.014777777777777777&coordsys=icrs&format=jpg"
+    },
+    {
+      "id": 24024,
+      "sha": "d7b113588e2d432229667ffc572021fa29bff0ba221b33d791d06c4fbcce49db",
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=512&height=512&projection=TAN&ra=270.51974&dec=-22.27284&fov=0.019444444444444445&coordsys=icrs&format=jpg"
+    },
+    {
+      "id": 33004,
+      "sha": "d4ad9669d8b2991b1509073b1bd1f5b57a55f6295d1e8adcda8a05b52eea8331",
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=512&height=512&projection=TAN&ra=264.12343&dec=-27.25568&fov=0.019444444444444445&coordsys=icrs&format=jpg"
+    },
+    {
+      "id": 362,
+      "sha": "d2ca5ae0b25b3c55febdb53a0460a3fa1f47757538a2de29b5466c80369c8e6b",
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=512&height=512&projection=TAN&ra=285.5423&dec=-1.81259&fov=0.019444444444444445&coordsys=icrs&format=jpg"
+    },
+    {
+      "id": 23369,
+      "sha": "9ddaa8aa5bb49457649708827001f62338eff6f8ddadc66b6abf46c35b99ba43",
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=512&height=512&projection=TAN&ra=246.4825&dec=-43.96528&fov=0.019444444444444445&coordsys=icrs&format=jpg"
+    },
+    {
+      "id": 4143,
+      "sha": "a8c88dc5deb16dbd893d1f124661bea2b17877e9ece43536b8205f8680aa4faa",
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=512&height=512&projection=TAN&ra=252.77641&dec=-32.38345&fov=0.019444444444444445&coordsys=icrs&format=jpg"
+    },
+    {
+      "id": 4594,
+      "sha": "abc00e3c1d968caae20438c2c49e4434bb1fc9392c84b4c07b0a760103d4a655",
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=512&height=512&projection=TAN&ra=258.96506&dec=-39.55229&fov=0.019444444444444445&coordsys=icrs&format=jpg"
+    },
+    {
+      "id": 4955,
+      "sha": "57eb84073f223268b05a4c9f302939be522cf5cf87e0ed83e60aa1ecd8a6bf62",
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=512&height=512&projection=TAN&ra=212.94263&dec=-64.2734&fov=0.019444444444444445&coordsys=icrs&format=jpg"
+    },
+    {
+      "id": 14557,
+      "sha": "eff60ac18cb6cd21d5ae1bdd05cf982b7ff421c073aace98d2e832b5ac2d774f",
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=512&height=512&projection=TAN&ra=257.55722&dec=-32.98079&fov=0.019444444444444445&coordsys=icrs&format=jpg"
+    },
+    {
+      "id": 968,
+      "sha": "3ebac48490fad8464a9d6831d0a3497e1b489d73946e27567a29735ecc96edae",
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=512&height=512&projection=TAN&ra=214.21585&dec=-58.88611&fov=0.019444444444444445&coordsys=icrs&format=jpg"
+    },
+    {
+      "id": 15150,
+      "sha": "4f68feed88fbbe81a6a704e77bad5f3c6f687db6bbce7a38ecb82aef0d298997",
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=512&height=512&projection=TAN&ra=138.38763&dec=-52.04491&fov=0.019444444444444445&coordsys=icrs&format=jpg"
+    },
+    {
+      "id": 32934,
+      "sha": "fbab5668ec851cf2eae36aa3ffc8b3d5966ac0d21ab7d7ce3ad99555bada9a2a",
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=512&height=512&projection=TAN&ra=151.17458&dec=-59.78083&fov=0.019444444444444445&coordsys=icrs&format=jpg"
+    },
+    {
+      "id": 15367,
+      "sha": "386b85bafdd4f29e58880aac19a568d05f1ed8adb1bf30778c0d6274899c9f9b",
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=512&height=512&projection=TAN&ra=273.89356&dec=-16.47451&fov=0.019444444444444445&coordsys=icrs&format=jpg"
+    },
+    {
+      "id": 23338,
+      "sha": "a66f7c378c9e2068ab2dcf4e6ab316234ccf138852867b17b43c29b44b900926",
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=512&height=512&projection=TAN&ra=267.02125&dec=-25.29306&fov=0.019444444444444445&coordsys=icrs&format=jpg"
+    },
+    {
+      "id": 4769,
+      "sha": "8d86ce47ee31ed9b77323aa69d7b9d89207244be6c2e744924269b1d04a8ac50",
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=512&height=512&projection=TAN&ra=279.00991&dec=-0.04087&fov=0.0125&coordsys=icrs&format=jpg"
+    }
+  ],
+  "held": [
+    {
+      "id": 2573,
+      "source": "ps1",
+      "artifactId": 17521218645,
+      "sha": "38d8bfedccd902f25d099e5efbd7c18da59a2570e20af911a3ce4db8897bb31e",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 8559,
+      "source": "sdss",
+      "artifactId": 17523579972,
+      "sha": "b82e3d117b0eb0e7230dedaf489594c89d9df0f3047a8e688ca7606ecec2841b",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 2599,
+      "source": "vphas",
+      "artifactId": 17521218645,
+      "sha": "08e9c2b2a3971bc48635a34c2e2eb1fde08d2f85da1ced74fdcc99e9dbe4b577",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 32594,
+      "source": "sdss",
+      "artifactId": 17523579972,
+      "sha": "7d579b73975b4748ec3234982afbc92889e87b8e8fbb29130a391705defdcfa1",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 10959,
+      "source": "sdss",
+      "artifactId": 17524147362,
+      "sha": "1fc6db129891476eea810802ace839474a60d066f4cf50d52588737d7bcf9cfd",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 17063,
+      "source": "vphas",
+      "artifactId": 17526151137,
+      "sha": "19589e8d9b1a4ef7b9c1974e20a77754ed375116d31766e15035b05859047a03",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 31969,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "76dfb3149475e699ba9d7336cfad3329fc74546e96ff2d11d30d4618df44f30e",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 1125,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "482016b4651739a59b37fa9b6d9e282d7fc7f05950378f7d7c1d967539129699",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 33773,
+      "source": "vphas",
+      "artifactId": 17521218645,
+      "sha": "63339aed5d4b512111d0b50fc16ddd292c1b4c388105be802cb53da4da0380f3",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 8553,
+      "source": "sdss",
+      "artifactId": 17524147362,
+      "sha": "14c91597339bce557043441e4f75de88921c8294ce148a01d19699450a86819f",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 31737,
+      "source": "sdss",
+      "artifactId": 17524147362,
+      "sha": "91d771722b5d6d86d9bfb4a03137b009aa99baa54084aab39698769cd378764b",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 2612,
+      "source": "vphas",
+      "artifactId": 17521218645,
+      "sha": "046b4927ebd989cb3fff0677f059162bc0842c7f1094f39118e172d5d68e155c",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 5374,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "bc286755cd03732caa04b8d52bee5bd9a272f0475707fd11e8cd397e678592be",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 2095,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "afaffe090c2be0092713379e50e9ed52729841da2bc080e9c8a47b9ad1ffd281",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 633,
+      "source": "sdss",
+      "artifactId": 17524807189,
+      "sha": "67a06a060199a458620530c7cf5b084bbaa60cf72f6983971eae180bbf9551b6",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 5412,
+      "source": "vphas",
+      "artifactId": 17526151137,
+      "sha": "a87e216d90cc4677efaefeed76f805f57e7214acbbb7cfa9bdf12636fac279f1",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 2623,
+      "source": "vphas",
+      "artifactId": 17521218645,
+      "sha": "b13f43000f6a998a915f530d06c249a9aa5ccad13ccc3b52d3b0602ecea16f52",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 3179,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "b138f33d55a9669b8ba8ae891f87b772cb5e6c3d2ca72732bcc4095be9b3262b",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 3279,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "ab5c046680e276ff5e7bc0340dbbd3d3e67d7a38ae3c1d0ba59c3c79901c7aea",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 4288,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "6f680ce8c5a8a87148d5d913a151944c4f7d2904c870b8e01cc9136b1c6eaa47",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 8273,
+      "source": "sdss",
+      "artifactId": 17524807189,
+      "sha": "e7e0b4238b29b73ceadbfb3bb8e0e32440c7e9adf64fa22ffa6c8c37b1ea25ae",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 2085,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "fbc9aef60dfa13073f62ed95040e1ac42a37e6620844ed53fadb19398008e909",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 2453,
+      "source": "vphas",
+      "artifactId": 17526151137,
+      "sha": "fc8008c01808facd466e8b88a13997ef9d6dd91170871ad8cb827fa6e241cf0f",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 22850,
+      "source": "sdss",
+      "artifactId": 17524807189,
+      "sha": "f96f5946b518bff72799f3c720f921b35da4ba84d1ccbcf56ec4f71f6777d532",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 22858,
+      "source": "sdss",
+      "artifactId": 17524807189,
+      "sha": "e66dc61a0e1335e7b036a317412711f0d8bb0203ea58fa25dbebaa136a0744da",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 2323,
+      "source": "sdss",
+      "artifactId": 17524147362,
+      "sha": "09d8640b032799cb3943aa39b6aa86284580156ba58dabb7656be07f399e2171",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 2076,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "73b15000c59abaf0ad6e1f6450ac3bf6438e7f4c87b38035e18d5270bffd360b",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 2097,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "bc05fc65bf46e192098e94469c113f27ff6bea5a55833c1bde3ab8d178711737",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 2654,
+      "source": "vphas",
+      "artifactId": 17521218645,
+      "sha": "748cb3a94b45aae40f3d909fdde79c3c9862869bae6eed5599df6851196e47a1",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 23419,
+      "source": "sdss",
+      "artifactId": 17524807189,
+      "sha": "c437d9448aabf6654fc26b9a27b8d1cb5b3e1352fa0f5291f4ed897a9be843ce",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 32032,
+      "source": "sdss",
+      "artifactId": 17524147362,
+      "sha": "dd7671ffeccaa0a10cc2f97df4eb2cf3cdc7ddd5f89270a3dea6226c7d222368",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 11550,
+      "source": "vphas",
+      "artifactId": 17526151137,
+      "sha": "c64e594cddf99b3af72d32f3180c565d16f2f09c5e05fc976b907d6d28439d2f",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 32,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "135304658000ad444ce2c20c8b975246ca6be0ef191e4bf5f7a34c881f501398",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 3173,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "3fd1878e274fa56225ebeef359e173b5c24988d3fc3995ed076d913b81b9c122",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 8545,
+      "source": "sdss",
+      "artifactId": 17524807189,
+      "sha": "0fa520ec561eaa42ed3dbaa634a8c1cce8340be86dd805f52736ef27f024e316",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 3187,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "387d39857835e1d9843fc0d0a9109828fcc6564ec5f86fb79ebef0cac785b00b",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 4286,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "2a000c8113dc54721602bdd1cbce4d73853553c45cfb06b303a67358b80c00fa",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 3292,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "bd1c8d45cda25bc6414570c287974858ed40c282de5f2f4a606e842b397b188c",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 11549,
+      "source": "vphas",
+      "artifactId": 17526151137,
+      "sha": "1f4776962b08aaa3706be3f3e66be5a0c6128bfedb26416a208a295883f30841",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 2337,
+      "source": "vphas",
+      "artifactId": 17523393142,
+      "sha": "364196ce794545caa7794b75421e8b39859e52c8d1c901863d0aedc4c98da408",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 23435,
+      "source": "sdss",
+      "artifactId": 17526151137,
+      "sha": "248426d2dcc3c906a95d07fb4278b5ea3dda004d3f00477cb10f35f17471da0c",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 2112,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "8a7807346b6a16c811e39adbec6b4d596fd08916352bcb84c0a5d204af3b2dca",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 5741,
+      "source": "vphas",
+      "artifactId": 17526151137,
+      "sha": "3fbbecd444464198d56f15f310515f9b4b0b6a901c3c352e5e3c2f68209f2f3a",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 23458,
+      "source": "sdss",
+      "artifactId": 17526151137,
+      "sha": "a8eb1067d156fca4d70c13421b9d3960d1408272b6211ac521189e8076ec3338",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 3118,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "f3a3e81a1180a153fdd81fc0b297d61da313e00859ff23e6d803c8111983cbbe",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 23454,
+      "source": "vphas",
+      "artifactId": 17526151137,
+      "sha": "ed54b5e8fc710e5b2fdd57829249b758af5f96e7ca9aacf5f0e06a1b947a6c4e",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 34323,
+      "source": "sdss",
+      "artifactId": 17526151137,
+      "sha": "2d5f9ef1725a3d2e2491ad84f2781f19687f37ac0525063df0902d0450b31654",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 23399,
+      "source": "vphas",
+      "artifactId": 17523393142,
+      "sha": "08615035f5eb3d127df602bb1bc49df501d4d383cfaa89bc1bfac895c8ae9d3e",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 5673,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "66533f1bab376ec610299af30d94488e10bc5da8dacff07bb6c6b41298091b95",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 23478,
+      "source": "sdss",
+      "artifactId": 17524147362,
+      "sha": "8d424efc5f4399bd85bce65b2bee02e1da879a99562787e1155100436decb81e",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 4446,
+      "source": "ps1",
+      "artifactId": 17526151137,
+      "sha": "78ff078e296ead04f2804960f277dfe5ca468f0e48a120c78876f275880db3e6",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 4769,
+      "source": "sdss",
+      "artifactId": 17526151137,
+      "sha": "e74e92f5e3552aa446b5ccee7db765cdf92518fff6a9525142c6425a8af6a0a5",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 5385,
+      "source": "vphas",
+      "artifactId": 17523393142,
+      "sha": "bba98b6e8b74fffa7262b0e7d65c6072beb2494721dd8b64d9a3cfeaa9eec8fe",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 2285,
+      "source": "vphas",
+      "artifactId": 17523393142,
+      "sha": "b2dec7f1b2a643d95b63a813627369a09f99ce6cc365cb00808c63e2fbbb7261",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 32904,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "0e3834948e689bcfcd09a36adc308b84cb7d3007908eda857146d1801b01c3e2",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 4318,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "4e2ba0fc0635f98b511d652453cb52d902160a193e66a06e90179d4da7e7d223",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 5646,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "877dbd577502fced4293e3e904d67b72ec867c8c352155108e0507fe193d2523",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 3065,
+      "source": "vphas",
+      "artifactId": 17521218645,
+      "sha": "2b279dfb59012b9bede07935c96c315f34faa6150181ccf4f34c41b3c9d54e21",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 23476,
+      "source": "sdss",
+      "artifactId": 17524807189,
+      "sha": "11fae26ad4053cba31cab93698e4a98cd97721789f5fedf655c94f170464c9d2",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 3244,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "dbd42a7aa86c32f12be12d4c47397bc3ba0f220ffb5efeaad65763ddde18bc0b",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 4455,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "8b562d72902bf6f0a55ed5c34e8acab878e1dcfa3f5cb9e22c7c33a606b00bca",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 32996,
+      "source": "ps1",
+      "artifactId": 17526151137,
+      "sha": "b8c3cbf6858f7de242da9f309ae551d02b800408b0089840f389e615b93321df",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 23397,
+      "source": "vphas",
+      "artifactId": 17526151137,
+      "sha": "8b002b9812b749724cee386daf4181bc8f2c836e7ee2e7e7a224f56332096eb7",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 4223,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "6b5d77f3e1e83d56c592558488a497f0a4d57aa4d15e4f95a641a0e68ca5301c",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 11548,
+      "source": "vphas",
+      "artifactId": 17526151137,
+      "sha": "00a3fe326e2345a4a27858a7b304197b4e0dce3f137750c6dae30691dd2abace",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 4169,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "6cda368fb583e26cad7be38c4fa633d43002ca4f0e185d50317c41a71406989c",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 32732,
+      "source": "ps1",
+      "artifactId": 17526151137,
+      "sha": "b424f0177ed2f30e0841261a652a81e6496cf8aba35a193ec3d029fff869c760",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 2496,
+      "source": "vphas",
+      "artifactId": 17523393142,
+      "sha": "309efec77a0d484f0621f90a7168870d76e1c98cf77961d3afc599d063f7c72b",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 3217,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "25e1317406e6237dde89dbf5c365b254a822fea7dae925da7fafd4e6fb8d1281",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 3234,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "21b209ccf4363a7334dc3cf0ba49a26dbe9f1317a433cdca7ac8ca3936afbd0c",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 5239,
+      "source": "sdss",
+      "artifactId": 17524147362,
+      "sha": "9c849f666351e7f34ea20e67f339dfdca14b536e9b22b95f90c7dfc72cf20496",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 32830,
+      "source": "vphas",
+      "artifactId": 17526151137,
+      "sha": "e0473a3f845ba07477eb311c67df758c9731162f949116eb1ee3a42ce1b48fed",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 31819,
+      "source": "ps1",
+      "artifactId": 17526151137,
+      "sha": "6d1addfba2d32299fc577cdb39c496ad46d90fb1f8dfe7ee9c8eedc0376ed9fa",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 2134,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "a387648469de000ea71f09b205ddb8650746355a71333c9599d2ddba68b4ee19",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 2067,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "3c25986923e714382b0578a4b9783eea64e93579bdf848072da1cf28877e2cfb",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 3195,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "3e5efaa5c6154135e1aa122138f73b02206f4d4ef0f45e2657684e9fbc444c20",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 3200,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "5e48367432c4651e3e2ab4661371327c1a64201f64364c8ca137d63149f97669",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 4208,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "572675090bb05231f9c7803fe3325c12cbbda67e333b63b6027b60353c9c671f",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 4476,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "eb74b93b896dc5bf5cbced6af44a0cee07b4d68327131fb80ce02e1cee156734",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 31813,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "422de3dc8b0b68795cd165de2dbb9894790345d7d292dd3a4f33f974e4556410",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 23395,
+      "source": "vphas",
+      "artifactId": 17526151137,
+      "sha": "4b6cbb313284b1c15f5286f8e4b50739c0c52d40a74395fe751b022824c5f2b0",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 212,
+      "source": "sdss",
+      "artifactId": 17526151137,
+      "sha": "3ef2bc62e693c2940b804f4fc2d70a3f041ac800684b0a187128179a10fa9000",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 491,
+      "source": "sdss",
+      "artifactId": 17526151137,
+      "sha": "be476fef6e190aecce69871abc0bff40ff450d3ab6494de0124e02914d86b58c",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 734,
+      "source": "sdss",
+      "artifactId": 17526151137,
+      "sha": "b447d9a7a52dee32fedf546bcc2dd9bdb4c628d4834a3701c84d8ad13994459b",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 15561,
+      "source": "sdss",
+      "artifactId": 17526151137,
+      "sha": "fba7491cbec3050ab49e1bd4696c53bb344ef52ef86ee88b49e5b792542a7806",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 3239,
+      "source": "ps1",
+      "artifactId": 17526151137,
+      "sha": "e91ef9d142f0d14d9d8526c2fb1461039cca21c998992e508dc4bf7b5c295ed9",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 8785,
+      "source": "ps1",
+      "artifactId": 17526151137,
+      "sha": "76b9beccf54001edc76deaa33aa5b8678e3969b528c1face96ea9f2d1cb88511",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 10080,
+      "source": "sdss",
+      "artifactId": 17526151137,
+      "sha": "7578607e8aaeb71940035cdae068c590baca16f570643b07c7a3b2e937acc148",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 15555,
+      "source": "sdss",
+      "artifactId": 17526151137,
+      "sha": "c15e89b751f050ceb1a7c63aff9b2832d594e37937d088e0677b6df6a2880443",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 23892,
+      "source": "ps1",
+      "artifactId": 17521218645,
+      "sha": "5cbf78e0e182cf43c5ebbde64be86cfd3376bf7d249606ebd8afd79c253399c6",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 23893,
+      "source": "ps1",
+      "artifactId": 17521218645,
+      "sha": "55955218ca83173a40ffbf280367cab34ca909f02c0c3aa8f68b0691a6dc085b",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 23894,
+      "source": "ps1",
+      "artifactId": 17521218645,
+      "sha": "c2090907bb2bf1bdd9c7ca6a5326080c71b3670b9d73dc8415f0f3b77255033a",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 23951,
+      "source": "ps1",
+      "artifactId": 17521218645,
+      "sha": "3cc099115148624b01c267cc556e555f002a86116b4a9b474be5244d76049c9e",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 23953,
+      "source": "ps1",
+      "artifactId": 17521218645,
+      "sha": "40f7ada7043ac7834e081cff678476cf6da34bfeae46192b684f0f5692ab27d7",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 23954,
+      "source": "ps1",
+      "artifactId": 17521218645,
+      "sha": "413445144edf84643ac10cdb3d577accc61e4160c6f192326d321729fc05b693",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 23958,
+      "source": "ps1",
+      "artifactId": 17521218645,
+      "sha": "7aee6c1946ea66bf317530e4dcef423339bd6b18363111bc6a1d75cf52bed61c",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 24030,
+      "source": "ps1",
+      "artifactId": 17521218645,
+      "sha": "f9214165aafb43b5c1e339706124d9b4ab3c8378fd43fcd36b33ea74bafbd1b4",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 24040,
+      "source": "ps1",
+      "artifactId": 17521218645,
+      "sha": "aa937e2ad505b019c65dff8967cd846c1741159f6626fc940fb807c2098f321f",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 33697,
+      "source": "vphas",
+      "artifactId": 17521218645,
+      "sha": "89e13bd27994d8fd452918a8c3e551a263a3ef8072836a22335762ec2c83e429",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 33,
+      "source": "ps1",
+      "artifactId": 17521218645,
+      "sha": "f8ecf730f431a2033ca15bb6f3a66d642d494588cdfb75051a171a8f32f58794",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 175,
+      "source": "ps1",
+      "artifactId": 17521218645,
+      "sha": "1b692fbcf638037f56468e45e40dba2c93a919070cee0d76a97607b0cb8c43ba",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 362,
+      "source": "ps1",
+      "artifactId": 17521218645,
+      "sha": "46bb8fa820d69fe19625a83487a4a8755e7a798b4237e4e9d80b6268413e527a",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 968,
+      "source": "vphas",
+      "artifactId": 17521218645,
+      "sha": "6910a966b009699bd9b53d2b36255c80b09d0415d2b0607c712ada0bc56bd439",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 4143,
+      "source": "vphas",
+      "artifactId": 17521218645,
+      "sha": "ed9dbd1530f740380ed7d148e0169cab4b848cfb1b05c1da63b7214e2a37896f",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 4147,
+      "source": "vphas",
+      "artifactId": 17521218645,
+      "sha": "7a73de6c2bfc99e4cd6dcd6c4578b1b14d763e6e41d21235214638f203ccb23d",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 4155,
+      "source": "vphas",
+      "artifactId": 17521218645,
+      "sha": "b24b9b6c4fb3009e70259e27391ac9e751760beca6511f83f222034ffdc8d627",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 4162,
+      "source": "ps1",
+      "artifactId": 17521218645,
+      "sha": "7a9cb922a6b750c2652445230e9b51f414bc7c56b1c5f9d8b33d15f84bc16c16",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 4193,
+      "source": "vphas",
+      "artifactId": 17521218645,
+      "sha": "8cbcbe01104bcb3652f85769bffe604efaeaabf11bf5e1ac84c99321fcb76acc",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 4247,
+      "source": "vphas",
+      "artifactId": 17521218645,
+      "sha": "de83b77f985ae337f3320ed421ba5467a34ab0a7e9ec68897098d0c4d1bf67a8",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 4264,
+      "source": "ps1",
+      "artifactId": 17521218645,
+      "sha": "f79c21da1cf7d3c73f2b9862f870caceb6a8b2af2aad22e78c1fe1d76c10e8b6",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 4268,
+      "source": "ps1",
+      "artifactId": 17521218645,
+      "sha": "8a8a9ace70f807ca66e03b3d6f6757a0abf1669d38119e7f05de2adfd6b9d4ef",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 4302,
+      "source": "ps1",
+      "artifactId": 17521218645,
+      "sha": "11a7523172ac4c541a8228336defdc05bf6e085e3b399eadb9068a85be37625a",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 4320,
+      "source": "ps1",
+      "artifactId": 17521218645,
+      "sha": "a9b162194cdfe885a796751f29ab3149a22163af0b6aabbfc54b91e193fcffdf",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 4594,
+      "source": "vphas",
+      "artifactId": 17521218645,
+      "sha": "804e7365b241d0c1fcb7c177dbc439b5c9375ff94b50bb531ac91463dd9de02a",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 4704,
+      "source": "ps1",
+      "artifactId": 17521218645,
+      "sha": "0c17501751b0615bcd3df3f7f394a5f0f5ddce025c6daee56d0bb45947d35538",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 4735,
+      "source": "ps1",
+      "artifactId": 17521218645,
+      "sha": "9cf5fe075815be074364922093f24a5e71e3bf81ba498ca51b496baebf152675",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 4760,
+      "source": "ps1",
+      "artifactId": 17521218645,
+      "sha": "c6bd0e36e264a0c6bc1101e58a66fea7bafd558c7f712c69c1d58fa0b895d306",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 4945,
+      "source": "vphas",
+      "artifactId": 17521218645,
+      "sha": "6c87832f5f5580bd006cc34e70977b9c138cc457f12d2997bbbc3f37301433e8",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 4955,
+      "source": "vphas",
+      "artifactId": 17521218645,
+      "sha": "6356a44027a6dccff9ab724984a3cdf15476517f0fd0c0db43da68d1d0ddb401",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 4985,
+      "source": "vphas",
+      "artifactId": 17521218645,
+      "sha": "a8bffaaf201285848dce8cb0a9365ef9f5049770346968a77b3a9140b56b2263",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 4989,
+      "source": "vphas",
+      "artifactId": 17521218645,
+      "sha": "f7d49dd4045d42c0292c29aab1ac3d0d2e69f8f326fffacad2c5eea57a4b799b",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 4993,
+      "source": "vphas",
+      "artifactId": 17521218645,
+      "sha": "f117edc86e30c7b5865fdabd69efffe3d41fccbfc14f9e8327279c9e45a58c1b",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 5017,
+      "source": "vphas",
+      "artifactId": 17521218645,
+      "sha": "ae19f21b516fe14a9085f7b64fc81dbffee094354c970e3c0bfae574287ec689",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 5229,
+      "source": "vphas",
+      "artifactId": 17521218645,
+      "sha": "0b0b48de055b2f115d5ecee00573f5f179a2e79000ea96926832157ead8e9c86",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 5310,
+      "source": "vphas",
+      "artifactId": 17521218645,
+      "sha": "1359797ea76ffb32bd1c3f3bcb8be3395875563e0ad2e25e8186fff8fe62f8d5",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 5320,
+      "source": "vphas",
+      "artifactId": 17521218645,
+      "sha": "df188e22fe5ee7fe322d11bdc3a0b72b5dcc2bc104280a5170c7ffe7a6c78fa4",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 5330,
+      "source": "ps1",
+      "artifactId": 17521218645,
+      "sha": "6d03eba3e6517c866ce071ede9b34228ca9a789d828b87721caedf8ed43315af",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 9960,
+      "source": "ps1",
+      "artifactId": 17521218645,
+      "sha": "273da45420a65f343db03d6aa18f545bc4221b34cea921ad2d16cf8e9f3885a2",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 14557,
+      "source": "vphas",
+      "artifactId": 17521218645,
+      "sha": "02c391b32aba5699caba1cbe3502373ec9f011c511e9dec2065ba557c5d1b642",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 15150,
+      "source": "vphas",
+      "artifactId": 17521218645,
+      "sha": "ace55459e2ddac64abdc536187437f79ba791111a3577555b93136cd161b4944",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 15371,
+      "source": "ps1",
+      "artifactId": 17521218645,
+      "sha": "91dc47f300e67a5b5b646ef4725ed7365d5589e142aec5ce99cbb30d3da75424",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 23910,
+      "source": "ps1",
+      "artifactId": 17521218645,
+      "sha": "e2f0b113a080b9cede485419f6609f04d81d73d86227bc6e1afe6e72b3f37fac",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 31812,
+      "source": "ps1",
+      "artifactId": 17521218645,
+      "sha": "8d9760fb95c3ce2e1c261a62ac7e822b63f13bd3fe8969b352738a4fb0411d82",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 32934,
+      "source": "vphas",
+      "artifactId": 17521218645,
+      "sha": "da92e5417e45a37f2f0a748acfb55c7e06e8ceb9e7943b266808a0ba52a50aa5",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 4248,
+      "source": "vphas",
+      "artifactId": 17521218645,
+      "sha": "12dcfa264ac046eca25a1e42b334d6c2c87af0106e9e2247c17024046bf5fe16",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 4277,
+      "source": "ps1",
+      "artifactId": 17521218645,
+      "sha": "21913f315612d137664730d7cb813010c2691c94c6eade9301b8628b4e112bdd",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 4322,
+      "source": "ps1",
+      "artifactId": 17521218645,
+      "sha": "bb36ab153064c647c5de6cc2c83a36a9c6f9d44b9ee13a9170d28871feecf871",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 705,
+      "source": "ps1",
+      "artifactId": 17526151137,
+      "sha": "4bb88ec051b44b397614e0012b09359bca884cc74b4857a4f4e98ed9b84279b7",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 17897,
+      "source": "ps1",
+      "artifactId": 17526151137,
+      "sha": "a1790f46360771c36401943e91787d23115d88bc9af4a86dba54d96562b8a254",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 4453,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "44f51b686f885a7e9fec97ce2f97224f0b25420eaa27f781ce4c4f2ad0101e44",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 4478,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "7f8640391c1f1db751ca6d6cbd44b0ddbc8ff72d2d2c6e755c9593e5ca9d1218",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 5005,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "fc1d14b62972b494c0cebce0a96d3b0844f0cbf0a3fa92c9991e7bf552fb2924",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 5313,
+      "source": "vphas",
+      "artifactId": 17523393142,
+      "sha": "46ee1ceac740e5d3261878f7bea9d65cc82ed38e89ac5d51df87d36dac028d18",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 8789,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "3b2ac604e92556b49c493f0184004b0d6b1bc2a46c20e2514f9c7de2e3a1eba3",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 15367,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "75d2355b4900a52f469c61050bfc6d54fb7d0e7ea8b630a7c8ebcfff24e0848e",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 17408,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "8a198815da674c8a9e938b10ec80f70ec9386d795af60c2303e38578ac8da39c",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 23338,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "1972d2ba75c17ca3d304ad6aafe53c04a1aa6576d4486fb55e86629cf9de48f4",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 23483,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "66c49960ae09ef0d169564ecc004ecaf00a8767c1f8f85f4998bfb3a6320676a",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 24024,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "0f2a9efbff92d9fad0aaf99d496757eeed4ab5e08e5a450504d198cc3ff8d4d2",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 24026,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "25c32533bc496db10fcec6a7225d4d3b06781ff741cd08f130fa5834da25231f",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 31182,
+      "source": "vphas",
+      "artifactId": 17523393142,
+      "sha": "a21f859db316402f807e6b43d5a972372d0e2e1931bd2e8e0e50aa43ca0d5856",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 31513,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "68339e3ba20c2fc5f3de1f4e8d9a9d156f6a106305038a65fe6f92308d8b3eb5",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 31889,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "e48a7510eb93222f47905bc9a8ac7f7cfdef925d76edfbf233e314d03d206659",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 31912,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "1c2b08d0f9dd1f110490cae9ad13c39dc0adc586cbe63e392f29f21bfc7a9a4c",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 32984,
+      "source": "vphas",
+      "artifactId": 17523393142,
+      "sha": "625efc5fb2a140627ccc069e71a76ddf54147712de09406bcc1489f8dc28c8cf",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 32985,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "c91b9e56ef5869caea5f42e60099d4e32d5328b2b2a39091b4b60f27d91f37bd",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 33004,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "0efa7216df32858b563c9a280957c0ff5d7aff7af23f1c3c9df15a6dbfa445db",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 1174,
+      "source": "vphas",
+      "artifactId": 17523393142,
+      "sha": "025aacd1794f0721927184db2d10d9661673685643017999c9098b4148ef7ec4",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 4469,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "f5093d21d7f2b626bff962d30be8b951209a275dbc3c1e92b71921883681b28e",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 4592,
+      "source": "vphas",
+      "artifactId": 17523393142,
+      "sha": "6704e2e94bafdc66d36104caf5f8ab0c9751070546d0f78214555f23e7171891",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 4593,
+      "source": "vphas",
+      "artifactId": 17523393142,
+      "sha": "71f807c166036692072271ce4e6ff8e5ed20574e25db53d898e4dc8328c47f18",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 4603,
+      "source": "vphas",
+      "artifactId": 17523393142,
+      "sha": "d9a3fd61d78c152e4907e7f1d621a003f1afc16b733536fd6e5e8d4f89795fed",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 4607,
+      "source": "vphas",
+      "artifactId": 17523393142,
+      "sha": "446f2344e2106751b795b0488bb6d3a9eccda0a4043c1552a6416fd1c0ca4edc",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 4633,
+      "source": "vphas",
+      "artifactId": 17523393142,
+      "sha": "f6b8f62c31aa9ca2b0003e70f62e30623f7c7cc261f8d1d000e37c6a51d1757e",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 4636,
+      "source": "vphas",
+      "artifactId": 17523393142,
+      "sha": "33e4d0e651e58f2f6050eceadf1a99bdfe866e3fcea96f6188dff01db5f05838",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 4640,
+      "source": "vphas",
+      "artifactId": 17523393142,
+      "sha": "9c6319364607124473dee92fcc01f50ac6c7f513174baedfe8d7ab3d3970075d",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 4643,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "ea32a48b9c3f3192fa8f06c2daad2f005017b42835b051c84ce0004f42a862cc",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 4644,
+      "source": "vphas",
+      "artifactId": 17523393142,
+      "sha": "20fb6ecc3a9f331ffcbc6c9ee92d2a5141c4c3f3824fa75d74882ca7f32de7e1",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 4648,
+      "source": "vphas",
+      "artifactId": 17523393142,
+      "sha": "32496dbdeb2b4f1a413cc5ba36b30d5ba071ca91857a999f20ae4e60b67ac4d0",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 4668,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "af20d09a638f1b37b4c4bc3257e0a1b37a93f689b98c67054acfb9c7d25c8b52",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 4673,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "778811629504c86443bbe8bda1c8075b103ba00419fcae686dce3e496ea9e18e",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 4678,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "101e20cf9023f2035af34ab4e132ce8eb478de102b10f4b04639822fcf66437c",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 4679,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "3838bc95920a118bdc85bd9406e06ee5602372985b714269ce84558552fb024e",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 4698,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "c84e06d2f4700fada26b0f1134127ffba5c4bf5289b7fe17da8d26adecf192e5",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 4701,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "0db8699172796253d29501668f13e86aab5f1febf6b34ad03ef0404d222500e9",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 4710,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "eb1e9a6730d560ec0d5f202241774fbcc0f1ce7ecf12792495d419634453de9a",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 4734,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "511e926351af9d31d972d7301a57ae076e9dd4d2a3d13c96b804b5b3d89ce062",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 4737,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "3f1dbe5ac8394d992cd9ef4a3140a608dd2fd562aab77508d3132961d2493ff5",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 4742,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "ff7656785d55a66b267fed161088e9e76708f91861f1dfc85ae257134c1cb7bb",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 4750,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "4dc3afb19b823ea98306054c4d747c5b4f39be24dcea712c77692b7fb9dfc153",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 4752,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "35453dd27a94489770de3ba2025a107c1bf4b467b658a46cbe8d89921f2e0667",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 4757,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "2acd60ef5dc881e4a667b4adfd7c06ae1ad2ad86cd16add2fc0ee0ca39142f74",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 4758,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "3c2ddb8b0aacdc0c41d219f3be0d377da578c6e656199f6b53a733afa921d40d",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 4761,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "dd03c9dd2451cef80b613acf4a0eba8b1a9f14b570de59c22117c14bc8097590",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 4773,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "81ec5cc1ad2e2a6f78a3951c4349e37331107079103f6b95c97ebefc7cfb04d8",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 4777,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "a886b48b29da5532689ba7fa7d0ea35792d6a88f553c3166aa7c857ca541826c",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 4779,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "7a135325ef3a9db425a9ffb2f614e9a3b36fd864c0359ef43b19c83438cf0c4e",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 4781,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "cdf3013401b4c6f596af2104fd3f289b13fc6cce04ec4af31827a765e8f6e407",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 4860,
+      "source": "vphas",
+      "artifactId": 17523393142,
+      "sha": "34b7e87d3066ae02b4b44542ca676d1fa46acf45c97095f4a95c05cb973ae109",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 4905,
+      "source": "vphas",
+      "artifactId": 17523393142,
+      "sha": "fd19ce7f1daa0edc6c91bd2d7231635f872634ae8bf6ca0231cfc2712bef03f5",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 4934,
+      "source": "vphas",
+      "artifactId": 17523393142,
+      "sha": "130af5e8f98b5335b241336991e932ac632e02b56d7a18eaf71375bd342a5f95",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 4971,
+      "source": "vphas",
+      "artifactId": 17523393142,
+      "sha": "3868464898aa93aa6f97688d91aed55312a2add24618b152155f7fa1321685b6",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 5012,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "88901fc4e4db6ffb22d39642d05972f45842308b9a414ba69229578720b6fdd5",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 5034,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "5310d1d585e783feec889877bc8c13458d5203c3d31330d722251d2a3a41dacd",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 5035,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "ed16bd6aa379f7e2f4032cac1285882aaff4d530135539ca49e5eae3323596af",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 5037,
+      "source": "ps1",
+      "artifactId": 17523393142,
+      "sha": "6903808d484656e620dd54ae41cd78ee329542db0f306dad21940577c37a8ea5",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 23914,
+      "source": "ps1",
+      "artifactId": 17524147362,
+      "sha": "a73a143fef2751a46b87cd02e971e0d50820cb5a8e7b1b098e6016e77d830c6c",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 23915,
+      "source": "ps1",
+      "artifactId": 17524147362,
+      "sha": "8f1b405b52b2c770c1ecf188d08a52af1ef04efe9cb03b4223d1a552d2720270",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 23917,
+      "source": "ps1",
+      "artifactId": 17524147362,
+      "sha": "6c0dd1a7e95e253fbb6bf67657e1e16f35ea1967fcfff371f6e0bb98f1b99700",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 23918,
+      "source": "ps1",
+      "artifactId": 17524147362,
+      "sha": "7df751a5baeec46252a489d77473041b0d1cfa2a543fe175809a084f9afec18c",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 23919,
+      "source": "ps1",
+      "artifactId": 17524147362,
+      "sha": "56ffb059811ec58ea8560d281a5a2e65799f9284b8ea8cc3a623dadbaa7749f1",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 23921,
+      "source": "ps1",
+      "artifactId": 17524147362,
+      "sha": "8169390fed6d756a2b8d24111869d50c782e906369d1f17910efce3aa6716114",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 23923,
+      "source": "ps1",
+      "artifactId": 17524147362,
+      "sha": "92c5bdbf5840f4ee17b502e259175c902a53fa0e00aabd28e4b8184f9df61fd5",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 23927,
+      "source": "ps1",
+      "artifactId": 17524147362,
+      "sha": "d99a3e25f889f967a59413564c41fbd3a675c24a0cccf0a3833341f87957bfda",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 23930,
+      "source": "ps1",
+      "artifactId": 17524147362,
+      "sha": "dfee1172c0ab2b7df6e740687e4eab12870d5348815cfc8394a8f6e96b0b9d08",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 23931,
+      "source": "ps1",
+      "artifactId": 17524147362,
+      "sha": "fa0cbece1dc57b08de704b41e6ccb9cc02e99847a0e32b028bcea34c02f4baf3",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 23932,
+      "source": "ps1",
+      "artifactId": 17524147362,
+      "sha": "f09c146174409ae7f97342028e75ec7eb6e9627be1640fc6d6931a745a70090f",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 23933,
+      "source": "ps1",
+      "artifactId": 17524147362,
+      "sha": "3db96f81e1f846d65751d41d9e6d45c3be10c3a0e60edfb2e00374cd5203eba1",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 23934,
+      "source": "ps1",
+      "artifactId": 17524147362,
+      "sha": "7ffdd5f51959095a6c259fa371fc5f35123b8743972810e6b8e5e16fb951e398",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 23939,
+      "source": "ps1",
+      "artifactId": 17524147362,
+      "sha": "aae555e6690eab6f8c73af5830e1e681c30ed83580e515b66a2672cac13f2257",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 23941,
+      "source": "ps1",
+      "artifactId": 17524147362,
+      "sha": "98072bcda31518a30b770dbb7ee2ebeaf8f6c5f74a62791393b197b77a96966b",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 23944,
+      "source": "ps1",
+      "artifactId": 17524147362,
+      "sha": "5f5de42af1b1d8c16a59e11168bfe593692bfafbf7b925ac5ce35e2bec5a07b6",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 23945,
+      "source": "ps1",
+      "artifactId": 17524147362,
+      "sha": "2b29e41914789c12dfc769443bdbe5706a45c92e2ce6a52895f286b84e8c2733",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 23946,
+      "source": "ps1",
+      "artifactId": 17524147362,
+      "sha": "4f6c9713c6025e677ba61865a084e67a79e5c5a177c91d62fcd0bc060daf326a",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 24029,
+      "source": "ps1",
+      "artifactId": 17524147362,
+      "sha": "f324e298736dfd8d294ceb99dc55b21a0adf2d70037c1b21e969c2c748e27822",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 24033,
+      "source": "vphas",
+      "artifactId": 17524147362,
+      "sha": "2ff4d89b808a8359db19dc2d9c162ece787464fcbaa4edd5d8f6e1ce9e2d1226",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 24035,
+      "source": "ps1",
+      "artifactId": 17524147362,
+      "sha": "88725ad91ed1ac0a4b1ef556cb02252cd675b872be176ad61ac1f8a5bffc430f",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 24043,
+      "source": "ps1",
+      "artifactId": 17524147362,
+      "sha": "d240ff70bde69a00aee8116c17da4753f7fdb0f2fb06b97bbfe62a1abf66e1db",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 24130,
+      "source": "ps1",
+      "artifactId": 17524147362,
+      "sha": "513525d263d58bb9e3714e3ead20995784147f8170ad989651afd341d613b500",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 31862,
+      "source": "vphas",
+      "artifactId": 17524147362,
+      "sha": "9b291c2111563bd362fe985fd2c02bd244e8d2c47f5c2f1216ad71d268d0cc4a",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 31888,
+      "source": "ps1",
+      "artifactId": 17524147362,
+      "sha": "9a2e2914ecd3e9defd26a97250395fdb4d15987a440376afb11df3715082c7ce",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 32925,
+      "source": "vphas",
+      "artifactId": 17524147362,
+      "sha": "0db0e796412f04cdc9a1f3f843008c32dd6a80541631e71ba4a4295ac3580701",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 32981,
+      "source": "ps1",
+      "artifactId": 17524147362,
+      "sha": "8602134a7c96b0ad5a6befd3dc73a895effe6262828fa858fe9e0a7b03f45fda",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 32982,
+      "source": "vphas",
+      "artifactId": 17524147362,
+      "sha": "83232f3b0fe5c0044e44cd100bd117034086b122807f6ffa3c8cd6391f6b8d39",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 32983,
+      "source": "vphas",
+      "artifactId": 17524147362,
+      "sha": "8109701814a039829e495b7bd8fe85ead8604eb272f11b3dd82d79b699849362",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 33193,
+      "source": "ps1",
+      "artifactId": 17524147362,
+      "sha": "9a422f9f45b7c62029904afa8e1af9919db39b2a81cd015b5803fe31b8d9842c",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 33281,
+      "source": "ps1",
+      "artifactId": 17524147362,
+      "sha": "2bf985a23ce48501eeda1b9effefa4d08152be64b36e0aff7f8806c4f4304c41",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 33354,
+      "source": "ps1",
+      "artifactId": 17524147362,
+      "sha": "b5c8cae0fc2a080b6b112ae891033c799f9f7482dd893e66a703d20420755420",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 33702,
+      "source": "vphas",
+      "artifactId": 17524147362,
+      "sha": "91e66590c9bf043c028122a0e56f5bc97c0e66365b72071d7baeeb3310086c67",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 33705,
+      "source": "ps1",
+      "artifactId": 17524147362,
+      "sha": "48193cfcad3489735143ba3c5f97e1a332e4f59745d2d1a4a8cc4a8a0ab05654",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 5041,
+      "source": "vphas",
+      "artifactId": 17524807189,
+      "sha": "02b13b959add08fe5dcae2778bc1d2b20cbc9e95c6be15084e7beb6a0c7931c7",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 5044,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "eb74d5cd06d735f6d7f79d3e2e9db0e333ad268db3780953c3f1adeb4a24eed1",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 5049,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "ba4ccfe2787121ad151da37b055137464ee587440d2b413f28ca628063b86e48",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 5057,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "a111372ee5aab073a9cb5268d1b1b2da02b399881b3f9c14372db2ca27c3fcf1",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 5062,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "eb6af145b83bb8e76b773ef79858609d742aacdcd941936c5063cd44c69ce686",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 5237,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "b03ac87d301e144f8a281030007c0776760ec503290e78832ac4b539cb65a81e",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 5258,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "a20a07d583ed487308b69f31c682d177149d9c5474cfc605db9feb2ad5c8acd3",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 5263,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "44d8a6ea716ed9b0324039f6905c07d9ca4e5ed448df06a88971d5891a36ee07",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 5264,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "5b5ba3ae547719ab0ad99c4f7fb7d95ae4ee3dd63d0014049854f9d9a2196878",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 5302,
+      "source": "vphas",
+      "artifactId": 17524807189,
+      "sha": "e95f44c0a1024a99523dc5a29eb9e0a9fa6ddc38531e8c41c0d41cc63f4a20a8",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 5307,
+      "source": "vphas",
+      "artifactId": 17524807189,
+      "sha": "2986cc10c2501e870d8381cc3bad63d049bfea777a547d99a381096adef4fcb5",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 9900,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "1c038e9eeb6114effd8e7a3915400e3e2ba51b481f137834d4a6471ce7dbf399",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 9944,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "fed678352b7fd76f0c6675e4dee8ff370a7f30bf8ca36313c37fc85499071961",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 9947,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "38e8a157fa672f70089348f3e7f056e7ab4284e14188d93cfee7dbd0d05310cf",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 9948,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "5dedf0451eab9cfddd5a1c1f92da82d7787a445736dae192bc3810b12ce2bc76",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 11309,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "253ae17cb8c7eac07ad2c25762454495178417aeeafc98a9724b945cac8df9fa",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 11341,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "775a8ba3597c900b747370aa16885ac325d8260d9a01523273766ea34cd35cf1",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 12625,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "76d988d398277c28b3a729b9fb6ad70e4d7ebb549f8a202c21e161fab75299c1",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 12702,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "9277f9414e67866954b1648ef265c99764ab95182cd09bdb0764552bd73b86b7",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 14466,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "3e06298c848c9f824b3bd75961f48e95a571a52f193b988282fc12951a6e0711",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 14934,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "aeb96cc0a9a0edee11e309154d1b1c97480537bcc6bf1bad3a97f9e04f6d4081",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 14967,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "7339255d7e8a3b310d68b21758cc8601024fccfc8061a34c2607cc9bd6c383af",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 14973,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "b38b243211d6ea6b55b0e91018d41f64e141fd011a426153dc97bc8ffbd18ccb",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 15159,
+      "source": "vphas",
+      "artifactId": 17524807189,
+      "sha": "bc234d573962bcc0d30f6b3c21a06a696c2ac1788dfb84bbc7188973c28a69c5",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 15160,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "d2f4991e1e74121f732e26640bba87725943ce18874f4d108e7e9584fdf84c09",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 15163,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "8b0b13d2f88e1612e2a637920510a14c38b91881c0c410e975b1f429e35d30d7",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 15164,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "13206467bbfeb3d2622ff04c94730d13ad398eb81d3ae92f19635485925fddbb",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 15172,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "72ca50ceb94001b2a3b9b2aca7962ca97879c067adc2714bdfe692258c09b2c8",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 15368,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "edd9fa68340cfe06754202b83e0528cfc57a686810a6e9f58ab81608315847f9",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 15373,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "7524f229c346090bd7e69317a7dbd32eca0e916f46c46925e46169f9287440f9",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 15388,
+      "source": "vphas",
+      "artifactId": 17524807189,
+      "sha": "08db7579f62b2121b6196c8f7c534291b9301900fd70a46ed89273f65083308e",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 15390,
+      "source": "vphas",
+      "artifactId": 17524807189,
+      "sha": "415864ca3219b5eb581115e0f39ba4edba536ac95bf5e39e741558fcbb981c21",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 15391,
+      "source": "vphas",
+      "artifactId": 17524807189,
+      "sha": "531fd45ecd4e3e2b7d9b086ae7863c61519fc3ff9b3075566378e05fbb4c700d",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 17407,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "7972c31c4881f8fb12ed9b14e70b191e253c10ad69a719e79ae5c75c8800029e",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 17410,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "5449929f621ee7830b316c54433e1be4982c7aae6866afe791005c7ebec612ad",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 17423,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "f261924f4906e223d88115a9048155891ff3551f1354b417ddff791cc3552808",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 23141,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "9a74062b9b86a34fabe502276a969a8da5518722e4984423493b9ec57dc3bcc6",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 23335,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "32eb70ca491f00043b0263c8293e8befdac5b941cf86fd6b6e5219f2c7fb011d",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 23339,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "c314fd72e1c0206524619747aafaa32e14e589f51854a18fdccf41791f9a24ee",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 23349,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "5032ce5fbbb5a7ed1fac3fb3b25f0395a87cbdf28d480b4f8a95808d43730298",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 23350,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "a1845d441573df76d34dd188bba705e5f6871076da2b89e9a03b4a0653515728",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 23380,
+      "source": "vphas",
+      "artifactId": 17524807189,
+      "sha": "4ee002f93f2b960a432a38ae6dd137b2d1704df7c1eae390d17ae7cfe7eb0115",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 23626,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "d081f71a3fd0cdf6b0d234446f1b3672f4cd1386d21e66fe8dd050e3e5b678e1",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 23633,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "4e10dcde47e839e374ad5bfe351c16a61f163087279a6d186038c50f944ebc3b",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 23643,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "fcaf89850f4f197d297809a1ac5fc33186e68ac7a57b7fcf8930373dd91f627f",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 23671,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "6ee62a45ae3ec2ad039f4936892e2bb84b1a03e56dbc0e8fd89a9cc97c791f8e",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 23674,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "0df6158cfac7cec96faa53c5ce800caff0c1c729d765701f0f1efdc2b18043a8",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 23685,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "c39255a1c4f1be1cd0912a9bb8c08a5ff12e8a04dd05f583c397e1e4b80b9985",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 23885,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "9ce86a3372fdf26ab24718d31632be52d0b1f10825bc068c406d627b722851cb",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 23886,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "68bd3e1fabf2f89a069ffc63d0ca731317f784619fe4da9f1cf9498b7fb558a1",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 23887,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "6b69c2ebf1c6ca5b6269423b87e83b626a9d8af98363cb35432c9be3a72c4b12",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 23889,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "cf40608d04ccbf050d54fc824552637102b3aa4f96d0696bdc08b3af2de5d59f",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 23895,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "58fd9d0e4dc9e39b5577f343fa9a850f0f13b4e36687727d94af249ad419803c",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 23898,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "e3250eceb4f8445abbc31b3b9278918b567f07fdcd6550134d421124bbb3a585",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 23901,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "4c34129cc60ac4e2a448fa3373c3f38f7de71a3869e8aa1b18801211c941c8c5",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 23903,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "e71c96e43f168babc3b4e96680e0ed405da65e7b6c986b63b78ad170006c0334",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 23904,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "d576fb22fde88e1c4a909650c69944ae8350f988111874441a7e7d3377268d03",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 23906,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "9bdb6c7a89bf44b920b8d1c0132ff1b3f5848a5b6459e7115fbdadd2c562227a",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 23907,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "e37a9f9faac58d2b1b541d222d144d567277cf3aa3928244862b78ffe8426d00",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 23908,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "76c9714b7ce8a188f02787feb7eabe4e047227a203d1d2f7079924193fe665e0",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 23909,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "a31d50dd73ec6892423bd8ae0eed61794561353a73078cdd590b1adde682db25",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 23911,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "9040bb7068d86952d5f0a381325aefbdb42a1a62598df0dadc3b7546fb68c1b2",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 23912,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "a283aacd85fabe2847534695c82307220a1364cb3b8b890702c6cbef667f96f6",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 23913,
+      "source": "ps1",
+      "artifactId": 17524807189,
+      "sha": "6f0637a9ac1066ff5be99375974b74df7a37905e7f80b1997f77339dd0e38860",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 2695,
+      "source": "vphasha",
+      "artifactId": 17523579972,
+      "sha": "f5aaff66d08e78ac3c45016b1e0ab695372f76545e83209cb89afd06d0a74c14",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 2600,
+      "source": "vphasha",
+      "artifactId": 17523579972,
+      "sha": "ae6e3b8b74efe4be11629a7516c0ccf2afe79be155f808daae6ffeb71c9fe029",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 2829,
+      "source": "vphasha",
+      "artifactId": 17523579972,
+      "sha": "8ee454c839ed372a26c42aabfccd69508341b5d4dfeca66ac184884205411cb1",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 2555,
+      "source": "vphasha",
+      "artifactId": 17523579972,
+      "sha": "eda24d97a55b0afffa1141d922de763d9dfce9eb4af9b14342d81dd2e1c45b2b",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 33798,
+      "source": "vphasha",
+      "artifactId": 17523579972,
+      "sha": "349c7087aa0da1c02cbbab82081c3bf6f47a9b20b81004e36fd626b837838575",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 3286,
+      "source": "vphasha",
+      "artifactId": 17523579972,
+      "sha": "2c3ed2ce442d4915292a271811f17c02868f4040808d2855a21d9cdd26d0a7d7",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 2537,
+      "source": "vphasha",
+      "artifactId": 17523579972,
+      "sha": "796edc46ce9311ce6fc2acbde0a85ea01bef0b2f4dccd69a7400e305e4b1e7ed",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 2659,
+      "source": "vphasha",
+      "artifactId": 17523579972,
+      "sha": "5c5bef6131caddf1b30e328bd982e27db763d7fc5eb4c3aaa541d87f7bb45e3a",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 2572,
+      "source": "vphasha",
+      "artifactId": 17523579972,
+      "sha": "0a04f72aa131d1927e4d60767856e3c9000be9f9172acc2a22cf608d799fcb9b",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 2904,
+      "source": "vphasha",
+      "artifactId": 17523579972,
+      "sha": "f893e51fb915c4206d8faf2c02fc90d6b5b654a88be612ac77d7eb8b5e04d335",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 2091,
+      "source": "vphasha",
+      "artifactId": 17523579972,
+      "sha": "75e8237e3ea6f4860c7cf18f3cf19cfb96fd22632abb9a5bbdb3f189455f83e0",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 3080,
+      "source": "vphasha",
+      "artifactId": 17523579972,
+      "sha": "fabe9af49eb0cf27e8d08858a478ee48edd8523b8363819f7a259e6732bb304e",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 2292,
+      "source": "vphasha",
+      "artifactId": 17523579972,
+      "sha": "1c00edf615350b86e82c8b20dd938838a26623fa89d373af86846b5815e3c9f1",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 2653,
+      "source": "vphasha",
+      "artifactId": 17523579972,
+      "sha": "82c98132be9176a795a02c79b89aaaa12e1667e30fddf6d9c1e21fe890756adc",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 2490,
+      "source": "vphasha",
+      "artifactId": 17523579972,
+      "sha": "c7031a2ae5ceddc88f433d118cc81f2655e437b0b6e4c911bf616c63ed6d55e8",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 33879,
+      "source": "vphasha",
+      "artifactId": 17523579972,
+      "sha": "ba7aac49260322c7fe4b5595048aa8dd9ad1afab52f46b5ae0820f069587c225",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 2793,
+      "source": "vphasha",
+      "artifactId": 17523579972,
+      "sha": "315fec1cff8bc981fd2765c12492aa1231ba88970cdb8215bafabb8f1984d6e3",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 2832,
+      "source": "vphasha",
+      "artifactId": 17523579972,
+      "sha": "ee0e7619959eff431f53059015b0a4b4a75bedc6ad0e246040c65951e4ebe322",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 3255,
+      "source": "vphasha",
+      "artifactId": 17523579972,
+      "sha": "019ab55bcf1b7e21725368cf570d71529c0f73b84a055be8ee9d1d39ae8d4d81",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 2449,
+      "source": "vphasha",
+      "artifactId": 17523579972,
+      "sha": "af96eb79553c6e987652304e724eb10ac90b6008774a16177ff48923df19aeea",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 3081,
+      "source": "vphasha",
+      "artifactId": 17523579972,
+      "sha": "f4b38a2f9e0e4de52a7509ecbbcafcdb77e3093aad424bce8a59f7a0b062b1d6",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 3066,
+      "source": "vphasha",
+      "artifactId": 17523579972,
+      "sha": "4f9e2c4e4139476d076b38df10f7b27afb3f20b0404d44832f0b70abc56b8151",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 2459,
+      "source": "vphasha",
+      "artifactId": 17523579972,
+      "sha": "27c57801231fd6a3abb5dac279c6f526f6c9608cd3f1bf5a49be707b99ea62cd",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 2838,
+      "source": "vphasha",
+      "artifactId": 17523579972,
+      "sha": "44198352cbf632ecf6282b8de0a3ee2916b6aebc3dcb522c9060a5652b142ec9",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 996,
+      "source": "vphasha",
+      "artifactId": 17524147362,
+      "sha": "cff99bef71bd26f707f179bbcc709a89ddd2bc7b0e3799918d79d009cef5ac3b",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 2915,
+      "source": "vphasha",
+      "artifactId": 17524147362,
+      "sha": "3c762f5dd639bb541e06e33517d94fb6fa6680330ec6fd5b7794343a8688cc9c",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 2605,
+      "source": "vphasha",
+      "artifactId": 17524147362,
+      "sha": "f3a1b8ea6570bc2390b6d85a4056e5406e23c0f3bd3add945b5d9d42deed602d",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 32326,
+      "source": "vphasha",
+      "artifactId": 17524147362,
+      "sha": "4f41d1d52153b80554e90a53ca8746366a639a5fa117548761df05c92e1b1b34",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 33886,
+      "source": "vphasha",
+      "artifactId": 17524147362,
+      "sha": "04a0c70795597a52b6773d29c8ca29b433e53939a8bc79b36dbb94e9e4383c8a",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 2614,
+      "source": "vphasha",
+      "artifactId": 17524147362,
+      "sha": "254a3d9b6fa939b32c527b4a5ab71ca8823dafb2f127e048775430138326d719",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 2745,
+      "source": "vphasha",
+      "artifactId": 17524147362,
+      "sha": "ae413c154c934d2307a01bde62768547dd9e581b111af30492b9be0f253ad168",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 2693,
+      "source": "vphasha",
+      "artifactId": 17524147362,
+      "sha": "3efb05fc512d1e9df94272e66d8759f78fe0d4157a02b75b3b77b8b6374c492e",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 2660,
+      "source": "vphasha",
+      "artifactId": 17524147362,
+      "sha": "c2e014b917b7a6668b367fd738aca26946e870e7f38d045cda3f6bf097fc3051",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 32033,
+      "source": "vphasha",
+      "artifactId": 17524147362,
+      "sha": "c42b8fec615b41c2b7c3595f15bc25048587dfd8281d03f80cacbd03e11f3373",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 2937,
+      "source": "vphasha",
+      "artifactId": 17524147362,
+      "sha": "970c8b32c6403310757e27474160805e2513167b3cfae838a9c9c810bbd8c042",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 23464,
+      "source": "vphasha",
+      "artifactId": 17524147362,
+      "sha": "78cc03ed525d0770fee42427f040e0d296960807db11f8a935ea4e110456dd91",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 2955,
+      "source": "vphasha",
+      "artifactId": 17524147362,
+      "sha": "0c143ac872c8a7a2d9ecfa839873c1f3bc3005385ca1cca123955f8bd7e4c45b",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 31823,
+      "source": "vphasha",
+      "artifactId": 17524147362,
+      "sha": "15723ff9bcb514e751dbfe0a31a18bb75dcd20522ad101fecbe0c5eedb1d9b98",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 2077,
+      "source": "vphasha",
+      "artifactId": 17526151137,
+      "sha": "ef4220b0d680b9d15b1871aa1035c26db0ca02a6066249cc2de33c57df6dc6fa",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 4224,
+      "source": "vphasha",
+      "artifactId": 17526151137,
+      "sha": "aa654661c58e2ad330a6ac270d229b3a4a162beea806dfe1b161b9ec7c598d83",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 3257,
+      "source": "vphasha",
+      "artifactId": 17526151137,
+      "sha": "149deb3d7e20339e2d6212d5fb05da97d6b17c91dd44be1cf6942053772434e2",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 3281,
+      "source": "vphasha",
+      "artifactId": 17526151137,
+      "sha": "a5e7acdca2411f2bfe9bff67262953c0aecd5339d8827caffcf25d0af157743f",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 4222,
+      "source": "vphasha",
+      "artifactId": 17526151137,
+      "sha": "afa88d12d48362e785a92f3d6d8d160aff913ff38843d5e5071c11b47833aaf5",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    },
+    {
+      "id": 2800,
+      "source": "vphasha",
+      "artifactId": 17526151137,
+      "sha": "e62236f5ecfe0d14e815516789dda69ce43ab371868d959f9df63f4c9cacdf3e",
+      "reason": "No sufficiently clear extended centered structure, clipping/saturation, field artifacts, or ambiguous identity; not adopted."
+    }
+  ]
+}
