@@ -1,0 +1,494 @@
+{
+  "date": "2026-12-24T13:39:58.736Z",
+  "baseCommit": "34a366e29215e1ac90c2e91375ac48b719721cd3",
+  "prior": 2651,
+  "after": 2664,
+  "denominator": 4692,
+  "method": "Three previously held/failed compact Galactic HST targets re-evaluated with alternative F200LP FITS, using published measured positions from Stanghellini et al. 2016, actual science pixels, WHT>0, bounded monotone asinh; two accepted. HST LMC gallery 9077: cross-matched 51 gallery objects against Reid & Parker 2006; directly inspected 14 entries / 13 unique unregistered RP IDs, three bands each, accepted 11 unique objects. Original GIF source SHA and image SHA recorded; grayscale conversion preserves measured image material; two H-alpha images central line cropped to avoid separated [N II].",
+  "adopted": [
+    {
+      "id": 510,
+      "path": "ib1b63020_drc.fits",
+      "sourceSha256": "a043c537c64b8b916bf1a332cc2e080154129e439dc8c49b3030394f8860f721",
+      "imageSha256": "00efa8b641acb1d7a4f7fdf71a2d946710101d2ed6107aca18e6bde757057b37",
+      "hashPixel": [
+        251.74828245521186,
+        276.4043639309727
+      ],
+      "paperPixel": [
+        266.0459802795733,
+        274.3554812560941
+      ],
+      "paperRA": 301.24425833333333,
+      "paperDec": 25.443561111111112,
+      "nativeScale": 0.03962000086903558,
+      "crop": [
+        212,
+        229,
+        88,
+        88
+      ],
+      "field": 3.486560076475131,
+      "background": 0.0740574561059475,
+      "mad": 0.17798018992915748,
+      "finite": 1,
+      "centerOffsetArcsec": 0.21579918605619888,
+      "paperOffsetArcsec": 0.57226161965523,
+      "identity": {
+        "id": "063.8-03.3",
+        "hashId": 510,
+        "hashStatus": "L",
+        "name": "K 3-54",
+        "ra": 301.24432,
+        "dec": 25.44371,
+        "major": null,
+        "minor": null,
+        "morph": "R",
+        "morphSub": ""
+      },
+      "source": "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast%3AHST%2Fproduct%2Fib1b63020_drc.fits",
+      "imagePath": "assets/pnmap-review-20261224-dot15/HASH-510.png",
+      "identityReference": "https://arxiv.org/abs/1606.06446",
+      "reason": "Resolved asymmetric elliptical envelope in F200LP where F502N unresolved; confirmed paper identity."
+    },
+    {
+      "id": 1139,
+      "path": "ib1b0i020_drc.fits",
+      "sourceSha256": "54cd71f3835180b4da4a1d34ae555be91cb7f08d3b8f11e14bceac0db408b2fe",
+      "imageSha256": "5b0e56f7f4f950a18eef81478226e4309a7440149b7ab80034d99aafc692fbac",
+      "hashPixel": [
+        255.70312385594085,
+        268.8784622364929
+      ],
+      "paperPixel": [
+        93.55731199908269,
+        186.02212644124285
+      ],
+      "paperRA": 269.14309583333335,
+      "paperDec": -43.05475,
+      "nativeScale": 0.03962000086903558,
+      "crop": [
+        6,
+        110,
+        150,
+        150
+      ],
+      "field": 5.943000130355338,
+      "background": 0.5705280601978302,
+      "mad": 0.6533157444342971,
+      "finite": 1,
+      "centerOffsetArcsec": 7.678186269943054,
+      "paperOffsetArcsec": 7.214369902639208,
+      "identity": {
+        "id": "348.8-09.0",
+        "hashId": 1139,
+        "hashStatus": "T",
+        "name": "Hen 2-306",
+        "ra": 269.14044,
+        "dec": -43.05525,
+        "major": 3,
+        "minor": null,
+        "morph": "S",
+        "morphSub": ""
+      },
+      "source": "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast%3AHST%2Fproduct%2Fib1b0i020_drc.fits",
+      "imagePath": "assets/pnmap-review-20261224-dot15/HASH-1139.png",
+      "identityReference": "https://arxiv.org/abs/1606.06446",
+      "reason": "Resolved elliptical shell and inner structure in UV/optical F200LP, with source identity and measured center independently verified."
+    },
+    {
+      "hashId": 7473,
+      "identity": {
+        "id": "rp1214",
+        "hashId": 7473,
+        "hashStatus": "T",
+        "name": "",
+        "ra": 79.97796,
+        "dec": -69.51792,
+        "major": null,
+        "minor": null,
+        "morph": "",
+        "morphSub": ""
+      },
+      "alias": "J 25",
+      "rp": 1214,
+      "reason": "Centered resolved elliptical line emission consistent with broadband",
+      "band": "[O III]",
+      "field": "3.00″ × 3.00″",
+      "source": "https://archive.stsci.edu/hst/mcpn/images/lmc_j25_O3_bb.gif",
+      "sourceSha256": "56dfc4a330e6b8aab6950d25ab0f6efd10f2f5d3ff4a096ba5863cc6d12c8e59",
+      "imageSha256": "e5ee16e2f9feba0387d30cefa2eda309cbec1f9475dc913d178c86892ce3712e",
+      "imagePath": "assets/pnmap-review-20261224-dot15/HASH-7473.png",
+      "originalPixelSize": [
+        236,
+        236
+      ],
+      "crop": null,
+      "maxLuminance": 232.3726,
+      "peakFraction": 0.0002872737719046251,
+      "sourceGallery": "https://archive.stsci.edu/hst/mcpn/lmc_gallery_9077.html",
+      "identityReference": "https://arxiv.org/abs/astro-ph/0610152"
+    },
+    {
+      "hashId": 7275,
+      "identity": {
+        "id": "rp411",
+        "hashId": 7275,
+        "hashStatus": "T",
+        "name": "",
+        "ra": 82.14338,
+        "dec": -70.55044,
+        "major": null,
+        "minor": null,
+        "morph": "",
+        "morphSub": ""
+      },
+      "alias": "MG 51",
+      "rp": 411,
+      "reason": "Distinct circular line-emitting shell, despite crowded broadband field",
+      "band": "[O III]",
+      "field": "3.00″ × 3.00″",
+      "source": "https://archive.stsci.edu/hst/mcpn/images/lmc_mg51_O3_1_bb.gif",
+      "sourceSha256": "92e67a1d36404f2521e570e7d5499bbdac86b93cf7b3b1cf7f56c099915168eb",
+      "imageSha256": "c4a1fa9abc45e8f3e7e23a31d116ed402fbdf4eafa766417ca3b5ece86f567b9",
+      "imagePath": "assets/pnmap-review-20261224-dot15/HASH-7275.png",
+      "originalPixelSize": [
+        236,
+        236
+      ],
+      "crop": null,
+      "maxLuminance": 215.04979999999998,
+      "peakFraction": 0.0002872737719046251,
+      "sourceGallery": "https://archive.stsci.edu/hst/mcpn/lmc_gallery_9077.html",
+      "identityReference": "https://arxiv.org/abs/astro-ph/0610152"
+    },
+    {
+      "hashId": 7598,
+      "identity": {
+        "id": "rp1603",
+        "hashId": 7598,
+        "hashStatus": "T",
+        "name": "",
+        "ra": 75.08675,
+        "dec": -70.98081,
+        "major": null,
+        "minor": null,
+        "morph": "",
+        "morphSub": ""
+      },
+      "alias": "SMP 14",
+      "rp": 1603,
+      "reason": "Resolved structured diffuse emission; corroborated by broadband",
+      "band": "[O III]",
+      "field": "4.00″ × 4.00″",
+      "source": "https://archive.stsci.edu/hst/mcpn/images/lmc_smp14_O3_1_bb.gif",
+      "sourceSha256": "5f6a74295cfa15193e6a611b4378eff1a84bcfbdfdba77d86f736f54e69fd902",
+      "imageSha256": "ea1ff68f5d9c581f2955726a8e059383fd864c97b6129367feee4d6ba641c333",
+      "imagePath": "assets/pnmap-review-20261224-dot15/HASH-7598.png",
+      "originalPixelSize": [
+        316,
+        316
+      ],
+      "crop": null,
+      "maxLuminance": 228.43559999999997,
+      "peakFraction": 0.0001602307322544464,
+      "sourceGallery": "https://archive.stsci.edu/hst/mcpn/lmc_gallery_9077.html",
+      "identityReference": "https://arxiv.org/abs/astro-ph/0610152"
+    },
+    {
+      "hashId": 7537,
+      "identity": {
+        "id": "rp1396",
+        "hashId": 7537,
+        "hashStatus": "T",
+        "name": "SMP LMC 29",
+        "ra": 77.01471,
+        "dec": -68.67119,
+        "major": null,
+        "minor": null,
+        "morph": "",
+        "morphSub": ""
+      },
+      "alias": "SMP 29",
+      "rp": 1396,
+      "reason": "Distinct round diffuse line emission matching broadband",
+      "band": "[O III]",
+      "field": "3.00″ × 3.00″",
+      "source": "https://archive.stsci.edu/hst/mcpn/images/lmc_smp29_O3_bb.gif",
+      "sourceSha256": "65bb685effce8f5cfda8bff73c5f1738c59363b6ae60afa1d2e4f41a1d456b4b",
+      "imageSha256": "19d4e7459cfbbc18a7855d640c9eb164e4d74f3a282ef7f321b60f91700a991f",
+      "imagePath": "assets/pnmap-review-20261224-dot15/HASH-7537.png",
+      "originalPixelSize": [
+        236,
+        236
+      ],
+      "crop": null,
+      "maxLuminance": 226.07339999999996,
+      "peakFraction": 0.002298190175237001,
+      "sourceGallery": "https://archive.stsci.edu/hst/mcpn/lmc_gallery_9077.html",
+      "identityReference": "https://arxiv.org/abs/astro-ph/0610152"
+    },
+    {
+      "hashId": 7542,
+      "identity": {
+        "id": "rp1401",
+        "hashId": 7542,
+        "hashStatus": "T",
+        "name": "RP 1401",
+        "ra": 77.76204,
+        "dec": -67.79967,
+        "major": null,
+        "minor": null,
+        "morph": "",
+        "morphSub": ""
+      },
+      "alias": "SMP 37",
+      "rp": 1401,
+      "reason": "Resolved rounded elliptical line source",
+      "band": "[O III]",
+      "field": "3.00″ × 3.00″",
+      "source": "https://archive.stsci.edu/hst/mcpn/images/lmc_smp37_O3_1_bb.gif",
+      "sourceSha256": "35831712c590ba6ee1544b4d6998112e569fb012efa18c4d7fbb9b5c26fda960",
+      "imageSha256": "2d60b5762c79650da0a04a483a1bf03f3acd8c896a110331977386aec9db2df7",
+      "imagePath": "assets/pnmap-review-20261224-dot15/HASH-7542.png",
+      "originalPixelSize": [
+        236,
+        236
+      ],
+      "crop": null,
+      "maxLuminance": 245.7584,
+      "peakFraction": 0.0011490950876185005,
+      "sourceGallery": "https://archive.stsci.edu/hst/mcpn/lmc_gallery_9077.html",
+      "identityReference": "https://arxiv.org/abs/astro-ph/0610152"
+    },
+    {
+      "hashId": 7474,
+      "identity": {
+        "id": "rp1215",
+        "hashId": 7474,
+        "hashStatus": "T",
+        "name": "",
+        "ra": 80.04025,
+        "dec": -69.89414,
+        "major": null,
+        "minor": null,
+        "morph": "",
+        "morphSub": ""
+      },
+      "alias": "SMP 48",
+      "rp": 1215,
+      "reason": "Resolved oval line emission; RP1215 cross-identified J27/SMP48, only one representative",
+      "band": "[O III]",
+      "field": "3.00″ × 3.00″",
+      "source": "https://archive.stsci.edu/hst/mcpn/images/lmc_smp48_O3_bb.gif",
+      "sourceSha256": "9053e2b18d7fccaddbb38384e6316eed4b331caa198ddeea29dabb18f7db1637",
+      "imageSha256": "f4cb21b429234f34f5690c745c0d152a3b78216d8fefb6737a6e270206dfc24c",
+      "imagePath": "assets/pnmap-review-20261224-dot15/HASH-7474.png",
+      "originalPixelSize": [
+        236,
+        236
+      ],
+      "crop": null,
+      "maxLuminance": 246.9858,
+      "peakFraction": 0.0005745475438092502,
+      "sourceGallery": "https://archive.stsci.edu/hst/mcpn/lmc_gallery_9077.html",
+      "identityReference": "https://arxiv.org/abs/astro-ph/0610152"
+    },
+    {
+      "hashId": 7475,
+      "identity": {
+        "id": "rp1216",
+        "hashId": 7475,
+        "hashStatus": "T",
+        "name": "",
+        "ra": 80.21896,
+        "dec": -70.15972,
+        "major": null,
+        "minor": null,
+        "morph": "",
+        "morphSub": ""
+      },
+      "alias": "SMP 51",
+      "rp": 1216,
+      "reason": "Compact line-emitting source with resolved diffuse envelope, distinct from broadband stars",
+      "band": "[O III]",
+      "field": "3.00″ × 3.00″",
+      "source": "https://archive.stsci.edu/hst/mcpn/images/lmc_smp51_O3_1_bb.gif",
+      "sourceSha256": "ade2836a06723df02859f5cf6eb17afb6ea1418bc3dffffc6d045f34db5c409f",
+      "imageSha256": "101c1d9e24d02465a3447ec10d9bfb1a48198772bc67b49473c4890e17b69cb7",
+      "imagePath": "assets/pnmap-review-20261224-dot15/HASH-7475.png",
+      "originalPixelSize": [
+        236,
+        236
+      ],
+      "crop": null,
+      "maxLuminance": 247.9244,
+      "peakFraction": 0.0017236426314277506,
+      "sourceGallery": "https://archive.stsci.edu/hst/mcpn/lmc_gallery_9077.html",
+      "identityReference": "https://arxiv.org/abs/astro-ph/0610152"
+    },
+    {
+      "hashId": 7324,
+      "identity": {
+        "id": "rp643",
+        "hashId": 7324,
+        "hashStatus": "T",
+        "name": "",
+        "ra": 80.95258,
+        "dec": -69.206,
+        "major": null,
+        "minor": null,
+        "morph": "",
+        "morphSub": ""
+      },
+      "alias": "SMP 57",
+      "rp": 643,
+      "reason": "Clear extended round shell in line image",
+      "band": "[O III]",
+      "field": "3.00″ × 3.00″",
+      "source": "https://archive.stsci.edu/hst/mcpn/images/lmc_smp57_O3_bb.gif",
+      "sourceSha256": "ce73e1fe303d55836bc07f4e379c1f09ca247ddfe6cb9298d742bf51babdb133",
+      "imageSha256": "207c0d35ac17ae983b4f16d6587797f6705bbf05616109cd2eabc6b1138db8d8",
+      "imagePath": "assets/pnmap-review-20261224-dot15/HASH-7324.png",
+      "originalPixelSize": [
+        236,
+        236
+      ],
+      "crop": null,
+      "maxLuminance": 218.1994,
+      "peakFraction": 0.0005745475438092502,
+      "sourceGallery": "https://archive.stsci.edu/hst/mcpn/lmc_gallery_9077.html",
+      "identityReference": "https://arxiv.org/abs/astro-ph/0610152"
+    },
+    {
+      "hashId": 7265,
+      "identity": {
+        "id": "rp401",
+        "hashId": 7265,
+        "hashStatus": "T",
+        "name": "",
+        "ra": 81.22933,
+        "dec": -71.54872,
+        "major": null,
+        "minor": null,
+        "morph": "",
+        "morphSub": ""
+      },
+      "alias": "SMP 62",
+      "rp": 401,
+      "reason": "Centered elliptical H-alpha emission; isolate central line image to exclude neighboring [N II] images and O III dispersion streak",
+      "band": "Hα (central dispersed line)",
+      "field": "2.03″ × 2.03″",
+      "source": "https://archive.stsci.edu/hst/mcpn/images/lmc_smp62_Ha_bb.gif",
+      "sourceSha256": "8e12c7e722d0b7c1e63eef486f85b8f870002752fb27ef30e4570198ebee2fa8",
+      "imageSha256": "314aca53e7556a8fd4b5d546243299a6f69eb697259d3104bea1bd01d8a54df5",
+      "imagePath": "assets/pnmap-review-20261224-dot15/HASH-7265.png",
+      "originalPixelSize": [
+        472,
+        236
+      ],
+      "crop": [
+        138,
+        38,
+        298,
+        198
+      ],
+      "maxLuminance": 235.52219999999997,
+      "peakFraction": 0.00375,
+      "sourceGallery": "https://archive.stsci.edu/hst/mcpn/lmc_gallery_9077.html",
+      "identityReference": "https://arxiv.org/abs/astro-ph/0610152"
+    },
+    {
+      "hashId": 7161,
+      "identity": {
+        "id": "rp10",
+        "hashId": 7161,
+        "hashStatus": "T",
+        "name": "",
+        "ra": 85.6385,
+        "dec": -70.49006,
+        "major": null,
+        "minor": null,
+        "morph": "",
+        "morphSub": ""
+      },
+      "alias": "SMP 88",
+      "rp": 10,
+      "reason": "Broad-band image shows rounded elongated diffuse nebula, line images have dispersion stripes; broadband selected",
+      "band": "broadband",
+      "field": "3.00″ × 3.00″",
+      "source": "https://archive.stsci.edu/hst/mcpn/images/lmc_smp88_clear_bb.gif",
+      "sourceSha256": "1083292f0383f655ce82d486727cd17575f02d3a6af63f6cf7229d6fa9ccd090",
+      "imageSha256": "1a23d567c42d799451774717041499c01a0e811b7c725d7ae743b4a519827db0",
+      "imagePath": "assets/pnmap-review-20261224-dot15/HASH-7161.png",
+      "originalPixelSize": [
+        236,
+        236
+      ],
+      "crop": null,
+      "maxLuminance": 247.9966,
+      "peakFraction": 0.0002872737719046251,
+      "sourceGallery": "https://archive.stsci.edu/hst/mcpn/lmc_gallery_9077.html",
+      "identityReference": "https://arxiv.org/abs/astro-ph/0610152"
+    },
+    {
+      "hashId": 7196,
+      "identity": {
+        "id": "rp133",
+        "hashId": 7196,
+        "hashStatus": "T",
+        "name": "",
+        "ra": 85.65417,
+        "dec": -70.15892,
+        "major": null,
+        "minor": null,
+        "morph": "",
+        "morphSub": ""
+      },
+      "alias": "SMP 89",
+      "rp": 133,
+      "reason": "Resolved compact H-alpha emission, isolate central line to exclude separated [N II] images",
+      "band": "Hα (central dispersed line)",
+      "field": "2.03″ × 2.03″",
+      "source": "https://archive.stsci.edu/hst/mcpn/images/lmc_smp89_Ha_bb.gif",
+      "sourceSha256": "c1ea6496033413ffe4a1001161f2c1d691d669b6c6ea4e962e77497740e1ea84",
+      "imageSha256": "586ae7232d005d67166856f268b37eeb1e42f06a587a8efbafb12cdadb34bac9",
+      "imagePath": "assets/pnmap-review-20261224-dot15/HASH-7196.png",
+      "originalPixelSize": [
+        472,
+        236
+      ],
+      "crop": [
+        135,
+        36,
+        295,
+        196
+      ],
+      "maxLuminance": 244.97099999999998,
+      "peakFraction": 0.0025,
+      "sourceGallery": "https://archive.stsci.edu/hst/mcpn/lmc_gallery_9077.html",
+      "identityReference": "https://arxiv.org/abs/astro-ph/0610152"
+    }
+  ],
+  "held": [
+    {
+      "hashId": 1062,
+      "reason": "F200LP diffraction spikes and saturation at bright central star; no clean resolved view from this rendering."
+    },
+    {
+      "hashId": 7601,
+      "reason": "MG4 too noisy for clear nebular morphology."
+    },
+    {
+      "hashId": 7210,
+      "reason": "Mo36 OIII/broadband publication images contain large saturated plateau; need raw FITS."
+    }
+  ],
+  "duplicates": [
+    {
+      "hashId": 7474,
+      "alias": "J27/SMP48",
+      "reason": "One object, one adopted representative from SMP48 OIII source."
+    }
+  ]
+}
