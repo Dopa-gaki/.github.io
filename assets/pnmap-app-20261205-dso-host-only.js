@@ -456,17 +456,78 @@ function localizedSurveyLabel(candidate){
  return base+(backup?(lang==='ja'?'（予備）':' (backup)'):'');
 }
 
-// The provider and the image category are separate fields. Strip any old
-// category copied into provider credit before composing the visible caption.
-function formatPhotoAttribution(credit,candidate){
- const label=localizedSurveyLabel(candidate);
- let provider=String(credit||'').trim();
- if(candidate.key==='featured'){
-  provider=provider.replace(/\s*[（(]\s*(?:天体写真|curated astrophotograph|astrophotograph)\s*[）)]/gi,'')
-    .replace(/(?:\s*[|｜]\s*(?:天体写真|curated astrophotograph|astrophotograph))+\s*$/gi,'').trim();
+// Keep the original release credit intact. The visible caption omits
+// audit/processing narrative and license text (shown once in the rights row).
+function pnCompactProviderCredit(candidate){
+ let raw=String(candidate?.credit||'').trim();
+ const ja=lang==='ja';
+ // These long, recurrent survey credits contain a distinct source citation
+ // followed by processing and catalog-reconciliation notes.
+ raw=raw.replace(/;\s*(?:CDS\/P\/SPITZER\/MIPS1 HiPS|NASA\/IPAC IRSA native MIPSGAL science mosaic)[\s\S]*$/i,
+   m=>/IRSA/.test(m)?'; NASA/IPAC IRSA':'; CDS HiPS');
+ raw=raw.replace(/\.\s*(?:Native Hα FITS|\[O III\] image;|PNmap:)[\s\S]*$/i,'');
+ raw=raw.replace(/,\s*calibrated SCI extension of [\s\S]*$/i,'');
+ raw=raw.replace(/\s*·\s*PNmap:[\s\S]*$/i,'');
+ // Split only explicit metadata separators, not semicolons embedded in
+ // author lists or formal acknowledgements.
+ let parts=raw.split(/\s*·\s*/).map(part=>{
+  part=part.trim();
+  // Credit preceding a license is often comma-delimited.
+  part=part.replace(/\s*,?\s*(?:\b(?:ESO\s+)?CC\s+BY(?:-NC)?(?:-ND|-SA)?(?:\s+\d+(?:\.\d+)*(?:\s+US)?)?|\bCC0(?:\s+1\.0)?)(?:\s*\([^)]*\))?(?:\s*https?:\/\/[^\s)]+)?/gi,'');
+  part=part.replace(/\s*[,(]?\s*ODbL\s+1\.0(?:\s*;\s*https?:\/\/[^\s)]+)?\s*\)?/gi,'');
+  part=part.replace(/https?:\/\/[^\s)]+/gi,'').replace(/\(\s*\)/g,'');
+  // Explicit note boundaries allow the author's name and institution to
+  // remain intact, even for uncommon credits with several contributors.
+  part=part.replace(/(?:[.;]\s+)(?:Unmodified(?:\b|\s)|Noncommercial(?:\b|\s)|non-commercial use|HASH (?:status|classification|coordinates)|Extracted panel|PNmap:|Native Hα FITS|original Hα photographic FITS|original Hα FITS|public science data|public data(?:\b|\s)|public image-use policy|public HST observations|public-use policy|unchanged\b|no further modification|axes cropped|original intensity palette|WCS-centered|monotone grayscale|grayscale bounded|bounded grayscale|unmodified cutout|limited survey resolution|survey filter color mapping|color is a survey band composite)[\s\S]*$/i,'');
+  part=part.replace(/^[\s;,.]+/,'').replace(/[\s;,.]+$/,'').trim();
+  part=part.replace(/\b(?:observation )?program\s+\d+\s*$/i,'').replace(/\bGO\d+\s*$/i,'');
+  const metadata=/^(?:(?:ESO\s+)?(?:HiPS\s+)?ODbL\s+1\.0|public (?:data|science|HST|survey|image-use)|public-use policy|original, unchanged|original intensity palette|TAN cutout|subject to|data and this rendering|source (?:credit|acknowledg)|reuse with source credit|unmodified|unchanged|noncommercial|non-commercial|no further modification|\bHASH\b|PNmap:|(?:HLA|original cutout|TAN cutout|DECaPS2 viewer) rendering|original cutout|native crop|grayscale|asinh|survey filter|color is a survey|limited (?:survey|resolution)|WHAM (?:data|background)|continuum-subtraction|individual (?:exposure|filter)|\bDOI\s*:?)\b/i;
+  if(!part.trim()||metadata.test(part.trim()))return '';
+  part=part.replace(/;\s*HiPS;\s*IRSA public data generally;\s*individual exposure provenance not resolved$/i,'');
+  if(/^HiPS\s*$/i.test(part)||/^CDS HiPS\s*$/i.test(part)&&/CDS/.test(raw.split('·')[0]))return '';
+  return part.replace(/\s+[.;,]+\s*$/,'').replace(/[.;,\s]+$/,'').trim();
+ }).filter(Boolean);
+ // Duplicated bare credits are removed, not extra attribution parties.
+ parts=[...new Set(parts)];
+ let provider=parts.join(' · ');
+ if(candidate.key==='featured')provider=provider.replace(/\s*[（(]\s*(?:天体写真|curated astrophotograph|astrophotograph)\s*[）)]/gi,'')
+   .replace(/(?:\s*[|｜]\s*(?:天体写真|curated astrophotograph|astrophotograph))+\s*$/gi,'').trim();
+ return provider;
+}
+function pnCompactImageLabel(candidate){
+ let label=String(candidate?.label||'').trim();
+ if(candidate?.key!=='release'){
+  // Featured portraits may carry explicit passbands, unlike generic previews.
+  return candidate?.key==='featured'&&/Hα|\\[O III\\]|RGB|可視光/.test(label)?label:localizedSurveyLabel(candidate);
  }
- if(!provider||provider===label)return label;
- return provider+' | '+label;
+ const parts=label.split(/\s*·\s*/).map(v=>v.trim()).filter(Boolean);
+ // The object name already appears above the image. Remove only a lead
+ // designation when the second part is recognizably the image category.
+ const isType=v=>/^(?:optical\b|VPHAS|DECaPS|Pan-STARRS|PS1\b|HST\b|Hubble\b|NSNS\b|IPHAS\b|DESI\b|Legacy Surveys\b|SDSS\b|DSS\b|MASH\b|Spitzer\b|WISE\b|AllWISE\b|GALEX\b|Gemini\b|SHS\b|NOIRLab\b|B\/R|2MASS\b|SkyMapper\b)/i.test(v);
+ if(parts.length>1&&isType(parts[1])&&(!isType(parts[0])||/^IPHAS\s+(?:X?J)\d/i.test(parts[0])))parts.shift();
+ let clean=parts.filter(v=>!/^\d+\s*[×x]\s*\d+(?:\s+(?:native )?pixels?|\s+px)?$/i.test(v)
+   && !/^reviewed (?:survey cutout|nebular morphology|extended emission)$/i.test(v)
+   && !/^(?:Likely|Possible|True) PN(?:\s*\(provisional\))?$/i.test(v)
+   && !/^CC\s+BY(?:-NC)?(?:-ND|-SA)?(?:\s+[0-9.]+)?$/i.test(v)
+   && !/^asinh$/i.test(v)
+   && !(candidate?.field&&/^\d+(?:\.\d+)?\s*[°′″]\s+field$/i.test(v)));
+ clean=clean.map(v=>v.replace(/^reviewed\s+(?=(?:compact )?broadband color\b)/i,'')
+   .replace(/^\d+\s*[×x]\s*\d+\s*;\s*/i,'')
+   .replace(/(?:;\s*|,\s*|\s+and\s+)limited (?:survey )?resolution(?: and contrast limitations)?$/i,candidate?.limited?'':'$&')
+   .replace(/,\s*survey resolution and contrast limitations$/i,candidate?.limited?'':'$&')
+   .replace(/;\s*possible PN, classification unconfirmed(?=;|$)/i,''));
+ if(lang==='ja')clean=clean.map(v=>v.replace(/^optical color narrowband astrophotography$/i,'可視光（狭帯域）カラー写真')
+   .replace(/^optical color astrophotography$/i,'可視光カラー写真')
+   .replace(/^optical color$/i,'可視光カラー')
+   .replace(/^optical false color$/i,'可視光疑似カラー')
+   .replace(/\bmonochrome\b/gi,'モノクロ')
+   .replace(/\bgrayscale\b/gi,'モノクロ'));
+ return [...new Set(clean)].join(' · ');
+}
+function formatPhotoAttribution(credit,candidate){
+ const provider=pnCompactProviderCredit({...candidate,credit});
+ const label=pnCompactImageLabel(candidate);
+ return [...new Set([provider,label].filter(Boolean))].join(' · ');
 }
 
 let lang=(()=>{
@@ -2446,7 +2507,7 @@ if(currentPN){
  $('photoSwitch').textContent=showSurvey?tr('photoSwitchToFeature'):tr('photoSwitchToSurvey');$('photoSource').textContent=tr('photoOpen');
  const title=primaryPNName(currentPN);
  $('photoTitle').textContent=title+(title==='PN G'+currentPN.id?'':(lang==='ja'?'（PN G'+currentPN.id+'）':' (PN G'+currentPN.id+')'));
- const info=$('photoCredit');if(info.dataset.key){const ref={key:info.dataset.key,label:info.dataset.label||'',credit:info.dataset.credit,fov:info.dataset.fov,field:info.dataset.field,limited:info.dataset.limited==='true',verified:info.dataset.verified==='true',starField:info.dataset.starField==='true'};info.textContent=pnOverviewCaption(ref);pnRenderPhotoRights(ref);}
+ const info=$('photoCredit');if(info.dataset.key){const ref={key:info.dataset.key,label:info.dataset.label||'',credit:info.dataset.credit,license:info.dataset.license,licenseURL:info.dataset.licenseURL,fov:info.dataset.fov,field:info.dataset.field,limited:info.dataset.limited==='true',verified:info.dataset.verified==='true',starField:info.dataset.starField==='true'};pnRenderPhotoCaption(ref);pnRenderPhotoRights(ref);}
  else if(info.dataset.result){info.textContent=pnOverviewUnavailable(info.dataset.result);$('photoMessage').textContent=info.textContent;}
  else if($('photoImage').style.display==='none'&&$('pnDetailDecodedCanvas')?.style.display!=='block'){
   info.textContent=lang==='ja'?'全天サーベイから自動取得中…':'Fetching sky-survey images…';
@@ -5851,24 +5912,34 @@ function setPNOverviewAlt(p,starField){
  $('pnDetailDecodedCanvas')?.setAttribute('aria-label',label);
 }
 function pnPhotoRights(candidate,language){
- const ja=language==='ja',credit=String(candidate?.credit||'');
- const licenseURL=credit.match(/https:\/\/creativecommons\.org\/(?:licenses\/[a-z-]+\/[0-9.]+\/(?:[a-z]{2}\/)?|publicdomain\/(?:zero|mark)\/[0-9.]+\/)/i)?.[0]||'';
- const cc=credit.match(/\bCC\s+BY(?:-NC)?(?:-ND|-SA)?(?:\s+[0-9.]+(?:\s+US)?)?/i)?.[0];
- if(licenseURL||cc||/\bCC0\b/i.test(credit)){
-  const path=licenseURL.match(/\/licenses\/([a-z-]+)\/([0-9.]+)\//i);
-  const name=cc&&/\d/.test(cc)?cc:(path?'CC '+path[1].toUpperCase()+' '+path[2]:(cc||'CC0'));
-  const version=name.match(/CC\s+([A-Z-]+)\s+([0-9.]+)/i);
-  const url=licenseURL||(version?'https://creativecommons.org/licenses/'+version[1].toLowerCase()+'/'+version[2]+'/':'');
-  const conditions=[ja?'出典・著作者の表示':'Attribution'];
-  if(/-NC\b/i.test(name))conditions.push(ja?'非営利のみ':'Noncommercial only');
-  if(/-SA\b/i.test(name))conditions.push(ja?'改変物は同一条件で共有':'Share adaptations under the same license');
-  if(/-ND\b/i.test(name))conditions.push(ja?'改変物の配布不可':'No distribution of adaptations');
-  return {text:name+(/CC0|publicdomain\/mark/i.test(name+' '+url)?'':' — '+conditions.join(' / ')),url};
- }
- if(/reuse with source credit/i.test(credit))return {text:ja?'出典明記を条件に利用可能（提供元の規定）':'Reuse permitted with source attribution (provider terms)',url:credit.match(/https:\/\/[^\s)]+/)?.[0]||''};
- if(/public-use policy/i.test(credit))return {text:ja?'提供元の公開利用規定に従う':'Subject to provider public-use policy',url:credit.match(/https:\/\/[^\s)]+/)?.[0]||''};
- if(/public domain/i.test(credit))return {text:ja?'パブリックドメイン（登録出典の記載）':'Public domain (as stated in registered source)',url:''};
- return {text:ja?'個別の利用許諾は未確認．転載前に提供元の規定を確認してください．':'Individual reuse terms not verified. Check the source before redistribution.',url:''};
+ const ja=language==='ja',credit=String(candidate?.credit||''),declared=String(candidate?.license||'');
+ const urlPattern=/https:\/\/creativecommons\.org\/(?:licenses\/[a-z-]+\/[0-9.]+\/(?:[a-z]{2}\/)?|publicdomain\/(?:zero|mark)\/[0-9.]+\/)/i;
+ const licenseURL=String(candidate?.licenseURL||'').match(urlPattern)?.[0]||credit.match(urlPattern)?.[0]||'';
+ const cc=(declared+' '+credit).match(/\bCC\s+BY(?:-NC)?(?:-ND|-SA)?(?:\s+\d+(?:\.\d+)*(?:\s+US)?)?/i)?.[0];
+ const odbl=/\bODbL\s+1\.0\b/i.test(credit+' '+declared)?{name:'ODbL 1.0',url:'https://opendatacommons.org/licenses/odbl/1-0/'}:null;
+ // A general archive license is not an assertion of individual provenance.
+ const uncertain=/generally CC0|individual (?:exposure|filter) provenance not resolved/i.test(credit);
+ const policyURLs=[...credit.matchAll(/https?:\/\/[^\s);]+/gi)].map(m=>m[0].replace(/[.,]$/,''));
+ const policy=policyURLs.find(url=>/data-use|data_use_terms|data-access-policy|image-use-policy|copyright|registry\.opendata\.aws/i.test(url))||'';
+ let result;
+ if(licenseURL||cc||/\bCC0\b/i.test(credit+' '+declared)){
+  const path=licenseURL.match(/\/licenses\/([a-z-]+)\/(\d+(?:\.\d+)*)\//i);
+  const name=cc&&/\d/.test(cc)?cc:(path?'CC '+path[1].toUpperCase()+' '+path[2]:(cc||(/publicdomain\/mark/i.test(licenseURL)?'Public domain':'CC0')));
+  const version=name.match(/CC\s+([A-Z-]+)\s+(\d+(?:\.\d+)*)/i);
+  const url=licenseURL||(version?'https://creativecommons.org/licenses/'+version[1].toLowerCase()+'/'+version[2]+'/':(name==='CC0'?(policy||'https://creativecommons.org/publicdomain/zero/1.0/'):''));
+  const conditions=[];
+  if(name!=='CC0'&&name!=='Public domain')conditions.push(ja?'出典明記':'Attribution');
+  if(/-NC\b/i.test(name))conditions.push(ja?'非営利':'Noncommercial');
+  if(/-SA\b/i.test(name))conditions.push(ja?'同一条件で共有':'Share alike');
+  if(/-ND\b/i.test(name))conditions.push(ja?'改変物の配布不可':'No derivatives');
+  if(uncertain)conditions.push(ja?'個別出典未特定':'Individual provenance unresolved');
+  result={name,url,conditions};
+ }else if(/reuse with source credit/i.test(credit))result={name:ja?'出典明記を条件に利用可能':'Reuse with attribution',url:policy||policyURLs[0]||'',conditions:[]};
+ else if(/public-use policy|public (?:survey|science|image-use|data use)|public image-use policy|public survey data/i.test(credit))result={name:ja?'提供元の利用規定':'Provider terms',url:policy||'',conditions:[ja?'転載前に確認':'Check before redistribution']};
+ else if(/public domain/i.test(credit))result={name:ja?'パブリックドメイン':'Public domain',url:policy,conditions:[ja?'登録出典による':'As stated by source']};
+ else result={name:ja?'画像の利用許諾は未確認':'Image reuse not verified',url:policy,conditions:[ja?'転載前に提供元を確認':'Check the source before redistribution']};
+ if(odbl)result.secondary=odbl;
+ return result;
 }
 // Legacy Surveys requires an unaltered, visible, active attribution next to the image.
 function pnLegacyCreditLink(candidate){
@@ -5898,23 +5969,44 @@ function pnRenderPhotoRights(candidate){
  if(!candidate){row.hidden=true;return;}
  row.hidden=false;
  const info=pnPhotoRights(candidate,lang);
- const label=document.createElement('strong');label.textContent=lang==='ja'?'権利・利用条件：':'Rights / license: ';
- row.append(label,document.createTextNode(info.text));
- const legacyCredit=pnLegacyCreditLink(candidate);if(legacyCredit)row.append(legacyCredit);
- if(info.url){
-  const link=document.createElement('a');link.href=info.url;link.target='_blank';link.rel='noopener noreferrer';link.textContent=lang==='ja'?' 利用条件を開く ↗':' View terms ↗';
-  row.append(link);
+ const label=document.createElement('strong');label.textContent=lang==='ja'?'利用条件：':'License: ';
+ row.append(label);
+ function appendLicense(item){
+  if(item.url){
+   const link=document.createElement('a');link.href=item.url;link.target='_blank';link.rel='noopener noreferrer';link.textContent=item.name+' ↗';
+   row.append(link);
+  }else row.append(document.createTextNode(item.name));
  }
+ appendLicense(info);
+ if(info.secondary){row.append(document.createTextNode(' / '));appendLicense(info.secondary);}
+ if(info.conditions.length)row.append(document.createTextNode('（'+info.conditions.join(' / ')+'）'));
 }
 function pnOverviewCaption(candidate){
  const credit=formatPhotoAttribution(candidate.credit,candidate);
  const field=Number(candidate.fov);
- const view=candidate.field||(field>0?(field>=1?field.toFixed(2)+'°':field>=1/60?(field*60).toFixed(2)+'′':(field*3600).toFixed(1)+'″'):
-  (lang==='ja'?'取得視野未公表':'Field of view unavailable'));
- const review=candidate.starField?(lang==='ja'?' · 星野画像（星雲の形態は未確認）':' · Star field (nebula morphology unverified)'):
-  !candidate.verified?(lang==='ja'?' · 星雲の写りは未確認':' · Nebula visibility unverified'):
-  (candidate.limited?(lang==='ja'?' · 淡い外縁・細部の判別に制約あり':' · Limits on faint structures or detail'):'');
- return credit+' · '+view+review;
+ const view=candidate.field||(field>0?(field>=1?field.toFixed(2)+'°':field>=1/60?(field*60).toFixed(2)+'′':(field*3600).toFixed(1)+'″'):'');
+ const review=candidate.starField?(lang==='ja'?'星野画像（星雲の形態は未確認）':'Star field (nebula morphology unverified)'):
+  !candidate.verified?(lang==='ja'?'星雲の写りは未確認':'Nebula visibility unverified'):
+  (candidate.limited?(lang==='ja'?'淡い外縁・細部の判別に制約あり':'Limits on faint structures or detail'):'');
+ // Preserve meaningful observational caveats and a concise modification
+ // indication when a licensed image was transformed (not just acquisition logs).
+ const raw=String(candidate.credit||'');
+ const notes=[];
+ if(/not (?:calibrated (?:natural|true) color|natural-color calibrated)|not literal eye color/i.test(raw)&&!/false color|疑似カラー|color composite|assigned RGB/i.test(credit))notes.push(lang==='ja'?'合成色':'Composite colors');
+ if(/field stars? may saturate|bright foreground stars partly clipped/i.test(raw))notes.push(lang==='ja'?'一部の恒星が飽和':'Some field stars saturated');
+ if(/cosmic-ray artifacts may remain|possible exposure artifacts|continuum-subtraction residuals possible/i.test(raw))notes.push(lang==='ja'?'観測アーティファクトの可能性':'Possible image artifacts');
+ if(/\bPNmap:\s*(?:aligned|archived|actual|science|framed|centered|WCS)|(?:axes|display-only center|native pixel WCS) crop|grayscale luminance conversion|Extracted panel/i.test(raw))notes.push(lang==='ja'?'表示用加工あり':'Processed for display');
+ return [...new Set([credit,view,...notes,review].filter(Boolean))].join(' · ');
+}
+function pnRenderPhotoCaption(candidate){
+ const caption=$('photoCredit');if(!caption)return;
+ const text=pnOverviewCaption(candidate);
+ const legacy=pnLegacyCreditLink(candidate);
+ if(legacy&&text.includes(legacy.textContent)){
+  const i=text.indexOf(legacy.textContent);
+  legacy.style.cssText='color:inherit;text-decoration:underline;overflow-wrap:anywhere';
+  caption.replaceChildren(document.createTextNode(text.slice(0,i)),legacy,document.createTextNode(text.slice(i+legacy.textContent.length)));
+ }else caption.textContent=text;
 }
 function pnOverviewPixelsValid(image,candidate){
  if(!candidate.inspect)return image.naturalWidth>=64&&image.naturalHeight>=64;
@@ -6032,6 +6124,8 @@ function pnImageAttempt(candidate,ok){
 function pnImageDiagInit(){
  const anchor=$('photoSource');if(!anchor)return;
  const d=document.createElement('details');d.id='pnImageDiag';d.className='small';
+ // Retain the diagnostic counters, but do not display them to ordinary users.
+ d.hidden=new URLSearchParams(location.search).get('debug')!=='1';
  d.innerHTML='<summary id="pnImageDiagLabel"></summary><div id="pnImageDiagResults">—</div>';
  anchor.insertAdjacentElement('afterend',d);
  pnImageDiagLocalize();
@@ -6140,10 +6234,11 @@ function updatePhoto(p,forceSurvey=false,skipShared=false){
   setPNOverviewAlt(p,candidate.starField);
   msg.style.display='none';
   $('photoCredit').dataset.key=candidate.key;$('photoCredit').dataset.label=candidate.label;$('photoCredit').dataset.credit=candidate.credit;
+  $('photoCredit').dataset.license=candidate.license||'';$('photoCredit').dataset.licenseURL=candidate.licenseURL||'';
   $('photoCredit').dataset.fov=candidate.fov||'';$('photoCredit').dataset.field=candidate.field||'';
   $('photoCredit').dataset.verified=String(!!candidate.verified);$('photoCredit').dataset.limited=String(!!candidate.limited);
   $('photoCredit').dataset.starField=String(!!candidate.starField);
-  $('photoCredit').textContent=pnOverviewCaption(candidate);pnRenderPhotoRights(candidate);
+  pnRenderPhotoCaption(candidate);pnRenderPhotoRights(candidate);
   $('photoSource').href=candidate.source||url;
   $('photoSource').style.display='inline-block';
   $('photoSource').textContent=lang==='ja'?'画像の提供元':'Image source';
