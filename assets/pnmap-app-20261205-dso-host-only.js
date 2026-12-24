@@ -774,6 +774,11 @@ const astrobinReviewedTerms=new Map([
  ["105.4-14.0",["PN G105.4-14.0","PN G 105.4-14.0","PNG 105.4-14.0","Kn 130","Kn130","Kn-130","Kronberger 130","Kronberger130"]], // Kn 130: native ANY checked 2026-12-24; pnmap-astrobin-audit/dot-adoption-decisions-20261224-b01.jsonl
  ["213.3+11.4",["PN G213.3+11.4","PN G 213.3+11.4","PNG 213.3+11.4","Hu 5","Hu5","Hu-5"]], // Hu 5: native ANY checked 2026-12-24; pnmap-astrobin-audit/dot-adoption-decisions-20261224-b02.jsonl
  ["075.5+01.7",["PN G075.5+01.7","PN G 075.5+01.7","PNG 075.5+01.7","PN G075.5+1.7","PN G 075.5+1.7","PNG 075.5+1.7","PN G75.5+01.7","PN G 75.5+01.7","PNG 75.5+01.7","PN G75.5+1.7","PN G 75.5+1.7","PNG 75.5+1.7","シャボン玉星雲","Ju 1","Ju1","Ju-1","Jurasevich 1","Jurasevich1","Soap Bubble Nebula"]], // Ju 1: native ANY checked 2026-12-24; pnmap-astrobin-audit/dot-adoption-decisions-20261224-b02.jsonl
+ ["082.1-07.8",["PN G082.1-07.8","PN G 082.1-07.8","PNG 082.1-07.8","PN G082.1-7.8","PN G 082.1-7.8","PNG 082.1-7.8","PN G82.1-07.8","PN G 82.1-07.8","PNG 82.1-07.8","PN G82.1-7.8","PN G 82.1-7.8","PNG 82.1-7.8","Kn 24","Kn24","Kn-24","Kronberger 24","Kronberger24"]], // Kn 24: native ANY checked 2026-12-25; pnmap-astrobin-audit/dot-adoption-decisions-20261225-b03.jsonl
+ ["072.0-24.6",["PN G072.0-24.6","PN G 072.0-24.6","PNG 072.0-24.6","PN G72.0-24.6","PN G 72.0-24.6","PNG 72.0-24.6","Pa 165","Pa165","Pa-165"]], // Pa 165: native ANY checked 2026-12-25; pnmap-astrobin-audit/dot-adoption-decisions-20261225-b03.jsonl
+ ["119.1+12.4",["PN G119.1+12.4","PN G 119.1+12.4","PNG 119.1+12.4","Kn 50","Kn50","Kn-50","Kronberger 50","Kronberger50"]], // Kn 50: native ANY checked 2026-12-25; pnmap-astrobin-audit/dot-adoption-decisions-20261225-b03.jsonl
+ ["089.3+12.8",["PN G089.3+12.8","PN G 089.3+12.8","PNG 089.3+12.8","PN G89.3+12.8","PN G 89.3+12.8","PNG 89.3+12.8","Patchick 4","Patchick4"]], // Pa 4: native ANY checked 2026-12-25; pnmap-astrobin-audit/dot-adoption-decisions-20261225-b03.jsonl
+ ["145.3+05.6",["PN G145.3+05.6","PN G 145.3+05.6","PNG 145.3+05.6","PN G145.3+5.6","PN G 145.3+5.6","PNG 145.3+5.6","Dr 26","Dr26","Dr-26","Drechsler 26","Drechsler26"]], // Dr 26: native ANY checked 2026-12-25; pnmap-astrobin-audit/dot-adoption-decisions-20261225-b03.jsonl
 ]);
 function astrobinPNQuery(p){
  const id=p.hashMatchedAs||p.id,canonical=hashById.get(id)||p;
