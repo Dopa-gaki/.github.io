@@ -779,6 +779,11 @@ const astrobinReviewedTerms=new Map([
  ["119.1+12.4",["PN G119.1+12.4","PN G 119.1+12.4","PNG 119.1+12.4","Kn 50","Kn50","Kn-50","Kronberger 50","Kronberger50"]], // Kn 50: native ANY checked 2026-12-25; pnmap-astrobin-audit/dot-adoption-decisions-20261225-b03.jsonl
  ["089.3+12.8",["PN G089.3+12.8","PN G 089.3+12.8","PNG 089.3+12.8","PN G89.3+12.8","PN G 89.3+12.8","PNG 89.3+12.8","Patchick 4","Patchick4"]], // Pa 4: native ANY checked 2026-12-25; pnmap-astrobin-audit/dot-adoption-decisions-20261225-b03.jsonl
  ["145.3+05.6",["PN G145.3+05.6","PN G 145.3+05.6","PNG 145.3+05.6","PN G145.3+5.6","PN G 145.3+5.6","PNG 145.3+5.6","Dr 26","Dr26","Dr-26","Drechsler 26","Drechsler26"]], // Dr 26: native ANY checked 2026-12-25; pnmap-astrobin-audit/dot-adoption-decisions-20261225-b03.jsonl
+ ["155.9+07.7",["PN G155.9+07.7","PN G 155.9+07.7","PNG 155.9+07.7","PN G155.9+7.7","PN G 155.9+7.7","PNG 155.9+7.7","Pa 153","Pa153","Pa-153","Patchick 153","Patchick153"]], // Pa 153: native ANY checked 2026-12-25; pnmap-astrobin-audit/dot-adoption-decisions-20261225-b04.jsonl
+ ["166.6-14.7",["PN G166.6-14.7","PN G 166.6-14.7","PNG 166.6-14.7","Kn 132","Kn132","Kn-132","Kronberger 132","Kronberger132"]], // Kn 132: native ANY checked 2026-12-25; pnmap-astrobin-audit/dot-adoption-decisions-20261225-b04.jsonl
+ ["076.3+14.1",["PN G076.3+14.1","PN G 076.3+14.1","PNG 076.3+14.1","PN G76.3+14.1","PN G 76.3+14.1","PNG 76.3+14.1","Patchick 5","Patchick5"]], // Pa 5: native ANY checked 2026-12-25; pnmap-astrobin-audit/dot-adoption-decisions-20261225-b04.jsonl
+ ["286.5+11.7",["PN G286.5+11.7","PN G 286.5+11.7","PNG 286.5+11.7","Longmore 5","Longmore5"]], // Lo 5: native ANY checked 2026-12-25; pnmap-astrobin-audit/dot-adoption-decisions-20261225-b04.jsonl
+ ["157.3+10.3",["PN G157.3+10.3","PN G 157.3+10.3","PNG 157.3+10.3","Hu 4","Hu4","Hu-4"]], // Hu 4: native ANY checked 2026-12-25; pnmap-astrobin-audit/dot-adoption-decisions-20261225-b04.jsonl
 ]);
 function astrobinPNQuery(p){
  const id=p.hashMatchedAs||p.id,canonical=hashById.get(id)||p;
