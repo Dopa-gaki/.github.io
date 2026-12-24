@@ -883,6 +883,7 @@ const astrobinReviewedTerms=new Map([
   ["079.5-03.8",["PN G079.5-03.8","PN G 079.5-03.8","PNG 079.5-03.8","PN G079.5-3.8","PN G 079.5-3.8","PNG 079.5-3.8","PN G79.5-03.8","PN G 79.5-03.8","PNG 79.5-03.8","PN G79.5-3.8","PN G 79.5-3.8","PNG 79.5-3.8","Riddle 2","Riddle2"]], // Ri 2: native ANY checked 2026-12-25; pnmap-astrobin-audit/dot-adoption-decisions-20261225-b12.jsonl
   ["059.2+01.0",["PN G059.2+01.0","PN G 059.2+01.0","PNG 059.2+01.0","PN G059.2+1.0","PN G 059.2+1.0","PNG 059.2+1.0","PN G59.2+01.0","PN G 59.2+01.0","PNG 59.2+01.0","PN G59.2+1.0","PN G 59.2+1.0","PNG 59.2+1.0","IPHASX J193817.6+234549","Ou3","Outters 3","Outters3"]], // Ou 3: native ANY checked 2026-12-25; pnmap-astrobin-audit/dot-adoption-decisions-20261225-b13.jsonl
   ["189.1-07.6",["PN G189.1-07.6","PN G 189.1-07.6","PNG 189.1-07.6","PN G189.1-7.6","PN G 189.1-7.6","PNG 189.1-7.6","Pa 9","Pa9","Pa-9","Patchick 9","Patchick9"]], // Pa 9: native ANY checked 2026-12-25; pnmap-astrobin-audit/dot-adoption-decisions-20261225-b13.jsonl
+  ["055.5-01.7",["PN G055.5-01.7","PN G 055.5-01.7","PNG 055.5-01.7","PN G055.5-1.7","PN G 055.5-1.7","PNG 055.5-1.7","PN G55.5-01.7","PN G 55.5-01.7","PNG 55.5-01.7","PN G55.5-1.7","PN G 55.5-1.7","PNG 55.5-1.7","Kn 43","Kn43","Kn-43","Kronberger 43","Kronberger43"]], // Kn 43: native ANY checked 2026-12-25; pnmap-astrobin-audit/dot-adoption-decisions-20261225-b14.jsonl
 ]);
 function astrobinPNQuery(p){
  const id=p.hashMatchedAs||p.id,canonical=hashById.get(id)||p;
