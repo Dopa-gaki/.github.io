@@ -784,6 +784,12 @@ const astrobinReviewedTerms=new Map([
  ["076.3+14.1",["PN G076.3+14.1","PN G 076.3+14.1","PNG 076.3+14.1","PN G76.3+14.1","PN G 76.3+14.1","PNG 76.3+14.1","Patchick 5","Patchick5"]], // Pa 5: native ANY checked 2026-12-25; pnmap-astrobin-audit/dot-adoption-decisions-20261225-b04.jsonl
  ["286.5+11.7",["PN G286.5+11.7","PN G 286.5+11.7","PNG 286.5+11.7","Longmore 5","Longmore5"]], // Lo 5: native ANY checked 2026-12-25; pnmap-astrobin-audit/dot-adoption-decisions-20261225-b04.jsonl
  ["157.3+10.3",["PN G157.3+10.3","PN G 157.3+10.3","PNG 157.3+10.3","Hu 4","Hu4","Hu-4"]], // Hu 4: native ANY checked 2026-12-25; pnmap-astrobin-audit/dot-adoption-decisions-20261225-b04.jsonl
+  ["066.5-14.8",["PN G066.5-14.8","PN G 066.5-14.8","PNG 066.5-14.8","PN G66.5-14.8","PN G 66.5-14.8","PNG 66.5-14.8","Kn 45","Kn45","Kn-45","Kronberger 45","Kronberger45"]], // Kn 45: native ANY checked 2026-12-25; pnmap-astrobin-audit/dot-adoption-decisions-20261225-b05.jsonl
+  ["081.6-17.5",["PN G081.6-17.5","PN G 081.6-17.5","PNG 081.6-17.5","El1","planetary nebula El-1"]], // El 1: native ANY checked 2026-12-25; pnmap-astrobin-audit/dot-adoption-decisions-20261225-b05.jsonl
+  ["076.8-08.1",["PN G076.8-08.1","PN G 076.8-08.1","PNG 076.8-08.1","PN G076.8-8.1","PN G 076.8-8.1","PNG 076.8-8.1","PN G76.8-08.1","PN G 76.8-08.1","PNG 76.8-08.1","PN G76.8-8.1","PN G 76.8-8.1","PNG 76.8-8.1","Pa 28","Pa28","Pa-28","Patchick 28","Patchick28"]], // Pa 28: native ANY checked 2026-12-25; pnmap-astrobin-audit/dot-adoption-decisions-20261225-b05.jsonl
+  ["310.3+24.7",["PN G310.3+24.7","PN G 310.3+24.7","PNG 310.3+24.7","Longmore 8","Longmore8","Hamster Wheel Nebula"]], // Lo 8: native ANY checked 2026-12-25; pnmap-astrobin-audit/dot-adoption-decisions-20261225-b05.jsonl
+  ["216.2-19.9",["PN G216.2-19.9","PN G 216.2-19.9","PNG 216.2-19.9","Pa 155","Pa155","Pa-155","Patchick 155","Patchick155"]], // Pa 155: native ANY checked 2026-12-25; pnmap-astrobin-audit/dot-adoption-decisions-20261225-b05.jsonl
+  ["121.7+11.4",["PN G121.7+11.4","PN G 121.7+11.4","PNG 121.7+11.4","Hu 2","Hu2","Hu-2"]], // Hu 2: native ANY checked 2026-12-25; pnmap-astrobin-audit/dot-adoption-decisions-20261225-b05.jsonl
 ]);
 function astrobinPNQuery(p){
  const id=p.hashMatchedAs||p.id,canonical=hashById.get(id)||p;
