@@ -1,0 +1,241 @@
+{
+  "date": "2026-12-24T13:45:56.598Z",
+  "baseCommit": "113f7d7dadc008661e86fbb5f2bfb8fa90cfb3f4",
+  "prior": 2664,
+  "after": 2668,
+  "denominator": 4692,
+  "method": "Query MAST program 9077 public HST images, match target positions against HASH; 9 unique unregistered targets, 10 calibrated source FITS downloaded. Cross-check measured positions and morphology in Shaw et al. 2006 and Reid & Parker 2006; inspect actual science images. Adopt two native broad-band crops (one using two aligned CR-split exposures, rejecting DQ8192 only when the second actual sample is valid) and two centrally cropped official isolated line images. No generic fallback. Exclude flagged saturation within nebula, ambiguous targets and unresolved stellar sources.",
+  "adopted": [
+    {
+      "id": 7601,
+      "source": "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast%3AHST%2Fproduct%2Fo6el0s010_flt.fits",
+      "sha256": "be55d8c685c00937b7015293d4c3f538305a7a0ed4b29477c21d8b072a1dd848",
+      "hashPixel": [
+        515.5407345973281,
+        515.6864431829525
+      ],
+      "paperPixel": [
+        490.25848722048306,
+        471.97640986906134
+      ],
+      "paper": [
+        73.18679166666666,
+        -70.29738888888889,
+        "LMC–MG 4      4 52 44.83   −70 17 50.6    1.19       4.3 x 3.3      E?       5      Faint; could be B?"
+      ],
+      "scale": 0.05076996043716812,
+      "crop": [
+        427,
+        409,
+        126,
+        126
+      ],
+      "finalPath": "7601-stack.png",
+      "fieldArcsec": 6.397015015083182,
+      "imageSha256": "82e874a3723fac6e8b70bc14e2e9fe511379808a2b03360b34d7c63283b2bf92",
+      "background": 7.712209641933441,
+      "mad": 5.394025078439713,
+      "centerOffsetArcsec": 2.5691980047712915,
+      "finite": 1,
+      "scienceExtension": "SCI 1+2",
+      "combine": "Mean of native aligned SCI planes; if exactly one sample has DQ8192, use other observed sample.",
+      "saturatedFlags": [
+        0,
+        0
+      ],
+      "hashId": 7601,
+      "identity": {
+        "id": "rp1606",
+        "hashId": 7601,
+        "hashStatus": "T",
+        "name": "",
+        "ra": 73.1885,
+        "dec": -70.29697,
+        "major": null,
+        "minor": null,
+        "morph": "",
+        "morphSub": ""
+      },
+      "obsName": "LMC-MG-4",
+      "matchArcsec": 0.00799999201603896,
+      "imagePath": "assets/pnmap-review-20261224-dot16/HASH-7601.png",
+      "reason": "Faint extended nebular structure centered on measured position and agrees with published 4.3 x 3.3 arcsec morphology."
+    },
+    {
+      "id": 7396,
+      "source": "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast%3AHST%2Fproduct%2Fo6el0o010_flt.fits",
+      "sha256": "7f7f3405bc6477e64543650504af1d4218286456dbe4c507e12a0023f18fdd2d",
+      "hashPixel": [
+        564.5251277217792,
+        534.8999924461383
+      ],
+      "paperPixel": [
+        532.5117086371416,
+        531.2812672748233
+      ],
+      "paper": [
+        81.35883333333334,
+        -68.93205555555556,
+        "LMC–SMP 63    5 25 26.12   −68 55 55.4    0.26      0.63 x 0.57      E      13      J 39"
+      ],
+      "scale": 0.0507699733901311,
+      "crop": [
+        499,
+        497,
+        68,
+        68
+      ],
+      "finalPath": "7396-rawcrop.png",
+      "fieldArcsec": 3.4523581905289147,
+      "imageSha256": "64bac953e4ff2f93ecba9d7768cdcaacb6129ab9c386399030a4741d469aa3da",
+      "background": 19.473207473754883,
+      "mad": 13.896539388370513,
+      "centerOffsetArcsec": 1.6127308955948947,
+      "finite": 1,
+      "hashId": 7396,
+      "identity": {
+        "id": "rp890",
+        "hashId": 7396,
+        "hashStatus": "T",
+        "name": "SMP LMC 63",
+        "ra": 81.35908,
+        "dec": -68.93161,
+        "major": null,
+        "minor": null,
+        "morph": "",
+        "morphSub": ""
+      },
+      "obsName": "LMC-J-39",
+      "matchArcsec": 2.6788590044053526,
+      "imagePath": "assets/pnmap-review-20261224-dot16/HASH-7396.png",
+      "reason": "Broadband resolved compact nebula center with surrounding envelope; independently published elliptical morphology and J39 alias.",
+      "saturatedFlags": [
+        0
+      ]
+    },
+    {
+      "id": 7713,
+      "source": "https://archive.stsci.edu/hst/mcpn/images/lmc_smp05_Ha_1_bb.gif",
+      "sourceSha256": "83e268a290c704b3a7e973ae1362c6cfbd2883fe8b211a34c00f35ea8c42b93b",
+      "imageSha256": "240ad21fbcd895cd3d756130df52eac08444014391fbf269944e6df69fdb7a1e",
+      "finalPath": "7713-line.png",
+      "band": "Halpha",
+      "crop": [
+        137,
+        37,
+        297,
+        197
+      ],
+      "originalSize": [
+        472,
+        236
+      ],
+      "fieldArcsec": 2.0338983050847457,
+      "peakFraction": 0.00125,
+      "maxLuminance": 248.14099999999996,
+      "hashId": 7713,
+      "identity": {
+        "id": "rp2235",
+        "hashId": 7713,
+        "hashStatus": "T",
+        "name": "",
+        "ra": 72.03613,
+        "dec": -67.43508,
+        "major": null,
+        "minor": null,
+        "morph": "",
+        "morphSub": ""
+      },
+      "obsName": "LMC-SMP-5",
+      "matchArcsec": 1.2181274182599369,
+      "paper": [
+        72.03591666666667,
+        -67.43513888888889,
+        "LMC–SMP 5     4 48 08.62   −67 26 06.5    0.27      0.46 x 0.50      E       9"
+      ],
+      "paperPixel": [
+        501.3838865266745,
+        501.4039300906255
+      ],
+      "hashPixel": [
+        503.78455463919795,
+        494.669193850519
+      ],
+      "imagePath": "assets/pnmap-review-20261224-dot16/HASH-7713.png",
+      "reason": "Clearly resolved isolated emission-line profile, source identity and compact diameter corroborated by Shaw et al. 2006."
+    },
+    {
+      "id": 7734,
+      "source": "https://archive.stsci.edu/hst/mcpn/images/lmc_smp98_O3_bb.gif",
+      "sourceSha256": "2fff20886ed4405e42f5fd1215f44bb048127ad5df8c067d142ea040e3dadc1b",
+      "imageSha256": "b7c4e6704a667387f6ea2bbe6c158250010937da95f92d0938d831f18d00f2f0",
+      "finalPath": "7734-line.png",
+      "band": "OIII",
+      "crop": [
+        34,
+        39,
+        194,
+        199
+      ],
+      "originalSize": [
+        237,
+        239
+      ],
+      "fieldArcsec": 2.0338983050847457,
+      "peakFraction": 0.000625,
+      "maxLuminance": 242.60879999999997,
+      "hashId": 7734,
+      "identity": {
+        "id": "rp2256",
+        "hashId": 7734,
+        "hashStatus": "T",
+        "name": "SMP LMC 98",
+        "ra": 94.39833,
+        "dec": -73.20947,
+        "major": null,
+        "minor": null,
+        "morph": "",
+        "morphSub": ""
+      },
+      "obsName": "LMC-SMP-98",
+      "matchArcsec": 0.008718735634070296,
+      "paper": [
+        94.39829166666667,
+        -73.21036111111111,
+        "LMC–SMP 98    6 17 35.59   −73 12 37.3    0.20         0.41         R       16"
+      ],
+      "paperPixel": [
+        526.4286956592194,
+        453.618440729364
+      ],
+      "hashPixel": [
+        515.4258814117026,
+        515.8365229506653
+      ],
+      "imagePath": "assets/pnmap-review-20261224-dot16/HASH-7734.png",
+      "reason": "Clearly resolved isolated emission-line profile, source identity and compact diameter corroborated by Shaw et al. 2006."
+    }
+  ],
+  "held": [
+    {
+      "hashId": 7210,
+      "reason": "Mo36 official gallery saturated plateau; raw FITS still DQ256 flagged pixel inside nebular object. Hold pending nonsaturated exposure."
+    },
+    {
+      "hashId": 7326,
+      "reason": "SMP64 described as unresolved/stellar emission in Shaw et al. 2006."
+    },
+    {
+      "hashId": 7715,
+      "reason": "SMP7 actual broadband does not resolve confident nebular morphology."
+    },
+    {
+      "hashId": 7541,
+      "reason": "SMP36 actual broadband does not resolve confident nebular morphology."
+    },
+    {
+      "hashId": 7766,
+      "reason": "MG45 catalog/MAST position differs by about 13 arcmin from published Table 6 coordinate; unresolved source identity."
+    }
+  ]
+}
