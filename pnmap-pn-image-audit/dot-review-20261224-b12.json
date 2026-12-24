@@ -1,0 +1,2149 @@
+{
+  "date": "2026-12-24T12:57:58.650Z",
+  "baseCommit": "6dc01b7a3a12f4c04969327c740afef605863acd",
+  "prior": 2634,
+  "after": 2637,
+  "method": "12 previously deferred PS1 optical targets. Direct MAST fitscut endpoint returned HTTP 400 FITS file not found for all; no further request storm. Retrieved all 36 individual g/r/i PS1 DR1 HiPS FITS cutouts through CDS HIPS2FITS; verified common TAN WCS, target centered and full finite coverage, SHA-256. Trial rendered color from actual bands; most were affected by underlying stellar data artifacts and not adopted. Chose clearer original archived i/r/g color for two targets with resolved structure corroborated by individual FITS, one g-band grayscale with clearer morphology. Source data and display recipe retained. HASH confidence and major diameter unchanged.",
+  "adopted": [
+    {
+      "target": {
+        "id": 10914,
+        "png": "078.3+14.0",
+        "name": "Kn J1924.6+4628",
+        "status": "P",
+        "ra": 291.16333,
+        "dec": 46.47833,
+        "major": null,
+        "minor": null,
+        "priorityGap": true,
+        "baseline": "baseline_no_secure_morphology",
+        "prior": {}
+      },
+      "source": "ps1-g-fits",
+      "fov": 0.019444444444444445,
+      "options": [
+        "ps1"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=512&height=512&projection=TAN&ra=291.1633300&dec=46.4783300&fov=0.0194444&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/PanSTARRS/DR1/color-i-r-g",
+        "ext": "jpg",
+        "credit": "Pan-STARRS1 / STScI / University of Hawaii / CDS · public survey data, source acknowledgment; CDS HiPS ODbL 1.0",
+        "source": "https://registry.opendata.aws/mast-panstarrs/"
+      },
+      "state": "review_pending",
+      "image": "10914-ps1.jpg",
+      "sha256": "55d6211e7f4b75f7721df2b05a580c3061ee59f3dc77faade143277acdb755fa",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.00003814697265625,
+        "nearWhite": 0.000591278076171875,
+        "centerChannelClip": [
+          0,
+          0,
+          0
+        ]
+      },
+      "artifactId": 17445789403,
+      "origImageSHA": "55d6211e7f4b75f7721df2b05a580c3061ee59f3dc77faade143277acdb755fa",
+      "dssURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=320&height=320&projection=TAN&ra=291.16333&dec=46.47833&fov=0.019444444444444445&coordsys=icrs&format=jpg",
+      "dssSHA": "08eeff1af40791dae81ea5d32013f3561bcb3bd2f3130d7dac3c17e6e8e9d68d",
+      "verifiedFov": 0.019444444444444445,
+      "nativeSize": 320,
+      "nativeTargetPx": [
+        159,
+        159
+      ],
+      "nativeImageSHA": "74b80a6b8d8bc64db9406f955034d957e662a0ae0f5cb85b7231338969ae978d",
+      "displayMax": 219,
+      "displayToneK": 1.2950143422313896,
+      "id": 10914,
+      "name": "Kn J1924.6+4628",
+      "fieldFinal": 27.34375,
+      "reason": "Elongated diffuse nebular emission at catalog center, clearly resolved in actual g-band FITS. Monochrome has clearer morphology than noisy color composite; symmetric crop excludes saturated star core. HASH unchanged.",
+      "crop": [
+        97,
+        97,
+        125,
+        125
+      ],
+      "imageSHA": "4c3b1dc020667a6160747ca327901633cf3584651adfc86775fcfd9e76785523",
+      "assetName": "HASH-10914.png",
+      "sourceType": "Pan-STARRS1 DR1 g-band monochrome",
+      "display": {
+        "background": 49.11948013305664,
+        "softening": 171.72740024871825,
+        "mapping": "248*arcsinh(max(signal-background,0)/(2*MAD))/max(asinh)"
+      },
+      "bands": {
+        "g": {
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fg&width=320&height=320&projection=TAN&ra=291.16333&dec=46.47833&fov=0.019444444444444445&coordsys=icrs&format=fits",
+          "sha256": "4bc55b993c519dbfed6448e54171d2bf5514a888e541951f6b23cf9f805e461e",
+          "header": {
+            "CTYPE1": "RA---TAN",
+            "CTYPE2": "DEC--TAN",
+            "CRVAL1": "291.16333",
+            "CRVAL2": "46.47833",
+            "CRPIX1": "160.0",
+            "CRPIX2": "160.0",
+            "CD1_1": null,
+            "CD1_2": null,
+            "CD2_1": null,
+            "CD2_2": null,
+            "CDELT1": "-6.0763889472088E-05",
+            "CDELT2": "6.0763889472088E-05",
+            "PC1_1": null,
+            "PC1_2": null,
+            "PC2_1": null,
+            "PC2_2": null
+          },
+          "backgroundMedian": 24.760984420776367,
+          "normalization": 57308.05648146129,
+          "starRatio": 9717.476278280294,
+          "starReferenceCount": 4,
+          "displayNoiseFloor": 67.11687737228394
+        },
+        "r": {
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fr&width=320&height=320&projection=TAN&ra=291.16333&dec=46.47833&fov=0.019444444444444445&coordsys=icrs&format=fits",
+          "sha256": "0e68013a5beeaebfcec7aa379f5caffed3905daf2951ebb562fc221ff2a66ed4",
+          "header": {
+            "CTYPE1": "RA---TAN",
+            "CTYPE2": "DEC--TAN",
+            "CRVAL1": "291.16333",
+            "CRVAL2": "46.47833",
+            "CRPIX1": "160.0",
+            "CRPIX2": "160.0",
+            "CD1_1": null,
+            "CD1_2": null,
+            "CD2_1": null,
+            "CD2_2": null,
+            "CDELT1": "-6.0763889472088E-05",
+            "CDELT2": "6.0763889472088E-05",
+            "PC1_1": null,
+            "PC1_2": null,
+            "PC2_1": null,
+            "PC2_2": null
+          },
+          "backgroundMedian": 0.10774729028344154,
+          "normalization": 5.897421803802244,
+          "starRatio": 1,
+          "starReferenceCount": 4,
+          "displayNoiseFloor": 0.35330785066723824
+        },
+        "i": {
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fi&width=320&height=320&projection=TAN&ra=291.16333&dec=46.47833&fov=0.019444444444444445&coordsys=icrs&format=fits",
+          "sha256": "963ccf1656727471664d4b9347ff58d6fb57b21c84cc494740ce5965118313e4",
+          "header": {
+            "CTYPE1": "RA---TAN",
+            "CTYPE2": "DEC--TAN",
+            "CRVAL1": "291.16333",
+            "CRVAL2": "46.47833",
+            "CRPIX1": "160.0",
+            "CRPIX2": "160.0",
+            "CD1_1": null,
+            "CD1_2": null,
+            "CD2_1": null,
+            "CD2_2": null,
+            "CDELT1": "-6.0763889472088E-05",
+            "CDELT2": "6.0763889472088E-05",
+            "PC1_1": null,
+            "PC1_2": null,
+            "PC2_1": null,
+            "PC2_2": null
+          },
+          "backgroundMedian": 0.08779381215572357,
+          "normalization": 5.7935015426308505,
+          "starRatio": 0.982378696211895,
+          "starReferenceCount": 4,
+          "displayNoiseFloor": 0.3438539296245575
+        }
+      }
+    },
+    {
+      "target": {
+        "id": 10025,
+        "png": "056.7+04.4",
+        "name": "IPHAS J192009.35+230816.6",
+        "status": "T",
+        "ra": 290.03897,
+        "dec": 23.13794,
+        "major": null,
+        "minor": null,
+        "priorityGap": true,
+        "baseline": "baseline_no_secure_morphology",
+        "prior": {}
+      },
+      "source": "ps1",
+      "fov": 0.019444444444444445,
+      "options": [
+        "ps1"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=512&height=512&projection=TAN&ra=290.0389700&dec=23.1379400&fov=0.0194444&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/PanSTARRS/DR1/color-i-r-g",
+        "ext": "jpg",
+        "credit": "Pan-STARRS1 / STScI / University of Hawaii / CDS · public survey data, source acknowledgment; CDS HiPS ODbL 1.0",
+        "source": "https://registry.opendata.aws/mast-panstarrs/"
+      },
+      "state": "review_pending",
+      "image": "10025-ps1.jpg",
+      "sha256": "dde6d15231c5903e3d766c3d2ccd53a2ce74f7ac017f5a6456d107006b1efe35",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.000019073486328125,
+        "nearWhite": 0.000469207763671875,
+        "centerChannelClip": [
+          0.0018809206251496186,
+          0.00027358845456721727,
+          0
+        ]
+      },
+      "artifactId": 17445789403,
+      "origImageSHA": "dde6d15231c5903e3d766c3d2ccd53a2ce74f7ac017f5a6456d107006b1efe35",
+      "dssURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=320&height=320&projection=TAN&ra=290.03897&dec=23.13794&fov=0.019444444444444445&coordsys=icrs&format=jpg",
+      "dssSHA": "677835fcdc121a41e167ff161ba6ea2148359dad112e76333b1175226f542dd1",
+      "verifiedFov": 0.019444444444444445,
+      "nativeSize": 320,
+      "nativeTargetPx": [
+        159,
+        159
+      ],
+      "nativeImageSHA": "6b76c7683d4091aa28a408b90d5bc24acac605c4cac1f3f3458903e73145b800",
+      "displayMax": 203,
+      "displayToneK": 4.453529573139738,
+      "id": 10025,
+      "name": "IPHAS J192009.35+230816.6",
+      "fieldFinal": 36.9140625,
+      "reason": "Resolved diffuse green-blue disk at target center, distinct from stellar PSF; DSS2 does not resolve the nebulosity. Center crop excludes bright surrounding saturated star cores, alternate FITS image confirms extended emission.",
+      "crop": [
+        121,
+        121,
+        270,
+        270
+      ],
+      "imageSHA": "4737063d7e68bc2bbe70421c775cd66fb970ba9e8d2187a05ff0e4697ec2c92e",
+      "assetName": "HASH-10025.jpg",
+      "sourceType": "Pan-STARRS1 DR1 optical color",
+      "bands": {
+        "g": {
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fg&width=320&height=320&projection=TAN&ra=290.03897&dec=23.13794&fov=0.019444444444444445&coordsys=icrs&format=fits",
+          "sha256": "cdf7494cbc28b77ea9e2eaded2225d967254d059363d85e1f2579d47f655cb6b",
+          "header": {
+            "CTYPE1": "RA---TAN",
+            "CTYPE2": "DEC--TAN",
+            "CRVAL1": "290.03897",
+            "CRVAL2": "23.13794",
+            "CRPIX1": "160.0",
+            "CRPIX2": "160.0",
+            "CD1_1": null,
+            "CD1_2": null,
+            "CD2_1": null,
+            "CD2_2": null,
+            "CDELT1": "-6.0763889472088E-05",
+            "CDELT2": "6.0763889472088E-05",
+            "PC1_1": null,
+            "PC1_2": null,
+            "PC2_1": null,
+            "PC2_2": null
+          },
+          "backgroundMedian": 9.86786937713623,
+          "normalization": 2570.665972245654,
+          "starRatio": 444.6794504599385,
+          "starReferenceCount": 19,
+          "displayNoiseFloor": 79.935476426239
+        },
+        "r": {
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fr&width=320&height=320&projection=TAN&ra=290.03897&dec=23.13794&fov=0.019444444444444445&coordsys=icrs&format=fits",
+          "sha256": "520ec4eea8ec6c38ac4b55bba56a8ffc5724543ab5a85101c25f86b5bd889b0a",
+          "header": {
+            "CTYPE1": "RA---TAN",
+            "CTYPE2": "DEC--TAN",
+            "CRVAL1": "290.03897",
+            "CRVAL2": "23.13794",
+            "CRPIX1": "160.0",
+            "CRPIX2": "160.0",
+            "CD1_1": null,
+            "CD1_2": null,
+            "CD2_1": null,
+            "CD2_2": null,
+            "CDELT1": "-6.0763889472088E-05",
+            "CDELT2": "6.0763889472088E-05",
+            "PC1_1": null,
+            "PC1_2": null,
+            "PC2_1": null,
+            "PC2_2": null
+          },
+          "backgroundMedian": -0.023546069860458374,
+          "normalization": 5.780941686391796,
+          "starRatio": 1,
+          "starReferenceCount": 19,
+          "displayNoiseFloor": 0.24482634400606154
+        },
+        "i": {
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fi&width=320&height=320&projection=TAN&ra=290.03897&dec=23.13794&fov=0.019444444444444445&coordsys=icrs&format=fits",
+          "sha256": "b8e2cd0a5bea36f6b4ad2ab55ab8af4a43e6ca5a8617a3b7d535554212fb085e",
+          "header": {
+            "CTYPE1": "RA---TAN",
+            "CTYPE2": "DEC--TAN",
+            "CRVAL1": "290.03897",
+            "CRVAL2": "23.13794",
+            "CRPIX1": "160.0",
+            "CRPIX2": "160.0",
+            "CD1_1": null,
+            "CD1_2": null,
+            "CD2_1": null,
+            "CD2_2": null,
+            "CDELT1": "-6.0763889472088E-05",
+            "CDELT2": "6.0763889472088E-05",
+            "PC1_1": null,
+            "PC1_2": null,
+            "PC2_1": null,
+            "PC2_2": null
+          },
+          "backgroundMedian": -0.03018613252788782,
+          "normalization": 5.508627101450832,
+          "starRatio": 0.9528944245222216,
+          "starReferenceCount": 19,
+          "displayNoiseFloor": 0.2343488792181015
+        }
+      }
+    },
+    {
+      "target": {
+        "id": 9710,
+        "png": "157.9-02.2a",
+        "name": "IRAS 04260+4513",
+        "status": "P",
+        "ra": 67.41333,
+        "dec": 45.33147,
+        "major": null,
+        "minor": null,
+        "priorityGap": true,
+        "baseline": "baseline_no_secure_morphology",
+        "prior": {}
+      },
+      "source": "ps1",
+      "fov": 0.019444444444444445,
+      "options": [
+        "ps1"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=512&height=512&projection=TAN&ra=67.4133300&dec=45.3314700&fov=0.0194444&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/PanSTARRS/DR1/color-i-r-g",
+        "ext": "jpg",
+        "credit": "Pan-STARRS1 / STScI / University of Hawaii / CDS · public survey data, source acknowledgment; CDS HiPS ODbL 1.0",
+        "source": "https://registry.opendata.aws/mast-panstarrs/"
+      },
+      "state": "review_pending",
+      "image": "9710-ps1.jpg",
+      "sha256": "764977a7be1c8ab860d506865cceaad2838266ea7804705d6eaa93a5a05a58aa",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.000030517578125,
+        "nearWhite": 0.000469207763671875,
+        "centerChannelClip": [
+          0,
+          0,
+          0
+        ]
+      },
+      "artifactId": 17445789403,
+      "origImageSHA": "764977a7be1c8ab860d506865cceaad2838266ea7804705d6eaa93a5a05a58aa",
+      "dssURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=320&height=320&projection=TAN&ra=67.41333&dec=45.33147&fov=0.019444444444444445&coordsys=icrs&format=jpg",
+      "dssSHA": "e12c63c12d29f9b909867db0a33a90427a6705fccc48df2a0ee5eb831f33aaa3",
+      "verifiedFov": 0.019444444444444445,
+      "nativeSize": 320,
+      "nativeTargetPx": [
+        159,
+        159
+      ],
+      "nativeImageSHA": "5fcf54e9c297e64d40c829c46d3a38c67e641d33e994ca1cd8699432c33579d6",
+      "displayMax": 229,
+      "displayToneK": 1.1638987152739622,
+      "id": 9710,
+      "name": "IRAS 04260+4513",
+      "fieldFinal": 27.34375,
+      "reason": "Small elongated green emission at catalog position, separated from foreground stars and corroborated by individual PS1 FITS bands; DSS2 does not resolve it.",
+      "crop": [
+        156,
+        156,
+        200,
+        200
+      ],
+      "imageSHA": "3a3587d1ebc6d5c1c5f51e59701f2744d033695eac966229c5828bcbba697908",
+      "assetName": "HASH-9710.jpg",
+      "sourceType": "Pan-STARRS1 DR1 optical color",
+      "bands": {
+        "g": {
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fg&width=320&height=320&projection=TAN&ra=67.41333&dec=45.33147&fov=0.019444444444444445&coordsys=icrs&format=fits",
+          "sha256": "002f6372a7be76b7b4b9686429a93116ec99203467f4bbc81b2d6bfe8a8284e7",
+          "header": {
+            "CTYPE1": "RA---TAN",
+            "CTYPE2": "DEC--TAN",
+            "CRVAL1": "67.41333",
+            "CRVAL2": "45.33147",
+            "CRPIX1": "160.0",
+            "CRPIX2": "160.0",
+            "CD1_1": null,
+            "CD1_2": null,
+            "CD2_1": null,
+            "CD2_2": null,
+            "CDELT1": "-6.0763889472088E-05",
+            "CDELT2": "6.0763889472088E-05",
+            "PC1_1": null,
+            "PC1_2": null,
+            "PC2_1": null,
+            "PC2_2": null
+          },
+          "backgroundMedian": 7.332064628601074,
+          "normalization": 5715.809518884225,
+          "starRatio": 1496.7574180363858,
+          "starReferenceCount": 4,
+          "displayNoiseFloor": 44.415465254974364
+        },
+        "r": {
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fr&width=320&height=320&projection=TAN&ra=67.41333&dec=45.33147&fov=0.019444444444444445&coordsys=icrs&format=fits",
+          "sha256": "73ae1fc4e0ba7e2f140a63cd36c88fa5936656ea71e27d4eda263000ad8829a9",
+          "header": {
+            "CTYPE1": "RA---TAN",
+            "CTYPE2": "DEC--TAN",
+            "CRVAL1": "67.41333",
+            "CRVAL2": "45.33147",
+            "CRPIX1": "160.0",
+            "CRPIX2": "160.0",
+            "CD1_1": null,
+            "CD1_2": null,
+            "CD2_1": null,
+            "CD2_2": null,
+            "CDELT1": "-6.0763889472088E-05",
+            "CDELT2": "6.0763889472088E-05",
+            "PC1_1": null,
+            "PC1_2": null,
+            "PC2_1": null,
+            "PC2_2": null
+          },
+          "backgroundMedian": -0.006000009598210454,
+          "normalization": 3.8187948494572117,
+          "starRatio": 1,
+          "starReferenceCount": 4,
+          "displayNoiseFloor": 0.21088178352501244
+        },
+        "i": {
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fi&width=320&height=320&projection=TAN&ra=67.41333&dec=45.33147&fov=0.019444444444444445&coordsys=icrs&format=fits",
+          "sha256": "28dc1a2488c9b6fd514ecb7543955cad8567c6144f4286614e0490457cf9ceab",
+          "header": {
+            "CTYPE1": "RA---TAN",
+            "CTYPE2": "DEC--TAN",
+            "CRVAL1": "67.41333",
+            "CRVAL2": "45.33147",
+            "CRPIX1": "160.0",
+            "CRPIX2": "160.0",
+            "CD1_1": null,
+            "CD1_2": null,
+            "CD2_1": null,
+            "CD2_2": null,
+            "CDELT1": "-6.0763889472088E-05",
+            "CDELT2": "6.0763889472088E-05",
+            "PC1_1": null,
+            "PC1_2": null,
+            "PC2_1": null,
+            "PC2_2": null
+          },
+          "backgroundMedian": 0.015905196778476238,
+          "normalization": 4.599259772261416,
+          "starRatio": 1.2043746662419261,
+          "starReferenceCount": 4,
+          "displayNoiseFloor": 0.21717387261271479
+        }
+      }
+    }
+  ],
+  "attempted": [
+    {
+      "target": {
+        "id": 393,
+        "png": "038.4-03.3",
+        "name": "K 4-19",
+        "status": "T",
+        "ra": 288.34427,
+        "dec": 3.41675,
+        "major": null,
+        "minor": null,
+        "priorityGap": true,
+        "baseline": "baseline_no_secure_morphology",
+        "prior": {}
+      },
+      "source": "ps1",
+      "fov": 0.019444444444444445,
+      "options": [
+        "ps1"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=512&height=512&projection=TAN&ra=288.3442700&dec=3.4167500&fov=0.0194444&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/PanSTARRS/DR1/color-i-r-g",
+        "ext": "jpg",
+        "credit": "Pan-STARRS1 / STScI / University of Hawaii / CDS · public survey data, source acknowledgment; CDS HiPS ODbL 1.0",
+        "source": "https://registry.opendata.aws/mast-panstarrs/"
+      },
+      "state": "review_pending",
+      "image": "393-ps1.jpg",
+      "sha256": "3109b0bcdf9dcf3bf9d915dcfceed3e47451907bfb6a78de36c3064e4d3b4540",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.000034332275390625,
+        "nearWhite": 0.00096893310546875,
+        "centerChannelClip": [
+          0.007010704148284942,
+          0.006121541670941486,
+          0.012619267466912895
+        ]
+      },
+      "artifactId": 17445789403,
+      "origImageSHA": "3109b0bcdf9dcf3bf9d915dcfceed3e47451907bfb6a78de36c3064e4d3b4540",
+      "dssURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=320&height=320&projection=TAN&ra=288.34427&dec=3.41675&fov=0.019444444444444445&coordsys=icrs&format=jpg",
+      "dssSHA": "55bbf6f6c4b4dfeb2823d10629aab08845c280915298cb9c68578e7af6fbdfb0",
+      "verifiedFov": 0.019444444444444445,
+      "nativeSize": 320,
+      "nativeTargetPx": [
+        159,
+        159
+      ],
+      "nativeImageSHA": "9146788dda73696cb5857fcecbc6e358f98fc6e27641d836bb98dd4aa783f33b",
+      "displayMax": 212,
+      "displayToneK": 2.252532027630003,
+      "bands": {
+        "g": {
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fg&width=320&height=320&projection=TAN&ra=288.34427&dec=3.41675&fov=0.019444444444444445&coordsys=icrs&format=fits",
+          "sha256": "64675eb8e5df8c53e0a630051224cb9a0adfc853e59b81e17ccc976d17553d85",
+          "header": {
+            "CTYPE1": "RA---TAN",
+            "CTYPE2": "DEC--TAN",
+            "CRVAL1": "288.34427",
+            "CRVAL2": "3.41675",
+            "CRPIX1": "160.0",
+            "CRPIX2": "160.0",
+            "CD1_1": null,
+            "CD1_2": null,
+            "CD2_1": null,
+            "CD2_2": null,
+            "CDELT1": "-6.0763889472088E-05",
+            "CDELT2": "6.0763889472088E-05",
+            "PC1_1": null,
+            "PC1_2": null,
+            "PC2_1": null,
+            "PC2_2": null
+          },
+          "backgroundMedian": 6.153982877731323,
+          "normalization": 9488.401848729607,
+          "starRatio": 1736.3431776185466,
+          "starReferenceCount": 26,
+          "displayNoiseFloor": 81.59626142543793
+        },
+        "r": {
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fr&width=320&height=320&projection=TAN&ra=288.34427&dec=3.41675&fov=0.019444444444444445&coordsys=icrs&format=fits",
+          "sha256": "a2f22f045a11ef5abaa65c93ce22fe5488e01e5593a77e4238249faf0f95368a",
+          "header": {
+            "CTYPE1": "RA---TAN",
+            "CTYPE2": "DEC--TAN",
+            "CRVAL1": "288.34427",
+            "CRVAL2": "3.41675",
+            "CRPIX1": "160.0",
+            "CRPIX2": "160.0",
+            "CD1_1": null,
+            "CD1_2": null,
+            "CD2_1": null,
+            "CD2_2": null,
+            "CDELT1": "-6.0763889472088E-05",
+            "CDELT2": "6.0763889472088E-05",
+            "PC1_1": null,
+            "PC1_2": null,
+            "PC2_1": null,
+            "PC2_2": null
+          },
+          "backgroundMedian": 0.005386417964473367,
+          "normalization": 5.464589011570438,
+          "starRatio": 1,
+          "starReferenceCount": 26,
+          "displayNoiseFloor": 0.27266001583624633
+        },
+        "i": {
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fi&width=320&height=320&projection=TAN&ra=288.34427&dec=3.41675&fov=0.019444444444444445&coordsys=icrs&format=fits",
+          "sha256": "923c7ff5df8c7e85ad2e0e7578249ea1d9978b747721bebb65f1f27616e1faa8",
+          "header": {
+            "CTYPE1": "RA---TAN",
+            "CTYPE2": "DEC--TAN",
+            "CRVAL1": "288.34427",
+            "CRVAL2": "3.41675",
+            "CRPIX1": "160.0",
+            "CRPIX2": "160.0",
+            "CD1_1": null,
+            "CD1_2": null,
+            "CD2_1": null,
+            "CD2_2": null,
+            "CDELT1": "-6.0763889472088E-05",
+            "CDELT2": "6.0763889472088E-05",
+            "PC1_1": null,
+            "PC1_2": null,
+            "PC2_1": null,
+            "PC2_2": null
+          },
+          "backgroundMedian": 0.024702569469809532,
+          "normalization": 5.6776410840825084,
+          "starRatio": 1.0389877577363942,
+          "starReferenceCount": 26,
+          "displayNoiseFloor": 0.26494581400841477
+        }
+      }
+    },
+    {
+      "target": {
+        "id": 407,
+        "png": "042.0+05.4",
+        "name": "K 3-14",
+        "status": "T",
+        "ra": 282.13675,
+        "dec": 10.59743,
+        "major": null,
+        "minor": null,
+        "priorityGap": true,
+        "baseline": "baseline_no_secure_morphology",
+        "prior": {}
+      },
+      "source": "ps1",
+      "fov": 0.019444444444444445,
+      "options": [
+        "ps1"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=512&height=512&projection=TAN&ra=282.1367500&dec=10.5974300&fov=0.0194444&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/PanSTARRS/DR1/color-i-r-g",
+        "ext": "jpg",
+        "credit": "Pan-STARRS1 / STScI / University of Hawaii / CDS · public survey data, source acknowledgment; CDS HiPS ODbL 1.0",
+        "source": "https://registry.opendata.aws/mast-panstarrs/"
+      },
+      "state": "review_pending",
+      "image": "407-ps1.jpg",
+      "sha256": "467cef92738358d43f6a2572ed878011fcb5e5e480ee8141dddeddeeaa6756c9",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.0000152587890625,
+        "nearWhite": 0.000537872314453125,
+        "centerChannelClip": [
+          0.0009575595909852604,
+          0.008207653637016518,
+          0.010840942512225985
+        ]
+      },
+      "artifactId": 17445789403,
+      "origImageSHA": "467cef92738358d43f6a2572ed878011fcb5e5e480ee8141dddeddeeaa6756c9",
+      "dssURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=320&height=320&projection=TAN&ra=282.13675&dec=10.59743&fov=0.019444444444444445&coordsys=icrs&format=jpg",
+      "dssSHA": "42cc0ea50d7aa733d78d737f21c0d38b3cf3dfaf60430a74a5d14015655e3c33",
+      "verifiedFov": 0.019444444444444445,
+      "nativeSize": 320,
+      "nativeTargetPx": [
+        159,
+        159
+      ],
+      "nativeImageSHA": "ba0672962a554b69aef78c0c4dd3658feb4b93285ee01a404943ef8dc68771f2",
+      "displayMax": 200,
+      "displayToneK": 4.797169502170228,
+      "bands": {
+        "g": {
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fg&width=320&height=320&projection=TAN&ra=282.13675&dec=10.59743&fov=0.019444444444444445&coordsys=icrs&format=fits",
+          "sha256": "cb7f50b88b65ac4b44ae51237ec726e4c273a5b6c6c38eac2d1020d8e5707abe",
+          "header": {
+            "CTYPE1": "RA---TAN",
+            "CTYPE2": "DEC--TAN",
+            "CRVAL1": "282.13675",
+            "CRVAL2": "10.59743",
+            "CRPIX1": "160.0",
+            "CRPIX2": "160.0",
+            "CD1_1": null,
+            "CD1_2": null,
+            "CD2_1": null,
+            "CD2_2": null,
+            "CDELT1": "-6.0763889472088E-05",
+            "CDELT2": "6.0763889472088E-05",
+            "PC1_1": null,
+            "PC1_2": null,
+            "PC2_1": null,
+            "PC2_2": null
+          },
+          "backgroundMedian": 4.255154848098755,
+          "normalization": 6873.766473841508,
+          "starRatio": 1279.0367926192741,
+          "starReferenceCount": 27,
+          "displayNoiseFloor": 84.50969309692383
+        },
+        "r": {
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fr&width=320&height=320&projection=TAN&ra=282.13675&dec=10.59743&fov=0.019444444444444445&coordsys=icrs&format=fits",
+          "sha256": "ac231511a1507f134857879fbf2c66e358f7c1eef6057480614cacc72efc59a8",
+          "header": {
+            "CTYPE1": "RA---TAN",
+            "CTYPE2": "DEC--TAN",
+            "CRVAL1": "282.13675",
+            "CRVAL2": "10.59743",
+            "CRPIX1": "160.0",
+            "CRPIX2": "160.0",
+            "CD1_1": null,
+            "CD1_2": null,
+            "CD2_1": null,
+            "CD2_2": null,
+            "CDELT1": "-6.0763889472088E-05",
+            "CDELT2": "6.0763889472088E-05",
+            "PC1_1": null,
+            "PC1_2": null,
+            "PC2_1": null,
+            "PC2_2": null
+          },
+          "backgroundMedian": 0.025988120585680008,
+          "normalization": 5.374174154728632,
+          "starRatio": 1,
+          "starReferenceCount": 27,
+          "displayNoiseFloor": 0.2950436800915003
+        },
+        "i": {
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fi&width=320&height=320&projection=TAN&ra=282.13675&dec=10.59743&fov=0.019444444444444445&coordsys=icrs&format=fits",
+          "sha256": "1aded6fceec9f78a47df3d3b09970792bb44b542cd19a40d86c2986916af7787",
+          "header": {
+            "CTYPE1": "RA---TAN",
+            "CTYPE2": "DEC--TAN",
+            "CRVAL1": "282.13675",
+            "CRVAL2": "10.59743",
+            "CRPIX1": "160.0",
+            "CRPIX2": "160.0",
+            "CD1_1": null,
+            "CD1_2": null,
+            "CD2_1": null,
+            "CD2_2": null,
+            "CDELT1": "-6.0763889472088E-05",
+            "CDELT2": "6.0763889472088E-05",
+            "PC1_1": null,
+            "PC1_2": null,
+            "PC2_1": null,
+            "PC2_2": null
+          },
+          "backgroundMedian": 0.03649524226784706,
+          "normalization": 5.105277073269231,
+          "starRatio": 0.9499649483404248,
+          "starReferenceCount": 27,
+          "displayNoiseFloor": 0.2789045359879732
+        }
+      }
+    },
+    {
+      "target": {
+        "id": 9710,
+        "png": "157.9-02.2a",
+        "name": "IRAS 04260+4513",
+        "status": "P",
+        "ra": 67.41333,
+        "dec": 45.33147,
+        "major": null,
+        "minor": null,
+        "priorityGap": true,
+        "baseline": "baseline_no_secure_morphology",
+        "prior": {}
+      },
+      "source": "ps1",
+      "fov": 0.019444444444444445,
+      "options": [
+        "ps1"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=512&height=512&projection=TAN&ra=67.4133300&dec=45.3314700&fov=0.0194444&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/PanSTARRS/DR1/color-i-r-g",
+        "ext": "jpg",
+        "credit": "Pan-STARRS1 / STScI / University of Hawaii / CDS · public survey data, source acknowledgment; CDS HiPS ODbL 1.0",
+        "source": "https://registry.opendata.aws/mast-panstarrs/"
+      },
+      "state": "review_pending",
+      "image": "9710-ps1.jpg",
+      "sha256": "764977a7be1c8ab860d506865cceaad2838266ea7804705d6eaa93a5a05a58aa",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.000030517578125,
+        "nearWhite": 0.000469207763671875,
+        "centerChannelClip": [
+          0,
+          0,
+          0
+        ]
+      },
+      "artifactId": 17445789403,
+      "origImageSHA": "764977a7be1c8ab860d506865cceaad2838266ea7804705d6eaa93a5a05a58aa",
+      "dssURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=320&height=320&projection=TAN&ra=67.41333&dec=45.33147&fov=0.019444444444444445&coordsys=icrs&format=jpg",
+      "dssSHA": "e12c63c12d29f9b909867db0a33a90427a6705fccc48df2a0ee5eb831f33aaa3",
+      "verifiedFov": 0.019444444444444445,
+      "nativeSize": 320,
+      "nativeTargetPx": [
+        159,
+        159
+      ],
+      "nativeImageSHA": "5fcf54e9c297e64d40c829c46d3a38c67e641d33e994ca1cd8699432c33579d6",
+      "displayMax": 229,
+      "displayToneK": 1.1638987152739622,
+      "bands": {
+        "g": {
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fg&width=320&height=320&projection=TAN&ra=67.41333&dec=45.33147&fov=0.019444444444444445&coordsys=icrs&format=fits",
+          "sha256": "002f6372a7be76b7b4b9686429a93116ec99203467f4bbc81b2d6bfe8a8284e7",
+          "header": {
+            "CTYPE1": "RA---TAN",
+            "CTYPE2": "DEC--TAN",
+            "CRVAL1": "67.41333",
+            "CRVAL2": "45.33147",
+            "CRPIX1": "160.0",
+            "CRPIX2": "160.0",
+            "CD1_1": null,
+            "CD1_2": null,
+            "CD2_1": null,
+            "CD2_2": null,
+            "CDELT1": "-6.0763889472088E-05",
+            "CDELT2": "6.0763889472088E-05",
+            "PC1_1": null,
+            "PC1_2": null,
+            "PC2_1": null,
+            "PC2_2": null
+          },
+          "backgroundMedian": 7.332064628601074,
+          "normalization": 5715.809518884225,
+          "starRatio": 1496.7574180363858,
+          "starReferenceCount": 4,
+          "displayNoiseFloor": 44.415465254974364
+        },
+        "r": {
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fr&width=320&height=320&projection=TAN&ra=67.41333&dec=45.33147&fov=0.019444444444444445&coordsys=icrs&format=fits",
+          "sha256": "73ae1fc4e0ba7e2f140a63cd36c88fa5936656ea71e27d4eda263000ad8829a9",
+          "header": {
+            "CTYPE1": "RA---TAN",
+            "CTYPE2": "DEC--TAN",
+            "CRVAL1": "67.41333",
+            "CRVAL2": "45.33147",
+            "CRPIX1": "160.0",
+            "CRPIX2": "160.0",
+            "CD1_1": null,
+            "CD1_2": null,
+            "CD2_1": null,
+            "CD2_2": null,
+            "CDELT1": "-6.0763889472088E-05",
+            "CDELT2": "6.0763889472088E-05",
+            "PC1_1": null,
+            "PC1_2": null,
+            "PC2_1": null,
+            "PC2_2": null
+          },
+          "backgroundMedian": -0.006000009598210454,
+          "normalization": 3.8187948494572117,
+          "starRatio": 1,
+          "starReferenceCount": 4,
+          "displayNoiseFloor": 0.21088178352501244
+        },
+        "i": {
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fi&width=320&height=320&projection=TAN&ra=67.41333&dec=45.33147&fov=0.019444444444444445&coordsys=icrs&format=fits",
+          "sha256": "28dc1a2488c9b6fd514ecb7543955cad8567c6144f4286614e0490457cf9ceab",
+          "header": {
+            "CTYPE1": "RA---TAN",
+            "CTYPE2": "DEC--TAN",
+            "CRVAL1": "67.41333",
+            "CRVAL2": "45.33147",
+            "CRPIX1": "160.0",
+            "CRPIX2": "160.0",
+            "CD1_1": null,
+            "CD1_2": null,
+            "CD2_1": null,
+            "CD2_2": null,
+            "CDELT1": "-6.0763889472088E-05",
+            "CDELT2": "6.0763889472088E-05",
+            "PC1_1": null,
+            "PC1_2": null,
+            "PC2_1": null,
+            "PC2_2": null
+          },
+          "backgroundMedian": 0.015905196778476238,
+          "normalization": 4.599259772261416,
+          "starRatio": 1.2043746662419261,
+          "starReferenceCount": 4,
+          "displayNoiseFloor": 0.21717387261271479
+        }
+      }
+    },
+    {
+      "target": {
+        "id": 10025,
+        "png": "056.7+04.4",
+        "name": "IPHAS J192009.35+230816.6",
+        "status": "T",
+        "ra": 290.03897,
+        "dec": 23.13794,
+        "major": null,
+        "minor": null,
+        "priorityGap": true,
+        "baseline": "baseline_no_secure_morphology",
+        "prior": {}
+      },
+      "source": "ps1",
+      "fov": 0.019444444444444445,
+      "options": [
+        "ps1"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=512&height=512&projection=TAN&ra=290.0389700&dec=23.1379400&fov=0.0194444&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/PanSTARRS/DR1/color-i-r-g",
+        "ext": "jpg",
+        "credit": "Pan-STARRS1 / STScI / University of Hawaii / CDS · public survey data, source acknowledgment; CDS HiPS ODbL 1.0",
+        "source": "https://registry.opendata.aws/mast-panstarrs/"
+      },
+      "state": "review_pending",
+      "image": "10025-ps1.jpg",
+      "sha256": "dde6d15231c5903e3d766c3d2ccd53a2ce74f7ac017f5a6456d107006b1efe35",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.000019073486328125,
+        "nearWhite": 0.000469207763671875,
+        "centerChannelClip": [
+          0.0018809206251496186,
+          0.00027358845456721727,
+          0
+        ]
+      },
+      "artifactId": 17445789403,
+      "origImageSHA": "dde6d15231c5903e3d766c3d2ccd53a2ce74f7ac017f5a6456d107006b1efe35",
+      "dssURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=320&height=320&projection=TAN&ra=290.03897&dec=23.13794&fov=0.019444444444444445&coordsys=icrs&format=jpg",
+      "dssSHA": "677835fcdc121a41e167ff161ba6ea2148359dad112e76333b1175226f542dd1",
+      "verifiedFov": 0.019444444444444445,
+      "nativeSize": 320,
+      "nativeTargetPx": [
+        159,
+        159
+      ],
+      "nativeImageSHA": "6b76c7683d4091aa28a408b90d5bc24acac605c4cac1f3f3458903e73145b800",
+      "displayMax": 203,
+      "displayToneK": 4.453529573139738,
+      "bands": {
+        "g": {
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fg&width=320&height=320&projection=TAN&ra=290.03897&dec=23.13794&fov=0.019444444444444445&coordsys=icrs&format=fits",
+          "sha256": "cdf7494cbc28b77ea9e2eaded2225d967254d059363d85e1f2579d47f655cb6b",
+          "header": {
+            "CTYPE1": "RA---TAN",
+            "CTYPE2": "DEC--TAN",
+            "CRVAL1": "290.03897",
+            "CRVAL2": "23.13794",
+            "CRPIX1": "160.0",
+            "CRPIX2": "160.0",
+            "CD1_1": null,
+            "CD1_2": null,
+            "CD2_1": null,
+            "CD2_2": null,
+            "CDELT1": "-6.0763889472088E-05",
+            "CDELT2": "6.0763889472088E-05",
+            "PC1_1": null,
+            "PC1_2": null,
+            "PC2_1": null,
+            "PC2_2": null
+          },
+          "backgroundMedian": 9.86786937713623,
+          "normalization": 2570.665972245654,
+          "starRatio": 444.6794504599385,
+          "starReferenceCount": 19,
+          "displayNoiseFloor": 79.935476426239
+        },
+        "r": {
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fr&width=320&height=320&projection=TAN&ra=290.03897&dec=23.13794&fov=0.019444444444444445&coordsys=icrs&format=fits",
+          "sha256": "520ec4eea8ec6c38ac4b55bba56a8ffc5724543ab5a85101c25f86b5bd889b0a",
+          "header": {
+            "CTYPE1": "RA---TAN",
+            "CTYPE2": "DEC--TAN",
+            "CRVAL1": "290.03897",
+            "CRVAL2": "23.13794",
+            "CRPIX1": "160.0",
+            "CRPIX2": "160.0",
+            "CD1_1": null,
+            "CD1_2": null,
+            "CD2_1": null,
+            "CD2_2": null,
+            "CDELT1": "-6.0763889472088E-05",
+            "CDELT2": "6.0763889472088E-05",
+            "PC1_1": null,
+            "PC1_2": null,
+            "PC2_1": null,
+            "PC2_2": null
+          },
+          "backgroundMedian": -0.023546069860458374,
+          "normalization": 5.780941686391796,
+          "starRatio": 1,
+          "starReferenceCount": 19,
+          "displayNoiseFloor": 0.24482634400606154
+        },
+        "i": {
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fi&width=320&height=320&projection=TAN&ra=290.03897&dec=23.13794&fov=0.019444444444444445&coordsys=icrs&format=fits",
+          "sha256": "b8e2cd0a5bea36f6b4ad2ab55ab8af4a43e6ca5a8617a3b7d535554212fb085e",
+          "header": {
+            "CTYPE1": "RA---TAN",
+            "CTYPE2": "DEC--TAN",
+            "CRVAL1": "290.03897",
+            "CRVAL2": "23.13794",
+            "CRPIX1": "160.0",
+            "CRPIX2": "160.0",
+            "CD1_1": null,
+            "CD1_2": null,
+            "CD2_1": null,
+            "CD2_2": null,
+            "CDELT1": "-6.0763889472088E-05",
+            "CDELT2": "6.0763889472088E-05",
+            "PC1_1": null,
+            "PC1_2": null,
+            "PC2_1": null,
+            "PC2_2": null
+          },
+          "backgroundMedian": -0.03018613252788782,
+          "normalization": 5.508627101450832,
+          "starRatio": 0.9528944245222216,
+          "starReferenceCount": 19,
+          "displayNoiseFloor": 0.2343488792181015
+        }
+      }
+    },
+    {
+      "target": {
+        "id": 10029,
+        "png": "052.0+01.7",
+        "name": "IPHAS J192054.53+174607.9",
+        "status": "L",
+        "ra": 290.2272,
+        "dec": 17.76886,
+        "major": null,
+        "minor": null,
+        "priorityGap": true,
+        "baseline": "baseline_no_secure_morphology",
+        "prior": {}
+      },
+      "source": "ps1",
+      "fov": 0.019444444444444445,
+      "options": [
+        "ps1"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=512&height=512&projection=TAN&ra=290.2272000&dec=17.7688600&fov=0.0194444&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/PanSTARRS/DR1/color-i-r-g",
+        "ext": "jpg",
+        "credit": "Pan-STARRS1 / STScI / University of Hawaii / CDS · public survey data, source acknowledgment; CDS HiPS ODbL 1.0",
+        "source": "https://registry.opendata.aws/mast-panstarrs/"
+      },
+      "state": "review_pending",
+      "image": "10029-ps1.jpg",
+      "sha256": "472ddcf285ff40af04384e60768f9f63438a3926ed5e831d78a85fa6a048812d",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.0000152587890625,
+        "nearWhite": 0.00008392333984375,
+        "centerChannelClip": [
+          0.005847953216374269,
+          0.0007523682500598475,
+          0.0008207653637016518
+        ]
+      },
+      "artifactId": 17445789403,
+      "origImageSHA": "472ddcf285ff40af04384e60768f9f63438a3926ed5e831d78a85fa6a048812d",
+      "dssURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=320&height=320&projection=TAN&ra=290.2272&dec=17.76886&fov=0.019444444444444445&coordsys=icrs&format=jpg",
+      "dssSHA": "8c324c15f77d9765d8094b7d692e9f2e109fb731fa736c8007b35a9c2ab58113",
+      "verifiedFov": 0.019444444444444445,
+      "nativeSize": 320,
+      "nativeTargetPx": [
+        159,
+        159
+      ],
+      "nativeImageSHA": "cb6545ecbf33a4a6ab4f66d7707871b3fad13f08a2a6c60559835121a91ab1ea",
+      "displayMax": 228,
+      "displayToneK": 1.8695917822864596,
+      "bands": {
+        "g": {
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fg&width=320&height=320&projection=TAN&ra=290.2272&dec=17.76886&fov=0.019444444444444445&coordsys=icrs&format=fits",
+          "sha256": "5198732bcdf31ee87328ed356dd142d824de56d828bce6150d82bbe18c326754",
+          "header": {
+            "CTYPE1": "RA---TAN",
+            "CTYPE2": "DEC--TAN",
+            "CRVAL1": "290.2272",
+            "CRVAL2": "17.76886",
+            "CRPIX1": "160.0",
+            "CRPIX2": "160.0",
+            "CD1_1": null,
+            "CD1_2": null,
+            "CD2_1": null,
+            "CD2_2": null,
+            "CDELT1": "-6.0763889472088E-05",
+            "CDELT2": "6.0763889472088E-05",
+            "PC1_1": null,
+            "PC1_2": null,
+            "PC2_1": null,
+            "PC2_2": null
+          },
+          "backgroundMedian": 1.6468103528022766,
+          "normalization": 1025.3251147214266,
+          "starRatio": 249.04819020922986,
+          "starReferenceCount": 12,
+          "displayNoiseFloor": 51.52261926695824
+        },
+        "r": {
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fr&width=320&height=320&projection=TAN&ra=290.2272&dec=17.76886&fov=0.019444444444444445&coordsys=icrs&format=fits",
+          "sha256": "48f95dfac587a00bff3f4f941161d9ae8a11488bbad806e447a6bcba69a6d112",
+          "header": {
+            "CTYPE1": "RA---TAN",
+            "CTYPE2": "DEC--TAN",
+            "CRVAL1": "290.2272",
+            "CRVAL2": "17.76886",
+            "CRPIX1": "160.0",
+            "CRPIX2": "160.0",
+            "CD1_1": null,
+            "CD1_2": null,
+            "CD2_1": null,
+            "CD2_2": null,
+            "CDELT1": "-6.0763889472088E-05",
+            "CDELT2": "6.0763889472088E-05",
+            "PC1_1": null,
+            "PC1_2": null,
+            "PC2_1": null,
+            "PC2_2": null
+          },
+          "backgroundMedian": -0.0074339129496365786,
+          "normalization": 4.11697476644995,
+          "starRatio": 1,
+          "starReferenceCount": 12,
+          "displayNoiseFloor": 0.2707336876738071
+        },
+        "i": {
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fi&width=320&height=320&projection=TAN&ra=290.2272&dec=17.76886&fov=0.019444444444444445&coordsys=icrs&format=fits",
+          "sha256": "9fc6ce53cdacb84767fdad5c48ee1030a5c04364e5b4046809a530de4522bf71",
+          "header": {
+            "CTYPE1": "RA---TAN",
+            "CTYPE2": "DEC--TAN",
+            "CRVAL1": "290.2272",
+            "CRVAL2": "17.76886",
+            "CRPIX1": "160.0",
+            "CRPIX2": "160.0",
+            "CD1_1": null,
+            "CD1_2": null,
+            "CD2_1": null,
+            "CD2_2": null,
+            "CDELT1": "-6.0763889472088E-05",
+            "CDELT2": "6.0763889472088E-05",
+            "PC1_1": null,
+            "PC1_2": null,
+            "PC2_1": null,
+            "PC2_2": null
+          },
+          "backgroundMedian": -0.08918889984488487,
+          "normalization": 4.355523302663735,
+          "starRatio": 1.0579426762966255,
+          "starReferenceCount": 12,
+          "displayNoiseFloor": 0.28648283355295656
+        }
+      }
+    },
+    {
+      "target": {
+        "id": 10914,
+        "png": "078.3+14.0",
+        "name": "Kn J1924.6+4628",
+        "status": "P",
+        "ra": 291.16333,
+        "dec": 46.47833,
+        "major": null,
+        "minor": null,
+        "priorityGap": true,
+        "baseline": "baseline_no_secure_morphology",
+        "prior": {}
+      },
+      "source": "ps1",
+      "fov": 0.019444444444444445,
+      "options": [
+        "ps1"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=512&height=512&projection=TAN&ra=291.1633300&dec=46.4783300&fov=0.0194444&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/PanSTARRS/DR1/color-i-r-g",
+        "ext": "jpg",
+        "credit": "Pan-STARRS1 / STScI / University of Hawaii / CDS · public survey data, source acknowledgment; CDS HiPS ODbL 1.0",
+        "source": "https://registry.opendata.aws/mast-panstarrs/"
+      },
+      "state": "review_pending",
+      "image": "10914-ps1.jpg",
+      "sha256": "55d6211e7f4b75f7721df2b05a580c3061ee59f3dc77faade143277acdb755fa",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.00003814697265625,
+        "nearWhite": 0.000591278076171875,
+        "centerChannelClip": [
+          0,
+          0,
+          0
+        ]
+      },
+      "artifactId": 17445789403,
+      "origImageSHA": "55d6211e7f4b75f7721df2b05a580c3061ee59f3dc77faade143277acdb755fa",
+      "dssURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=320&height=320&projection=TAN&ra=291.16333&dec=46.47833&fov=0.019444444444444445&coordsys=icrs&format=jpg",
+      "dssSHA": "08eeff1af40791dae81ea5d32013f3561bcb3bd2f3130d7dac3c17e6e8e9d68d",
+      "verifiedFov": 0.019444444444444445,
+      "nativeSize": 320,
+      "nativeTargetPx": [
+        159,
+        159
+      ],
+      "nativeImageSHA": "74b80a6b8d8bc64db9406f955034d957e662a0ae0f5cb85b7231338969ae978d",
+      "displayMax": 219,
+      "displayToneK": 1.2950143422313896,
+      "bands": {
+        "g": {
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fg&width=320&height=320&projection=TAN&ra=291.16333&dec=46.47833&fov=0.019444444444444445&coordsys=icrs&format=fits",
+          "sha256": "4bc55b993c519dbfed6448e54171d2bf5514a888e541951f6b23cf9f805e461e",
+          "header": {
+            "CTYPE1": "RA---TAN",
+            "CTYPE2": "DEC--TAN",
+            "CRVAL1": "291.16333",
+            "CRVAL2": "46.47833",
+            "CRPIX1": "160.0",
+            "CRPIX2": "160.0",
+            "CD1_1": null,
+            "CD1_2": null,
+            "CD2_1": null,
+            "CD2_2": null,
+            "CDELT1": "-6.0763889472088E-05",
+            "CDELT2": "6.0763889472088E-05",
+            "PC1_1": null,
+            "PC1_2": null,
+            "PC2_1": null,
+            "PC2_2": null
+          },
+          "backgroundMedian": 24.760984420776367,
+          "normalization": 57308.05648146129,
+          "starRatio": 9717.476278280294,
+          "starReferenceCount": 4,
+          "displayNoiseFloor": 67.11687737228394
+        },
+        "r": {
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fr&width=320&height=320&projection=TAN&ra=291.16333&dec=46.47833&fov=0.019444444444444445&coordsys=icrs&format=fits",
+          "sha256": "0e68013a5beeaebfcec7aa379f5caffed3905daf2951ebb562fc221ff2a66ed4",
+          "header": {
+            "CTYPE1": "RA---TAN",
+            "CTYPE2": "DEC--TAN",
+            "CRVAL1": "291.16333",
+            "CRVAL2": "46.47833",
+            "CRPIX1": "160.0",
+            "CRPIX2": "160.0",
+            "CD1_1": null,
+            "CD1_2": null,
+            "CD2_1": null,
+            "CD2_2": null,
+            "CDELT1": "-6.0763889472088E-05",
+            "CDELT2": "6.0763889472088E-05",
+            "PC1_1": null,
+            "PC1_2": null,
+            "PC2_1": null,
+            "PC2_2": null
+          },
+          "backgroundMedian": 0.10774729028344154,
+          "normalization": 5.897421803802244,
+          "starRatio": 1,
+          "starReferenceCount": 4,
+          "displayNoiseFloor": 0.35330785066723824
+        },
+        "i": {
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fi&width=320&height=320&projection=TAN&ra=291.16333&dec=46.47833&fov=0.019444444444444445&coordsys=icrs&format=fits",
+          "sha256": "963ccf1656727471664d4b9347ff58d6fb57b21c84cc494740ce5965118313e4",
+          "header": {
+            "CTYPE1": "RA---TAN",
+            "CTYPE2": "DEC--TAN",
+            "CRVAL1": "291.16333",
+            "CRVAL2": "46.47833",
+            "CRPIX1": "160.0",
+            "CRPIX2": "160.0",
+            "CD1_1": null,
+            "CD1_2": null,
+            "CD2_1": null,
+            "CD2_2": null,
+            "CDELT1": "-6.0763889472088E-05",
+            "CDELT2": "6.0763889472088E-05",
+            "PC1_1": null,
+            "PC1_2": null,
+            "PC2_1": null,
+            "PC2_2": null
+          },
+          "backgroundMedian": 0.08779381215572357,
+          "normalization": 5.7935015426308505,
+          "starRatio": 0.982378696211895,
+          "starReferenceCount": 4,
+          "displayNoiseFloor": 0.3438539296245575
+        }
+      }
+    },
+    {
+      "target": {
+        "id": 10904,
+        "png": "007.3-15.7",
+        "name": "Kn J1905.2-2934",
+        "status": "P",
+        "ra": 286.32376,
+        "dec": -29.58167,
+        "major": 11,
+        "minor": null,
+        "priorityGap": true,
+        "baseline": "baseline_no_secure_morphology",
+        "prior": {}
+      },
+      "source": "ps1",
+      "fov": 0.0125,
+      "options": [
+        "ps1"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=512&height=512&projection=TAN&ra=286.3237600&dec=-29.5816700&fov=0.0125000&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/PanSTARRS/DR1/color-i-r-g",
+        "ext": "jpg",
+        "credit": "Pan-STARRS1 / STScI / University of Hawaii / CDS · public survey data, source acknowledgment; CDS HiPS ODbL 1.0",
+        "source": "https://registry.opendata.aws/mast-panstarrs/"
+      },
+      "state": "review_pending",
+      "image": "10904-ps1.jpg",
+      "sha256": "7f62afeab670430a047293f3ace317ce4a5db521f4ce1a882e506edb5cb4b403",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.000019073486328125,
+        "nearWhite": 0.000720977783203125,
+        "centerChannelClip": [
+          0,
+          0,
+          0
+        ]
+      },
+      "artifactId": 17445789403,
+      "origImageSHA": "7f62afeab670430a047293f3ace317ce4a5db521f4ce1a882e506edb5cb4b403",
+      "dssURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=320&height=320&projection=TAN&ra=286.32376&dec=-29.58167&fov=0.0125&coordsys=icrs&format=jpg",
+      "dssSHA": "3c378cfbc415d0fe1e344059085a3f6570ae0129564a05cdd01099b750e5fa8e",
+      "verifiedFov": 0.0125,
+      "nativeSize": 320,
+      "nativeTargetPx": [
+        159,
+        159
+      ],
+      "nativeImageSHA": "a38f0bbbbf0634ac7cbc64f1031c7ea8ef429f01f69e2bb1dc49e2d6f05bb012",
+      "displayMax": 225,
+      "displayToneK": 1.1611516942956008,
+      "bands": {
+        "g": {
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fg&width=320&height=320&projection=TAN&ra=286.32376&dec=-29.58167&fov=0.0125&coordsys=icrs&format=fits",
+          "sha256": "2b2b7cf40ca5e4d8adc54f45cdb036aa27545117c9da68f722608e70d2241956",
+          "header": {
+            "CTYPE1": "RA---TAN",
+            "CTYPE2": "DEC--TAN",
+            "CRVAL1": "286.32376",
+            "CRVAL2": "-29.58167",
+            "CRPIX1": "160.0",
+            "CRPIX2": "160.0",
+            "CD1_1": null,
+            "CD1_2": null,
+            "CD2_1": null,
+            "CD2_2": null,
+            "CDELT1": "-3.9062500154995E-05",
+            "CDELT2": "3.9062500154996E-05",
+            "PC1_1": null,
+            "PC1_2": null,
+            "PC2_1": null,
+            "PC2_2": null
+          },
+          "backgroundMedian": 7.4543137550354,
+          "normalization": 43840.720726299725,
+          "starRatio": 7937.5272325144315,
+          "starReferenceCount": 5,
+          "displayNoiseFloor": 70.5587904171753
+        },
+        "r": {
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fr&width=320&height=320&projection=TAN&ra=286.32376&dec=-29.58167&fov=0.0125&coordsys=icrs&format=fits",
+          "sha256": "d3571ebb977825fd12049aaa948e7c7ac813ed5a577555a7d15a17793e63d494",
+          "header": {
+            "CTYPE1": "RA---TAN",
+            "CTYPE2": "DEC--TAN",
+            "CRVAL1": "286.32376",
+            "CRVAL2": "-29.58167",
+            "CRPIX1": "160.0",
+            "CRPIX2": "160.0",
+            "CD1_1": null,
+            "CD1_2": null,
+            "CD2_1": null,
+            "CD2_2": null,
+            "CDELT1": "-3.9062500154995E-05",
+            "CDELT2": "3.9062500154996E-05",
+            "PC1_1": null,
+            "PC1_2": null,
+            "PC2_1": null,
+            "PC2_2": null
+          },
+          "backgroundMedian": 0.03792264126241207,
+          "normalization": 5.523221457019425,
+          "starRatio": 1,
+          "starReferenceCount": 5,
+          "displayNoiseFloor": 0.31191251831799743
+        },
+        "i": {
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fi&width=320&height=320&projection=TAN&ra=286.32376&dec=-29.58167&fov=0.0125&coordsys=icrs&format=fits",
+          "sha256": "4173dbecdd0a82d57af9aaec0a766b4f7b8a974f21a234541c46a1a75cf8441f",
+          "header": {
+            "CTYPE1": "RA---TAN",
+            "CTYPE2": "DEC--TAN",
+            "CRVAL1": "286.32376",
+            "CRVAL2": "-29.58167",
+            "CRPIX1": "160.0",
+            "CRPIX2": "160.0",
+            "CD1_1": null,
+            "CD1_2": null,
+            "CD2_1": null,
+            "CD2_2": null,
+            "CDELT1": "-3.9062500154995E-05",
+            "CDELT2": "3.9062500154996E-05",
+            "PC1_1": null,
+            "PC1_2": null,
+            "PC2_1": null,
+            "PC2_2": null
+          },
+          "backgroundMedian": 0.020750260911881924,
+          "normalization": 6.142669886195396,
+          "starRatio": 1.1121534658706682,
+          "starReferenceCount": 5,
+          "displayNoiseFloor": 0.3026704882836342
+        }
+      }
+    },
+    {
+      "target": {
+        "id": 4764,
+        "png": "027.6+08.4",
+        "name": "PN PM 1-217",
+        "status": "T",
+        "ra": 272.91642,
+        "dec": -0.81728,
+        "major": null,
+        "minor": null,
+        "priorityGap": true,
+        "baseline": "baseline_no_secure_morphology",
+        "prior": {}
+      },
+      "source": "ps1",
+      "fov": 0.019444444444444445,
+      "options": [
+        "ps1",
+        "sdss"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=512&height=512&projection=TAN&ra=272.9164200&dec=-0.8172800&fov=0.0194444&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/PanSTARRS/DR1/color-i-r-g",
+        "ext": "jpg",
+        "credit": "Pan-STARRS1 / STScI / University of Hawaii / CDS · public survey data, source acknowledgment; CDS HiPS ODbL 1.0",
+        "source": "https://registry.opendata.aws/mast-panstarrs/"
+      },
+      "state": "review_pending",
+      "image": "4764-ps1.jpg",
+      "sha256": "f4fe55c640c4a6b3687e461d497323222f9c7ec8942c8992de7e8bbc7b679ccd",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.000030517578125,
+        "nearWhite": 0,
+        "centerChannelClip": [
+          0.0004787797954926302,
+          0.003693444136657433,
+          0
+        ]
+      },
+      "artifactId": 17445789403,
+      "origImageSHA": "f4fe55c640c4a6b3687e461d497323222f9c7ec8942c8992de7e8bbc7b679ccd",
+      "dssURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=320&height=320&projection=TAN&ra=272.91642&dec=-0.81728&fov=0.019444444444444445&coordsys=icrs&format=jpg",
+      "dssSHA": "df5a234e20d9a8c6f18a72a4392744098e2767a83e43ad591155b9d89f5e5917",
+      "verifiedFov": 0.019444444444444445,
+      "nativeSize": 320,
+      "nativeTargetPx": [
+        159,
+        159
+      ],
+      "nativeImageSHA": "4bec8a0a26610d7c8a7e2d3fcaf5c3e18be00381ea57a2f68b0fb3ca2ceb7acc",
+      "displayMax": 220,
+      "displayToneK": 1.5038455498456442,
+      "bands": {
+        "g": {
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fg&width=320&height=320&projection=TAN&ra=272.91642&dec=-0.81728&fov=0.019444444444444445&coordsys=icrs&format=fits",
+          "sha256": "605e138911364a2c5efcd568fcc9b8cd690f38997d0718a964e770745cccf0a3",
+          "header": {
+            "CTYPE1": "RA---TAN",
+            "CTYPE2": "DEC--TAN",
+            "CRVAL1": "272.91642",
+            "CRVAL2": "-0.81728",
+            "CRPIX1": "160.0",
+            "CRPIX2": "160.0",
+            "CD1_1": null,
+            "CD1_2": null,
+            "CD2_1": null,
+            "CD2_2": null,
+            "CDELT1": "-6.0763889472088E-05",
+            "CDELT2": "6.0763889472088E-05",
+            "PC1_1": null,
+            "PC1_2": null,
+            "PC2_1": null,
+            "PC2_2": null
+          },
+          "backgroundMedian": -4.626449108123779,
+          "normalization": 803.238061811692,
+          "starRatio": 220.7784875526388,
+          "starReferenceCount": 10,
+          "displayNoiseFloor": 44.59222191467285
+        },
+        "r": {
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fr&width=320&height=320&projection=TAN&ra=272.91642&dec=-0.81728&fov=0.019444444444444445&coordsys=icrs&format=fits",
+          "sha256": "519d9ed1406a7f29f4393e4bfafe95994502930b42245d48c613cfbde60f3c4e",
+          "header": {
+            "CTYPE1": "RA---TAN",
+            "CTYPE2": "DEC--TAN",
+            "CRVAL1": "272.91642",
+            "CRVAL2": "-0.81728",
+            "CRPIX1": "160.0",
+            "CRPIX2": "160.0",
+            "CD1_1": null,
+            "CD1_2": null,
+            "CD2_1": null,
+            "CD2_2": null,
+            "CDELT1": "-6.0763889472088E-05",
+            "CDELT2": "6.0763889472088E-05",
+            "PC1_1": null,
+            "PC1_2": null,
+            "PC2_1": null,
+            "PC2_2": null
+          },
+          "backgroundMedian": -0.006845728028565645,
+          "normalization": 3.6382080098278644,
+          "starRatio": 1,
+          "starReferenceCount": 10,
+          "displayNoiseFloor": 0.22339288342751562
+        },
+        "i": {
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fi&width=320&height=320&projection=TAN&ra=272.91642&dec=-0.81728&fov=0.019444444444444445&coordsys=icrs&format=fits",
+          "sha256": "663cc79029b58d9e7e86191470313bcad6291bbc2164528938099ae4a637f9f7",
+          "header": {
+            "CTYPE1": "RA---TAN",
+            "CTYPE2": "DEC--TAN",
+            "CRVAL1": "272.91642",
+            "CRVAL2": "-0.81728",
+            "CRPIX1": "160.0",
+            "CRPIX2": "160.0",
+            "CD1_1": null,
+            "CD1_2": null,
+            "CD2_1": null,
+            "CD2_2": null,
+            "CDELT1": "-6.0763889472088E-05",
+            "CDELT2": "6.0763889472088E-05",
+            "PC1_1": null,
+            "PC1_2": null,
+            "PC2_1": null,
+            "PC2_2": null
+          },
+          "backgroundMedian": -0.03649988956749439,
+          "normalization": 4.451280111500187,
+          "starRatio": 1.22348147755048,
+          "starReferenceCount": 10,
+          "displayNoiseFloor": 0.21715614783078432
+        }
+      }
+    },
+    {
+      "target": {
+        "id": 10083,
+        "png": "060.9-00.5",
+        "name": "IRAS 19461+2419",
+        "status": "T",
+        "ra": 297.05957,
+        "dec": 24.4575,
+        "major": null,
+        "minor": null,
+        "priorityGap": true,
+        "baseline": "baseline_no_secure_morphology",
+        "prior": {}
+      },
+      "source": "ps1",
+      "fov": 0.019444444444444445,
+      "options": [
+        "ps1"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=512&height=512&projection=TAN&ra=297.0595700&dec=24.4575000&fov=0.0194444&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/PanSTARRS/DR1/color-i-r-g",
+        "ext": "jpg",
+        "credit": "Pan-STARRS1 / STScI / University of Hawaii / CDS · public survey data, source acknowledgment; CDS HiPS ODbL 1.0",
+        "source": "https://registry.opendata.aws/mast-panstarrs/"
+      },
+      "state": "review_pending",
+      "image": "10083-ps1.jpg",
+      "sha256": "fb2df668d04ec0326e00a9870032aef0534ccf8d3aa117ece930b2dc1b9d2463",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.00000762939453125,
+        "nearWhite": 0,
+        "centerChannelClip": [
+          0.002838480216134879,
+          0,
+          0
+        ]
+      },
+      "artifactId": 17445789403,
+      "origImageSHA": "fb2df668d04ec0326e00a9870032aef0534ccf8d3aa117ece930b2dc1b9d2463",
+      "dssURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=320&height=320&projection=TAN&ra=297.05957&dec=24.4575&fov=0.019444444444444445&coordsys=icrs&format=jpg",
+      "dssSHA": "b895bd0b46e4d9c9546cb1185093bf735d932b7dce4c805c868a97679bbfd9da",
+      "verifiedFov": 0.019444444444444445,
+      "nativeSize": 320,
+      "nativeTargetPx": [
+        159,
+        159
+      ],
+      "nativeImageSHA": "3ea7cea5beb271fbe645500e5be85e463fca2e8c5a7c5ec352917772ebe34b29",
+      "displayMax": 220,
+      "displayToneK": 1.3414538640375282,
+      "bands": {
+        "g": {
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fg&width=320&height=320&projection=TAN&ra=297.05957&dec=24.4575&fov=0.019444444444444445&coordsys=icrs&format=fits",
+          "sha256": "f5e47f0abf2ee2cf9cc754c2fdbfe7ed5b973c7b44a88d8ad4637d6c51cad068",
+          "header": {
+            "CTYPE1": "RA---TAN",
+            "CTYPE2": "DEC--TAN",
+            "CRVAL1": "297.05957",
+            "CRVAL2": "24.4575",
+            "CRPIX1": "160.0",
+            "CRPIX2": "160.0",
+            "CD1_1": null,
+            "CD1_2": null,
+            "CD2_1": null,
+            "CD2_2": null,
+            "CDELT1": "-6.0763889472088E-05",
+            "CDELT2": "6.0763889472088E-05",
+            "PC1_1": null,
+            "PC1_2": null,
+            "PC2_1": null,
+            "PC2_2": null
+          },
+          "backgroundMedian": -2.1756256818771362,
+          "normalization": 2029.31762786091,
+          "starRatio": 492.0657722594109,
+          "starReferenceCount": 15,
+          "displayNoiseFloor": 88.92098362512588
+        },
+        "r": {
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fr&width=320&height=320&projection=TAN&ra=297.05957&dec=24.4575&fov=0.019444444444444445&coordsys=icrs&format=fits",
+          "sha256": "cb8c99a9778f450f460db127c93d7474e0eee96adaf43fd9bbb73c43d488d5c9",
+          "header": {
+            "CTYPE1": "RA---TAN",
+            "CTYPE2": "DEC--TAN",
+            "CRVAL1": "297.05957",
+            "CRVAL2": "24.4575",
+            "CRPIX1": "160.0",
+            "CRPIX2": "160.0",
+            "CD1_1": null,
+            "CD1_2": null,
+            "CD2_1": null,
+            "CD2_2": null,
+            "CDELT1": "-6.0763889472088E-05",
+            "CDELT2": "6.0763889472088E-05",
+            "PC1_1": null,
+            "PC1_2": null,
+            "PC2_1": null,
+            "PC2_2": null
+          },
+          "backgroundMedian": 0.051430584862828255,
+          "normalization": 4.124078003928059,
+          "starRatio": 1,
+          "starReferenceCount": 15,
+          "displayNoiseFloor": 0.26962280138164757
+        },
+        "i": {
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fi&width=320&height=320&projection=TAN&ra=297.05957&dec=24.4575&fov=0.019444444444444445&coordsys=icrs&format=fits",
+          "sha256": "95a2798fedab01ad8117c32f87d9668b3488ada8a32c0b79a7007963a61f5415",
+          "header": {
+            "CTYPE1": "RA---TAN",
+            "CTYPE2": "DEC--TAN",
+            "CRVAL1": "297.05957",
+            "CRVAL2": "24.4575",
+            "CRPIX1": "160.0",
+            "CRPIX2": "160.0",
+            "CD1_1": null,
+            "CD1_2": null,
+            "CD2_1": null,
+            "CD2_2": null,
+            "CDELT1": "-6.0763889472088E-05",
+            "CDELT2": "6.0763889472088E-05",
+            "PC1_1": null,
+            "PC1_2": null,
+            "PC2_1": null,
+            "PC2_2": null
+          },
+          "backgroundMedian": -0.027493692003190517,
+          "normalization": 4.435624603820631,
+          "starRatio": 1.0755433334664943,
+          "starReferenceCount": 15,
+          "displayNoiseFloor": 0.2834198142747581
+        }
+      }
+    },
+    {
+      "target": {
+        "id": 4748,
+        "png": "016.1+07.7",
+        "name": "PTB 20",
+        "status": "T",
+        "ra": 268.06258,
+        "dec": -11.17688,
+        "major": null,
+        "minor": null,
+        "priorityGap": true,
+        "baseline": "baseline_no_secure_morphology",
+        "prior": {}
+      },
+      "source": "ps1",
+      "fov": 0.019444444444444445,
+      "options": [
+        "ps1"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=512&height=512&projection=TAN&ra=268.0625800&dec=-11.1768800&fov=0.0194444&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/PanSTARRS/DR1/color-i-r-g",
+        "ext": "jpg",
+        "credit": "Pan-STARRS1 / STScI / University of Hawaii / CDS · public survey data, source acknowledgment; CDS HiPS ODbL 1.0",
+        "source": "https://registry.opendata.aws/mast-panstarrs/"
+      },
+      "state": "review_pending",
+      "image": "4748-ps1.jpg",
+      "sha256": "fa4f46980272b65a23cef4234305467415582335bcb4a84b97d6ef7152cc4a63",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.00002288818359375,
+        "nearWhite": 0,
+        "centerChannelClip": [
+          0,
+          0,
+          0.00649772579597141
+        ]
+      },
+      "artifactId": 17445789403,
+      "origImageSHA": "fa4f46980272b65a23cef4234305467415582335bcb4a84b97d6ef7152cc4a63",
+      "dssURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=320&height=320&projection=TAN&ra=268.06258&dec=-11.17688&fov=0.019444444444444445&coordsys=icrs&format=jpg",
+      "dssSHA": "0c61a492da3ad0503deced3f04ff93cbd769df1ecdacfac1fda7bba4c889b865",
+      "verifiedFov": 0.019444444444444445,
+      "nativeSize": 320,
+      "nativeTargetPx": [
+        159,
+        159
+      ],
+      "nativeImageSHA": "48463c9498f7cd78b2f3c8a276b388043e9ac00bb7cec49ea31b2013450989f6",
+      "displayMax": 214,
+      "displayToneK": 2.6889007809283263,
+      "bands": {
+        "g": {
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fg&width=320&height=320&projection=TAN&ra=268.06258&dec=-11.17688&fov=0.019444444444444445&coordsys=icrs&format=fits",
+          "sha256": "21d6d83d4c3df296323444a667d0ceb98cf84eb7da2ec28bc882d616c03f01bc",
+          "header": {
+            "CTYPE1": "RA---TAN",
+            "CTYPE2": "DEC--TAN",
+            "CRVAL1": "268.06258",
+            "CRVAL2": "-11.17688",
+            "CRPIX1": "160.0",
+            "CRPIX2": "160.0",
+            "CD1_1": null,
+            "CD1_2": null,
+            "CD2_1": null,
+            "CD2_2": null,
+            "CDELT1": "-6.0763889472088E-05",
+            "CDELT2": "6.0763889472088E-05",
+            "PC1_1": null,
+            "PC1_2": null,
+            "PC2_1": null,
+            "PC2_2": null
+          },
+          "backgroundMedian": -1.6453081965446472,
+          "normalization": 469.7778298108449,
+          "starRatio": 123.86018717135953,
+          "starReferenceCount": 16,
+          "displayNoiseFloor": 43.61184620306969
+        },
+        "r": {
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fr&width=320&height=320&projection=TAN&ra=268.06258&dec=-11.17688&fov=0.019444444444444445&coordsys=icrs&format=fits",
+          "sha256": "fe2d72672552f513742ccff9de7f51a9134e3c729bd2813f789f97e72c1d52c2",
+          "header": {
+            "CTYPE1": "RA---TAN",
+            "CTYPE2": "DEC--TAN",
+            "CRVAL1": "268.06258",
+            "CRVAL2": "-11.17688",
+            "CRPIX1": "160.0",
+            "CRPIX2": "160.0",
+            "CD1_1": null,
+            "CD1_2": null,
+            "CD2_1": null,
+            "CD2_2": null,
+            "CDELT1": "-6.0763889472088E-05",
+            "CDELT2": "6.0763889472088E-05",
+            "PC1_1": null,
+            "PC1_2": null,
+            "PC2_1": null,
+            "PC2_2": null
+          },
+          "backgroundMedian": -0.02984599955379963,
+          "normalization": 3.792807362392495,
+          "starRatio": 1,
+          "starReferenceCount": 16,
+          "displayNoiseFloor": 0.21140597495108843
+        },
+        "i": {
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fi&width=320&height=320&projection=TAN&ra=268.06258&dec=-11.17688&fov=0.019444444444444445&coordsys=icrs&format=fits",
+          "sha256": "295991034aa47f66c617c5fa15afb6814827a57cc99103a14bcc417f6bff75b1",
+          "header": {
+            "CTYPE1": "RA---TAN",
+            "CTYPE2": "DEC--TAN",
+            "CRVAL1": "268.06258",
+            "CRVAL2": "-11.17688",
+            "CRPIX1": "160.0",
+            "CRPIX2": "160.0",
+            "CD1_1": null,
+            "CD1_2": null,
+            "CD2_1": null,
+            "CD2_2": null,
+            "CDELT1": "-6.0763889472088E-05",
+            "CDELT2": "6.0763889472088E-05",
+            "PC1_1": null,
+            "PC1_2": null,
+            "PC2_1": null,
+            "PC2_2": null
+          },
+          "backgroundMedian": -0.047459281980991364,
+          "normalization": 4.487509284023051,
+          "starRatio": 1.1831629859504225,
+          "starReferenceCount": 16,
+          "displayNoiseFloor": 0.22493546691298483
+        }
+      }
+    },
+    {
+      "target": {
+        "id": 10971,
+        "png": "101.9+17.0",
+        "name": "ETHOS 4",
+        "status": "T",
+        "ra": 305.90601,
+        "dec": 68.1205,
+        "major": null,
+        "minor": null,
+        "priorityGap": true,
+        "baseline": "baseline_no_secure_morphology",
+        "prior": {}
+      },
+      "source": "ps1",
+      "fov": 0.019444444444444445,
+      "options": [
+        "ps1"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=512&height=512&projection=TAN&ra=305.9060100&dec=68.1205000&fov=0.0194444&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/PanSTARRS/DR1/color-i-r-g",
+        "ext": "jpg",
+        "credit": "Pan-STARRS1 / STScI / University of Hawaii / CDS · public survey data, source acknowledgment; CDS HiPS ODbL 1.0",
+        "source": "https://registry.opendata.aws/mast-panstarrs/"
+      },
+      "state": "review_pending",
+      "image": "10971-ps1.jpg",
+      "sha256": "695469f95418bf5d48d99683938f4d9684949d5f8034251eadab90027e34936f",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.000041961669921875,
+        "nearWhite": 0,
+        "centerChannelClip": [
+          0.003214664341164803,
+          0.00010259567046270647,
+          0.027119455558975412
+        ]
+      },
+      "artifactId": 17445789403,
+      "origImageSHA": "695469f95418bf5d48d99683938f4d9684949d5f8034251eadab90027e34936f",
+      "dssURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=320&height=320&projection=TAN&ra=305.90601&dec=68.1205&fov=0.019444444444444445&coordsys=icrs&format=jpg",
+      "dssSHA": "93d8ddfbfb7e48e9a6dcb353e88fc6ac47c73759dcd2f35c9d09b4cec950d7b8",
+      "verifiedFov": 0.019444444444444445,
+      "nativeSize": 320,
+      "nativeTargetPx": [
+        159,
+        159
+      ],
+      "nativeImageSHA": "ae5ffd8878c5829eaa4b372bdf041cf1763c2fe93604f9dac4b04dd8ee661882",
+      "displayMax": 224,
+      "displayToneK": 1.232052337137368,
+      "bands": {
+        "g": {
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fg&width=320&height=320&projection=TAN&ra=305.90601&dec=68.1205&fov=0.019444444444444445&coordsys=icrs&format=fits",
+          "sha256": "2369ffbdcd80cf8811f07821bd60ae35e9ece88b2c45e76bb6333555d1204788",
+          "header": {
+            "CTYPE1": "RA---TAN",
+            "CTYPE2": "DEC--TAN",
+            "CRVAL1": "305.90601",
+            "CRVAL2": "68.1205",
+            "CRPIX1": "160.0",
+            "CRPIX2": "160.0",
+            "CD1_1": null,
+            "CD1_2": null,
+            "CD2_1": null,
+            "CD2_2": null,
+            "CDELT1": "-6.0763889472088E-05",
+            "CDELT2": "6.0763889472088E-05",
+            "PC1_1": null,
+            "PC1_2": null,
+            "PC2_1": null,
+            "PC2_2": null
+          },
+          "backgroundMedian": 5.8695149421691895,
+          "normalization": 8819.100826349677,
+          "starRatio": 1983.773578697051,
+          "starReferenceCount": 4,
+          "displayNoiseFloor": 48.64588561317444
+        },
+        "r": {
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fr&width=320&height=320&projection=TAN&ra=305.90601&dec=68.1205&fov=0.019444444444444445&coordsys=icrs&format=fits",
+          "sha256": "ad7c2cd41fba2c75050cacfc98d10a7d54eb550b766c73200fa251dbe7afda5a",
+          "header": {
+            "CTYPE1": "RA---TAN",
+            "CTYPE2": "DEC--TAN",
+            "CRVAL1": "305.90601",
+            "CRVAL2": "68.1205",
+            "CRPIX1": "160.0",
+            "CRPIX2": "160.0",
+            "CD1_1": null,
+            "CD1_2": null,
+            "CD2_1": null,
+            "CD2_2": null,
+            "CDELT1": "-6.0763889472088E-05",
+            "CDELT2": "6.0763889472088E-05",
+            "PC1_1": null,
+            "PC1_2": null,
+            "PC2_1": null,
+            "PC2_2": null
+          },
+          "backgroundMedian": -0.014089921489357948,
+          "normalization": 4.445618653789154,
+          "starRatio": 1,
+          "starReferenceCount": 4,
+          "displayNoiseFloor": 0.27669893508553506
+        },
+        "i": {
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fi&width=320&height=320&projection=TAN&ra=305.90601&dec=68.1205&fov=0.019444444444444445&coordsys=icrs&format=fits",
+          "sha256": "ddfffa9040249dda5422d63eb824c20f64aa3f3245a1a7c39caab9cb24eb7a23",
+          "header": {
+            "CTYPE1": "RA---TAN",
+            "CTYPE2": "DEC--TAN",
+            "CRVAL1": "305.90601",
+            "CRVAL2": "68.1205",
+            "CRPIX1": "160.0",
+            "CRPIX2": "160.0",
+            "CD1_1": null,
+            "CD1_2": null,
+            "CD2_1": null,
+            "CD2_2": null,
+            "CDELT1": "-6.0763889472088E-05",
+            "CDELT2": "6.0763889472088E-05",
+            "PC1_1": null,
+            "PC1_2": null,
+            "PC2_1": null,
+            "PC2_2": null
+          },
+          "backgroundMedian": -0.019914754666388035,
+          "normalization": 4.9595706265318436,
+          "starRatio": 1.1156086503966396,
+          "starReferenceCount": 4,
+          "displayNoiseFloor": 0.26356952655673027
+        }
+      }
+    },
+    {
+      "target": {
+        "id": 435,
+        "png": "047.2+01.7",
+        "name": "PM 1-286",
+        "status": "P",
+        "ra": 287.89929,
+        "dec": 13.51988,
+        "major": null,
+        "minor": null,
+        "priorityGap": true,
+        "baseline": "baseline_no_secure_morphology",
+        "prior": {}
+      },
+      "source": "ps1",
+      "fov": 0.019444444444444445,
+      "options": [
+        "ps1"
+      ],
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=512&height=512&projection=TAN&ra=287.8992900&dec=13.5198800&fov=0.0194444&coordsys=icrs&format=jpg",
+      "metadata": {
+        "hips": "CDS/P/PanSTARRS/DR1/color-i-r-g",
+        "ext": "jpg",
+        "credit": "Pan-STARRS1 / STScI / University of Hawaii / CDS · public survey data, source acknowledgment; CDS HiPS ODbL 1.0",
+        "source": "https://registry.opendata.aws/mast-panstarrs/"
+      },
+      "state": "review_pending",
+      "image": "435-ps1.jpg",
+      "sha256": "41536a7a869cc9887640097360463d81b1f74767704efb3499d7f05ab53fefa8",
+      "size": 512,
+      "quality": {
+        "opaque": 1,
+        "zero": 0.000026702880859375,
+        "nearWhite": 0,
+        "centerChannelClip": [
+          0,
+          0,
+          0
+        ]
+      },
+      "artifactId": 17445789403,
+      "origImageSHA": "41536a7a869cc9887640097360463d81b1f74767704efb3499d7f05ab53fefa8",
+      "dssURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=320&height=320&projection=TAN&ra=287.89929&dec=13.51988&fov=0.019444444444444445&coordsys=icrs&format=jpg",
+      "dssSHA": "4435a141dfeb520cacaa874e6ad9666549f09f9d94a7f11835072a6ee74e24ca",
+      "verifiedFov": 0.019444444444444445,
+      "nativeSize": 320,
+      "nativeTargetPx": [
+        159,
+        159
+      ],
+      "nativeImageSHA": "f1233c600df2eb6c3b2a18d490bf1dad2764c65da694a8595c4962dfeac7a14c",
+      "displayMax": 221,
+      "displayToneK": 1.6579036672485221,
+      "bands": {
+        "g": {
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fg&width=320&height=320&projection=TAN&ra=287.89929&dec=13.51988&fov=0.019444444444444445&coordsys=icrs&format=fits",
+          "sha256": "d1c5cd1966dd6c8d263c95210b14db3b136a7ca5c926938b35af205a1a53ee19",
+          "header": {
+            "CTYPE1": "RA---TAN",
+            "CTYPE2": "DEC--TAN",
+            "CRVAL1": "287.89929",
+            "CRVAL2": "13.51988",
+            "CRPIX1": "160.0",
+            "CRPIX2": "160.0",
+            "CD1_1": null,
+            "CD1_2": null,
+            "CD2_1": null,
+            "CD2_2": null,
+            "CDELT1": "-6.0763889472088E-05",
+            "CDELT2": "6.0763889472088E-05",
+            "PC1_1": null,
+            "PC1_2": null,
+            "PC2_1": null,
+            "PC2_2": null
+          },
+          "backgroundMedian": -16.38868522644043,
+          "normalization": 1101.2683062738809,
+          "starRatio": 308.13351340366205,
+          "starReferenceCount": 26,
+          "displayNoiseFloor": 52.75379963104248
+        },
+        "r": {
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fr&width=320&height=320&projection=TAN&ra=287.89929&dec=13.51988&fov=0.019444444444444445&coordsys=icrs&format=fits",
+          "sha256": "ea665439bb7ea9b37cc28f6899ec0a776e09b27417aeecf44f9a700afd1d165c",
+          "header": {
+            "CTYPE1": "RA---TAN",
+            "CTYPE2": "DEC--TAN",
+            "CRVAL1": "287.89929",
+            "CRVAL2": "13.51988",
+            "CRPIX1": "160.0",
+            "CRPIX2": "160.0",
+            "CD1_1": null,
+            "CD1_2": null,
+            "CD2_1": null,
+            "CD2_2": null,
+            "CDELT1": "-6.0763889472088E-05",
+            "CDELT2": "6.0763889472088E-05",
+            "PC1_1": null,
+            "PC1_2": null,
+            "PC2_1": null,
+            "PC2_2": null
+          },
+          "backgroundMedian": -0.04973438382148743,
+          "normalization": 3.573997174501411,
+          "starRatio": 1,
+          "starReferenceCount": 26,
+          "displayNoiseFloor": 0.2069043641656637
+        },
+        "i": {
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fi&width=320&height=320&projection=TAN&ra=287.89929&dec=13.51988&fov=0.019444444444444445&coordsys=icrs&format=fits",
+          "sha256": "3552d6f559b8537ece90455160e52bb1135fa515a4e04c937c9780d0e904b03a",
+          "header": {
+            "CTYPE1": "RA---TAN",
+            "CTYPE2": "DEC--TAN",
+            "CRVAL1": "287.89929",
+            "CRVAL2": "13.51988",
+            "CRPIX1": "160.0",
+            "CRPIX2": "160.0",
+            "CD1_1": null,
+            "CD1_2": null,
+            "CD2_1": null,
+            "CD2_2": null,
+            "CDELT1": "-6.0763889472088E-05",
+            "CDELT2": "6.0763889472088E-05",
+            "PC1_1": null,
+            "PC1_2": null,
+            "PC2_1": null,
+            "PC2_2": null
+          },
+          "backgroundMedian": -0.08215869963169098,
+          "normalization": 3.664602430414287,
+          "starRatio": 1.0253512388200239,
+          "starReferenceCount": 26,
+          "displayNoiseFloor": 0.183376153267622
+        }
+      }
+    }
+  ],
+  "held": [
+    {
+      "id": 393,
+      "reason": "Pointlike or source artifacts, unclear or offset morphology; held."
+    },
+    {
+      "id": 407,
+      "reason": "Pointlike or source artifacts, unclear or offset morphology; held."
+    },
+    {
+      "id": 10029,
+      "reason": "Pointlike or source artifacts, unclear or offset morphology; held."
+    },
+    {
+      "id": 10904,
+      "reason": "Pointlike or source artifacts, unclear or offset morphology; held."
+    },
+    {
+      "id": 4764,
+      "reason": "Pointlike or source artifacts, unclear or offset morphology; held."
+    },
+    {
+      "id": 10083,
+      "reason": "Pointlike or source artifacts, unclear or offset morphology; held."
+    },
+    {
+      "id": 4748,
+      "reason": "Pointlike or source artifacts, unclear or offset morphology; held."
+    },
+    {
+      "id": 10971,
+      "reason": "Pointlike or source artifacts, unclear or offset morphology; held."
+    },
+    {
+      "id": 435,
+      "reason": "Pointlike or source artifacts, unclear or offset morphology; held."
+    }
+  ]
+}
