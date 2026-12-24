@@ -8511,4 +8511,12 @@ setTimeout(pnPrefetchFeaturedThumbnails,5000);
 
 
 
+
+if(typeof mountPNAdvisor==='function') mountPNAdvisor({
+ objects:hashAll, current:()=>currentPN, gear:()=>equipments, ja:()=>lang==='ja',
+ name:primaryPNName, sb:logHbetaSurfaceBrightness, night:pnAltNightRange,
+ samples:pnNightSamples, metric:pnNightImagingMetric, alt:pnAltMinElevation, moon:pnMoonAvoidance,
+ location:()=>[obsPlace.lat,obsPlace.lon,'UTC'+obsPlace.utc].join(' / '),
+ select:p=>{selected=p.id;showPN(p);schedule()}
+});
 })();
