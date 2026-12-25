@@ -1,0 +1,1694 @@
+{
+  "scope": "Offline follow-up queue 9 PK-containing HOLDs; no new external searches",
+  "canonicalSources": [
+    "assets/pnmap-hashEmbedded-01.js",
+    "assets/pnmap-hashEmbedded-02.js"
+  ],
+  "cSources": [
+    "pk-collision-hold-triage-20261226-0427.json",
+    "pk-collision-hold-triage-20261226-0427-supplement.json"
+  ],
+  "metrics": {
+    "targets": 9,
+    "baselineAssociations": 281,
+    "uniqueKnownIDs": 249,
+    "sharedIDs": 22,
+    "geometryAssociations": 22,
+    "geometryUniqueIDs": 7,
+    "measuredNonPKZero": 4,
+    "missingComparison": 5,
+    "newSearches": 0,
+    "confirmedNew": 0,
+    "publicChange": false
+  },
+  "sharedIDReuse": [
+    {
+      "id": "45251",
+      "hashes": [
+        932,
+        972
+      ],
+      "action": "one metadata evidence read; classify distinctly per HASH position. Reuse across other audits as well."
+    },
+    {
+      "id": "78579",
+      "hashes": [
+        932,
+        972
+      ],
+      "action": "one metadata evidence read; classify distinctly per HASH position. Reuse across other audits as well."
+    },
+    {
+      "id": "126153",
+      "hashes": [
+        932,
+        994,
+        972
+      ],
+      "action": "one metadata evidence read; classify distinctly per HASH position. Reuse across other audits as well."
+    },
+    {
+      "id": "248861",
+      "hashes": [
+        932,
+        972
+      ],
+      "action": "one metadata evidence read; classify distinctly per HASH position. Reuse across other audits as well."
+    },
+    {
+      "id": "261947",
+      "hashes": [
+        932,
+        972
+      ],
+      "action": "one metadata evidence read; classify distinctly per HASH position. Reuse across other audits as well."
+    },
+    {
+      "id": "290550",
+      "hashes": [
+        932,
+        972
+      ],
+      "action": "one metadata evidence read; classify distinctly per HASH position. Reuse across other audits as well."
+    },
+    {
+      "id": "368540",
+      "hashes": [
+        994,
+        1016,
+        1024,
+        1020
+      ],
+      "action": "one metadata evidence read; classify distinctly per HASH position. Reuse across other audits as well."
+    },
+    {
+      "id": "405088",
+      "hashes": [
+        994,
+        972
+      ],
+      "action": "one metadata evidence read; classify distinctly per HASH position. Reuse across other audits as well."
+    },
+    {
+      "id": "415861",
+      "hashes": [
+        932,
+        994,
+        972
+      ],
+      "action": "one metadata evidence read; classify distinctly per HASH position. Reuse across other audits as well."
+    },
+    {
+      "id": "ri838y",
+      "hashes": [
+        932,
+        972
+      ],
+      "action": "one metadata evidence read; classify distinctly per HASH position. Reuse across other audits as well."
+    },
+    {
+      "id": "0df0z7",
+      "hashes": [
+        932,
+        972
+      ],
+      "action": "one metadata evidence read; classify distinctly per HASH position. Reuse across other audits as well."
+    },
+    {
+      "id": "07srux",
+      "hashes": [
+        932,
+        972
+      ],
+      "action": "one metadata evidence read; classify distinctly per HASH position. Reuse across other audits as well."
+    },
+    {
+      "id": "xdcmap",
+      "hashes": [
+        932,
+        972
+      ],
+      "action": "one metadata evidence read; classify distinctly per HASH position. Reuse across other audits as well."
+    },
+    {
+      "id": "0mrtug",
+      "hashes": [
+        932,
+        972
+      ],
+      "action": "one metadata evidence read; classify distinctly per HASH position. Reuse across other audits as well."
+    },
+    {
+      "id": "l5eg4b",
+      "hashes": [
+        932,
+        972
+      ],
+      "action": "one metadata evidence read; classify distinctly per HASH position. Reuse across other audits as well."
+    },
+    {
+      "id": "h1i9vs",
+      "hashes": [
+        932,
+        972,
+        1020
+      ],
+      "action": "one metadata evidence read; classify distinctly per HASH position. Reuse across other audits as well."
+    },
+    {
+      "id": "vi8l9e",
+      "hashes": [
+        994,
+        972
+      ],
+      "action": "one metadata evidence read; classify distinctly per HASH position. Reuse across other audits as well."
+    },
+    {
+      "id": "mg7ioz",
+      "hashes": [
+        994,
+        1016,
+        4589,
+        1020
+      ],
+      "action": "one metadata evidence read; classify distinctly per HASH position. Reuse across other audits as well."
+    },
+    {
+      "id": "n8aa8f",
+      "hashes": [
+        1016,
+        1020
+      ],
+      "action": "one metadata evidence read; classify distinctly per HASH position. Reuse across other audits as well."
+    },
+    {
+      "id": "bosz2o",
+      "hashes": [
+        1016,
+        1024,
+        1020
+      ],
+      "action": "one metadata evidence read; classify distinctly per HASH position. Reuse across other audits as well."
+    },
+    {
+      "id": "n2jlgk",
+      "hashes": [
+        1016,
+        1024,
+        1020
+      ],
+      "action": "one metadata evidence read; classify distinctly per HASH position. Reuse across other audits as well."
+    },
+    {
+      "id": "vc1ox9",
+      "hashes": [
+        1016,
+        1024,
+        1020
+      ],
+      "action": "one metadata evidence read; classify distinctly per HASH position. Reuse across other audits as well."
+    }
+  ],
+  "rules": [
+    "Do not repeat measured zero or broad results.",
+    "Existing broad U not F from title or estimated sampling; formal PK preserved as broad alternate.",
+    "After resumption, first check candidate-changing details (1016 oy800m, 994 named SNR/PN, 972 p28l6c/kuptzh,4589 h74luw,176 shared PK) and one missing comparison only when assigned.",
+    "Comparison loop uses same count-heading predicate and same missing streak as baseline. On missing count increment; on explicit zero or count reset; after two consecutive missing break immediately, record unattempted IDs; navigation failure or official limit stop. No retries."
+  ],
+  "rows": [
+    {
+      "hash": 932,
+      "canonical": {
+        "id": "301.1-01.4",
+        "hashId": 932,
+        "hashStatus": "L",
+        "name": "PM 1-68",
+        "ra": 188.64987,
+        "dec": -64.30472,
+        "major": 12,
+        "minor": 10,
+        "morph": "E",
+        "morphSub": ""
+      },
+      "source": "fast-path-medium634-block38-first5-Ju1-result-20261226.json",
+      "base": {
+        "query": "\"PM 1-68\" \"PM1-68\" \"PM-1-68\" \"IRAS 12316-6401\" \"IRAS12316-6401\" \"PN G301.1-01.4\" \"PN G 301.1-01.4\" \"PNG 301.1-01.4\" \"PN G301.1-1.4\" \"PN G 301.1-1.4\" \"PNG 301.1-1.4\" \"PK 301-01 1\" \"PK301-1 1\" \"PK 301-1 1\" \"PK301-1.1\" \"PK 301-1.1\" \"PK301-01 1\" \"PK301-01.1\" \"PK 301-01.1\"",
+        "url": "https://app.astrobin.com/search?p=eAEBZgKZ%2FdoCY3RleHQ9JTdCJTIydmFsdWUlMjIlM0ElMjIlNUMlMjJQTSUyMDEtNjglNUMlMjIlMjAlNUMlMjJQTTEtNjglNUMlMjIlMjAlNUMlMjJQTS0xLTY4JTVDJTIyJTIwJTVDJTIySVJBUyUyMDEyMzE2LTY0MDElNUMlMjIlMjAlNUMlMjJJUkFTMTIzMTYtNjQwMSU1QyUyMiUyMCU1QyUyMlBOJTIwRzMwMS4xLTAxLjQlNUMlMjIlMjAlNUMlMjJQTiUyMEclMjAzMDEuMS0wMS40JTVDJTIyJTIwJTVDJTIyUE5HJTIwMzAxLjEtMDEuNCU1QyUyMiUyMCU1QyUyMlBOJTIwRzMwMS4xLTEuNCU1QyUyMiUyMCU1QyUyMlBOJTIwRyUyMDMwMS4xLTEuNCU1QyUyMiUyMCU1QyUyMlBORyUyMDMwMS4xLTEuNCU1QyUyMiUyMCU1QyUyMlBLJTIwMzAxLTAxJTIwMSU1QyUyMiUyMCU1QyUyMlBLMzAxLTElMjAxJTVDJTIyJTIwJTVDJTIyUEslMjAzMDEtMSUyMDElNUMlMjIlMjAlNUMlMjJQSzMwMS0xLjElNUMlMjIlMjAlNUMlMjJQSyUyMDMwMS0xLjElNUMlMjIlMjAlNUMlMjJQSzMwMS0wMSUyMDElNUMlMjIlMjAlNUMlMjJQSzMwMS0wMS4xJTVDJTIyJTIwJTVDJTIyUEslMjAzMDEtMDEuMSU1QyUyMiUyMiUyQyUyMm1hdGNoVHlwZSUyMiUzQSUyMkFOWSUyMiU3RCZwYWdlPTEmcGFnZVNpemU9MTAwXzeAfQ%3D%3D",
+        "count": 120,
+        "ids": [
+          "nvoogf",
+          "lnmktc",
+          "giv308",
+          "rl4f2h",
+          "312227",
+          "gony8z",
+          "420973",
+          "j4zu8x",
+          "u7qru0",
+          "sb7fx8",
+          "5addev",
+          "f7c0jt",
+          "4891",
+          "p1emdu",
+          "293223",
+          "nobd0r",
+          "79463",
+          "4g929z",
+          "87110b",
+          "gk2uqq",
+          "185872",
+          "169153",
+          "p19wu3",
+          "zhklwd",
+          "khcjis",
+          "45250",
+          "0fwrko",
+          "6ui6pe",
+          "driikk",
+          "185870",
+          "z92v8c",
+          "qc13ff",
+          "11b787",
+          "415966",
+          "2qm29u",
+          "ri838y",
+          "iu4r7d",
+          "brn2dh",
+          "415497",
+          "297822",
+          "359763",
+          "49uuq4",
+          "0df0z7",
+          "360029",
+          "fkp1qg",
+          "nqec1c",
+          "0a0eqd",
+          "tz9x2i",
+          "643y01",
+          "qzo5lu",
+          "07srux",
+          "fo27ra",
+          "m36oya",
+          "82t0h1",
+          "w5joc9",
+          "yds7zd",
+          "290549",
+          "u6fpkj",
+          "2ew4hs",
+          "5z6724",
+          "scmw8z",
+          "290550",
+          "421272",
+          "29xt6q",
+          "mecw4c",
+          "wl8mzt",
+          "78579",
+          "183103",
+          "m5ly01",
+          "9i3w4t",
+          "xdcmap",
+          "415067",
+          "45251",
+          "402121",
+          "0mrtug",
+          "656zc0",
+          "8qcmg2",
+          "l5eg4b",
+          "ftmxmk",
+          "415861",
+          "v2kz4g",
+          "jbzbkq",
+          "d7gqjk",
+          "126153",
+          "u569ry",
+          "t54785",
+          "gh8n8g",
+          "uhd55v",
+          "806n53",
+          "q16jx0",
+          "bcldu4",
+          "j0m5vo",
+          "sqc4md",
+          "248861",
+          "9zkg7e",
+          "k0pgom",
+          "261947",
+          "h1i9vs",
+          "6f9cji",
+          "bvn67s"
+        ],
+        "uncollected": 20
+      },
+      "comparison": {
+        "query": "\"PM 1-68\" \"PM1-68\" \"PM-1-68\" \"IRAS 12316-6401\" \"IRAS12316-6401\" \"PN G301.1-01.4\" \"PN G 301.1-01.4\" \"PNG 301.1-01.4\" \"PN G301.1-1.4\" \"PN G 301.1-1.4\" \"PNG 301.1-1.4\" \"PN PM 1-68\" \"PN PM1-68\" \"Preite-Martinez 1-68\" \"Preite Martinez 1-68\"",
+        "url": "https://app.astrobin.com/search?p=eAEBEQLu%2FdoCDnRleHQ9JTdCJTIydmFsdWUlMjIlM0ElMjIlNUMlMjJQTSUyMDEtNjglNUMlMjIlMjAlNUMlMjJQTTEtNjglNUMlMjIlMjAlNUMlMjJQTS0xLTY4JTVDJTIyJTIwJTVDJTIySVJBUyUyMDEyMzE2LTY0MDElNUMlMjIlMjAlNUMlMjJJUkFTMTIzMTYtNjQwMSU1QyUyMiUyMCU1QyUyMlBOJTIwRzMwMS4xLTAxLjQlNUMlMjIlMjAlNUMlMjJQTiUyMEclMjAzMDEuMS0wMS40JTVDJTIyJTIwJTVDJTIyUE5HJTIwMzAxLjEtMDEuNCU1QyUyMiUyMCU1QyUyMlBOJTIwRzMwMS4xLTEuNCU1QyUyMiUyMCU1QyUyMlBOJTIwRyUyMDMwMS4xLTEuNCU1QyUyMiUyMCU1QyUyMlBORyUyMDMwMS4xLTEuNCU1QyUyMiUyMCU1QyUyMlBOJTIwUE0lMjAxLTY4JTVDJTIyJTIwJTVDJTIyUE4lMjBQTTEtNjglNUMlMjIlMjAlNUMlMjJQcmVpdGUtTWFydGluZXolMjAxLTY4JTVDJTIyJTIwJTVDJTIyUHJlaXRlJTIwTWFydGluZXolMjAxLTY4JTVDJTIyJTIyJTJDJTIybWF0Y2hUeXBlJTIyJTNBJTIyQU5ZJTIyJTdEJnBhZ2U9MSZwYWdlU2l6ZT0xMDCtFHWf",
+        "observedCount": null,
+        "action": "Missing count: eligible for one comparison after recovery and explicit assignment; do not retry now."
+      },
+      "cPrior": null,
+      "existingGeometry": [
+        {
+          "id": "h1i9vs",
+          "source": "fast-path-next500-block22-B-result-20261226.json",
+          "sourceHash": 1030,
+          "sourceBasis": "Southern Cross/Coalsack center13h46m -59°07′ FOV37.75×20.36° 33.98″/px, no explicit target signal",
+          "targetSpecificSignalNotVerified": true,
+          "center": {
+            "ra": 206.5,
+            "dec": -59.11666666666667
+          },
+          "extentDeg": [
+            37.75,
+            20.36
+          ],
+          "scaleArcsecPx": 33.98,
+          "diameterPixels": 0.353,
+          "separationDeg": 9.873,
+          "conservativeRadiusDeg": 27.806,
+          "candidateOutside": false,
+          "decision": "U",
+          "interpretation": "Source geometry reusable, classification is source target-specific; only flag off-frame and/or sub-pixel, not automated F or T."
+        }
+      ],
+      "priorityDetails": [
+        {
+          "id": "driikk",
+          "url": "https://app.astrobin.com/i/driikk",
+          "action": "Inspect actual detail author target name, WCS footprint and physical signal only after assignment and recovery; title is not signal proof."
+        },
+        {
+          "id": "9zkg7e",
+          "url": "https://app.astrobin.com/i/9zkg7e",
+          "action": "Inspect actual detail author target name, WCS footprint and physical signal only after assignment and recovery; title is not signal proof."
+        }
+      ],
+      "remainingUnreviewed": [
+        "nvoogf",
+        "lnmktc",
+        "giv308",
+        "rl4f2h",
+        "312227",
+        "gony8z",
+        "420973",
+        "j4zu8x",
+        "u7qru0",
+        "sb7fx8",
+        "5addev",
+        "f7c0jt",
+        "4891",
+        "p1emdu",
+        "293223",
+        "nobd0r",
+        "79463",
+        "4g929z",
+        "87110b",
+        "gk2uqq",
+        "185872",
+        "169153",
+        "p19wu3",
+        "zhklwd",
+        "khcjis",
+        "45250",
+        "0fwrko",
+        "6ui6pe",
+        "185870",
+        "z92v8c",
+        "qc13ff",
+        "11b787",
+        "415966",
+        "2qm29u",
+        "ri838y",
+        "iu4r7d",
+        "brn2dh",
+        "415497",
+        "297822",
+        "359763",
+        "49uuq4",
+        "0df0z7",
+        "360029",
+        "fkp1qg",
+        "nqec1c",
+        "0a0eqd",
+        "tz9x2i",
+        "643y01",
+        "qzo5lu",
+        "07srux",
+        "fo27ra",
+        "m36oya",
+        "82t0h1",
+        "w5joc9",
+        "yds7zd",
+        "290549",
+        "u6fpkj",
+        "2ew4hs",
+        "5z6724",
+        "scmw8z",
+        "290550",
+        "421272",
+        "29xt6q",
+        "mecw4c",
+        "wl8mzt",
+        "78579",
+        "183103",
+        "m5ly01",
+        "9i3w4t",
+        "xdcmap",
+        "415067",
+        "45251",
+        "402121",
+        "0mrtug",
+        "656zc0",
+        "8qcmg2",
+        "l5eg4b",
+        "ftmxmk",
+        "415861",
+        "v2kz4g",
+        "jbzbkq",
+        "d7gqjk",
+        "126153",
+        "u569ry",
+        "t54785",
+        "gh8n8g",
+        "uhd55v",
+        "806n53",
+        "q16jx0",
+        "bcldu4",
+        "j0m5vo",
+        "sqc4md",
+        "248861",
+        "k0pgom",
+        "261947",
+        "6f9cji",
+        "bvn67s"
+      ],
+      "finalDecision": "HOLD",
+      "reason": "Coalsack wide fields not independently signal-verified. Non-PK comparison missing count; comparison cannot be declared zero.",
+      "additionalNote": null
+    },
+    {
+      "hash": 994,
+      "canonical": {
+        "id": "321.0-03.8",
+        "hashId": 994,
+        "hashStatus": "T",
+        "name": "HaTr 2",
+        "ra": 232.57742,
+        "dec": -61.02758,
+        "major": 12,
+        "minor": null,
+        "morph": "R",
+        "morphSub": ""
+      },
+      "source": "fast-path-medium634-block38-first5-Ju1-result-20261226.json",
+      "base": {
+        "query": "\"HaTr 2\" \"HaTr2\" \"HaTr-2\" \"IRAS 15261-6051\" \"IRAS15261-6051\" \"PK 321-3.1\" \"PK321-3.1\" \"PK 321-03 1\" \"PN G321.0-03.8\" \"PN G 321.0-03.8\" \"PNG 321.0-03.8\" \"PN G321.0-3.8\" \"PN G 321.0-3.8\" \"PNG 321.0-3.8\" \"PK321-3 1\" \"PK 321-3 1\" \"PK321-03 1\" \"PK321-03.1\" \"PK 321-03.1\"",
+        "url": "https://app.astrobin.com/search?p=eAEBYwKc%2FdoCYHRleHQ9JTdCJTIydmFsdWUlMjIlM0ElMjIlNUMlMjJIYVRyJTIwMiU1QyUyMiUyMCU1QyUyMkhhVHIyJTVDJTIyJTIwJTVDJTIySGFUci0yJTVDJTIyJTIwJTVDJTIySVJBUyUyMDE1MjYxLTYwNTElNUMlMjIlMjAlNUMlMjJJUkFTMTUyNjEtNjA1MSU1QyUyMiUyMCU1QyUyMlBLJTIwMzIxLTMuMSU1QyUyMiUyMCU1QyUyMlBLMzIxLTMuMSU1QyUyMiUyMCU1QyUyMlBLJTIwMzIxLTAzJTIwMSU1QyUyMiUyMCU1QyUyMlBOJTIwRzMyMS4wLTAzLjglNUMlMjIlMjAlNUMlMjJQTiUyMEclMjAzMjEuMC0wMy44JTVDJTIyJTIwJTVDJTIyUE5HJTIwMzIxLjAtMDMuOCU1QyUyMiUyMCU1QyUyMlBOJTIwRzMyMS4wLTMuOCU1QyUyMiUyMCU1QyUyMlBOJTIwRyUyMDMyMS4wLTMuOCU1QyUyMiUyMCU1QyUyMlBORyUyMDMyMS4wLTMuOCU1QyUyMiUyMCU1QyUyMlBLMzIxLTMlMjAxJTVDJTIyJTIwJTVDJTIyUEslMjAzMjEtMyUyMDElNUMlMjIlMjAlNUMlMjJQSzMyMS0wMyUyMDElNUMlMjIlMjAlNUMlMjJQSzMyMS0wMy4xJTVDJTIyJTIwJTVDJTIyUEslMjAzMjEtMDMuMSU1QyUyMiUyMiUyQyUyMm1hdGNoVHlwZSUyMiUzQSUyMkFOWSUyMiU3RCZwYWdlPTEmcGFnZVNpemU9MTAw12KBcg%3D%3D",
+        "count": 18,
+        "ids": [
+          "a3omik",
+          "k2i0vs",
+          "b2ca29",
+          "38l1tt",
+          "8v2u9j",
+          "5m1d97",
+          "tr0525",
+          "aszb27",
+          "1nmpb4",
+          "415861",
+          "126153",
+          "405088",
+          "368540",
+          "tpmhu8",
+          "vi8l9e",
+          "352463",
+          "gcnpfw",
+          "mg7ioz"
+        ],
+        "uncollected": 0
+      },
+      "comparison": {
+        "query": "\"HaTr 2\" \"HaTr2\" \"HaTr-2\" \"IRAS 15261-6051\" \"IRAS15261-6051\" \"PN G321.0-03.8\" \"PN G 321.0-03.8\" \"PNG 321.0-03.8\" \"PN G321.0-3.8\" \"PN G 321.0-3.8\" \"PNG 321.0-3.8\"",
+        "url": "https://app.astrobin.com/search?p=eAEBiwF0%2FtoBiHRleHQ9JTdCJTIydmFsdWUlMjIlM0ElMjIlNUMlMjJIYVRyJTIwMiU1QyUyMiUyMCU1QyUyMkhhVHIyJTVDJTIyJTIwJTVDJTIySGFUci0yJTVDJTIyJTIwJTVDJTIySVJBUyUyMDE1MjYxLTYwNTElNUMlMjIlMjAlNUMlMjJJUkFTMTUyNjEtNjA1MSU1QyUyMiUyMCU1QyUyMlBOJTIwRzMyMS4wLTAzLjglNUMlMjIlMjAlNUMlMjJQTiUyMEclMjAzMjEuMC0wMy44JTVDJTIyJTIwJTVDJTIyUE5HJTIwMzIxLjAtMDMuOCU1QyUyMiUyMCU1QyUyMlBOJTIwRzMyMS4wLTMuOCU1QyUyMiUyMCU1QyUyMlBOJTIwRyUyMDMyMS4wLTMuOCU1QyUyMiUyMCU1QyUyMlBORyUyMDMyMS4wLTMuOCU1QyUyMiUyMiUyQyUyMm1hdGNoVHlwZSUyMiUzQSUyMkFOWSUyMiU3RCZwYWdlPTEmcGFnZVNpemU9MTAwhLtXQQ%3D%3D",
+        "observedCount": null,
+        "action": "Missing count: eligible for one comparison after recovery and explicit assignment; do not retry now."
+      },
+      "cPrior": null,
+      "existingGeometry": [
+        {
+          "id": "368540",
+          "source": "fast-path-next500-block22-B-result-20261226.json",
+          "sourceHash": 1030,
+          "sourceBasis": "Comet Lovejoy center16h21m -43°51′ FOV38.10×25.40° 35.28″/px, no explicit target signal",
+          "targetSpecificSignalNotVerified": true,
+          "center": {
+            "ra": 245.25000000000003,
+            "dec": -43.85
+          },
+          "extentDeg": [
+            38.1,
+            25.4
+          ],
+          "scaleArcsecPx": 35.28,
+          "diameterPixels": 0.34,
+          "separationDeg": 18.758,
+          "conservativeRadiusDeg": 29.619,
+          "candidateOutside": false,
+          "decision": "U",
+          "interpretation": "Source geometry reusable, classification is source target-specific; only flag off-frame and/or sub-pixel, not automated F or T."
+        },
+        {
+          "id": "mg7ioz",
+          "source": "fast-path-next500-block22-B-result-20261226.json",
+          "sourceHash": 1030,
+          "sourceBasis": "Milky Way over Mauna Loa center18h06m -36°47′ FOV63.99×95.86° 57.36″/px, no explicit target signal",
+          "targetSpecificSignalNotVerified": true,
+          "center": {
+            "ra": 271.5,
+            "dec": -36.78333333333333
+          },
+          "extentDeg": [
+            63.99,
+            95.86
+          ],
+          "scaleArcsecPx": 57.36,
+          "diameterPixels": 0.209,
+          "separationDeg": 34.343,
+          "conservativeRadiusDeg": 73.035,
+          "candidateOutside": false,
+          "decision": "U",
+          "interpretation": "Source geometry reusable, classification is source target-specific; only flag off-frame and/or sub-pixel, not automated F or T."
+        }
+      ],
+      "priorityDetails": [
+        {
+          "id": "a3omik",
+          "url": "https://app.astrobin.com/i/a3omik",
+          "action": "Inspect actual detail author target name, WCS footprint and physical signal only after assignment and recovery; title is not signal proof."
+        },
+        {
+          "id": "1nmpb4",
+          "url": "https://app.astrobin.com/i/1nmpb4",
+          "action": "Inspect actual detail author target name, WCS footprint and physical signal only after assignment and recovery; title is not signal proof."
+        },
+        {
+          "id": "gcnpfw",
+          "url": "https://app.astrobin.com/i/gcnpfw",
+          "action": "Inspect actual detail author target name, WCS footprint and physical signal only after assignment and recovery; title is not signal proof."
+        },
+        {
+          "id": "tpmhu8",
+          "url": "https://app.astrobin.com/i/tpmhu8",
+          "action": "Inspect actual detail author target name, WCS footprint and physical signal only after assignment and recovery; title is not signal proof."
+        },
+        {
+          "id": "k2i0vs",
+          "url": "https://app.astrobin.com/i/k2i0vs",
+          "action": "Inspect actual detail author target name, WCS footprint and physical signal only after assignment and recovery; title is not signal proof."
+        }
+      ],
+      "remainingUnreviewed": [
+        "b2ca29",
+        "38l1tt",
+        "8v2u9j",
+        "5m1d97",
+        "tr0525",
+        "aszb27",
+        "415861",
+        "126153",
+        "405088",
+        "vi8l9e",
+        "352463"
+      ],
+      "finalDecision": "HOLD",
+      "reason": "SNR G321.3-3.9/PN Friends a3omik, 1nmpb4, gcnpfw are priority detail checks; broad title evidence alone insufficient. Non-PK comparison missing count; comparison cannot be declared zero.",
+      "additionalNote": null
+    },
+    {
+      "hash": 1016,
+      "canonical": {
+        "id": "326.1-01.9",
+        "hashId": 1016,
+        "hashStatus": "T",
+        "name": "vBe 3",
+        "ra": 238.246,
+        "dec": -56.4072,
+        "major": 12,
+        "minor": 10,
+        "morph": "E",
+        "morphSub": ""
+      },
+      "source": "fast-path-medium634-block38-first5-Ju1-result-20261226.json",
+      "base": {
+        "query": "\"vBe 3\" \"vBe3\" \"vBe-3\" \"IRAS 15489-5615\" \"IRAS15489-5615\" \"PK 326-1.2\" \"PK326-1.2\" \"PN G326.1-01.9\" \"PN G 326.1-01.9\" \"PNG 326.1-01.9\" \"PN G326.1-1.9\" \"PN G 326.1-1.9\" \"PNG 326.1-1.9\" \"PK 326-01 2\" \"PK326-1 2\" \"PK 326-1 2\" \"PK326-01 2\" \"PK326-01.2\" \"PK 326-01.2\"",
+        "url": "https://app.astrobin.com/search?p=eAEBYAKf%2FdoCXXRleHQ9JTdCJTIydmFsdWUlMjIlM0ElMjIlNUMlMjJ2QmUlMjAzJTVDJTIyJTIwJTVDJTIydkJlMyU1QyUyMiUyMCU1QyUyMnZCZS0zJTVDJTIyJTIwJTVDJTIySVJBUyUyMDE1NDg5LTU2MTUlNUMlMjIlMjAlNUMlMjJJUkFTMTU0ODktNTYxNSU1QyUyMiUyMCU1QyUyMlBLJTIwMzI2LTEuMiU1QyUyMiUyMCU1QyUyMlBLMzI2LTEuMiU1QyUyMiUyMCU1QyUyMlBOJTIwRzMyNi4xLTAxLjklNUMlMjIlMjAlNUMlMjJQTiUyMEclMjAzMjYuMS0wMS45JTVDJTIyJTIwJTVDJTIyUE5HJTIwMzI2LjEtMDEuOSU1QyUyMiUyMCU1QyUyMlBOJTIwRzMyNi4xLTEuOSU1QyUyMiUyMCU1QyUyMlBOJTIwRyUyMDMyNi4xLTEuOSU1QyUyMiUyMCU1QyUyMlBORyUyMDMyNi4xLTEuOSU1QyUyMiUyMCU1QyUyMlBLJTIwMzI2LTAxJTIwMiU1QyUyMiUyMCU1QyUyMlBLMzI2LTElMjAyJTVDJTIyJTIwJTVDJTIyUEslMjAzMjYtMSUyMDIlNUMlMjIlMjAlNUMlMjJQSzMyNi0wMSUyMDIlNUMlMjIlMjAlNUMlMjJQSzMyNi0wMS4yJTVDJTIyJTIwJTVDJTIyUEslMjAzMjYtMDEuMiU1QyUyMiUyMiUyQyUyMm1hdGNoVHlwZSUyMiUzQSUyMkFOWSUyMiU3RCZwYWdlPTEmcGFnZVNpemU9MTAwLu2A3A%3D%3D",
+        "count": 9,
+        "ids": [
+          "oy800m",
+          "tbf8oz",
+          "n8aa8f",
+          "bosz2o",
+          "368540",
+          "n2jlgk",
+          "vc1ox9",
+          "ufd11r",
+          "mg7ioz"
+        ],
+        "uncollected": 0
+      },
+      "comparison": {
+        "query": "\"vBe 3\" \"vBe3\" \"vBe-3\" \"IRAS 15489-5615\" \"IRAS15489-5615\" \"PN G326.1-01.9\" \"PN G 326.1-01.9\" \"PNG 326.1-01.9\" \"PN G326.1-1.9\" \"PN G 326.1-1.9\" \"PNG 326.1-1.9\"",
+        "url": "https://app.astrobin.com/search?p=eAEBiAF3%2FtoBhXRleHQ9JTdCJTIydmFsdWUlMjIlM0ElMjIlNUMlMjJ2QmUlMjAzJTVDJTIyJTIwJTVDJTIydkJlMyU1QyUyMiUyMCU1QyUyMnZCZS0zJTVDJTIyJTIwJTVDJTIySVJBUyUyMDE1NDg5LTU2MTUlNUMlMjIlMjAlNUMlMjJJUkFTMTU0ODktNTYxNSU1QyUyMiUyMCU1QyUyMlBOJTIwRzMyNi4xLTAxLjklNUMlMjIlMjAlNUMlMjJQTiUyMEclMjAzMjYuMS0wMS45JTVDJTIyJTIwJTVDJTIyUE5HJTIwMzI2LjEtMDEuOSU1QyUyMiUyMCU1QyUyMlBOJTIwRzMyNi4xLTEuOSU1QyUyMiUyMCU1QyUyMlBOJTIwRyUyMDMyNi4xLTEuOSU1QyUyMiUyMCU1QyUyMlBORyUyMDMyNi4xLTEuOSU1QyUyMiUyMiUyQyUyMm1hdGNoVHlwZSUyMiUzQSUyMkFOWSUyMiU3RCZwYWdlPTEmcGFnZVNpemU9MTAwSjpWiw%3D%3D",
+        "observedCount": null,
+        "action": "Missing count: eligible for one comparison after recovery and explicit assignment; do not retry now."
+      },
+      "cPrior": null,
+      "existingGeometry": [
+        {
+          "id": "n8aa8f",
+          "source": "fast-path-next500-block22-B-result-20261226.json",
+          "sourceHash": 1030,
+          "sourceBasis": "RCW94–99 center15h51m -54°43′ FOV8.48×5.77° 7.37″/px, no explicit target signal",
+          "targetSpecificSignalNotVerified": true,
+          "center": {
+            "ra": 237.75,
+            "dec": -54.71666666666667
+          },
+          "extentDeg": [
+            8.48,
+            5.77
+          ],
+          "scaleArcsecPx": 7.37,
+          "diameterPixels": 1.628,
+          "separationDeg": 1.714,
+          "conservativeRadiusDeg": 7.41,
+          "candidateOutside": false,
+          "decision": "U",
+          "interpretation": "Source geometry reusable, classification is source target-specific; only flag off-frame and/or sub-pixel, not automated F or T."
+        },
+        {
+          "id": "bosz2o",
+          "source": "fast-path-next500-block22-B-result-20261226.json",
+          "sourceHash": 1030,
+          "sourceBasis": "Milky Way #10 center16h51m -43°50′ FOV37.54×24.94°, 45.67″/px, no explicit target signal",
+          "targetSpecificSignalNotVerified": true,
+          "center": {
+            "ra": 252.75000000000003,
+            "dec": -43.833333333333336
+          },
+          "extentDeg": [
+            37.54,
+            24.94
+          ],
+          "scaleArcsecPx": 45.67,
+          "diameterPixels": 0.263,
+          "separationDeg": 15.571,
+          "conservativeRadiusDeg": 29.169,
+          "candidateOutside": false,
+          "decision": "U",
+          "interpretation": "Source geometry reusable, classification is source target-specific; only flag off-frame and/or sub-pixel, not automated F or T."
+        },
+        {
+          "id": "368540",
+          "source": "fast-path-next500-block22-B-result-20261226.json",
+          "sourceHash": 1030,
+          "sourceBasis": "Comet Lovejoy center16h21m -43°51′ FOV38.10×25.40° 35.28″/px, no explicit target signal",
+          "targetSpecificSignalNotVerified": true,
+          "center": {
+            "ra": 245.25000000000003,
+            "dec": -43.85
+          },
+          "extentDeg": [
+            38.1,
+            25.4
+          ],
+          "scaleArcsecPx": 35.28,
+          "diameterPixels": 0.34,
+          "separationDeg": 13.319,
+          "conservativeRadiusDeg": 29.619,
+          "candidateOutside": false,
+          "decision": "U",
+          "interpretation": "Source geometry reusable, classification is source target-specific; only flag off-frame and/or sub-pixel, not automated F or T."
+        },
+        {
+          "id": "n2jlgk",
+          "source": "fast-path-next500-block22-B-result-20261226.json",
+          "sourceHash": 1030,
+          "sourceBasis": "Scorpius Wide Field center16h52m -32°03′ FOV52.43×35.05° 36.13″/px, no explicit target signal",
+          "targetSpecificSignalNotVerified": true,
+          "center": {
+            "ra": 253,
+            "dec": -32.05
+          },
+          "extentDeg": [
+            52.43,
+            35.05
+          ],
+          "scaleArcsecPx": 36.13,
+          "diameterPixels": 0.332,
+          "separationDeg": 26.423,
+          "conservativeRadiusDeg": 40.416,
+          "candidateOutside": false,
+          "decision": "U",
+          "interpretation": "Source geometry reusable, classification is source target-specific; only flag off-frame and/or sub-pixel, not automated F or T."
+        },
+        {
+          "id": "vc1ox9",
+          "source": "fast-path-next500-block22-B-result-20261226.json",
+          "sourceHash": 1030,
+          "sourceBasis": "Milky Way western arm center16h18m -52°01′ FOV24.95×17.65° 75.48″/px, no explicit target signal",
+          "targetSpecificSignalNotVerified": true,
+          "center": {
+            "ra": 244.5,
+            "dec": -52.016666666666666
+          },
+          "extentDeg": [
+            24.95,
+            17.65
+          ],
+          "scaleArcsecPx": 75.48,
+          "diameterPixels": 0.159,
+          "separationDeg": 5.71,
+          "conservativeRadiusDeg": 20.101,
+          "candidateOutside": false,
+          "decision": "U",
+          "interpretation": "Source geometry reusable, classification is source target-specific; only flag off-frame and/or sub-pixel, not automated F or T."
+        },
+        {
+          "id": "mg7ioz",
+          "source": "fast-path-next500-block22-B-result-20261226.json",
+          "sourceHash": 1030,
+          "sourceBasis": "Milky Way over Mauna Loa center18h06m -36°47′ FOV63.99×95.86° 57.36″/px, no explicit target signal",
+          "targetSpecificSignalNotVerified": true,
+          "center": {
+            "ra": 271.5,
+            "dec": -36.78333333333333
+          },
+          "extentDeg": [
+            63.99,
+            95.86
+          ],
+          "scaleArcsecPx": 57.36,
+          "diameterPixels": 0.209,
+          "separationDeg": 29.616,
+          "conservativeRadiusDeg": 73.035,
+          "candidateOutside": false,
+          "decision": "U",
+          "interpretation": "Source geometry reusable, classification is source target-specific; only flag off-frame and/or sub-pixel, not automated F or T."
+        }
+      ],
+      "priorityDetails": [
+        {
+          "id": "oy800m",
+          "url": "https://app.astrobin.com/i/oy800m",
+          "action": "Inspect actual detail author target name, WCS footprint and physical signal only after assignment and recovery; title is not signal proof."
+        },
+        {
+          "id": "tbf8oz",
+          "url": "https://app.astrobin.com/i/tbf8oz",
+          "action": "Inspect actual detail author target name, WCS footprint and physical signal only after assignment and recovery; title is not signal proof."
+        }
+      ],
+      "remainingUnreviewed": [
+        "ufd11r"
+      ],
+      "finalDecision": "HOLD",
+      "reason": "oy800m explicitly names VBe3 in title but author/physical signal not checked. Eight other results remain unresolved. Non-PK comparison missing count; comparison cannot be declared zero.",
+      "additionalNote": null
+    },
+    {
+      "hash": 610,
+      "canonical": {
+        "id": "104.1+01.0",
+        "hashId": 610,
+        "hashStatus": "T",
+        "name": "Bl 2-1",
+        "ra": 335.06934,
+        "dec": 58.23794,
+        "major": 10,
+        "minor": 1.6,
+        "morph": "E",
+        "morphSub": "rs"
+      },
+      "source": "fast-path-medium634-block38-first5-Ju1-result-20261226.json",
+      "base": {
+        "query": "\"Bl 2-1\" \"Bl2-1\" \"Bl-2-1\" \"IRAS 22184+5759\" \"IRAS22184+5759\" \"PK 104+0.1\" \"PK104+0.1\" \"ARO 370\" \"ARO370\" \"ARO-370\" \"PK 104+00 1\" \"PN G104.1+01.0\" \"PN G 104.1+01.0\" \"PNG 104.1+01.0\" \"PN G104.1+1.0\" \"PN G 104.1+1.0\" \"PNG 104.1+1.0\" \"PK104+0 1\" \"PK 104+0 1\" \"PK104+00 1\" \"PK104+00.1\" \"PK 104+00.1\"",
+        "url": "https://app.astrobin.com/search?p=eAEBxgI5%2FdoCw3RleHQ9JTdCJTIydmFsdWUlMjIlM0ElMjIlNUMlMjJCbCUyMDItMSU1QyUyMiUyMCU1QyUyMkJsMi0xJTVDJTIyJTIwJTVDJTIyQmwtMi0xJTVDJTIyJTIwJTVDJTIySVJBUyUyMDIyMTg0JTJCNTc1OSU1QyUyMiUyMCU1QyUyMklSQVMyMjE4NCUyQjU3NTklNUMlMjIlMjAlNUMlMjJQSyUyMDEwNCUyQjAuMSU1QyUyMiUyMCU1QyUyMlBLMTA0JTJCMC4xJTVDJTIyJTIwJTVDJTIyQVJPJTIwMzcwJTVDJTIyJTIwJTVDJTIyQVJPMzcwJTVDJTIyJTIwJTVDJTIyQVJPLTM3MCU1QyUyMiUyMCU1QyUyMlBLJTIwMTA0JTJCMDAlMjAxJTVDJTIyJTIwJTVDJTIyUE4lMjBHMTA0LjElMkIwMS4wJTVDJTIyJTIwJTVDJTIyUE4lMjBHJTIwMTA0LjElMkIwMS4wJTVDJTIyJTIwJTVDJTIyUE5HJTIwMTA0LjElMkIwMS4wJTVDJTIyJTIwJTVDJTIyUE4lMjBHMTA0LjElMkIxLjAlNUMlMjIlMjAlNUMlMjJQTiUyMEclMjAxMDQuMSUyQjEuMCU1QyUyMiUyMCU1QyUyMlBORyUyMDEwNC4xJTJCMS4wJTVDJTIyJTIwJTVDJTIyUEsxMDQlMkIwJTIwMSU1QyUyMiUyMCU1QyUyMlBLJTIwMTA0JTJCMCUyMDElNUMlMjIlMjAlNUMlMjJQSzEwNCUyQjAwJTIwMSU1QyUyMiUyMCU1QyUyMlBLMTA0JTJCMDAuMSU1QyUyMiUyMCU1QyUyMlBLJTIwMTA0JTJCMDAuMSU1QyUyMiUyMiUyQyUyMm1hdGNoVHlwZSUyMiUzQSUyMkFOWSUyMiU3RCZwYWdlPTEmcGFnZVNpemU9MTAwVtGU0Q%3D%3D",
+        "count": 341,
+        "ids": [
+          "101801",
+          "261208",
+          "kuxywa",
+          "gopic2",
+          "261632",
+          "d3r3k2",
+          "xxu5dw",
+          "op23bh",
+          "379340",
+          "x5dp4c",
+          "xjlngj",
+          "veb14u",
+          "kcn3sf",
+          "b1x2zf",
+          "rfyglr",
+          "2r94ge",
+          "q0v7m6",
+          "oba3ko",
+          "dnem42",
+          "z2w4di",
+          "x1mfeb",
+          "t3u02k",
+          "v0bu2h",
+          "fwhj44",
+          "9ix4gt",
+          "n63s7j",
+          "yxoldz",
+          "3zr28y",
+          "y2j421",
+          "h04n42",
+          "zgy1vn",
+          "7wcy5x",
+          "gu8tdk",
+          "dyure5",
+          "arsjek",
+          "hi53zl",
+          "c3zb9l",
+          "24f15x",
+          "tgnhhn",
+          "awxuko",
+          "pf0tr0",
+          "aeejra",
+          "k70xye",
+          "03lbmq",
+          "d2967q",
+          "8ocia9",
+          "gmjeiz",
+          "l9seyv",
+          "17swfa",
+          "3lwb4e",
+          "81pzqh",
+          "334329",
+          "7oitay",
+          "hrpsp4",
+          "i97nz8",
+          "highmq",
+          "1hcxpx",
+          "ca59jb",
+          "919fn9",
+          "1xeduw",
+          "21hoh1",
+          "6t8cv1",
+          "aduri1",
+          "fbzcx2",
+          "367758",
+          "289smy",
+          "gy3v4j",
+          "94usqs",
+          "b6m279",
+          "whe9s7",
+          "lb2koj",
+          "ah3q4z",
+          "yy1quu",
+          "iqub22",
+          "pegblg",
+          "wqaxsv",
+          "mxbty2",
+          "j9wucp",
+          "renaoo",
+          "325305",
+          "7eg2gw",
+          "ws2182",
+          "tba1jm",
+          "elgfwh",
+          "vn9e1o",
+          "p9e3zd",
+          "ytbv77",
+          "d1n8d8",
+          "mdviua",
+          "hlky42",
+          "k8ql71",
+          "abed8u",
+          "zg41ax",
+          "h92ptv",
+          "huwvq4",
+          "fvc994",
+          "fy2imf",
+          "0mdlv8",
+          "n9nm9o",
+          "0456x7"
+        ],
+        "uncollected": 241
+      },
+      "comparison": {
+        "query": "\"Bl 2-1\" \"Bl2-1\" \"Bl-2-1\" \"IRAS 22184+5759\" \"IRAS22184+5759\" \"ARO 370\" \"ARO370\" \"ARO-370\" \"PN G104.1+01.0\" \"PN G 104.1+01.0\" \"PNG 104.1+01.0\" \"PN G104.1+1.0\" \"PN G 104.1+1.0\" \"PNG 104.1+1.0\"",
+        "url": "https://app.astrobin.com/search?p=eAEB3gEh%2FtoB23RleHQ9JTdCJTIydmFsdWUlMjIlM0ElMjIlNUMlMjJCbCUyMDItMSU1QyUyMiUyMCU1QyUyMkJsMi0xJTVDJTIyJTIwJTVDJTIyQmwtMi0xJTVDJTIyJTIwJTVDJTIySVJBUyUyMDIyMTg0JTJCNTc1OSU1QyUyMiUyMCU1QyUyMklSQVMyMjE4NCUyQjU3NTklNUMlMjIlMjAlNUMlMjJBUk8lMjAzNzAlNUMlMjIlMjAlNUMlMjJBUk8zNzAlNUMlMjIlMjAlNUMlMjJBUk8tMzcwJTVDJTIyJTIwJTVDJTIyUE4lMjBHMTA0LjElMkIwMS4wJTVDJTIyJTIwJTVDJTIyUE4lMjBHJTIwMTA0LjElMkIwMS4wJTVDJTIyJTIwJTVDJTIyUE5HJTIwMTA0LjElMkIwMS4wJTVDJTIyJTIwJTVDJTIyUE4lMjBHMTA0LjElMkIxLjAlNUMlMjIlMjAlNUMlMjJQTiUyMEclMjAxMDQuMSUyQjEuMCU1QyUyMiUyMCU1QyUyMlBORyUyMDEwNC4xJTJCMS4wJTVDJTIyJTIyJTJDJTIybWF0Y2hUeXBlJTIyJTNBJTIyQU5ZJTIyJTdEJnBhZ2U9MSZwYWdlU2l6ZT0xMDBikGdQ",
+        "observedCount": null,
+        "action": "Missing count: eligible for one comparison after recovery and explicit assignment; do not retry now."
+      },
+      "cPrior": null,
+      "existingGeometry": [],
+      "priorityDetails": [
+        {
+          "id": "101801",
+          "url": "https://app.astrobin.com/i/101801",
+          "action": "Inspect actual detail author target name, WCS footprint and physical signal only after assignment and recovery; title is not signal proof."
+        },
+        {
+          "id": "261208",
+          "url": "https://app.astrobin.com/i/261208",
+          "action": "Inspect actual detail author target name, WCS footprint and physical signal only after assignment and recovery; title is not signal proof."
+        },
+        {
+          "id": "gopic2",
+          "url": "https://app.astrobin.com/i/gopic2",
+          "action": "Inspect actual detail author target name, WCS footprint and physical signal only after assignment and recovery; title is not signal proof."
+        },
+        {
+          "id": "0mdlv8",
+          "url": "https://app.astrobin.com/i/0mdlv8",
+          "action": "Inspect actual detail author target name, WCS footprint and physical signal only after assignment and recovery; title is not signal proof."
+        }
+      ],
+      "remainingUnreviewed": [
+        "kuxywa",
+        "261632",
+        "d3r3k2",
+        "xxu5dw",
+        "op23bh",
+        "379340",
+        "x5dp4c",
+        "xjlngj",
+        "veb14u",
+        "kcn3sf",
+        "b1x2zf",
+        "rfyglr",
+        "2r94ge",
+        "q0v7m6",
+        "oba3ko",
+        "dnem42",
+        "z2w4di",
+        "x1mfeb",
+        "t3u02k",
+        "v0bu2h",
+        "fwhj44",
+        "9ix4gt",
+        "n63s7j",
+        "yxoldz",
+        "3zr28y",
+        "y2j421",
+        "h04n42",
+        "zgy1vn",
+        "7wcy5x",
+        "gu8tdk",
+        "dyure5",
+        "arsjek",
+        "hi53zl",
+        "c3zb9l",
+        "24f15x",
+        "tgnhhn",
+        "awxuko",
+        "pf0tr0",
+        "aeejra",
+        "k70xye",
+        "03lbmq",
+        "d2967q",
+        "8ocia9",
+        "gmjeiz",
+        "l9seyv",
+        "17swfa",
+        "3lwb4e",
+        "81pzqh",
+        "334329",
+        "7oitay",
+        "hrpsp4",
+        "i97nz8",
+        "highmq",
+        "1hcxpx",
+        "ca59jb",
+        "919fn9",
+        "1xeduw",
+        "21hoh1",
+        "6t8cv1",
+        "aduri1",
+        "fbzcx2",
+        "367758",
+        "289smy",
+        "gy3v4j",
+        "94usqs",
+        "b6m279",
+        "whe9s7",
+        "lb2koj",
+        "ah3q4z",
+        "yy1quu",
+        "iqub22",
+        "pegblg",
+        "wqaxsv",
+        "mxbty2",
+        "j9wucp",
+        "renaoo",
+        "325305",
+        "7eg2gw",
+        "ws2182",
+        "tba1jm",
+        "elgfwh",
+        "vn9e1o",
+        "p9e3zd",
+        "ytbv77",
+        "d1n8d8",
+        "mdviua",
+        "hlky42",
+        "k8ql71",
+        "abed8u",
+        "zg41ax",
+        "h92ptv",
+        "huwvq4",
+        "fvc994",
+        "fy2imf",
+        "n9nm9o",
+        "0456x7"
+      ],
+      "finalDecision": "HOLD",
+      "reason": "Sh2-132/135 and Cepheus wide fields, signal not verified. Non-PK comparison missing count; comparison cannot be declared zero.",
+      "additionalNote": null
+    },
+    {
+      "hash": 1024,
+      "canonical": {
+        "id": "327.7-05.4",
+        "hashId": 1024,
+        "hashStatus": "T",
+        "name": "KoRe 1",
+        "ra": 244.7932,
+        "dec": -57.9819,
+        "major": 14.2,
+        "minor": 14.2,
+        "morph": "E",
+        "morphSub": ""
+      },
+      "source": "fast-path-medium634-block38-first5-Ju1-result-20261226.json",
+      "base": {
+        "query": "\"KoRe 1\" \"KoRe1\" \"KoRe-1\" \"PN G327.7-05.4\" \"PN G 327.7-05.4\" \"PNG 327.7-05.4\" \"PN G327.7-5.4\" \"PN G 327.7-5.4\" \"PNG 327.7-5.4\" \"PK 327-05 1\" \"PK327-5 1\" \"PK 327-5 1\" \"PK327-5.1\" \"PK 327-5.1\" \"PK327-05 1\" \"PK327-05.1\" \"PK 327-05.1\"",
+        "url": "https://app.astrobin.com/search?p=eAEBJgLZ%2FdoCI3RleHQ9JTdCJTIydmFsdWUlMjIlM0ElMjIlNUMlMjJLb1JlJTIwMSU1QyUyMiUyMCU1QyUyMktvUmUxJTVDJTIyJTIwJTVDJTIyS29SZS0xJTVDJTIyJTIwJTVDJTIyUE4lMjBHMzI3LjctMDUuNCU1QyUyMiUyMCU1QyUyMlBOJTIwRyUyMDMyNy43LTA1LjQlNUMlMjIlMjAlNUMlMjJQTkclMjAzMjcuNy0wNS40JTVDJTIyJTIwJTVDJTIyUE4lMjBHMzI3LjctNS40JTVDJTIyJTIwJTVDJTIyUE4lMjBHJTIwMzI3LjctNS40JTVDJTIyJTIwJTVDJTIyUE5HJTIwMzI3LjctNS40JTVDJTIyJTIwJTVDJTIyUEslMjAzMjctMDUlMjAxJTVDJTIyJTIwJTVDJTIyUEszMjctNSUyMDElNUMlMjIlMjAlNUMlMjJQSyUyMDMyNy01JTIwMSU1QyUyMiUyMCU1QyUyMlBLMzI3LTUuMSU1QyUyMiUyMCU1QyUyMlBLJTIwMzI3LTUuMSU1QyUyMiUyMCU1QyUyMlBLMzI3LTA1JTIwMSU1QyUyMiUyMCU1QyUyMlBLMzI3LTA1LjElNUMlMjIlMjAlNUMlMjJQSyUyMDMyNy0wNS4xJTVDJTIyJTIyJTJDJTIybWF0Y2hUeXBlJTIyJTNBJTIyQU5ZJTIyJTdEJnBhZ2U9MSZwYWdlU2l6ZT0xMDDP%2B3U%2F",
+        "count": 7,
+        "ids": [
+          "djcze6",
+          "wpx40s",
+          "bosz2o",
+          "368540",
+          "n2jlgk",
+          "jgojc4",
+          "vc1ox9"
+        ],
+        "uncollected": 0
+      },
+      "comparison": {
+        "query": "\"KoRe 1\" \"KoRe1\" \"KoRe-1\" \"PN G327.7-05.4\" \"PN G 327.7-05.4\" \"PNG 327.7-05.4\" \"PN G327.7-5.4\" \"PN G 327.7-5.4\" \"PNG 327.7-5.4\"",
+        "url": "https://app.astrobin.com/search?p=eAEBTgGx%2FtoBS3RleHQ9JTdCJTIydmFsdWUlMjIlM0ElMjIlNUMlMjJLb1JlJTIwMSU1QyUyMiUyMCU1QyUyMktvUmUxJTVDJTIyJTIwJTVDJTIyS29SZS0xJTVDJTIyJTIwJTVDJTIyUE4lMjBHMzI3LjctMDUuNCU1QyUyMiUyMCU1QyUyMlBOJTIwRyUyMDMyNy43LTA1LjQlNUMlMjIlMjAlNUMlMjJQTkclMjAzMjcuNy0wNS40JTVDJTIyJTIwJTVDJTIyUE4lMjBHMzI3LjctNS40JTVDJTIyJTIwJTVDJTIyUE4lMjBHJTIwMzI3LjctNS40JTVDJTIyJTIwJTVDJTIyUE5HJTIwMzI3LjctNS40JTVDJTIyJTIyJTJDJTIybWF0Y2hUeXBlJTIyJTNBJTIyQU5ZJTIyJTdEJnBhZ2U9MSZwYWdlU2l6ZT0xMDCzrUrO",
+        "observedCount": null,
+        "action": "Missing count: eligible for one comparison after recovery and explicit assignment; do not retry now."
+      },
+      "cPrior": null,
+      "existingGeometry": [
+        {
+          "id": "bosz2o",
+          "source": "fast-path-next500-block22-B-result-20261226.json",
+          "sourceHash": 1030,
+          "sourceBasis": "Milky Way #10 center16h51m -43°50′ FOV37.54×24.94°, 45.67″/px, no explicit target signal",
+          "targetSpecificSignalNotVerified": true,
+          "center": {
+            "ra": 252.75000000000003,
+            "dec": -43.833333333333336
+          },
+          "extentDeg": [
+            37.54,
+            24.94
+          ],
+          "scaleArcsecPx": 45.67,
+          "diameterPixels": 0.311,
+          "separationDeg": 14.987,
+          "conservativeRadiusDeg": 29.169,
+          "candidateOutside": false,
+          "decision": "U",
+          "interpretation": "Source geometry reusable, classification is source target-specific; only flag off-frame and/or sub-pixel, not automated F or T."
+        },
+        {
+          "id": "368540",
+          "source": "fast-path-next500-block22-B-result-20261226.json",
+          "sourceHash": 1030,
+          "sourceBasis": "Comet Lovejoy center16h21m -43°51′ FOV38.10×25.40° 35.28″/px, no explicit target signal",
+          "targetSpecificSignalNotVerified": true,
+          "center": {
+            "ra": 245.25000000000003,
+            "dec": -43.85
+          },
+          "extentDeg": [
+            38.1,
+            25.4
+          ],
+          "scaleArcsecPx": 35.28,
+          "diameterPixels": 0.402,
+          "separationDeg": 14.135,
+          "conservativeRadiusDeg": 29.619,
+          "candidateOutside": false,
+          "decision": "U",
+          "interpretation": "Source geometry reusable, classification is source target-specific; only flag off-frame and/or sub-pixel, not automated F or T."
+        },
+        {
+          "id": "n2jlgk",
+          "source": "fast-path-next500-block22-B-result-20261226.json",
+          "sourceHash": 1030,
+          "sourceBasis": "Scorpius Wide Field center16h52m -32°03′ FOV52.43×35.05° 36.13″/px, no explicit target signal",
+          "targetSpecificSignalNotVerified": true,
+          "center": {
+            "ra": 253,
+            "dec": -32.05
+          },
+          "extentDeg": [
+            52.43,
+            35.05
+          ],
+          "scaleArcsecPx": 36.13,
+          "diameterPixels": 0.393,
+          "separationDeg": 26.528,
+          "conservativeRadiusDeg": 40.416,
+          "candidateOutside": false,
+          "decision": "U",
+          "interpretation": "Source geometry reusable, classification is source target-specific; only flag off-frame and/or sub-pixel, not automated F or T."
+        },
+        {
+          "id": "vc1ox9",
+          "source": "fast-path-next500-block22-B-result-20261226.json",
+          "sourceHash": 1030,
+          "sourceBasis": "Milky Way western arm center16h18m -52°01′ FOV24.95×17.65° 75.48″/px, no explicit target signal",
+          "targetSpecificSignalNotVerified": true,
+          "center": {
+            "ra": 244.5,
+            "dec": -52.016666666666666
+          },
+          "extentDeg": [
+            24.95,
+            17.65
+          ],
+          "scaleArcsecPx": 75.48,
+          "diameterPixels": 0.188,
+          "separationDeg": 5.968,
+          "conservativeRadiusDeg": 20.101,
+          "candidateOutside": false,
+          "decision": "U",
+          "interpretation": "Source geometry reusable, classification is source target-specific; only flag off-frame and/or sub-pixel, not automated F or T."
+        }
+      ],
+      "priorityDetails": [
+        {
+          "id": "djcze6",
+          "url": "https://app.astrobin.com/i/djcze6",
+          "action": "Inspect actual detail author target name, WCS footprint and physical signal only after assignment and recovery; title is not signal proof."
+        },
+        {
+          "id": "wpx40s",
+          "url": "https://app.astrobin.com/i/wpx40s",
+          "action": "Inspect actual detail author target name, WCS footprint and physical signal only after assignment and recovery; title is not signal proof."
+        },
+        {
+          "id": "jgojc4",
+          "url": "https://app.astrobin.com/i/jgojc4",
+          "action": "Inspect actual detail author target name, WCS footprint and physical signal only after assignment and recovery; title is not signal proof."
+        }
+      ],
+      "remainingUnreviewed": [],
+      "finalDecision": "HOLD",
+      "reason": "NGC6087 cluster wide fields and Milky Way signal not verified. Non-PK comparison missing count; comparison cannot be declared zero.",
+      "additionalNote": null
+    },
+    {
+      "hash": 4589,
+      "canonical": {
+        "id": "346.7-04.4",
+        "hashId": 4589,
+        "hashStatus": "T",
+        "name": "Sa 2-202",
+        "ra": 262.29147,
+        "dec": -42.54592,
+        "major": 8,
+        "minor": null,
+        "morph": "S",
+        "morphSub": ""
+      },
+      "source": "fast-path-medium634-block33-last5-Ju1-result-20261226.json",
+      "base": {
+        "query": "\"Sa 2-202\" \"Sa2-202\" \"Sa-2-202\" \"PN G346.7-04.4\" \"PN G 346.7-04.4\" \"PNG 346.7-04.4\" \"PN G346.7-4.4\" \"PN G 346.7-4.4\" \"PNG 346.7-4.4\" \"PK 346-04 1\" \"IRAS 17256-4230\" \"IRAS17256-4230\" \"PK346-4 1\" \"PK 346-4 1\" \"PK346-4.1\" \"PK 346-4.1\" \"PK346-04 1\" \"PK346-04.1\" \"PK 346-04.1\"",
+        "url": "https://app.astrobin.com/search?p=eAEBaQKW%2FdoCZnRleHQ9JTdCJTIydmFsdWUlMjIlM0ElMjIlNUMlMjJTYSUyMDItMjAyJTVDJTIyJTIwJTVDJTIyU2EyLTIwMiU1QyUyMiUyMCU1QyUyMlNhLTItMjAyJTVDJTIyJTIwJTVDJTIyUE4lMjBHMzQ2LjctMDQuNCU1QyUyMiUyMCU1QyUyMlBOJTIwRyUyMDM0Ni43LTA0LjQlNUMlMjIlMjAlNUMlMjJQTkclMjAzNDYuNy0wNC40JTVDJTIyJTIwJTVDJTIyUE4lMjBHMzQ2LjctNC40JTVDJTIyJTIwJTVDJTIyUE4lMjBHJTIwMzQ2LjctNC40JTVDJTIyJTIwJTVDJTIyUE5HJTIwMzQ2LjctNC40JTVDJTIyJTIwJTVDJTIyUEslMjAzNDYtMDQlMjAxJTVDJTIyJTIwJTVDJTIySVJBUyUyMDE3MjU2LTQyMzAlNUMlMjIlMjAlNUMlMjJJUkFTMTcyNTYtNDIzMCU1QyUyMiUyMCU1QyUyMlBLMzQ2LTQlMjAxJTVDJTIyJTIwJTVDJTIyUEslMjAzNDYtNCUyMDElNUMlMjIlMjAlNUMlMjJQSzM0Ni00LjElNUMlMjIlMjAlNUMlMjJQSyUyMDM0Ni00LjElNUMlMjIlMjAlNUMlMjJQSzM0Ni0wNCUyMDElNUMlMjIlMjAlNUMlMjJQSzM0Ni0wNC4xJTVDJTIyJTIwJTVDJTIyUEslMjAzNDYtMDQuMSU1QyUyMiUyMiUyQyUyMm1hdGNoVHlwZSUyMiUzQSUyMkFOWSUyMiU3RCZwYWdlPTEmcGFnZVNpemU9MTAwwzmCEg%3D%3D",
+        "count": 10,
+        "ids": [
+          "h74luw",
+          "23tx8e",
+          "ywd231",
+          "411056",
+          "409283",
+          "mb1zu7",
+          "381584",
+          "7qqhsx",
+          "317210",
+          "mg7ioz"
+        ],
+        "uncollected": 0
+      },
+      "comparison": {
+        "query": "\"Sa 2-202\" \"Sa2-202\" \"Sa-2-202\" \"PN G346.7-04.4\" \"PN G 346.7-04.4\" \"PNG 346.7-04.4\" \"PN G346.7-4.4\" \"PN G 346.7-4.4\" \"PNG 346.7-4.4\" \"IRAS 17256-4230\" \"IRAS17256-4230\"",
+        "url": "https://app.astrobin.com/search?p=eAEBkQFu%2FtoBjnRleHQ9JTdCJTIydmFsdWUlMjIlM0ElMjIlNUMlMjJTYSUyMDItMjAyJTVDJTIyJTIwJTVDJTIyU2EyLTIwMiU1QyUyMiUyMCU1QyUyMlNhLTItMjAyJTVDJTIyJTIwJTVDJTIyUE4lMjBHMzQ2LjctMDQuNCU1QyUyMiUyMCU1QyUyMlBOJTIwRyUyMDM0Ni43LTA0LjQlNUMlMjIlMjAlNUMlMjJQTkclMjAzNDYuNy0wNC40JTVDJTIyJTIwJTVDJTIyUE4lMjBHMzQ2LjctNC40JTVDJTIyJTIwJTVDJTIyUE4lMjBHJTIwMzQ2LjctNC40JTVDJTIyJTIwJTVDJTIyUE5HJTIwMzQ2LjctNC40JTVDJTIyJTIwJTVDJTIySVJBUyUyMDE3MjU2LTQyMzAlNUMlMjIlMjAlNUMlMjJJUkFTMTcyNTYtNDIzMCU1QyUyMiUyMiUyQyUyMm1hdGNoVHlwZSUyMiUzQSUyMkFOWSUyMiU3RCZwYWdlPTEmcGFnZVNpemU9MTAw8D5XoQ%3D%3D",
+        "observedCount": 0,
+        "action": "Measured zero, do not repeat."
+      },
+      "cPrior": null,
+      "existingGeometry": [
+        {
+          "id": "mg7ioz",
+          "source": "fast-path-next500-block22-B-result-20261226.json",
+          "sourceHash": 1030,
+          "sourceBasis": "Milky Way over Mauna Loa center18h06m -36°47′ FOV63.99×95.86° 57.36″/px, no explicit target signal",
+          "targetSpecificSignalNotVerified": true,
+          "center": {
+            "ra": 271.5,
+            "dec": -36.78333333333333
+          },
+          "extentDeg": [
+            63.99,
+            95.86
+          ],
+          "scaleArcsecPx": 57.36,
+          "diameterPixels": 0.139,
+          "separationDeg": 9.126,
+          "conservativeRadiusDeg": 73.035,
+          "candidateOutside": false,
+          "decision": "U",
+          "interpretation": "Source geometry reusable, classification is source target-specific; only flag off-frame and/or sub-pixel, not automated F or T."
+        }
+      ],
+      "priorityDetails": [
+        {
+          "id": "h74luw",
+          "url": "https://app.astrobin.com/i/h74luw",
+          "action": "Inspect actual detail author target name, WCS footprint and physical signal only after assignment and recovery; title is not signal proof."
+        }
+      ],
+      "remainingUnreviewed": [
+        "23tx8e",
+        "ywd231",
+        "411056",
+        "409283",
+        "mb1zu7",
+        "381584",
+        "7qqhsx",
+        "317210"
+      ],
+      "finalDecision": "HOLD",
+      "reason": "10 PK-only broad IDs all acquired. Widefields and RCW114 h74luw require physical signal check. Non-PK zero, formal PK kept pending review.",
+      "additionalNote": null
+    },
+    {
+      "hash": 176,
+      "canonical": {
+        "id": "006.0-41.9",
+        "hashId": 176,
+        "hashStatus": "T",
+        "name": "PRMG 1",
+        "ra": 316.47314,
+        "dec": -37.14452,
+        "major": 8.2,
+        "minor": 8.2,
+        "morph": "S",
+        "morphSub": ""
+      },
+      "source": "fast-path-medium634-block33-last5-Ju1-result-20261226.json",
+      "base": {
+        "query": "\"PRMG 1\" \"PRMG1\" \"PRMG-1\" \"PN G006.0-41.9\" \"PN G 006.0-41.9\" \"PNG 006.0-41.9\" \"PN G6.0-41.9\" \"PN G 6.0-41.9\" \"PNG 6.0-41.9\" \"PK 006-41\" \"PK006-41\" \"PK 006-41 1\" \"PK6-41 1\" \"PK 6-41 1\" \"PK6-41.1\" \"PK 6-41.1\" \"PK006-41 1\" \"PK006-41.1\" \"PK 006-41.1\"",
+        "url": "https://app.astrobin.com/search?p=eAEBUAKv%2FdoCTXRleHQ9JTdCJTIydmFsdWUlMjIlM0ElMjIlNUMlMjJQUk1HJTIwMSU1QyUyMiUyMCU1QyUyMlBSTUcxJTVDJTIyJTIwJTVDJTIyUFJNRy0xJTVDJTIyJTIwJTVDJTIyUE4lMjBHMDA2LjAtNDEuOSU1QyUyMiUyMCU1QyUyMlBOJTIwRyUyMDAwNi4wLTQxLjklNUMlMjIlMjAlNUMlMjJQTkclMjAwMDYuMC00MS45JTVDJTIyJTIwJTVDJTIyUE4lMjBHNi4wLTQxLjklNUMlMjIlMjAlNUMlMjJQTiUyMEclMjA2LjAtNDEuOSU1QyUyMiUyMCU1QyUyMlBORyUyMDYuMC00MS45JTVDJTIyJTIwJTVDJTIyUEslMjAwMDYtNDElNUMlMjIlMjAlNUMlMjJQSzAwNi00MSU1QyUyMiUyMCU1QyUyMlBLJTIwMDA2LTQxJTIwMSU1QyUyMiUyMCU1QyUyMlBLNi00MSUyMDElNUMlMjIlMjAlNUMlMjJQSyUyMDYtNDElMjAxJTVDJTIyJTIwJTVDJTIyUEs2LTQxLjElNUMlMjIlMjAlNUMlMjJQSyUyMDYtNDEuMSU1QyUyMiUyMCU1QyUyMlBLMDA2LTQxJTIwMSU1QyUyMiUyMCU1QyUyMlBLMDA2LTQxLjElNUMlMjIlMjAlNUMlMjJQSyUyMDAwNi00MS4xJTVDJTIyJTIyJTJDJTIybWF0Y2hUeXBlJTIyJTNBJTIyQU5ZJTIyJTdEJnBhZ2U9MSZwYWdlU2l6ZT0xMDCma3y7",
+        "count": 5,
+        "ids": [
+          "qlv47r",
+          "spmoy4",
+          "jiinwm",
+          "0fft55",
+          "8w2vla"
+        ],
+        "uncollected": 0
+      },
+      "comparison": {
+        "query": "\"PRMG 1\" \"PRMG1\" \"PRMG-1\" \"PN G006.0-41.9\" \"PN G 006.0-41.9\" \"PNG 006.0-41.9\" \"PN G6.0-41.9\" \"PN G 6.0-41.9\" \"PNG 6.0-41.9\"",
+        "url": "https://app.astrobin.com/search?p=eAEBSwG0%2FtoBSHRleHQ9JTdCJTIydmFsdWUlMjIlM0ElMjIlNUMlMjJQUk1HJTIwMSU1QyUyMiUyMCU1QyUyMlBSTUcxJTVDJTIyJTIwJTVDJTIyUFJNRy0xJTVDJTIyJTIwJTVDJTIyUE4lMjBHMDA2LjAtNDEuOSU1QyUyMiUyMCU1QyUyMlBOJTIwRyUyMDAwNi4wLTQxLjklNUMlMjIlMjAlNUMlMjJQTkclMjAwMDYuMC00MS45JTVDJTIyJTIwJTVDJTIyUE4lMjBHNi4wLTQxLjklNUMlMjIlMjAlNUMlMjJQTiUyMEclMjA2LjAtNDEuOSU1QyUyMiUyMCU1QyUyMlBORyUyMDYuMC00MS45JTVDJTIyJTIyJTJDJTIybWF0Y2hUeXBlJTIyJTNBJTIyQU5ZJTIyJTdEJnBhZ2U9MSZwYWdlU2l6ZT0xMDAHzUla",
+        "observedCount": 0,
+        "action": "Measured zero, do not repeat."
+      },
+      "cPrior": null,
+      "existingGeometry": [],
+      "priorityDetails": [
+        {
+          "id": "qlv47r",
+          "url": "https://app.astrobin.com/i/qlv47r",
+          "action": "Inspect actual detail author target name, WCS footprint and physical signal only after assignment and recovery; title is not signal proof."
+        },
+        {
+          "id": "spmoy4",
+          "url": "https://app.astrobin.com/i/spmoy4",
+          "action": "Inspect actual detail author target name, WCS footprint and physical signal only after assignment and recovery; title is not signal proof."
+        },
+        {
+          "id": "jiinwm",
+          "url": "https://app.astrobin.com/i/jiinwm",
+          "action": "Inspect actual detail author target name, WCS footprint and physical signal only after assignment and recovery; title is not signal proof."
+        },
+        {
+          "id": "0fft55",
+          "url": "https://app.astrobin.com/i/0fft55",
+          "action": "Inspect actual detail author target name, WCS footprint and physical signal only after assignment and recovery; title is not signal proof."
+        },
+        {
+          "id": "8w2vla",
+          "url": "https://app.astrobin.com/i/8w2vla",
+          "action": "Inspect actual detail author target name, WCS footprint and physical signal only after assignment and recovery; title is not signal proof."
+        }
+      ],
+      "remainingUnreviewed": [],
+      "finalDecision": "HOLD",
+      "reason": "PK shared normalized alias HASH181, 5 widefield IDs all acquired, signal unverified. Non-PK zero, distinguish target and PK shared aliases before adoption.",
+      "additionalNote": "HASH181 Pe2-13 is a separate object with shared normalized PK; canonical sky separation 37.25deg. One detail visit per ID; check both distinct positions."
+    },
+    {
+      "hash": 972,
+      "canonical": {
+        "id": "314.4+02.2",
+        "hashId": 972,
+        "hashStatus": "T",
+        "name": "PM 1-81",
+        "ra": 215.33295,
+        "dec": -58.63947,
+        "major": 4.7,
+        "minor": null,
+        "morph": "B",
+        "morphSub": "am"
+      },
+      "source": "fast-path-medium634-block23-last5-Ju1-result-20261226.json",
+      "base": {
+        "query": "\"PM 1-81\" \"PM1-81\" \"PM-1-81\" \"IRAS 14177-5824\" \"IRAS14177-5824\" \"PN G314.4+02.2\" \"PN G 314.4+02.2\" \"PNG 314.4+02.2\" \"PN G314.4+2.2\" \"PN G 314.4+2.2\" \"PNG 314.4+2.2\" \"PK 314+02 1\" \"PK314+2 1\" \"PK 314+2 1\" \"PK314+2.1\" \"PK 314+2.1\" \"PK314+02 1\" \"PK314+02.1\" \"PK 314+02.1\"",
+        "url": "https://app.astrobin.com/search?p=eAEBggJ9%2FdoCf3RleHQ9JTdCJTIydmFsdWUlMjIlM0ElMjIlNUMlMjJQTSUyMDEtODElNUMlMjIlMjAlNUMlMjJQTTEtODElNUMlMjIlMjAlNUMlMjJQTS0xLTgxJTVDJTIyJTIwJTVDJTIySVJBUyUyMDE0MTc3LTU4MjQlNUMlMjIlMjAlNUMlMjJJUkFTMTQxNzctNTgyNCU1QyUyMiUyMCU1QyUyMlBOJTIwRzMxNC40JTJCMDIuMiU1QyUyMiUyMCU1QyUyMlBOJTIwRyUyMDMxNC40JTJCMDIuMiU1QyUyMiUyMCU1QyUyMlBORyUyMDMxNC40JTJCMDIuMiU1QyUyMiUyMCU1QyUyMlBOJTIwRzMxNC40JTJCMi4yJTVDJTIyJTIwJTVDJTIyUE4lMjBHJTIwMzE0LjQlMkIyLjIlNUMlMjIlMjAlNUMlMjJQTkclMjAzMTQuNCUyQjIuMiU1QyUyMiUyMCU1QyUyMlBLJTIwMzE0JTJCMDIlMjAxJTVDJTIyJTIwJTVDJTIyUEszMTQlMkIyJTIwMSU1QyUyMiUyMCU1QyUyMlBLJTIwMzE0JTJCMiUyMDElNUMlMjIlMjAlNUMlMjJQSzMxNCUyQjIuMSU1QyUyMiUyMCU1QyUyMlBLJTIwMzE0JTJCMi4xJTVDJTIyJTIwJTVDJTIyUEszMTQlMkIwMiUyMDElNUMlMjIlMjAlNUMlMjJQSzMxNCUyQjAyLjElNUMlMjIlMjAlNUMlMjJQSyUyMDMxNCUyQjAyLjElNUMlMjIlMjIlMkMlMjJtYXRjaFR5cGUlMjIlM0ElMjJBTlklMjIlN0QmcGFnZT0xJnBhZ2VTaXplPTEwMF8Rhtw%3D",
+        "count": 25,
+        "ids": [
+          "svfb1m",
+          "w9tyu3",
+          "9gy6wt",
+          "p28l6c",
+          "ri838y",
+          "0df0z7",
+          "07srux",
+          "290550",
+          "78579",
+          "45251",
+          "0mrtug",
+          "xdcmap",
+          "l5eg4b",
+          "415861",
+          "126153",
+          "405088",
+          "248861",
+          "261947",
+          "h1i9vs",
+          "tw9vf9",
+          "kuptzh",
+          "aj3u6g",
+          "ll9mp1",
+          "7tsfsq",
+          "vi8l9e"
+        ],
+        "uncollected": 0
+      },
+      "comparison": {
+        "query": "\"PM 1-81\" \"PM1-81\" \"PM-1-81\" \"IRAS 14177-5824\" \"IRAS14177-5824\" \"PN G314.4+02.2\" \"PN G 314.4+02.2\" \"PNG 314.4+02.2\" \"PN G314.4+2.2\" \"PN G 314.4+2.2\" \"PNG 314.4+2.2\" \"Preite-Martinez 1-81\" \"Preite Martinez 1-81\" \"PN PM 1-81\" \"PN PM1-81\" \"PN PM-1-81\"",
+        "url": "https://app.astrobin.com/search?p=eAEBOALH%2FdoCNXRleHQ9JTdCJTIydmFsdWUlMjIlM0ElMjIlNUMlMjJQTSUyMDEtODElNUMlMjIlMjAlNUMlMjJQTTEtODElNUMlMjIlMjAlNUMlMjJQTS0xLTgxJTVDJTIyJTIwJTVDJTIySVJBUyUyMDE0MTc3LTU4MjQlNUMlMjIlMjAlNUMlMjJJUkFTMTQxNzctNTgyNCU1QyUyMiUyMCU1QyUyMlBOJTIwRzMxNC40JTJCMDIuMiU1QyUyMiUyMCU1QyUyMlBOJTIwRyUyMDMxNC40JTJCMDIuMiU1QyUyMiUyMCU1QyUyMlBORyUyMDMxNC40JTJCMDIuMiU1QyUyMiUyMCU1QyUyMlBOJTIwRzMxNC40JTJCMi4yJTVDJTIyJTIwJTVDJTIyUE4lMjBHJTIwMzE0LjQlMkIyLjIlNUMlMjIlMjAlNUMlMjJQTkclMjAzMTQuNCUyQjIuMiU1QyUyMiUyMCU1QyUyMlByZWl0ZS1NYXJ0aW5leiUyMDEtODElNUMlMjIlMjAlNUMlMjJQcmVpdGUlMjBNYXJ0aW5leiUyMDEtODElNUMlMjIlMjAlNUMlMjJQTiUyMFBNJTIwMS04MSU1QyUyMiUyMCU1QyUyMlBOJTIwUE0xLTgxJTVDJTIyJTIwJTVDJTIyUE4lMjBQTS0xLTgxJTVDJTIyJTIyJTJDJTIybWF0Y2hUeXBlJTIyJTNBJTIyQU5ZJTIyJTdEJnBhZ2U9MSZwYWdlU2l6ZT0xMDAYbn32",
+        "observedCount": 0,
+        "action": "Measured zero, do not repeat."
+      },
+      "cPrior": "972 already C classification and candidate TD in pk-collision-hold-triage-20261226-0427.json; reference only, do not duplicate.",
+      "existingGeometry": [
+        {
+          "id": "h1i9vs",
+          "source": "fast-path-next500-block22-B-result-20261226.json",
+          "sourceHash": 1030,
+          "sourceBasis": "Southern Cross/Coalsack center13h46m -59°07′ FOV37.75×20.36° 33.98″/px, no explicit target signal",
+          "targetSpecificSignalNotVerified": true,
+          "center": {
+            "ra": 206.5,
+            "dec": -59.11666666666667
+          },
+          "extentDeg": [
+            37.75,
+            20.36
+          ],
+          "scaleArcsecPx": 33.98,
+          "diameterPixels": 0.138,
+          "separationDeg": 4.587,
+          "conservativeRadiusDeg": 27.806,
+          "candidateOutside": false,
+          "decision": "U",
+          "interpretation": "Source geometry reusable, classification is source target-specific; only flag off-frame and/or sub-pixel, not automated F or T."
+        }
+      ],
+      "priorityDetails": [
+        {
+          "id": "p28l6c",
+          "url": "https://app.astrobin.com/i/p28l6c",
+          "action": "Inspect actual detail author target name, WCS footprint and physical signal only after assignment and recovery; title is not signal proof."
+        },
+        {
+          "id": "kuptzh",
+          "url": "https://app.astrobin.com/i/kuptzh",
+          "action": "Inspect actual detail author target name, WCS footprint and physical signal only after assignment and recovery; title is not signal proof."
+        }
+      ],
+      "remainingUnreviewed": [
+        "svfb1m",
+        "w9tyu3",
+        "9gy6wt",
+        "ri838y",
+        "0df0z7",
+        "07srux",
+        "290550",
+        "78579",
+        "45251",
+        "0mrtug",
+        "xdcmap",
+        "l5eg4b",
+        "415861",
+        "126153",
+        "405088",
+        "248861",
+        "261947",
+        "tw9vf9",
+        "aj3u6g",
+        "ll9mp1",
+        "7tsfsq",
+        "vi8l9e"
+      ],
+      "finalDecision": "HOLD",
+      "reason": "Broad PK25 all IDs, Southern Cross/Centaurus widefields plus p28l6c and kuptzh SNR and candidate PN require identity and signal check; expanded non-PK PM and catalog alias group 0, hold broad PK terms.",
+      "additionalNote": null
+    },
+    {
+      "hash": 1020,
+      "canonical": {
+        "id": "326.9+02.2",
+        "hashId": 1020,
+        "hashStatus": "P",
+        "name": "PM 1-97",
+        "ra": 234.929,
+        "dec": -52.6095,
+        "major": 6.9,
+        "minor": null,
+        "morph": "S",
+        "morphSub": ""
+      },
+      "source": "fast-path-medium634-block31-last5-Ju1-result-20261226.json",
+      "base": {
+        "query": "\"PM 1-97\" \"PM1-97\" \"PM-1-97\" \"IRAS 15359-5226\" \"IRAS15359-5226\" \"PN G326.9+02.2\" \"PN G 326.9+02.2\" \"PNG 326.9+02.2\" \"PN G326.9+2.2\" \"PN G 326.9+2.2\" \"PNG 326.9+2.2\" \"PK 326+02 1\" \"PK326+2 1\" \"PK 326+2 1\" \"PK326+2.1\" \"PK 326+2.1\" \"PK326+02 1\" \"PK326+02.1\" \"PK 326+02.1\"",
+        "url": "https://app.astrobin.com/search?p=eAEBggJ9%2FdoCf3RleHQ9JTdCJTIydmFsdWUlMjIlM0ElMjIlNUMlMjJQTSUyMDEtOTclNUMlMjIlMjAlNUMlMjJQTTEtOTclNUMlMjIlMjAlNUMlMjJQTS0xLTk3JTVDJTIyJTIwJTVDJTIySVJBUyUyMDE1MzU5LTUyMjYlNUMlMjIlMjAlNUMlMjJJUkFTMTUzNTktNTIyNiU1QyUyMiUyMCU1QyUyMlBOJTIwRzMyNi45JTJCMDIuMiU1QyUyMiUyMCU1QyUyMlBOJTIwRyUyMDMyNi45JTJCMDIuMiU1QyUyMiUyMCU1QyUyMlBORyUyMDMyNi45JTJCMDIuMiU1QyUyMiUyMCU1QyUyMlBOJTIwRzMyNi45JTJCMi4yJTVDJTIyJTIwJTVDJTIyUE4lMjBHJTIwMzI2LjklMkIyLjIlNUMlMjIlMjAlNUMlMjJQTkclMjAzMjYuOSUyQjIuMiU1QyUyMiUyMCU1QyUyMlBLJTIwMzI2JTJCMDIlMjAxJTVDJTIyJTIwJTVDJTIyUEszMjYlMkIyJTIwMSU1QyUyMiUyMCU1QyUyMlBLJTIwMzI2JTJCMiUyMDElNUMlMjIlMjAlNUMlMjJQSzMyNiUyQjIuMSU1QyUyMiUyMCU1QyUyMlBLJTIwMzI2JTJCMi4xJTVDJTIyJTIwJTVDJTIyUEszMjYlMkIwMiUyMDElNUMlMjIlMjAlNUMlMjJQSzMyNiUyQjAyLjElNUMlMjIlMjAlNUMlMjJQSyUyMDMyNiUyQjAyLjElNUMlMjIlMjIlMkMlMjJtYXRjaFR5cGUlMjIlM0ElMjJBTlklMjIlN0QmcGFnZT0xJnBhZ2VTaXplPTEwMOLohzc%3D",
+        "count": 7,
+        "ids": [
+          "n8aa8f",
+          "bosz2o",
+          "368540",
+          "n2jlgk",
+          "h1i9vs",
+          "vc1ox9",
+          "mg7ioz"
+        ],
+        "uncollected": 0
+      },
+      "comparison": {
+        "query": "\"PM 1-97\" \"PM1-97\" \"PM-1-97\" \"IRAS 15359-5226\" \"IRAS15359-5226\" \"PN G326.9+02.2\" \"PN G 326.9+02.2\" \"PNG 326.9+02.2\" \"PN G326.9+2.2\" \"PN G 326.9+2.2\" \"PNG 326.9+2.2\" \"PN PM 1-97\" \"PN PM1-97\" \"PN PM-1-97\" \"Preite-Martinez 1-97\" \"Preite Martinez 1-97\"",
+        "url": "https://app.astrobin.com/search?p=eAEBOALH%2FdoCNXRleHQ9JTdCJTIydmFsdWUlMjIlM0ElMjIlNUMlMjJQTSUyMDEtOTclNUMlMjIlMjAlNUMlMjJQTTEtOTclNUMlMjIlMjAlNUMlMjJQTS0xLTk3JTVDJTIyJTIwJTVDJTIySVJBUyUyMDE1MzU5LTUyMjYlNUMlMjIlMjAlNUMlMjJJUkFTMTUzNTktNTIyNiU1QyUyMiUyMCU1QyUyMlBOJTIwRzMyNi45JTJCMDIuMiU1QyUyMiUyMCU1QyUyMlBOJTIwRyUyMDMyNi45JTJCMDIuMiU1QyUyMiUyMCU1QyUyMlBORyUyMDMyNi45JTJCMDIuMiU1QyUyMiUyMCU1QyUyMlBOJTIwRzMyNi45JTJCMi4yJTVDJTIyJTIwJTVDJTIyUE4lMjBHJTIwMzI2LjklMkIyLjIlNUMlMjIlMjAlNUMlMjJQTkclMjAzMjYuOSUyQjIuMiU1QyUyMiUyMCU1QyUyMlBOJTIwUE0lMjAxLTk3JTVDJTIyJTIwJTVDJTIyUE4lMjBQTTEtOTclNUMlMjIlMjAlNUMlMjJQTiUyMFBNLTEtOTclNUMlMjIlMjAlNUMlMjJQcmVpdGUtTWFydGluZXolMjAxLTk3JTVDJTIyJTIwJTVDJTIyUHJlaXRlJTIwTWFydGluZXolMjAxLTk3JTVDJTIyJTIyJTJDJTIybWF0Y2hUeXBlJTIyJTNBJTIyQU5ZJTIyJTdEJnBhZ2U9MSZwYWdlU2l6ZT0xMDAA2H5c",
+        "observedCount": 0,
+        "action": "Measured zero, do not repeat."
+      },
+      "cPrior": null,
+      "existingGeometry": [
+        {
+          "id": "n8aa8f",
+          "source": "fast-path-next500-block22-B-result-20261226.json",
+          "sourceHash": 1030,
+          "sourceBasis": "RCW94–99 center15h51m -54°43′ FOV8.48×5.77° 7.37″/px, no explicit target signal",
+          "targetSpecificSignalNotVerified": true,
+          "center": {
+            "ra": 237.75,
+            "dec": -54.71666666666667
+          },
+          "extentDeg": [
+            8.48,
+            5.77
+          ],
+          "scaleArcsecPx": 7.37,
+          "diameterPixels": 0.936,
+          "separationDeg": 2.689,
+          "conservativeRadiusDeg": 7.41,
+          "candidateOutside": false,
+          "decision": "U",
+          "interpretation": "Source geometry reusable, classification is source target-specific; only flag off-frame and/or sub-pixel, not automated F or T."
+        },
+        {
+          "id": "bosz2o",
+          "source": "fast-path-next500-block22-B-result-20261226.json",
+          "sourceHash": 1030,
+          "sourceBasis": "Milky Way #10 center16h51m -43°50′ FOV37.54×24.94°, 45.67″/px, no explicit target signal",
+          "targetSpecificSignalNotVerified": true,
+          "center": {
+            "ra": 252.75000000000003,
+            "dec": -43.833333333333336
+          },
+          "extentDeg": [
+            37.54,
+            24.94
+          ],
+          "scaleArcsecPx": 45.67,
+          "diameterPixels": 0.151,
+          "separationDeg": 14.699,
+          "conservativeRadiusDeg": 29.169,
+          "candidateOutside": false,
+          "decision": "U",
+          "interpretation": "Source geometry reusable, classification is source target-specific; only flag off-frame and/or sub-pixel, not automated F or T."
+        },
+        {
+          "id": "368540",
+          "source": "fast-path-next500-block22-B-result-20261226.json",
+          "sourceHash": 1030,
+          "sourceBasis": "Comet Lovejoy center16h21m -43°51′ FOV38.10×25.40° 35.28″/px, no explicit target signal",
+          "targetSpecificSignalNotVerified": true,
+          "center": {
+            "ra": 245.25000000000003,
+            "dec": -43.85
+          },
+          "extentDeg": [
+            38.1,
+            25.4
+          ],
+          "scaleArcsecPx": 35.28,
+          "diameterPixels": 0.196,
+          "separationDeg": 11.113,
+          "conservativeRadiusDeg": 29.619,
+          "candidateOutside": false,
+          "decision": "U",
+          "interpretation": "Source geometry reusable, classification is source target-specific; only flag off-frame and/or sub-pixel, not automated F or T."
+        },
+        {
+          "id": "n2jlgk",
+          "source": "fast-path-next500-block22-B-result-20261226.json",
+          "sourceHash": 1030,
+          "sourceBasis": "Scorpius Wide Field center16h52m -32°03′ FOV52.43×35.05° 36.13″/px, no explicit target signal",
+          "targetSpecificSignalNotVerified": true,
+          "center": {
+            "ra": 253,
+            "dec": -32.05
+          },
+          "extentDeg": [
+            52.43,
+            35.05
+          ],
+          "scaleArcsecPx": 36.13,
+          "diameterPixels": 0.191,
+          "separationDeg": 24.367,
+          "conservativeRadiusDeg": 40.416,
+          "candidateOutside": false,
+          "decision": "U",
+          "interpretation": "Source geometry reusable, classification is source target-specific; only flag off-frame and/or sub-pixel, not automated F or T."
+        },
+        {
+          "id": "h1i9vs",
+          "source": "fast-path-next500-block22-B-result-20261226.json",
+          "sourceHash": 1030,
+          "sourceBasis": "Southern Cross/Coalsack center13h46m -59°07′ FOV37.75×20.36° 33.98″/px, no explicit target signal",
+          "targetSpecificSignalNotVerified": true,
+          "center": {
+            "ra": 206.5,
+            "dec": -59.11666666666667
+          },
+          "extentDeg": [
+            37.75,
+            20.36
+          ],
+          "scaleArcsecPx": 33.98,
+          "diameterPixels": 0.203,
+          "separationDeg": 17.066,
+          "conservativeRadiusDeg": 27.806,
+          "candidateOutside": false,
+          "decision": "U",
+          "interpretation": "Source geometry reusable, classification is source target-specific; only flag off-frame and/or sub-pixel, not automated F or T."
+        },
+        {
+          "id": "vc1ox9",
+          "source": "fast-path-next500-block22-B-result-20261226.json",
+          "sourceHash": 1030,
+          "sourceBasis": "Milky Way western arm center16h18m -52°01′ FOV24.95×17.65° 75.48″/px, no explicit target signal",
+          "targetSpecificSignalNotVerified": true,
+          "center": {
+            "ra": 244.5,
+            "dec": -52.016666666666666
+          },
+          "extentDeg": [
+            24.95,
+            17.65
+          ],
+          "scaleArcsecPx": 75.48,
+          "diameterPixels": 0.091,
+          "separationDeg": 5.877,
+          "conservativeRadiusDeg": 20.101,
+          "candidateOutside": false,
+          "decision": "U",
+          "interpretation": "Source geometry reusable, classification is source target-specific; only flag off-frame and/or sub-pixel, not automated F or T."
+        },
+        {
+          "id": "mg7ioz",
+          "source": "fast-path-next500-block22-B-result-20261226.json",
+          "sourceHash": 1030,
+          "sourceBasis": "Milky Way over Mauna Loa center18h06m -36°47′ FOV63.99×95.86° 57.36″/px, no explicit target signal",
+          "targetSpecificSignalNotVerified": true,
+          "center": {
+            "ra": 271.5,
+            "dec": -36.78333333333333
+          },
+          "extentDeg": [
+            63.99,
+            95.86
+          ],
+          "scaleArcsecPx": 57.36,
+          "diameterPixels": 0.12,
+          "separationDeg": 29.964,
+          "conservativeRadiusDeg": 73.035,
+          "candidateOutside": false,
+          "decision": "U",
+          "interpretation": "Source geometry reusable, classification is source target-specific; only flag off-frame and/or sub-pixel, not automated F or T."
+        }
+      ],
+      "priorityDetails": [],
+      "remainingUnreviewed": [],
+      "finalDecision": "HOLD",
+      "reason": "7 broad PK IDs all acquired; RCW94-99 and Milky Way etc wide fields, no signal verified; expanded non-PK PM aliases0, hold broad pending signal review.",
+      "additionalNote": "All seven existing geometries reusable, no further metadata page required unless actual signal evidence or WCS exclusion needed."
+    }
+  ]
+}
