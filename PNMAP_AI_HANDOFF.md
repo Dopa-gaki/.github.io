@@ -75,3 +75,8 @@ uedaさんの明示指示により、Muse・dotsはAstroBin検索最適化のみ
 - Hb 5：従来Muse「0件」は、dotsで既に3件＋原版確認4件（合計7件）と不一致。 [Hb5監査](pnmap-astrobin-audit/Hb5-20261225-restored.json) の147件ID・実検索URL・4原画の注釈位置を参照し、まず既知7を拾える候補を探してから精度を検討。PK359-00.1は写野注釈の検索にのみ含まれる可能性があるため、タイトル・説明限定ON/OFFで比較する。
 - Fg 1：Museの Fleming1 1/1 は低再現率。dots [Fg1監査](pnmap-astrobin-audit/Fg1-20261225-restored.json) は確認済み5実写、39広域候補詳細。既知5を保持する候補を検証。
 - Ba 1：Muse 4実写、dots 6実写。Dr 3：Muse 1実写のみ、dots広域・既知作品差分未解決。Ou 2：Muse 16実写、dots 28実写。El 1：Muse 1実写、dots 3実写。Jn 1：Muse「約92/100」＝全結果・ID照合が未確定。母集合・候補差分を照合してから最終採用。Lo 8は旧完了42に含まれるので再作業をせず、dots補完担当の基準照合に従う（Museの2/2とdotsの6実写/7結果の違い）。
+
+## 21:45 JST：共通の再開台帳・例外ベース監督（最新）
+- [RESUME.md](pnmap-astrobin-audit/RESUME.md) を共通の再開入口にした。旧64/完了42・残22の実名/HASH/担当/停止・保留/監査/次回作業まで記録済み。両者はmainの最新STATUSとRESUMEを読み、相手が上限・停止で不在なら担当の明示変更を追記して未完の続きを再開する（重複しない）。
+- [QUALITY_GATE](pnmap-astrobin-audit/QUALITY_GATE.md) と [check-quality-gate.py](pnmap-astrobin-audit/check-quality-gate.py) にて監督を軽量化。各担当が要約と全根拠を保存し、監督は数・IDの整合、取りこぼし・設定・必須項目を機械的に確認、矛盾・不足・少数のサンプルのみ原資料照合。全件再検索は不要。新規監査は同じ基準の短い要約を併記。
+- MuseへFg1/Ba1/Dr3/Ou2/El1/Jn1の6天体、GPT同一品質・集約報告・上限時保存待機の指示を21:44にアプリ送信確認。旧42補完済、残22。個別チャット報告は不要で、監査とSTATUS保存を優先する。
