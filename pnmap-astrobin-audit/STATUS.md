@@ -79,3 +79,6 @@
 ## 21:37 JST Pa6候補改善・Ju1停止
 - Pa6：全実写60を維持する追加句 `"Pa 6, discovered by Dana Patchick"`＋縮減OR＝61件（60実写＋信号未確認sedih5）。旧47全保持、無関係4（wd1gga/qanxfi/312161/kd91cv）のみ除外。広域OR65、AND4。採用候補として有力、sedih5の扱いを最終確認中、現時点では厳格保留。監査 [dot-pa6-r21-20261225.json](dot-pa6-r21-20261225.json) 247338f。
 - Ju1：停止・保留。現行広域OR924の先頭700全ID、限定OR897全ID、既知差10中2対象実写・1未確定・7未確認。AND48、限定候補は既知対象を失うので現行維持。再試行でもLoad moreでタイムアウト（300で停止、先の700未超過）。監査 [dot-revalidation-Ju1-20261225-r21-partial.md](dot-revalidation-Ju1-20261225-r21-partial.md) 2af6221、[限定全ID](dot-revalidation-Ju1-20261225-r21-restricted-ids.txt)、[広域先頭700ID](dot-revalidation-Ju1-20261225-r21-broad-partial-ids.txt) 。次回は広域701–924/差分判定、追加別名比較。再試行を繰返さず復旧待ち。完了加算0。
+
+- B Abell31：限定ANY483中200ID/タイトル取得、198明示対象・2詳細未判定。旧広875中先頭100のみ。ALL未確認・保留。監査 [dot-revalidation-Abell31-20261225-b-partial.json](dot-revalidation-Abell31-20261225-b-partial.json) 5288d49、次Abell21。
+- C Lo13：広域ANY186全ID/タイトル確認、広域ALL0、限定ANY2/2実写（seulbm撮影5h、153644 ESO画像処理）、限定ノイズ0。広域他主対象184は近傍・広角の信号未確認、視野外明白と近傍の必要分を切り分け再評価。監査 [revalidation-group-c-20261225-Lo13.md](revalidation-group-c-20261225-Lo13.md) bc27418、保留、次IC289。
