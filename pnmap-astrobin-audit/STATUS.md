@@ -383,3 +383,5 @@
 - 23:48 JST RP高速追加70全確定：C RP40c先頭20 7b13f5c 154秒、B RP20e20 08852da 130.179秒、Ju1 RP20f20 0a23439（ブラウザ73.385秒、全111秒）、A RP20d後半10 2bf3d08（62.787秒、同前半は既計上）。[全体台帳](catalog-progress-ledger-20261225.jsonl) 5ddc330：432HASH一意、385確定47HOLD。CはユーザーのBefore/Afterスクショの依頼でDr3旧広272/最適広1の実画面撮影へ一時転用、他担当はAstroBin継続。公開なし。
 
 - 23:49 JST 次RP60h [割当](fast-path-rp-batch60-h-20261225.json) 4a84345、readyキューから20gを差引き60非重複。A先頭20 HASH7501–7516,7518–7521、B中間20 HASH7522–7531,7533,7535,7555–7562、Ju1末尾20 HASH7563–7582。各原典座標確認済・正規候補、実URL／HASH完全一致、明示0/少数ID・HOLD別、所要/監査保存、自己タブ閉鎖。Cはユーザー希望Dr3実画面Before/After取得、Pa6 RP20g、MuseRP30固定継続。公開なし。
+
+- 23:50 JST RP20g [監査](fast-path-rp-batch20-g-result-20261225.json) b0653e1、123.639秒、20/20確定（19明示0＋RP1197のCanon RP/1197 frames誤一致月食を修飾で除外、正規語保持）。[台帳](catalog-progress-ledger-20261225.jsonl) fb16c7c：452一意HASH、405確定/47HOLD。Pa6次RP20i [割当](fast-path-rp-batch20-i-20261225.json) 1539ef9（7590,7591,7592,7593,7594,7595,7596,7605,7606,7607,7608,7609,7610,7611,7612,7613,7615,7629,7630,7631）正規検証済ready。未割当キュー使用時20g/60h/20iを除外。CのDr3 before/after実画面取得済み、Library添付に必要な保存方法を確認中（捏造禁止）。公開未変更。
