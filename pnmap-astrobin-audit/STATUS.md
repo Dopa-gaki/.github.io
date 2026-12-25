@@ -607,3 +607,5 @@
 - 02:03 JST Muse固定5（6216ac2）直接指示実送信確認。C [300 block13前半](fast-path-priority300-block13-first5-C-result-20261226.json) c6645d8：5明示0、欠測0、検索37.439秒・壁62秒。台帳e262e78：1192一意・1085確定/107HOLD。次C priority300 block14後半 row136–140 HASH3261,2331,2472,3118,2848、Ju1前半/B/P/Muse13b非重複。自然待ち・連続2欠測停止。公開なし。
 
 - 02:03 JST B [300 block12](fast-path-priority300-block12-B-result-20261226.json) fb30b59：10明示0、欠測0、検索52.654秒・壁106秒。台帳1e640ae：1202一意・1095確定/107HOLD。次B priority300 block15 row141–150 HASH2743,2141,3276,3268,2145,2111,2637,2486,3163,2881、Ju1/C block14、Pa6 block11後半、Muse block13後半非重複。自然待ち・連続2欠測停止、公開なし。
+
+- 02:04 JST Pa6 [300 block11後半](fast-path-priority300-block11-last5-pa6-result-20261226.json) e215963：4確定1HOLD（2430結果未表示15.716秒、欠測1/5）、壁95.632秒。Ju1 [300 block14前半](fast-path-priority300-block14-first5-Ju1-result-20261226.json) 59e7de2：5明示0、欠測0、検索19.059秒・browser壁26.985秒。台帳58977b8：1212一意・1104確定/108HOLD。次Pa6 priority300 block16前半 row151–155 HASH2828,2144,4218,8522,2262、Ju1後半 row156–160 HASH2588,10056,2489,3204,2930、B15/C14b/Muse13b非重複。2430は後続の単独回復候補に置き、4担当維持、連続欠測時減員。公開なし。
