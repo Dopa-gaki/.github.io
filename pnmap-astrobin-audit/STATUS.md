@@ -172,3 +172,5 @@
 - Pa6担当は終了。空いた担当枠はC（IC289の既存51と近傍7の差分、次Lo13/HFG1/JnEr1/M97）に再割当する。A・B・Ju1、Muse既存7件は継続中、重複避け別タブのみ使用。
 
 - A Abell6差分詳細：広域差6件（8tkpdh,zab1vv,0b9hke,1z2ir6,bzkmzt,8ekc6d）は全て実写、限定324は1件しか回収できず5実写脱落。広域OR暫定維持。監査 [dot-revalidation-Abell6-20261225-r22-detail.md](dot-revalidation-Abell6-20261225-r22-detail.md) c9acb85。残広域差174、未取得105、限定例外22、作業継続・厳格保留。
+
+- B PuWe1広域のみ20件の詳細監査 [dot-revalidation-PuWe1-20261225-b-details.json](dot-revalidation-PuWe1-20261225-b-details.json) 155ab0a。19広角作品の中心座標・視野・方向角・離角を保存、信号未同定、nfx4t0は画像視認・作者A79旧作との比較で別天体/誤ソルブの疑いが高いがU。限定ANY122=118明示+4F、ALL0、広域差20Uは判定への影響が残るため保留。次B Sh2-216、厳格完了43/64・残21（変化なし）。
