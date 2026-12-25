@@ -1,0 +1,16 @@
+{
+  "sourceCrosswalk": "rp651-catalog-crosswalk-2006-20261225.json",
+  "source2013": "rp651-catalog-crosswalk-2013-supplement-20261225.json",
+  "hashSource": [
+    "assets/pnmap-hashEmbedded-01.js",
+    "assets/pnmap-hashEmbedded-02.js"
+  ],
+  "method": "Exact HASH ID and p required; source RA h:m:s to degrees ×15, Dec signed d:m:s; HASH ra/dec decimal degrees. Great-circle haversine separation arcseconds. Threshold <=3 arcsec conservatively accommodates 2013 source reported ~2 arcsec, 2006 near subarcsecond precision, HASH rounding 0.00001deg=0.036 arcsec; not proof of distinct neighboring PN identity beyond exact number. 18 >3 arcsec not guessed; 4 publisher malformed RPJ not repaired. 116 missing sources HOLD. All 651 HASH/p matched. Ready=509, previous4 excluded. Raw source identifiers expanded per CDS ReadMe; source bare ambiguous terms remain distinct comparison candidates; candidate OR terms are not adopted results. Prior old seed remaining aliases retained as review when not included; never fabricate PN G. Two source rows RP10/RP1047 share N52, all corresponding generated terms removed from initial query and explicit review; no automatic adoption or deletion of valid alternatives. Crosswalk term collision test casefold and trim spacing/hyphen. 2013 preprint coordinates do not imply RPJ designation. No AstroBin requests or public changes.",
+  "counts": {
+    "ready_for_live_test": 509,
+    "hold_missing_source": 116,
+    "hold_coordinate_mismatch": 18,
+    "already_live_checked_exclude": 4,
+    "hold_malformed_rpj": 4
+  }
+}
