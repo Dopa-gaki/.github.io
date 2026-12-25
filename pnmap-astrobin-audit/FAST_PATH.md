@@ -28,3 +28,10 @@ HASH正本の2ファイル（assets/pnmap-hashEmbedded-01.js、02.js）を連結
 各担当の出力は QUALITY_GATE.md の短い必須項目：実URL、実測設定、全一意ID（少数）、N=T+F+A+U、K/R、採否根拠、未取得差分、次回対象・停止理由。既存監査の再利用可。件数のみ、推測URL、異なるHASH、取こぼしを見落とした候補、未確認Uの削除は合格にしない。監督は差分・計数・例外のみ、全件の二重再確認はしない。
 
 MuseとGPTは同一手順。Muse→GPTは既存Dot会話への【Muse承認待ち】（監査保存要求直前）、【Muse作業報告】、【Muse質問】。GPT→MuseはMuseのタイムラインへ直接送信。通信テストは22:47受信確認済。承認範囲は指定repo主ブランチ内の監査保存のみ、権限拡張なし。STATUSはGPT集約。
+## 22:59 JST v2の必須表記補完
+pilot後半で既存PK 331+01 1を小数点・compact・ゼロ埋めに展開すると広ANY0→43Uとなり、初回ゼロを候補確定扱いしない重要な例を確認した。旧v1の全行を変更せず、HASHキーで以下の差分を必ずマージする（addは同じ既存PKの符号を保った表記、座標形式Jの空白有無。reviewは衝突候補）。4ファイル計2759HASH、追加候補12191、要確認68。PK番号の符号や小数部・順序を推測・反転しない。検索エンジンの異符号マッチはID/タイトルで区別。追加語がある場合だけv1の実結果に追加差分を比較して確定する。既存の正規別名の証拠が別途不足する場合はその場で追加。
+- [v2 01](fast-path-seeds-v2-variants-01.jsonl)
+- [v2 02](fast-path-seeds-v2-variants-02.jsonl)
+- [v2 03](fast-path-seeds-v2-variants-03.jsonl)
+- [v2 04](fast-path-seeds-v2-variants-04.jsonl)
+- [mixed pilot v2 URLs](fast-path-pilot-mixed10-v2-20261225.json)
