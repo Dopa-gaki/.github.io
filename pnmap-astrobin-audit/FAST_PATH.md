@@ -12,7 +12,7 @@ HASH正本の2ファイル（assets/pnmap-hashEmbedded-01.js、02.js）を連結
 - [fast-path-seeds-06.jsonl](fast-path-seeds-06.jsonl) 600行
 - [fast-path-seeds-07.jsonl](fast-path-seeds-07.jsonl) 600行
 - [fast-path-seeds-08.jsonl](fast-path-seeds-08.jsonl) 492行
-重複無し。優先64（46確定、18残）、既存監査参照がある優先外186、新規4,442。既存監査参照は厳格完了数ではない。これは**候補生成の完了、実検索の完了ではない**。ユーザーの優先64先行に従い残18を先に処理。本リストは準備・再開用。
+重複無し。優先64（48確定、16残）、既存監査参照がある優先外186、新規4,442。既存監査参照は厳格完了数ではない。これは**候補生成の完了、実検索の完了ではない**。ユーザーの優先64先行に従い残16を先に処理。本リストは準備・再開用。
 
 各行 h=HASH ID、p=PNG、n=正本名、s=HASH状態、d=視直径秒、aliasJoin=旧台帳照合方法、stage=priority64/reuse_prior/new、terms=既存名・カタログ表記と機械的な表記揺れから生成した検索候補、review=短略号、別天体との衝突・曖昧な通称など要判定の候補。publicReviewedTerms/ priorTerms は前回の検索語、priorSource は既存監査入口。termsは最終採用ではない。全候補に正しいPNGを入れ、衝突した語はreviewに移した（削除ではない）。旧歴史PN Gや別名が他のHASHと衝突する場合は手動同一性照合。候補リストにあることは当該天体の実写を確認した証拠ではない。
 
