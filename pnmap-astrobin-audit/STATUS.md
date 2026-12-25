@@ -182,3 +182,5 @@
 - A Abell33：合集3作品は実写対象あり（独立露光とは数えない）、4件視野外、rhaisk詳細404。暫定160対象/172、4F、8未判定。監査 [dot-revalidation-Abell33-20261225-r22-detail.md](dot-revalidation-Abell33-20261225-r22-detail.md) 7e4885a。残7＋404の扱いを詰める。合集398152にはAbell7/39の実写もあり既存証拠に再利用。厳格43/64、残21。
 
 - B Abell31：限定ANY483全ID（444明示・39未判定）、限定ALL0実URL確認、広域875中旧先頭100のみ。監査 [dot-revalidation-Abell31-20261225-b-chrome.json](dot-revalidation-Abell31-20261225-b-chrome.json) ea8c0eb。厳格HOLD、次Abell21。厳格43/64、残21。
+
+- C IC289 r22：Mac独立Chromeで広域1103全タイトル確認、限定51全例外15詳細確認で40T+11F。広域のみ75pba4（Gary Imm実写合集、IC289 #3）を発見、特定句追加のネイティブ限定ANY52=41T+11F、旧51全維持、既報値を再現。全1103の残1051は近傍の未同定を含むため厳格保留。近傍16詳細は信号未同定。監査 [revalidation-group-c-20261225-IC289-r22.md](revalidation-group-c-20261225-IC289-r22.md) 169d4ce。次Lo13/HFG1/M97、JnEr1は別担当へ再割当済み。
