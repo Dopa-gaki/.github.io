@@ -23,3 +23,7 @@
 - 第21バッチ相当 Fg 1：採用「Fleming1」（1件中対象1件，混入0）．既知対象3件中2件は漏れる低再現率を明記．代表作品 ID 3vvw6a「Planetary nebula Fleming 1」Stan Iordache．
 - Hb 5：保留継続．いずれの文字列でも対象作品0件，緩めるとHβ等の誤検出のみ増える．
 - 次：Lo 8，Ba 1，Dr 3を作業中（Muse）．
+- Lo 8：採用「"Hamster Wheel Nebula"」（2/2，混入0，再現率低）．代表 ID 9u5w7u Jamadagni Pariti．
+- Ba 1：採用「"PK 171-25.1"」（4/4，混入0）．代表 ID kdx3p0 Natalie Helm．
+- Dr 3：採用「"Dr 3"」（1/1，混入0，再現率低）．代表 ID 2w3y1k Daniel Stern．
+- 次：Ou 2，El 1，Jn 1を作業中（Muse）．
