@@ -126,3 +126,5 @@
 - Lo5：旧OR1実写/2件→ALL1実写/1件で既知対象維持し無関係除外、AND候補推奨。Ou1/Lo8/Kn26/Hf69/Mz3は実測ALLが真の作品を取りこぼすためOR維持。公開設定変更なし。補完担当は完了。
 
 - A担当停止：Abell39 主名ANY491全カード、対象名明示396、非明示95（別主対象・合集含む）、検索編集/戻る時に巨大DOM timeout。OR/AND比較未完、保留。[dot-revalidation-Abell39-20261225-r21.md](dot-revalidation-Abell39-20261225-r21.md) ae27750。AはAbell7/33/39監査保存・厳格+0、Abell6未着手。クラウドブラウザ障害で一旦停止、次回Abell6と部分監査差分の続き、過剰再試行しない。
+
+- C IC289：広域ANY1103（先頭100タイトル、30明示含むbmnj0s）、限定ANY50、複合句とPK表記追加で限定51（36明示、15別主題、7近傍未判定）・bmnj0s実写回収・旧結果除外なし、ALL0。旧52とのずれ未解決。保留、監査 [revalidation-group-c-20261225-IC289.md](revalidation-group-c-20261225-IC289.md) a111809。Lo13残184の大半はRho/Oph/Antares広角近傍で視野外と断定不可。次HFG1。
