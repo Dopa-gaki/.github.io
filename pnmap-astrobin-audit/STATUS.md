@@ -124,3 +124,5 @@
 ## 21:40 JST 旧42件補完監査完了
 - 旧42＝既存ALL明示9＋今回ALL実測6（63カード分類照合）＋既存ORの全確認結果から追加ALL不要27。補完監査 [dot-legacy-and-supplement-20261225.md](dot-legacy-and-supplement-20261225.md) d0980bd、論理根拠27 [dot-legacy-and-supplement-20261225-partial.md](dot-legacy-and-supplement-20261225-partial.md) 7a77a30。旧42の再検証完了を確定、他22は未完。
 - Lo5：旧OR1実写/2件→ALL1実写/1件で既知対象維持し無関係除外、AND候補推奨。Ou1/Lo8/Kn26/Hf69/Mz3は実測ALLが真の作品を取りこぼすためOR維持。公開設定変更なし。補完担当は完了。
+
+- A担当停止：Abell39 主名ANY491全カード、対象名明示396、非明示95（別主対象・合集含む）、検索編集/戻る時に巨大DOM timeout。OR/AND比較未完、保留。[dot-revalidation-Abell39-20261225-r21.md](dot-revalidation-Abell39-20261225-r21.md) ae27750。AはAbell7/33/39監査保存・厳格+0、Abell6未着手。クラウドブラウザ障害で一旦停止、次回Abell6と部分監査差分の続き、過剰再試行しない。
