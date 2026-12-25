@@ -1,0 +1,97 @@
+{
+  "scope": "low load single-lane recovery trial 08:36 JST STATUS 6ffd485",
+  "source": "fast-path-low-load26-resume-20261226-0533.json",
+  "sourceChecks": [
+    {
+      "h": 32713,
+      "p": true,
+      "n": true,
+      "query": true,
+      "url": true,
+      "hMatch": true
+    },
+    {
+      "h": 4398,
+      "p": true,
+      "n": true,
+      "query": true,
+      "url": true,
+      "hMatch": true
+    },
+    {
+      "h": 803,
+      "p": true,
+      "n": true,
+      "query": true,
+      "url": true,
+      "hMatch": true
+    }
+  ],
+  "assigned": 3,
+  "attempted": 2,
+  "complete": 0,
+  "hold": 2,
+  "missing": 2,
+  "notAttempted": [
+    803
+  ],
+  "wallMs": 60139,
+  "initialNavigationToolMs": 3745,
+  "method": "Single Chrome lane after approximately 93-minute pause, fixed first URL then native search field, exact ANY TD off, natural 30s wait. No repeat, no public change.",
+  "stopReason": "Two successive count failures; then full DOM revealed explicit Cloudflare block. DO NOT continue search or attempt bypass until legitimate recovery confirmed.",
+  "blockEvidence": {
+    "pageText": [
+      "Attention Required! | Cloudflare",
+      "You can email the site owner to let them know you were blocked.",
+      "Cloudflare Ray ID:"
+    ],
+    "reference": "https://www.cloudflare.com/5xx-error-landing",
+    "note": "Both result snapshots contained Cloudflare 5xx-error-landing URL; final read-only full DOM confirmed block text. No further search issued. Exact cause/duration unknown."
+  },
+  "rows": [
+    {
+      "h": 32713,
+      "p": "333.3+00.9",
+      "n": "Kn J1616.2-4926",
+      "query": "\"Kn J1616.2-4926\" \"PN G333.3+00.9\" \"PN G 333.3+00.9\" \"PNG 333.3+00.9\" \"PN G333.3+0.9\" \"PN G 333.3+0.9\" \"PNG 333.3+0.9\" \"KnJ1616.2-4926\"",
+      "preparedURL": "https://app.astrobin.com/search?p=eAEBVwGo%2FtoBVHRleHQ9JTdCJTIydmFsdWUlMjIlM0ElMjIlNUMlMjJLbiUyMEoxNjE2LjItNDkyNiU1QyUyMiUyMCU1QyUyMlBOJTIwRzMzMy4zJTJCMDAuOSU1QyUyMiUyMCU1QyUyMlBOJTIwRyUyMDMzMy4zJTJCMDAuOSU1QyUyMiUyMCU1QyUyMlBORyUyMDMzMy4zJTJCMDAuOSU1QyUyMiUyMCU1QyUyMlBOJTIwRzMzMy4zJTJCMC45JTVDJTIyJTIwJTVDJTIyUE4lMjBHJTIwMzMzLjMlMkIwLjklNUMlMjIlMjAlNUMlMjJQTkclMjAzMzMuMyUyQjAuOSU1QyUyMiUyMCU1QyUyMktuSjE2MTYuMi00OTI2JTVDJTIyJTIyJTJDJTIybWF0Y2hUeXBlJTIyJTNBJTIyQU5ZJTIyJTdEJnBhZ2U9MSZwYWdlU2l6ZT0xMDARB0u1",
+      "actualURL": "https://app.astrobin.com/search?p=eJy7xdhWklpRYqtq7qRqZFSWmFOaCqRVjR1BpKkzkPTOUzUy8DI0MzTTM9I1sTQygwgDBSGMAD8g093Y2FjPWNXIycBAzxKrAiDGq4agAhRbiLCEkB0Y8t552HwJRCBGbmJJckZIZQEidBz9IuGy%2BXk5lcGpiUXJGZ55IZklOanFjnkpLqnFyUWZBSWZ%2BXnFEF1piTnFqarmLmoFiemptoZgKjizCsg0MAAAF2pdhQ%3D%3D",
+      "observedAt": "2026-12-25T23:36:58.838Z",
+      "mode": "ANY",
+      "TD": false,
+      "queryExact": true,
+      "identityCheck": true,
+      "N": null,
+      "T": null,
+      "F": null,
+      "A": null,
+      "U": null,
+      "ids": null,
+      "ms": 30020,
+      "evidence": "Exact chip and ANY, absent results; Cloudflare block reference URL and final explicit block text. No zero inferred.",
+      "decision": "HOLD missing due site block; no retry."
+    },
+    {
+      "h": 4398,
+      "p": "172.1+00.8",
+      "n": "Abell 9",
+      "query": "\"Abell 9\" \"Abell9\" \"PN G172.1+00.8\" \"PN G 172.1+00.8\" \"PNG 172.1+00.8\" \"PN G172.1+0.8\" \"PN G 172.1+0.8\" \"PNG 172.1+0.8\"",
+      "preparedURL": "https://app.astrobin.com/search?p=eAEBRwG4%2FtoBRHRleHQ9JTdCJTIydmFsdWUlMjIlM0ElMjIlNUMlMjJBYmVsbCUyMDklNUMlMjIlMjAlNUMlMjJBYmVsbDklNUMlMjIlMjAlNUMlMjJQTiUyMEcxNzIuMSUyQjAwLjglNUMlMjIlMjAlNUMlMjJQTiUyMEclMjAxNzIuMSUyQjAwLjglNUMlMjIlMjAlNUMlMjJQTkclMjAxNzIuMSUyQjAwLjglNUMlMjIlMjAlNUMlMjJQTiUyMEcxNzIuMSUyQjAuOCU1QyUyMiUyMCU1QyUyMlBOJTIwRyUyMDE3Mi4xJTJCMC44JTVDJTIyJTIwJTVDJTIyUE5HJTIwMTcyLjElMkIwLjglNUMlMjIlMjIlMkMlMjJtYXRjaFR5cGUlMjIlM0ElMjJBTlklMjIlN0QmcGFnZT0xJnBhZ2VTaXplPTEwMNqWSWU%3D",
+      "actualURL": "https://app.astrobin.com/search?p=eJy7xVhWklpRYqtq7qRqZFSWmFOaCqRVjR1BpKkzkHRMSs3JUTUysIRwgSwkcXTBAD8g093Q3EjPUNXIycBAzwKrAiDGq4agAhRbiLCEkB0IeSACMXITS5IzQioLEKHh6BcJl83Py6kMTk0sSs7wzAvJLMlJLXbMS3FJLU4uyiwoyczPK4boSkvMKU5VNXdRK0hMT7U1BFPBmVVApoEBAGo5WzU%3D",
+      "observedAt": "2026-12-25T23:37:28.956Z",
+      "mode": "ANY",
+      "TD": false,
+      "queryExact": true,
+      "identityCheck": true,
+      "N": null,
+      "T": null,
+      "F": null,
+      "A": null,
+      "U": null,
+      "ids": null,
+      "ms": 30117,
+      "evidence": "Exact chip and ANY, absent results; Cloudflare block reference URL and final explicit block text. No zero inferred.",
+      "decision": "HOLD missing due site block; no retry."
+    }
+  ]
+}
