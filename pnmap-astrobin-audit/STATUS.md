@@ -561,3 +561,5 @@
 - 01:48 JST uedaさん『Museにも検索させた方が進む』。Muse次の新規固定3 [入力](fast-path-muse-priority3-fixed-20261226.json) 8839dc8 HASH3207,2975,3133（priority200 row38–40）、既存RP別名照合と区別、1タブ・固定URL自然待ち、各行の実際に表示された正規文字列/ANY/TD off/明示0/件数/ID/秒・エラーをその場で記録、Muse会話に直接表で報告、dotsが監査保存。未取得はnull、正規語保持、公式制限尊重、連続2欠測停止。B/C/Pa6非重複、公開なし。
 
 - 01:48 JST Pa6 [block17前半5](fast-path-priority200-block17-first5-pa6-result-20261226.json) 8efba5f：5確定、4明示0＋Mul5座標別天体1F→正規語/文脈語保持0、欠測0、検索39.499秒＋詳細1.604秒・壁153.718秒。台帳fde9df2：1044一意・938確定/106HOLD。次Pa6 block19前半中難度 row181–185 HASH4151,23274,32016,32069,32532、B/C/Muse非重複。自然待ち、実証・連続2欠測停止、公開なし。
+
+- 01:50 JST Muse固定3 8839dc8 の実検索を直接送信確認。RP2はN52→RP1047、RP10は誤混入とのMuse回答だが原典・座標根拠がなく未認定、補足依頼済。C [block17後半5](fast-path-priority200-block17-last5-C-result-20261226.json) af90ba5：5確定、4明示0＋Pre6の同じ1F保持（裸語除去で改善なし）、欠測0、壁113秒。B [block18](fast-path-priority200-block18-B-result-20261226.json) c9299cc：10明示0確定、欠測0、壁89秒。台帳03033e8：1059一意・953確定/106HOLD。次C block19後半 row186–190 HASH32881,33762,4164,32262,32154、B block20 row191–200 HASH4187,31759,31796,32070,32542,33544,2816,24027,550,394、Pa6 block19前半・Muse新3と非重複。自然待ち・連続2欠測停止・公式制限尊重、公開なし。
