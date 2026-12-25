@@ -1,5 +1,5 @@
 # AstroBin検索最適化：共通再開台帳（GPT/dots・Muse）
-更新：2026-12-25 23:43 JST。優先64/64検索語選択完了、全4,692へ移行。現台帳265確定、47保留。他作業停止・公開設定変更なし。
+更新：2026-12-26 00:19 JST。優先64/64検索語選択完了、全4,692へ移行。現台帳565確定、65保留（630一意HASH）。以下の旧スナップショットより最新STATUSを優先。他作業停止・公開設定変更なし。
 
 ## 再開方法（どちらか片方のみでも続行可能）
 1. main最新版とこのRESUME、[STATUS](STATUS.md)、[代表画像STATUS](../pnmap-pn-image-audit/STATUS.md)、[共通判定基準](../PNMAP_AI_HANDOFF.md)、[軽量品質ゲート](QUALITY_GATE.md)を確認。
@@ -80,3 +80,8 @@ dots A/B/Ju1は巨大DOM/Load moreの連続タイムアウト、Bのフィルタ
 - [FAST_PATH](FAST_PATH.md) e89edf7：v2表記揺れ、v3非数値656隔離、RP原典照合、機械的入力HASH集合一致、固定Museテンプレート、作業済み自己タブ閉鎖、Muse連絡は冒頭【dots／ほうじ茶からの指示】を必ず付ける。最新STATUSを優先。
 - RP651原典/座標検証新規509件を順に検索中、既検索4、その他138確認待ち。現在A RP20d、B RP20e、Ju1 RP40b先頭20、C/Pa6 RP40c 各20、MuseRP30固定テンプレート。進行中は重複割当禁止。先行RP20+A10+B10は全件明示0・確定。原典の固有RP/RPJ名称を維持。
 - Muse固定20b完了19/1HOLD、誤転記対策済み、過去の却下監査を計数しない。承認前通知・終了報告をこのDot TL、指示はMuseアプリ直接。許可は指定監査保存のみ、実カード/結果を確認。
+
+## 2026-12-26 00:19再開点（最新）
+- [STATUS](STATUS.md) 561ab93、[全台帳](catalog-progress-ledger-20261225.jsonl) 2337747：565確定、65HOLD、630一意HASH。RP58j 44確定14HOLD、RP review20b19確定1HOLD。全dots担当が作業終了し監査保存済。Muse固定RP30 row11–30担当（先頭10済）。
+- Muse障害はChrome更新再起動後、GitHub読取とDot TL受信の両方で復旧確認。ユーザーが再発時に同じ手順を許可： [MUSE_WORKFLOW](MUSE_WORKFLOW.md) 71022c2。個人タブ記録・復元、旧タスク停止、読取テスト、連絡テスト。権限拡大や認証反復なし。
+- RP58jの未取得14は回復後小バッチで再試行、未検証のreview aliasは rp-pending-live-queue-20261225-2344.jsonl の最新台帳/担当差引。並列は少数から徐々に増やす。公開変更なし、他作業保留。
