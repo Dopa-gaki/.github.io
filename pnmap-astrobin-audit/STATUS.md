@@ -219,3 +219,5 @@
 - B Abell31広域905全ID、限定483との差423、5真強証拠を確認。既存候補に別名/固有題追加の限定488は旧全ID保持、ちょうど追加5のみ。監査 [candidate](dot-revalidation-Abell31-20261225-b-candidate.json) c418eea。広域残418未判定のためHOLD。
 - A Abell39 広540・限定522・ALL260全ID。差18全詳細、7T/4F/7U、限定で7実写喪失、ANDで多数明示作品喪失。監査 [delta](dot-revalidation-Abell39-20261225-r22-delta.md) de62f9e。合集b38bwxはAbell31実画も含む、Bに参照共有。
 - Abell6引継ぎ担当、広605全IDと候補324差281確定、被写体PK136+04.1検索502全ID取得、差281中277注釈一致・4非一致（wl4fu2 q2rskf s0i123 wiaxgg）。全634 union ID d9bd021、次非一致4と限定例外22の個別確認。44/64、残20。
+
+- B Abell31被写体ネイティブSh2-290 383全ID、候補488と共通377、広域差418中注釈一致5の画角/座標確認、fq7iij信号未同定。他413は正確ラベルなし（物理不在と断定しない）、subject-only1広角追加422347。監査 [subject](dot-revalidation-Abell31-20261225-b-subject.json) 7998114。合集b38bwx既存候補に含む。厳格保留。
