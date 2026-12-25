@@ -543,3 +543,5 @@
 - 01:42 JST C [block7後半5](fast-path-priority200-block7-last5-C-result-20261226.json) 9bf5461、5/5明示0確定、欠測0、検索31.216秒・壁55秒。台帳43747f6：999一意・895確定/104HOLD。block7全10回復済。次C block14後半 row136–140 HASH3205,2233,3102,2739,3101、Pa6前半5/B block13各10/Muse証拠照合と非重複。連続2欠測停止、並列3担当実測比較、公開なし。
 
 - 01:43 JST C [block14後半5](fast-path-priority200-block14-last5-C-result-20261226.json) 84d2dc7：5/5明示0確定、欠測0、検索26.995秒・壁48秒。台帳7fadd62：1004一意・900確定/104HOLD。次C block15前半 row141–145 HASH3225,2603,2992,3127,2719、B block13・Pa6 block14前半と非重複、独立タブ・自然待ち・連続2欠測停止。公開なし。
+
+- 01:43 JST Muse固定2の実UI返答表を確認：2795/2699 ともANY true・明示0 true・N0、actualURL一致/queryExact/TD off/secondsはnull。[報告監査](fast-path-muse-priority2-diagnostic-reported-20261226-0143.json) 457652d に保存。確定未加算、後日必要な実測のみdotsが担当。Muse新規生検索の実証が不足しているため、別名原典・候補準備に振り分ける方針、既存結果を推測で確定しない。公開なし。
