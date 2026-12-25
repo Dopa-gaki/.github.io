@@ -118,3 +118,5 @@
 - STATUS同時更新で21:30/33/34節が再消失したため再統合。次回は必ず書込直前にmainから最新本文とblob SHAを読み、差分追記し、他の担当記録を保持する。競合時は最新を再取得して追記。 
 - A Abell33：広域/限定OR172全タイトル（明示157、別主対象12、合集3未判定）、ALL82（明示75、別5、合集2）。OR維持候補、合集詳細等保留。[dot-revalidation-Abell33-20261225-r21.md](dot-revalidation-Abell33-20261225-r21.md) ea66059、次Abell39。
 - Pa6：採用候補OR61（実写60、信号未確認1、無関係0）確定・監査読戻し済。判断未完sedih5を保留し厳格完了+0。
+
+- B担当停止：Abell21限定ANY881中先頭200ID、199対象明示（Medusa含む）、未判定1。旧検索通称Medusa Nebula欠落、次回の候補にする。監査 [dot-revalidation-Abell21-20261225-b-partial.json](dot-revalidation-Abell21-20261225-b-partial.json) c815d75。担当4件（PuWe1/Sh2-216/Abell31/Abell21）全て部分監査保存、厳格+0、保留4。3頁目以降タイムアウトと公開フィルタ編集のログイン要求で停止。次はPuWe1詳細23件/ALL、Sh2-216残122、Abell31/21ページ続き。再試行連発せず回復待ち。
