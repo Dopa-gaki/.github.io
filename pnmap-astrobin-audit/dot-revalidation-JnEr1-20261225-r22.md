@@ -48,3 +48,50 @@ Uninspected additional final OR 52 title candidates are recorded by membership; 
 
 ## Decision and next
 Strong actual-target evidence lost by original TD, 12 detailed cases recovered plus one beyond broad; final 849 not yet adoptable because misses 2 more target posts, plus 56 omitted overall includes 48 uninspected and 3 annotation/possible field/no signal. Existing 880 lacks 25 found by expanded TD including 1 confirmed target, thus broad retention alone also not optimal. Proposed next search: broaden ANY with all established correct alias/cat/format terms, retaining those with no results; separately compare "Headphones" standalone and abbreviated "Headphone" to recover mwp4ag. t8berq contains existing PK phrase yet omitted by TD; cannot assume more TD synonyms solve the index issue. Consider full expanded broad OR and native coordinate filter if supported; reject settings if known target lost. Negative terms under ANY increased displayed count and were not effective; avoid deleting historically correct alias to remove noise. ALL 272 loses 525 of TD797 and still includes F. Absolute K/R strict counts unknown until remaining title/field details; ID coverage final vs original broad 824/880=93.64%, vs old TD 797/797=100%; final OR includes 25 beyond original broad. Broad true-evidence lower bound from prior top20 plus 12 recovered distinct + 2 omitted strong = 34 (not separately independently visual), expanded TD known 20? top20 prior broad may include final all; verify using TSV. No claim all 849 actual. HOLD, retain current public settings. 
+
+## Expanded broad ANY — 917, no loss of prior known members
+Final TD candidate 849 did not preserve all evidence-supported images, so tested native ANY with title/description restriction OFF, all 25 terms above plus "Headphones" and "Headphone" (27 total). [Actual URL](https://app.astrobin.com/search?p=eJyFU0tuwjAQXfQs7s4oCbSwYRE%2Boi3IigQbliZMm0jGiWKDoJfo%2FXoaxoSPIJkgRfbM%2B4yTyfj%2F5c%2FC3vZZd8CCYCfVFnBn7dCtb0Ncv%2FS48MuQBd4Nw6QCZxoMH29WUJhMUwLMGiQfINd5gjpEBKy2SlICQymiqf%2FeYcGg7bceq0dTdyTJCgwnSLd6lN15iZIP8Ew0HjUTnCTv%2B0g1MaSbeLHyshJFI3ApVv%2Bl7u0q7rsekiyv5XhNo4ZVzP1jTKKmOagMW6Pq6bgZcg7POD4u2EgbJ4tDfrsmoVhe2UyrwxxkESefepFaBSbU6xGYuEhzm2balK5vqQyw7ug1lz%2FQ90%2FbPP3F0POOQcPlPA%3D%3D).
+All 917 IDs enumerated/unique. All 880 old broad and all 849 final TD retained (including confirmed omitted mwp4ag/t8berq from old broad); 37 new vs old broad, including 25 new from TD final above +12 additional. Full 917-row membership file updated to add column, not repeated local-only logs. All 37 new individually reviewed; 28 target strong evidence (one direct image, others target title/coordinate; not all physical-pixel individually verified), 6 clear false, 3 unresolved. This means marginal target-evidence precision 28/37 =75.68%, false 6/37=16.22%, unresolved 3/37=8.11%. Candidate captures all known old targets and improves recovery. Caveat: old broad 880 contains remaining ambiguous cards and unrelated items; overall precision unknown. User says retain real alternative names and catalog formats even if temporarily yielding zero results; these established terms were not removed.
+
+### 25 additions beyond old broad, all details reviewed
+Strong target=24, F=1. IDs and evidence (all positions from actual AstroBin detail pages):
+- 12127 PLN 164+31.1 center 7h57m52s +53°25′12″, 0.75×0.75°.
+- 181782 PLN 164+31.1 center 7h57m45s +53°24′40″, 1.30×0.88°.
+- 36796, 38489, 39364: direct catalog title PLN164+31.1; detail no plate position displayed; metadata strong, not independent visual check.
+- z97zb3 Headphone Jones Emberson PK164+31+1, 7h57m44s +53°25′42″, 1.18×0.82°.
+- 86533 Emberson-Jones1, 7h57m53s +53°25′15″, 0.57×0.43°.
+- vib9f5 PK164 HOO, 7h57m49s +53°23′49″, 0.62×0.64°.
+- g9hxa5 PK164+31 aka Jones Ember, 7h57m51s +53°25′19″, 0.38×0.22°.
+- 130325 pk164 etc, 7h59m10s +53°25′34″, 2.09×1.39° (covers Ju centered coordinate).
+- vd6f4a PK164, 7h56m16s +53°39′04″, 0.75×0.75° (field includes target).
+- 302140 PK164 HOO, 7h57m41s +53°25′12″, 0.51×0.51°.
+- 292588 PK164, 7h57m53s +53°25′01″, 0.88×0.65°.
+- 302138 PK164 HaR/G/BOIII, 7h57m41s +53°25′12″, 0.51×0.51°.
+- 36027 PK164.8+31.1 (Jones-Emberson1), 7h57m45s +53°24′29″, 0.57×0.43°.
+- dna7fz Jones-Emberson1 explicit title, no plate center displayed, title-strong only.
+- 1ju7dn typo PK164+13.1, actual center 7h57m47s +53°25′52″, 0.98×0.65°.
+- nvnpsc Head Phones Nebula, 7h57m56s +53°26′07″, 0.72×0.64°, author says PN in Lynx.
+- x9bt8u Head Phone Nebula RGB, 7h57m52s +53°24′58″, 1.22×0.83°.
+- 7571 PK164; no center shown, actual 620×475 image inspected: characteristic red symmetric double-lobed shell and blue central zone, consistent with JnEr1.
+- v7k3ts PK164 HOO, 7h57m51s +53°25′08″, 0.58×0.49°.
+- 8tsd84 PK164, 7h57m52s +53°25′16″, 1.53×1.06°.
+- 288591 PK164, 7h57m49s +53°25′41″, 1.65×1.28°.
+- 330714 PK164 PN, 7h57m52s +53°25′29″, 0.40×0.30°.
+- wal7qd F, explicitly Jones1 not Jones-Emberson1, centered 23h35m56s +30°27′55″.
+
+### 12 further additions beyond union of old broad and new TD
+- z7v5ce Headphones, center 7h57m53s +53°25′44″, 0.86×0.48°. T strong.
+- n4xoay Headphone Planetary Nebula, center 7h58m21s +53°25′41″, 1.06×0.68°. T strong.
+- baiwyy THE HEADPHONES, center 7h57m52s +53°25′30″, 0.47×0.37°. T strong.
+- ttfeth Headphones crowned with cluster, center 7h58m57s +53°25′16″, 0.67×0.74°. T strong.
+- 9c7r1k Barnard150, center 20h50m27s +60°09′11″, 1.53×1.00°. F.
+- uj17d5 LDN43 cosmic bat, no solved center displayed. U, other-main-target.
+- d5v1dz M17 bear wearing headphones, center 18h20m47s −15°47′27″, 2.61×1.81°. F.
+- 1kders astrophotographic music video, author says listen via headphones; montage not verified frame by frame. U.
+- okb1fl Sun rotation timelapse; headphone audio recommendation. F.
+- 8nz4i2 astrophotos 2.5D montage; headphone audio recommendation, frame-by-frame not verified. U.
+- 3bd5kq M27, center 19h59m36s +22°42′32″, 0.74×0.45°; headphones used in unrelated comment. F.
+- 4f8pfo Finding Orchard Hill Observatory, Walkman headphones historical anecdote, documentary of observatory not targeted PN imagery. F.
+
+## Updated recommendation and stop
+Expanded broad OR 917 is current **recall-first proposal** (no loss of any old broad/TD known targets; +28 strong evidence-targets and +6 clear false/+3 U). K known additional 28 relative to old broad, R for old broad ID membership 880/880=100%, final TD 849/849=100%; total target precision remains uncertified, not claimed strict. Direct numeric comparison shows no better verified high-recall candidate yet. Expanded broad does not solve existing unrelated comet/Jones1 results; if a coordinate restriction is considered, must preserve unplate-solved and collage actual sources; avoid blanket exact-name AND or negative text that has shown unexpected semantics. Further check old non-explicit title exceptions and 56 residual broad-only posts, candidate noise reduction preserving all strong targets. All remaining actual unknowns retained, HOLD strict completion. No public PNmap setting change.
