@@ -615,3 +615,5 @@
 - 02:06 JST Ju1 [300 block16後半](fast-path-priority300-block16-last5-Ju1-result-20261226.json) ae73534：5明示0、欠測0、検索19.751秒・browser壁25.701秒（保存前）。台帳a074179：1222一意・1114確定/108HOLD。次Ju1 priority300 block18前半 row171–175 HASH3103,2203,2895,2933,2324、5担当/Muse非重複、自然待ち・連続2欠測停止。公開なし。
 
 - 02:07 JST B [300 block15](fast-path-priority300-block15-B-result-20261226.json) e065592：10明示0、欠測0、検索54.012秒・壁105秒、台帳b69ba8d（1232一意/1124確定/108HOLD）。STATUS更新409のため最新main再読・追記。Pa6 [300 block16前半](fast-path-priority300-block16-first5-pa6-result-20261226.json) d3a2424：5明示0、欠測0、検索28.634秒・壁86.695秒。台帳460bc85：1237一意・1129確定/108HOLD。次B block19 row181–190 HASH3183,2240,8206,2994,2346,10046,2379,2935,3162,3222、Pa6 block18後半 row176–180 HASH2966,2329,2779,32722,3157、Ju1前半/C17a/Abell17b/Muse非重複、自然待ち、連続2欠測停止、公式制限尊重。公開なし。
+
+- 02:07 JST C [300 block17前半](fast-path-priority300-block17-first5-C-result-20261226.json) 8c0d06e：5明示0、欠測0、検索30.374秒・壁53秒。5GPT試験下でも4担当同水準。台帳b46add1：1242一意・1134確定/108HOLD。次C block20前半 row191–195 HASH8530,2391,2455,3134,2348、他担当非重複、自然待ち・連続2欠測停止、公開なし。
