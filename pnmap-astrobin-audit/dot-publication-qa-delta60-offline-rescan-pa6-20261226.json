@@ -1,0 +1,1904 @@
+{
+  "scope": "Publication QA old delta60, independent offline rescan of all cited original evidence files",
+  "source": "astrobin-publication-QA-delta60-fixed-20261226.json",
+  "checkedAtUTC": "2026-12-25T19:56:39.579Z",
+  "actualSearches": 0,
+  "publicChanges": false,
+  "metrics": {
+    "rows": 60,
+    "queuedDeltaTerms": 325,
+    "originalFilesRead": 57,
+    "actualURLOccurrencesDecoded": 297,
+    "decodeErrors": 0,
+    "distinctDecodedQueryScope": 280,
+    "priorSelectedExactQueryScopeFound": 54,
+    "deltaOrExpandedExactQueryScopeFound": 0,
+    "mechanicalClearCandidates": 0,
+    "priorSelectedURLStillMissing": 6
+  },
+  "method": "Downloaded all 57 source files cited in the queue and parsed every existing AstroBin search URL (297 occurrences), independent DEFLATE decode then MessagePack text param. Compared exact literal term sets (order-insensitive, no alias normalization), matchType and TD flag against each delta/expanded/unrestricted candidate. No exact matches. Prior selected query-scope recovered for 54 rows, already recognized by queue; 6 still missing. No current observed result inferred from URL presence alone; no query or flags changed, no F classification invented.",
+  "sourceFiles": [
+    {
+      "file": "fast-path-reuse10a-result-20261225.json",
+      "sha": "b41de49b8334e3db30e36236a5aea891982813a7"
+    },
+    {
+      "file": "dot-native-comparison-20261225-b28.jsonl",
+      "sha": "3ba55bf6270c4daf9c8a7a17231adcd47ddadbde"
+    },
+    {
+      "file": "dot-native-comparison-20261225-b27.jsonl",
+      "sha": "f8d6e10ad91044ab5ad1221621e19ccd1d94d5d6"
+    },
+    {
+      "file": "dot-native-comparison-20261225-b29.jsonl",
+      "sha": "37693f6e5be768e667568972534966913667bedc"
+    },
+    {
+      "file": "priority64-roster-2026-12-25.md",
+      "sha": "c6f67fc1e2d75d72051db371c88f27468722b3d7"
+    },
+    {
+      "file": "dot-revalidation-comparison-20261225-r09.jsonl",
+      "sha": "ae2146286f17281b58138c700d9b03a429fc79ef"
+    },
+    {
+      "file": "revalidated-Lo12-20261225.json",
+      "sha": "255d2cf2b1337de157d4bff50b14352ed6ed7040"
+    },
+    {
+      "file": "fast-path-reuse-b30-20261225.md",
+      "sha": "c85f4f8f3cc42e1fc171511709d7d743fe7a26f4"
+    },
+    {
+      "file": "revalidated-Sp3-20261225.json",
+      "sha": "c82e840f97c339de2c2d3c4c7803497d4eaaf899"
+    },
+    {
+      "file": "revalidation-assigned8-20261225-SB3.json",
+      "sha": "54b331c412e98dcab9c03dd22fdd5b9f1b8abf3d"
+    },
+    {
+      "file": "dot-revalidation-comparison-20261225-r05.jsonl",
+      "sha": "d2d6a529122fe8f53ced1a1713e1ed88c5da7ff2"
+    },
+    {
+      "file": "revalidated-Lo17-20261225.json",
+      "sha": "c350f917d41828c0b3582df697de1b6aad7b9c3f"
+    },
+    {
+      "file": "dot-revalidation-comparison-20261225-r01.jsonl",
+      "sha": "e6149312fee03b82d2080991bf646f4cdfe80e84"
+    },
+    {
+      "file": "revalidated-Lo11-20261225.json",
+      "sha": "fe234afa8c53239d1b3cf378b4db2f3ec823a11e"
+    },
+    {
+      "file": "dot-revalidation-comparison-20261225-r08.jsonl",
+      "sha": "0604eceb9fffe550c877b4404dc4d6de375169d0"
+    },
+    {
+      "file": "dot-revalidation-comparison-20261225-r04.jsonl",
+      "sha": "1793f45017b4a2d02789b2b6fc4c5aa9cfa7854d"
+    },
+    {
+      "file": "dot-revalidation-comparison-20261225-r03.jsonl",
+      "sha": "26e3c073fba7fb83e216cf42150fb38e97a2ec51"
+    },
+    {
+      "file": "dot-revalidation-comparison-20261225-r06.jsonl",
+      "sha": "88ee1f6daa2b58b27e0e3ba32964b3f3af2afdc2"
+    },
+    {
+      "file": "dot-revalidation-comparison-20261225-r02.jsonl",
+      "sha": "2dd8d3164ed64aa2790be5eb2fc6d822eb627d3b"
+    },
+    {
+      "file": "revalidated-Lo8-20261225.json",
+      "sha": "84ec12fee316b6e8a4adf310d56697b204332e2e"
+    },
+    {
+      "file": "revalidated-IC972-20261225.json",
+      "sha": "621699f52f381f0eff1de0d63421a0ea6bfa8247"
+    },
+    {
+      "file": "revalidated-Ou3-20261225.json",
+      "sha": "a3646d0148a0c25a65572f320246ae41c5029219"
+    },
+    {
+      "file": "revalidation-assigned8-20261225-Lo6.json",
+      "sha": "d9c763f2f6309ce09364806562d477c3c9aa0bcb"
+    },
+    {
+      "file": "revalidation-assigned8-20261225-Lo16.json",
+      "sha": "2950abd6d45cec48e4beb87e247eee0d6a27248c"
+    },
+    {
+      "file": "revalidation-assigned8-20261225-Lo3.json",
+      "sha": "d6edf113f58cc60ddbaea7b1e005c03d726fc603"
+    },
+    {
+      "file": "revalidation-assigned8-20261225-Pu1.json",
+      "sha": "3b1b61ca13dce89d0990f0e423e96d04bbe9361c"
+    },
+    {
+      "file": "revalidation-assigned8-20261225-Kn61.json",
+      "sha": "f1ac9ae5a32e8ebf3d01bf1220768aaabfc27c98"
+    },
+    {
+      "file": "dot-revalidation-comparison-20261225-r15.jsonl",
+      "sha": "d53c09804409b12b8acb395f56aabc515841a747"
+    },
+    {
+      "file": "revalidated-Kn9-20261225.json",
+      "sha": "822660ac619572dcf36515f2ed82b6283672ace4"
+    },
+    {
+      "file": "revalidated-Hf69-20261225.json",
+      "sha": "ae3d54c653d6d8104c9b3fa0fda0a2df41d212f2"
+    },
+    {
+      "file": "dot-revalidation-Ou2-20261225-r25-final.md",
+      "sha": "9c451149dd362a134a6d4bdd0e0b47a2d953c0df"
+    },
+    {
+      "file": "revalidated-Mz3-20261225.json",
+      "sha": "30ab7224146da55b2cbaca33dd63e61243a50d5e"
+    },
+    {
+      "file": "revalidation-large12-20261225.jsonl",
+      "sha": "0e6dbf036ae7ee41e070151184e18e234ee0a67b"
+    },
+    {
+      "file": "revalidation-group-c-20261225-Fg1-r24.md",
+      "sha": "fc1839a5a67e86b2c6d17efd2cf897a57f06ef7d"
+    },
+    {
+      "file": "revalidation-assigned8-20261225-Sp1.json",
+      "sha": "5d986fa0cd09da0aa14202169f8d5022fa7ffba6"
+    },
+    {
+      "file": "dot-pa6-r22-final-20261225.md",
+      "sha": "c7e950ebcb618f2e211bc0d9c31fb734bdf3f50e"
+    },
+    {
+      "file": "revalidated-Kn26-20261225.json",
+      "sha": "e8fa4b33b8b928f4c763f6e860a1067298442a10"
+    },
+    {
+      "file": "dot-legacy-and-supplement-20261225.md",
+      "sha": "78ee8a59e923f4b536adc1a44db6ba20714fde81"
+    },
+    {
+      "file": "revalidated-Lo5-20261225.json",
+      "sha": "bf5edc3db9c1a3093dbc425a6a17fab045742f9f"
+    },
+    {
+      "file": "dot-revalidation-Abell7-20261225-r23-precision.md",
+      "sha": "a2e63f9def2dd356cf253644f8343d443e1850c1"
+    },
+    {
+      "file": "dot-revalidation-PuWe1-20261225-r24.json",
+      "sha": "a5c49c6736e22727ff9efa8cfcb55e7855760462"
+    },
+    {
+      "file": "dot-revalidation-Hb5-20261225-r23.json",
+      "sha": "43705a7b4fcd4b1439d3ff5c9332f5e3e4ce2168"
+    },
+    {
+      "file": "dot-revalidation-Abell33-20261225-r22-final.md",
+      "sha": "c4b142a1e4bf46bde9320c7679dd283b25e0473f"
+    },
+    {
+      "file": "dot-revalidation-Jn1-20261225-r23-final.json",
+      "sha": "2ce4bf165d1ecea2e9265e5aff7ecb436934f836"
+    },
+    {
+      "file": "dot-revalidation-Abell39-20261225-r23-final.json",
+      "sha": "44cbe907cd557439a1cfcf691a3dc5d63936a86a"
+    },
+    {
+      "file": "revalidation-group-c-20261225-HFG1-r25.md",
+      "sha": "666ac45862e59d21b989bbc268641b4e4329ea65"
+    },
+    {
+      "file": "dot-revalidation-Abell6-20261225-r24-final.json",
+      "sha": "3549d92ec92bfd11f67c8b2dcd22c8a7113904f2"
+    },
+    {
+      "file": "dot-revalidation-Abell31-20261225-b-alias-attribution.json",
+      "sha": "6c8d3bf3c3435c5789e2b840339853e38dd8c639"
+    },
+    {
+      "file": "dot-revalidation-Abell31-20261225-b-spelling-final.json",
+      "sha": "a48e3f4a6aa4e03bffc1d1ff10891ad96c27962e"
+    },
+    {
+      "file": "dot-revalidation-JnEr1-20261225-r23-precision.md",
+      "sha": "d91fd4b7cfbea1ed2bedc02f88a07e239e3d982a"
+    },
+    {
+      "file": "dot-revalidation-JnEr1-20261225-r22.md",
+      "sha": "1af37b14aa531f720c454e0e417a9fbc71169446"
+    },
+    {
+      "file": "dot-revalidation-IC289-20261225-r24-final.md",
+      "sha": "790fb53bfe985b76dfe2881e7f2693bf8c51ba1e"
+    },
+    {
+      "file": "dot-revalidation-Abell21-20261225-c-r26-broad-scope.md",
+      "sha": "434f982e4c30f0973eea6fdc9f6a7b3d525717b7"
+    },
+    {
+      "file": "dot-revalidation-Abell21-20261225-b-final-spellings.json",
+      "sha": "09b9ec1457d4c3592f2656f043a80225a69c1475"
+    },
+    {
+      "file": "dot-revalidation-groupB-20261225-candidate-decisions.json",
+      "sha": "8e630877fef66cc20df97b49c44f5e0337c9e12c"
+    },
+    {
+      "file": "dot-revalidation-Ju1-20261225-r23.md",
+      "sha": "de4e06391bea437385f66111ab018617323c8a90"
+    },
+    {
+      "file": "dot-revalidation-M97-20261225-r24.json",
+      "sha": "d227c13bc86ab845feea586ddb576b5b9febb907"
+    }
+  ],
+  "rows": [
+    {
+      "h": 10886,
+      "n": "Kn 41",
+      "deltaTerms": [
+        "Kn-41"
+      ],
+      "priorCount": 0,
+      "priorIDsComplete": true,
+      "priorSelectedURLMatches": [
+        {
+          "file": "fast-path-reuse10a-result-20261225.json",
+          "blob": "b41de49b8334e3db30e36236a5aea891982813a7",
+          "url": "https://app.astrobin.com/search?p=eJylUssKwjAQBP8l3ixpVOzFQ1UQKYhQLx5jXWshbksaxfp7%2FoVf49biA03tQUhmh53ZTAK5ti4GTmbIBiMmxFGqA1BlXb%2FE%2FphwMWeCTzn3nC4TI7fneFWfuu8G2j89jYbykOaMhoRaOUCiPZcgUxLBSF0QR1gflPywWgyCP%2BYt17JLAf6VVhdlyen8FdSpS%2FoWAp3iGnQM2vrgp%2FqSaJVkL020WxbZ62v589VTTVEVIUgd7Wa4TIyC3MfNBPJIJ5lJUsyrqa1UObDBpJ3JGIbuvYTJmSjnN9e9tM0%3D",
+          "page": "1"
+        }
+      ],
+      "candidateExactMatches": [],
+      "mechanicalClear": false,
+      "remaining": [
+        "unmeasured_literal_formal_terms"
+      ],
+      "reason": "No exact historical URL for pending literal delta or expanded term set in same mode/TD scope. Keep original queue; do not sum counts or equate aliases."
+    },
+    {
+      "h": 10920,
+      "n": "Pa 13",
+      "deltaTerms": [
+        "Pa-13"
+      ],
+      "priorCount": 0,
+      "priorIDsComplete": true,
+      "priorSelectedURLMatches": [
+        {
+          "file": "fast-path-reuse10a-result-20261225.json",
+          "blob": "b41de49b8334e3db30e36236a5aea891982813a7",
+          "url": "https://app.astrobin.com/search?p=eJylk78KwjAQxgefJW4taf2Hg0NVEBcR6uJ41lODMZY2ivVRfRqvFq1Ikg5Ccjnyu7vvy5BH66TxpkdsMGZheAV5QTpZJypjb0JxuWAhn%2FFu4Hc9PvT71S3dfWPajooGXM9vHO%2Bebmtv9O627m5vMu70bYNAadChkEpQqCErKFe4uUj4KTUUhPzdb7BkQfCXmk3KoOP9JeTZlAwAdHIQydH83IrVgFaZnEqwKtL6E0SL9YeelSxihCw5zNVKaIl5pLZTzJNMpFqcVV517UDmyAbTdgp7HAWvIxZ3Sjl%2FAmOg1Nc%3D",
+          "page": "1"
+        }
+      ],
+      "candidateExactMatches": [],
+      "mechanicalClear": false,
+      "remaining": [
+        "unmeasured_literal_formal_terms"
+      ],
+      "reason": "No exact historical URL for pending literal delta or expanded term set in same mode/TD scope. Keep original queue; do not sum counts or equate aliases."
+    },
+    {
+      "h": 23405,
+      "n": "Pa 130",
+      "deltaTerms": [
+        "Pa-130"
+      ],
+      "priorCount": 0,
+      "priorIDsComplete": true,
+      "priorSelectedURLMatches": [
+        {
+          "file": "fast-path-reuse10a-result-20261225.json",
+          "blob": "b41de49b8334e3db30e36236a5aea891982813a7",
+          "url": "https://app.astrobin.com/search?p=eJylk78OgjAQxgefpW6YAv6ZHFAT40JMYHE88dTGWghUAz6qT%2BMhCRpDy2DSXi%2F93d33dehzUGos9ZzNFszz7iBvSCfzgzpOlhS3IfP4mo%2Fd0dTh%2FshvbunuG9O2VPTgz%2Fze8fbppvZe73br9vY%2B41bfJgiUuj6nmElQqCGvKFe4v0n4qe0o8Hg7oMOUicF%2Fgka1LinnPy3HKNZFQCdnkVwMr27gF6FVJ9eaxFX2%2BQ9BuGtpqmQVIeTJeaNioSUWgTqssEhykWmRqqLpOoIskM1WwwxOOHffRyQelHL%2BAs6C1p4%3D",
+          "page": "1"
+        }
+      ],
+      "candidateExactMatches": [],
+      "mechanicalClear": false,
+      "remaining": [
+        "unmeasured_literal_formal_terms"
+      ],
+      "reason": "No exact historical URL for pending literal delta or expanded term set in same mode/TD scope. Keep original queue; do not sum counts or equate aliases."
+    },
+    {
+      "h": 23419,
+      "n": "Pa 144",
+      "deltaTerms": [
+        "Pa-144"
+      ],
+      "priorCount": 0,
+      "priorIDsComplete": true,
+      "priorSelectedURLMatches": [
+        {
+          "file": "fast-path-reuse10a-result-20261225.json",
+          "blob": "b41de49b8334e3db30e36236a5aea891982813a7",
+          "url": "https://app.astrobin.com/search?p=eJy7xXSwJLWixFbV3EnVyKgsMac0FUirGjuCSFNnIBngp2pk4G5gaqBnpGtoqGcJEQWKIUsDMR4VBKRBBhA0Hr%2FpOGUTgUxDExMgWZCTmJdaklhUCWTnpSaV5iSiqcWiwMgAbgAWZ%2BGSS6TMQpy2YbNKlzK7dHFahk0msSQ5IzM5G4evIZJIMkAEYuSCZEIqCxAJy9EvEi6bn5dTGZyaWJSc4ZkXklmSk1rsmJfiklqcXJRZUJKZn1cM0ZWWmFOcqmruolaQmJ5qawimgjOrgEwDAwBeebLP",
+          "page": "1"
+        }
+      ],
+      "candidateExactMatches": [],
+      "mechanicalClear": false,
+      "remaining": [
+        "unmeasured_literal_formal_terms"
+      ],
+      "reason": "No exact historical URL for pending literal delta or expanded term set in same mode/TD scope. Keep original queue; do not sum counts or equate aliases."
+    },
+    {
+      "h": 33766,
+      "n": "Su 10",
+      "deltaTerms": [
+        "Su-10"
+      ],
+      "priorCount": 0,
+      "priorIDsComplete": true,
+      "priorSelectedURLMatches": [
+        {
+          "file": "dot-revalidation-comparison-20261225-r09.jsonl",
+          "blob": "ae2146286f17281b58138c700d9b03a429fc79ef",
+          "url": "https://app.astrobin.com/search?p=eAEBsABP%2F9mudGV4dD0lN0IlMjJ2YWx1ZSUyMiUzQSUyMiU1QyUyMlBOJTIwRzI2MS4zLTEzLjQlNUMlMjIlMjAlNUMlMjJQTiUyMEclMjAyNjEuMy0xMy40JTVDJTIyJTIwJTVDJTIyUE5HJTIwMjYxLjMtMTMuNCU1QyUyMiUyMiUyQyUyMm1hdGNoVHlwZSUyMiUzQSUyMkFOWSUyMiU3RCZwYWdlPTEmcGFnZVNpemU9MTAwmucqcQ%3D%3D",
+          "page": "1"
+        }
+      ],
+      "candidateExactMatches": [],
+      "mechanicalClear": false,
+      "remaining": [
+        "unmeasured_literal_formal_terms"
+      ],
+      "reason": "No exact historical URL for pending literal delta or expanded term set in same mode/TD scope. Keep original queue; do not sum counts or equate aliases."
+    },
+    {
+      "h": 1085,
+      "n": "Lo 12",
+      "deltaTerms": [
+        "Kohoutek1-33",
+        "Kohoutek-1-33",
+        "Longmore-12",
+        "PK340+10 1"
+      ],
+      "priorCount": 0,
+      "priorIDsComplete": true,
+      "priorSelectedURLMatches": [
+        {
+          "file": "revalidated-Lo12-20261225.json",
+          "blob": "255d2cf2b1337de157d4bff50b14352ed6ed7040",
+          "url": "https://app.astrobin.com/search?p=eJyFUtsKgjAYht5lXaXsUGgXXlhGRFGB3nQpNlLSTeaK6lF7mrYWSbkIxn%2F4Dv8%2F2O69gaQXGQBvAjA%2Bp%2BWJqgxIqONoquISYIgcQkynmhdsw3jOT5Ie7Y6tnkSGEOAJgi7qsD%2BpWbzRTn%2FsoGGXsuIfu%2FR1vvm1KudK4Ppmp28VmCG%2FNX8EK65X4w5qgRwLxg4VF9Q%2BwnAtoY4uqlRmeXKt20cM17s3y1l5jWkqsnzBkkKWtAnZPqJNJopaFpw1xiWF%2BgRe1K%2FTAw3QM8XFTZUQPgA354Iw",
+          "page": "1"
+        }
+      ],
+      "candidateExactMatches": [],
+      "mechanicalClear": false,
+      "remaining": [
+        "unmeasured_literal_formal_terms"
+      ],
+      "reason": "No exact historical URL for pending literal delta or expanded term set in same mode/TD scope. Keep original queue; do not sum counts or equate aliases."
+    },
+    {
+      "h": 1187,
+      "n": "SB 41",
+      "deltaTerms": [
+        "SB-41",
+        "PK354-10 1",
+        "PK354-10.1",
+        "PK 354-10.1"
+      ],
+      "priorCount": 0,
+      "priorIDsComplete": true,
+      "priorSelectedURLMatches": [
+        {
+          "file": "fast-path-reuse-b30-20261225.md",
+          "blob": "c85f4f8f3cc42e1fc171511709d7d743fe7a26f4",
+          "url": "https://app.astrobin.com/search?p=eAEB9wAI%2F9n1dGV4dD0lN0IlMjJ2YWx1ZSUyMiUzQSUyMiU1QyUyMlBOJTIwRzM1NC43LTEwLjAlNUMlMjIlMjAlNUMlMjJQTiUyMEclMjAzNTQuNy0xMC4wJTVDJTIyJTIwJTVDJTIyUE5HJTIwMzU0LjctMTAuMCU1QyUyMiUyMCU1QyUyMlBLJTIwMzU0LTEwJTIwMSU1QyUyMiUyMCU1QyUyMlNCJTIwNDElNUMlMjIlMjAlNUMlMjJTQjQxJTVDJTIyJTIyJTJDJTIybWF0Y2hUeXBlJTIyJTNBJTIyQU5ZJTIyJTdEJnBhZ2U9MSZwYWdlU2l6ZT0xMDBeMziw",
+          "page": "1"
+        }
+      ],
+      "candidateExactMatches": [],
+      "mechanicalClear": false,
+      "remaining": [
+        "unmeasured_literal_formal_terms"
+      ],
+      "reason": "No exact historical URL for pending literal delta or expanded term set in same mode/TD scope. Keep original queue; do not sum counts or equate aliases."
+    },
+    {
+      "h": 1100,
+      "n": "Sp 3",
+      "deltaTerms": [
+        "He2-341",
+        "He-2-341",
+        "Henize2-341",
+        "Henize-2-341",
+        "Shapley-3",
+        "PK342-14 1"
+      ],
+      "priorCount": 0,
+      "priorIDsComplete": true,
+      "priorSelectedURLMatches": [
+        {
+          "file": "revalidated-Sp3-20261225.json",
+          "blob": "c82e840f97c339de2c2d3c4c7803497d4eaaf899",
+          "url": "https://app.astrobin.com/search?p=eJyFks2KwjAQx8F3qbdIPtqqhx7iuriy4IoRxGOowRa6sbRRtvuYe9yn2ckWP6iJQpiZ%2FH%2FMZDLMb%2B%2FHqC%2BTBMNJQOlJFkcFPmDc2ugF7HIxCyhmIR1EiIQD1qognTGEsyf4UYFX8QExpWOE43vk1OcrLuBCRpgxFBFMHNwLl%2B9tN7aXe%2BYB1yY9PXblN6VtAmJhtxQQj4zcur9O%2Fu2DN5%2B0g%2BrQzYpvrRwjFo8dzAuQk4hMloVq7ItucpHh2OBTmjRbN%2BV11fhie6EHXTRCySrN5nqdm0LVXO%2Bmqk6rvDT5QddtlqlgVYfTfin3KiH%2FTsBAEoLxH8CBpPM%3D",
+          "page": "1"
+        }
+      ],
+      "candidateExactMatches": [],
+      "mechanicalClear": false,
+      "remaining": [
+        "unmeasured_literal_formal_terms",
+        "measured_old_narrower_selection_policy_review"
+      ],
+      "reason": "No exact historical URL for pending literal delta or expanded term set in same mode/TD scope. Keep original queue; do not sum counts or equate aliases."
+    },
+    {
+      "h": 4255,
+      "n": "SB 3",
+      "deltaTerms": [
+        "PK0-6 2",
+        "PK 0-6 2",
+        "PK0-6.2",
+        "PK0-06 2",
+        "PK 0-06 2",
+        "PK0-06.2",
+        "PK 0-06.2",
+        "PK000-6 2",
+        "PK 000-6 2",
+        "PK000-6.2",
+        "PK000-06 2",
+        "PK000-06.2"
+      ],
+      "priorCount": 0,
+      "priorIDsComplete": true,
+      "priorSelectedURLMatches": [],
+      "candidateExactMatches": [],
+      "mechanicalClear": false,
+      "remaining": [
+        "selected_actual_URL_not_recovered",
+        "unmeasured_literal_formal_terms",
+        "measured_old_narrower_selection_policy_review"
+      ],
+      "reason": "No exact historical URL for pending literal delta or expanded term set in same mode/TD scope. Keep original queue; do not sum counts or equate aliases."
+    },
+    {
+      "h": 72,
+      "n": "SB 6",
+      "deltaTerms": [
+        "SB-6",
+        "PK1-5 2",
+        "PK 1-5 2",
+        "PK1-5.2",
+        "PK 1-5.2",
+        "PK1-05 2",
+        "PK 1-05 2",
+        "PK1-05.2",
+        "PK 1-05.2",
+        "PK001-5 2",
+        "PK 001-5 2",
+        "PK001-5.2",
+        "PK 001-5.2",
+        "PK001-05 2",
+        "PK001-05.2",
+        "PK 001-05.2"
+      ],
+      "priorCount": 0,
+      "priorIDsComplete": true,
+      "priorSelectedURLMatches": [
+        {
+          "file": "fast-path-reuse-b30-20261225.md",
+          "blob": "c85f4f8f3cc42e1fc171511709d7d743fe7a26f4",
+          "url": "https://app.astrobin.com/search?p=eJy7xbSuJLWixFbV3EnVyKgsMac0FUirGjuCSFNnIBngp2pk4G5gYKhnpmtgqmcJEQWKIUsDMR4VBKQR5hM0Hr%2FpuLQTcjpeh%2BPVTMDR%2BJyMQ84b4huglUCGEZpsMDCSDMyAuCAnMS%2B1JLGoEsjOS00qzUnEUEmUMiwKjAygthClEq4MiECM3MSS5IyQygJEKnL0i4TL5uflVAanJhYlZ3jmhWSW5KQWO%2BaluKQWJxdlFpRk5ucVQ3SlJeYUp6qau6gVJKan2hqCqeDMKiDTwAAA4Aykig%3D%3D",
+          "page": "1"
+        }
+      ],
+      "candidateExactMatches": [],
+      "mechanicalClear": false,
+      "remaining": [
+        "unmeasured_literal_formal_terms"
+      ],
+      "reason": "No exact historical URL for pending literal delta or expanded term set in same mode/TD scope. Keep original queue; do not sum counts or equate aliases."
+    },
+    {
+      "h": 1089,
+      "n": "Lo 18",
+      "deltaTerms": [
+        "PK341-24 1"
+      ],
+      "priorCount": 1,
+      "priorIDsComplete": true,
+      "priorSelectedURLMatches": [
+        {
+          "file": "dot-revalidation-comparison-20261225-r05.jsonl",
+          "blob": "d2d6a529122fe8f53ced1a1713e1ed88c5da7ff2",
+          "url": "https://app.astrobin.com/search?p=eJy7xZhaklpRYqtq7qRqZFSWmFOaCqRVjR1BpKkzkAzwVjUyMDYx1DUy0TOECAEFYHI4JFyD%2FYFsQwsTXUMLTCms4kj2gLSiy%2FoBme5AaT0jkH1mWKUhBuBSgV0aiECM3MSS5IyQygKE7x39IuGy%2BXk5lcGpiUXJGZ55IZklOanFjnkpLqnFyUWZBSWZ%2BXnFEF0lRcDQM3dRK0hMT7U1BFPBmVVApoEBAGGWVjM%3D",
+          "page": "1"
+        }
+      ],
+      "candidateExactMatches": [],
+      "mechanicalClear": false,
+      "remaining": [
+        "unmeasured_literal_formal_terms",
+        "measured_old_narrower_selection_policy_review"
+      ],
+      "reason": "No exact historical URL for pending literal delta or expanded term set in same mode/TD scope. Keep original queue; do not sum counts or equate aliases."
+    },
+    {
+      "h": 1229,
+      "n": "Lo 17",
+      "deltaTerms": [
+        "Longmore-17",
+        "PK356-11 1"
+      ],
+      "priorCount": 1,
+      "priorIDsComplete": true,
+      "priorSelectedURLMatches": [
+        {
+          "file": "revalidated-Lo17-20261225.json",
+          "blob": "c350f917d41828c0b3582df697de1b6aad7b9c3f",
+          "url": "https://app.astrobin.com/search?p=eAEBCAH3%2FtoBBXRleHQ9JTdCJTIydmFsdWUlMjIlM0ElMjIlNUMlMjJQTiUyMEczNTYuOC0xMS43JTVDJTIyJTIwJTVDJTIyUE4lMjBHJTIwMzU2LjgtMTEuNyU1QyUyMiUyMCU1QyUyMlBORyUyMDM1Ni44LTExLjclNUMlMjIlMjAlNUMlMjJQSyUyMDM1NiUyMC0lMjAxMS4xJTVDJTIyJTIwJTVDJTIyTG9uZ21vcmUlMjAxNyU1QyUyMiUyMCU1QyUyMkxvbmdtb3JlMTclNUMlMjIlMjIlMkMlMjJtYXRjaFR5cGUlMjIlM0ElMjJBTlklMjIlN0QmcGFnZT0xJnBhZ2VTaXplPTEwMNFXPf0%3D",
+          "page": "1"
+        }
+      ],
+      "candidateExactMatches": [],
+      "mechanicalClear": false,
+      "remaining": [
+        "unmeasured_literal_formal_terms",
+        "measured_old_narrower_selection_policy_review"
+      ],
+      "reason": "No exact historical URL for pending literal delta or expanded term set in same mode/TD scope. Keep original queue; do not sum counts or equate aliases."
+    },
+    {
+      "h": 22858,
+      "n": "Pa 34",
+      "deltaTerms": [
+        "Pa-34",
+        "PA-34"
+      ],
+      "priorCount": 1,
+      "priorIDsComplete": true,
+      "priorSelectedURLMatches": [
+        {
+          "file": "dot-revalidation-comparison-20261225-r01.jsonl",
+          "blob": "e6149312fee03b82d2080991bf646f4cdfe80e84",
+          "url": "https://app.astrobin.com/search?p=eAEB3QEi%2FtoB2nRleHQ9JTdCJTIydmFsdWUlMjIlM0ElMjIlNUMlMjJQTiUyMEcwMjkuOSUyQjA1LjglNUMlMjIlMjAlNUMlMjJQTiUyMEclMjAwMjkuOSUyQjA1LjglNUMlMjIlMjAlNUMlMjJQTkclMjAwMjkuOSUyQjA1LjglNUMlMjIlMjAlNUMlMjJQTiUyMEcwMjkuOSUyQjUuOCU1QyUyMiUyMCU1QyUyMlBOJTIwRyUyMDAyOS45JTJCNS44JTVDJTIyJTIwJTVDJTIyUE5HJTIwMDI5LjklMkI1LjglNUMlMjIlMjAlNUMlMjJQTiUyMEcyOS45JTJCMDUuOCU1QyUyMiUyMCU1QyUyMlBOJTIwRyUyMDI5LjklMkIwNS44JTVDJTIyJTIwJTVDJTIyUE5HJTIwMjkuOSUyQjA1LjglNUMlMjIlMjAlNUMlMjJQTiUyMEcyOS45JTJCNS44JTVDJTIyJTIwJTVDJTIyUE4lMjBHJTIwMjkuOSUyQjUuOCU1QyUyMiUyMCU1QyUyMlBORyUyMDI5LjklMkI1LjglNUMlMjIlMjIlMkMlMjJtYXRjaFR5cGUlMjIlM0ElMjJBTlklMjIlN0QmcGFnZT0xJnBhZ2VTaXplPTEwMJLUZyw%3D",
+          "page": "1"
+        }
+      ],
+      "candidateExactMatches": [],
+      "mechanicalClear": false,
+      "remaining": [
+        "unmeasured_literal_formal_terms"
+      ],
+      "reason": "No exact historical URL for pending literal delta or expanded term set in same mode/TD scope. Keep original queue; do not sum counts or equate aliases."
+    },
+    {
+      "h": 1086,
+      "n": "Lo 11",
+      "deltaTerms": [
+        "Kohoutek1-32",
+        "Kohoutek-1-32",
+        "Longmore-11",
+        "PK340+12 1"
+      ],
+      "priorCount": 1,
+      "priorIDsComplete": true,
+      "priorSelectedURLMatches": [
+        {
+          "file": "revalidated-Lo11-20261225.json",
+          "blob": "fe234afa8c53239d1b3cf378b4db2f3ec823a11e",
+          "url": "https://app.astrobin.com/search?p=eJyFkssKwjAQRcF%2FibuWNLE%2BFi7qAxGlinXjstRgizUpbSrq1r%2F0a5wYsNimCGEyc8%2FMHQJ5dZ6S3eQYDSaIkGuYlgxuRD0V3SnEebBBBNPhyMIjrUD5RUZ9ufMCKJw%2BxtiirksMvBWu1KRFG7JJE7EoJTubJ7bKifYwIhOH2E6DtqLqxfWH%2FViqrXXuQ7qABnuoramxQZu09%2FxpWAu1ur57LQySZdD46SJyZrbQrAJwVHIJZRTv71n1Nzz%2F8KWCp%2FeAhXkUL%2Fk%2BkSkrPH6csSLKk0wmghd6Subwtwazbhae2Nj5XEHygBTjN6g2lEA%3D",
+          "page": "1"
+        }
+      ],
+      "candidateExactMatches": [],
+      "mechanicalClear": false,
+      "remaining": [
+        "unmeasured_literal_formal_terms",
+        "measured_old_narrower_selection_policy_review"
+      ],
+      "reason": "No exact historical URL for pending literal delta or expanded term set in same mode/TD scope. Keep original queue; do not sum counts or equate aliases."
+    },
+    {
+      "h": 8215,
+      "n": "Ra 17",
+      "deltaTerms": [
+        "Ra-17",
+        "Raffaelli17",
+        "Raffaelli-17",
+        "IPHASXJ194728.8+222823"
+      ],
+      "priorCount": 1,
+      "priorIDsComplete": true,
+      "priorSelectedURLMatches": [
+        {
+          "file": "dot-native-comparison-20261225-b29.jsonl",
+          "blob": "37693f6e5be768e667568972534966913667bedc",
+          "url": "https://app.astrobin.com/search?p=eAEBWQKm%2FdoCVnRleHQ9JTdCJTIydmFsdWUlMjIlM0ElMjIlNUMlMjJQTiUyMEcwNTkuMS0wMS40JTVDJTIyJTIwJTVDJTIyUE4lMjBHJTIwMDU5LjEtMDEuNCU1QyUyMiUyMCU1QyUyMlBORyUyMDA1OS4xLTAxLjQlNUMlMjIlMjAlNUMlMjJQTiUyMEcwNTkuMS0xLjQlNUMlMjIlMjAlNUMlMjJQTiUyMEclMjAwNTkuMS0xLjQlNUMlMjIlMjAlNUMlMjJQTkclMjAwNTkuMS0xLjQlNUMlMjIlMjAlNUMlMjJQTiUyMEc1OS4xLTAxLjQlNUMlMjIlMjAlNUMlMjJQTiUyMEclMjA1OS4xLTAxLjQlNUMlMjIlMjAlNUMlMjJQTkclMjA1OS4xLTAxLjQlNUMlMjIlMjAlNUMlMjJQTiUyMEc1OS4xLTEuNCU1QyUyMiUyMCU1QyUyMlBOJTIwRyUyMDU5LjEtMS40JTVDJTIyJTIwJTVDJTIyUE5HJTIwNTkuMS0xLjQlNUMlMjIlMjAlNUMlMjJJUEhBU1glMjBKMTk0NzI4LjglMkIyMjI4MjMlNUMlMjIlMjAlNUMlMjJSYSUyMDE3JTIwd2l0aCUyMFdlJTVDJTIyJTIwJTVDJTIyUmFmZmFlbGxpJTIwMTclNUMlMjIlMjAlNUMlMjJSYSUyMDE3JTIwcGxhbmV0YXJ5JTIwbmVidWxhJTVDJTIyJTIyJTJDJTIybWF0Y2hUeXBlJTIyJTNBJTIyQU5ZJTIyJTdEJnBhZ2U9MSZwYWdlU2l6ZT0xMDClZ4Ts",
+          "page": "1"
+        },
+        {
+          "file": "dot-revalidation-comparison-20261225-r05.jsonl",
+          "blob": "d2d6a529122fe8f53ced1a1713e1ed88c5da7ff2",
+          "url": "https://app.astrobin.com/search?p=eAEBWQKm%2FdoCVnRleHQ9JTdCJTIydmFsdWUlMjIlM0ElMjIlNUMlMjJQTiUyMEcwNTkuMS0wMS40JTVDJTIyJTIwJTVDJTIyUE4lMjBHJTIwMDU5LjEtMDEuNCU1QyUyMiUyMCU1QyUyMlBORyUyMDA1OS4xLTAxLjQlNUMlMjIlMjAlNUMlMjJQTiUyMEcwNTkuMS0xLjQlNUMlMjIlMjAlNUMlMjJQTiUyMEclMjAwNTkuMS0xLjQlNUMlMjIlMjAlNUMlMjJQTkclMjAwNTkuMS0xLjQlNUMlMjIlMjAlNUMlMjJQTiUyMEc1OS4xLTAxLjQlNUMlMjIlMjAlNUMlMjJQTiUyMEclMjA1OS4xLTAxLjQlNUMlMjIlMjAlNUMlMjJQTkclMjA1OS4xLTAxLjQlNUMlMjIlMjAlNUMlMjJQTiUyMEc1OS4xLTEuNCU1QyUyMiUyMCU1QyUyMlBOJTIwRyUyMDU5LjEtMS40JTVDJTIyJTIwJTVDJTIyUE5HJTIwNTkuMS0xLjQlNUMlMjIlMjAlNUMlMjJJUEhBU1glMjBKMTk0NzI4LjglMkIyMjI4MjMlNUMlMjIlMjAlNUMlMjJSYSUyMDE3JTIwd2l0aCUyMFdlJTVDJTIyJTIwJTVDJTIyUmFmZmFlbGxpJTIwMTclNUMlMjIlMjAlNUMlMjJSYSUyMDE3JTIwcGxhbmV0YXJ5JTIwbmVidWxhJTVDJTIyJTIyJTJDJTIybWF0Y2hUeXBlJTIyJTNBJTIyQU5ZJTIyJTdEJnBhZ2U9MSZwYWdlU2l6ZT0xMDClZ4Ts",
+          "page": "1"
+        }
+      ],
+      "candidateExactMatches": [],
+      "mechanicalClear": false,
+      "remaining": [
+        "unmeasured_literal_formal_terms"
+      ],
+      "reason": "No exact historical URL for pending literal delta or expanded term set in same mode/TD scope. Keep original queue; do not sum counts or equate aliases."
+    },
+    {
+      "h": 31779,
+      "n": "Ou 7",
+      "deltaTerms": [
+        "PN Ou7",
+        "PN Ou-7",
+        "planetary nebula Ou7",
+        "planetary nebula Ou-7",
+        "Outters7",
+        "Outters-7"
+      ],
+      "priorCount": 2,
+      "priorIDsComplete": true,
+      "priorSelectedURLMatches": [
+        {
+          "file": "dot-revalidation-comparison-20261225-r08.jsonl",
+          "blob": "0604eceb9fffe550c877b4404dc4d6de375169d0",
+          "url": "https://app.astrobin.com/search?p=eJx1T80KgkAYpIfZbsq2kuvFgz8gXTRQDx03%2B0phW8XdjexRe5pWhYKyy8wwMx%2FD91z5Cu7KRzREhNwY12AYOcGI28jgPkUEZ9oAnQ2jZtFxJkCxfjCOgKPm7F8zKy2KSDTGpeV9h1op6OXC2TSdYNezHURCTGz3p5AYvVQg0xy5MlXVxdB9ngrSwzttBR9yYH1V70TRKA4yEKcYZNU3nWpaIeerM%2BMSEI3XHbuAv5kobx5GYvwCBhlTfw%3D%3D",
+          "page": "1"
+        }
+      ],
+      "candidateExactMatches": [],
+      "mechanicalClear": false,
+      "remaining": [
+        "unmeasured_literal_formal_terms",
+        "measured_old_narrower_selection_policy_review"
+      ],
+      "reason": "No exact historical URL for pending literal delta or expanded term set in same mode/TD scope. Keep original queue; do not sum counts or equate aliases."
+    },
+    {
+      "h": 4131,
+      "n": "Hf 38",
+      "deltaTerms": [
+        "Hoffleit38",
+        "Hoffleit-38",
+        "PK288+0 1",
+        "PK 288+0 1",
+        "PK288+00 1",
+        "PK288+00.1",
+        "PK 288+00.1"
+      ],
+      "priorCount": 3,
+      "priorIDsComplete": true,
+      "priorSelectedURLMatches": [
+        {
+          "file": "dot-revalidation-comparison-20261225-r04.jsonl",
+          "blob": "1793f45017b4a2d02789b2b6fc4c5aa9cfa7854d",
+          "url": "https://app.astrobin.com/search?p=eJy7xcheklpRYqtq7qRqZFSWmFOaCqRVjR1BpKkzkAzwUzUycDeysNAzUTVyMjDQM4aIA0VhCtyBbDwKPNKATGMLDFFMofy0tJzUzBIU5UAEYuQmliRnhFQWIJzn6BcJl83Py6kMTk0sSs7wzAvJLMlJLXbMS3FJLU4uyiwoyczPK4boSkvMKU5VNXdRK0hMT7U1BFPBmVVApoEBAP%2FDRO4%3D",
+          "page": "1"
+        }
+      ],
+      "candidateExactMatches": [],
+      "mechanicalClear": false,
+      "remaining": [
+        "unmeasured_literal_formal_terms",
+        "measured_old_narrower_selection_policy_review"
+      ],
+      "reason": "No exact historical URL for pending literal delta or expanded term set in same mode/TD scope. Keep original queue; do not sum counts or equate aliases."
+    },
+    {
+      "h": 4386,
+      "n": "Cr 1",
+      "deltaTerms": [
+        "planetary nebula Cr 1",
+        "planetary nebula Cr-1"
+      ],
+      "priorCount": 5,
+      "priorIDsComplete": true,
+      "priorSelectedURLMatches": [
+        {
+          "file": "dot-revalidation-comparison-20261225-r05.jsonl",
+          "blob": "d2d6a529122fe8f53ced1a1713e1ed88c5da7ff2",
+          "url": "https://app.astrobin.com/search?p=eAEBggF9%2FtoBf3RleHQ9JTdCJTIydmFsdWUlMjIlM0ElMjIlNUMlMjJQTiUyMEcxMDAuMyUyQjAyLjglNUMlMjIlMjAlNUMlMjJQTiUyMEclMjAxMDAuMyUyQjAyLjglNUMlMjIlMjAlNUMlMjJQTkclMjAxMDAuMyUyQjAyLjglNUMlMjIlMjAlNUMlMjJQTiUyMEcxMDAuMyUyQjIuOCU1QyUyMiUyMCU1QyUyMlBOJTIwRyUyMDEwMC4zJTJCMi44JTVDJTIyJTIwJTVDJTIyUE5HJTIwMTAwLjMlMkIyLjglNUMlMjIlMjAlNUMlMjJJUkFTJTIwMjE0NzUlMkI1NzEzJTVDJTIyJTIwJTVDJTIySVJBUzIxNDc1JTJCNTcxMyU1QyUyMiUyMCU1QyUyMnBsYW5ldGFyeSUyMG5lYnVsYSUyMENyMSU1QyUyMiUyMiUyQyUyMm1hdGNoVHlwZSUyMiUzQSUyMkFOWSUyMiU3RCZwYWdlPTEmcGFnZVNpemU9MTAwvRtXlA%3D%3D",
+          "page": "1"
+        }
+      ],
+      "candidateExactMatches": [],
+      "mechanicalClear": false,
+      "remaining": [
+        "unmeasured_literal_formal_terms",
+        "measured_old_narrower_selection_policy_review"
+      ],
+      "reason": "No exact historical URL for pending literal delta or expanded term set in same mode/TD scope. Keep original queue; do not sum counts or equate aliases."
+    },
+    {
+      "h": 15564,
+      "n": "Pa 27",
+      "deltaTerms": [
+        "Patchick-27",
+        "PN Pa27",
+        "PN Pa-27",
+        "planetary nebula candidate Pa27",
+        "planetary nebula candidate Pa-27"
+      ],
+      "priorCount": 5,
+      "priorIDsComplete": true,
+      "priorSelectedURLMatches": [
+        {
+          "file": "dot-revalidation-comparison-20261225-r03.jsonl",
+          "blob": "26e3c073fba7fb83e216cf42150fb38e97a2ec51",
+          "url": "https://app.astrobin.com/search?p=eAEBXwKg%2FdoCXHRleHQ9JTdCJTIydmFsdWUlMjIlM0ElMjIlNUMlMjJQTiUyMEcwNzUuMC0wNy4yJTVDJTIyJTIwJTVDJTIyUE4lMjBHJTIwMDc1LjAtMDcuMiU1QyUyMiUyMCU1QyUyMlBORyUyMDA3NS4wLTA3LjIlNUMlMjIlMjAlNUMlMjJQTiUyMEcwNzUuMC03LjIlNUMlMjIlMjAlNUMlMjJQTiUyMEclMjAwNzUuMC03LjIlNUMlMjIlMjAlNUMlMjJQTkclMjAwNzUuMC03LjIlNUMlMjIlMjAlNUMlMjJQTiUyMEc3NS4wLTA3LjIlNUMlMjIlMjAlNUMlMjJQTiUyMEclMjA3NS4wLTA3LjIlNUMlMjIlMjAlNUMlMjJQTkclMjA3NS4wLTA3LjIlNUMlMjIlMjAlNUMlMjJQTiUyMEc3NS4wLTcuMiU1QyUyMiUyMCU1QyUyMlBOJTIwRyUyMDc1LjAtNy4yJTVDJTIyJTIwJTVDJTIyUE5HJTIwNzUuMC03LjIlNUMlMjIlMjAlNUMlMjJQYTI3JTVDJTIyJTIwJTVDJTIyUGF0Y2hpY2slMjAyNyU1QyUyMiUyMCU1QyUyMlBhdGNoaWNrMjclNUMlMjIlMjAlNUMlMjJQTiUyMFBhJTIwMjclNUMlMjIlMjAlNUMlMjJwbGFuZXRhcnklMjBuZWJ1bGElMjBjYW5kaWRhdGUlMjBQYSUyMDI3JTVDJTIyJTIyJTJDJTIybWF0Y2hUeXBlJTIyJTNBJTIyQU5ZJTIyJTdEJnBhZ2U9MSZwYWdlU2l6ZT0xMDCskofP",
+          "page": "1"
+        }
+      ],
+      "candidateExactMatches": [],
+      "mechanicalClear": false,
+      "remaining": [
+        "unmeasured_literal_formal_terms",
+        "measured_old_narrower_selection_policy_review"
+      ],
+      "reason": "No exact historical URL for pending literal delta or expanded term set in same mode/TD scope. Keep original queue; do not sum counts or equate aliases."
+    },
+    {
+      "h": 31737,
+      "n": "Ch 1",
+      "deltaTerms": [
+        "planetary nebula Ch1",
+        "planetary nebula Ch-1",
+        "candidate PN Ch1",
+        "candidate PN Ch-1",
+        "PN named Ch 1",
+        "PN named Ch-1",
+        "annotateed as Ch1",
+        "annotateed as Ch-1"
+      ],
+      "priorCount": 5,
+      "priorIDsComplete": true,
+      "priorSelectedURLMatches": [
+        {
+          "file": "dot-revalidation-comparison-20261225-r06.jsonl",
+          "blob": "88ee1f6daa2b58b27e0e3ba32964b3f3af2afdc2",
+          "url": "https://app.astrobin.com/search?p=eJx9kN2KwjAQhdmHyaI3MqZIvfGiPyDeiKA3ezm2szYQpyWJYn0bX8un2bEVFxa7kJw55Hw5gdw%2FboEuYaHiVGl9RnsimSpKHjrLRBuLTAFdqzQw7U8WxWSVyLQHxPWmQC5NiUEaYLMeorqE8UhlR%2FyNkbkO0tHF6IdanocaRlmFjlpH43fvLCGGyVzpFKIJ4FtC9v%2FQICHrYY4YimrXNr8fl6y%2FXmnNtt0SuqJa8c4ESz7hMidfONMEU7Pvb32j9aTi%2FLPBAy2m3diaq1iAH39PbUs%3D",
+          "page": "1"
+        }
+      ],
+      "candidateExactMatches": [],
+      "mechanicalClear": false,
+      "remaining": [
+        "unmeasured_literal_formal_terms",
+        "measured_old_narrower_selection_policy_review"
+      ],
+      "reason": "No exact historical URL for pending literal delta or expanded term set in same mode/TD scope. Keep original queue; do not sum counts or equate aliases."
+    },
+    {
+      "h": 23436,
+      "n": "Pa 161",
+      "deltaTerms": [
+        "Patchick161",
+        "Patchick-161"
+      ],
+      "priorCount": 6,
+      "priorIDsComplete": true,
+      "priorSelectedURLMatches": [
+        {
+          "file": "dot-revalidation-comparison-20261225-r02.jsonl",
+          "blob": "2dd8d3164ed64aa2790be5eb2fc6d822eb627d3b",
+          "url": "https://app.astrobin.com/search?p=eJy7%2Bb8ktaLEVtXcSdXIqCwxpzQVSKsaO4JIU2cgGeCnamTgbmBkpmeoa2iuZwYRBYrBpN2BbNzSiSXJGZnJ2UABQzNDNEm%2F1KTSnEQgVxeIAxJR1QARiJELMiCksgDhLEe%2FSLhsfl5OZXBqYlFyhmdeSGZJTmqxY16KS2pxclFmQUlmfl4xRFdaYk5xqqq5i1pBYnqqrSGYCs6sAjINDADEJ0UB",
+          "page": "1"
+        }
+      ],
+      "candidateExactMatches": [],
+      "mechanicalClear": false,
+      "remaining": [
+        "unmeasured_literal_formal_terms",
+        "measured_old_narrower_selection_policy_review"
+      ],
+      "reason": "No exact historical URL for pending literal delta or expanded term set in same mode/TD scope. Keep original queue; do not sum counts or equate aliases."
+    },
+    {
+      "h": 15566,
+      "n": "Pa 28",
+      "deltaTerms": [
+        "Patchick-28",
+        "first amateur image of Pa28",
+        "first amateur image of Pa-28"
+      ],
+      "priorCount": 6,
+      "priorIDsComplete": true,
+      "priorSelectedURLMatches": [
+        {
+          "file": "dot-revalidation-comparison-20261225-r03.jsonl",
+          "blob": "26e3c073fba7fb83e216cf42150fb38e97a2ec51",
+          "url": "https://app.astrobin.com/search?p=eJx1T8sKwkAMxI9Zb8q6ou3FQ1UoXoqgF4%2BxpjW43ZbdVayf6teYWh%2FgA8JkMpMHuXZyj2c%2FEcFUKHUCfUTOYhg1OJoxLhOhZCyDcT%2FsybA%2FaFXWnnbM%2FL8NKvySfLqn9MDCX%2B%2BH0bYrWWkw6MHWzE%2FkaKvxozcj6zxXUIDHo2VGBeT8lywzhueqxxBHQ4rm8rqu3u9HyebllkbXKwSb7hdmTV6ji8xuji61VHkqjWunMtAORTDvVnxvMrinFV2YSnkDP21hKQ%3D%3D",
+          "page": "1"
+        }
+      ],
+      "candidateExactMatches": [],
+      "mechanicalClear": false,
+      "remaining": [
+        "unmeasured_literal_formal_terms",
+        "measured_old_narrower_selection_policy_review"
+      ],
+      "reason": "No exact historical URL for pending literal delta or expanded term set in same mode/TD scope. Keep original queue; do not sum counts or equate aliases."
+    },
+    {
+      "h": 958,
+      "n": "Lo 8",
+      "deltaTerms": [
+        "Longmore-8",
+        "PK310+24 1"
+      ],
+      "priorCount": 7,
+      "priorIDsComplete": true,
+      "priorSelectedURLMatches": [
+        {
+          "file": "dot-revalidation-comparison-20261225-r05.jsonl",
+          "blob": "d2d6a529122fe8f53ced1a1713e1ed88c5da7ff2",
+          "url": "https://app.astrobin.com/search?p=eAEBEQHu%2FtoBDnRleHQ9JTdCJTIydmFsdWUlMjIlM0ElMjIlNUMlMjJQTiUyMEczMTAuMyUyQjI0LjclNUMlMjIlMjAlNUMlMjJQTiUyMEclMjAzMTAuMyUyQjI0LjclNUMlMjIlMjAlNUMlMjJQTkclMjAzMTAuMyUyQjI0LjclNUMlMjIlMjAlNUMlMjJMb25nbW9yZSUyMDglNUMlMjIlMjAlNUMlMjJMb25nbW9yZTglNUMlMjIlMjAlNUMlMjJIYW1zdGVyJTIwV2hlZWwlMjBOZWJ1bGElNUMlMjIlMjIlMkMlMjJtYXRjaFR5cGUlMjIlM0ElMjJBTlklMjIlN0QmcGFnZT0xJnBhZ2VTaXplPTEwMEIyQzs%3D",
+          "page": "1"
+        },
+        {
+          "file": "revalidated-Lo8-20261225.json",
+          "blob": "84ec12fee316b6e8a4adf310d56697b204332e2e",
+          "url": "https://app.astrobin.com/search?p=eAEBEQHu%2FtoBDnRleHQ9JTdCJTIydmFsdWUlMjIlM0ElMjIlNUMlMjJQTiUyMEczMTAuMyUyQjI0LjclNUMlMjIlMjAlNUMlMjJQTiUyMEclMjAzMTAuMyUyQjI0LjclNUMlMjIlMjAlNUMlMjJQTkclMjAzMTAuMyUyQjI0LjclNUMlMjIlMjAlNUMlMjJMb25nbW9yZSUyMDglNUMlMjIlMjAlNUMlMjJMb25nbW9yZTglNUMlMjIlMjAlNUMlMjJIYW1zdGVyJTIwV2hlZWwlMjBOZWJ1bGElNUMlMjIlMjIlMkMlMjJtYXRjaFR5cGUlMjIlM0ElMjJBTlklMjIlN0QmcGFnZT0xJnBhZ2VTaXplPTEwMEIyQzs%3D",
+          "page": "1"
+        }
+      ],
+      "candidateExactMatches": [],
+      "mechanicalClear": false,
+      "remaining": [
+        "unmeasured_literal_formal_terms",
+        "measured_old_narrower_selection_policy_review"
+      ],
+      "reason": "No exact historical URL for pending literal delta or expanded term set in same mode/TD scope. Keep original queue; do not sum counts or equate aliases."
+    },
+    {
+      "h": 1019,
+      "n": "IC 972",
+      "deltaTerms": [
+        "integration IC972",
+        "integration IC-972",
+        "PK326+42 1"
+      ],
+      "priorCount": 7,
+      "priorIDsComplete": true,
+      "priorSelectedURLMatches": [
+        {
+          "file": "revalidated-IC972-20261225.json",
+          "blob": "621699f52f381f0eff1de0d63421a0ea6bfa8247",
+          "url": "https://app.astrobin.com/search?p=eJyVkksKAjEMhsG71KWM9VFcuBgVRAQRdOMyjkELtQ6dKI538kKextTxhTqOQpv8JF%2Fyd9FT6Ui4p7ZQHSHlDswWOYta6GOjy3E8FDKoyaaQnbqsVLMil27dL62nQZZv%2FRHLPgOV6wL5EciW5DOFwM1F%2FeCSyxQAAw5BS%2FlCbMAigUtZW5xvDbyw4RyN8evU3%2FTdJpfJfRbwJW3TXzy1JVw6IL2xBaYPRz5erIGi1TSNH78oHM3u3Y016QTBRauBnWoymIR20cMkcjr2bkk2RY5%2FoeqVY1hiu3pJE31gGQRn%2FpinUA%3D%3D",
+          "page": "1"
+        }
+      ],
+      "candidateExactMatches": [],
+      "mechanicalClear": false,
+      "remaining": [
+        "unmeasured_literal_formal_terms"
+      ],
+      "reason": "No exact historical URL for pending literal delta or expanded term set in same mode/TD scope. Keep original queue; do not sum counts or equate aliases."
+    },
+    {
+      "h": 4371,
+      "n": "Kn 50",
+      "deltaTerms": [
+        "Kronberger-50"
+      ],
+      "priorCount": 9,
+      "priorIDsComplete": true,
+      "priorSelectedURLMatches": [
+        {
+          "file": "dot-revalidation-comparison-20261225-r02.jsonl",
+          "blob": "2dd8d3164ed64aa2790be5eb2fc6d822eb627d3b",
+          "url": "https://app.astrobin.com/search?p=eAEBLQHS%2FtoBKnRleHQ9JTdCJTIydmFsdWUlMjIlM0ElMjIlNUMlMjJQTiUyMEcxMTkuMSUyQjEyLjQlNUMlMjIlMjAlNUMlMjJQTiUyMEclMjAxMTkuMSUyQjEyLjQlNUMlMjIlMjAlNUMlMjJQTkclMjAxMTkuMSUyQjEyLjQlNUMlMjIlMjAlNUMlMjJLbiUyMDUwJTVDJTIyJTIwJTVDJTIyS241MCU1QyUyMiUyMCU1QyUyMktuLTUwJTVDJTIyJTIwJTVDJTIyS3JvbmJlcmdlciUyMDUwJTVDJTIyJTIwJTVDJTIyS3JvbmJlcmdlcjUwJTVDJTIyJTIyJTJDJTIybWF0Y2hUeXBlJTIyJTNBJTIyQU5ZJTIyJTdEJnBhZ2U9MSZwYWdlU2l6ZT0xMDAAn0bQ",
+          "page": "1"
+        }
+      ],
+      "candidateExactMatches": [],
+      "mechanicalClear": false,
+      "remaining": [
+        "unmeasured_literal_formal_terms"
+      ],
+      "reason": "No exact historical URL for pending literal delta or expanded term set in same mode/TD scope. Keep original queue; do not sum counts or equate aliases."
+    },
+    {
+      "h": 22849,
+      "n": "Ga 1",
+      "deltaTerms": [
+        "Ga-1"
+      ],
+      "priorCount": 10,
+      "priorIDsComplete": true,
+      "priorSelectedURLMatches": [
+        {
+          "file": "dot-revalidation-comparison-20261225-r01.jsonl",
+          "blob": "e6149312fee03b82d2080991bf646f4cdfe80e84",
+          "url": "https://app.astrobin.com/search?p=eAEB1wAo%2F9nVdGV4dD0lN0IlMjJ2YWx1ZSUyMiUzQSUyMiU1QyUyMlBOJTIwRzE5NS43LTE1LjAlNUMlMjIlMjAlNUMlMjJQTiUyMEclMjAxOTUuNy0xNS4wJTVDJTIyJTIwJTVDJTIyUE5HJTIwMTk1LjctMTUuMCU1QyUyMiUyMCU1QyUyMkdhJTIwMSU1QyUyMiUyMCU1QyUyMkdhMSU1QyUyMiUyMiUyQyUyMm1hdGNoVHlwZSUyMiUzQSUyMkFOWSUyMiU3RCZwYWdlPTEmcGFnZVNpemU9MTAwOf8yjw%3D%3D",
+          "page": "1"
+        }
+      ],
+      "candidateExactMatches": [],
+      "mechanicalClear": false,
+      "remaining": [
+        "unmeasured_literal_formal_terms"
+      ],
+      "reason": "No exact historical URL for pending literal delta or expanded term set in same mode/TD scope. Keep original queue; do not sum counts or equate aliases."
+    },
+    {
+      "h": 10957,
+      "n": "Ou 3",
+      "deltaTerms": [
+        "Outters-3",
+        "IPHASXJ193817.6+234549"
+      ],
+      "priorCount": 10,
+      "priorIDsComplete": true,
+      "priorSelectedURLMatches": [
+        {
+          "file": "revalidated-Ou3-20261225.json",
+          "blob": "a3646d0148a0c25a65572f320246ae41c5029219",
+          "url": "https://app.astrobin.com/search?p=eJyNUk1PwzAMlfgv4UaVpiulhx26TdrHoZvUHuCYdRaNFNIqdSfGz%2BTIr8Fhgk2Dkkmx%2FWw%2F23pSPm7eEV5xzJIJE2IvdQ8UWZQ5H0%2FJb3Im%2BJzHaSCYmPAw4Mc6Vc8JZP9yvITzK1cc8d0YWnGFDp8M3wq%2FCI%2BGwfZys8iKR0pXYRo9hElwTzQRjeJResFc99GvCiLYjvKBzmV52rSEXS7Njvy6%2F2P2RLojK2tw3irdbBU6nMO21%2FJ7iJ4DLxKrujy0p6%2BW5U8%2F3cboQwHSVvXSlAo1dJnZzaCrrGpRNaY7TqGlr5rMblv5DOPwKxTqjSDnnzbcp3E%3D",
+          "page": "1"
+        }
+      ],
+      "candidateExactMatches": [],
+      "mechanicalClear": false,
+      "remaining": [
+        "unmeasured_literal_formal_terms",
+        "measured_old_narrower_selection_policy_review"
+      ],
+      "reason": "No exact historical URL for pending literal delta or expanded term set in same mode/TD scope. Keep original queue; do not sum counts or equate aliases."
+    },
+    {
+      "h": 15806,
+      "n": "Ou 5",
+      "deltaTerms": [
+        "Ou-5",
+        "Outters-5",
+        "IPHASXJ211420.0+434136",
+        "IPHASJ211420.03+434136.0"
+      ],
+      "priorCount": 10,
+      "priorIDsComplete": true,
+      "priorSelectedURLMatches": [
+        {
+          "file": "dot-revalidation-comparison-20261225-r04.jsonl",
+          "blob": "1793f45017b4a2d02789b2b6fc4c5aa9cfa7854d",
+          "url": "https://app.astrobin.com/search?p=eAEBXgKh%2FdoCW3RleHQ9JTdCJTIydmFsdWUlMjIlM0ElMjIlNUMlMjJQTiUyMEcwODYuOS0wMy40JTVDJTIyJTIwJTVDJTIyUE4lMjBHJTIwMDg2LjktMDMuNCU1QyUyMiUyMCU1QyUyMlBORyUyMDA4Ni45LTAzLjQlNUMlMjIlMjAlNUMlMjJQTiUyMEcwODYuOS0zLjQlNUMlMjIlMjAlNUMlMjJQTiUyMEclMjAwODYuOS0zLjQlNUMlMjIlMjAlNUMlMjJQTkclMjAwODYuOS0zLjQlNUMlMjIlMjAlNUMlMjJQTiUyMEc4Ni45LTAzLjQlNUMlMjIlMjAlNUMlMjJQTiUyMEclMjA4Ni45LTAzLjQlNUMlMjIlMjAlNUMlMjJQTkclMjA4Ni45LTAzLjQlNUMlMjIlMjAlNUMlMjJQTiUyMEc4Ni45LTMuNCU1QyUyMiUyMCU1QyUyMlBOJTIwRyUyMDg2LjktMy40JTVDJTIyJTIwJTVDJTIyUE5HJTIwODYuOS0zLjQlNUMlMjIlMjAlNUMlMjJJUEhBU1glMjBKMjExNDIwLjAlMkI0MzQxMzYlNUMlMjIlMjAlNUMlMjJJUEhBUyUyMEoyMTE0MjAuMDMlMkI0MzQxMzYuMCU1QyUyMiUyMCU1QyUyMk91NSU1QyUyMiUyMCU1QyUyMk91dHRlcnMlMjA1JTVDJTIyJTIwJTVDJTIyT3V0dGVyczUlNUMlMjIlMjIlMkMlMjJtYXRjaFR5cGUlMjIlM0ElMjJBTlklMjIlN0QmcGFnZT0xJnBhZ2VTaXplPTEwMJOYg5A%3D",
+          "page": "1"
+        }
+      ],
+      "candidateExactMatches": [],
+      "mechanicalClear": false,
+      "remaining": [
+        "unmeasured_literal_formal_terms"
+      ],
+      "reason": "No exact historical URL for pending literal delta or expanded term set in same mode/TD scope. Keep original queue; do not sum counts or equate aliases."
+    },
+    {
+      "h": 911,
+      "n": "Lo 6",
+      "deltaTerms": [
+        "Longmore-6",
+        "PK294+14 1"
+      ],
+      "priorCount": 1,
+      "priorIDsComplete": false,
+      "priorSelectedURLMatches": [],
+      "candidateExactMatches": [],
+      "mechanicalClear": false,
+      "remaining": [
+        "selected_actual_URL_not_recovered",
+        "unmeasured_literal_formal_terms",
+        "measured_old_narrower_selection_policy_review"
+      ],
+      "reason": "No exact historical URL for pending literal delta or expanded term set in same mode/TD scope. Keep original queue; do not sum counts or equate aliases."
+    },
+    {
+      "h": 1143,
+      "n": "Lo 16",
+      "deltaTerms": [
+        "Longmore-16",
+        "PK349-4 1",
+        "PK 349-4 1",
+        "PK349-04 1",
+        "PK349-04.1",
+        "PK 349-04.1"
+      ],
+      "priorCount": 1,
+      "priorIDsComplete": false,
+      "priorSelectedURLMatches": [],
+      "candidateExactMatches": [],
+      "mechanicalClear": false,
+      "remaining": [
+        "selected_actual_URL_not_recovered",
+        "unmeasured_literal_formal_terms"
+      ],
+      "reason": "No exact historical URL for pending literal delta or expanded term set in same mode/TD scope. Keep original queue; do not sum counts or equate aliases."
+    },
+    {
+      "h": 818,
+      "n": "Lo 3",
+      "deltaTerms": [
+        "Lo-3",
+        "Wr17-1",
+        "Wr-17-1",
+        "Longmore-3",
+        "PK258-15 1"
+      ],
+      "priorCount": 5,
+      "priorIDsComplete": false,
+      "priorSelectedURLMatches": [
+        {
+          "file": "revalidation-assigned8-20261225-Lo3.json",
+          "blob": "d6edf113f58cc60ddbaea7b1e005c03d726fc603",
+          "url": "https://app.astrobin.com/search?p=eJy7xWhcklpRYqtq7qRqZFSWmFOaCqRVjR1BpKkzkHQN9lc1MjAyNdM1tISIALlwKazi4UWJlUCOobmuIYYMdnGf%2FLz03PwioN0Gxjik0MUDvMHOstA1NNWDGwdEIEZuYklyRkhlAcIvjn6RcNn8vJzK4NTEouQMz7yQzJKc1GLHvBSX1OLkosyCksz8vGKIrpIiYFiYu6gVJKan2hqCqeDMKiDTwAAANp9P7g%3D%3D",
+          "page": "1"
+        }
+      ],
+      "candidateExactMatches": [],
+      "mechanicalClear": false,
+      "remaining": [
+        "old_selection_needs_parent_confirmation",
+        "unmeasured_literal_formal_terms",
+        "measured_old_narrower_selection_policy_review"
+      ],
+      "reason": "No exact historical URL for pending literal delta or expanded term set in same mode/TD scope. Keep original queue; do not sum counts or equate aliases."
+    },
+    {
+      "h": 712,
+      "n": "Pu 1",
+      "deltaTerms": [
+        "Purgathofer-1",
+        "PK181+1 1",
+        "PK 181+1 1",
+        "PK181+01 1",
+        "PK181+01.1",
+        "PK 181+01.1",
+        "PK181+0 1",
+        "PK 181+0 1",
+        "PK181+0.1",
+        "PK 181+0.1",
+        "PK181+00 1",
+        "PK181+00.1"
+      ],
+      "priorCount": 5,
+      "priorIDsComplete": false,
+      "priorSelectedURLMatches": [],
+      "candidateExactMatches": [],
+      "mechanicalClear": false,
+      "remaining": [
+        "selected_actual_URL_not_recovered",
+        "unmeasured_literal_formal_terms",
+        "measured_old_narrower_selection_policy_review"
+      ],
+      "reason": "No exact historical URL for pending literal delta or expanded term set in same mode/TD scope. Keep original queue; do not sum counts or equate aliases."
+    },
+    {
+      "h": 4347,
+      "n": "Kn 15",
+      "deltaTerms": [
+        "Kn-15",
+        "Kronberger15",
+        "Kronberger-15",
+        "IPHASXJ194040.3+293009",
+        "IPHASXJ194040.3+293010"
+      ],
+      "priorCount": 6,
+      "priorIDsComplete": false,
+      "priorSelectedURLMatches": [
+        {
+          "file": "fast-path-reuse-b30-20261225.md",
+          "blob": "c85f4f8f3cc42e1fc171511709d7d743fe7a26f4",
+          "url": "https://app.astrobin.com/search?p=eAEBuQJG%2FdoCtnRleHQ9JTdCJTIydmFsdWUlMjIlM0ElMjIlNUMlMjJJUkFTJTIwMTkzODclMkIyOTIzJTVDJTIyJTIwJTVDJTIySVJBUzE5Mzg3JTJCMjkyMyU1QyUyMiUyMCU1QyUyMlBOJTIwRzA2NC41JTJCMDMuNCU1QyUyMiUyMCU1QyUyMlBOJTIwRyUyMDA2NC41JTJCMDMuNCU1QyUyMiUyMCU1QyUyMlBORyUyMDA2NC41JTJCMDMuNCU1QyUyMiUyMCU1QyUyMlBOJTIwRzA2NC41JTJCMy40JTVDJTIyJTIwJTVDJTIyUE4lMjBHJTIwMDY0LjUlMkIzLjQlNUMlMjIlMjAlNUMlMjJQTkclMjAwNjQuNSUyQjMuNCU1QyUyMiUyMCU1QyUyMlBOJTIwRzY0LjUlMkIwMy40JTVDJTIyJTIwJTVDJTIyUE4lMjBHJTIwNjQuNSUyQjAzLjQlNUMlMjIlMjAlNUMlMjJQTkclMjA2NC41JTJCMDMuNCU1QyUyMiUyMCU1QyUyMlBOJTIwRzY0LjUlMkIzLjQlNUMlMjIlMjAlNUMlMjJQTiUyMEclMjA2NC41JTJCMy40JTVDJTIyJTIwJTVDJTIyUE5HJTIwNjQuNSUyQjMuNCU1QyUyMiUyMCU1QyUyMklQSEFTWCUyMEoxOTQwNDAuMyUyQjI5MzAwOSU1QyUyMiUyMCU1QyUyMklQSEFTWCUyMEoxOTQwNDAuMyUyQjI5MzAxMCU1QyUyMiUyMCU1QyUyMktuJTIwMTUlNUMlMjIlMjAlNUMlMjJLbjE1JTVDJTIyJTIwJTVDJTIyS3JvbmJlcmdlciUyMDE1JTVDJTIyJTIyJTJDJTIybWF0Y2hUeXBlJTIyJTNBJTIyQU5ZJTIyJTdEJnBhZ2U9MSZwYWdlU2l6ZT0xMDCiTpXW",
+          "page": "1"
+        }
+      ],
+      "candidateExactMatches": [],
+      "mechanicalClear": false,
+      "remaining": [
+        "unmeasured_literal_formal_terms"
+      ],
+      "reason": "No exact historical URL for pending literal delta or expanded term set in same mode/TD scope. Keep original queue; do not sum counts or equate aliases."
+    },
+    {
+      "h": 10899,
+      "n": "Kn 61",
+      "deltaTerms": [
+        "Kn-61",
+        "Kronberger-61"
+      ],
+      "priorCount": 8,
+      "priorIDsComplete": false,
+      "priorSelectedURLMatches": [],
+      "candidateExactMatches": [],
+      "mechanicalClear": false,
+      "remaining": [
+        "selected_actual_URL_not_recovered",
+        "unmeasured_literal_formal_terms",
+        "measured_old_narrower_selection_policy_review"
+      ],
+      "reason": "No exact historical URL for pending literal delta or expanded term set in same mode/TD scope. Keep original queue; do not sum counts or equate aliases."
+    },
+    {
+      "h": 8458,
+      "n": "Ou 1",
+      "deltaTerms": [
+        "Outters-1",
+        "PN Ou1",
+        "PN Ou-1"
+      ],
+      "priorCount": 22,
+      "priorIDsComplete": true,
+      "priorSelectedURLMatches": [
+        {
+          "file": "dot-revalidation-comparison-20261225-r15.jsonl",
+          "blob": "d53c09804409b12b8acb395f56aabc515841a747",
+          "url": "https://app.astrobin.com/search?p=eJyFUctuwjAQlPolvZhbkG1AiAOHEETUS1Ip6aFHN2yxJeNE8aYt%2FdR%2BTdehKrREINk745l9WPbX3T3CBy7ZfMWkfFO2A0I2iUOcJRQfMyZ5KmZizCPOx9OjStq5TftKxg37rP%2FN9te7X7h5Jy4URGh9qBl2%2FstZmoTk6UIQKLelmD8NlPc3zbsBp9T0pnxTe29sT2psWuOQeAYvnVVEonBIk58x7wY1QaFlJPniNPdPd1qB7BVWujw0p3%2BLs%2Bdft3b2UIBqK%2F3gSoMWfOy2a%2FBVaxo0tfPHqldlPbD5etSoHSxFD4X5JMr5N52VhVE%3D",
+          "page": "1"
+        }
+      ],
+      "candidateExactMatches": [],
+      "mechanicalClear": false,
+      "remaining": [
+        "unmeasured_literal_formal_terms",
+        "measured_old_narrower_selection_policy_review"
+      ],
+      "reason": "No exact historical URL for pending literal delta or expanded term set in same mode/TD scope. Keep original queue; do not sum counts or equate aliases."
+    },
+    {
+      "h": 490,
+      "n": "Kn 9",
+      "deltaTerms": [
+        "Kronberger-9"
+      ],
+      "priorCount": 24,
+      "priorIDsComplete": true,
+      "priorSelectedURLMatches": [
+        {
+          "file": "revalidated-Kn9-20261225.json",
+          "blob": "822660ac619572dcf36515f2ed82b6283672ace4",
+          "url": "https://app.astrobin.com/search?p=eAEBNgLJ%2FdoCM3RleHQ9JTdCJTIydmFsdWUlMjIlM0ElMjIlNUMlMjJQTiUyMEcwNTkuMS0wMC43JTVDJTIyJTIwJTVDJTIyUE4lMjBHJTIwMDU5LjEtMDAuNyU1QyUyMiUyMCU1QyUyMlBORyUyMDA1OS4xLTAwLjclNUMlMjIlMjAlNUMlMjJQTiUyMEcwNTkuMS0wLjclNUMlMjIlMjAlNUMlMjJQTiUyMEclMjAwNTkuMS0wLjclNUMlMjIlMjAlNUMlMjJQTkclMjAwNTkuMS0wLjclNUMlMjIlMjAlNUMlMjJQTiUyMEc1OS4xLTAwLjclNUMlMjIlMjAlNUMlMjJQTiUyMEclMjA1OS4xLTAwLjclNUMlMjIlMjAlNUMlMjJQTkclMjA1OS4xLTAwLjclNUMlMjIlMjAlNUMlMjJQTiUyMEc1OS4xLTAuNyU1QyUyMiUyMCU1QyUyMlBOJTIwRyUyMDU5LjEtMC43JTVDJTIyJTIwJTVDJTIyUE5HJTIwNTkuMS0wLjclNUMlMjIlMjAlNUMlMjJLbiUyMDklNUMlMjIlMjAlNUMlMjJLbjklNUMlMjIlMjAlNUMlMjJLbi05JTVDJTIyJTIwJTVDJTIyS3JvbmJlcmdlciUyMDklNUMlMjIlMjAlNUMlMjJLcm9uYmVyZ2VyOSU1QyUyMiUyMiUyQyUyMm1hdGNoVHlwZSUyMiUzQSUyMkFOWSUyMiU3RCZwYWdlPTEmcGFnZVNpemU9MTAwDWd7tg%3D%3D",
+          "page": "1"
+        }
+      ],
+      "candidateExactMatches": [],
+      "mechanicalClear": false,
+      "remaining": [
+        "old_selection_needs_parent_confirmation",
+        "unmeasured_literal_formal_terms"
+      ],
+      "reason": "No exact historical URL for pending literal delta or expanded term set in same mode/TD scope. Keep original queue; do not sum counts or equate aliases."
+    },
+    {
+      "h": 914,
+      "n": "Hf 69",
+      "deltaTerms": [
+        "Henize2-72",
+        "Henize-2-72",
+        "Hoffleit69",
+        "Hoffleit-69",
+        "PK294-0 1",
+        "PK 294-0 1",
+        "PK294-00 1",
+        "PK294-00.1",
+        "PK 294-00.1"
+      ],
+      "priorCount": 29,
+      "priorIDsComplete": true,
+      "priorSelectedURLMatches": [
+        {
+          "file": "revalidated-Hf69-20261225.json",
+          "blob": "ae3d54c653d6d8104c9b3fa0fda0a2df41d212f2",
+          "url": "https://app.astrobin.com/search?p=eAEB0wIs%2FdoC0HRleHQ9JTdCJTIydmFsdWUlMjIlM0ElMjIlNUMlMjJQTkclMjAyOTQuOS0wMC42JTVDJTIyJTIwJTVDJTIyUE4lMjBHMjk0LjktMDAuNiU1QyUyMiUyMCU1QyUyMlBOJTIwRyUyMDI5NC45LTAwLjYlNUMlMjIlMjAlNUMlMjJQTiUyMEcyOTQuOS0wLjYlNUMlMjIlMjAlNUMlMjJQTiUyMEclMjAyOTQuOS0wLjYlNUMlMjIlMjAlNUMlMjJQTkclMjAyOTQuOS0wLjYlNUMlMjIlMjAlNUMlMjJIZSUyMDItNzIlNUMlMjIlMjAlNUMlMjJIZTItNzIlNUMlMjIlMjAlNUMlMjJIZS0yLTcyJTVDJTIyJTIwJTVDJTIySGVuJTIwMi03MiU1QyUyMiUyMCU1QyUyMkhlbml6ZSUyMDItNzIlNUMlMjIlMjAlNUMlMjJFU08lMjAxMjktMjklNUMlMjIlMjAlNUMlMjJFU08xMjktMjklNUMlMjIlMjAlNUMlMjJTYSUyMDItNzklNUMlMjIlMjAlNUMlMjJTYTItNzklNUMlMjIlMjAlNUMlMjJTYS0yLTc5JTVDJTIyJTIwJTVDJTIyUEslMjAyOTQtMC4xJTVDJTIyJTIwJTVDJTIyUEsyOTQtMC4xJTVDJTIyJTIwJTVDJTIySGVuMi03MiU1QyUyMiUyMCU1QyUyMkhlbi0yLTcyJTVDJTIyJTIwJTVDJTIyUEslMjAyOTQtMDAlMjAxJTVDJTIyJTIwJTVDJTIySGYlMjA2OSU1QyUyMiUyMCU1QyUyMkhmNjklNUMlMjIlMjAlNUMlMjJIZi02OSU1QyUyMiUyMCU1QyUyMkhvZmZsZWl0JTIwNjklNUMlMjIlMjIlMkMlMjJtYXRjaFR5cGUlMjIlM0ElMjJBTlklMjIlN0QmcGFnZT0xJnBhZ2VTaXplPTEwMP3Um70%3D",
+          "page": "1"
+        }
+      ],
+      "candidateExactMatches": [],
+      "mechanicalClear": false,
+      "remaining": [
+        "old_selection_needs_parent_confirmation",
+        "unmeasured_literal_formal_terms"
+      ],
+      "reason": "No exact historical URL for pending literal delta or expanded term set in same mode/TD scope. Keep original queue; do not sum counts or equate aliases."
+    },
+    {
+      "h": 10956,
+      "n": "Ou 2",
+      "deltaTerms": [
+        "PN Ou 2",
+        "PN Ou2",
+        "planetary nebula Ou2"
+      ],
+      "priorCount": 32,
+      "priorIDsComplete": false,
+      "priorSelectedURLMatches": [
+        {
+          "file": "dot-revalidation-Ou2-20261225-r25-final.md",
+          "blob": "9c451149dd362a134a6d4bdd0e0b47a2d953c0df",
+          "url": "https://app.astrobin.com/search?p=eJylUstOwzAQPPAt5pbIj7Y59ZC2UimHEClFgqNJtziS60SJgwifytewboGiPA9I9np3Zjxe2f684Rbe7ZIEK8L5m9Q14EpE6OJ8jTGOCKdbxqk%2F8yjzxQVF7C%2BNc0QxQV%2F9J%2B3H3bvsLr4Lkycs7ykVdB74jPDVgvGZ6FdOyh5q3kGshbLCeoAZgL0ufvbgtNDSgJVlg7mBl1rLlrJHwOn39ran9x%2FHTo%2FRdu1uWywwSnMYOjZR3GOBGBfFShqbn7DOjxisAqcsoHRnRz9N4EM4%2BLHPIGo1icMlJ2lTtW%2BK608Oo%2BdfNje6SUCWqdqZfWY1VKE5bKBKy6ywWW6qy66j1BWQYHNbyFdYsvOSZB%2BYUvoFWejKUg%3D%3D",
+          "page": "1"
+        }
+      ],
+      "candidateExactMatches": [],
+      "mechanicalClear": false,
+      "remaining": [
+        "unmeasured_literal_formal_terms",
+        "measured_old_narrower_selection_policy_review"
+      ],
+      "reason": "No exact historical URL for pending literal delta or expanded term set in same mode/TD scope. Keep original queue; do not sum counts or equate aliases."
+    },
+    {
+      "h": 1052,
+      "n": "Mz 3",
+      "deltaTerms": [
+        "Henize2-154",
+        "Henize-2-154",
+        "Menzel-3",
+        "PK331-1 1",
+        "PK 331-1 1",
+        "PK331-01 1",
+        "PK331-01.1",
+        "PK 331-01.1"
+      ],
+      "priorCount": 36,
+      "priorIDsComplete": true,
+      "priorSelectedURLMatches": [
+        {
+          "file": "revalidated-Mz3-20261225.json",
+          "blob": "30ab7224146da55b2cbaca33dd63e61243a50d5e",
+          "url": "https://app.astrobin.com/search?p=eAEBRAS7%2B9oEQXRleHQ9JTdCJTIydmFsdWUlMjIlM0ElMjIlNUMlMjJFU08lMjAyMjUtMDklNUMlMjIlMjAlNUMlMjJFU08yMjUtMDklNUMlMjIlMjAlNUMlMjJIZSUyMDItMTU0JTVDJTIyJTIwJTVDJTIySGUyLTE1NCU1QyUyMiUyMCU1QyUyMkhlLTItMTU0JTVDJTIyJTIwJTVDJTIySGVuJTIwMi0xNTQlNUMlMjIlMjAlNUMlMjJIZW5pemUlMjAyLTE1NCU1QyUyMiUyMCU1QyUyMldyYXklMjAxNi0yMTMlNUMlMjIlMjAlNUMlMjJXcmF5MTYtMjEzJTVDJTIyJTIwJTVDJTIyV3JheS0xNi0yMTMlNUMlMjIlMjAlNUMlMjJJUkFTJTIwMTYxMzMtNTE1MSU1QyUyMiUyMCU1QyUyMklSQVMxNjEzMy01MTUxJTVDJTIyJTIwJTVDJTIyUEslMjAzMzEtMS4xJTVDJTIyJTIwJTVDJTIyUEszMzEtMS4xJTVDJTIyJTIwJTVDJTIyRVNPJTIwMjI1LTklNUMlMjIlMjAlNUMlMjJFU08yMjUtOSU1QyUyMiUyMCU1QyUyMkhlbjItMTU0JTVDJTIyJTIwJTVDJTIySGVuLTItMTU0JTVDJTIyJTIwJTVDJTIyUEslMjAzMzEtMDElMjAxJTVDJTIyJTIwJTVDJTIyUE4lMjBHMzMxLjctMDEuMCU1QyUyMiUyMCU1QyUyMlBOJTIwRyUyMDMzMS43LTAxLjAlNUMlMjIlMjAlNUMlMjJQTkclMjAzMzEuNy0wMS4wJTVDJTIyJTIwJTVDJTIyUE4lMjBHMzMxLjctMS4wJTVDJTIyJTIwJTVDJTIyUE4lMjBHJTIwMzMxLjctMS4wJTVDJTIyJTIwJTVDJTIyUE5HJTIwMzMxLjctMS4wJTVDJTIyJTIwJTVDJTIyUkNXJTIwMTAxJTVDJTIyJTIwJTVDJTIyUkNXMTAxJTVDJTIyJTIwJTVDJTIyUkNXLTEwMSU1QyUyMiUyMCU1QyUyMldSQVklMjAxNi0yMTMlNUMlMjIlMjAlNUMlMjJXUkFZMTYtMjEzJTVDJTIyJTIwJTVDJTIyV1JBWS0xNi0yMTMlNUMlMjIlMjAlNUMlMjIlRTMlODIlQTIlRTMlODMlQUElRTYlOTglOUYlRTklOUIlQjIlNUMlMjIlMjAlNUMlMjJBbnQlMjBOZWJ1bGElNUMlMjIlMjAlNUMlMjJNeiUyMDMlNUMlMjIlMjAlNUMlMjJNejMlNUMlMjIlMjAlNUMlMjJNei0zJTVDJTIyJTIwJTVDJTIyTWVuemVsJTIwMyU1QyUyMiUyMCU1QyUyMk1lbnplbDMlNUMlMjIlMjIlMkMlMjJtYXRjaFR5cGUlMjIlM0ElMjJBTlklMjIlN0QmcGFnZT0xJnBhZ2VTaXplPTEwMHGs6XQ%3D",
+          "page": "1"
+        }
+      ],
+      "candidateExactMatches": [],
+      "mechanicalClear": false,
+      "remaining": [
+        "old_selection_needs_parent_confirmation",
+        "unmeasured_literal_formal_terms"
+      ],
+      "reason": "No exact historical URL for pending literal delta or expanded term set in same mode/TD scope. Keep original queue; do not sum counts or equate aliases."
+    },
+    {
+      "h": 540,
+      "n": "Abell 74",
+      "deltaTerms": [
+        "PN G 072.6-17.1",
+        "PNG 072.6-17.1",
+        "PN G72.6-17.1",
+        "PN G 72.6-17.1",
+        "PNG 72.6-17.1"
+      ],
+      "priorCount": 43,
+      "priorIDsComplete": false,
+      "priorSelectedURLMatches": [
+        {
+          "file": "revalidation-large12-20261225.jsonl",
+          "blob": "0e6dbf036ae7ee41e070151184e18e234ee0a67b",
+          "url": "https://app.astrobin.com/search?p=eJy7%2BbQktaLEVtXcSdXIqCwxpzQVSKsaO4JIU2cg6ZiUmpOjamRgbgLhA5lIEthFdTGEA%2FyATHcDcyM9M11Dcz1DmDQQgRi5iSXJGSGVBQjLHf0i4bL5eTmVwamJRckZnnkhmSU5qcWOeSkuqcXJRZkFJZn5ecUQXWmJOcWpquYuagWJ6am2hmAqOLMKyDQwAABt9D95",
+          "page": "1"
+        }
+      ],
+      "candidateExactMatches": [],
+      "mechanicalClear": false,
+      "remaining": [
+        "unmeasured_literal_formal_terms"
+      ],
+      "reason": "No exact historical URL for pending literal delta or expanded term set in same mode/TD scope. Keep original queue; do not sum counts or equate aliases."
+    },
+    {
+      "h": 896,
+      "n": "Fg 1",
+      "deltaTerms": [
+        "WRAY 16-91",
+        "WRAY16-91",
+        "WRAY-16-91",
+        "Henize2-66",
+        "Henize-2-66",
+        "Fleming-1",
+        "PK290+7 1",
+        "PK 290+7 1",
+        "PK290+07 1"
+      ],
+      "priorCount": 46,
+      "priorIDsComplete": false,
+      "priorSelectedURLMatches": [
+        {
+          "file": "revalidation-group-c-20261225-Fg1-r24.md",
+          "blob": "fc1839a5a67e86b2c6d17efd2cf897a57f06ef7d",
+          "url": "https://app.astrobin.com/search?p=eJyFlN1ugjAUx2%2F2KuyuplQL4YILnNOZJc5YE7PLjnVKUiuBuoy91t5mT7MW3Bc91YT04%2Fc%2FPfxPS%2Fm8%2BtDiTadBPA4IeeXyKEwfDDPb0hvTLhcBwTOS4AENyBjHg6Tjhn4HzMz4TMBUin2htmYewkofL%2B9Nti6XK3Xv8qit1%2FNu%2Ftfj0%2F%2FkuFQxoJ%2F8n7V%2FoTZgt%2B6E1VEUORyECKTKl0PB1JOlePeYYbzlMXU4CBFANxVvbPkRSvpbYCUfR5DA9KYyk5ERAcWDEcDnq4xZUyGJCKJk2D9zq3vFbPVgxpSOXA5C5NJbZlOEMUZ9Z0aBcCm5EppXdiuVeDpKezBT6BZ6Ip3L2q0lGIg%2FRZrHDvZc57t1U%2F7%2BSrLF4496ULJhglf5bq7WhZaiztTzRNR5VZS6OKi6W%2FXCZS2CeHJd8q1Iw7Zj5rNLQ4y%2FANctEkg%3D",
+          "page": "1"
+        }
+      ],
+      "candidateExactMatches": [],
+      "mechanicalClear": false,
+      "remaining": [
+        "unmeasured_literal_formal_terms",
+        "measured_old_narrower_selection_policy_review"
+      ],
+      "reason": "No exact historical URL for pending literal delta or expanded term set in same mode/TD scope. Keep original queue; do not sum counts or equate aliases."
+    },
+    {
+      "h": 1034,
+      "n": "Sp 1",
+      "deltaTerms": [
+        "Sp-1",
+        "He2-137",
+        "He-2-137",
+        "Henize2-137",
+        "Henize-2-137",
+        "Sharpley1",
+        "Sharpley-1",
+        "PK329+2 1",
+        "PK 329+2 1",
+        "PK329+02 1",
+        "PK329+02.1",
+        "PK 329+02.1"
+      ],
+      "priorCount": 49,
+      "priorIDsComplete": false,
+      "priorSelectedURLMatches": [],
+      "candidateExactMatches": [],
+      "mechanicalClear": false,
+      "remaining": [
+        "selected_actual_URL_not_recovered",
+        "unmeasured_literal_formal_terms",
+        "measured_old_narrower_selection_policy_review"
+      ],
+      "reason": "No exact historical URL for pending literal delta or expanded term set in same mode/TD scope. Keep original queue; do not sum counts or equate aliases."
+    },
+    {
+      "h": 4354,
+      "n": "Pa 6",
+      "deltaTerms": [
+        "PA-6",
+        "Patchick-6",
+        "PN Pa6",
+        "PN Pa-6",
+        "planetary nebula Pa6",
+        "planetary nebula Pa-6",
+        "IPHASXJ200940.9+411442"
+      ],
+      "priorCount": 61,
+      "priorIDsComplete": false,
+      "priorSelectedURLMatches": [
+        {
+          "file": "dot-pa6-r22-final-20261225.md",
+          "blob": "c7e950ebcb618f2e211bc0d9c31fb734bdf3f50e",
+          "url": "https://app.astrobin.com/search?p=eJyNUrFOwzAQHfgPNjNGjhsadeiQEomWoYqUDjBek4NaGCeK3YrwqXwN56RA1RDcwXf2u3fv7kn%2BvLq2%2BG7nLF4wIQ6g9kiZTRIXb%2B8oZmsm%2BD2P42DKxIJHwaTHCT0l0PmX4yWcTrlgiG%2FGmMQFPnw2fBJ%2BEx4Po%2BVVtkzyR3o%2BkNFZxIOZo4VhFIlzIZgOEFvsZPFKwFhpgLt9M%2Fijo1ag0ULTEqJxu1cwxkzz5fe%2BvSnadjC%2B6xN056U0RXXABkt6bJ18CroXP65%2F7BUdX7w5eNPWv782WT%2F9VCut2hyhKXYrvZFWoUl0maIpGllbWWnTdz2DMsji9KaGF5yHXcrlB105%2FwIN4Lnf",
+          "page": "1"
+        }
+      ],
+      "candidateExactMatches": [],
+      "mechanicalClear": false,
+      "remaining": [
+        "unmeasured_literal_formal_terms",
+        "measured_old_narrower_selection_policy_review"
+      ],
+      "reason": "No exact historical URL for pending literal delta or expanded term set in same mode/TD scope. Keep original queue; do not sum counts or equate aliases."
+    },
+    {
+      "h": 4366,
+      "n": "Kn 26",
+      "deltaTerms": [
+        "Kronberger-26"
+      ],
+      "priorCount": 67,
+      "priorIDsComplete": true,
+      "priorSelectedURLMatches": [
+        {
+          "file": "revalidated-Kn26-20261225.json",
+          "blob": "e8fa4b33b8b928f4c763f6e860a1067298442a10",
+          "url": "https://app.astrobin.com/search?p=eAEBrwNQ%2FNoDrHRleHQ9JTdCJTIydmFsdWUlMjIlM0ElMjIlNUMlMjJQTiUyMEcwODQuNi0wNy45JTVDJTIyJTIwJTVDJTIyUE4lMjBHJTIwMDg0LjYtMDcuOSU1QyUyMiUyMCU1QyUyMlBORyUyMDA4NC42LTA3LjklNUMlMjIlMjAlNUMlMjJQTiUyMEcwODQuNi03LjklNUMlMjIlMjAlNUMlMjJQTiUyMEclMjAwODQuNi03LjklNUMlMjIlMjAlNUMlMjJQTkclMjAwODQuNi03LjklNUMlMjIlMjAlNUMlMjJQTiUyMEc4NC42LTA3LjklNUMlMjIlMjAlNUMlMjJQTiUyMEclMjA4NC42LTA3LjklNUMlMjIlMjAlNUMlMjJQTkclMjA4NC42LTA3LjklNUMlMjIlMjAlNUMlMjJQTiUyMEc4NC42LTcuOSU1QyUyMiUyMCU1QyUyMlBOJTIwRyUyMDg0LjYtNy45JTVDJTIyJTIwJTVDJTIyUE5HJTIwODQuNi03LjklNUMlMjIlMjAlNUMlMjJQTiUyMEcwODQuNy0wOC4wJTVDJTIyJTIwJTVDJTIyUE4lMjBHJTIwMDg0LjctMDguMCU1QyUyMiUyMCU1QyUyMlBORyUyMDA4NC43LTA4LjAlNUMlMjIlMjAlNUMlMjJQTiUyMEcwODQuNy04LjAlNUMlMjIlMjAlNUMlMjJQTiUyMEclMjAwODQuNy04LjAlNUMlMjIlMjAlNUMlMjJQTkclMjAwODQuNy04LjAlNUMlMjIlMjAlNUMlMjJQTiUyMEc4NC43LTA4LjAlNUMlMjIlMjAlNUMlMjJQTiUyMEclMjA4NC43LTA4LjAlNUMlMjIlMjAlNUMlMjJQTkclMjA4NC43LTA4LjAlNUMlMjIlMjAlNUMlMjJQTiUyMEc4NC43LTguMCU1QyUyMiUyMCU1QyUyMlBOJTIwRyUyMDg0LjctOC4wJTVDJTIyJTIwJTVDJTIyUE5HJTIwODQuNy04LjAlNUMlMjIlMjAlNUMlMjJLbiUyMDI2JTVDJTIyJTIwJTVDJTIyS24yNiU1QyUyMiUyMCU1QyUyMktuLTI2JTVDJTIyJTIwJTVDJTIyS3JvbmJlcmdlciUyMDI2JTVDJTIyJTIwJTVDJTIyS3JvbmJlcmdlcjI2JTVDJTIyJTIyJTJDJTIybWF0Y2hUeXBlJTIyJTNBJTIyQU5ZJTIyJTdEJnBhZ2U9MSZwYWdlU2l6ZT0xMDCoQMfr",
+          "page": "1"
+        }
+      ],
+      "candidateExactMatches": [],
+      "mechanicalClear": false,
+      "remaining": [
+        "old_selection_needs_parent_confirmation",
+        "unmeasured_literal_formal_terms"
+      ],
+      "reason": "No exact historical URL for pending literal delta or expanded term set in same mode/TD scope. Keep original queue; do not sum counts or equate aliases."
+    },
+    {
+      "h": 887,
+      "n": "Lo 5",
+      "deltaTerms": [
+        "Longmore-5"
+      ],
+      "priorCount": 1,
+      "priorIDsComplete": false,
+      "priorSelectedURLMatches": [
+        {
+          "file": "dot-legacy-and-supplement-20261225.md",
+          "blob": "78ee8a59e923f4b536adc1a44db6ba20714fde81",
+          "url": "https://app.astrobin.com/search?p=eJy7ubMktaLEVtXcSdXIqCwxpzQVSKsaO4JIU2cg6ZOfl56bXwQUNjCFiABZEEaAN5BpZGGmauRkaKhnCJMFIhAjN7EkOSOksgBhoKOPD1w2Py%2BnMjg1sSg5wzMvJLMkJ7XYMS%2FFJbU4uSizoCQzP68YoistMac4VdXcRa0gMT3V1hBMBWdWAZkGBgDyezXB",
+          "page": "1"
+        }
+      ],
+      "candidateExactMatches": [],
+      "mechanicalClear": false,
+      "remaining": [
+        "unmeasured_literal_formal_terms",
+        "measured_old_narrower_selection_policy_review"
+      ],
+      "reason": "No exact historical URL for pending literal delta or expanded term set in same mode/TD scope. Keep original queue; do not sum counts or equate aliases."
+    },
+    {
+      "h": 753,
+      "n": "Abell 7",
+      "deltaTerms": [
+        "ARO215",
+        "ARO-215",
+        "PK 215-30 1",
+        "PN G 215.5-30.8",
+        "PK215-30 1"
+      ],
+      "priorCount": 106,
+      "priorIDsComplete": false,
+      "priorSelectedURLMatches": [
+        {
+          "file": "dot-revalidation-Abell7-20261225-r23-precision.md",
+          "blob": "a2e63f9def2dd356cf253644f8343d443e1850c1",
+          "url": "https://app.astrobin.com/search?p=eJx1kMFuwjAMhsXDhFtRWlS6C4cwJDRNYmhw2dEUd0R4btekY%2BUReYQ9zdxV2xAtUvT79%2F%2FJUeKvwdnjp5%2BqZKai6AOoQqlqbBqN70XNFolUpJO2FXeR94bBdbpail1EYTyKg7Ee3XXwQvxt%2FCioAWEHtGN9zDw%2FtbDvKWYyEe386IJdI8f5MSM4YED2IBvSFdv3ChmdkybPRAoCRg9lLZ5xWxHg7yVyGvMGPt1v6uJ%2Fw2b58kdzpnqNUKb7B95YT%2BgM7%2Bbo0tIW3ubs2qkMyKFK5sMCXnEa%2FpS1PYnV%2Bht%2Fe3WL",
+          "page": "1"
+        }
+      ],
+      "candidateExactMatches": [],
+      "mechanicalClear": false,
+      "remaining": [
+        "unmeasured_literal_formal_terms"
+      ],
+      "reason": "No exact historical URL for pending literal delta or expanded term set in same mode/TD scope. Keep original queue; do not sum counts or equate aliases."
+    },
+    {
+      "h": 692,
+      "n": "PuWe 1",
+      "deltaTerms": [
+        "Purgathofer Weinberger-1"
+      ],
+      "priorCount": 142,
+      "priorIDsComplete": true,
+      "priorSelectedURLMatches": [
+        {
+          "file": "dot-revalidation-PuWe1-20261225-r24.json",
+          "blob": "a5c49c6736e22727ff9efa8cfcb55e7855760462",
+          "url": "https://app.astrobin.com/search?p=eJyNUtsKgkAQhf5lezN0I9SHHuyCRBBBgvQUm026YKusW1Sf2n%2F03piQgasFy1zOnNllzs6j91RwVWNiTwilF5aeAT0ZeqUdTdGuzyFYVUioWWOY6GCjCcqYqSQ7gjRC4GIPMgap7f4QEeumLq2RQ%2BjEsgfNUslvra4w9LE8cCuC0yD4VX87obzhB0c7sk6tnQ7U6oqJRoavWTtl%2BiH3nBLHJO7w7%2F9pNvz7m9qdqd%2FCUwYnpqIkuOX1Mnqr7aeaifS2ASajZCECrlIoPHGYQRFJniueiaLqOrK0AGLP%2BjmLYWy93YbfMTTNFxKnwy8%3D",
+          "page": "1"
+        }
+      ],
+      "candidateExactMatches": [],
+      "mechanicalClear": false,
+      "remaining": [
+        "unmeasured_literal_formal_terms"
+      ],
+      "reason": "No exact historical URL for pending literal delta or expanded term set in same mode/TD scope. Keep original queue; do not sum counts or equate aliases."
+    },
+    {
+      "h": 1309,
+      "n": "Hb 5",
+      "deltaTerms": [
+        "Hen-2-286",
+        "He-2-286",
+        "Wray-16-310",
+        "ARO-389",
+        "WRAY 16-310",
+        "WRAY16-310",
+        "WRAY-16-310",
+        "PK359-0 1",
+        "PK359-00 1"
+      ],
+      "priorCount": 147,
+      "priorIDsComplete": true,
+      "priorSelectedURLMatches": [
+        {
+          "file": "dot-revalidation-Hb5-20261225-r23.json",
+          "blob": "43705a7b4fcd4b1439d3ff5c9332f5e3e4ce2168",
+          "url": "https://app.astrobin.com/search?p=eJyllF1PgzAUhq%2F8H95Ur1hKgQEXXDC3yGIyzVhivCysOmIthA8Vf6q%2FxtMx3QKFkZhAe%2FI%2B7zmnH4Hvi8uSfZYesmeIkHfKKwYzMnw5WjcwPqwQwbeG5U4MDeOJ26ignWJ4Bxxn8En9s%2BWHq3fpHRDZVe%2BAJkvN9mAgZ6gcBP1UAQM4cEw04kw7QK2KXr%2FokZOvvh6L8B5i07I0k3SRUn%2FMaS23MdUMHSuYEvhr2cdw2vcDeldcrv1QdrBN09aIazkK3guDKoo4QwuCHIxctwCwTSspERw1TJVwPdZ41vYq0g95RVRWDCIYrJYj41SwkubyGAWLKk6lczbOpip4EAlWpLSdo2zq1r%2F777Q%2FglFL0P6xBpl88MEjgzdaxrtNnR3%2FW%2F7q6Y%2Bmgtcho3m8W4pNUnJW%2BGI7Z0WcJ1mZpKJosp4pLxiy51cZfWGevp9C%2BGw8HeMfE%2FI%2FRg%3D%3D",
+          "page": "1"
+        }
+      ],
+      "candidateExactMatches": [],
+      "mechanicalClear": false,
+      "remaining": [
+        "unmeasured_literal_formal_terms",
+        "measured_old_narrower_selection_policy_review"
+      ],
+      "reason": "No exact historical URL for pending literal delta or expanded term set in same mode/TD scope. Keep original queue; do not sum counts or equate aliases."
+    },
+    {
+      "h": 786,
+      "n": "Abell 33",
+      "deltaTerms": [
+        "ARO65",
+        "ARO-65",
+        "PK 238+34 1",
+        "PN G 238.0+34.8",
+        "PNG 238.0+34.8",
+        "PK238+34 1"
+      ],
+      "priorCount": 173,
+      "priorIDsComplete": false,
+      "priorSelectedURLMatches": [
+        {
+          "file": "dot-revalidation-Abell33-20261225-r22-final.md",
+          "blob": "c4b142a1e4bf46bde9320c7679dd283b25e0473f",
+          "url": "https://app.astrobin.com/search?p=eJx1kE0OgjAQheNh6k4DrQIbFlUSY0zQKBuXBUdoUguRatRbeD1P4wDxJ4JJM%2B%2BbeTNNp4%2Fe3cDF%2BMSdEErPQp0AlTBexfEUI49BKUItxpoc8cvorg5a5dWCMo%2FQCRsN7ZaF%2BN8NEWdoD62mwftpCKQ45HqH%2BVrqFCWE%2BKREx7O6lqiv547TueB6ieyMX2U8FRyESbLoWnw%2Biofbt5trdd2AOCbZXEfSKCi53gVQJkdZGJnrspnaC1UCcYN%2BIVLw7Vo28oZoWU%2Bt3GTU",
+          "page": "1"
+        }
+      ],
+      "candidateExactMatches": [],
+      "mechanicalClear": false,
+      "remaining": [
+        "unmeasured_literal_formal_terms"
+      ],
+      "reason": "No exact historical URL for pending literal delta or expanded term set in same mode/TD scope. Keep original queue; do not sum counts or equate aliases."
+    },
+    {
+      "h": 613,
+      "n": "Jn 1",
+      "deltaTerms": [
+        "PK104-29 1"
+      ],
+      "priorCount": 205,
+      "priorIDsComplete": true,
+      "priorSelectedURLMatches": [
+        {
+          "file": "dot-revalidation-Jn1-20261225-r23-final.json",
+          "blob": "2ce4bf165d1ecea2e9265e5aff7ecb436934f836",
+          "url": "https://app.astrobin.com/search?p=eJyNkt9qwjAUh8F3iV5V2rhavfCiTpBNUFERvDxmx1nI0tJEWfdWe509jScW%2F2CqDpqTX7%2BPEw5p%2F2q%2FBr9Nj0V9xvke5A5pZ63Y1vCV6nQ8ZNwP%2FJcm93i32S4poZOmOHyiHx4wKq11gePuiHg2sV3d0OWV0HPpctmgHEad%2B%2FPYcGPfVSV0ieegVKGuara8EjpHzHCNQgC9H72dP5Og0EBeUFa43kl42NPQ%2F%2Bm5ugJnhpOj6tG6%2Fjb02PAFRmwXRXb5keLx6mxTJYs5Qi62b2qRGIk6Vh8D1CJPMpOkSpddG5AaWTSoZ%2FCJveC4zZMfir5%2FAPHPpZ8%3D",
+          "page": "1"
+        }
+      ],
+      "candidateExactMatches": [],
+      "mechanicalClear": false,
+      "remaining": [
+        "unmeasured_literal_formal_terms"
+      ],
+      "reason": "No exact historical URL for pending literal delta or expanded term set in same mode/TD scope. Keep original queue; do not sum counts or equate aliases."
+    },
+    {
+      "h": 432,
+      "n": "Abell 39",
+      "deltaTerms": [
+        "IRAS 16255+2801",
+        "IRAS16255+2801",
+        "ARO180",
+        "ARO-180",
+        "PK 047+42 1",
+        "PN G 047.0+42.4",
+        "PN G 47.0+42.4",
+        "PNG 47.0+42.4",
+        "PK47+42 1",
+        "PK 47+42 1",
+        "PK047+42 1"
+      ],
+      "priorCount": 538,
+      "priorIDsComplete": true,
+      "priorSelectedURLMatches": [
+        {
+          "file": "dot-revalidation-Abell39-20261225-r23-final.json",
+          "blob": "44cbe907cd557439a1cfcf691a3dc5d63936a86a",
+          "url": "https://app.astrobin.com/search?p=eJyFUstOwzAQlPgXc2vlpmkDhx4cKgUEalBTVeIUuWFDrC5OiB0gfBgfw9ewacRDTQKStZ7dGT9m7Y%2BTdwuvdsE8nznOs8QKaGZT0cTZBUWxA0Tm8Ol5mxP8RfRXR53y7TV3Peb4rjOedCiCw%2ByKYED0mLcCtyMI2vXDAoJiPu%2F1sA4JT874Ud3o%2FCVFuYcRqj11hFdaPVWgwRhK8pRCgVKDlWVNWMOuQgl9xoZdDzv%2B227Tj3%2F45tSeZzl0IKYYrgO%2F%2FzXjG6Iuw1hgkcl4K45UEYAhz5RHM7oAT3JESKzK9ZeQRgMepU2yTV38%2FCaxuvtmc411BLJMsiu9URbBCH2%2FBJOUqmg2M%2B2qVKIB5i1PC%2FkAi8lhitQbQc4%2FAc8vrDw%3D",
+          "page": "1"
+        }
+      ],
+      "candidateExactMatches": [],
+      "mechanicalClear": false,
+      "remaining": [
+        "unmeasured_literal_formal_terms"
+      ],
+      "reason": "No exact historical URL for pending literal delta or expanded term set in same mode/TD scope. Keep original queue; do not sum counts or equate aliases."
+    },
+    {
+      "h": 669,
+      "n": "HFG 1",
+      "deltaTerms": [
+        "PK 136+05",
+        "PK136+05",
+        "PK 136+05 1",
+        "PN G136.3+5.5",
+        "PN G 136.3+5.5",
+        "PNG 136.3+5.5",
+        "PK136+5 1",
+        "PK 136+5 1",
+        "PK136+05 1"
+      ],
+      "priorCount": 582,
+      "priorIDsComplete": false,
+      "priorSelectedURLMatches": [
+        {
+          "file": "revalidation-group-c-20261225-HFG1-r25.md",
+          "blob": "666ac45862e59d21b989bbc268641b4e4329ea65",
+          "url": "https://app.astrobin.com/search?p=eJyNUksKwjAUBO8Sdy1pSnXloirWIohgNy5jfdpiTEuTinoFb%2BhpTBus0o8K4b1hZt6Q36N3l3CRIzQcI0LOlOWgOrLdojoTVeczz9IIEVxRCrewRoOD8EhllGTcmIEAbng5Y22zlU9RpVP1n96PzLpptbDsASJj7JhNqQj9Q20TO5VlsWGlmrbOdVoNOrvb8z3hx7h%2BFr%2FOBs1neR8SO4hM6rK7hfLmBy9erQKcqAyj4Jq%2Bv4i73FRqwtl1DTQLI58HsWQgXL6bggizOJVxwoWe2lMmAA2n%2FZQeYGSVbR3fFMT4CUtXnGM%3D",
+          "page": "1"
+        }
+      ],
+      "candidateExactMatches": [],
+      "mechanicalClear": false,
+      "remaining": [
+        "unmeasured_literal_formal_terms"
+      ],
+      "reason": "No exact historical URL for pending literal delta or expanded term set in same mode/TD scope. Keep original queue; do not sum counts or equate aliases."
+    },
+    {
+      "h": 668,
+      "n": "Abell 6",
+      "deltaTerms": [
+        "PN G 136.0+04.9",
+        "PNG 136.0+04.9",
+        "PN G 136.0+4.9",
+        "PNG 136.0+4.9",
+        "PK136+4 1",
+        "PK 136+4 1",
+        "PK136+04 1",
+        "PK 136+04 1"
+      ],
+      "priorCount": 606,
+      "priorIDsComplete": true,
+      "priorSelectedURLMatches": [
+        {
+          "file": "dot-revalidation-Abell6-20261225-r24-final.json",
+          "blob": "3549d92ec92bfd11f67c8b2dcd22c8a7113904f2",
+          "url": "https://app.astrobin.com/search?p=eJyNU01TwjAQPfhb4g0mjbTAgUMB%2BRhngKFcPDkLpDZjSDpNUPF3evLXuAEFbIM6025e3ttkX7KTj6t3y19thzS7hLFnkFuOI7mJXQx7GOMll5IwGh2miM54L1krs7O74CYirEsb9aAiIfyP6hEnCIeo1ulhdbuUMBoMgwe%2FzSjynSiKLlr%2Fq3y1%2BkkP%2FPYWLxpxCkJZHHMJilsodogVX24lYCOoUBh6YIzQORfgOSBORtMpxhlIbi0vpSQZqzFK3TW61KwwZReZMK7QBh5dQZ26rY7XTvci4C%2B1%2FZbTrXNl9Z7VTy7B%2Bp2BWmM0Xx68KYQNMMZzdwRGm%2BWWhCHisMrWPJzDt4y0KGm1K%2FKlAvNplRzP4wQnlIUN3LQbNQJfxi%2Fyz96ftR4%2FBzZgV9lil5%2FeWjy5P6payV3CoVhlY7UQVnITq3Wfm1Uhciu0ModVKUjDSbN%2FnWPrOsF%2BSMQbQko%2FAaz55ls%3D",
+          "page": "1"
+        }
+      ],
+      "candidateExactMatches": [],
+      "mechanicalClear": false,
+      "remaining": [
+        "unmeasured_literal_formal_terms"
+      ],
+      "reason": "No exact historical URL for pending literal delta or expanded term set in same mode/TD scope. Keep original queue; do not sum counts or equate aliases."
+    },
+    {
+      "h": 761,
+      "n": "Abell 31",
+      "deltaTerms": [
+        "IRAS 08515+0905",
+        "IRAS08515+0905",
+        "ARO 135",
+        "ARO135",
+        "ARO-135",
+        "PK 219+31",
+        "PK219+31",
+        "SH 2-290",
+        "SH2-290",
+        "SH-2-290",
+        "Sharpless-2-290"
+      ],
+      "priorCount": 905,
+      "priorIDsComplete": true,
+      "priorSelectedURLMatches": [
+        {
+          "file": "dot-revalidation-Abell31-20261225-b-spelling-final.json",
+          "blob": "a48e3f4a6aa4e03bffc1d1ff10891ad96c27962e",
+          "url": "https://app.astrobin.com/search?p=eJyFUkEKwjAQBP8Sb5V2i4gHD9WCSqEI9eJJYo22EGtpoqhP9Rt%2BwI2FVu1WIWwmM7ubZJJ756HFRY%2FYYMwAzlyeBM7M9UzsTzB6GyElA9t1yjXCN4FmrQYdJWDB0G6wCGnBYIrnRS6FUi11iwCcIYOx6%2FS%2BT7AITE2rGiKcoozKKwHIhLJFe86fhI%2FjNy83g3WTNYZS9le9aP%2FeNmpx0qILKXJGtqjNRuqn3aRevUWt4TDgwHWcLK95%2FRW9cFWpx0xeI8GLOJlny1TjLb1s6wsVF2mu02Omyqodl0qwgd%2FN%2BV6MnNcUpTeEtv0ED%2Fiv9w%3D%3D",
+          "page": "1"
+        }
+      ],
+      "candidateExactMatches": [],
+      "mechanicalClear": false,
+      "remaining": [
+        "unmeasured_literal_formal_terms"
+      ],
+      "reason": "No exact historical URL for pending literal delta or expanded term set in same mode/TD scope. Keep original queue; do not sum counts or equate aliases."
+    },
+    {
+      "h": 697,
+      "n": "JnEr 1",
+      "deltaTerms": [
+        "JnEr-1",
+        "IRAS 07539+5333",
+        "IRAS07539+5333",
+        "ARO 121",
+        "ARO121",
+        "ARO-121",
+        "PK 164+31 1",
+        "PN G 164.8+31.1",
+        "PNG 164.8+31.1",
+        "Jones Emberson1",
+        "Jones Emberson-1",
+        "PK164+31 1"
+      ],
+      "priorCount": 917,
+      "priorIDsComplete": false,
+      "priorSelectedURLMatches": [
+        {
+          "file": "dot-revalidation-JnEr1-20261225-r22.md",
+          "blob": "1af37b14aa531f720c454e0e417a9fbc71169446",
+          "url": "https://app.astrobin.com/search?p=eJyFU0tuwjAQXfQs7s4oCbSwYRE%2Boi3IigQbliZMm0jGiWKDoJfo%2FXoaxoSPIJkgRfbM%2B4yTyfj%2F5c%2FC3vZZd8CCYCfVFnBn7dCtb0Ncv%2FS48MuQBd4Nw6QCZxoMH29WUJhMUwLMGiQfINd5gjpEBKy2SlICQymiqf%2FeYcGg7bceq0dTdyTJCgwnSLd6lN15iZIP8Ew0HjUTnCTv%2B0g1MaSbeLHyshJFI3ApVv%2Bl7u0q7rsekiyv5XhNo4ZVzP1jTKKmOagMW6Pq6bgZcg7POD4u2EgbJ4tDfrsmoVhe2UyrwxxkESefepFaBSbU6xGYuEhzm2balK5vqQyw7ug1lz%2FQ90%2FbPP3F0POOQcPlPA%3D%3D",
+          "page": "1"
+        }
+      ],
+      "candidateExactMatches": [],
+      "mechanicalClear": false,
+      "remaining": [
+        "unmeasured_literal_formal_terms"
+      ],
+      "reason": "No exact historical URL for pending literal delta or expanded term set in same mode/TD scope. Keep original queue; do not sum counts or equate aliases."
+    },
+    {
+      "h": 671,
+      "n": "IC 289",
+      "deltaTerms": [
+        "IRAS 03062+6107",
+        "IRAS03062+6107",
+        "ARO 86",
+        "ARO86",
+        "ARO-86",
+        "PK 138+02 1",
+        "PN G 138.8+02.8",
+        "PNG 138.8+02.8",
+        "PN G138.8+2.8",
+        "PN G 138.8+2.8",
+        "PNG 138.8+2.8",
+        "IC 289 planetary nebula",
+        "IC289 planetary nebula",
+        "IC 289 in Cassiopeia",
+        "IC289 in Cassiopeia",
+        "IC 289 HOO",
+        "IC289 HOO",
+        "PK138+2 1",
+        "PK 138+2 1",
+        "PK138+02 1"
+      ],
+      "priorCount": 1103,
+      "priorIDsComplete": false,
+      "priorSelectedURLMatches": [
+        {
+          "file": "dot-revalidation-IC289-20261225-r24-final.md",
+          "blob": "790fb53bfe985b76dfe2881e7f2693bf8c51ba1e",
+          "url": "https://app.astrobin.com/search?p=eJx9UEFuwjAQFI8xtyLbESI9cEhAohEUUSUXTshKHWLJOJG90KZv5AW8ppukBIlALzuzMzsrey%2BDM8hvmJJJSDg%2FCX2UiMQL6jqeYY2wUO6%2Fth3yq%2FxIe%2BmLmzXSBfP8kU94SDnC3cASKfqty3ruP1YXfJ7rO83Ld0nMPLr7eNsy30vvJhZWZZmC3KGy0cJIELZCvlIOCK%2Fv8YUuQmTAFoiZLQ4I78KCMvV3uwV%2Fi3kT4wcBaZ5U5e3GwXrbuYXRVSyFTfPIJAq0dIH5nEuXWlWCKoxrU5nQTpLJfFiKvZyyBmL1g5TSX%2FJ%2Fdkc%3D",
+          "page": "1"
+        }
+      ],
+      "candidateExactMatches": [],
+      "mechanicalClear": false,
+      "remaining": [
+        "unmeasured_literal_formal_terms"
+      ],
+      "reason": "No exact historical URL for pending literal delta or expanded term set in same mode/TD scope. Keep original queue; do not sum counts or equate aliases."
+    },
+    {
+      "h": 739,
+      "n": "Abell 21",
+      "deltaTerms": [
+        "H 2-274",
+        "H2-274",
+        "ARO 388",
+        "ARO388",
+        "ARO-388",
+        "SH 2-274",
+        "SH2-274",
+        "SH-2-274",
+        "Sharpless-2-274"
+      ],
+      "priorCount": 1235,
+      "priorIDsComplete": true,
+      "priorSelectedURLMatches": [
+        {
+          "file": "dot-revalidation-Abell21-20261225-b-final-spellings.json",
+          "blob": "09b9ec1457d4c3592f2656f043a80225a69c1475",
+          "url": "https://app.astrobin.com/search?p=eJyFkkFqwzAQRaF3UXcu9jTBqyycBpoSagzOJqswcYbaoChGkkudo%2FYoXWUUQ9LacgpG%2Bvp%2FRowf%2Bn74sfRlZyKeC4BPlA3xLp4Tt05feE12JKWAEKLuzPJX4HeDgZ2XEEA8GbjuYm%2FgtM9HXUsyZqQvW0E4FTCPJk%2F9CbKV6xlNU5avHHNyKYBewTvtG4N8TGnXSPSnQ%2FPUNx0fH81ugG7EsRmy9J%2BCP3jG4XmJL2HrawnuY2brLmhPfiWZSVRkUbcDqvw5cUBblOu2vj3JJN1c06OSbU6oi%2FJNrSvLP5ao%2FYJMoavaVkdlui6r%2BUnHi8caP2gWXba8OrEMwzOZy7eG",
+          "page": "1"
+        }
+      ],
+      "candidateExactMatches": [],
+      "mechanicalClear": false,
+      "remaining": [
+        "unmeasured_literal_formal_terms"
+      ],
+      "reason": "No exact historical URL for pending literal delta or expanded term set in same mode/TD scope. Keep original queue; do not sum counts or equate aliases."
+    },
+    {
+      "h": 690,
+      "n": "Sh 2-216",
+      "deltaTerms": [
+        "SH 2-216",
+        "SH2-216",
+        "SH-2-216",
+        "LBN 744",
+        "LBN744",
+        "LBN-744",
+        "LBN 158.73+00.83",
+        "PK 158+00 1",
+        "PN G158.4+0.4",
+        "PN G 158.4+0.4",
+        "PNG 158.4+0.4",
+        "Sharpless2-216",
+        "Sharpless-2-216",
+        "Simeis-288",
+        "PK158+0 1",
+        "PK 158+0 1",
+        "PK158+0.1",
+        "PK 158+0.1",
+        "PK158+00 1"
+      ],
+      "priorCount": 1301,
+      "priorIDsComplete": false,
+      "priorSelectedURLMatches": [
+        {
+          "file": "dot-revalidation-groupB-20261225-candidate-decisions.json",
+          "blob": "8e630877fef66cc20df97b49c44f5e0337c9e12c",
+          "url": "https://app.astrobin.com/search?p=eJx1kU0KwjAQhcFbeIC4s6Sxtd100VqoIhSh3biSUKMN9I8minpUT%2BPU4A80gTB5ed8MvCHPyVSymwyQFyFCrrS6MLjRIhyqu4KalWRO7KV6III%2FLkg9GLTOp31XMSFMc7xm%2FA19X4vG%2Fm5ruz4iEcaWPUIgzTQFmQC2HNXgjMLODbsdNO5a2%2Fq37oju0kTlMwVQCQ09cAZRU1mU%2Bb37fViY7r%2B0bap7xmhflJsm5xKihM0xZqLoeSd52wg1daKVYMiLZx09s8B%2BXxl%2FgMT4BRFkgBw%3D",
+          "page": "1"
+        }
+      ],
+      "candidateExactMatches": [],
+      "mechanicalClear": false,
+      "remaining": [
+        "unmeasured_literal_formal_terms"
+      ],
+      "reason": "No exact historical URL for pending literal delta or expanded term set in same mode/TD scope. Keep original queue; do not sum counts or equate aliases."
+    },
+    {
+      "h": 4408,
+      "n": "Ju 1",
+      "deltaTerms": [
+        "Jurasevich-1"
+      ],
+      "priorCount": 1486,
+      "priorIDsComplete": false,
+      "priorSelectedURLMatches": [
+        {
+          "file": "dot-revalidation-Ju1-20261225-r23.md",
+          "blob": "de4e06391bea437385f66111ab018617323c8a90",
+          "url": "https://app.astrobin.com/search?p=eJyNVE1zgjAQPfWnbG86MYxFDh4ArVMPjjN66TFoFDohYQSc2t%2FZU39NN%2FgdkHggWfa9vGQ3D%2F5efgv%2BXQzBDYDSPRMlxxkcX4%2F9EMf5DCiZELff7QMNSK%2FrHvOYvSXg08qxEm53eWIT2x6PJJ6ow1aGTcJehKWGhzCMHRhQCNwqcMB3ToEXnoIAMy4MxjDwYPwG3gC8dxh74AUQUENtWmLYqyXrmU49tWM53yeruFHhDJrIQrEMX4IyigTajMx4VArWSrrHLitPpDaBZownGy4jgQeUkkdcGDguqfTXesjZXkmToASKIiGpCJmS5hkzlWbsLPHFIgj1rZg6F78DDZ8wE9F2QGr7Z0N6Ng19XfaNLL5uOMeEpakuOjxsJXYm1OGO5ysui%2BtVUMLkGsf5bYemDztksGpXESgRXwiLo4zvKAuLmQRtl6jJbBroNCL3NjRWMdXicVr1hqasWMXLQ3b91%2FqzzwuqpDgsONut4g%2B5TArBc1%2BuR9jNXZIViZL5cdWGiZyDO3rN2JYPe9W0SH4wJOQfmMdkwg%3D%3D",
+          "page": "1"
+        }
+      ],
+      "candidateExactMatches": [],
+      "mechanicalClear": false,
+      "remaining": [
+        "unmeasured_literal_formal_terms"
+      ],
+      "reason": "No exact historical URL for pending literal delta or expanded term set in same mode/TD scope. Keep original queue; do not sum counts or equate aliases."
+    },
+    {
+      "h": 681,
+      "n": "NGC 3587",
+      "deltaTerms": [
+        "IRAS 11119+5517",
+        "IRAS11119+5517",
+        "ARO 25",
+        "ARO25",
+        "ARO-25",
+        "Messier97"
+      ],
+      "priorCount": 4470,
+      "priorIDsComplete": false,
+      "priorSelectedURLMatches": [
+        {
+          "file": "dot-revalidation-M97-20261225-r24.json",
+          "blob": "d227c13bc86ab845feea586ddb576b5b9febb907",
+          "url": "https://app.astrobin.com/search?p=eJyNU8tOwzAQPPAt5tYqTRqlPfSQpChFCFOpvXB00i2xZJwotgvlC%2FhGvoY1QVAlDkGydkc748d67I%2Brdw2vekWihPj%2BiQkDmEkQ2ximGO%2BXUQuI731XEPWLoBSHxkXRLA3ChaOK2EFs72bzBfGTMJrOehTCYZYizJCezluB1xE8vAjEFHIjWPf4k6GOlKulGyNASshBuIh2kx5HSRqQeIm7g1F4zd7BYNjwvDJdJfxXVClmNWAby%2B36SVxWo0LzlyYzx9EVRjXC5pSfQOvuVW%2BqYRvQoYmTaL1t3R%2Byd0vHBJfPx8LBl3dJ4rDgmemi3J%2Fr3%2F8R08cftpLivAPWFOWt3HMtQMXysAZVNLzWvJKqnXVkAk2N1tc1e4LV7Cvt%2BBtCz%2FsE3Zfibw%3D%3D",
+          "page": "1"
+        }
+      ],
+      "candidateExactMatches": [],
+      "mechanicalClear": false,
+      "remaining": [
+        "unmeasured_literal_formal_terms"
+      ],
+      "reason": "No exact historical URL for pending literal delta or expanded term set in same mode/TD scope. Keep original queue; do not sum counts or equate aliases."
+    }
+  ],
+  "notes": "103 of all 455 omitted formal terms were already marked measured exact+same selected scope, but not solely sufficient to resolve any full delta row. Original 325 literal-delta queue remains 325; no reduction claimed. Existing prior selected evidence may be reused. No AstroBin network access."
+}
