@@ -597,3 +597,5 @@
 - 01:59 JST Pa6 [300 block7後半](fast-path-priority300-block7-last5-pa6-result-20261226.json) cf567df：5明示0、欠測0、検索21.452秒・壁53.281秒。台帳8dc4b13：1149一意・1042確定/107HOLD。次Pa6 priority300 block10前半 row91–95 HASH2250,3237,2940,3143,2910、B9/C8後半/Ju1 8前半/Muse非重複。自然待ち・連続2欠測停止、公開なし。
 
 - 02:00 JST C [300 block8後半](fast-path-priority300-block8-last5-C-result-20261226.json) 222e318：5明示0、欠測0、検索39.948秒・壁63秒。台帳4cb53be：1154一意・1047確定/107HOLD。次C priority300 block10後半 row96–100 HASH3202,2065,2376,8570,2686、Pa6前半/B9/Ju1 8a/Muse非重複、自然待ち・連続2欠測停止。公開なし。
+
+- 02:01 JST Ju1 [300 block8前半](fast-path-priority300-block8-first5-Ju1-result-20261226.json) 0656386：5明示0、欠測0、検索23.841秒・browser壁36.167秒（保存前）。B [300 block9](fast-path-priority300-block9-B-result-20261226.json) da53b9e：10確定（9明示0、2532 1T著者明示）、欠測0、壁114秒。Pa6 [300 block10前半](fast-path-priority300-block10-first5-pa6-result-20261226.json) 343d3ee：5明示0、欠測0、検索19.228秒・壁77.507秒。台帳b27f3c9：1174一意・1067確定/107HOLD。次Ju1 priority300 block11前半 row101–105 HASH2351,3269,3000,3151,2932、Pa6 block11後半 row106–110 HASH3110,2096,2430,2563,2703、B block12 row111–120 HASH2361,2876,3043,3174,3023,3191,2205,2457,2864,2721、C block10後半・Muse非重複。4担当安定、自然待ち・連続2欠測停止、公開なし。
