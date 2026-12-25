@@ -1,0 +1,88 @@
+{
+  "scope": "low load single-lane recovery trial 07:01 JST STATUS 78c4859",
+  "source": "fast-path-low-load26-resume-20261226-0533.json",
+  "sourceChecks": [
+    {
+      "h": 5128,
+      "p": true,
+      "n": true,
+      "query": true,
+      "url": true,
+      "hMatch": true
+    },
+    {
+      "h": 5302,
+      "p": true,
+      "n": true,
+      "query": true,
+      "url": true,
+      "hMatch": true
+    },
+    {
+      "h": 32713,
+      "p": true,
+      "n": true,
+      "query": true,
+      "url": true,
+      "hMatch": true
+    }
+  ],
+  "assigned": 3,
+  "attempted": 2,
+  "complete": 0,
+  "hold": 2,
+  "missing": 2,
+  "notAttempted": [
+    32713
+  ],
+  "wallMs": 60146,
+  "initialNavigationToolMs": 3119,
+  "method": "Single Chrome lane after approximately 88-minute pause. First fixed URL and subsequent exact native search field, ANY TD off, no retries, natural 30s wait. Public unchanged.",
+  "stopReason": "Two consecutive count failures without explicit rate-limit message; recovery not confirmed.",
+  "rows": [
+    {
+      "h": 5128,
+      "p": "281.3-34.5",
+      "n": "",
+      "query": "\"PN G281.3-34.5\" \"PN G 281.3-34.5\" \"PNG 281.3-34.5\"",
+      "preparedURL": "https://app.astrobin.com/search?p=eAEBsABP%2F9mudGV4dD0lN0IlMjJ2YWx1ZSUyMiUzQSUyMiU1QyUyMlBOJTIwRzI4MS4zLTM0LjUlNUMlMjIlMjAlNUMlMjJQTiUyMEclMjAyODEuMy0zNC41JTVDJTIyJTIwJTVDJTIyUE5HJTIwMjgxLjMtMzQuNSU1QyUyMiUyMiUyQyUyMm1hdGNoVHlwZSUyMiUzQSUyMkFOWSUyMiU3RCZwYWdlPTEmcGFnZVNpemU9MTAwod0qgw%3D%3D",
+      "actualURL": "https://app.astrobin.com/search?p=eJy7%2BaAktaLEVtXcSdXIqCwxpzQVSKsaO4JIU2cgGeCnamTgbmRhqGesa2yiZwoRBYohSwMxHhXYpYEIxMhNLEnOCKksQNjr6BcJl83Py6kMTk0sSs7wzAvJLMlJLXbMS3FJLU4uyiwoyczPK4boSkvMKU5VNXdRK0hMT7U1BFPBmVVApoEBAAu2PFM%3D",
+      "observedAt": "2026-12-25T22:02:23.709Z",
+      "mode": "ANY",
+      "TD": false,
+      "queryExact": true,
+      "identityCheck": true,
+      "N": null,
+      "T": null,
+      "F": null,
+      "A": null,
+      "U": null,
+      "ids": null,
+      "ms": 30140,
+      "evidence": "Exact chip and ANY displayed; no explicit count or zero in 30s.",
+      "decision": "HOLD missing; no inference."
+    },
+    {
+      "h": 5302,
+      "p": "308.4-00.1",
+      "n": "2MASS J13395637-6230325",
+      "query": "\"2MASS J13395637-6230325\" \"PN G308.4-00.1\" \"PN G 308.4-00.1\" \"PNG 308.4-00.1\" \"PN G308.4-0.1\" \"PN G 308.4-0.1\" \"PNG 308.4-0.1\"",
+      "preparedURL": "https://app.astrobin.com/search?p=eAEBNgHJ%2FtoBM3RleHQ9JTdCJTIydmFsdWUlMjIlM0ElMjIlNUMlMjIyTUFTUyUyMEoxMzM5NTYzNy02MjMwMzI1JTVDJTIyJTIwJTVDJTIyUE4lMjBHMzA4LjQtMDAuMSU1QyUyMiUyMCU1QyUyMlBOJTIwRyUyMDMwOC40LTAwLjElNUMlMjIlMjAlNUMlMjJQTkclMjAzMDguNC0wMC4xJTVDJTIyJTIwJTVDJTIyUE4lMjBHMzA4LjQtMC4xJTVDJTIyJTIwJTVDJTIyUE4lMjBHJTIwMzA4LjQtMC4xJTVDJTIyJTIwJTVDJTIyUE5HJTIwMzA4LjQtMC4xJTVDJTIyJTIyJTJDJTIybWF0Y2hUeXBlJTIyJTNBJTIyQU5ZJTIyJTdEJnBhZ2U9MSZwYWdlU2l6ZT0xMDAMTUSc",
+      "actualURL": "https://app.astrobin.com/search?p=eJy7xZhaklpRYqtq7qRqZFSWmFOaCqRVjR1BpKkzkDTydQwOVjUy8DI0NrY0NTM21zUzMjYwNjKFSANlIIwAPyDT3djAQs9E18BAzxCrNBDjUUFAGsl8gsbjNx0hC0QgRm5iSXJGSGUBwvOOfpFw2fy8nMrg1MSi5AzPvJDMkpzUYse8FJfU4uSizIKSzPy8YoiutMSc4lRVcxe1gsT0VFtDMBWcWQVkGhgAAKk%2BVmw%3D",
+      "observedAt": "2026-12-25T22:02:53.715Z",
+      "mode": "ANY",
+      "TD": false,
+      "queryExact": true,
+      "identityCheck": true,
+      "N": null,
+      "T": null,
+      "F": null,
+      "A": null,
+      "U": null,
+      "ids": null,
+      "ms": 30006,
+      "evidence": "Exact chip and ANY displayed; no explicit count or zero in 30s.",
+      "decision": "HOLD missing; no inference."
+    }
+  ]
+}
