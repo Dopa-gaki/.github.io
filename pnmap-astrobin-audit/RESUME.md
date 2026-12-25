@@ -1,5 +1,5 @@
 # AstroBin検索最適化：共通再開台帳（GPT/dots・Muse）
-更新：2026-12-25 21:45 JST。優先64天体のみ、完了42、未完22、他タスク停止。公開PNmap設定変更なし。
+更新：2026-12-25 21:48 JST。優先64天体のみ、完了42、未完22、他タスク停止。公開PNmap設定変更なし。
 
 ## 再開方法（どちらか片方のみでも続行可能）
 1. main最新版とこのRESUME、[STATUS](STATUS.md)、[代表画像STATUS](../pnmap-pn-image-audit/STATUS.md)、[共通判定基準](../PNMAP_AI_HANDOFF.md)、[軽量品質ゲート](QUALITY_GATE.md)を確認。
@@ -21,18 +21,22 @@
 | 739 | Abell 21 | dots B停止・保留 | [部分](dot-revalidation-Abell21-20261225-b-partial.json) 限定881中200、残681・Medusa Nebula候補。|
 | 1125 | Lo 13 | dots C保留 | [監査](revalidation-group-c-20261225-Lo13.md) OR186全タイトル、限定2/2、ALL0、広角近傍差分。|
 | 671 | IC 289 | dots C保留 | [監査](revalidation-group-c-20261225-IC289.md) 限定51と既知差・近傍7分類、広域1103うち先頭100のみ。|
-| 669 | HFG 1 | dots C作業中 | [旧large12](revalidation-large12-20261225.jsonl)、Cの最新STATUSを確認。|
-| 697 | JnEr 1 | dots C待機 | [旧large12](revalidation-large12-20261225.jsonl)、HFG1後。|
-| 681 | M 97 | dots C待機 | [旧large12](revalidation-large12-20261225.jsonl)、JnEr1後。|
+| 669 | HFG 1 | dots C停止・保留 | [監査](revalidation-group-c-20261225-HFG1.md) 限定379→385(+6、旧保持)、広域174・曖昧タイトル分類。|
+| 697 | JnEr 1 | dots C停止・保留 | [監査](revalidation-group-c-20261225-JnEr1.md) 限定ANY797表示、Load moreタイムアウト。ページ単位で続き。|
+| 681 | M 97 | dots C停止・未着手 | [旧large12](revalidation-large12-20261225.jsonl)、旧広域4421/限定2754、大型監査分割。|
 | 4354 | Pa 6 | dots候補確定・厳格保留 | [r21](dot-pa6-r21-20261225.json) OR61中60真・ノイズ0・sedih5信号同定不能。判断への影響を確定。|
 | 4408 | Ju 1 | dots停止・保留 | [r21](dot-revalidation-Ju1-20261225-r21-partial.md)、[限定897全ID](dot-revalidation-Ju1-20261225-r21-restricted-ids.txt)、[広域先頭700](dot-revalidation-Ju1-20261225-r21-broad-partial-ids.txt)。広域701–924、消失差分7、1不明。|
 | 1309 | Hb 5 | Muse候補・厳格保留 | [Muse](hb5-revalidation-20261225.md)、[既存実写7](Hb5-20261225-restored.json)。ネイティブANY/ALL URL+IDと広域差分140の近傍分類・候補精度改善。|
-| 896 | Fg 1 | Muse割当・受領待ち | [既存5実写](Fg1-20261225-restored.json)、[r11](dot-revalidation-decisions-20261225-r11.jsonl)。既知5を保持するOR/AND候補。|
-| 706 | Ba 1 | Muse待機 | [r10](dot-revalidation-decisions-20261225-r10.jsonl) 既知6、広域191未確認。|
-| 31969 | Dr 3 | Muse待機 | [r14](dot-revalidation-decisions-20261225-r14.jsonl)、広域曖昧・既知作品の照合。|
-| 10956 | Ou 2 | Muse待機 | [r16](dot-revalidation-decisions-20261225-r16.jsonl)、既知28、広域167と個別c5u97p。|
-| 33569 | El 1 | Muse待機 | [r17](dot-revalidation-decisions-20261225-r17.jsonl)、既知3、近傍11と差分。|
-| 613 | Jn 1 | Muse待機 | [r18](dot-revalidation-decisions-20261225-r18.jsonl)、広域148・限定220の既知実写差、全IDの照合。|
+| 896 | Fg 1 | Muse停止・保留 | [既存5実写](Fg1-20261225-restored.json)、[r11](dot-revalidation-decisions-20261225-r11.jsonl)。既知5を保持するOR/AND候補。|
+| 706 | Ba 1 | Muse停止・保留 | [r10](dot-revalidation-decisions-20261225-r10.jsonl) 既知6、広域191未確認。|
+| 31969 | Dr 3 | Muse停止・保留 | [r14](dot-revalidation-decisions-20261225-r14.jsonl)、広域曖昧・既知作品の照合。|
+| 10956 | Ou 2 | Muse停止・保留 | [r16](dot-revalidation-decisions-20261225-r16.jsonl)、既知28、広域167と個別c5u97p。|
+| 33569 | El 1 | Muse停止・保留 | [r17](dot-revalidation-decisions-20261225-r17.jsonl)、既知3、近傍11と差分。|
+| 613 | Jn 1 | Muse停止・保留 | [r18](dot-revalidation-decisions-20261225-r18.jsonl)、広域148・限定220の既知実写差、全IDの照合。|
 
 ## 停止事情
 dots A/B/Ju1は巨大DOM/Load moreの連続タイムアウト、Bのフィルタ編集はログイン要求。無理に再試行・アクセス制限回避せず保存済み。Museへ21:44に上記6件をアプリで直接送信済、受領は最新STATUSで確認。双方の上限が近い場合は停止・回復待ち。初回作業の割当、追加進捗、保留理由をSTATUSに記録する。
+
+### 21:48追記
+- Muse6件のファイル `claude-revalidation-Fg1-20261225.md` 等（Ba1,Dr3,Ou2,El1,Jn1同形式）はmain保存済み。公開検索403、既存実測の再整理に留まり新規実検索なし。候補・保留として、回復後には既存未検証差分のみ再開。承認は当該監査6ファイル＋STATUSに限定して内容を確認後実施済み。
+- dots CもLo13/IC289/HFG1/JnEr1保存停止・M97未着手。cloud DOMタイムアウト。すべて停止時の根拠・差分は上記監査に保存済み。クラウド回復後は全件ロードではなく小ページに分けて必要差分から検証し、利用上限が近いなら待つ。別経路でアクセス制限を迂回しない。42/64完了、22残（厳格）。
