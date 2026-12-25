@@ -567,3 +567,5 @@
 - 01:51 JST Pa6 [block19前半5](fast-path-priority200-block19-first5-pa6-result-20261226.json) ba2dfce：5確定、4明示0＋Pre41のM42 2Fを正規名保持で0に、欠測0、検索26.476秒＋詳細3.964秒、壁122.725秒。台帳f88f06b：1064一意・958確定/106HOLD。次Pa6 priority300 block1前半 row1–5 HASH2635,2957,4205,2554,4440、旧priority200のB/C/Muse非重複。自然待ち、連続2欠測停止、公式制限尊重、公開なし。
 
 - 01:52 JST C [block19後半5](fast-path-priority200-block19-last5-C-result-20261226.json) 02bedf6：5確定、4明示0＋BrRe2 1T作者/発見者・対象座標一致、全名揺れ追加で同1T、欠測0、壁105秒。台帳c30aaca：1069一意・963確定/106HOLD。次C priority300 block1後半 row6–10 HASH2866,3095,8312,2175,2300、Pa6前半・B200 block20/Muse3非重複。自然待ち、連続2欠測停止、公開なし。
+
+- 01:53 JST B [200 block20](fast-path-priority200-block20-B-result-20261226.json) d3d1f55：10確定（8明示0、KjPn2 2T、Pre20 2F→修飾語0比較で正式裸名保持推奨）、欠測0・壁147秒。Pa6 [300 block1前半](fast-path-priority300-block1-first5-pa6-result-20261226.json) ad66e42：5明示0、欠測0、壁59.726秒。台帳69ab137：1084一意・978確定/106HOLD。次B priority300 block2 row11–20 HASH2713,3137,8499,2684,2229,8603,3265,8339,8450,2312、Pa6 block3前半 row21–25 HASH2751,3167,2597,2706,2424、C block1後半/Muse3非重複。自然待ち・連続2欠測停止、公開なし。
