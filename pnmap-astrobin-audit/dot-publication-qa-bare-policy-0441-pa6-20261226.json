@@ -1,0 +1,845 @@
+{
+  "scope": "0441 staging bare-vs-qualified 7 flagged cases, existing measured evidence only",
+  "source": "astrobin-stage-increment-20261226-0441.json",
+  "rules": "FAST_PATH.md, QUALITY_GATE.md; ambiguity exception only proven F, broad formal alias kept as measured alternative; legitimate correct non-detection annotation is not ambiguous F. Preserve known T and canonical PNG/name.",
+  "newSearches": 0,
+  "publicChanges": false,
+  "mechanicalResolutionCandidates": 7,
+  "rows": [
+    {
+      "h": 1282,
+      "p": "358.6-02.3",
+      "n": "K 6-16",
+      "source": "fast-path-medium634-block17-last5-pa6-result-20261226.json",
+      "sourceBlob": "0e25c5ff029077c641e11d18af08fd32d20d2f8d",
+      "sourceBlobUnchanged": true,
+      "originalFlag": [
+        "measured_formal_bare_omission_policy_review"
+      ],
+      "originalBroad": {
+        "query": "\"K 6-16\" \"K6-16\" \"Kohoutek 6-16\" \"PN G358.6-02.3\" \"PN G 358.6-02.3\" \"PNG 358.6-02.3\" \"PN G358.6-2.3\" \"PN G 358.6-2.3\" \"PNG 358.6-2.3\"",
+        "url": "https://app.astrobin.com/search?p=eJy7xdhWklpRYqtq7qRqZFSWmFOaCqRVjR1BpKkzkPRWNTIw0zU0g%2FCAHKgwNrH8jPzSktRs7DoC%2FIBMd2NTCz0zXQMjPWOs0kCMRwUBaYT5BI3HbzqSLBCBGLmJJckZIZUFiNBx9IuEy%2Bbn5VQGpyYWJWd45oVkluSkFjvmpbikFicXZRaUZObnFUN0pSXmFKeqmruoFSSmp9oagqngzCog08AAAC95XlM%3D",
+        "N": 1,
+        "T": 0,
+        "F": 1,
+        "A": 0,
+        "U": 0,
+        "ids": [
+          "g0h1is"
+        ],
+        "missingLiteralTermsPreviouslyMeasured": true,
+        "note": "Observed full literal formal variants; selected contextual alternative tested. No automatic removal; publication policy review only.",
+        "mode": "ANY",
+        "td": false
+      },
+      "originalSelected": {
+        "query": "\"Kohoutek 6-16\" \"PN K 6-16\" \"PN K6-16\" \"PN G358.6-02.3\" \"PN G 358.6-02.3\" \"PNG 358.6-02.3\" \"PN G358.6-2.3\" \"PN G 358.6-2.3\" \"PNG 358.6-2.3\"",
+        "url": "https://app.astrobin.com/search?p=eJy7xTihJLWixFbV3EnVyKgsMac0FUirGjuCSFNnIOmdn5FfWpKarWpkYKZraAYRBHIgjAA%2FINMbnxwuCXdjUws9M10DIz1jrNJAjEcFAWmE%2BQSNx286kiwQgRi5iSXJGSGVBYhwcvSLhMvm5%2BVUBqcmFiVneOaFZJbkpBY75qW4pBYnF2UWlGTm5xVDdKUl5hSnqpq7qBUkpqfaGoKp4MwqINPAAAAn7mCn",
+        "N": 0,
+        "T": 0,
+        "F": 0,
+        "A": 0,
+        "U": 0,
+        "ids": [],
+        "mode": "ANY",
+        "td": false
+      },
+      "selectedSourceExactURLAndQuery": true,
+      "broadSourceExactURLAndQuery": true,
+      "allCountReconciled": true,
+      "sourceBroadSummary": {
+        "baselineURL": "https://app.astrobin.com/search?p=eJy7xdhWklpRYqtq7qRqZFSWmFOaCqRVjR1BpKkzkPRWNTIw0zU0g%2FCAHKgwNrH8jPzSktRs7DoC%2FIBMd2NTCz0zXQMjPWOs0kCMRwUBaYT5BI3HbzqSLBCBGLmJJckZIZUFiNBx9IuEy%2Bbn5VQGpyYWJWd45oVkluSkFjvmpbikFicXZRaUZObnFUN0pSXmFKeqmruoFSSmp9oagqngzCog08AAAC95XlM%3D",
+        "baselineQuery": "\"K 6-16\" \"K6-16\" \"Kohoutek 6-16\" \"PN G358.6-02.3\" \"PN G 358.6-02.3\" \"PNG 358.6-02.3\" \"PN G358.6-2.3\" \"PN G 358.6-2.3\" \"PNG 358.6-2.3\""
+      },
+      "K": [],
+      "R": [],
+      "lostT": [],
+      "selected": {
+        "query": "\"Kohoutek 6-16\" \"PN K 6-16\" \"PN K6-16\" \"PN G358.6-02.3\" \"PN G 358.6-02.3\" \"PNG 358.6-02.3\" \"PN G358.6-2.3\" \"PN G 358.6-2.3\" \"PNG 358.6-2.3\"",
+        "url": "https://app.astrobin.com/search?p=eJy7xTihJLWixFbV3EnVyKgsMac0FUirGjuCSFNnIOmdn5FfWpKarWpkYKZraAYRBHIgjAA%2FINMbnxwuCXdjUws9M10DIz1jrNJAjEcFAWmE%2BQSNx286kiwQgRi5iSXJGSGVBYhwcvSLhMvm5%2BVUBqcmFiVneOaFZJbkpBY75qW4pBYnF2UWlGTm5xVDdKUl5hSnqpq7qBUkpqfaGoKp4MwqINPAAAAn7mCn",
+        "N": 0,
+        "T": 0,
+        "F": 0,
+        "A": 0,
+        "U": 0,
+        "ids": [],
+        "mode": "ANY",
+        "td": false
+      },
+      "alternative": {
+        "query": "\"K 6-16\" \"K6-16\" \"Kohoutek 6-16\" \"PN G358.6-02.3\" \"PN G 358.6-02.3\" \"PNG 358.6-02.3\" \"PN G358.6-2.3\" \"PN G 358.6-2.3\" \"PNG 358.6-2.3\"",
+        "url": "https://app.astrobin.com/search?p=eJy7xdhWklpRYqtq7qRqZFSWmFOaCqRVjR1BpKkzkPRWNTIw0zU0g%2FCAHKgwNrH8jPzSktRs7DoC%2FIBMd2NTCz0zXQMjPWOs0kCMRwUBaYT5BI3HbzqSLBCBGLmJJckZIZUFiNBx9IuEy%2Bbn5VQGpyYWJWd45oVkluSkFjvmpbikFicXZRaUZObnFUN0pSXmFKeqmruoFSSmp9oagqngzCog08AAAC95XlM%3D",
+        "N": 1,
+        "T": 0,
+        "F": 1,
+        "A": 0,
+        "U": 0,
+        "ids": [
+          "g0h1is"
+        ],
+        "missingLiteralTermsPreviouslyMeasured": true,
+        "note": "Observed full literal formal variants; selected contextual alternative tested. No automatic removal; publication policy review only.",
+        "mode": "ANY",
+        "td": false
+      },
+      "formalUniqueAliasesPreserved": true,
+      "bareFormalTermsRetainedInBroadAlternative": [
+        "K 6-16",
+        "K6-16"
+      ],
+      "mechanicalResolutionCandidate": true,
+      "requiredLiveComparison": false,
+      "reason": "Only result exact title 'Sun in Ca K June 16, 2025 AR 4113, 4114, 4115', a solar/date collision not PN. Detail timed out, no independent pixel check. Qualified PN K and full Kohoutek plus PNG observed zero; retain bare original names in broad alternative. FAST_PATH 23:16 explicit exception for ambiguous bare short aliases with confirmed F; all formal precise PNG/name context retained, bare literal broad alternative preserved. K=R=0, no unknown lost; ALL subset selected zero. Do not repeat searches.",
+      "decodeValidation": [
+        {
+          "k": "selected",
+          "query": "\"Kohoutek 6-16\" \"PN K 6-16\" \"PN K6-16\" \"PN G358.6-02.3\" \"PN G 358.6-02.3\" \"PNG 358.6-02.3\" \"PN G358.6-2.3\" \"PN G 358.6-2.3\" \"PNG 358.6-2.3\"",
+          "mode": "ANY",
+          "td": false,
+          "checksum": true,
+          "page": "1",
+          "size": "100",
+          "exact": true
+        },
+        {
+          "k": "alternative",
+          "query": "\"K 6-16\" \"K6-16\" \"Kohoutek 6-16\" \"PN G358.6-02.3\" \"PN G 358.6-02.3\" \"PNG 358.6-02.3\" \"PN G358.6-2.3\" \"PN G 358.6-2.3\" \"PNG 358.6-2.3\"",
+          "mode": "ANY",
+          "td": false,
+          "checksum": true,
+          "page": "1",
+          "size": "100",
+          "exact": true
+        }
+      ]
+    },
+    {
+      "h": 4775,
+      "p": "031.1+03.7",
+      "n": "PM 1-242",
+      "source": "fast-path-medium634-block26-first5-A-result-20261226.json",
+      "sourceBlob": "94b7b19ac00ede30519002ff6d81dc4eff8bf6e3",
+      "sourceBlobUnchanged": true,
+      "originalFlag": [
+        "measured_formal_bare_omission_policy_review"
+      ],
+      "originalBroad": {
+        "query": "\"PM 1-242\" \"PM1-242\" \"PM-1-242\" \"IRAS 18320+0005\" \"IRAS18320+0005\" \"PN G031.1+03.7\" \"PN G 031.1+03.7\" \"PNG 031.1+03.7\" \"PN G031.1+3.7\" \"PN G 031.1+3.7\" \"PNG 031.1+3.7\" \"PN G31.1+03.7\" \"PN G 31.1+03.7\" \"PNG 31.1+03.7\" \"PN G31.1+3.7\" \"PN G 31.1+3.7\" \"PNG 31.1+3.7\"",
+        "url": "https://app.astrobin.com/search?p=eJy7xTS5JLWixFbV3EnVyKgsMac0FUirGjuCSFNnIBngq2pkYKhrZALlA3kwCeyiutiEPYMcg0HmWBgDRYycDAwMTLGowCMd4AdkuhsYG%2BoZghQY65ljVQDEeNUQVIBsCxGWELIDlxFE%2BIOQNwgZQdgTBPyAKQ1EIEZuYklyRkhlASKpOPpFwmXz83Iqg1MTi5IzPPNCMktyUosd81JcUouTizILSjLz84ohutISc4pTVc1d1AoS01NtDcFUcGYVkGlgAACx%2FJLV",
+        "N": 3,
+        "T": 0,
+        "F": 3,
+        "A": 0,
+        "U": 0,
+        "ids": [
+          "9ctng2",
+          "gkzdce",
+          "0dolq1"
+        ],
+        "missingLiteralTermsPreviouslyMeasured": true,
+        "note": "Observed full literal formal variants; selected contextual alternative tested. No automatic removal; publication policy review only.",
+        "mode": "ANY",
+        "td": false
+      },
+      "originalSelected": {
+        "query": "\"PN PM 1-242\" \"PN PM1-242\" \"PN PM-1-242\" \"planetary nebula PM 1-242\" \"planetary nebula PM1-242\" \"IRAS 18320+0005\" \"IRAS18320+0005\" \"PN G031.1+03.7\" \"PN G 031.1+03.7\" \"PNG 031.1+03.7\" \"PN G031.1+3.7\" \"PN G 031.1+3.7\" \"PNG 031.1+3.7\" \"PN G31.1+03.7\" \"PN G 31.1+03.7\" \"PNG 31.1+03.7\" \"PN G31.1+3.7\" \"PN G 31.1+3.7\" \"PNG 31.1+3.7\"",
+        "url": "https://app.astrobin.com/search?p=eJyNUssOgjAQTPyXetOUIsELB9TEcNAQ8eKx4qpNaiFQjfip%2FooXFzQ%2BIlCTdne7M93pJL12bhrO2iPuiDB24vIImIntl9EZYwznhNFwhsHqscGziacvtAXq1WGp5Ao0zwrsKFgfJW8TaWDXUYOFH5VThjZ22IhS6tQwWuDq1VNqW32rJNh9t5aAu5VjJHyq%2FCFi0mga8YcPkw3TCLMJg4dfGFdZHLiO98sifX9Jf756oYmSRQQ8i%2FeBWgotIffVZgJ5nIlUi0Tlj1tbLnMg7qSb8h14VpUiccGS0jsnJa6p",
+        "N": 0,
+        "T": 0,
+        "F": 0,
+        "A": 0,
+        "U": 0,
+        "ids": [],
+        "mode": "ANY",
+        "td": false
+      },
+      "selectedSourceExactURLAndQuery": true,
+      "broadSourceExactURLAndQuery": true,
+      "allCountReconciled": true,
+      "sourceBroadSummary": {
+        "baselineURL": "https://app.astrobin.com/search?p=eJy7xTS5JLWixFbV3EnVyKgsMac0FUirGjuCSFNnIBngq2pkYKhrZALlA3kwCeyiutiEPYMcg0HmWBgDRYycDAwMTLGowCMd4AdkuhsYG%2BoZghQY65ljVQDEeNUQVIBsCxGWELIDlxFE%2BIOQNwgZQdgTBPyAKQ1EIEZuYklyRkhlASKpOPpFwmXz83Iqg1MTi5IzPPNCMktyUosd81JcUouTizILSjLz84ohutISc4pTVc1d1AoS01NtDcFUcGYVkGlgAACx%2FJLV",
+        "baselineQuery": "\"PM 1-242\" \"PM1-242\" \"PM-1-242\" \"IRAS 18320+0005\" \"IRAS18320+0005\" \"PN G031.1+03.7\" \"PN G 031.1+03.7\" \"PNG 031.1+03.7\" \"PN G031.1+3.7\" \"PN G 031.1+3.7\" \"PNG 031.1+3.7\" \"PN G31.1+03.7\" \"PN G 31.1+03.7\" \"PNG 31.1+03.7\" \"PN G31.1+3.7\" \"PN G 31.1+3.7\" \"PNG 31.1+3.7\""
+      },
+      "K": [],
+      "R": [],
+      "lostT": [],
+      "selected": {
+        "query": "\"PN PM 1-242\" \"PN PM1-242\" \"PN PM-1-242\" \"planetary nebula PM 1-242\" \"planetary nebula PM1-242\" \"IRAS 18320+0005\" \"IRAS18320+0005\" \"PN G031.1+03.7\" \"PN G 031.1+03.7\" \"PNG 031.1+03.7\" \"PN G031.1+3.7\" \"PN G 031.1+3.7\" \"PNG 031.1+3.7\" \"PN G31.1+03.7\" \"PN G 31.1+03.7\" \"PNG 31.1+03.7\" \"PN G31.1+3.7\" \"PN G 31.1+3.7\" \"PNG 31.1+3.7\"",
+        "url": "https://app.astrobin.com/search?p=eJyNUssOgjAQTPyXetOUIsELB9TEcNAQ8eKx4qpNaiFQjfip%2FooXFzQ%2BIlCTdne7M93pJL12bhrO2iPuiDB24vIImIntl9EZYwznhNFwhsHqscGziacvtAXq1WGp5Ao0zwrsKFgfJW8TaWDXUYOFH5VThjZ22IhS6tQwWuDq1VNqW32rJNh9t5aAu5VjJHyq%2FCFi0mga8YcPkw3TCLMJg4dfGFdZHLiO98sifX9Jf756oYmSRQQ8i%2FeBWgotIffVZgJ5nIlUi0Tlj1tbLnMg7qSb8h14VpUiccGS0jsnJa6p",
+        "N": 0,
+        "T": 0,
+        "F": 0,
+        "A": 0,
+        "U": 0,
+        "ids": [],
+        "mode": "ANY",
+        "td": false
+      },
+      "alternative": {
+        "query": "\"PM 1-242\" \"PM1-242\" \"PM-1-242\" \"IRAS 18320+0005\" \"IRAS18320+0005\" \"PN G031.1+03.7\" \"PN G 031.1+03.7\" \"PNG 031.1+03.7\" \"PN G031.1+3.7\" \"PN G 031.1+3.7\" \"PNG 031.1+3.7\" \"PN G31.1+03.7\" \"PN G 31.1+03.7\" \"PNG 31.1+03.7\" \"PN G31.1+3.7\" \"PN G 31.1+3.7\" \"PNG 31.1+3.7\"",
+        "url": "https://app.astrobin.com/search?p=eJy7xTS5JLWixFbV3EnVyKgsMac0FUirGjuCSFNnIBngq2pkYKhrZALlA3kwCeyiutiEPYMcg0HmWBgDRYycDAwMTLGowCMd4AdkuhsYG%2BoZghQY65ljVQDEeNUQVIBsCxGWELIDlxFE%2BIOQNwgZQdgTBPyAKQ1EIEZuYklyRkhlASKpOPpFwmXz83Iqg1MTi5IzPPNCMktyUosd81JcUouTizILSjLz84ohutISc4pTVc1d1AoS01NtDcFUcGYVkGlgAACx%2FJLV",
+        "N": 3,
+        "T": 0,
+        "F": 3,
+        "A": 0,
+        "U": 0,
+        "ids": [
+          "9ctng2",
+          "gkzdce",
+          "0dolq1"
+        ],
+        "missingLiteralTermsPreviouslyMeasured": true,
+        "note": "Observed full literal formal variants; selected contextual alternative tested. No automatic removal; publication policy review only.",
+        "mode": "ANY",
+        "td": false
+      },
+      "formalUniqueAliasesPreserved": true,
+      "bareFormalTermsRetainedInBroadAlternative": [
+        "PM 1-242",
+        "PM1-242",
+        "PM-1-242"
+      ],
+      "mechanicalResolutionCandidate": true,
+      "requiredLiveComparison": false,
+      "reason": "complete-noise-reduction: qualify short PM aliases (all three spelling variants retained contextually), preserve all IRAS and PNG official forms; all3 F removed, no known T lost. FAST_PATH 23:16 explicit exception for ambiguous bare short aliases with confirmed F; all formal precise PNG/name context retained, bare literal broad alternative preserved. K=R=0, no unknown lost; ALL subset selected zero. Do not repeat searches.",
+      "decodeValidation": [
+        {
+          "k": "selected",
+          "query": "\"PN PM 1-242\" \"PN PM1-242\" \"PN PM-1-242\" \"planetary nebula PM 1-242\" \"planetary nebula PM1-242\" \"IRAS 18320+0005\" \"IRAS18320+0005\" \"PN G031.1+03.7\" \"PN G 031.1+03.7\" \"PNG 031.1+03.7\" \"PN G031.1+3.7\" \"PN G 031.1+3.7\" \"PNG 031.1+3.7\" \"PN G31.1+03.7\" \"PN G 31.1+03.7\" \"PNG 31.1+03.7\" \"PN G31.1+3.7\" \"PN G 31.1+3.7\" \"PNG 31.1+3.7\"",
+          "mode": "ANY",
+          "td": false,
+          "checksum": true,
+          "page": "1",
+          "size": "100",
+          "exact": true
+        },
+        {
+          "k": "alternative",
+          "query": "\"PM 1-242\" \"PM1-242\" \"PM-1-242\" \"IRAS 18320+0005\" \"IRAS18320+0005\" \"PN G031.1+03.7\" \"PN G 031.1+03.7\" \"PNG 031.1+03.7\" \"PN G031.1+3.7\" \"PN G 031.1+3.7\" \"PNG 031.1+3.7\" \"PN G31.1+03.7\" \"PN G 31.1+03.7\" \"PNG 31.1+03.7\" \"PN G31.1+3.7\" \"PN G 31.1+3.7\" \"PNG 31.1+3.7\"",
+          "mode": "ANY",
+          "td": false,
+          "checksum": true,
+          "page": "1",
+          "size": "100",
+          "exact": true
+        }
+      ]
+    },
+    {
+      "h": 31786,
+      "p": "066.2+01.9",
+      "n": "Pre 7",
+      "source": "fast-path-medium634-block24-last5-A-result-20261226.json",
+      "sourceBlob": "15342edff42b97a61dc922e2f6e0746c53044437",
+      "sourceBlobUnchanged": true,
+      "originalFlag": [
+        "measured_formal_bare_omission_policy_review"
+      ],
+      "originalBroad": {
+        "query": "\"Pre 7\" \"Pre7\" \"Pre-7\" \"PN G066.2+01.9\" \"PN G 066.2+01.9\" \"PNG 066.2+01.9\" \"PN G066.2+1.9\" \"PN G 066.2+1.9\" \"PNG 066.2+1.9\" \"PN G66.2+01.9\" \"PN G 66.2+01.9\" \"PNG 66.2+01.9\" \"PN G66.2+1.9\" \"PN G 66.2+1.9\" \"PNG 66.2+1.9\"",
+        "url": "https://app.astrobin.com/search?p=eJy7xeRZklpRYqtq7qRqZFSWmFOaCqRVjR1BpKkzkAwoAooYmEM4QBZcFIuQLoaYH5DpbmBmpgcUczIw1LPEqgCI8aohqADZFiIsIWQHLiOI8AchbxAygrAnCPgBUxqIQIzcxJLkjJDKAkQEO%2FpFwmXz83Iqg1MTi5IzPPNCMktyUosd81JcUouTizILSjLz84ohutISc4pTVc1d1AoS01NtDcFUcGYVkGlgAAB1UIUV",
+        "N": 2,
+        "T": 0,
+        "F": 2,
+        "A": 0,
+        "U": 0,
+        "ids": [
+          "wesq6y",
+          "vxavbd"
+        ],
+        "missingLiteralTermsPreviouslyMeasured": true,
+        "note": "Observed full literal formal variants; selected contextual alternative tested. No automatic removal; publication policy review only.",
+        "mode": "ANY",
+        "td": false
+      },
+      "originalSelected": {
+        "query": "\"planetary nebula Pre 7\" \"planetary nebula Pre7\" \"planetary nebula Pre-7\" \"PN G066.2+01.9\" \"PN G 066.2+01.9\" \"PNG 066.2+01.9\" \"PN G066.2+1.9\" \"PN G 066.2+1.9\" \"PNG 066.2+1.9\" \"PN G66.2+01.9\" \"PN G 66.2+01.9\" \"PNG 66.2+01.9\" \"PN G66.2+1.9\" \"PN G 66.2+1.9\" \"PNG 66.2+1.9\"",
+        "url": "https://app.astrobin.com/search?p=eJy7xdRRklpRYqtq7qRqZFSWmFOaCqRVjR1BpKkzkCzIScxLLUksqlQ1MshLTSrNSQQyAoqAygzMISqALPxKiVWni64wwA%2FIdDcwM9MDijkZGOpZYlUAxHjVEFSAbAsRlhCyA5cRRPiDkDcIGUHYEwT8gCkNRCBGbmJJckZIZQEifTj6RcJl8%2FNyKoNTE4uSMzzzQjJLclKLHfNSXFKLk4syC0oy8%2FOKIbrSEnOKU1XNXdQKEtNTbQ3BVHBmFZBpYAAAHHGbUw%3D%3D",
+        "N": 0,
+        "T": 0,
+        "F": 0,
+        "A": 0,
+        "U": 0,
+        "ids": [],
+        "mode": "ANY",
+        "td": false
+      },
+      "selectedSourceExactURLAndQuery": true,
+      "broadSourceExactURLAndQuery": true,
+      "allCountReconciled": true,
+      "sourceBroadSummary": {
+        "baselineURL": "https://app.astrobin.com/search?p=eJy7xeRZklpRYqtq7qRqZFSWmFOaCqRVjR1BpKkzkAwoAooYmEM4QBZcFIuQLoaYH5DpbmBmpgcUczIw1LPEqgCI8aohqADZFiIsIWQHLiOI8AchbxAygrAnCPgBUxqIQIzcxJLkjJDKAkQEO%2FpFwmXz83Iqg1MTi5IzPPNCMktyUosd81JcUouTizILSjLz84ohutISc4pTVc1d1AoS01NtDcFUcGYVkGlgAAB1UIUV",
+        "baselineQuery": "\"Pre 7\" \"Pre7\" \"Pre-7\" \"PN G066.2+01.9\" \"PN G 066.2+01.9\" \"PNG 066.2+01.9\" \"PN G066.2+1.9\" \"PN G 066.2+1.9\" \"PNG 066.2+1.9\" \"PN G66.2+01.9\" \"PN G 66.2+01.9\" \"PNG 66.2+01.9\" \"PN G66.2+1.9\" \"PN G 66.2+1.9\" \"PNG 66.2+1.9\""
+      },
+      "K": [],
+      "R": [],
+      "lostT": [],
+      "selected": {
+        "query": "\"planetary nebula Pre 7\" \"planetary nebula Pre7\" \"planetary nebula Pre-7\" \"PN G066.2+01.9\" \"PN G 066.2+01.9\" \"PNG 066.2+01.9\" \"PN G066.2+1.9\" \"PN G 066.2+1.9\" \"PNG 066.2+1.9\" \"PN G66.2+01.9\" \"PN G 66.2+01.9\" \"PNG 66.2+01.9\" \"PN G66.2+1.9\" \"PN G 66.2+1.9\" \"PNG 66.2+1.9\"",
+        "url": "https://app.astrobin.com/search?p=eJy7xdRRklpRYqtq7qRqZFSWmFOaCqRVjR1BpKkzkCzIScxLLUksqlQ1MshLTSrNSQQyAoqAygzMISqALPxKiVWni64wwA%2FIdDcwM9MDijkZGOpZYlUAxHjVEFSAbAsRlhCyA5cRRPiDkDcIGUHYEwT8gCkNRCBGbmJJckZIZQEifTj6RcJl8%2FNyKoNTE4uSMzzzQjJLclKLHfNSXFKLk4syC0oy8%2FOKIbrSEnOKU1XNXdQKEtNTbQ3BVHBmFZBpYAAAHHGbUw%3D%3D",
+        "N": 0,
+        "T": 0,
+        "F": 0,
+        "A": 0,
+        "U": 0,
+        "ids": [],
+        "mode": "ANY",
+        "td": false
+      },
+      "alternative": {
+        "query": "\"Pre 7\" \"Pre7\" \"Pre-7\" \"PN G066.2+01.9\" \"PN G 066.2+01.9\" \"PNG 066.2+01.9\" \"PN G066.2+1.9\" \"PN G 066.2+1.9\" \"PNG 066.2+1.9\" \"PN G66.2+01.9\" \"PN G 66.2+01.9\" \"PNG 66.2+01.9\" \"PN G66.2+1.9\" \"PN G 66.2+1.9\" \"PNG 66.2+1.9\"",
+        "url": "https://app.astrobin.com/search?p=eJy7xeRZklpRYqtq7qRqZFSWmFOaCqRVjR1BpKkzkAwoAooYmEM4QBZcFIuQLoaYH5DpbmBmpgcUczIw1LPEqgCI8aohqADZFiIsIWQHLiOI8AchbxAygrAnCPgBUxqIQIzcxJLkjJDKAkQEO%2FpFwmXz83Iqg1MTi5IzPPNCMktyUosd81JcUouTizILSjLz84ohutISc4pTVc1d1AoS01NtDcFUcGYVkGlgAAB1UIUV",
+        "N": 2,
+        "T": 0,
+        "F": 2,
+        "A": 0,
+        "U": 0,
+        "ids": [
+          "wesq6y",
+          "vxavbd"
+        ],
+        "missingLiteralTermsPreviouslyMeasured": true,
+        "note": "Observed full literal formal variants; selected contextual alternative tested. No automatic removal; publication policy review only.",
+        "mode": "ANY",
+        "td": false
+      },
+      "formalUniqueAliasesPreserved": true,
+      "bareFormalTermsRetainedInBroadAlternative": [
+        "Pre 7",
+        "Pre7",
+        "Pre-7"
+      ],
+      "mechanicalResolutionCandidate": true,
+      "requiredLiveComparison": false,
+      "reason": "complete contextual catalog spelling with all formal PNG retained; remove 2F, retain old broad fallback. FAST_PATH 23:16 explicit exception for ambiguous bare short aliases with confirmed F; all formal precise PNG/name context retained, bare literal broad alternative preserved. K=R=0, no unknown lost; ALL subset selected zero. Do not repeat searches.",
+      "decodeValidation": [
+        {
+          "k": "selected",
+          "query": "\"planetary nebula Pre 7\" \"planetary nebula Pre7\" \"planetary nebula Pre-7\" \"PN G066.2+01.9\" \"PN G 066.2+01.9\" \"PNG 066.2+01.9\" \"PN G066.2+1.9\" \"PN G 066.2+1.9\" \"PNG 066.2+1.9\" \"PN G66.2+01.9\" \"PN G 66.2+01.9\" \"PNG 66.2+01.9\" \"PN G66.2+1.9\" \"PN G 66.2+1.9\" \"PNG 66.2+1.9\"",
+          "mode": "ANY",
+          "td": false,
+          "checksum": true,
+          "page": "1",
+          "size": "100",
+          "exact": true
+        },
+        {
+          "k": "alternative",
+          "query": "\"Pre 7\" \"Pre7\" \"Pre-7\" \"PN G066.2+01.9\" \"PN G 066.2+01.9\" \"PNG 066.2+01.9\" \"PN G066.2+1.9\" \"PN G 066.2+1.9\" \"PNG 066.2+1.9\" \"PN G66.2+01.9\" \"PN G 66.2+01.9\" \"PNG 66.2+01.9\" \"PN G66.2+1.9\" \"PN G 66.2+1.9\" \"PNG 66.2+1.9\"",
+          "mode": "ANY",
+          "td": false,
+          "checksum": true,
+          "page": "1",
+          "size": "100",
+          "exact": true
+        }
+      ]
+    },
+    {
+      "h": 32537,
+      "p": "161.1+04.4",
+      "n": "StDr 18",
+      "source": "fast-path-medium634-block5-first5-pa6-result-20261226.json",
+      "sourceBlob": "42399d3561ebbe896ad2331c0223a275dc42277d",
+      "sourceBlobUnchanged": true,
+      "originalFlag": [
+        "measured_formal_bare_omission_policy_review"
+      ],
+      "originalBroad": {
+        "query": "\"StDr 18\" \"StDr18\" \"StDr-18\" \"PN G161.1+04.4\" \"PN G 161.1+04.4\" \"PNG 161.1+04.4\" \"PN G161.1+4.4\" \"PN G 161.1+4.4\" \"PNG 161.1+4.4\" \"Strottner-Drechsler 18\" \"Strottner Drechsler 18\"",
+        "url": "https://app.astrobin.com/search?p=eJyNkM8KgkAQxulhtpvimmUXD5oQXSTQS8fFplzYVtmdInvU6GFaMzLQ%2FsAy8%2B03v%2BGDuY5uCGcMiB8R1z0xcQTTySRs6nRhaoqxIq5D5%2B3XyM4fNK2eu06MXNIZtSlxI8ezvUGgSfnG%2FATeU%2F4I%2BZXRn6eoSkQJyooV5IUW8OE0T8w4w6B5jTgwzIusrrqbh8nmNS2lqFNgKi9WMuMoQIdyG4POFa%2BQl1K3WzsmNBA%2FHldsDwF9tJRfjHScOxAmdys%3D",
+        "N": 1,
+        "T": 0,
+        "F": 0,
+        "A": 1,
+        "U": 0,
+        "ids": [
+          "o1vilm"
+        ],
+        "missingLiteralTermsPreviouslyMeasured": true,
+        "note": "Expanded full-name variant with bare forms actually returned same one A; refined contextual zero. Author confirms no visible target in lone A. Preserve broad as future alternative.",
+        "mode": "ANY",
+        "td": false
+      },
+      "originalSelected": {
+        "query": "\"PN G161.1+04.4\" \"PN G 161.1+04.4\" \"PNG 161.1+04.4\" \"PN G161.1+4.4\" \"PN G 161.1+4.4\" \"PNG 161.1+4.4\" \"Strottner-Drechsler 18\" \"Strottner Drechsler 18\" \"StDr 18 nebula\" \"planetary nebula StDr 18\"",
+        "url": "https://app.astrobin.com/search?p=eJyNkEsKwjAQhvEwcack8VE3LloL4kaEunEZ42gDMS3JKNajegGvYarFiqIV5sU%2F3%2FDDXFpXhBOOSRARzo9CH8B30gvLOpj4upgTTqdsyLqM8Ij2u%2F2H7tVXwOdPphF4dfnDpMnjc5%2BgzRAN2E5sQaZOgy350TfMKw1gXOmcGlgftHgDci0MoLBFDXBaX1Wwj3LYC5Tpssjr94fz1XObGV0kIKxMZ2apUIMLzSYGJ63KUWXGPa62QjsgQdzOxQ7G7N4SdfYjpTcJRH0q",
+        "N": 0,
+        "T": 0,
+        "F": 0,
+        "A": 0,
+        "U": 0,
+        "ids": [],
+        "mode": "ANY",
+        "td": false
+      },
+      "selectedSourceExactURLAndQuery": true,
+      "broadSourceExactURLAndQuery": true,
+      "allCountReconciled": true,
+      "sourceBroadSummary": {
+        "baselineURL": "https://app.astrobin.com/search?p=eJy7xdhTklpRYqtq7qRqZFSWmFOaCqRVjR1BpKkzkAwucSlSNTIwtIBwgUyEOFZBXQzRAD8g093QzFDPUNXIycBEzwSrApAt%2BNQQVIBsCxGWELIDSR6IQIzcxJLkjJDKAkQYOfpFw2fy8nMrg1MSi5AzPvJDMkpzUYse8FJfU4uSizIKSzPy8YoiutMSc4lRVcxe1gsT0VFtDMBWcWQVkGhgAACeeV%2B%2F",
+        "baselineQuery": "\"StDr 18\" \"StDr18\" \"StDr-18\" \"PN G161.1+04.4\" \"PN G 161.1+04.4\" \"PNG 161.1+04.4\" \"PN G161.1+4.4\" \"PN G 161.1+4.4\" \"PNG 161.1+4.4\"",
+        "comparisonURL": "https://app.astrobin.com/search?p=eJyNkM8KgkAQxulhtpvimmUXD5oQXSTQS8fFplzYVtmdInvU6GFaMzLQ%2FsAy8%2B03v%2BGDuY5uCGcMiB8R1z0xcQTTySRs6nRhaoqxIq5D5%2B3XyM4fNK2eu06MXNIZtSlxI8ezvUGgSfnG%2FATeU%2F4I%2BZXRn6eoSkQJyooV5IUW8OE0T8w4w6B5jTgwzIusrrqbh8nmNS2lqFNgKi9WMuMoQIdyG4POFa%2BQl1K3WzsmNBA%2FHldsDwF9tJRfjHScOxAmdys%3D"
+      },
+      "K": [],
+      "R": [],
+      "lostT": [],
+      "selected": {
+        "query": "\"StDr 18\" \"StDr18\" \"StDr-18\" \"PN G161.1+04.4\" \"PN G 161.1+04.4\" \"PNG 161.1+04.4\" \"PN G161.1+4.4\" \"PN G 161.1+4.4\" \"PNG 161.1+4.4\" \"Strottner-Drechsler 18\" \"Strottner Drechsler 18\"",
+        "url": "https://app.astrobin.com/search?p=eJyNkM8KgkAQxulhtpvimmUXD5oQXSTQS8fFplzYVtmdInvU6GFaMzLQ%2FsAy8%2B03v%2BGDuY5uCGcMiB8R1z0xcQTTySRs6nRhaoqxIq5D5%2B3XyM4fNK2eu06MXNIZtSlxI8ezvUGgSfnG%2FATeU%2F4I%2BZXRn6eoSkQJyooV5IUW8OE0T8w4w6B5jTgwzIusrrqbh8nmNS2lqFNgKi9WMuMoQIdyG4POFa%2BQl1K3WzsmNBA%2FHldsDwF9tJRfjHScOxAmdys%3D",
+        "N": 1,
+        "T": 0,
+        "F": 0,
+        "A": 1,
+        "U": 0,
+        "ids": [
+          "o1vilm"
+        ],
+        "missingLiteralTermsPreviouslyMeasured": true,
+        "note": "Expanded full-name variant with bare forms actually returned same one A; refined contextual zero. Author confirms no visible target in lone A. Preserve broad as future alternative.",
+        "mode": "ANY",
+        "td": false
+      },
+      "alternative": {
+        "query": "\"PN G161.1+04.4\" \"PN G 161.1+04.4\" \"PNG 161.1+04.4\" \"PN G161.1+4.4\" \"PN G 161.1+4.4\" \"PNG 161.1+4.4\" \"Strottner-Drechsler 18\" \"Strottner Drechsler 18\" \"StDr 18 nebula\" \"planetary nebula StDr 18\"",
+        "url": "https://app.astrobin.com/search?p=eJyNkEsKwjAQhvEwcack8VE3LloL4kaEunEZ42gDMS3JKNajegGvYarFiqIV5sU%2F3%2FDDXFpXhBOOSRARzo9CH8B30gvLOpj4upgTTqdsyLqM8Ij2u%2F2H7tVXwOdPphF4dfnDpMnjc5%2BgzRAN2E5sQaZOgy350TfMKw1gXOmcGlgftHgDci0MoLBFDXBaX1Wwj3LYC5Tpssjr94fz1XObGV0kIKxMZ2apUIMLzSYGJ63KUWXGPa62QjsgQdzOxQ7G7N4SdfYjpTcJRH0q",
+        "N": 0,
+        "T": 0,
+        "F": 0,
+        "A": 0,
+        "U": 0,
+        "ids": [],
+        "mode": "ANY",
+        "td": false
+      },
+      "formalUniqueAliasesPreserved": true,
+      "bareFormalTermsRetainedInBroadAlternative": [],
+      "mechanicalResolutionCandidate": true,
+      "requiredLiveComparison": false,
+      "reason": "Select already measured broad expanded full-name candidate, N1 A/no T. Author genuinely attempted same target but exposure too short; not a wrong-object or ambiguous-name collision. FAST_PATH 23:07/23:16 and QUALITY_GATE future-recall principle argue against suppressing valid literal short name merely to remove correct annotation/non-detection. This restores all formal short variants and full discoverer name, same N1 A. No signal inflation. Qualified zero retained alternative.",
+      "decodeValidation": [
+        {
+          "k": "selected",
+          "query": "\"StDr 18\" \"StDr18\" \"StDr-18\" \"PN G161.1+04.4\" \"PN G 161.1+04.4\" \"PNG 161.1+04.4\" \"PN G161.1+4.4\" \"PN G 161.1+4.4\" \"PNG 161.1+4.4\" \"Strottner-Drechsler 18\" \"Strottner Drechsler 18\"",
+          "mode": "ANY",
+          "td": false,
+          "checksum": true,
+          "page": "1",
+          "size": "100",
+          "exact": true
+        },
+        {
+          "k": "alternative",
+          "query": "\"PN G161.1+04.4\" \"PN G 161.1+04.4\" \"PNG 161.1+04.4\" \"PN G161.1+4.4\" \"PN G 161.1+4.4\" \"PNG 161.1+4.4\" \"Strottner-Drechsler 18\" \"Strottner Drechsler 18\" \"StDr 18 nebula\" \"planetary nebula StDr 18\"",
+          "mode": "ANY",
+          "td": false,
+          "checksum": true,
+          "page": "1",
+          "size": "100",
+          "exact": true
+        }
+      ]
+    },
+    {
+      "h": 32543,
+      "p": "052.4+04.9",
+      "n": "StDr 24",
+      "source": "fast-path-medium634-block12-first5-pa6-result-20261226.json",
+      "sourceBlob": "dbe4efa95355bbaac8a6737b9cc4af59f2fc3aa8",
+      "sourceBlobUnchanged": true,
+      "originalFlag": [
+        "measured_formal_bare_omission_policy_review"
+      ],
+      "originalBroad": {
+        "query": "\"StDr 24\" \"StDr24\" \"StDr-24\" \"PN G052.4+04.9\" \"PN G 052.4+04.9\" \"PNG 052.4+04.9\" \"PN G052.4+4.9\" \"PN G 052.4+4.9\" \"PNG 052.4+4.9\" \"PN G52.4+04.9\" \"PN G 52.4+04.9\" \"PNG 52.4+04.9\" \"PN G52.4+4.9\" \"PN G 52.4+4.9\" \"PNG 52.4+4.9\"",
+        "url": "https://app.astrobin.com/search?p=eJy7xeRfklpRYqtq7qRqZFSWmFOaCqRVjR1BpKkzkAwucSlSNTIwMoFwgUyEOFZBXQzRAD8g093A1EjPRNXIycBEzxKrAiDGq4agAmRbiLCEkB24jCDCH4S8QcgIwp4g4AdMaSACMXITS5IzQioLENHs6BcJl83Py6kMTk0sSs7wzAvJLMlJLXbMS3FJLU4uyiwoyczPK4boSkvMKU5VNXdRK0hMT7U1BFPBmVVApoEBABtihqo%3D",
+        "N": 1,
+        "T": 0,
+        "F": 1,
+        "A": 0,
+        "U": 0,
+        "ids": [
+          "dw4xpl"
+        ],
+        "missingLiteralTermsPreviouslyMeasured": true,
+        "note": "Observed full literal formal variants; selected contextual alternative tested. No automatic removal; publication policy review only.",
+        "mode": "ANY",
+        "td": false
+      },
+      "originalSelected": {
+        "query": "\"PN G052.4+04.9\" \"PN G 052.4+04.9\" \"PNG 052.4+04.9\" \"PN G052.4+4.9\" \"PN G 052.4+4.9\" \"PNG 052.4+4.9\" \"PN G52.4+04.9\" \"PN G 52.4+04.9\" \"PNG 52.4+04.9\" \"PN G52.4+4.9\" \"PN G 52.4+4.9\" \"PNG 52.4+4.9\" \"Strottner-Drechsler 24\" \"Strottner Drechsler 24\" \"StDr 24 nebula\" \"planetary nebula StDr 24\"",
+        "url": "https://app.astrobin.com/search?p=eJyNkk0KwjAQhcG7xJ0lxpbiwkVrQNyI0G5cxjjaQkxLMor1SB7J0xh%2FsCLUCElmePPNDA9y7V0QTjghcUoYOwp1ABfJKLm%2F0dS9ywVhdEYjFoSEpTQMxk%2FdqZ%2BAuz8ZL%2FC55Y8lvh1dI%2F7w4bPhG%2BE34fHQWc7QVIgazIAbkIVVYFyNhV2YUzwgf%2BmMalgflPgCaiU0oDBNCzDadr1gd%2B7JXqAs8qZuf1CyWL2rlVZNBsLIYq7zEhXYRG84WGnKGstK22fXVigLJOb9WuxgMnyErDy7lNIbnQ2kEg%3D%3D",
+        "N": 0,
+        "T": 0,
+        "F": 0,
+        "A": 0,
+        "U": 0,
+        "ids": [],
+        "mode": "ANY",
+        "td": false
+      },
+      "selectedSourceExactURLAndQuery": true,
+      "broadSourceExactURLAndQuery": true,
+      "allCountReconciled": true,
+      "sourceBroadSummary": {
+        "baselineURL": "https://app.astrobin.com/search?p=eJy7xeRfklpRYqtq7qRqZFSWmFOaCqRVjR1BpKkzkAwucSlSNTIwMoFwgUyEOFZBXQzRAD8g093A1EjPRNXIycBEzxKrAiDGq4agAmRbiLCEkB24jCDCH4S8QcgIwp4g4AdMaSACMXITS5IzQioLENHs6BcJl83Py6kMTk0sSs7wzAvJLMlJLXbMS3FJLU4uyiwoyczPK4boSkvMKU5VNXdRK0hMT7U1BFPBmVVApoEBABtihqo%3D",
+        "baselineQuery": "\"StDr 24\" \"StDr24\" \"StDr-24\" \"PN G052.4+04.9\" \"PN G 052.4+04.9\" \"PNG 052.4+04.9\" \"PN G052.4+4.9\" \"PN G 052.4+4.9\" \"PNG 052.4+4.9\" \"PN G52.4+04.9\" \"PN G 52.4+04.9\" \"PNG 52.4+04.9\" \"PN G52.4+4.9\" \"PN G 52.4+4.9\" \"PNG 52.4+4.9\""
+      },
+      "K": [],
+      "R": [],
+      "lostT": [],
+      "selected": {
+        "query": "\"PN G052.4+04.9\" \"PN G 052.4+04.9\" \"PNG 052.4+04.9\" \"PN G052.4+4.9\" \"PN G 052.4+4.9\" \"PNG 052.4+4.9\" \"PN G52.4+04.9\" \"PN G 52.4+04.9\" \"PNG 52.4+04.9\" \"PN G52.4+4.9\" \"PN G 52.4+4.9\" \"PNG 52.4+4.9\" \"Strottner-Drechsler 24\" \"Strottner Drechsler 24\" \"StDr 24 nebula\" \"planetary nebula StDr 24\"",
+        "url": "https://app.astrobin.com/search?p=eJyNkk0KwjAQhcG7xJ0lxpbiwkVrQNyI0G5cxjjaQkxLMor1SB7J0xh%2FsCLUCElmePPNDA9y7V0QTjghcUoYOwp1ABfJKLm%2F0dS9ywVhdEYjFoSEpTQMxk%2FdqZ%2BAuz8ZL%2FC55Y8lvh1dI%2F7w4bPhG%2BE34fHQWc7QVIgazIAbkIVVYFyNhV2YUzwgf%2BmMalgflPgCaiU0oDBNCzDadr1gd%2B7JXqAs8qZuf1CyWL2rlVZNBsLIYq7zEhXYRG84WGnKGstK22fXVigLJOb9WuxgMnyErDy7lNIbnQ2kEg%3D%3D",
+        "N": 0,
+        "T": 0,
+        "F": 0,
+        "A": 0,
+        "U": 0,
+        "ids": [],
+        "mode": "ANY",
+        "td": false
+      },
+      "alternative": {
+        "query": "\"StDr 24\" \"StDr24\" \"StDr-24\" \"PN G052.4+04.9\" \"PN G 052.4+04.9\" \"PNG 052.4+04.9\" \"PN G052.4+4.9\" \"PN G 052.4+4.9\" \"PNG 052.4+4.9\" \"PN G52.4+04.9\" \"PN G 52.4+04.9\" \"PNG 52.4+04.9\" \"PN G52.4+4.9\" \"PN G 52.4+4.9\" \"PNG 52.4+4.9\"",
+        "url": "https://app.astrobin.com/search?p=eJy7xeRfklpRYqtq7qRqZFSWmFOaCqRVjR1BpKkzkAwucSlSNTIwMoFwgUyEOFZBXQzRAD8g093A1EjPRNXIycBEzxKrAiDGq4agAmRbiLCEkB24jCDCH4S8QcgIwp4g4AdMaSACMXITS5IzQioLENHs6BcJl83Py6kMTk0sSs7wzAvJLMlJLXbMS3FJLU4uyiwoyczPK4boSkvMKU5VNXdRK0hMT7U1BFPBmVVApoEBABtihqo%3D",
+        "N": 1,
+        "T": 0,
+        "F": 1,
+        "A": 0,
+        "U": 0,
+        "ids": [
+          "dw4xpl"
+        ],
+        "missingLiteralTermsPreviouslyMeasured": true,
+        "note": "Observed full literal formal variants; selected contextual alternative tested. No automatic removal; publication policy review only.",
+        "mode": "ANY",
+        "td": false
+      },
+      "formalUniqueAliasesPreserved": true,
+      "bareFormalTermsRetainedInBroadAlternative": [
+        "StDr 24",
+        "StDr24",
+        "StDr-24"
+      ],
+      "mechanicalResolutionCandidate": true,
+      "requiredLiveComparison": false,
+      "reason": "One F M63 field definitely unrelated. Proper PNG plus expanded and qualified StDr variants yields zero, broad alternative preserved, no known T loss. Future recall tradeoff. FAST_PATH 23:16 explicit exception for ambiguous bare short aliases with confirmed F; all formal precise PNG/name context retained, bare literal broad alternative preserved. K=R=0, no unknown lost; ALL subset selected zero. Do not repeat searches.",
+      "decodeValidation": [
+        {
+          "k": "selected",
+          "query": "\"PN G052.4+04.9\" \"PN G 052.4+04.9\" \"PNG 052.4+04.9\" \"PN G052.4+4.9\" \"PN G 052.4+4.9\" \"PNG 052.4+4.9\" \"PN G52.4+04.9\" \"PN G 52.4+04.9\" \"PNG 52.4+04.9\" \"PN G52.4+4.9\" \"PN G 52.4+4.9\" \"PNG 52.4+4.9\" \"Strottner-Drechsler 24\" \"Strottner Drechsler 24\" \"StDr 24 nebula\" \"planetary nebula StDr 24\"",
+          "mode": "ANY",
+          "td": false,
+          "checksum": true,
+          "page": "1",
+          "size": "100",
+          "exact": true
+        },
+        {
+          "k": "alternative",
+          "query": "\"StDr 24\" \"StDr24\" \"StDr-24\" \"PN G052.4+04.9\" \"PN G 052.4+04.9\" \"PNG 052.4+04.9\" \"PN G052.4+4.9\" \"PN G 052.4+4.9\" \"PNG 052.4+4.9\" \"PN G52.4+04.9\" \"PN G 52.4+04.9\" \"PNG 52.4+04.9\" \"PN G52.4+4.9\" \"PN G 52.4+4.9\" \"PNG 52.4+4.9\"",
+          "mode": "ANY",
+          "td": false,
+          "checksum": true,
+          "page": "1",
+          "size": "100",
+          "exact": true
+        }
+      ]
+    },
+    {
+      "h": 33892,
+      "p": "306.7-02.8",
+      "n": "SADR 2",
+      "source": "fast-path-medium634-block2-first5-Ju1-result-20261226.json",
+      "sourceBlob": "9c1984875a5bc0469892cf538bd24a42d9e9acee",
+      "sourceBlobUnchanged": true,
+      "originalFlag": [
+        "measured_formal_bare_omission_policy_review"
+      ],
+      "originalBroad": {
+        "query": "\"SADR 2\" \"SADR2\" \"SADR-2\" \"PN G306.7-02.8\" \"PN G 306.7-02.8\" \"PNG 306.7-02.8\" \"PN G306.7-2.8\" \"PN G 306.7-2.8\" \"PNG 306.7-2.8\"",
+        "url": "https://app.astrobin.com/search?p=eJy7xVhbklpRYqtq7qRqZFSWmFOaCqRVjR1BpKkzkAx2dAlSNTKA8oAshDA2MV10wQA%2FINPd2MBMz1zXwEjPAqs0EONRQUAaYT5B4%2FGbjiQLRCBGbmJJckZIZQEiUBz9IuGy%2BXk5lcGpiUXJGZ55IZklOanFjnkpLqnFyUWZBSWZ%2BXnFEF1piTnFqarmLmoFiemptoZgKjizCsg0MAAAdfFbwA%3D%3D",
+        "N": 39,
+        "T": 0,
+        "F": 39,
+        "A": 0,
+        "U": 0,
+        "ids": [
+          "190788",
+          "omr5p2",
+          "v9ckrg",
+          "jkk970",
+          "yjttxo",
+          "6kozo0",
+          "182643",
+          "y52tkp",
+          "262255",
+          "mbccbs",
+          "dgqnxf",
+          "ufvicf",
+          "llc18v",
+          "410622",
+          "rdq27j",
+          "xhvd5s",
+          "0vvyzp",
+          "zwrw8r",
+          "422295",
+          "252662",
+          "s7w3mp",
+          "1it9j7",
+          "368623",
+          "293621",
+          "70443",
+          "306672",
+          "d2p9fz",
+          "355004",
+          "ok08u7",
+          "ohacyq",
+          "jqs7d8",
+          "ra0l6a",
+          "xrpbwg",
+          "357407",
+          "9esw9r",
+          "252884",
+          "g75m3r",
+          "fng56x",
+          "nigpgw"
+        ],
+        "missingLiteralTermsPreviouslyMeasured": true,
+        "note": "Observed full literal formal variants; selected contextual alternative tested. No automatic removal; publication policy review only.",
+        "mode": "ANY",
+        "td": false
+      },
+      "originalSelected": {
+        "query": "\"SADR 2 PN\" \"SADR2 PN\" \"SADR-2 PN\" \"PN SADR 2\" \"PN SADR2\" \"PN SADR-2\" \"PN G306.7-02.8\" \"PN G 306.7-02.8\" \"PNG 306.7-02.8\" \"PN G306.7-2.8\" \"PN G 306.7-2.8\" \"PNG 306.7-2.8\"",
+        "url": "https://app.astrobin.com/search?p=eJy7xXi7JLWixFbV3EnVyKgsMac0FUirGjuCSFNnIBns6BKkamRgBMQBfhAhIBMhh1NCF6sMUMDIAG4mDjmcErpYZdyNDcz0zHUNjPQssEoDMR4VBKQR5hM0Hr%2FpSLJABGLkJpYkZ4RUFiCC3NEvEi6bn5dTGZyaWJSc4ZkXklmSk1rsmJfiklqcXJRZUJKZn1cM0ZWWmFOcqmruolaQmJ5qawimgjOrgEwDAwDXnHA9",
+        "N": 0,
+        "T": 0,
+        "F": 0,
+        "A": 0,
+        "U": 0,
+        "ids": [],
+        "mode": "ANY",
+        "td": false
+      },
+      "selectedSourceExactURLAndQuery": true,
+      "broadSourceExactURLAndQuery": true,
+      "allCountReconciled": true,
+      "sourceBroadSummary": {
+        "baselineURL": "https://app.astrobin.com/search?p=eJy7xVhbklpRYqtq7qRqZFSWmFOaCqRVjR1BpKkzkAx2dAlSNTKA8oAshDA2MV10wQA%2FINPd2MBMz1zXwEjPAqs0EONRQUAaYT5B4%2FGbjiQLRCBGbmJJckZIZQEiUBz9IuGy%2BXk5lcGpiUXJGZ55IZklOanFjnkpLqnFyUWZBSWZ%2BXnFEF1piTnFqarmLmoFiemptoZgKjizCsg0MAAAdfFbwA%3D%3D",
+        "baselineQuery": "\"SADR 2\" \"SADR2\" \"SADR-2\" \"PN G306.7-02.8\" \"PN G 306.7-02.8\" \"PNG 306.7-02.8\" \"PN G306.7-2.8\" \"PN G 306.7-2.8\" \"PNG 306.7-2.8\""
+      },
+      "K": [],
+      "R": [],
+      "lostT": [],
+      "selected": {
+        "query": "\"SADR 2 PN\" \"SADR2 PN\" \"SADR-2 PN\" \"PN SADR 2\" \"PN SADR2\" \"PN SADR-2\" \"PN G306.7-02.8\" \"PN G 306.7-02.8\" \"PNG 306.7-02.8\" \"PN G306.7-2.8\" \"PN G 306.7-2.8\" \"PNG 306.7-2.8\"",
+        "url": "https://app.astrobin.com/search?p=eJy7xXi7JLWixFbV3EnVyKgsMac0FUirGjuCSFNnIBns6BKkamRgBMQBfhAhIBMhh1NCF6sMUMDIAG4mDjmcErpYZdyNDcz0zHUNjPQssEoDMR4VBKQR5hM0Hr%2FpSLJABGLkJpYkZ4RUFiCC3NEvEi6bn5dTGZyaWJSc4ZkXklmSk1rsmJfiklqcXJRZUJKZn1cM0ZWWmFOcqmruolaQmJ5qawimgjOrgEwDAwDXnHA9",
+        "N": 0,
+        "T": 0,
+        "F": 0,
+        "A": 0,
+        "U": 0,
+        "ids": [],
+        "mode": "ANY",
+        "td": false
+      },
+      "alternative": {
+        "query": "\"SADR 2\" \"SADR2\" \"SADR-2\" \"PN G306.7-02.8\" \"PN G 306.7-02.8\" \"PNG 306.7-02.8\" \"PN G306.7-2.8\" \"PN G 306.7-2.8\" \"PNG 306.7-2.8\"",
+        "url": "https://app.astrobin.com/search?p=eJy7xVhbklpRYqtq7qRqZFSWmFOaCqRVjR1BpKkzkAx2dAlSNTKA8oAshDA2MV10wQA%2FINPd2MBMz1zXwEjPAqs0EONRQUAaYT5B4%2FGbjiQLRCBGbmJJckZIZQEiUBz9IuGy%2BXk5lcGpiUXJGZ55IZklOanFjnkpLqnFyUWZBSWZ%2BXnFEF1piTnFqarmLmoFiemptoZgKjizCsg0MAAAdfFbwA%3D%3D",
+        "N": 39,
+        "T": 0,
+        "F": 39,
+        "A": 0,
+        "U": 0,
+        "ids": [
+          "190788",
+          "omr5p2",
+          "v9ckrg",
+          "jkk970",
+          "yjttxo",
+          "6kozo0",
+          "182643",
+          "y52tkp",
+          "262255",
+          "mbccbs",
+          "dgqnxf",
+          "ufvicf",
+          "llc18v",
+          "410622",
+          "rdq27j",
+          "xhvd5s",
+          "0vvyzp",
+          "zwrw8r",
+          "422295",
+          "252662",
+          "s7w3mp",
+          "1it9j7",
+          "368623",
+          "293621",
+          "70443",
+          "306672",
+          "d2p9fz",
+          "355004",
+          "ok08u7",
+          "ohacyq",
+          "jqs7d8",
+          "ra0l6a",
+          "xrpbwg",
+          "357407",
+          "9esw9r",
+          "252884",
+          "g75m3r",
+          "fng56x",
+          "nigpgw"
+        ],
+        "missingLiteralTermsPreviouslyMeasured": true,
+        "note": "Observed full literal formal variants; selected contextual alternative tested. No automatic removal; publication policy review only.",
+        "mode": "ANY",
+        "td": false
+      },
+      "formalUniqueAliasesPreserved": true,
+      "bareFormalTermsRetainedInBroadAlternative": [
+        "SADR 2",
+        "SADR2",
+        "SADR-2"
+      ],
+      "mechanicalResolutionCandidate": true,
+      "requiredLiveComparison": false,
+      "reason": "37 Sadr/Cygnus or Crescent-related northern frames; two southern fields checked directly, Carina centered 10h43m -59°43' (2.88×3.91°), NGC1365 centered 3h33m -36°8' (0.49×0.40°); all unrelated to PN G306.7-02.8. Qualified SADR names with all PNG variants explicit zero and select, preserve original broad as alternative. FAST_PATH 23:16 explicit exception for ambiguous bare short aliases with confirmed F; all formal precise PNG/name context retained, bare literal broad alternative preserved. K=R=0, no unknown lost; ALL subset selected zero. Do not repeat searches.",
+      "decodeValidation": [
+        {
+          "k": "selected",
+          "query": "\"SADR 2 PN\" \"SADR2 PN\" \"SADR-2 PN\" \"PN SADR 2\" \"PN SADR2\" \"PN SADR-2\" \"PN G306.7-02.8\" \"PN G 306.7-02.8\" \"PNG 306.7-02.8\" \"PN G306.7-2.8\" \"PN G 306.7-2.8\" \"PNG 306.7-2.8\"",
+          "mode": "ANY",
+          "td": false,
+          "checksum": true,
+          "page": "1",
+          "size": "100",
+          "exact": true
+        },
+        {
+          "k": "alternative",
+          "query": "\"SADR 2\" \"SADR2\" \"SADR-2\" \"PN G306.7-02.8\" \"PN G 306.7-02.8\" \"PNG 306.7-02.8\" \"PN G306.7-2.8\" \"PN G 306.7-2.8\" \"PNG 306.7-2.8\"",
+          "mode": "ANY",
+          "td": false,
+          "checksum": true,
+          "page": "1",
+          "size": "100",
+          "exact": true
+        }
+      ]
+    },
+    {
+      "h": 34313,
+      "p": "058.0-04.2",
+      "n": "Sha 4",
+      "source": "fast-path-medium634-block27-first5-pa6-result-20261226.json",
+      "sourceBlob": "9ed7b4c051e5761417846938be0a66ef2641d511",
+      "sourceBlobUnchanged": true,
+      "originalFlag": [
+        "measured_formal_bare_omission_policy_review"
+      ],
+      "originalBroad": {
+        "query": "\"Sha 4\" \"Sha4\" \"Sha-4\" \"PN G058.0-04.2\" \"PN G 058.0-04.2\" \"PNG 058.0-04.2\" \"PN G058.0-4.2\" \"PN G 058.0-4.2\" \"PNG 058.0-4.2\" \"PN G58.0-04.2\" \"PN G 58.0-04.2\" \"PNG 58.0-04.2\" \"PN G58.0-4.2\" \"PN G 58.0-4.2\" \"PNG 58.0-4.2\"",
+        "url": "https://app.astrobin.com/search?p=eAEBAgL9%2FdoB%2F3RleHQ9JTdCJTIydmFsdWUlMjIlM0ElMjIlNUMlMjJTaGElMjA0JTVDJTIyJTIwJTVDJTIyU2hhNCU1QyUyMiUyMCU1QyUyMlNoYS00JTVDJTIyJTIwJTVDJTIyUE4lMjBHMDU4LjAtMDQuMiU1QyUyMiUyMCU1QyUyMlBOJTIwRyUyMDA1OC4wLTA0LjIlNUMlMjIlMjAlNUMlMjJQTkclMjAwNTguMC0wNC4yJTVDJTIyJTIwJTVDJTIyUE4lMjBHMDU4LjAtNC4yJTVDJTIyJTIwJTVDJTIyUE4lMjBHJTIwMDU4LjAtNC4yJTVDJTIyJTIwJTVDJTIyUE5HJTIwMDU4LjAtNC4yJTVDJTIyJTIwJTVDJTIyUE4lMjBHNTguMC0wNC4yJTVDJTIyJTIwJTVDJTIyUE4lMjBHJTIwNTguMC0wNC4yJTVDJTIyJTIwJTVDJTIyUE5HJTIwNTguMC0wNC4yJTVDJTIyJTIwJTVDJTIyUE4lMjBHNTguMC00LjIlNUMlMjIlMjAlNUMlMjJQTiUyMEclMjA1OC4wLTQuMiU1QyUyMiUyMCU1QyUyMlBORyUyMDU4LjAtNC4yJTVDJTIyJTIyJTJDJTIybWF0Y2hUeXBlJTIyJTNBJTIyQU5ZJTIyJTdEJnBhZ2U9MSZwYWdlU2l6ZT0xMDBsCW62",
+        "N": 1,
+        "T": 0,
+        "F": 1,
+        "A": 0,
+        "U": 0,
+        "ids": [
+          "297303"
+        ],
+        "missingLiteralTermsPreviouslyMeasured": true,
+        "note": "Observed full literal formal variants; selected contextual alternative tested. No automatic removal; publication policy review only.",
+        "mode": "ANY",
+        "td": false
+      },
+      "originalSelected": {
+        "query": "\"PN Sha 4\" \"PN Sha4\" \"planetary nebula Sha 4\" \"PN Sha-4\" \"PN G058.0-04.2\" \"PN G 058.0-04.2\" \"PNG 058.0-04.2\" \"PN G058.0-4.2\" \"PN G 058.0-4.2\" \"PNG 058.0-4.2\" \"PN G58.0-04.2\" \"PN G 58.0-04.2\" \"PNG 58.0-04.2\" \"PN G58.0-4.2\" \"PN G 58.0-4.2\" \"PNG 58.0-4.2\"",
+        "url": "https://app.astrobin.com/search?p=eJyFUsEKgkAUhP5luymbKXbxYAnRRQK9dHzZK5e2VXSN7FP7mtaEJLFd2J03vNkZ5rCv2VXiQwbEXxPHuQNvUE2yDDv0Ngr3MXFokoNCt98o9iuN9yUHgRKqVm0EHhsOxghrUthSb2VTi7q2Mymrq3lhkId8Y7w%2B%2FZ%2Fd2F1fXW83Fdf2HovqdOQGMsvTthy%2BQBgfvmoheJsgVFm%2BEymTHOtQnCKss4qVkhWi7l1n4DUSP5qXcMFg8RkJeypK6RtFFo8v",
+        "N": 0,
+        "T": 0,
+        "F": 0,
+        "A": 0,
+        "U": 0,
+        "ids": [],
+        "mode": "ANY",
+        "td": false
+      },
+      "selectedSourceExactURLAndQuery": true,
+      "broadSourceExactURLAndQuery": true,
+      "allCountReconciled": true,
+      "sourceBroadSummary": {
+        "baselineURL": "https://app.astrobin.com/search?p=eAEBAgL9%2FdoB%2F3RleHQ9JTdCJTIydmFsdWUlMjIlM0ElMjIlNUMlMjJTaGElMjA0JTVDJTIyJTIwJTVDJTIyU2hhNCU1QyUyMiUyMCU1QyUyMlNoYS00JTVDJTIyJTIwJTVDJTIyUE4lMjBHMDU4LjAtMDQuMiU1QyUyMiUyMCU1QyUyMlBOJTIwRyUyMDA1OC4wLTA0LjIlNUMlMjIlMjAlNUMlMjJQTkclMjAwNTguMC0wNC4yJTVDJTIyJTIwJTVDJTIyUE4lMjBHMDU4LjAtNC4yJTVDJTIyJTIwJTVDJTIyUE4lMjBHJTIwMDU4LjAtNC4yJTVDJTIyJTIwJTVDJTIyUE5HJTIwMDU4LjAtNC4yJTVDJTIyJTIwJTVDJTIyUE4lMjBHNTguMC0wNC4yJTVDJTIyJTIwJTVDJTIyUE4lMjBHJTIwNTguMC0wNC4yJTVDJTIyJTIwJTVDJTIyUE5HJTIwNTguMC0wNC4yJTVDJTIyJTIwJTVDJTIyUE4lMjBHNTguMC00LjIlNUMlMjIlMjAlNUMlMjJQTiUyMEclMjA1OC4wLTQuMiU1QyUyMiUyMCU1QyUyMlBORyUyMDU4LjAtNC4yJTVDJTIyJTIyJTJDJTIybWF0Y2hUeXBlJTIyJTNBJTIyQU5ZJTIyJTdEJnBhZ2U9MSZwYWdlU2l6ZT0xMDBsCW62",
+        "baselineQuery": "\"Sha 4\" \"Sha4\" \"Sha-4\" \"PN G058.0-04.2\" \"PN G 058.0-04.2\" \"PNG 058.0-04.2\" \"PN G058.0-4.2\" \"PN G 058.0-4.2\" \"PNG 058.0-4.2\" \"PN G58.0-04.2\" \"PN G 58.0-04.2\" \"PNG 58.0-04.2\" \"PN G58.0-4.2\" \"PN G 58.0-4.2\" \"PNG 58.0-4.2\""
+      },
+      "K": [],
+      "R": [],
+      "lostT": [],
+      "selected": {
+        "query": "\"PN Sha 4\" \"PN Sha4\" \"planetary nebula Sha 4\" \"PN Sha-4\" \"PN G058.0-04.2\" \"PN G 058.0-04.2\" \"PNG 058.0-04.2\" \"PN G058.0-4.2\" \"PN G 058.0-4.2\" \"PNG 058.0-4.2\" \"PN G58.0-04.2\" \"PN G 58.0-04.2\" \"PNG 58.0-04.2\" \"PN G58.0-4.2\" \"PN G 58.0-4.2\" \"PNG 58.0-4.2\"",
+        "url": "https://app.astrobin.com/search?p=eJyFUsEKgkAUhP5luymbKXbxYAnRRQK9dHzZK5e2VXSN7FP7mtaEJLFd2J03vNkZ5rCv2VXiQwbEXxPHuQNvUE2yDDv0Ngr3MXFokoNCt98o9iuN9yUHgRKqVm0EHhsOxghrUthSb2VTi7q2Mymrq3lhkId8Y7w%2B%2FZ%2Fd2F1fXW83Fdf2HovqdOQGMsvTthy%2BQBgfvmoheJsgVFm%2BEymTHOtQnCKss4qVkhWi7l1n4DUSP5qXcMFg8RkJeypK6RtFFo8v",
+        "N": 0,
+        "T": 0,
+        "F": 0,
+        "A": 0,
+        "U": 0,
+        "ids": [],
+        "mode": "ANY",
+        "td": false
+      },
+      "alternative": {
+        "query": "\"Sha 4\" \"Sha4\" \"Sha-4\" \"PN G058.0-04.2\" \"PN G 058.0-04.2\" \"PNG 058.0-04.2\" \"PN G058.0-4.2\" \"PN G 058.0-4.2\" \"PNG 058.0-4.2\" \"PN G58.0-04.2\" \"PN G 58.0-04.2\" \"PNG 58.0-04.2\" \"PN G58.0-4.2\" \"PN G 58.0-4.2\" \"PNG 58.0-4.2\"",
+        "url": "https://app.astrobin.com/search?p=eAEBAgL9%2FdoB%2F3RleHQ9JTdCJTIydmFsdWUlMjIlM0ElMjIlNUMlMjJTaGElMjA0JTVDJTIyJTIwJTVDJTIyU2hhNCU1QyUyMiUyMCU1QyUyMlNoYS00JTVDJTIyJTIwJTVDJTIyUE4lMjBHMDU4LjAtMDQuMiU1QyUyMiUyMCU1QyUyMlBOJTIwRyUyMDA1OC4wLTA0LjIlNUMlMjIlMjAlNUMlMjJQTkclMjAwNTguMC0wNC4yJTVDJTIyJTIwJTVDJTIyUE4lMjBHMDU4LjAtNC4yJTVDJTIyJTIwJTVDJTIyUE4lMjBHJTIwMDU4LjAtNC4yJTVDJTIyJTIwJTVDJTIyUE5HJTIwMDU4LjAtNC4yJTVDJTIyJTIwJTVDJTIyUE4lMjBHNTguMC0wNC4yJTVDJTIyJTIwJTVDJTIyUE4lMjBHJTIwNTguMC0wNC4yJTVDJTIyJTIwJTVDJTIyUE5HJTIwNTguMC0wNC4yJTVDJTIyJTIwJTVDJTIyUE4lMjBHNTguMC00LjIlNUMlMjIlMjAlNUMlMjJQTiUyMEclMjA1OC4wLTQuMiU1QyUyMiUyMCU1QyUyMlBORyUyMDU4LjAtNC4yJTVDJTIyJTIyJTJDJTIybWF0Y2hUeXBlJTIyJTNBJTIyQU5ZJTIyJTdEJnBhZ2U9MSZwYWdlU2l6ZT0xMDBsCW62",
+        "N": 1,
+        "T": 0,
+        "F": 1,
+        "A": 0,
+        "U": 0,
+        "ids": [
+          "297303"
+        ],
+        "missingLiteralTermsPreviouslyMeasured": true,
+        "note": "Observed full literal formal variants; selected contextual alternative tested. No automatic removal; publication policy review only.",
+        "mode": "ANY",
+        "td": false
+      },
+      "formalUniqueAliasesPreserved": true,
+      "bareFormalTermsRetainedInBroadAlternative": [
+        "Sha 4",
+        "Sha4",
+        "Sha-4"
+      ],
+      "mechanicalResolutionCandidate": true,
+      "requiredLiveComparison": false,
+      "reason": "F 297303 NGC1788 Orion field 5h06m -3°20′ 0.17×0.16°, incompatible with PN G058.0-04.2. Contextual Sha variants and formal PNG exact zero; broad aliases retained as alternative. FAST_PATH 23:16 explicit exception for ambiguous bare short aliases with confirmed F; all formal precise PNG/name context retained, bare literal broad alternative preserved. K=R=0, no unknown lost; ALL subset selected zero. Do not repeat searches.",
+      "decodeValidation": [
+        {
+          "k": "selected",
+          "query": "\"PN Sha 4\" \"PN Sha4\" \"planetary nebula Sha 4\" \"PN Sha-4\" \"PN G058.0-04.2\" \"PN G 058.0-04.2\" \"PNG 058.0-04.2\" \"PN G058.0-4.2\" \"PN G 058.0-4.2\" \"PNG 058.0-4.2\" \"PN G58.0-04.2\" \"PN G 58.0-04.2\" \"PNG 58.0-04.2\" \"PN G58.0-4.2\" \"PN G 58.0-4.2\" \"PNG 58.0-4.2\"",
+          "mode": "ANY",
+          "td": false,
+          "checksum": true,
+          "page": "1",
+          "size": "100",
+          "exact": true
+        },
+        {
+          "k": "alternative",
+          "query": "\"Sha 4\" \"Sha4\" \"Sha-4\" \"PN G058.0-04.2\" \"PN G 058.0-04.2\" \"PNG 058.0-04.2\" \"PN G058.0-4.2\" \"PN G 058.0-4.2\" \"PNG 058.0-4.2\" \"PN G58.0-04.2\" \"PN G 58.0-04.2\" \"PNG 58.0-04.2\" \"PN G58.0-4.2\" \"PN G 58.0-4.2\" \"PNG 58.0-4.2\"",
+          "mode": "ANY",
+          "td": false,
+          "checksum": true,
+          "page": "1",
+          "size": "100",
+          "exact": true
+        }
+      ]
+    }
+  ],
+  "notes": "Recommendations only for parent/C staging; no publication permission, no changed ledger counts. All candidates previously measured, no newly generated URL or unseen alias implied."
+}
