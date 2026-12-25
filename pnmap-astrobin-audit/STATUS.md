@@ -184,3 +184,8 @@
 - B Abell31：限定ANY483全ID（444明示・39未判定）、限定ALL0実URL確認、広域875中旧先頭100のみ。監査 [dot-revalidation-Abell31-20261225-b-chrome.json](dot-revalidation-Abell31-20261225-b-chrome.json) ea8c0eb。厳格HOLD、次Abell21。厳格43/64、残21。
 
 - C IC289 r22：Mac独立Chromeで広域1103全タイトル確認、限定51全例外15詳細確認で40T+11F。広域のみ75pba4（Gary Imm実写合集、IC289 #3）を発見、特定句追加のネイティブ限定ANY52=41T+11F、旧51全維持、既報値を再現。全1103の残1051は近傍の未同定を含むため厳格保留。近傍16詳細は信号未同定。監査 [revalidation-group-c-20261225-IC289-r22.md](revalidation-group-c-20261225-IC289-r22.md) 169d4ce。次Lo13/HFG1/M97、JnEr1は別担当へ再割当済み。
+
+## 22:08 JST：Abell33厳格完了、44/64・残20
+- A Abell33：旧OR172=160T+11F+1U、拡張173=161T+11F+1U（追加xsus90原画と座標を確認、旧全ID保持）、ALL82=77T+5F。唯一rhaiskは404だが両OR共通かつANDで多数の真を失うため候補採否不変。QUALITY_GATEの例外基準を満たし厳格完了+1、監査 [dot-revalidation-Abell33-20261225-r22-final.md](dot-revalidation-Abell33-20261225-r22-final.md) 0164c9a。AはAbell7/39合集398152を既存監査に参照済、次Abell7/39差分。公開設定未変更。
+- Muse通常Chrome接続実測成功、7件中間監査 [chrome-diff-7objects-20261225-2151.md](chrome-diff-7objects-20261225-2151.md) をmainで確認。厳格+0。監督照合でFg1/Dr3/Ou2/El1のPNGが正本と異なる（Ba1/Hb5の誤PKは本人補記訂正）ため、該当結果は採用不可、誤別名を含む候補の再実測が必要。Museへ正本のHASHとPNGを列挙し直接訂正指示送信済。既存dots監査の正しい別名・画像IDを再利用し、誤PNG/PKを混ぜないよう求めた。Museは担当7継続、先に短い差分を進め、監査ファイルのみ保存しSTATUS集約はdots担当（競合防止）。
+- ユーザー指示：AstroBinに作例がない天体は無理に広げず、正しい別名・OR/AND等を確認し実写ゼロを検証できた場合も検索最適化完了可。注釈のみは実写ではない、画像信号の未確認と検索結果ゼロを分ける。厳格判定を水増ししない。
