@@ -1,0 +1,15 @@
+# Ba 1 再検証監査（2026-12-25 Muse、dots割当）
+
+対象 Ba 1（PN G171.3-25.8、HASH 706）。公開PNmap設定は変更しない。判定：採用候補・厳格保留（厳格完了に数えない）。
+
+## 候補（ANY、タイトル・説明限定ON）
+- 検索語: "Baade 1" "Baade1" "Baade 1 planetary nebula" "PN ARO87" "PN ARO 87" "PNG 171.3-25.8" "PN G171.3-25.8" "PN G 171.3-25.8" "IRAS 03506+1920" "IRAS03506+1920"
+- 実URL（構築、公開画面表示は403で今回直接確認不可。件数・IDはdots既存ネイティブ監査の実測を再利用）: https://app.astrobin.com/search?p=eAEBgQF%2B%2FtoBfnRleHQ9JTdCJTIydmFsdWUlMjIlM0ElMjIlNUMlMjJCYWFkZSUyMDElNUMlMjIlMjAlNUMlMjJCYWFkZTElNUMlMjIlMjAlNUMlMjJCYWFkZSUyMDElMjBwbGFuZXRhcnklMjBuZWJ1bGElNUMlMjIlMjAlNUMlMjJQTiUyMEFSTzg3JTVDJTIyJTIwJTVDJTIyUE4lMjBBUk8lMjA4NyU1QyUyMiUyMCU1QyUyMlBORyUyMDE3MS4zLTI1LjglNUMlMjIlMjAlNUMlMjJQTiUyMEcxNzEuMy0yNS44JTVDJTIyJTIwJTVDJTIyUE4lMjBHJTIwMTcxLjMtMjUuOCU1QyUyMiUyMCU1QyUyMklSQVMlMjAwMzUwNiUyQjE5MjAlNUMlMjIlMjAlNUMlMjJJUkFTMDM1MDYlMkIxOTIwJTVDJTIyJTIyJTJDJTIybWF0Y2hUeXBlJTIyJTNBJTIyQU5ZJTIyJTdEJnBhZ2U9MSZwYWdlU2l6ZT0xMDDAM1mY
+- ALL比較URL: https://app.astrobin.com/search?p=eAEBgQF%2B%2FtoBfnRleHQ9JTdCJTIydmFsdWUlMjIlM0ElMjIlNUMlMjJCYWFkZSUyMDElNUMlMjIlMjAlNUMlMjJCYWFkZTElNUMlMjIlMjAlNUMlMjJCYWFkZSUyMDElMjBwbGFuZXRhcnklMjBuZWJ1bGElNUMlMjIlMjAlNUMlMjJQTiUyMEFSTzg3JTVDJTIyJTIwJTVDJTIyUE4lMjBBUk8lMjA4NyU1QyUyMiUyMCU1QyUyMlBORyUyMDE3MS4zLTI1LjglNUMlMjIlMjAlNUMlMjJQTiUyMEcxNzEuMy0yNS44JTVDJTIyJTIwJTVDJTIyUE4lMjBHJTIwMTcxLjMtMjUuOCU1QyUyMiUyMCU1QyUyMklSQVMlMjAwMzUwNiUyQjE5MjAlNUMlMjIlMjAlNUMlMjJJUkFTMDM1MDYlMkIxOTIwJTVDJTIyJTIyJTJDJTIybWF0Y2hUeXBlJTIyJTNBJTIyQUxMJTIyJTdEJnBhZ2U9MSZwYWdlU2l6ZT0xMDC%2BnFmJ
+- 表示総数 6、実写 6、無関係 0、注釈のみ 0、未判定 0（候補内。広域未確認は下記）
+
+## 照合
+限定TD ANY 6/6実写（追加 i4oov0、彗星画像内の実写含む）。Muse PK 171-25.1 4/4は既知6中4。広域207-211中191未確認。精度100%のためANDは改善不能（部分集合化のみ）。
+
+## 結論
+既知実写を保持しノイズを減らす候補として採用候補。広域・近傍の未判定が残るため厳格完了とは区別し保留。次回は広域未判定の個別確認（画像・作者説明・座標/形態）から再開し、既存結果は再検索しない。
