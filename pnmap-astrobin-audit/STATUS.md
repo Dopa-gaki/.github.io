@@ -195,3 +195,8 @@
 - 検証済み起点をコード的に抽出し [muse-baseline-queries-20261225.json](muse-baseline-queries-20261225.json) 3ea9ade を共有。7天体の正確なHASH/PNG、旧実測候補語、ANY/TD設定、既知最低実写数、IDがあるものは既知ID、元監査と次回差分を明記。Museへ直接送信、既存候補を作り直さず差分個別詳細のみ、短いEl1/Fg1から、ID・分類・採否影響を保存するよう指示。次の監査が同じ問題を反復するなら、新候補生成はdots側、Museは指定ID個別検証のみへ役割限定。利用上限時は待機。
 - B Abell21：限定881全ID・ALL0、名称Medusa等拡張1233（旧全保持、追加352、タイトル群283・他69、うち85要精査、多数のIC443/Jellyfish/Medusa Galaxy等混入）。監査 [baseline](dot-revalidation-Abell21-20261225-b-chrome.json) 474bb6f; [expansion](dot-revalidation-Abell21-20261225-b-medusa-expansion.json) 626b347、適切な通称のみ検証し曖昧語単独の採用回避。厳格HOLD。
 - A Abell7候補111=44T+11F+56U、旧105全保持+6、限定54=44T+10F、残56広角未判定。追加10件の視野は対角内・信号未判定、[r22](dot-revalidation-Abell7-20261225-r22-candidate.md) 6cc01ee, [widefield1](dot-revalidation-Abell7-20261225-r22-widefield1.md) 661a111。保留継続。44/64、残20。
+
+## 22:13 JST：Muse実行手順・効率化
+- [MUSE_WORKFLOW.md](MUSE_WORKFLOW.md) 3785c78：対象同一性照合→既存実検索URL・既知ID再利用→未分類10–20件差分→根拠・計数・採否を定型化し、修正が必要な場合のみ再検索。共通 [muse-baseline-queries-20261225.json](muse-baseline-queries-20261225.json) 最新527a974：El1・Fg1・Ba1・Dr3・Ou2の既知真IDを既存実測から抽出し、候補の原URLも保存。El1の近傍未確認11IDを具体割当。Jn1は既報9タイトル・作者確認のみ、全ID未完を明記。Hb5は7既知実写ID。Museはこの手順で小バッチ評価、同じ誤り反復時は指定IDの個別分類だけに限定。
+- A Abell7：被写体ラベルの通常ネイティブ検索90件と広域差56の注釈IDを一括照合（[subject](dot-revalidation-Abell7-20261225-r22-subject.md) 9aaa457）。個別注釈の再確認を省力化する方法として共有、注釈と物理信号は別。広角2サンプル信号未同定、追加根拠92b8c90。
+- B Abell21：Medusa単独除外の候補1084、旧881保持だが拡張1233比149減、真画像279764を少なくとも1失うこと確認。 [precise](dot-revalidation-Abell21-20261225-b-medusa-precise.json) 8205100。曖昧語は除外前に真回収を比較、厳格HOLD。44/64、残20。
