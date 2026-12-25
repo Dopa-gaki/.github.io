@@ -75,3 +75,7 @@
 - 旧33中AND不要根拠27記録済 [dot-legacy-and-supplement-20261225-partial.md](dot-legacy-and-supplement-20261225-partial.md) 7a77a30、必要6件のみ進行。旧42/64, 残22、追加完了はまだ0。
 
 - B Sh 2-216：限定ANY322（旧321）中200ID取得、194対象名明示（部分写1含む）、6詳細未判定、残122は3頁目が連続タイムアウト。広域旧1296中先頭100のみ。保留、[dot-revalidation-Sh2-216-20261225-b-partial.json](dot-revalidation-Sh2-216-20261225-b-partial.json) 34dc136。次Abell31/Abell21（ブラウザ不安定につき無理に繰り返さず保存・停止）。
+
+## 21:37 JST Pa6候補改善・Ju1停止
+- Pa6：全実写60を維持する追加句 `"Pa 6, discovered by Dana Patchick"`＋縮減OR＝61件（60実写＋信号未確認sedih5）。旧47全保持、無関係4（wd1gga/qanxfi/312161/kd91cv）のみ除外。広域OR65、AND4。採用候補として有力、sedih5の扱いを最終確認中、現時点では厳格保留。監査 [dot-pa6-r21-20261225.json](dot-pa6-r21-20261225.json) 247338f。
+- Ju1：停止・保留。現行広域OR924の先頭700全ID、限定OR897全ID、既知差10中2対象実写・1未確定・7未確認。AND48、限定候補は既知対象を失うので現行維持。再試行でもLoad moreでタイムアウト（300で停止、先の700未超過）。監査 [dot-revalidation-Ju1-20261225-r21-partial.md](dot-revalidation-Ju1-20261225-r21-partial.md) 2af6221、[限定全ID](dot-revalidation-Ju1-20261225-r21-restricted-ids.txt)、[広域先頭700ID](dot-revalidation-Ju1-20261225-r21-broad-partial-ids.txt) 。次回は広域701–924/差分判定、追加別名比較。再試行を繰返さず復旧待ち。完了加算0。
