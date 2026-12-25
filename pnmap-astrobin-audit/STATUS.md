@@ -27,3 +27,6 @@
 - Ba 1：採用「"PK 171-25.1"」（4/4，混入0）．代表 ID kdx3p0 Natalie Helm．
 - Dr 3：採用「"Dr 3"」（1/1，混入0，再現率低）．代表 ID 2w3y1k Daniel Stern．
 - 次：Ou 2，El 1，Jn 1を作業中（Muse）．
+- Ou 2：採用「Ou2」（23件中対象16件）．ANDは取りこぼし増で不採用．代表 ID 2l1j0a Bob Fera．
+- El 1：採用「"Planetary Nebula El-1"」（1/1）．代表 ID 9d3e5a David Elmore．
+- Jn 1：採用「"Jones 1"」（対象約92/100）．ANDは混入率同程度で取りこぼし増．代表 ID 157299 Rauno Päivinen．
