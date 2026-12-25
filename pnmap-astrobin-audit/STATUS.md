@@ -200,3 +200,6 @@
 - [MUSE_WORKFLOW.md](MUSE_WORKFLOW.md) 3785c78：対象同一性照合→既存実検索URL・既知ID再利用→未分類10–20件差分→根拠・計数・採否を定型化し、修正が必要な場合のみ再検索。共通 [muse-baseline-queries-20261225.json](muse-baseline-queries-20261225.json) 最新527a974：El1・Fg1・Ba1・Dr3・Ou2の既知真IDを既存実測から抽出し、候補の原URLも保存。El1の近傍未確認11IDを具体割当。Jn1は既報9タイトル・作者確認のみ、全ID未完を明記。Hb5は7既知実写ID。Museはこの手順で小バッチ評価、同じ誤り反復時は指定IDの個別分類だけに限定。
 - A Abell7：被写体ラベルの通常ネイティブ検索90件と広域差56の注釈IDを一括照合（[subject](dot-revalidation-Abell7-20261225-r22-subject.md) 9aaa457）。個別注釈の再確認を省力化する方法として共有、注釈と物理信号は別。広角2サンプル信号未同定、追加根拠92b8c90。
 - B Abell21：Medusa単独除外の候補1084、旧881保持だが拡張1233比149減、真画像279764を少なくとも1失うこと確認。 [precise](dot-revalidation-Abell21-20261225-b-medusa-precise.json) 8205100。曖昧語は除外前に真回収を比較、厳格HOLD。44/64、残20。
+
+- C Lo13 r22：近傍高優先11画像の中心・画角・画素スケール・本文確認、pcmgj6でPK345+15.1注釈確認（原版約12px、表示約2.8px径、信号未同定）。既知実写2以外確定なし、広域184残があるため保留。監査 [revalidation-group-c-20261225-Lo13-r22.md](revalidation-group-c-20261225-Lo13-r22.md) 15a9ccf。
+- C HFG1 r22：旧限定385の追加6詳細確認、広域のみ7新規実写確認（画像のHFG大殻とAbell6小円盤）。5特定句追加の限定390実測、+5T・旧保持。Abell6を別名ではなく近傍比較語として追加→限定412、+22=7T+15F（従来取りこぼし2含む）、全ID確認。残広域・例外で保留、[revalidation-group-c-20261225-HFG1-r22.md](revalidation-group-c-20261225-HFG1-r22.md) 365168d。次M97。正式別名を0件のみで削除しない。
