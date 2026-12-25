@@ -1,0 +1,62 @@
+{
+  "hashId": 761,
+  "png": "219.1+31.2",
+  "name": "Abell 31",
+  "startUTC": "2026-12-25T14:23:16.832Z",
+  "endUTC": "2026-12-25T14:23:54.486Z",
+  "elapsedSeconds": 37.654,
+  "prior": "dot-revalidation-Abell31-20261225-b-spelling-final.json",
+  "mode": "ANY unrestricted, exact phrase quotes, native browser",
+  "tests": [
+    {
+      "terms": [
+        "Sh2-290"
+      ],
+      "count": 828,
+      "url": "https://app.astrobin.com/search?p=eJy7ObEktaLEVtXcSdXIqCwxpzQVSKsaO4JIU2cgGZxhpGtkaQDhgBGIkZtYkpwRUlkAVZ1XmpMDkcjPy6kMTk0sSs7wzAvJLMlJLXbMS3FJLU4uyiwoyczPK4ZoSEvMKU5VNXdRK0hMT7U1BFPBmVVApoEBAJYaLTA%3D"
+    },
+    {
+      "terms": [
+        "Abell 31",
+        "Abell31",
+        "Abell-31",
+        "Abel 31",
+        "PK219+31.1",
+        "PK 219+31.1",
+        "PN G219.1+31.2",
+        "PN G 219.1+31.2",
+        "PNG 219.1+31.2",
+        "PK219+31 1",
+        "PK 219+31 1",
+        "PK219+31.01"
+      ],
+      "count": 417,
+      "url": "https://app.astrobin.com/search?p=eJy7xXitJLWixFbV3EnVyKgsMac0FUirGjuCSFNnIOmYlJqTo2pkYGwI4QOZSBLYRXWxCmMzJMDbyNBS1cjJ2FAPUwrIxC3rB2S6A6WBMmAFRlgVQIzBrYaQArjzgEJ4HYhVHu56hBwQgRi5iSXJGSGVBYjQdvSLhMvm5%2BVUBqcmFiVneOaFZJbkpBY75qW4pBYnF2UWlGTm5xVDdKUl5hSnqpq7qBUkpqfaGoKp4MwqINPAAADduW%2BT"
+    },
+    {
+      "terms": [
+        "Sh2-290",
+        "Sh 2-290",
+        "Sh2 290",
+        "Sharpless 2-290",
+        "Sharpless 290",
+        "SH2_290",
+        "Sharpless2-290",
+        "Sharpless 2 290",
+        "Sh-2-290",
+        "Sh-290",
+        "SH 290"
+      ],
+      "count": 834,
+      "url": "https://app.astrobin.com/search?p=eJy7xTi3JLWixFbV3EnVyKgsMac0FUirGjuCSFNnIBmcYaRrZGkA4agaGcBEgUzsEiA2NvHEooKc1OJinPqQ5DFlPYzi8eghaCAOJ%2Bli14hN0APVCCACMXITS5IzQioLEIHm6BcJl83Py6kMTk0sSs7wzAvJLAE6xjEvxSW1OLkos6AkMz%2BvGKIrLTGnOFXV3EWtIDE91dYQTAVnVgGZBgYArzxpOw%3D%3D"
+    }
+  ],
+  "inference": {
+    "priorBroad905": "23 terms = exact union of SH group 834 and other formal group 417, overlap 346, SH-exclusive488, other-exclusive71",
+    "known450": "Other formal group only 417 cannot retain 450 known true IDs; at least 33 known T lost by deleting SH aliases, even hypothetically all 417 T.",
+    "broadOnly418": "Prior full905 vs full TD488 shares487; single formal Sh2-290 828 alone must retrieve at least 341 of 418 broad-only U (81.6%). SH group 834 at least347/418 (83.0%). These are native free-text retrievals, not asserted all subject annotations or all actual signal.",
+    "ambiguity": "No bare generic numeric or unrelated common name is included; all 23 are correct catalogue/name variations. Previous 8 added spelling test 17 all known T. Common F4c3yr1 arises from genuine Sharpless designation used as a comparison, cannot justify deleting official name.",
+    "comparison": "Broad905=450T1F454U, TD488=450T2F36U; ALL0; TD fails recall of 418 U and includes extra F. Full broad better meets preservation of official catalogue names. Formal alias removal either loses known T or future valid names, no evidence of safe precision gain."
+  },
+  "decision": "Recommend final search choice broad ANY 905, 23 proper terms, as best compared candidate under user's official name preservation and recall requirements. Do not claim all 905 images show target; 454 U still unresolved, particularly 418 broad-only. Distinguish query selection completion from full image classification. No huge DOM repeat; prior full ID sets reused. No public changes."
+}
