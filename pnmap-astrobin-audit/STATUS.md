@@ -581,3 +581,5 @@
 - 01:55 JST C [300 block3後半](fast-path-priority300-block3-last5-C-result-20261226.json) 7e62838：5明示0、欠測0、検索37.644秒・壁68秒。台帳5095238：1099一意・993確定/106HOLD。次C priority300 block5前半 row41–45 HASH2949,3231,2644,2961,2496、B/P/Ju1/Muse非重複、自然待ち・連続2欠測停止、公開なし。
 
 - 01:56 JST B [300 block2](fast-path-priority300-block2-B-result-20261226.json) da3af91：9確定1HOLD（2713 1T+1U、両ID保持）、欠測0・ナビ障害0、検索52.180秒・壁132秒。台帳28279e5：1109一意・1002確定/107HOLD。確定1,000突破。次B priority300 block6 row51–60 HASH3108,3244,2737,2965,2169,3019,3223,2083,2369,2452, C/P/Ju1/Muse非重複。自然待ち・連続2欠測停止、公開なし。
+
+- 01:56 JST Ju1第4GPT [300 block4前半](fast-path-priority300-block4-first5-Ju1-result-20261226.json) 3e70088：5明示0、欠測0、検索20.523秒・壁79秒（初回REPL準備込み）、D4試験成功。台帳42b44d5：1114一意・1007確定/107HOLD。次Ju1 priority300 block5後半 row46–50 HASH2901,2981,2483,3289,2415、B/P/C/Muse非重複。独立タブ・自然待ち・連続2欠測停止。公開なし。
