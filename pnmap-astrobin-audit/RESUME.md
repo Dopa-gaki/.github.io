@@ -1,5 +1,5 @@
 # AstroBin検索最適化：共通再開台帳（GPT/dots・Muse）
-更新：2026-12-25 23:15 JST。優先64：厳格確定54、残10。他タスク停止。公開設定変更なし。
+更新：2026-12-25 23:17 JST。優先64：厳格検索選択確定56、残8。他タスク停止。公開設定変更なし。
 
 ## 再開方法（どちらか片方のみでも続行可能）
 1. main最新版とこのRESUME、[STATUS](STATUS.md)、[代表画像STATUS](../pnmap-pn-image-audit/STATUS.md)、[共通判定基準](../PNMAP_AI_HANDOFF.md)、[軽量品質ゲート](QUALITY_GATE.md)を確認。
@@ -68,3 +68,5 @@ dots A/B/Ju1は巨大DOM/Load moreの連続タイムアウト、Bのフィルタ
 23:11：Dr3 HASH31969厳格検索語採用確定 baefd09、残13。最新担当 A El1/B Ba1/Pa6 Jn1/Ju1 Hb5/C Fg1、Muse新規10（9490fb4＋前5追補）。高速新規40件27確定/13保留。詳細は最新STATUS。
 
 23:15：Fg1/Hb5/Ba1確定追加、54/64。El1 15語広3が実用最良（厳格未加算）。残10はEl1/Ou2/Jn1/PuWe1/Abell31/Abell21/HFG1/IC289/Lo13/M97。A Ou2、B Abell31、C Lo13、Pa6 Jn1、Ju1 PuWe1、Muse新規20（8ff796f）進行中。高速新規55件中42確定（Muse15、GPT27）、13HOLD。Muse抜取2/2一致。
+
+23:17：Lo13/Jn1の検索語選択確定、56/64残8（El1,Ou2,PuWe1,Abell31,Abell21,HFG1,IC289,M97）。A Ou2、B Abell31、C HFG1、Pa6 IC289、Ju1 PuWe1、Muse次20。El1実用候補15語、厳格未加算。必ず最新STATUSとFAST_PATH 87b10b6の正規固有語由来の注釈／裸曖昧語比較法を参照。
