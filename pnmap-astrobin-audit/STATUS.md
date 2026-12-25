@@ -593,3 +593,5 @@
 - 01:58 JST B [300 block6](fast-path-priority300-block6-B-result-20261226.json) 8032080：10明示0、欠測/ナビ障害0、検索53.660秒・壁113秒（409再読保存成功）。台帳d8b0a7c：1139一意・1032確定/107HOLD。次B priority300 block9 row81–90 HASH2147,10039,2778,3123,2620,3147,3288,2349,2220,2532、C/P/Ju1/Muse非重複。4担当維持、Git保存競合のみ発生/検索欠測なし。自然待ち・連続2欠測停止、公開なし。
 
 - 01:59 JST C [300 block7前半](fast-path-priority300-block7-first5-C-result-20261226.json) 939253f：5確定（4明示0＋3291 1T、追加通称1Fで曖昧通称不採用）、欠測0、壁105秒。台帳71c3a71：1144一意・1037確定/107HOLD。次C priority300 block8後半 row76–80 HASH3107,3278,2310,2741,3010、Ju1前半/B9/P7後半/Muse非重複、自然待ち・連続2欠測停止。公開なし。
+
+- 01:59 JST Pa6 [300 block7後半](fast-path-priority300-block7-last5-pa6-result-20261226.json) cf567df：5明示0、欠測0、検索21.452秒・壁53.281秒。台帳8dc4b13：1149一意・1042確定/107HOLD。次Pa6 priority300 block10前半 row91–95 HASH2250,3237,2940,3143,2910、B9/C8後半/Ju1 8前半/Muse非重複。自然待ち・連続2欠測停止、公開なし。
