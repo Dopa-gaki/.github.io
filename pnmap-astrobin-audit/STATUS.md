@@ -571,3 +571,5 @@
 - 01:53 JST B [200 block20](fast-path-priority200-block20-B-result-20261226.json) d3d1f55：10確定（8明示0、KjPn2 2T、Pre20 2F→修飾語0比較で正式裸名保持推奨）、欠測0・壁147秒。Pa6 [300 block1前半](fast-path-priority300-block1-first5-pa6-result-20261226.json) ad66e42：5明示0、欠測0、壁59.726秒。台帳69ab137：1084一意・978確定/106HOLD。次B priority300 block2 row11–20 HASH2713,3137,8499,2684,2229,8603,3265,8339,8450,2312、Pa6 block3前半 row21–25 HASH2751,3167,2597,2706,2424、C block1後半/Muse3非重複。自然待ち・連続2欠測停止、公開なし。
 
 - 01:54 JST C [300 block1後半](fast-path-priority300-block1-last5-C-result-20261226.json) b89318d：5明示0確定、欠測0、検索28.484秒・壁51秒。台帳9470ee2：1089一意・983確定/106HOLD。次C priority300 block3後半 row26–30 HASH2606,3272,8513,3153,2319、Pa6前半/B block2/Muse3非重複。自然待ち・連続2欠測停止、公開なし。
+
+- 01:54 JST 3GPT担当の直近25連続確定・欠測0に基づく柔軟増員：Ju1第4GPT担当にpriority300 block4前半 row31–35 HASH2918,3209,2640,2814,2447、B10＋C5＋Pa6 5＋Ju1 5、Muse3非重複。追加は5件に限定し実確定/分、欠測/ナビ障害、公式制限を比較。連続2欠測・開始ナビ障害または制限で停止、回復と増減を判断、自己タブのみ閉鎖、公開なし。
