@@ -20,10 +20,10 @@
 {"h":297,"state":"hold","source":"fast-path-mixed-A-v2-part3-20261225.json","N":21,"lane":"new_fast","p":"020.1-00.6","n":"Abell 45"}
 {"h":329,"state":"hold","source":"fast-path-balanced120-block5-pa6-result-20261226.json","N":134,"lane":"new_fast","p":"026.0-01.8","n":"Pe 2-15"}
 {"h":353,"state":"hold","source":"fast-path-batch30-first10-B-20261225.json","N":null,"lane":"new_fast","p":"031.0+04.1","n":"K 3-6"}
-{"h":354,"state":"hold","source":"fast-path-balanced120-block3-C-performance-20261226.json","N":null,"lane":"new_fast","p":"031.0-10.8","n":"M 3-34","note":"actual attempt, result missing; not zero"}
+{"h":354,"state":"hold","source":"fast-path-missing-recovery-B4-A-result-20261226.json","N":null,"lane":"new_fast","p":"031.0-10.8","n":"M 3-34","note":"actual attempt, result missing; not zero"}
 {"h":377,"state":"hold","source":"fast-path-batch30b-v3-middle10-20261225.json","lane":"new_fast","N":87,"p":"034.5-06.7","n":"NGC 6778"}
 {"h":390,"state":"hold","source":"fast-path-balanced120-block3-C-performance-20261226.json","N":null,"lane":"new_fast","p":"037.9-03.4","n":"Abell 56","note":"actual attempt, result missing; not zero"}
-{"h":391,"state":"hold","source":"fast-path-balanced120-block5-pa6-result-20261226.json","N":null,"lane":"new_fast","p":"038.1-25.4","n":"Abell 70","note":"actual attempt, result missing; not zero"}
+{"h":391,"state":"hold","source":"fast-path-missing-recovery-B4-A-result-20261226.json","N":29,"lane":"new_fast","p":"038.1-25.4","n":"Abell 70","note":"actual attempt, result missing; not zero"}
 {"h":394,"state":"confirmed","source":"fast-path-priority200-block20-B-result-20261226.json","N":0,"lane":"new_fast","p":"038.4+01.8","n":"PM 1-264"}
 {"h":412,"state":"hold","source":"fast-path-balanced120-block1-2-B-result-20261226.json","N":61,"lane":"new_fast","p":"043.1+03.8","n":"M 1-65"}
 {"h":432,"state":"confirmed","lane":"priority64","source":"dot-revalidation-Abell39-20261225-r23-final.json","note":"search-word selection; not all image signal verified","p":"047.0+42.4","n":"Abell 39"}
@@ -198,7 +198,7 @@
 {"h":2191,"state":"confirmed","source":"fast-path-muse-batch20-correction-20261225-2322.json","N":0,"lane":"new_fast","p":"003.5-02.9","n":"MPA J1805-2721"}
 {"h":2193,"state":"confirmed","source":"fast-path-priority200-block7-first5-C-recovery-20261226.json","N":0,"lane":"new_fast","p":"003.5+01.3","n":"MPA J1748-2511"}
 {"h":2195,"p":"003.5-02.3","n":"PHR J1803-2702","state":"confirmed","source":"fast-path-priority500-block13-last5-pa6-result-20261226.json","N":0,"lane":"new_fast"}
-{"h":2197,"p":"003.6-01.3","n":"PHR J1759-2630","state":"hold","source":"fast-path-priority300-block23-first5-pa6-result-20261226.json","N":null,"lane":"new_fast"}
+{"h":2197,"p":"003.6-01.3","n":"PHR J1759-2630","state":"confirmed","source":"fast-path-missing-recovery-B4-A-result-20261226.json","N":0,"lane":"new_fast"}
 {"h":2202,"p":"003.7+00.5","n":"PHR J1752-2527","state":"confirmed","source":"fast-path-priority500-block21-first5-Ju1-result-20261226.json","N":0,"lane":"new_fast"}
 {"h":2203,"state":"confirmed","source":"fast-path-priority300-block18-first5-Ju1-result-20261226.json","N":0,"lane":"new_fast","p":"003.8-02.4","n":"PHR J1804-2653"}
 {"h":2204,"p":"003.8-03.2","n":"PHR J1807-2715","state":"confirmed","source":"fast-path-priority500-block2-first5-A-result-20261226.json","N":0,"lane":"new_fast"}
@@ -288,7 +288,7 @@
 {"h":2369,"state":"confirmed","source":"fast-path-priority300-block6-B-result-20261226.json","N":0,"lane":"new_fast","p":"015.5+01.0","n":"PHR J1815-1457"}
 {"h":2376,"state":"confirmed","source":"fast-path-priority300-block10-last5-C-result-20261226.json","N":0,"lane":"new_fast","p":"016.6+04.8","n":"PHR J1803-1209"}
 {"h":2377,"p":"016.7-01.8","n":"MPA J1828-1516","state":"confirmed","source":"fast-path-priority500-block6-first5-A-result-20261226.json","N":0,"lane":"new_fast"}
-{"h":2379,"state":"hold","source":"fast-path-priority300-block19-B-result-20261226.json","N":null,"lane":"new_fast","p":"016.8-01.7","n":"BMP J1827-1504"}
+{"h":2379,"state":"confirmed","source":"fast-path-missing-recovery-B4-A-result-20261226.json","N":0,"lane":"new_fast","p":"016.8-01.7","n":"BMP J1827-1504"}
 {"h":2380,"p":"017.2+00.1","n":"PHR J1821-1353","state":"confirmed","source":"fast-path-priority500-block7-B-result-20261226.json","N":0,"lane":"new_fast"}
 {"h":2383,"state":"confirmed","source":"fast-path-priority300-block13-first5-C-result-20261226.json","N":0,"lane":"new_fast","p":"017.5+01.0","n":"MPA J1819-1307"}
 {"h":2384,"state":"confirmed","source":"fast-path-priority300-block21-first5-A-result-20261226.json","N":0,"lane":"new_fast","p":"017.6+02.6","n":"PHR J1813-1220"}
@@ -318,7 +318,7 @@
 {"h":2424,"state":"confirmed","source":"fast-path-priority300-block3-first5-pa6-result-20261226.json","N":0,"lane":"new_fast","p":"024.2+01.8","n":"MPA J1828-0652"}
 {"h":2426,"p":"024.4+00.9","n":"MPA J1832-0706","state":"confirmed","source":"fast-path-priority500-block19-B-result-20261226.json","N":0,"lane":"new_fast"}
 {"h":2429,"p":"024.7+03.9","n":"PHR J1822-0529","state":"confirmed","source":"fast-path-priority500-block18-last5-Ju1-result-20261226.json","N":0,"lane":"new_fast"}
-{"h":2430,"state":"hold","source":"fast-path-priority300-block11-last5-pa6-result-20261226.json","N":null,"lane":"new_fast","p":"025.1-08.4","n":"MPA J1907-1043"}
+{"h":2430,"state":"confirmed","source":"fast-path-missing-recovery-B4-A-result-20261226.json","N":0,"lane":"new_fast","p":"025.1-08.4","n":"MPA J1907-1043"}
 {"h":2432,"state":"confirmed","source":"fast-path-muse-batch20-correction-20261225-2322.json","N":0,"lane":"new_fast","p":"025.5-06.8","n":"MPA J1902-0940"}
 {"h":2433,"p":"025.6+02.8","n":"MPA J1827-0510","state":"confirmed","source":"fast-path-priority500-block9-first5-pa6-result-20261226.json","N":0,"lane":"new_fast"}
 {"h":2434,"p":"025.6+01.1","n":"PHR J1833-0556","state":"confirmed","source":"fast-path-priority500-block25-last5-Ju1-result-20261226.json","N":0,"lane":"new_fast"}
