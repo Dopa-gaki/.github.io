@@ -1167,3 +1167,6 @@
 - 08:36 JST uedaさん『いまやって』により10:00予定を前倒し、約93分休止後A単独低負荷回復試験。固定26 d32f47e HASH32713/4398/803（台帳未着手・他担当/Muse予約非重複）。通常Chrome固定URL exact ANY/TD off、同一画面最大30秒、2連続欠測/開始障害/明示制限停止。全他レーン停止、公開なし。
 
 - 08:38 JST 32713/4398各30秒件数欠測、Cloudflare『Attention Required』『you were blocked』明示、803未着手。全検索を運営者の許可・解除確認まで停止。10時再試験も撤回。。台帳d2b5488：2835一意・2603確定/232HOLD。次、他担当/Muse非重複。公開なし。
+
+## 2026-12-26 08:38 JST — 全実検索停止（最優先）
+08:36の単独回復試験 [監査964e7d0](fast-path-low-load-recovery-small3-20261226-0836.json) でCloudflareの明示的なアクセスブロック（Attention Required / you were blocked）を確認。32713・4398欠測、803未着手。AstroBin [利用規約](https://welcome.astrobin.com/terms-of-service) USER CONDUCT 10では書面の明示許可がない自動利用を禁止し、アクセス制限の迂回も禁止。GPT/dots/Muse全担当はAstroBinの新規アクセス・自動検索・回復試験を停止する。旧割当（Muse予約5を含む）はすべて停止。10:00予定は撤回。運営者の書面許可と正規の解除/許可された方法確認なしに再開しない。別IP・別ブラウザ・API等による迂回なし。公式[API案内](https://welcome.astrobin.com/application-programming-interface)も利用許可の範囲を確認してから。既存監査と候補は原状保存、公開PNmap変更なし。台帳2835着手・2603確定・232保留・1857未着手。公開前QA85。ユーザー承認後のみ運営者へ問い合わせる。
