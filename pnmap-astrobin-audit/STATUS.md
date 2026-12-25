@@ -189,3 +189,9 @@
 - A Abell33：旧OR172=160T+11F+1U、拡張173=161T+11F+1U（追加xsus90原画と座標を確認、旧全ID保持）、ALL82=77T+5F。唯一rhaiskは404だが両OR共通かつANDで多数の真を失うため候補採否不変。QUALITY_GATEの例外基準を満たし厳格完了+1、監査 [dot-revalidation-Abell33-20261225-r22-final.md](dot-revalidation-Abell33-20261225-r22-final.md) 0164c9a。AはAbell7/39合集398152を既存監査に参照済、次Abell7/39差分。公開設定未変更。
 - Muse通常Chrome接続実測成功、7件中間監査 [chrome-diff-7objects-20261225-2151.md](chrome-diff-7objects-20261225-2151.md) をmainで確認。厳格+0。監督照合でFg1/Dr3/Ou2/El1のPNGが正本と異なる（Ba1/Hb5の誤PKは本人補記訂正）ため、該当結果は採用不可、誤別名を含む候補の再実測が必要。Museへ正本のHASHとPNGを列挙し直接訂正指示送信済。既存dots監査の正しい別名・画像IDを再利用し、誤PNG/PKを混ぜないよう求めた。Museは担当7継続、先に短い差分を進め、監査ファイルのみ保存しSTATUS集約はdots担当（競合防止）。
 - ユーザー指示：AstroBinに作例がない天体は無理に広げず、正しい別名・OR/AND等を確認し実写ゼロを検証できた場合も検索最適化完了可。注釈のみは実写ではない、画像信号の未確認と検索結果ゼロを分ける。厳格判定を水増ししない。
+
+## 22:11 JST：Muse再監督と差分専用台帳
+- Muse修正実測 [chrome-diff-ou2-el1-fg1-20261225-2207.md](chrome-diff-ou2-el1-fg1-20261225-2207.md) 2e9d135：HASH/PNGは正本一致。だが既存監査からの検索語引継ぎ不足でBa1既知6に対し全2件、Ou2既知28に対し全19件、El1既知3に対し対象確認なし、Fg1の既知1欠落。修正候補は採用不可・厳格+0。実検索可能だがこのままでは効率・精度不十分。
+- 検証済み起点をコード的に抽出し [muse-baseline-queries-20261225.json](muse-baseline-queries-20261225.json) 3ea9ade を共有。7天体の正確なHASH/PNG、旧実測候補語、ANY/TD設定、既知最低実写数、IDがあるものは既知ID、元監査と次回差分を明記。Museへ直接送信、既存候補を作り直さず差分個別詳細のみ、短いEl1/Fg1から、ID・分類・採否影響を保存するよう指示。次の監査が同じ問題を反復するなら、新候補生成はdots側、Museは指定ID個別検証のみへ役割限定。利用上限時は待機。
+- B Abell21：限定881全ID・ALL0、名称Medusa等拡張1233（旧全保持、追加352、タイトル群283・他69、うち85要精査、多数のIC443/Jellyfish/Medusa Galaxy等混入）。監査 [baseline](dot-revalidation-Abell21-20261225-b-chrome.json) 474bb6f; [expansion](dot-revalidation-Abell21-20261225-b-medusa-expansion.json) 626b347、適切な通称のみ検証し曖昧語単独の採用回避。厳格HOLD。
+- A Abell7候補111=44T+11F+56U、旧105全保持+6、限定54=44T+10F、残56広角未判定。追加10件の視野は対角内・信号未判定、[r22](dot-revalidation-Abell7-20261225-r22-candidate.md) 6cc01ee, [widefield1](dot-revalidation-Abell7-20261225-r22-widefield1.md) 661a111。保留継続。44/64、残20。
