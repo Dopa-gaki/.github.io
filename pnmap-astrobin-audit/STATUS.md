@@ -611,3 +611,5 @@
 - 02:04 JST Pa6 [300 block11後半](fast-path-priority300-block11-last5-pa6-result-20261226.json) e215963：4確定1HOLD（2430結果未表示15.716秒、欠測1/5）、壁95.632秒。Ju1 [300 block14前半](fast-path-priority300-block14-first5-Ju1-result-20261226.json) 59e7de2：5明示0、欠測0、検索19.059秒・browser壁26.985秒。台帳58977b8：1212一意・1104確定/108HOLD。次Pa6 priority300 block16前半 row151–155 HASH2828,2144,4218,8522,2262、Ju1後半 row156–160 HASH2588,10056,2489,3204,2930、B15/C14b/Muse13b非重複。2430は後続の単独回復候補に置き、4担当維持、連続欠測時減員。公開なし。
 
 - 02:05 JST C [300 block14後半](fast-path-priority300-block14-last5-C-result-20261226.json) dbb1e99：5明示0、欠測0、検索32.524秒・壁54秒。台帳abf0a4a：1217一意・1109確定/108HOLD。次C priority300 block17前半 row161–165 HASH3027,2181,2747,2890,2318。4担当試験は多数欠測0・例外1あり、ユーザー柔軟増員指示に基づきAbellを第5担当小5のみ試験（300 block17後半 row166–170 HASH2847,8193,2497,8548,3038）。B15/Pa6・Ju1 16/Muse13b非重複。正規利用のみ、開始ナビ障害/連続2欠測/公式制限で停止し、実確定/分と欠測を比較、負荷悪化なら4担当へ。公開なし。
+
+- 02:06 JST Ju1 [300 block16後半](fast-path-priority300-block16-last5-Ju1-result-20261226.json) ae73534：5明示0、欠測0、検索19.751秒・browser壁25.701秒（保存前）。台帳a074179：1222一意・1114確定/108HOLD。次Ju1 priority300 block18前半 row171–175 HASH3103,2203,2895,2933,2324、5担当/Muse非重複、自然待ち・連続2欠測停止。公開なし。
