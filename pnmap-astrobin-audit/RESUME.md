@@ -1,5 +1,5 @@
 # AstroBin検索最適化：共通再開台帳（GPT/dots・Muse）
-更新：2026-12-25 23:26 JST。優先64：検索語選択確定63、残1。他タスク停止。公開設定変更なし。
+更新：2026-12-25 23:43 JST。優先64/64検索語選択完了、全4,692へ移行。現台帳265確定、47保留。他作業停止・公開設定変更なし。
 
 ## 再開方法（どちらか片方のみでも続行可能）
 1. main最新版とこのRESUME、[STATUS](STATUS.md)、[代表画像STATUS](../pnmap-pn-image-audit/STATUS.md)、[共通判定基準](../PNMAP_AI_HANDOFF.md)、[軽量品質ゲート](QUALITY_GATE.md)を確認。
@@ -72,3 +72,11 @@ dots A/B/Ju1は巨大DOM/Load moreの連続タイムアウト、Bのフィルタ
 23:17：Lo13/Jn1の検索語選択確定、56/64残8（El1,Ou2,PuWe1,Abell31,Abell21,HFG1,IC289,M97）。A Ou2、B Abell31、C HFG1、Pa6 IC289、Ju1 PuWe1、Muse次20。El1実用候補15語、厳格未加算。必ず最新STATUSとFAST_PATH 87b10b6の正規固有語由来の注釈／裸曖昧語比較法を参照。
 
 23:26：追加HFG1/El1/M97/Ou2/Abell31確定、63/64、残Abell21のみ（C担当）。A Muse訂正20の4件抜取、B/Pa6/Ju1は新規30割当 caf26c4 各10、Muse20訂正 761d509 の入力一致確認・実URL再照合待ちで未加算。高速55件42確定/13保留（先行Muse15は抜取2/2一致済）。使用後の自己タブ閉鎖指示、FAST_PATH c04b6dc、validate-fast-batch.py 58c33d0。最新STATUS参照。
+
+
+## 23:43 JST 最新再開点
+- 優先64完成： [最終台帳](priority64-final-decisions-20261225.md) cf3d310（旧42+新22、全画像実写判定は別）。
+- [全体進捗台帳](catalog-progress-ledger-20261225.jsonl) e001c7e：312一意HASH、265確定（優先64、新規182、旧再認定19）、47HOLD。入力生成＝実検索完了ではない。
+- [FAST_PATH](FAST_PATH.md) e89edf7：v2表記揺れ、v3非数値656隔離、RP原典照合、機械的入力HASH集合一致、固定Museテンプレート、作業済み自己タブ閉鎖、Muse連絡は冒頭【dots／ほうじ茶からの指示】を必ず付ける。最新STATUSを優先。
+- RP651原典/座標検証新規509件を順に検索中、既検索4、その他138確認待ち。現在A RP20d、B RP20e、Ju1 RP40b先頭20、C/Pa6 RP40c 各20、MuseRP30固定テンプレート。進行中は重複割当禁止。先行RP20+A10+B10は全件明示0・確定。原典の固有RP/RPJ名称を維持。
+- Muse固定20b完了19/1HOLD、誤転記対策済み、過去の却下監査を計数しない。承認前通知・終了報告をこのDot TL、指示はMuseアプリ直接。許可は指定監査保存のみ、実カード/結果を確認。
