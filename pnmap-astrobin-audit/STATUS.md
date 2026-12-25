@@ -203,3 +203,6 @@
 
 - C Lo13 r22：近傍高優先11画像の中心・画角・画素スケール・本文確認、pcmgj6でPK345+15.1注釈確認（原版約12px、表示約2.8px径、信号未同定）。既知実写2以外確定なし、広域184残があるため保留。監査 [revalidation-group-c-20261225-Lo13-r22.md](revalidation-group-c-20261225-Lo13-r22.md) 15a9ccf。
 - C HFG1 r22：旧限定385の追加6詳細確認、広域のみ7新規実写確認（画像のHFG大殻とAbell6小円盤）。5特定句追加の限定390実測、+5T・旧保持。Abell6を別名ではなく近傍比較語として追加→限定412、+22=7T+15F（従来取りこぼし2含む）、全ID確認。残広域・例外で保留、[revalidation-group-c-20261225-HFG1-r22.md](revalidation-group-c-20261225-HFG1-r22.md) 365168d。次M97。正式別名を0件のみで削除しない。
+
+- Museに手順MUSE_WORKFLOWと最新版共通JSON、El1の具体11作品ID、既知3作品IDを直接送信済。既存URL・語をそのまま再利用、作者/座標/原画像とT/F/A/Uを短い定型表で記録し、11件一括で速度・精度を評価。受領前の作業は旧baselineからEl1差分中。次Fg1。利用上限時停止。
+- B Abell21否定語追試：ANYに -IC443等を加えると逆に6579件へ増加、否定語グローバル除外として不採用。監査 [negation](dot-revalidation-Abell21-20261225-b-negation-test.json) dbe9786。B4天体追加監査終了（すべて保留）。枠をAbell31広875と限定483のID差分調査へ再割当・開始。C Lo13/HFG1追加監査は本人STATUS bbdbc7c、次M97。
