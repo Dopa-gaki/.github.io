@@ -66,3 +66,10 @@
 - [PNMAP_AI_HANDOFF.mdの最新監督基準](../PNMAP_AI_HANDOFF.md) を更新（3cfc29e6）。各候補の実URL・matchType・title/description設定・全確認範囲、一意作品IDの和集合と差分、実写/無関係/注釈のみ/未判定を共通記録する。低再現率の1/1を最適化済みとしない。広角でも原画で実際に対象が描出されていれば実写、注釈のみは分離する。Museはこの基準を読み、Hb5の既存7作品・他の候補への取りこぼしを照合後に判定する。
 - 先行Muse結果とdotsの確認済み数に差：Fg1 1 vs 5、Ba1 4 vs 6、Ou2 16 vs 28、El1 1 vs 3、Hb5 0 vs 7。旧Museの採用は暫定候補として保持、厳格完了には数えない。Jn1は約92/100の実ID・全結果を照合、Dr3は広域曖昧の根拠を確認する。
 - 旧42の補完担当：33中27は既存証拠でANDが改善不能の根拠を整理し、必要6（Ou1、Lo5、Lo8、Kn26、Hf69、Mz3）の比較を進める。
+
+## 21:36 JST dots進捗（厳格完了はまだ加算なし）
+- A Abell 7：broad OR105（明示43・別5・未判定57）、限定OR48（43実写）、限定AND32（28実写、15喪失）。広域57の確認未完で保留。監査 [dot-revalidation-Abell7-20261225-r21.md](dot-revalidation-Abell7-20261225-r21.md) 18f11c4。次Abell33。
+- B PuWe1：広域OR142、限定OR122、全ID照合。118天体名明示タイトル、限定4例外・広域差20、ALL設定編集がサインイン要求。全分類/ALL未完で保留。監査 [dot-revalidation-PuWe1-20261225-b-partial.json](dot-revalidation-PuWe1-20261225-b-partial.json) b7189b3。次Sh2-216。
+- Pa6：旧曖昧23全個別確認、22実写根拠、sedih5信号未同定、1mzfpx Revision CのDSH円盤確認。広域OR65=60実写4別1未判定、縮減OR60=59実写1未判定、失うnqc6ufを具体的フレーズで再取得できるか検証。既存AND4/4は低再現率。途中監査保存中。
+- Ju1：限定OR897全ID、広域924の取得700との差10のうち164b00/e3ni7lは実写（後者広角版）、bx95lv未確定。他差分7と広域224未取得、保留。監査 c1d251d [dot-revalidation-Ju1-20261225-r21-partial.md](dot-revalidation-Ju1-20261225-r21-partial.md)。
+- 旧33中AND不要根拠27記録済 [dot-legacy-and-supplement-20261225-partial.md](dot-legacy-and-supplement-20261225-partial.md) 7a77a30、必要6件のみ進行。旧42/64, 残22、追加完了はまだ0。
