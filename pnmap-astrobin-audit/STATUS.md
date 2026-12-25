@@ -565,3 +565,5 @@
 - 01:50 JST Muse固定3 8839dc8 の実検索を直接送信確認。RP2はN52→RP1047、RP10は誤混入とのMuse回答だが原典・座標根拠がなく未認定、補足依頼済。C [block17後半5](fast-path-priority200-block17-last5-C-result-20261226.json) af90ba5：5確定、4明示0＋Pre6の同じ1F保持（裸語除去で改善なし）、欠測0、壁113秒。B [block18](fast-path-priority200-block18-B-result-20261226.json) c9299cc：10明示0確定、欠測0、壁89秒。台帳03033e8：1059一意・953確定/106HOLD。次C block19後半 row186–190 HASH32881,33762,4164,32262,32154、B block20 row191–200 HASH4187,31759,31796,32070,32542,33544,2816,24027,550,394、Pa6 block19前半・Muse新3と非重複。自然待ち・連続2欠測停止・公式制限尊重、公開なし。
 
 - 01:51 JST Pa6 [block19前半5](fast-path-priority200-block19-first5-pa6-result-20261226.json) ba2dfce：5確定、4明示0＋Pre41のM42 2Fを正規名保持で0に、欠測0、検索26.476秒＋詳細3.964秒、壁122.725秒。台帳f88f06b：1064一意・958確定/106HOLD。次Pa6 priority300 block1前半 row1–5 HASH2635,2957,4205,2554,4440、旧priority200のB/C/Muse非重複。自然待ち、連続2欠測停止、公式制限尊重、公開なし。
+
+- 01:52 JST C [block19後半5](fast-path-priority200-block19-last5-C-result-20261226.json) 02bedf6：5確定、4明示0＋BrRe2 1T作者/発見者・対象座標一致、全名揺れ追加で同1T、欠測0、壁105秒。台帳c30aaca：1069一意・963確定/106HOLD。次C priority300 block1後半 row6–10 HASH2866,3095,8312,2175,2300、Pa6前半・B200 block20/Muse3非重複。自然待ち、連続2欠測停止、公開なし。
