@@ -1,0 +1,28 @@
+# IC289 (671; PNG 138.8+02.8) — r23 broad precision trial
+2026-12-25 JST. Identity checked original priority64, current STATUS/RESUME and r22. Existing 1103 broad IDs/titles and 52 restricted IDs reused without full re-query. No publication change.
+
+## Native exact subject and alias isolation
+- Subject PK138+02.1 (from bmnj0s object link): 144 unique, 133 in prior broad1103, 11 subject-exclusive, 20 overlap restricted52.
+- Subject IC 289: 475 unique, 114 intersection with PK subject. Combined subject union505, broad overlap469, broad-only634, subject-only36; restricted52 overlap37. Subject alone loses known true images, cannot replace free-text search. Exact URLs below:
+PK subject: https://app.astrobin.com/search?p=eJy7eam4NCkrNbmk2FbV3EnVyKgsMac0FUirGjuqmoIEArwNjS1UjZwMjPQMQeKmLqpGzkBGbmJJckZIZQFUcV5pTo6quYtaQWJ6qq0hmArOrAIyDQzUSlIrSrAYDyRBCIthQNLRxwcum5%2BXUxmcmliUnOGZF5JZkpNa7JiX4pJanFyUWVCSmZ9XDNGVlphTnAp0AwC5Kz74
+IC subject: https://app.astrobin.com/search?p=eJy7ea64NCkrNbmk2FbV3EnVyKgsMac0FUirGjuqmoIEPJ1VjQyMLCxBYqYuqkZArlFuYklyRkhlAVRhXmlOjqq5i1pBYnqqrSGYCs6sAjINDNRKUitKsBgNJEEIi2FA0tHHBy6bn5dTGZyaWJSc4ZkXklmSk1rsmJfiklqcXJRZUJKZn1cM0ZWWmFOcCnQDAPKsPhk%3D
+- Broad ANY only catalogue aliases "PN G138.8+02.8" "PK 138+02.1" "PK138+02.1" "PK 138+2.1" "PK138+2.1" =127 (all 127 in subject union, all prior broad, restricted52 overlap21).
+https://app.astrobin.com/search?p=eJy7xShYklpRYqtq7qRqZFSWmFOaCqRVjR1BpKkzkAzwUzUycDc0ttCzUDVyMjACUmBxoChUgTeQCZSHyBpiyOKRgmvErQ9JBohAjNzEkuSMkMoChEMd%2FSLhsvl5OZXBqYlFyRmeeSGZJTmpxY55KS6pxclFmQUlmfl5xRBdaYk5xamq5i5qBYnpqbaGYCo4swrINDAAAGiwRUk%3D
+- Broad quoted IC289 compact alone 1077; spaced "IC 289" alone 1077 (observed count, not exact identical ID proof). The valid principal name itself causes massive matches beyond exact subject membership; not an invented alias.
+IC289: https://app.astrobin.com/search?p=eJy72V%2BSWlFiq2rupGpkVJaYU5oKpFWNHUGkqTOQ9HQ2srCEMMEIxMhNLEnOCKksgKrNK83JgUjk5%2BVUBqcmFiVneOaFZJbkpBY75qW4pBYnF2UWlGTm5xVDNKQl5hSnqpq7qBUkpqfaGoKp4MwqINPAAABGESyo
+IC 289: https://app.astrobin.com/search?p=eJy7Ob0ktaLEVtXcSdXIqCwxpzQVSKsaO4JIU2cg6QkkDIwsLCE8MAIxchNLkjNCKgsQyh39IuGy%2BXk5lcGpiUXJGZ55IZklOanFjnkpLqnFyUWZBSWZ%2BXnFEF1piTnFqarmLmoFiemptoZgKjizCsg0MAAAGZItdg%3D%3D
+- Broad quoted IC-289 alone446 exact IDs, 442 subject members, all prior broad, 40 restricted52 members. Union with catalogue127 gives472; misses 4 T +8 F of restricted52. Native URL:
+https://app.astrobin.com/search?p=eJy7OaEktaLEVtXcSdXIqCwxpzQVSKsaO4JIU2cg6emsa2RhCWGDEYiRm1iSnBFSWQBVnFeakwORyM%2FLqQxOTSxKzvDMC8ksyUktdsxLcUktTi7KLCjJzM8rhmhIS8wpTlU1d1ErSExPtTUEU8GZVUCmgQEAZDEs1g%3D%3D
+
+## Focused broad candidate476 tested
+"IC-289" "PN G138.8+02.8" "PK 138+02.1" "PK138+02.1" "PK 138+2.1" "PK138+2.1" "IC289_TS130_QHY183c" "Griffiths Planetary List, with Intro from Martin Griffiths" "IC1848 IC1805 IC289 widefield" "beneath that is another Planetary Nebula IC289" "Heart and Soul with SQA55 and FF" "discovered an additional 11 Sharpless objects"
+Native broad ANY 476 exact unique IDs. Broad1103 minus candidate476 =627, adds no new IDs. Critically retains **all 469 broad/subject members**, all **41 known actual**, plus 3 previously classified F (335910,228281,228847), and 432 residual U. Removed 8 F (qghgg9,4kktln,ftfb10,7s6vf2,y3pxai,e3anfm,lo8uq3,8k9ry2), and 619 U with no native exact subject membership (not proof of absence of PN signal). The 4 missing T recovered via specific author/title phrases ozynge,qwmtcs,anxvn8,i5aaw2. Prior first broad specific query including generic Heart/Soul title yielded 934; distinct clause candidate475 omitted anxvn8; full title phrase recovers it without other added results.
+Native focused 476:
+https://app.astrobin.com/search?p=eJx9UkFOwzAQlPhLuIFsh6jh0EOaqm0EVK3SS0%2BVG2%2BIkWtHjlsof%2BFjvIZ1IqUiFVx2Rpmd2V0r3zdfDj7cOBhNAsZOXB0BMQgTX6MUa5besfix4wEjHVktkc5pGN%2FHAZsQhjBoeEKKeqfSK%2FUfqTf%2B7btWshSX3G1yGpLderGlcVgMOuZWlqV0VYNfVoprcNyekT%2FLxgUMO8g7qgiZdtYgltYcEF64dVL7c%2FuA4WgaP8TeiIRELfEv5gMFlBKUGDj2oIG3s1zFcTiRfimujavADtZbwv6oeB%2F6O2gBuFxrFVhzc1SXM%2FJ1EkW9NpsNrEI2hTmBBdH2%2BCKEdNJo7kMo9REVt7WCxm9n9m9QuP521j4ZO3BXVJtzfflpkuW2V41W5xxXLKpMb6TDpESLKTSFlbWf1HSukqsGgtH0tuavMKYt5PITKSE%2Fi%2BK0LQ%3D%3D
+
+## Quality gate and limitation
+identity 671/138.8+02.8/IC289.
+queries: prior r22 broad1103/TD52/ALL0; native current above.
+population: original broad1103=41T+11F+0A+1051U; focused476=41T+3F+0A+432U; restricted52=41T+11F. Broad-only residual classification not done. 36 subject-only not confirmed physical signal and are absent from both compared broad queries. 
+recall: known union 41/41 preserved in focused476, but 619 U excluded. Exact subject labels all preserved within broad intersection; lack of label can be caused by plate-solve absence or index differences. We cannot classify 619 U all F by absence of annotation. Also actual valid spaced/compact name forms were omitted in focused query; therefore it fails user explicit future alias-retention condition unless a mixed-field OR mechanism is genuinely available. No proof current native UI supports this. No random term trial can make spaced/compact broad alias yield fewer without field restriction.
+verdict HOLD strict. Focused476 is a meaningful diagnostic/practical candidate for an annotation-focused search if user explicitly changes criteria; not strict adoption. Full proper alias OR remains provisional for recall. All-name TD52 retains correct aliases but excludes1051 U. Stop bounded trial after final exact comparison; occasional load-more timeout recovered in observation; no more oversized page expansion needed. See membership file for exact focused/broad split.
