@@ -1172,3 +1172,5 @@
 08:36の単独回復試験 [監査964e7d0](fast-path-low-load-recovery-small3-20261226-0836.json) でCloudflareの明示的なアクセスブロック（Attention Required / you were blocked）を確認。32713・4398欠測、803未着手。AstroBin [利用規約](https://welcome.astrobin.com/terms-of-service) USER CONDUCT 10では書面の明示許可がない自動利用を禁止し、アクセス制限の迂回も禁止。GPT/dots/Muse全担当はAstroBinの新規アクセス・自動検索・回復試験を停止する。旧割当（Muse予約5を含む）はすべて停止。10:00予定は撤回。運営者の書面許可と正規の解除/許可された方法確認なしに再開しない。別IP・別ブラウザ・API等による迂回なし。公式[API案内](https://welcome.astrobin.com/application-programming-interface)も利用許可の範囲を確認してから。既存監査と候補は原状保存、公開PNmap変更なし。台帳2835着手・2603確定・232保留・1857未着手。公開前QA85。ユーザー承認後のみ運営者へ問い合わせる。
 
 - 08:39 JST uedaさん『送らなくていい』：運営者問い合わせは未送信のまま撤回。自動検索・回復試験の定期実行を停止済み。Muse旧割当を停止し、既存監査を保持、公開変更なし。書面許可のないAstroBin自動利用は再開しない。
+
+- 08:48 JST ユーザーが自動検索の運営者許可を自身で確認中。確認待ちの間 C に既存の一括公開用ステージ差分（2603確定、公開前QA85）の統合・整合検証と単一マニフェスト作成を割当。実検索・AstroBinアクセスは全停止継続。公開PNmap変更なし、未確定/HOLD除外。
