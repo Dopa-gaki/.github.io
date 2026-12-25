@@ -1,0 +1,12 @@
+# Abell 39 / HASH 432 — priority64 Dot 2026-12-25 JST
+
+**HOLD**; partial audit only. Prior 2026-12-18 native audit primary first20; now live 491 of 491 card titles retrieved for primary ANY `"Abell 39"`, same displayed total as prior. 
+URL https://app.astrobin.com/search?p=eAEBaQCW%2F9lndGV4dD0lN0IlMjJ2YWx1ZSUyMiUzQSUyMiU1QyUyMkFiZWxsJTIwMzklNUMlMjIlMjIlMkMlMjJtYXRjaFR5cGUlMjIlM0ElMjJBTlklMjIlN0QmcGFnZT0xJnBhZ2VTaXplPTEwMAc%2FHMU%3D
+
+396 of 491 title cards explicitly identify target (with flexible hyphen/underscore spelling, PN A66 39, PK047+42.1, PN G047.0+42.4, ARO180). 95 cards not matching those title patterns; many are clearly different main subjects, one title "Seestar S50 collection" b38bwx is compilation, require detailed evidence prior to final classification. IDs of 95 nonmatching cards:
+dqzihc,1e6ax3,apv4ua,oifl5y,q7y5p6,59wv4b,ciy71n,ptlvjf,mgzg8z,379934,z1y6o9,lhrhjb,gtnzz1,113944,rloe32,2uiw86,09p52k,0u0mzn,419514,kezoye,z0hnzd,6qlahz,qxex0r,r1qv5m,dh0cgg,r646g9,i9lpxi,ofs2ag,0v80to,jvtfk9,nl6lng,gcsusr,s57op8,418738,fjektm,gx6owe,wwq3hr,335734,ayyth8,jvwck6,gegtpx,hadxi6,367266,416w4z,kh75sn,ueyaeg,zde9tf,1ahiwa,agm41k,kndj79,mzvb4s,x23t32,b38bwx,eoqi46,shpoc9,e5zz0p,nfx4t0,hmuwoh,whf5o7,l7400y,7nqh4z,43ymrd,lmdx0b,chy7d8,iw1h9r,gfowri,kl8uk4,8qd6p0,rpcpgk,dqg7u7,9qe1p2,r0f3c8,ojlx96,jgh3zf,8kvky2,hr51u5,zdzyf1,271zls,z25kvq,hin5vb,kq30ei,g818qj,fluido,s40cxy,ui8vkb,svza7a,0qrt48,1h1x1j,8ngk7f,cdovl6,b5tb3l,ntn6hh,qo7ic1,wvq6om,wskf8h.
+
+Examples of clearly other main objects from displayed title: dqzihc NGC1514, 1e6ax3 Abell33, apv4ua Pa9, oifl5y Patchick 6, q7y5p6 Abell43, 59wv4b Abell6/HFG1, ptlvjf Soap Bubble, wvq6om CTB1. No detailed annotation/visual absence claim for any.
+One target post wekpxo full detail incidentally visible: Abell39 LRGB, description and Objects PK047+42.1 confirm intended object.
+
+Prior alias ANY 534 (only first20) `"Abell 39" "Abell39" "Abell-39" "PK047+42.1" "PK 047+42.1" "PN G047.0+42.4" "PNG 047.0+42.4" "PN A66 39"`. Current OR/AND comparison not yet run. After loading 491 results, search editor click instead opened fullscreen image and browser Runtime.evaluate timed out twice including after returning via Back; browser issue reported, no HTTP denial or CAPTCHA confirmed. Pause here; next resume fresh search editor: alias OR (including ARO180 and title-description scope), compare filtered AND "Abell 39" "planetary nebula", inspect nonmatching/annotation. Abell6 remains unstarted; no public configuration changes.
