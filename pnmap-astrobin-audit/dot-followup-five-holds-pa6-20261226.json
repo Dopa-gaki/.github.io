@@ -1,0 +1,506 @@
+{
+  "dateUTC": "2026-12-25T19:49:38.118Z",
+  "scope": "Existing audit reuse while all browser search lanes paused",
+  "searchPerformed": 0,
+  "publicChanges": false,
+  "baselineValidation": [
+    {
+      "h": 4497,
+      "byteIdentical": true
+    },
+    {
+      "h": 667,
+      "byteIdentical": true
+    },
+    {
+      "h": 8210,
+      "byteIdentical": true
+    },
+    {
+      "h": 2544,
+      "byteIdentical": true
+    },
+    {
+      "h": 4328,
+      "byteIdentical": true
+    }
+  ],
+  "method": "Fixed URL encoder independently validated against original baseline URLs; MessagePack str16, zlib stored block, checksum. TD key onlySearchInTitlesAndDescriptions verified by decoding actual prior 667 native comparison URL. Every generated URL is unobserved until recovery. All canonical aliases kept in broad reference; diagnostic subsets not automatically selected. No known T may be dropped; U never becomes F without evidence.",
+  "plans": [
+    {
+      "h": 4497,
+      "n": "PM 1-320",
+      "source": "fast-path-medium634-block35-first5-pa6-result-20261226.json",
+      "prior": {
+        "baselineN": 29,
+        "broadN": 39,
+        "knownT": [
+          "bqcwdy",
+          "mf1ca5",
+          "n3ayyj",
+          "9aykdk",
+          "4oanfh",
+          "q38oca",
+          "265ypf",
+          "ib0zbl",
+          "qlyb5i"
+        ],
+        "addedU": [
+          "1mzfpx",
+          "avyrr5",
+          "7a2jm4"
+        ],
+        "commonU": 27
+      },
+      "formalTerms": [
+        "PM 1-320",
+        "PM1-320",
+        "PM-1-320",
+        "PN G080.2+05.8",
+        "PN G 080.2+05.8",
+        "PNG 080.2+05.8",
+        "PN G080.2+5.8",
+        "PN G 080.2+5.8",
+        "PNG 080.2+5.8",
+        "PN G80.2+05.8",
+        "PN G 80.2+05.8",
+        "PNG 80.2+05.8",
+        "PN G80.2+5.8",
+        "PN G 80.2+5.8",
+        "PNG 80.2+5.8",
+        "IRAS 20088+4402",
+        "IRAS20088+4402",
+        "Preite-Martinez 1-320",
+        "Preite-Martinez 320",
+        "PM320",
+        "PM 320"
+      ],
+      "working": "https://app.astrobin.com/search?p=eJyNUssKwjAQPHjxR%2BKtkqaKvXioFsRDpVgvHkNdNVDTkkRRP9Wvcav4wtQISXZ2drLLwF5abQNHMySDEWHswIs9YCRBVL%2F9Mb5pQhj1vYDRe04eIE3srGelZwgnNKRd5Ea03w2tArw%2FNU7B%2B5Q%2FhrhmNLX4w4fLhquF24TDQ2N5Oo8yTGqXIQp6Pcosih%2FlVIEw4CVcGSHh3LQfXyrbtti4TymeGuy4ybeLU%2FXaz2i2fFZLWZwy4CrfTuVCmAJ0JFcx6FyJyohS6vuvNS80kEHcqfgGhv4tZOKMkNIrFWavQQ%3D%3D",
+      "tests": [
+        {
+          "terms": [
+            "PM 1-320",
+            "PM1-320",
+            "PM-1-320",
+            "PN G080.2+05.8",
+            "PN G 080.2+05.8",
+            "PNG 080.2+05.8",
+            "PN G080.2+5.8",
+            "PN G 080.2+5.8",
+            "PNG 080.2+5.8",
+            "PN G80.2+05.8",
+            "PN G 80.2+05.8",
+            "PNG 80.2+05.8",
+            "PN G80.2+5.8",
+            "PN G 80.2+5.8",
+            "PNG 80.2+5.8",
+            "IRAS 20088+4402",
+            "IRAS20088+4402",
+            "Preite-Martinez 1-320",
+            "Preite-Martinez 320",
+            "PM320",
+            "PM 320"
+          ],
+          "query": "\"PM 1-320\" \"PM1-320\" \"PM-1-320\" \"PN G080.2+05.8\" \"PN G 080.2+05.8\" \"PNG 080.2+05.8\" \"PN G080.2+5.8\" \"PN G 080.2+5.8\" \"PNG 080.2+5.8\" \"PN G80.2+05.8\" \"PN G 80.2+05.8\" \"PNG 80.2+05.8\" \"PN G80.2+5.8\" \"PN G 80.2+5.8\" \"PNG 80.2+5.8\" \"IRAS 20088+4402\" \"IRAS20088+4402\" \"Preite-Martinez 1-320\" \"Preite-Martinez 320\" \"PM320\" \"PM 320\"",
+          "matchType": "ANY",
+          "titleDescriptionOnly": true,
+          "page": 1,
+          "pageSize": 100,
+          "url": "https://app.astrobin.com/search?p=eAEBCgP1%2FNoDB3RleHQ9JTdCJTIydmFsdWUlMjIlM0ElMjIlNUMlMjJQTSUyMDEtMzIwJTVDJTIyJTIwJTVDJTIyUE0xLTMyMCU1QyUyMiUyMCU1QyUyMlBNLTEtMzIwJTVDJTIyJTIwJTVDJTIyUE4lMjBHMDgwLjIlMkIwNS44JTVDJTIyJTIwJTVDJTIyUE4lMjBHJTIwMDgwLjIlMkIwNS44JTVDJTIyJTIwJTVDJTIyUE5HJTIwMDgwLjIlMkIwNS44JTVDJTIyJTIwJTVDJTIyUE4lMjBHMDgwLjIlMkI1LjglNUMlMjIlMjAlNUMlMjJQTiUyMEclMjAwODAuMiUyQjUuOCU1QyUyMiUyMCU1QyUyMlBORyUyMDA4MC4yJTJCNS44JTVDJTIyJTIwJTVDJTIyUE4lMjBHODAuMiUyQjA1LjglNUMlMjIlMjAlNUMlMjJQTiUyMEclMjA4MC4yJTJCMDUuOCU1QyUyMiUyMCU1QyUyMlBORyUyMDgwLjIlMkIwNS44JTVDJTIyJTIwJTVDJTIyUE4lMjBHODAuMiUyQjUuOCU1QyUyMiUyMCU1QyUyMlBOJTIwRyUyMDgwLjIlMkI1LjglNUMlMjIlMjAlNUMlMjJQTkclMjA4MC4yJTJCNS44JTVDJTIyJTIwJTVDJTIySVJBUyUyMDIwMDg4JTJCNDQwMiU1QyUyMiUyMCU1QyUyMklSQVMyMDA4OCUyQjQ0MDIlNUMlMjIlMjAlNUMlMjJQcmVpdGUtTWFydGluZXolMjAxLTMyMCU1QyUyMiUyMCU1QyUyMlByZWl0ZS1NYXJ0aW5leiUyMDMyMCU1QyUyMiUyMCU1QyUyMlBNMzIwJTVDJTIyJTIwJTVDJTIyUE0lMjAzMjAlNUMlMjIlMjIlMkMlMjJtYXRjaFR5cGUlMjIlM0ElMjJBTlklMjIlMkMlMjJvbmx5U2VhcmNoSW5UaXRsZXNBbmREZXNjcmlwdGlvbnMlMjIlM0F0cnVlJTdEJnBhZ2U9MSZwYWdlU2l6ZT0xMDBjva71",
+          "observed": false,
+          "purpose": "Compare all expanded terms with TD restriction; complete all ≤39 ID difference, preserve 9 known T. Narrow only if removes known F, not mere U. If same IDs expanded broad preferable for future indexing."
+        }
+      ],
+      "followUp": "If TD drops a known T, reject it. Read exact existing 3 added U only if they differ; do not reread 27 common U."
+    },
+    {
+      "h": 667,
+      "n": "WeBo 1",
+      "source": "fast-path-medium634-block24-first5-pa6-result-20261226.json",
+      "prior": {
+        "baselineN": 198,
+        "expandedN": 210,
+        "aliasN": 16,
+        "oldTD194": 194,
+        "knownT": [
+          "1r11h6",
+          "3xeoug"
+        ],
+        "aliasIDs": [
+          "gdt9gg",
+          "1r11h6",
+          "3xeoug",
+          "bskpqr",
+          "c4jpf9",
+          "zlps17",
+          "89o0v6",
+          "iw6p9u",
+          "550rjr",
+          "btmlrb",
+          "74fg77",
+          "l8b0g5",
+          "b1nd3t",
+          "u8drxq",
+          "hkj4il",
+          "4lhxi3"
+        ]
+      },
+      "formalTerms": [
+        "WeBo 1",
+        "WeBo1",
+        "WeBo-1",
+        "PN G135.6+01.0",
+        "PN G 135.6+01.0",
+        "PNG 135.6+01.0",
+        "PN G135.6+1.0",
+        "PN G 135.6+1.0",
+        "PNG 135.6+1.0",
+        "Webbink-Bond 1",
+        "Webbink Bond 1",
+        "V1169 Cas"
+      ],
+      "working": "https://app.astrobin.com/search?p=eJy7xfi4JLWixFbV3EnVyKgsMac0FUirGjuCSFNnIBme6pSvamRgCOEBWQhhbGK66IIBfkCmu6GxqZ6ZqpGTgaGeAVYFICvwqSGoANkWIiwhZAemfHhqUlJmXrauU35eCtYAAUsD%2BTgUhBkamlkCec6JxTAZIAIxchNLkjNCKgsQQe%2FoFwmXzc%2FLqQxOTSxKzvDMC8ksyUktdsxLcUktTi7KLCjJzM8rhuhKS8wpTlU1d1ErSExPtTUEU8GZVUCmgQEAyxp1JA%3D%3D",
+      "tests": [
+        {
+          "terms": [
+            "WeBo 1",
+            "WeBo1",
+            "WeBo-1",
+            "PN G135.6+01.0",
+            "PN G 135.6+01.0",
+            "PNG 135.6+01.0",
+            "PN G135.6+1.0",
+            "PN G 135.6+1.0",
+            "PNG 135.6+1.0"
+          ],
+          "query": "\"WeBo 1\" \"WeBo1\" \"WeBo-1\" \"PN G135.6+01.0\" \"PN G 135.6+01.0\" \"PNG 135.6+01.0\" \"PN G135.6+1.0\" \"PN G 135.6+1.0\" \"PNG 135.6+1.0\"",
+          "matchType": "ANY",
+          "titleDescriptionOnly": false,
+          "page": 2,
+          "pageSize": 100,
+          "url": "https://app.astrobin.com/search?p=eAEBWgGl%2FtoBV3RleHQ9JTdCJTIydmFsdWUlMjIlM0ElMjIlNUMlMjJXZUJvJTIwMSU1QyUyMiUyMCU1QyUyMldlQm8xJTVDJTIyJTIwJTVDJTIyV2VCby0xJTVDJTIyJTIwJTVDJTIyUE4lMjBHMTM1LjYlMkIwMS4wJTVDJTIyJTIwJTVDJTIyUE4lMjBHJTIwMTM1LjYlMkIwMS4wJTVDJTIyJTIwJTVDJTIyUE5HJTIwMTM1LjYlMkIwMS4wJTVDJTIyJTIwJTVDJTIyUE4lMjBHMTM1LjYlMkIxLjAlNUMlMjIlMjAlNUMlMjJQTiUyMEclMjAxMzUuNiUyQjEuMCU1QyUyMiUyMCU1QyUyMlBORyUyMDEzNS42JTJCMS4wJTVDJTIyJTIyJTJDJTIybWF0Y2hUeXBlJTIyJTNBJTIyQU5ZJTIyJTdEJnBhZ2U9MiZwYWdlU2l6ZT0xMDD%2FGE0P",
+          "observed": false,
+          "purpose": "Get only missing baseline page2 (98 IDs), reconcile exact 16 alias-only IDs against full baseline, no page1 repeat."
+        },
+        {
+          "terms": [
+            "WeBo 1",
+            "WeBo1",
+            "WeBo-1",
+            "PN G135.6+01.0",
+            "PN G 135.6+01.0",
+            "PNG 135.6+01.0",
+            "PN G135.6+1.0",
+            "PN G 135.6+1.0",
+            "PNG 135.6+1.0",
+            "Webbink-Bond 1",
+            "Webbink Bond 1",
+            "V1169 Cas"
+          ],
+          "query": "\"WeBo 1\" \"WeBo1\" \"WeBo-1\" \"PN G135.6+01.0\" \"PN G 135.6+01.0\" \"PNG 135.6+01.0\" \"PN G135.6+1.0\" \"PN G 135.6+1.0\" \"PNG 135.6+1.0\" \"Webbink-Bond 1\" \"Webbink Bond 1\" \"V1169 Cas\"",
+          "matchType": "ANY",
+          "titleDescriptionOnly": true,
+          "page": 1,
+          "pageSize": 100,
+          "url": "https://app.astrobin.com/search?p=eAEB5QEa%2FtoB4nRleHQ9JTdCJTIydmFsdWUlMjIlM0ElMjIlNUMlMjJXZUJvJTIwMSU1QyUyMiUyMCU1QyUyMldlQm8xJTVDJTIyJTIwJTVDJTIyV2VCby0xJTVDJTIyJTIwJTVDJTIyUE4lMjBHMTM1LjYlMkIwMS4wJTVDJTIyJTIwJTVDJTIyUE4lMjBHJTIwMTM1LjYlMkIwMS4wJTVDJTIyJTIwJTVDJTIyUE5HJTIwMTM1LjYlMkIwMS4wJTVDJTIyJTIwJTVDJTIyUE4lMjBHMTM1LjYlMkIxLjAlNUMlMjIlMjAlNUMlMjJQTiUyMEclMjAxMzUuNiUyQjEuMCU1QyUyMiUyMCU1QyUyMlBORyUyMDEzNS42JTJCMS4wJTVDJTIyJTIwJTVDJTIyV2ViYmluay1Cb25kJTIwMSU1QyUyMiUyMCU1QyUyMldlYmJpbmslMjBCb25kJTIwMSU1QyUyMiUyMCU1QyUyMlYxMTY5JTIwQ2FzJTVDJTIyJTIyJTJDJTIybWF0Y2hUeXBlJTIyJTNBJTIyQU5ZJTIyJTJDJTIyb25seVNlYXJjaEluVGl0bGVzQW5kRGVzY3JpcHRpb25zJTIyJTNBdHJ1ZSU3RCZwYWdlPTEmcGFnZVNpemU9MTAwVMJ02A%3D%3D",
+          "observed": false,
+          "purpose": "Full-name+central-star alias TD comparison first page, collect page2/3 only if needed; compare known T and actual delta, no U reclassification without evidence."
+        }
+      ],
+      "optional": [
+        {
+          "terms": [
+            "WeBo 1",
+            "WeBo1",
+            "WeBo-1",
+            "PN G135.6+01.0",
+            "PN G 135.6+01.0",
+            "PNG 135.6+01.0",
+            "PN G135.6+1.0",
+            "PN G 135.6+1.0",
+            "PNG 135.6+1.0",
+            "Webbink-Bond 1",
+            "Webbink Bond 1",
+            "V1169 Cas"
+          ],
+          "query": "\"WeBo 1\" \"WeBo1\" \"WeBo-1\" \"PN G135.6+01.0\" \"PN G 135.6+01.0\" \"PNG 135.6+01.0\" \"PN G135.6+1.0\" \"PN G 135.6+1.0\" \"PNG 135.6+1.0\" \"Webbink-Bond 1\" \"Webbink Bond 1\" \"V1169 Cas\"",
+          "matchType": "ANY",
+          "titleDescriptionOnly": true,
+          "page": 2,
+          "pageSize": 100,
+          "url": "https://app.astrobin.com/search?p=eAEB5QEa%2FtoB4nRleHQ9JTdCJTIydmFsdWUlMjIlM0ElMjIlNUMlMjJXZUJvJTIwMSU1QyUyMiUyMCU1QyUyMldlQm8xJTVDJTIyJTIwJTVDJTIyV2VCby0xJTVDJTIyJTIwJTVDJTIyUE4lMjBHMTM1LjYlMkIwMS4wJTVDJTIyJTIwJTVDJTIyUE4lMjBHJTIwMTM1LjYlMkIwMS4wJTVDJTIyJTIwJTVDJTIyUE5HJTIwMTM1LjYlMkIwMS4wJTVDJTIyJTIwJTVDJTIyUE4lMjBHMTM1LjYlMkIxLjAlNUMlMjIlMjAlNUMlMjJQTiUyMEclMjAxMzUuNiUyQjEuMCU1QyUyMiUyMCU1QyUyMlBORyUyMDEzNS42JTJCMS4wJTVDJTIyJTIwJTVDJTIyV2ViYmluay1Cb25kJTIwMSU1QyUyMiUyMCU1QyUyMldlYmJpbmslMjBCb25kJTIwMSU1QyUyMiUyMCU1QyUyMlYxMTY5JTIwQ2FzJTVDJTIyJTIyJTJDJTIybWF0Y2hUeXBlJTIyJTNBJTIyQU5ZJTIyJTJDJTIyb25seVNlYXJjaEluVGl0bGVzQW5kRGVzY3JpcHRpb25zJTIyJTNBdHJ1ZSU3RCZwYWdlPTImcGFnZVNpemU9MTAwVNB02Q%3D%3D",
+          "observed": false
+        },
+        {
+          "terms": [
+            "WeBo 1",
+            "WeBo1",
+            "WeBo-1",
+            "PN G135.6+01.0",
+            "PN G 135.6+01.0",
+            "PNG 135.6+01.0",
+            "PN G135.6+1.0",
+            "PN G 135.6+1.0",
+            "PNG 135.6+1.0",
+            "Webbink-Bond 1",
+            "Webbink Bond 1",
+            "V1169 Cas"
+          ],
+          "query": "\"WeBo 1\" \"WeBo1\" \"WeBo-1\" \"PN G135.6+01.0\" \"PN G 135.6+01.0\" \"PNG 135.6+01.0\" \"PN G135.6+1.0\" \"PN G 135.6+1.0\" \"PNG 135.6+1.0\" \"Webbink-Bond 1\" \"Webbink Bond 1\" \"V1169 Cas\"",
+          "matchType": "ANY",
+          "titleDescriptionOnly": true,
+          "page": 3,
+          "pageSize": 100,
+          "url": "https://app.astrobin.com/search?p=eAEB5QEa%2FtoB4nRleHQ9JTdCJTIydmFsdWUlMjIlM0ElMjIlNUMlMjJXZUJvJTIwMSU1QyUyMiUyMCU1QyUyMldlQm8xJTVDJTIyJTIwJTVDJTIyV2VCby0xJTVDJTIyJTIwJTVDJTIyUE4lMjBHMTM1LjYlMkIwMS4wJTVDJTIyJTIwJTVDJTIyUE4lMjBHJTIwMTM1LjYlMkIwMS4wJTVDJTIyJTIwJTVDJTIyUE5HJTIwMTM1LjYlMkIwMS4wJTVDJTIyJTIwJTVDJTIyUE4lMjBHMTM1LjYlMkIxLjAlNUMlMjIlMjAlNUMlMjJQTiUyMEclMjAxMzUuNiUyQjEuMCU1QyUyMiUyMCU1QyUyMlBORyUyMDEzNS42JTJCMS4wJTVDJTIyJTIwJTVDJTIyV2ViYmluay1Cb25kJTIwMSU1QyUyMiUyMCU1QyUyMldlYmJpbmslMjBCb25kJTIwMSU1QyUyMiUyMCU1QyUyMlYxMTY5JTIwQ2FzJTVDJTIyJTIyJTJDJTIybWF0Y2hUeXBlJTIyJTNBJTIyQU5ZJTIyJTJDJTIyb25seVNlYXJjaEluVGl0bGVzQW5kRGVzY3JpcHRpb25zJTIyJTNBdHJ1ZSU3RCZwYWdlPTMmcGFnZVNpemU9MTAwVN502g%3D%3D",
+          "observed": false
+        },
+        {
+          "terms": [
+            "WeBo 1",
+            "WeBo1",
+            "WeBo-1",
+            "PN G135.6+01.0",
+            "PN G 135.6+01.0",
+            "PNG 135.6+01.0",
+            "PN G135.6+1.0",
+            "PN G 135.6+1.0",
+            "PNG 135.6+1.0",
+            "Webbink-Bond 1",
+            "Webbink Bond 1",
+            "V1169 Cas"
+          ],
+          "query": "\"WeBo 1\" \"WeBo1\" \"WeBo-1\" \"PN G135.6+01.0\" \"PN G 135.6+01.0\" \"PNG 135.6+01.0\" \"PN G135.6+1.0\" \"PN G 135.6+1.0\" \"PNG 135.6+1.0\" \"Webbink-Bond 1\" \"Webbink Bond 1\" \"V1169 Cas\"",
+          "matchType": "ANY",
+          "titleDescriptionOnly": false,
+          "page": 2,
+          "pageSize": 100,
+          "url": "https://app.astrobin.com/search?p=eAEBtAFL%2FtoBsXRleHQ9JTdCJTIydmFsdWUlMjIlM0ElMjIlNUMlMjJXZUJvJTIwMSU1QyUyMiUyMCU1QyUyMldlQm8xJTVDJTIyJTIwJTVDJTIyV2VCby0xJTVDJTIyJTIwJTVDJTIyUE4lMjBHMTM1LjYlMkIwMS4wJTVDJTIyJTIwJTVDJTIyUE4lMjBHJTIwMTM1LjYlMkIwMS4wJTVDJTIyJTIwJTVDJTIyUE5HJTIwMTM1LjYlMkIwMS4wJTVDJTIyJTIwJTVDJTIyUE4lMjBHMTM1LjYlMkIxLjAlNUMlMjIlMjAlNUMlMjJQTiUyMEclMjAxMzUuNiUyQjEuMCU1QyUyMiUyMCU1QyUyMlBORyUyMDEzNS42JTJCMS4wJTVDJTIyJTIwJTVDJTIyV2ViYmluay1Cb25kJTIwMSU1QyUyMiUyMCU1QyUyMldlYmJpbmslMjBCb25kJTIwMSU1QyUyMiUyMCU1QyUyMlYxMTY5JTIwQ2FzJTVDJTIyJTIyJTJDJTIybWF0Y2hUeXBlJTIyJTNBJTIyQU5ZJTIyJTdEJnBhZ2U9MiZwYWdlU2l6ZT0xMDAVUWNV",
+          "observed": false
+        },
+        {
+          "terms": [
+            "WeBo 1",
+            "WeBo1",
+            "WeBo-1",
+            "PN G135.6+01.0",
+            "PN G 135.6+01.0",
+            "PNG 135.6+01.0",
+            "PN G135.6+1.0",
+            "PN G 135.6+1.0",
+            "PNG 135.6+1.0",
+            "Webbink-Bond 1",
+            "Webbink Bond 1",
+            "V1169 Cas"
+          ],
+          "query": "\"WeBo 1\" \"WeBo1\" \"WeBo-1\" \"PN G135.6+01.0\" \"PN G 135.6+01.0\" \"PNG 135.6+01.0\" \"PN G135.6+1.0\" \"PN G 135.6+1.0\" \"PNG 135.6+1.0\" \"Webbink-Bond 1\" \"Webbink Bond 1\" \"V1169 Cas\"",
+          "matchType": "ANY",
+          "titleDescriptionOnly": false,
+          "page": 3,
+          "pageSize": 100,
+          "url": "https://app.astrobin.com/search?p=eAEBtAFL%2FtoBsXRleHQ9JTdCJTIydmFsdWUlMjIlM0ElMjIlNUMlMjJXZUJvJTIwMSU1QyUyMiUyMCU1QyUyMldlQm8xJTVDJTIyJTIwJTVDJTIyV2VCby0xJTVDJTIyJTIwJTVDJTIyUE4lMjBHMTM1LjYlMkIwMS4wJTVDJTIyJTIwJTVDJTIyUE4lMjBHJTIwMTM1LjYlMkIwMS4wJTVDJTIyJTIwJTVDJTIyUE5HJTIwMTM1LjYlMkIwMS4wJTVDJTIyJTIwJTVDJTIyUE4lMjBHMTM1LjYlMkIxLjAlNUMlMjIlMjAlNUMlMjJQTiUyMEclMjAxMzUuNiUyQjEuMCU1QyUyMiUyMCU1QyUyMlBORyUyMDEzNS42JTJCMS4wJTVDJTIyJTIwJTVDJTIyV2ViYmluay1Cb25kJTIwMSU1QyUyMiUyMCU1QyUyMldlYmJpbmslMjBCb25kJTIwMSU1QyUyMiUyMCU1QyUyMlYxMTY5JTIwQ2FzJTVDJTIyJTIyJTJDJTIybWF0Y2hUeXBlJTIyJTNBJTIyQU5ZJTIyJTdEJnBhZ2U9MyZwYWdlU2l6ZT0xMDAVX2NW",
+          "observed": false
+        }
+      ],
+      "followUp": "From baseline full N=198 and observed alias16, compute expected union via set union and check observed 210. If union agrees, expanded full page2/3 not necessary unless TD precision comparison requires it. Existing alias-only intersection usually exactly four; confirm, not assume. Inspect only additional alias IDs not known T; V1169 Cas is central star and not automatically nebular signal."
+    },
+    {
+      "h": 8210,
+      "n": "IPHASX J193849.6+313744",
+      "source": "fast-path-next500-block13-last5-pa6-result-20261226.json",
+      "prior": {
+        "baselineN": 5,
+        "broadN": 14,
+        "knownT": [
+          "2csof8",
+          "fj3iu2",
+          "b6gh2u",
+          "yct7if",
+          "du7qlm",
+          "fzzmhu"
+        ],
+        "knownU": [
+          "jff7cx",
+          "nj5u0g",
+          "s0xl9o",
+          "qkfbx5",
+          "pr3v68",
+          "kbmtxy",
+          "qi0s5c",
+          "r09qyz"
+        ],
+        "NBSPAndBareNumericN": 5
+      },
+      "formalTerms": [
+        "IPHASX J193849.6+313744",
+        "PN G066.1+04.7",
+        "PN G 066.1+04.7",
+        "PNG 066.1+04.7",
+        "PN G066.1+4.7",
+        "PN G 066.1+4.7",
+        "PNG 066.1+4.7",
+        "PN G66.1+04.7",
+        "PN G 66.1+04.7",
+        "PNG 66.1+04.7",
+        "PN G66.1+4.7",
+        "PN G 66.1+4.7",
+        "PNG 66.1+4.7",
+        "IPHASXJ193849.6+313744",
+        "PNG 066.1+04.7"
+      ],
+      "working": "https://app.astrobin.com/search?p=eJyNUttuwjAMfeBbguBhUZpeMh54CCBx0VShtULwGEq2RspKRcM09qn7mrkEMTRRUim2T%2BTjYznOT6dj5JcZIjZClH4KfZQQkc9rH47Bz5cznqwRJQtv4D8HAxwhOvI9nwWBJUDKgmUMcEqiCHtAIQFmdwlgDzlOwm2XFk1cPZokWszhGsMl4R7CMUNj2m6txcqmaEwRf%2FTgL8oYDb%2BCrKTSEGK5PWoBoJfEr3YXIaZ1bYhZ%2F1%2FxHQrcn8DSvNZsEL%2BIwKnBhzBZnp7Kv6%2FJ4801uy%2F0KZHikOXzIlWgVvFiN5FVdlClUfuislVvQlcSsUm3FO9y6J1Dor4BEvILrnKweA%3D%3D",
+      "tests": [],
+      "followUp": "First revisit only fzzmhu detail (known T, title absent from saved audit) to obtain exact author title, distinctive sentence or object-specific alias, then run OR base formal terms + that literal phrase. If all 6 known T, all 5 prior true plus fzzmhu, saved and 8 unknown generic SNR images excluded, potential completion; if no phrase exact retrieves fzzmhu retain broad as current working. Do not repeat NBSP/bare numeric, both tested and failed retrieval. Do not invent unobserved phrase. Generic SNR names identify distinct object, broad alternative retained separately."
+    },
+    {
+      "h": 2544,
+      "n": "BMP J0739-1418",
+      "source": "fast-path-next500-block3-last5-pa6-result-20261226.json",
+      "prior": {
+        "baselineN": 5,
+        "knownT": [
+          "8l5owt",
+          "cgkot0"
+        ],
+        "knownF": [
+          "kak3s3",
+          "d3wlyn",
+          "oi1rjk"
+        ],
+        "OPRAliasN": 5
+      },
+      "formalTerms": [
+        "BMP J0739-1418",
+        "BMP J 0739-1418",
+        "BMP J-0739-1418",
+        "PN G231.1+03.9",
+        "PN G 231.1+03.9",
+        "PNG 231.1+03.9",
+        "PN G231.1+3.9",
+        "PN G 231.1+3.9",
+        "PNG 231.1+3.9",
+        "BMPJ0739-1418"
+      ],
+      "working": "https://app.astrobin.com/search?p=eAEBlwFo%2FtoBlHRleHQ9JTdCJTIydmFsdWUlMjIlM0ElMjIlNUMlMjJCTVAlMjBKMDczOS0xNDE4JTVDJTIyJTIwJTVDJTIyQk1QJTIwSiUyMDA3MzktMTQxOCU1QyUyMiUyMCU1QyUyMkJNUCUyMEotMDczOS0xNDE4JTVDJTIyJTIwJTVDJTIyUE4lMjBHMjMxLjElMkIwMy45JTVDJTIyJTIwJTVDJTIyUE4lMjBHJTIwMjMxLjElMkIwMy45JTVDJTIyJTIwJTVDJTIyUE5HJTIwMjMxLjElMkIwMy45JTVDJTIyJTIwJTVDJTIyUE4lMjBHMjMxLjElMkIzLjklNUMlMjIlMjAlNUMlMjJQTiUyMEclMjAyMzEuMSUyQjMuOSU1QyUyMiUyMCU1QyUyMlBORyUyMDIzMS4xJTJCMy45JTVDJTIyJTIwJTVDJTIyQk1QSjA3MzktMTQxOCU1QyUyMiUyMiUyQyUyMm1hdGNoVHlwZSUyMiUzQSUyMkFOWSUyMiU3RCZwYWdlPTEmcGFnZVNpemU9MTAw%2F9xYxw%3D%3D",
+      "tests": [
+        {
+          "terms": [
+            "BMP J0739-1418",
+            "BMP J 0739-1418",
+            "BMP J-0739-1418",
+            "PN G231.1+03.9",
+            "PN G 231.1+03.9",
+            "PNG 231.1+03.9",
+            "PN G231.1+3.9",
+            "PN G 231.1+3.9",
+            "PNG 231.1+3.9",
+            "BMPJ0739-1418"
+          ],
+          "query": "\"BMP J0739-1418\" \"BMP J 0739-1418\" \"BMP J-0739-1418\" \"PN G231.1+03.9\" \"PN G 231.1+03.9\" \"PNG 231.1+03.9\" \"PN G231.1+3.9\" \"PN G 231.1+3.9\" \"PNG 231.1+3.9\" \"BMPJ0739-1418\"",
+          "matchType": "ANY",
+          "titleDescriptionOnly": true,
+          "page": 1,
+          "pageSize": 100,
+          "url": "https://app.astrobin.com/search?p=eAEByAE3%2FtoBxXRleHQ9JTdCJTIydmFsdWUlMjIlM0ElMjIlNUMlMjJCTVAlMjBKMDczOS0xNDE4JTVDJTIyJTIwJTVDJTIyQk1QJTIwSiUyMDA3MzktMTQxOCU1QyUyMiUyMCU1QyUyMkJNUCUyMEotMDczOS0xNDE4JTVDJTIyJTIwJTVDJTIyUE4lMjBHMjMxLjElMkIwMy45JTVDJTIyJTIwJTVDJTIyUE4lMjBHJTIwMjMxLjElMkIwMy45JTVDJTIyJTIwJTVDJTIyUE5HJTIwMjMxLjElMkIwMy45JTVDJTIyJTIwJTVDJTIyUE4lMjBHMjMxLjElMkIzLjklNUMlMjIlMjAlNUMlMjJQTiUyMEclMjAyMzEuMSUyQjMuOSU1QyUyMiUyMCU1QyUyMlBORyUyMDIzMS4xJTJCMy45JTVDJTIyJTIwJTVDJTIyQk1QSjA3MzktMTQxOCU1QyUyMiUyMiUyQyUyMm1hdGNoVHlwZSUyMiUzQSUyMkFOWSUyMiUyQyUyMm9ubHlTZWFyY2hJblRpdGxlc0FuZERlc2NyaXB0aW9ucyUyMiUzQXRydWUlN0QmcGFnZT0xJnBhZ2VTaXplPTEwMDTCaks%3D",
+          "observed": false,
+          "purpose": "Same all official aliases TD on; retain 8l5owt and cgkot0; reject if known T lost. If two T and fewer than three F, candidate improves."
+        },
+        {
+          "terms": [
+            "BMP J0739-1418",
+            "BMP J 0739-1418",
+            "BMP J-0739-1418",
+            "BMPJ0739-1418"
+          ],
+          "query": "\"BMP J0739-1418\" \"BMP J 0739-1418\" \"BMP J-0739-1418\" \"BMPJ0739-1418\"",
+          "matchType": "ANY",
+          "titleDescriptionOnly": false,
+          "page": 1,
+          "pageSize": 100,
+          "url": "https://app.astrobin.com/search?p=eAEBzgAx%2F9oAy3RleHQ9JTdCJTIydmFsdWUlMjIlM0ElMjIlNUMlMjJCTVAlMjBKMDczOS0xNDE4JTVDJTIyJTIwJTVDJTIyQk1QJTIwSiUyMDA3MzktMTQxOCU1QyUyMiUyMCU1QyUyMkJNUCUyMEotMDczOS0xNDE4JTVDJTIyJTIwJTVDJTIyQk1QSjA3MzktMTQxOCU1QyUyMiUyMiUyQyUyMm1hdGNoVHlwZSUyMiUzQSUyMkFOWSUyMiU3RCZwYWdlPTEmcGFnZVNpemU9MTAwohIw9Q%3D%3D",
+          "observed": false,
+          "purpose": "Diagnostic BMP-only OR; compare IDs to PNG-only. Not selectable if cgkot0 or other known T lost."
+        },
+        {
+          "terms": [
+            "PN G231.1+03.9",
+            "PN G 231.1+03.9",
+            "PNG 231.1+03.9",
+            "PN G231.1+3.9",
+            "PN G 231.1+3.9",
+            "PNG 231.1+3.9"
+          ],
+          "query": "\"PN G231.1+03.9\" \"PN G 231.1+03.9\" \"PNG 231.1+03.9\" \"PN G231.1+3.9\" \"PN G 231.1+3.9\" \"PNG 231.1+3.9\"",
+          "matchType": "ANY",
+          "titleDescriptionOnly": false,
+          "page": 1,
+          "pageSize": 100,
+          "url": "https://app.astrobin.com/search?p=eAEBGgHl%2FtoBF3RleHQ9JTdCJTIydmFsdWUlMjIlM0ElMjIlNUMlMjJQTiUyMEcyMzEuMSUyQjAzLjklNUMlMjIlMjAlNUMlMjJQTiUyMEclMjAyMzEuMSUyQjAzLjklNUMlMjIlMjAlNUMlMjJQTkclMjAyMzEuMSUyQjAzLjklNUMlMjIlMjAlNUMlMjJQTiUyMEcyMzEuMSUyQjMuOSU1QyUyMiUyMCU1QyUyMlBOJTIwRyUyMDIzMS4xJTJCMy45JTVDJTIyJTIwJTVDJTIyUE5HJTIwMjMxLjElMkIzLjklNUMlMjIlMjIlMkMlMjJtYXRjaFR5cGUlMjIlM0ElMjJBTlklMjIlN0QmcGFnZT0xJnBhZ2VTaXplPTEwMAE7Ptk%3D",
+          "observed": false,
+          "purpose": "Diagnostic PNG-only OR; compare IDs to BMP-only. No selection if 8l5owt or other known T lost."
+        }
+      ],
+      "followUp": "If TD fails, use author exact phrases for T and disambiguation context discovered from existing title/description, not full OPR135 alias (separate halo). AND only if both distinct author wordings share exact two observed terms; requiring all aliases is invalid and loss likely. Preserve formal OR in alternative even if qualified search improves."
+    },
+    {
+      "h": 4328,
+      "n": "KnPa 1",
+      "source": "fast-path-medium634-block2-first5-Ju1-result-20261226.json",
+      "prior": {
+        "baselineN": 2,
+        "knownT": [
+          "jd41ci"
+        ],
+        "knownF": [
+          "7qkcay"
+        ]
+      },
+      "formalTerms": [
+        "KnPa 1",
+        "KnPa1",
+        "KnPa-1",
+        "PN G140.2+06.0",
+        "PN G 140.2+06.0",
+        "PNG 140.2+06.0",
+        "PN G140.2+6.0",
+        "PN G 140.2+6.0",
+        "PNG 140.2+6.0"
+      ],
+      "working": "https://app.astrobin.com/search?p=eAEBWgGl%2FtoBV3RleHQ9JTdCJTIydmFsdWUlMjIlM0ElMjIlNUMlMjJLblBhJTIwMSU1QyUyMiUyMCU1QyUyMktuUGExJTVDJTIyJTIwJTVDJTIyS25QYS0xJTVDJTIyJTIwJTVDJTIyUE4lMjBHMTQwLjIlMkIwNi4wJTVDJTIyJTIwJTVDJTIyUE4lMjBHJTIwMTQwLjIlMkIwNi4wJTVDJTIyJTIwJTVDJTIyUE5HJTIwMTQwLjIlMkIwNi4wJTVDJTIyJTIwJTVDJTIyUE4lMjBHMTQwLjIlMkI2LjAlNUMlMjIlMjAlNUMlMjJQTiUyMEclMjAxNDAuMiUyQjYuMCU1QyUyMiUyMCU1QyUyMlBORyUyMDE0MC4yJTJCNi4wJTVDJTIyJTIyJTJDJTIybWF0Y2hUeXBlJTIyJTNBJTIyQU5ZJTIyJTdEJnBhZ2U9MSZwYWdlU2l6ZT0xMDDpfUzz",
+      "tests": [
+        {
+          "terms": [
+            "PN G140.2+06.0",
+            "PN G 140.2+06.0",
+            "PNG 140.2+06.0",
+            "PN G140.2+6.0",
+            "PN G 140.2+6.0",
+            "PNG 140.2+6.0"
+          ],
+          "query": "\"PN G140.2+06.0\" \"PN G 140.2+06.0\" \"PNG 140.2+06.0\" \"PN G140.2+6.0\" \"PN G 140.2+6.0\" \"PNG 140.2+6.0\"",
+          "matchType": "ANY",
+          "titleDescriptionOnly": false,
+          "page": 1,
+          "pageSize": 100,
+          "url": "https://app.astrobin.com/search?p=eAEBGgHl%2FtoBF3RleHQ9JTdCJTIydmFsdWUlMjIlM0ElMjIlNUMlMjJQTiUyMEcxNDAuMiUyQjA2LjAlNUMlMjIlMjAlNUMlMjJQTiUyMEclMjAxNDAuMiUyQjA2LjAlNUMlMjIlMjAlNUMlMjJQTkclMjAxNDAuMiUyQjA2LjAlNUMlMjIlMjAlNUMlMjJQTiUyMEcxNDAuMiUyQjYuMCU1QyUyMiUyMCU1QyUyMlBOJTIwRyUyMDE0MC4yJTJCNi4wJTVDJTIyJTIwJTVDJTIyUE5HJTIwMTQwLjIlMkI2LjAlNUMlMjIlMjIlMkMlMjJtYXRjaFR5cGUlMjIlM0ElMjJBTlklMjIlN0QmcGFnZT0xJnBhZ2VTaXplPTEwMOy2PrU%3D",
+          "observed": false,
+          "purpose": "PNG-only OR diagnostic. jd41ci author used PNG exactly; compare whether 7qkcay reference-only Abell80 disappears."
+        },
+        {
+          "terms": [
+            "KnPa 1",
+            "PNG140.2+06.0"
+          ],
+          "query": "\"KnPa 1\" \"PNG140.2+06.0\"",
+          "matchType": "ALL",
+          "titleDescriptionOnly": false,
+          "page": 1,
+          "pageSize": 100,
+          "url": "https://app.astrobin.com/search?p=eAEBhgB5%2F9oAg3RleHQ9JTdCJTIydmFsdWUlMjIlM0ElMjIlNUMlMjJLblBhJTIwMSU1QyUyMiUyMCU1QyUyMlBORzE0MC4yJTJCMDYuMCU1QyUyMiUyMiUyQyUyMm1hdGNoVHlwZSUyMiUzQSUyMkFMTCUyMiU3RCZwYWdlPTEmcGFnZVNpemU9MTAw%2FKYiLA%3D%3D",
+          "observed": false,
+          "purpose": "Diagnostic AND author wording; if true retained and false excluded, consider precision alternative only; exact spelling space variant may fail and then use author original wording after detail. Never replace broad official aliases if true lost."
+        }
+      ],
+      "followUp": "PNG-only is preferred first because author confirmed PNG in true post; if it removes F, try qualified KnPa terms + all PNG aliases while retaining bare original OR as broad alternative. If F contains same PNG as true, derive exact unique target phrase. Do not repeat TD alone; author reference in false description means TD cannot remove it semantically."
+    }
+  ]
+}
