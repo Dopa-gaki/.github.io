@@ -180,3 +180,5 @@
 - B Sh2-216：Mac Chromeで限定ANY322全ID・タイトル取得完了（明示287、未判定35）、ALL0実URL確認、広域1296の差分未分類のためHOLD。監査 [dot-revalidation-Sh2-216-20261225-b-chrome.json](dot-revalidation-Sh2-216-20261225-b-chrome.json) 6593b2f。次Abell31/21の限定全ID・ALL実測を先行。厳格43/64、残21。
 
 - A Abell33：合集3作品は実写対象あり（独立露光とは数えない）、4件視野外、rhaisk詳細404。暫定160対象/172、4F、8未判定。監査 [dot-revalidation-Abell33-20261225-r22-detail.md](dot-revalidation-Abell33-20261225-r22-detail.md) 7e4885a。残7＋404の扱いを詰める。合集398152にはAbell7/39の実写もあり既存証拠に再利用。厳格43/64、残21。
+
+- B Abell31：限定ANY483全ID（444明示・39未判定）、限定ALL0実URL確認、広域875中旧先頭100のみ。監査 [dot-revalidation-Abell31-20261225-b-chrome.json](dot-revalidation-Abell31-20261225-b-chrome.json) ea8c0eb。厳格HOLD、次Abell21。厳格43/64、残21。
