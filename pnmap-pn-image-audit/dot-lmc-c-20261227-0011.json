@@ -1,0 +1,622 @@
+{
+  "date": "2026-12-27T00:15:40+09:00",
+  "batchStarted": "2026-12-27T00:11:00+09:00",
+  "elapsedSecondsApprox": 280,
+  "scope": "Eight fixed LMC True PNe, previous six routes no coverage; new independent source checks only",
+  "sourceNotes": {
+    "old": "current-route-disposition-20261227-0004.json and historical-reuse-index-20261226-2355.json and all-survey-coverage-review-20261221.json and pnmap-image-search-20261226-1106.json consulted. No fixed target appears in prior DeMCELS pilot/continuum-subtraction test. SkyMapper MOC-only in December21 coverage; no earlier actual SkyMapper cutout reported. DR11/DSS2 and all six earlier images not acquired again.",
+    "demcels": {
+      "description": "https://datalab.noirlab.edu/data/demcels",
+      "paper": "https://doi.org/10.3847/1538-4357/ad6766",
+      "pi": "Points et al., Puzia/Peng, S. Points; programs 2018A-0909, 2018B-0908, 2021B-0060",
+      "resolution": "median Halpha 1.26″, [SII] 1.11″; image scale 0.27″; deeper continuum-subtracted products available subject to service",
+      "acknowledgments": "https://datalab.noirlab.edu/data/demcels#acknowledgments",
+      "rights": "Public access and required attribution confirmed, but explicit redistribution license for image derivatives not established; no adoption. Do not equate NOIRLab magazine CC-BY permissions with science data."
+    },
+    "smash": {
+      "description": "https://datalab.noirlab.edu/data/smash",
+      "paper": "https://doi.org/10.3847/1538-3881/abceb7",
+      "rights": "Data Lab public access and image cutouts documented. Explicit redistribution license not identified. Backend common to DeMCELS showing system offline; no repeated attempts to offline backend."
+    },
+    "vmc": {
+      "description": "https://doi.eso.org/10.18727/archive/64",
+      "note": "VISTA YJKs deepstack public survey covers LMC; no publicly verified VMC HiPS image layer located (catalog is not image). Independent possible future FITS source, infrared proxy not substitute for demonstrated optical PN morphology. No VMC image obtained."
+    },
+    "rpSource": "https://doi.org/10.1111/j.1365-2966.2006.11087.x — Reid & Parker discovery using deep coadded UKST Hα/SR; no catalog-image collection with verified explicit redistribution license located. Do not assume images available just because original catalog exists."
+  },
+  "records": [
+    {
+      "hashId": 7164,
+      "png": "rp25",
+      "status": "T",
+      "ra": 84.37267,
+      "dec": -70.27585,
+      "major": null,
+      "previousRoute": "NOT_ADOPTED_NO_COVERAGE_IN_TESTED_SURVEYS",
+      "priorTested": [
+        {
+          "name": "Legacy Surveys DR10 color",
+          "coverage": false
+        },
+        {
+          "name": "DECaPS DR2 color",
+          "coverage": false
+        },
+        {
+          "name": "Pan-STARRS1 DR1 color",
+          "coverage": false
+        },
+        {
+          "name": "VPHAS+ DR4 color",
+          "coverage": false
+        },
+        {
+          "name": "NSNS DR0.2 H-alpha",
+          "coverage": false
+        },
+        {
+          "name": "IPHAS DR2 H-alpha",
+          "coverage": false
+        }
+      ],
+      "priorDSS2": {
+        "field": 5146,
+        "review": "baseline_no_secure_morphology"
+      },
+      "prior20261221": [
+        {
+          "source": "legacy11",
+          "decision": "hold",
+          "reviewNote": "LMC混雑星野，色偏り・欠損・飽和または確かな形態判別不能",
+          "url": "https://www.legacysurvey.org/viewer/jpeg-cutout?ra=84.3726700&dec=-70.2758500&layer=ls-dr11&pixscale=0.13671875&size=512"
+        }
+      ],
+      "priorMOC": [
+        "legacy11",
+        "sky"
+      ],
+      "newDeMCELS": {
+        "searchUrl": "https://datalab.noirlab.edu/data-explorer",
+        "position": "84.37267,-70.27585,rp25",
+        "searchSource": "DeMCELS DR1 image tiles",
+        "sizeDeg": 0.0083333,
+        "resultsShown": 0,
+        "visualReviewed": false,
+        "status": "UNRESOLVED_BACKEND_OFFLINE",
+        "evidence": "UI SYSTEMS OFFLINE; Error: unable to load catalogs; No Results Found after batch query. Cannot distinguish network/backend failure from data no coverage. No retries."
+      },
+      "newSkyMapper": {
+        "source": "CDS/P/Skymapper/DR4/color",
+        "imageURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FSkymapper%2FDR4%2Fcolor&width=512&height=512&projection=TAN&ra=84.37267&dec=-70.27585&fov=0.0083333333&coordsys=icrs&format=jpg",
+        "author": "SkyMapper Team, ANU; HiPS CDS T. Boch, CNRS/Unistra",
+        "license": "ODbL-1.0 (CDS HiPS layer)",
+        "licenseEvidence": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FSkymapper%2FDR4%2Fcolor&fmt=html&get=record",
+        "visualReviewed": true,
+        "coverage": true,
+        "centerBasis": "HASH catalogue coordinate; 30 arcsec field",
+        "quality": "Central yellow/orange pointlike blurred source plus adjacent stars; noisy color background and no PN shell.",
+        "visualIdentityConfirmed": false
+      },
+      "decision": "NOT_ADOPTED_CURRENT_ROUTE",
+      "closure": "SkyMapper rendered cutout now evaluated; do not repeat. No eligible candidate now; reopen only when an independently obtainable deeper DeMCELS/SMASH/VMC or dedicated calibrated image with explicit permission and morphology becomes available. No claim no image exists."
+    },
+    {
+      "hashId": 7165,
+      "png": "rp26",
+      "status": "T",
+      "ra": 84.28108,
+      "dec": -70.33084,
+      "major": null,
+      "previousRoute": "NOT_ADOPTED_NO_COVERAGE_IN_TESTED_SURVEYS",
+      "priorTested": [
+        {
+          "name": "Legacy Surveys DR10 color",
+          "coverage": false
+        },
+        {
+          "name": "DECaPS DR2 color",
+          "coverage": false
+        },
+        {
+          "name": "Pan-STARRS1 DR1 color",
+          "coverage": false
+        },
+        {
+          "name": "VPHAS+ DR4 color",
+          "coverage": false
+        },
+        {
+          "name": "NSNS DR0.2 H-alpha",
+          "coverage": false
+        },
+        {
+          "name": "IPHAS DR2 H-alpha",
+          "coverage": false
+        }
+      ],
+      "priorDSS2": {
+        "field": 5146,
+        "review": "baseline_no_secure_morphology"
+      },
+      "prior20261221": [
+        {
+          "source": "legacy11",
+          "decision": "hold",
+          "reviewNote": "LMC混雑星野，色偏り・欠損・飽和または確かな形態判別不能",
+          "url": "https://www.legacysurvey.org/viewer/jpeg-cutout?ra=84.2810800&dec=-70.3308400&layer=ls-dr11&pixscale=0.13671875&size=512"
+        }
+      ],
+      "priorMOC": [
+        "legacy11",
+        "sky"
+      ],
+      "newDeMCELS": {
+        "searchUrl": "https://datalab.noirlab.edu/data-explorer",
+        "position": "84.28108,-70.33084,rp26",
+        "searchSource": "DeMCELS DR1 image tiles",
+        "sizeDeg": 0.0083333,
+        "resultsShown": 0,
+        "visualReviewed": false,
+        "status": "UNRESOLVED_BACKEND_OFFLINE",
+        "evidence": "UI SYSTEMS OFFLINE; Error: unable to load catalogs; No Results Found after batch query. Cannot distinguish network/backend failure from data no coverage. No retries."
+      },
+      "newSkyMapper": {
+        "source": "CDS/P/Skymapper/DR4/color",
+        "imageURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FSkymapper%2FDR4%2Fcolor&width=512&height=512&projection=TAN&ra=84.28108&dec=-70.33084&fov=0.0083333333&coordsys=icrs&format=jpg",
+        "author": "SkyMapper Team, ANU; HiPS CDS T. Boch, CNRS/Unistra",
+        "license": "ODbL-1.0 (CDS HiPS layer)",
+        "licenseEvidence": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FSkymapper%2FDR4%2Fcolor&fmt=html&get=record",
+        "visualReviewed": true,
+        "coverage": true,
+        "centerBasis": "HASH catalogue coordinate; 30 arcsec field",
+        "quality": "No clearly distinct signal at center; noisy mottled field with diffuse point sources.",
+        "visualIdentityConfirmed": false
+      },
+      "decision": "NOT_ADOPTED_CURRENT_ROUTE",
+      "closure": "SkyMapper rendered cutout now evaluated; do not repeat. No eligible candidate now; reopen only when an independently obtainable deeper DeMCELS/SMASH/VMC or dedicated calibrated image with explicit permission and morphology becomes available. No claim no image exists."
+    },
+    {
+      "hashId": 7176,
+      "png": "rp77",
+      "status": "T",
+      "ra": 86.39229,
+      "dec": -70.71804,
+      "major": null,
+      "previousRoute": "NOT_ADOPTED_NO_COVERAGE_IN_TESTED_SURVEYS",
+      "priorTested": [
+        {
+          "name": "Legacy Surveys DR10 color",
+          "coverage": false
+        },
+        {
+          "name": "DECaPS DR2 color",
+          "coverage": false
+        },
+        {
+          "name": "Pan-STARRS1 DR1 color",
+          "coverage": false
+        },
+        {
+          "name": "VPHAS+ DR4 color",
+          "coverage": false
+        },
+        {
+          "name": "NSNS DR0.2 H-alpha",
+          "coverage": false
+        },
+        {
+          "name": "IPHAS DR2 H-alpha",
+          "coverage": false
+        }
+      ],
+      "priorDSS2": null,
+      "prior20261221": [],
+      "priorMOC": [
+        "legacy11",
+        "sky",
+        "legacy10"
+      ],
+      "newDeMCELS": {
+        "searchUrl": "https://datalab.noirlab.edu/data-explorer",
+        "position": "86.39229,-70.71804,rp77",
+        "searchSource": "DeMCELS DR1 image tiles",
+        "sizeDeg": 0.0083333,
+        "resultsShown": 0,
+        "visualReviewed": false,
+        "status": "UNRESOLVED_BACKEND_OFFLINE",
+        "evidence": "UI SYSTEMS OFFLINE; Error: unable to load catalogs; No Results Found after batch query. Cannot distinguish network/backend failure from data no coverage. No retries."
+      },
+      "newSkyMapper": {
+        "source": "CDS/P/Skymapper/DR4/color",
+        "imageURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FSkymapper%2FDR4%2Fcolor&width=512&height=512&projection=TAN&ra=86.39229&dec=-70.71804&fov=0.0083333333&coordsys=icrs&format=jpg",
+        "author": "SkyMapper Team, ANU; HiPS CDS T. Boch, CNRS/Unistra",
+        "license": "ODbL-1.0 (CDS HiPS layer)",
+        "licenseEvidence": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FSkymapper%2FDR4%2Fcolor&fmt=html&get=record",
+        "visualReviewed": true,
+        "coverage": true,
+        "centerBasis": "HASH catalogue coordinate; 30 arcsec field",
+        "quality": "Central faint smear blends with sky noise and field stars; no evident nebula.",
+        "visualIdentityConfirmed": false
+      },
+      "decision": "NOT_ADOPTED_CURRENT_ROUTE",
+      "closure": "SkyMapper rendered cutout now evaluated; do not repeat. No eligible candidate now; reopen only when an independently obtainable deeper DeMCELS/SMASH/VMC or dedicated calibrated image with explicit permission and morphology becomes available. No claim no image exists."
+    },
+    {
+      "hashId": 7181,
+      "png": "rp90",
+      "status": "T",
+      "ra": 84.67021,
+      "dec": -70.31707,
+      "major": null,
+      "previousRoute": "NOT_ADOPTED_NO_COVERAGE_IN_TESTED_SURVEYS",
+      "priorTested": [
+        {
+          "name": "Legacy Surveys DR10 color",
+          "coverage": false
+        },
+        {
+          "name": "DECaPS DR2 color",
+          "coverage": false
+        },
+        {
+          "name": "Pan-STARRS1 DR1 color",
+          "coverage": false
+        },
+        {
+          "name": "VPHAS+ DR4 color",
+          "coverage": false
+        },
+        {
+          "name": "NSNS DR0.2 H-alpha",
+          "coverage": false
+        },
+        {
+          "name": "IPHAS DR2 H-alpha",
+          "coverage": false
+        }
+      ],
+      "priorDSS2": {
+        "field": 5146,
+        "review": "baseline_no_secure_morphology"
+      },
+      "prior20261221": [
+        {
+          "source": "legacy11",
+          "decision": "hold",
+          "reviewNote": "LMC混雑星野，色偏り・欠損・飽和または確かな形態判別不能",
+          "url": "https://www.legacysurvey.org/viewer/jpeg-cutout?ra=84.6702100&dec=-70.3170700&layer=ls-dr11&pixscale=0.13671875&size=512"
+        }
+      ],
+      "priorMOC": [
+        "legacy11",
+        "sky"
+      ],
+      "newDeMCELS": {
+        "searchUrl": "https://datalab.noirlab.edu/data-explorer",
+        "position": "84.67021,-70.31707,rp90",
+        "searchSource": "DeMCELS DR1 image tiles",
+        "sizeDeg": 0.0083333,
+        "resultsShown": 0,
+        "visualReviewed": false,
+        "status": "UNRESOLVED_BACKEND_OFFLINE",
+        "evidence": "UI SYSTEMS OFFLINE; Error: unable to load catalogs; No Results Found after batch query. Cannot distinguish network/backend failure from data no coverage. No retries."
+      },
+      "newSkyMapper": {
+        "source": "CDS/P/Skymapper/DR4/color",
+        "imageURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FSkymapper%2FDR4%2Fcolor&width=512&height=512&projection=TAN&ra=84.67021&dec=-70.31707&fov=0.0083333333&coordsys=icrs&format=jpg",
+        "author": "SkyMapper Team, ANU; HiPS CDS T. Boch, CNRS/Unistra",
+        "license": "ODbL-1.0 (CDS HiPS layer)",
+        "licenseEvidence": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FSkymapper%2FDR4%2Fcolor&fmt=html&get=record",
+        "visualReviewed": true,
+        "coverage": true,
+        "centerBasis": "HASH catalogue coordinate; 30 arcsec field",
+        "quality": "Diffuse blue-gray smear at center in clumpy noisy field, not distinguishable from noise or stellar PSF.",
+        "visualIdentityConfirmed": false
+      },
+      "decision": "NOT_ADOPTED_CURRENT_ROUTE",
+      "closure": "SkyMapper rendered cutout now evaluated; do not repeat. No eligible candidate now; reopen only when an independently obtainable deeper DeMCELS/SMASH/VMC or dedicated calibrated image with explicit permission and morphology becomes available. No claim no image exists."
+    },
+    {
+      "hashId": 7184,
+      "png": "rp99",
+      "status": "T",
+      "ra": 86.59854,
+      "dec": -70.43218,
+      "major": null,
+      "previousRoute": "NOT_ADOPTED_NO_COVERAGE_IN_TESTED_SURVEYS",
+      "priorTested": [
+        {
+          "name": "Legacy Surveys DR10 color",
+          "coverage": false
+        },
+        {
+          "name": "DECaPS DR2 color",
+          "coverage": false
+        },
+        {
+          "name": "Pan-STARRS1 DR1 color",
+          "coverage": false
+        },
+        {
+          "name": "VPHAS+ DR4 color",
+          "coverage": false
+        },
+        {
+          "name": "NSNS DR0.2 H-alpha",
+          "coverage": false
+        },
+        {
+          "name": "IPHAS DR2 H-alpha",
+          "coverage": false
+        }
+      ],
+      "priorDSS2": {
+        "field": 7184,
+        "review": "baseline_no_secure_morphology"
+      },
+      "prior20261221": [
+        {
+          "source": "legacy11",
+          "decision": "hold",
+          "reviewNote": "LMC混雑星野，色偏り・欠損・飽和または確かな形態判別不能",
+          "url": "https://www.legacysurvey.org/viewer/jpeg-cutout?ra=86.5985400&dec=-70.4321800&layer=ls-dr11&pixscale=0.13671875&size=512"
+        }
+      ],
+      "priorMOC": [
+        "legacy11",
+        "sky"
+      ],
+      "newDeMCELS": {
+        "searchUrl": "https://datalab.noirlab.edu/data-explorer",
+        "position": "86.59854,-70.43218,rp99",
+        "searchSource": "DeMCELS DR1 image tiles",
+        "sizeDeg": 0.0083333,
+        "resultsShown": 0,
+        "visualReviewed": false,
+        "status": "UNRESOLVED_BACKEND_OFFLINE",
+        "evidence": "UI SYSTEMS OFFLINE; Error: unable to load catalogs; No Results Found after batch query. Cannot distinguish network/backend failure from data no coverage. No retries."
+      },
+      "newSkyMapper": {
+        "source": "CDS/P/Skymapper/DR4/color",
+        "imageURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FSkymapper%2FDR4%2Fcolor&width=512&height=512&projection=TAN&ra=86.59854&dec=-70.43218&fov=0.0083333333&coordsys=icrs&format=jpg",
+        "author": "SkyMapper Team, ANU; HiPS CDS T. Boch, CNRS/Unistra",
+        "license": "ODbL-1.0 (CDS HiPS layer)",
+        "licenseEvidence": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FSkymapper%2FDR4%2Fcolor&fmt=html&get=record",
+        "visualReviewed": true,
+        "coverage": true,
+        "centerBasis": "HASH catalogue coordinate; 30 arcsec field",
+        "quality": "Center weak/no clear target; bright off-center yellow star and color noise.",
+        "visualIdentityConfirmed": false
+      },
+      "decision": "NOT_ADOPTED_CURRENT_ROUTE",
+      "closure": "SkyMapper rendered cutout now evaluated; do not repeat. No eligible candidate now; reopen only when an independently obtainable deeper DeMCELS/SMASH/VMC or dedicated calibrated image with explicit permission and morphology becomes available. No claim no image exists."
+    },
+    {
+      "hashId": 7187,
+      "png": "rp106",
+      "status": "T",
+      "ra": 85.15667,
+      "dec": -70.46527,
+      "major": null,
+      "previousRoute": "NOT_ADOPTED_NO_COVERAGE_IN_TESTED_SURVEYS",
+      "priorTested": [
+        {
+          "name": "Legacy Surveys DR10 color",
+          "coverage": false
+        },
+        {
+          "name": "DECaPS DR2 color",
+          "coverage": false
+        },
+        {
+          "name": "Pan-STARRS1 DR1 color",
+          "coverage": false
+        },
+        {
+          "name": "VPHAS+ DR4 color",
+          "coverage": false
+        },
+        {
+          "name": "NSNS DR0.2 H-alpha",
+          "coverage": false
+        },
+        {
+          "name": "IPHAS DR2 H-alpha",
+          "coverage": false
+        }
+      ],
+      "priorDSS2": {
+        "field": 5146,
+        "review": "baseline_no_secure_morphology"
+      },
+      "prior20261221": [
+        {
+          "source": "legacy11",
+          "decision": "hold",
+          "reviewNote": "LMC混雑星野，色偏り・欠損・飽和または確かな形態判別不能",
+          "url": "https://www.legacysurvey.org/viewer/jpeg-cutout?ra=85.1566700&dec=-70.4652700&layer=ls-dr11&pixscale=0.13671875&size=512"
+        }
+      ],
+      "priorMOC": [
+        "legacy11",
+        "sky"
+      ],
+      "newDeMCELS": {
+        "searchUrl": "https://datalab.noirlab.edu/data-explorer",
+        "position": "85.15667,-70.46527,rp106",
+        "searchSource": "DeMCELS DR1 image tiles",
+        "sizeDeg": 0.0083333,
+        "resultsShown": 0,
+        "visualReviewed": false,
+        "status": "UNRESOLVED_BACKEND_OFFLINE",
+        "evidence": "UI SYSTEMS OFFLINE; Error: unable to load catalogs; No Results Found after batch query. Cannot distinguish network/backend failure from data no coverage. No retries."
+      },
+      "newSkyMapper": {
+        "source": "CDS/P/Skymapper/DR4/color",
+        "imageURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FSkymapper%2FDR4%2Fcolor&width=512&height=512&projection=TAN&ra=85.15667&dec=-70.46527&fov=0.0083333333&coordsys=icrs&format=jpg",
+        "author": "SkyMapper Team, ANU; HiPS CDS T. Boch, CNRS/Unistra",
+        "license": "ODbL-1.0 (CDS HiPS layer)",
+        "licenseEvidence": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FSkymapper%2FDR4%2Fcolor&fmt=html&get=record",
+        "visualReviewed": true,
+        "coverage": true,
+        "centerBasis": "HASH catalogue coordinate; 30 arcsec field",
+        "quality": "Blue source southeast of center is round pointlike and off-center, crowded adjacent yellow stars; no secure center nebula.",
+        "visualIdentityConfirmed": false
+      },
+      "decision": "NOT_ADOPTED_CURRENT_ROUTE",
+      "closure": "SkyMapper rendered cutout now evaluated; do not repeat. No eligible candidate now; reopen only when an independently obtainable deeper DeMCELS/SMASH/VMC or dedicated calibrated image with explicit permission and morphology becomes available. No claim no image exists."
+    },
+    {
+      "hashId": 7188,
+      "png": "rp111",
+      "status": "T",
+      "ra": 85.36467,
+      "dec": -70.53554,
+      "major": null,
+      "previousRoute": "NOT_ADOPTED_NO_COVERAGE_IN_TESTED_SURVEYS",
+      "priorTested": [
+        {
+          "name": "Legacy Surveys DR10 color",
+          "coverage": false
+        },
+        {
+          "name": "DECaPS DR2 color",
+          "coverage": false
+        },
+        {
+          "name": "Pan-STARRS1 DR1 color",
+          "coverage": false
+        },
+        {
+          "name": "VPHAS+ DR4 color",
+          "coverage": false
+        },
+        {
+          "name": "NSNS DR0.2 H-alpha",
+          "coverage": false
+        },
+        {
+          "name": "IPHAS DR2 H-alpha",
+          "coverage": false
+        }
+      ],
+      "priorDSS2": {
+        "field": 5146,
+        "review": "baseline_no_secure_morphology"
+      },
+      "prior20261221": [
+        {
+          "source": "legacy11",
+          "decision": "hold",
+          "reviewNote": "LMC混雑星野，色偏り・欠損・飽和または確かな形態判別不能",
+          "url": "https://www.legacysurvey.org/viewer/jpeg-cutout?ra=85.3646700&dec=-70.5355400&layer=ls-dr11&pixscale=0.13671875&size=512"
+        }
+      ],
+      "priorMOC": [
+        "legacy11",
+        "sky"
+      ],
+      "newDeMCELS": {
+        "searchUrl": "https://datalab.noirlab.edu/data-explorer",
+        "position": "85.36467,-70.53554,rp111",
+        "searchSource": "DeMCELS DR1 image tiles",
+        "sizeDeg": 0.0083333,
+        "resultsShown": 0,
+        "visualReviewed": false,
+        "status": "UNRESOLVED_BACKEND_OFFLINE",
+        "evidence": "UI SYSTEMS OFFLINE; Error: unable to load catalogs; No Results Found after batch query. Cannot distinguish network/backend failure from data no coverage. No retries."
+      },
+      "newSkyMapper": {
+        "source": "CDS/P/Skymapper/DR4/color",
+        "imageURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FSkymapper%2FDR4%2Fcolor&width=512&height=512&projection=TAN&ra=85.36467&dec=-70.53554&fov=0.0083333333&coordsys=icrs&format=jpg",
+        "author": "SkyMapper Team, ANU; HiPS CDS T. Boch, CNRS/Unistra",
+        "license": "ODbL-1.0 (CDS HiPS layer)",
+        "licenseEvidence": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FSkymapper%2FDR4%2Fcolor&fmt=html&get=record",
+        "visualReviewed": true,
+        "coverage": true,
+        "centerBasis": "HASH catalogue coordinate; 30 arcsec field",
+        "quality": "Bright off-center blue-white star dominates, central weak mottled background; no target morphology.",
+        "visualIdentityConfirmed": false
+      },
+      "decision": "NOT_ADOPTED_CURRENT_ROUTE",
+      "closure": "SkyMapper rendered cutout now evaluated; do not repeat. No eligible candidate now; reopen only when an independently obtainable deeper DeMCELS/SMASH/VMC or dedicated calibrated image with explicit permission and morphology becomes available. No claim no image exists."
+    },
+    {
+      "hashId": 7191,
+      "png": "rp122",
+      "status": "T",
+      "ra": 86.86958,
+      "dec": -70.33775,
+      "major": null,
+      "previousRoute": "NOT_ADOPTED_NO_COVERAGE_IN_TESTED_SURVEYS",
+      "priorTested": [
+        {
+          "name": "Legacy Surveys DR10 color",
+          "coverage": false
+        },
+        {
+          "name": "DECaPS DR2 color",
+          "coverage": false
+        },
+        {
+          "name": "Pan-STARRS1 DR1 color",
+          "coverage": false
+        },
+        {
+          "name": "VPHAS+ DR4 color",
+          "coverage": false
+        },
+        {
+          "name": "NSNS DR0.2 H-alpha",
+          "coverage": false
+        },
+        {
+          "name": "IPHAS DR2 H-alpha",
+          "coverage": false
+        }
+      ],
+      "priorDSS2": null,
+      "prior20261221": [],
+      "priorMOC": [
+        "legacy11",
+        "sky",
+        "legacy10"
+      ],
+      "newDeMCELS": {
+        "searchUrl": "https://datalab.noirlab.edu/data-explorer",
+        "position": "86.86958,-70.33775,rp122",
+        "searchSource": "DeMCELS DR1 image tiles",
+        "sizeDeg": 0.0083333,
+        "resultsShown": 0,
+        "visualReviewed": false,
+        "status": "UNRESOLVED_BACKEND_OFFLINE",
+        "evidence": "UI SYSTEMS OFFLINE; Error: unable to load catalogs; No Results Found after batch query. Cannot distinguish network/backend failure from data no coverage. No retries."
+      },
+      "newSkyMapper": {
+        "source": "CDS/P/Skymapper/DR4/color",
+        "imageURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FSkymapper%2FDR4%2Fcolor&width=512&height=512&projection=TAN&ra=86.86958&dec=-70.33775&fov=0.0083333333&coordsys=icrs&format=jpg",
+        "author": "SkyMapper Team, ANU; HiPS CDS T. Boch, CNRS/Unistra",
+        "license": "ODbL-1.0 (CDS HiPS layer)",
+        "licenseEvidence": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FSkymapper%2FDR4%2Fcolor&fmt=html&get=record",
+        "visualReviewed": true,
+        "coverage": true,
+        "centerBasis": "HASH catalogue coordinate; 30 arcsec field",
+        "quality": "Central color-noise smear and diffuse stellar sources; no distinctive PN.",
+        "visualIdentityConfirmed": false
+      },
+      "decision": "NOT_ADOPTED_CURRENT_ROUTE",
+      "closure": "SkyMapper rendered cutout now evaluated; do not repeat. No eligible candidate now; reopen only when an independently obtainable deeper DeMCELS/SMASH/VMC or dedicated calibrated image with explicit permission and morphology becomes available. No claim no image exists."
+    }
+  ],
+  "summary": {
+    "reviewed": 8,
+    "newImagesVisuallyReviewed": 8,
+    "adoptable": 0,
+    "notAdoptedCurrentRoute": 8,
+    "oldImagePairsRepeated": 0,
+    "demcelsBackendUnresolved": 8,
+    "astrobinAccessed": false,
+    "productionWritten": false,
+    "statusWritten": false
+  }
+}
