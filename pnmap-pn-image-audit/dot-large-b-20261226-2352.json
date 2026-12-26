@@ -1,0 +1,490 @@
+{
+  "batch": "dot-large-b-20261226-2352",
+  "date": "2026-12-26",
+  "startJST": "23:52",
+  "finishedReviewJST": "23:54",
+  "method": "No duplicate old survey comparison; exact audited HASH targets. 12 real JPEGs acquired once each using same 1.6×major FOV and actual visual contact sheets, 2732 re-fetch specifically requested publication QA. Dedicated source and license search. No AstroBin, no AI, no production or STATUS changes.",
+  "processed": 9,
+  "actualImageFetches": 12,
+  "selected": [
+    {
+      "id": "2931",
+      "name": "BMP J1613-5406",
+      "ra": 243.2585,
+      "dec": -54.10897,
+      "field": "8.93′ × 8.93′",
+      "reason": "VPHAS: low contrast red elongated N-S diffuse structure in crowded star field, consistent with independently published Hα shape; provisional candidate only.",
+      "quality": "provisional non-natural survey color; explicit label required",
+      "source": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&fmt=html&get=record",
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=400&height=400&projection=TAN&ra=243.2585&dec=-54.10897&fov=0.14888888888888888&coordsys=icrs&format=jpg",
+      "sha256": "b500a6740cf8ee768d1510ee1bbe0d0130ba266c724d51b31b2442f8df021563",
+      "newSurvey": "CDS/P/VPHAS/DR4/color",
+      "license": "CC BY 4.0 (VPHAS+), CDS HiPS ODbL1.0",
+      "licenseURL": "https://doi.org/10.18727/archive/65",
+      "credit": "VPHAS+ collaboration / ESO Science Archive (DOI:10.18727/archive/65) / CDS · CC BY 4.0 (VPHAS+); CDS HiPS DOI:10.26093/cds/aladin/vfrr-jh; ODbL 1.0 · HiPS2FITS rendered JPG from Halpha,u,g,r,i, HASH coordinate ICRS TAN center, no further transformation. Background correction using Montage (IPAC).",
+      "identityEvidence": "Fragkou et al. 2022 Fig.1 actually inspected (Manchester PDF p.3): continuum-divided SHS shows distinct north/south lobes, HASH 2931, PNG329.8−02.1, label BMP J1613-5406 and 335″ size; fig caption typo J1613-6406 corrected by screenshot and text. Paper CC BY4.0, but HASH screenshot rights/source overlays mean not using this figure as image. MEDIA INAF CC applies to text only, HKU image rights unestablished. VPHAS cutout shows centered pink/red diffuse lobes in the same orientation with no annotation or strong seam; independent survey image rather than paper figure."
+    },
+    {
+      "id": "2732",
+      "name": "PHR J1202-7001",
+      "ra": 180.73225,
+      "dec": -70.02306,
+      "field": "8.45′ × 8.45′",
+      "reason": "DECaPS visibly green incomplete broad shell at center, faint diffuse arcs without severe seam. Synthetic color optical/NIR not natural, provisional only.",
+      "quality": "provisional non-natural survey color; explicit label required",
+      "source": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FDECaPS%2FDR2%2Fcolor&fmt=html&get=record",
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDECaPS%2FDR2%2Fcolor&width=400&height=400&projection=TAN&ra=180.73225&dec=-70.02306&fov=0.1408888888888889&coordsys=icrs&format=jpg",
+      "sha256": "0710af6b3d8e8ca975db40fe4a920aaec5402dd11f2c4f6592b897aecc3bc2c2",
+      "newSurvey": "CDS/P/DECaPS/DR2/color",
+      "license": "ODbL 1.0 (CDS HiPS)",
+      "licenseURL": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "credit": "DECam Plane Survey / NOIRLab, DECaPS DR2 optical-near IR (g,r,z), CDS Aladin HiPS DOI:10.26093/cds/aladin/2pq9-w4b, contains information made available under ODbL 1.0 · Original HiPS2FITS rendered JPG, no further transformation; ICRS TAN center via API.",
+      "identityEvidence": "Old 0910 Hα crosscheck and 1010 prior225 provisional tally already established. New independent Ahumada et al. 2019 Table1 confirms PN G298.7−07.5, name variant PHR J1202−7000, diameter317″; CSPN12:02:55.46 −70:00:56.8 consistent HASH center. DECaPS JPEG re-fetched as requested for publication QA, no repeat DSS2/SHS."
+    }
+  ],
+  "held": 7,
+  "rows": [
+    {
+      "hashId": 32288,
+      "png": "051.5-01.7",
+      "name": "Dr 29",
+      "hashStatus": "L",
+      "ra": 293.19096,
+      "dec": 15.72016,
+      "major": 372,
+      "minor": null,
+      "prior20261226": {
+        "log": "pnmap-image-search-20261226-0910.json",
+        "decision": "HOLD - no candidate adopted"
+      },
+      "profileExists": true,
+      "priorReview": "0905/0910; 2732 candidate tally 1010",
+      "sources": [
+        "https://planetarynebulae.net/EN/page_np.php?id=532",
+        "https://www.applewood-astro.com/dr29.html"
+      ],
+      "identityEvidence": "PNnet lists Hα IPHAS and MDW (not prior source). Applewood dedicated widefield covers Dr29 and distinct IPHASX J193308.9+15535, no explicit transferable license. Existing Goodhew 103h source not re-searched.",
+      "candidates": [
+        {
+          "id": 32288,
+          "name": "Dr 29",
+          "survey": "CDS/P/IPHAS/DR2/Halpha",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FIPHAS%2FDR2%2FHalpha&width=400&height=400&projection=TAN&ra=293.19096&dec=15.72016&fov=0.16533333333333333&coordsys=icrs&format=jpg",
+          "ok": true,
+          "sha256": "034d86ee8e340e1850640ab52ec54b66952b93c0bf0ae2651404af65b79a0f72",
+          "width": 400,
+          "height": 400,
+          "contentType": "image/jpeg",
+          "nbytes": 33150,
+          "blank": false,
+          "notes": "IPHAS: strong multiple horizontal trails and vertical/tile seams; center not separable.",
+          "license": "ODbL 1.0 (CDS HiPS)",
+          "licenseURL": "https://opendatacommons.org/licenses/odbl/1-0/",
+          "sourceMetadata": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FIPHAS%2FDR2%2Fhalpha&fmt=html&get=record",
+          "credit": "IPHAS/INT; CDS HiPS"
+        }
+      ],
+      "status": "HOLD",
+      "decision": "no clear licensed alternative with definite PN signal"
+    },
+    {
+      "hashId": 23344,
+      "png": "058.8-16.9",
+      "name": "Kn 121",
+      "hashStatus": "T",
+      "ra": 310.50792,
+      "dec": 13.85417,
+      "major": 360,
+      "minor": 330,
+      "prior20261226": {
+        "log": "pnmap-image-search-20261226-0905.json",
+        "decision": "HOLD - no candidate adopted"
+      },
+      "profileExists": true,
+      "priorReview": "0905/0910; 2732 candidate tally 1010",
+      "sources": [
+        "https://www.lsr.hku.hk/wp-content/uploads/2020/05/Kronberger_Poster_APN-VII.pdf#page=1",
+        "https://academic.oup.com/mnras/article/517/4/6183/6764736",
+        "https://www.cloudynights.com/forums/topic/792920-kn-121/"
+      ],
+      "identityEvidence": "Kronberger poster KPNO4m color narrowband image confirmed but no explicit permission or isolated downloadable licensed image. MNRAS corroborates elliptical morphology and Goodhew deep work; pre-existing permission gap unchanged.",
+      "candidates": [
+        {
+          "id": 23344,
+          "name": "Kn 121",
+          "survey": "simg.de/P/NSNS/DR0_2/halpha",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=simg.de%2FP%2FNSNS%2FDR0_2%2Fhalpha&width=400&height=400&projection=TAN&ra=310.50792&dec=13.85417&fov=0.16&coordsys=icrs&format=jpg",
+          "ok": true,
+          "sha256": "8c0e267dc65b8b06cf20f3aedf8078766320f1da6829a721a032219c0b6df83e",
+          "width": 400,
+          "height": 400,
+          "contentType": "image/jpeg",
+          "nbytes": 19992,
+          "blank": false,
+          "notes": "NSNS: diffuse patchy noise/stars; cannot identify 6 arcmin ellipse.",
+          "license": "CC BY-NC-SA 4.0",
+          "licenseURL": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+          "sourceMetadata": "https://www.simg.de/nebulae3/dr0_2/",
+          "credit": "Stefan Ziegenbalg / NSNS DR0.2 Hα"
+        }
+      ],
+      "status": "HOLD",
+      "decision": "no clear licensed alternative with definite PN signal"
+    },
+    {
+      "hashId": 31779,
+      "png": "068.3+02.6",
+      "name": "Ou 7",
+      "hashStatus": "T",
+      "ra": 298.18925,
+      "dec": 32.42667,
+      "major": 342,
+      "minor": 192,
+      "prior20261226": {
+        "log": "pnmap-image-search-20261226-0905.json",
+        "decision": "HOLD - no candidate adopted"
+      },
+      "profileExists": true,
+      "priorReview": "0905/0910; 2732 candidate tally 1010",
+      "sources": [
+        "https://planetarynebulae.net/EN/page_np.php?id=172"
+      ],
+      "identityEvidence": "PNnet HASH31779/PNG068.3+02.6/5.7x3.2′ match. N. Outters SHO dedicated image explicitly ©N. Outters, page All rights reserved. OIII-dominant; Hα appearance insufficient.",
+      "candidates": [
+        {
+          "id": 31779,
+          "name": "Ou 7",
+          "survey": "simg.de/P/NSNS/DR0_2/halpha",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=simg.de%2FP%2FNSNS%2FDR0_2%2Fhalpha&width=400&height=400&projection=TAN&ra=298.18925&dec=32.42667&fov=0.15200000000000002&coordsys=icrs&format=jpg",
+          "ok": true,
+          "sha256": "624c917ac059562817aaa403ad8b997dcb89a8b8030064d084ecb4d030b035e6",
+          "width": 400,
+          "height": 400,
+          "contentType": "image/jpeg",
+          "nbytes": 22508,
+          "blank": false,
+          "notes": "NSNS: mottled diffuse emission and stars only; no independent outline corresponding to PN.",
+          "license": "CC BY-NC-SA 4.0",
+          "licenseURL": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+          "sourceMetadata": "https://www.simg.de/nebulae3/dr0_2/",
+          "credit": "Stefan Ziegenbalg / NSNS DR0.2 Hα"
+        }
+      ],
+      "status": "HOLD",
+      "decision": "no clear licensed alternative with definite PN signal"
+    },
+    {
+      "hashId": 2931,
+      "png": "329.8-02.1",
+      "name": "BMP J1613-5406",
+      "hashStatus": "T",
+      "ra": 243.2585,
+      "dec": -54.10897,
+      "major": 335,
+      "minor": 215,
+      "prior20261226": {
+        "log": "pnmap-image-search-20261226-0910.json",
+        "decision": "HOLD - no candidate adopted"
+      },
+      "profileExists": true,
+      "priorReview": "0905/0910; 2732 candidate tally 1010",
+      "sources": [
+        "https://doi.org/10.3390/galaxies10020044",
+        "https://pure.manchester.ac.uk/ws/files/215863471/galaxies_10_00044.pdf#page=3",
+        "https://www.nature.com/articles/s41550-019-0796-x",
+        "https://www.media.inaf.it/2019/06/26/peso-massimo/"
+      ],
+      "identityEvidence": "Fragkou et al. 2022 Fig.1 actually inspected (Manchester PDF p.3): continuum-divided SHS shows distinct north/south lobes, HASH 2931, PNG329.8−02.1, label BMP J1613-5406 and 335″ size; fig caption typo J1613-6406 corrected by screenshot and text. Paper CC BY4.0, but HASH screenshot rights/source overlays mean not using this figure as image. MEDIA INAF CC applies to text only, HKU image rights unestablished. VPHAS cutout shows centered pink/red diffuse lobes in the same orientation with no annotation or strong seam; independent survey image rather than paper figure.",
+      "candidates": [
+        {
+          "id": 2931,
+          "name": "BMP J1613-5406",
+          "survey": "CDS/P/VPHAS/DR4/color",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=400&height=400&projection=TAN&ra=243.2585&dec=-54.10897&fov=0.14888888888888888&coordsys=icrs&format=jpg",
+          "ok": true,
+          "sha256": "b500a6740cf8ee768d1510ee1bbe0d0130ba266c724d51b31b2442f8df021563",
+          "width": 400,
+          "height": 400,
+          "contentType": "image/jpeg",
+          "nbytes": 59401,
+          "blank": false,
+          "notes": "VPHAS: low contrast red elongated N-S diffuse structure in crowded star field, consistent with independently published Hα shape; provisional candidate only.",
+          "license": "CC BY 4.0 (VPHAS+), CDS HiPS ODbL1.0",
+          "licenseURL": "https://doi.org/10.18727/archive/65",
+          "sourceMetadata": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&fmt=html&get=record",
+          "credit": "VPHAS+ collaboration / ESO Science Archive (DOI:10.18727/archive/65) / CDS · CC BY 4.0 (VPHAS+); CDS HiPS DOI:10.26093/cds/aladin/vfrr-jh; ODbL 1.0 · HiPS2FITS rendered JPG from Halpha,u,g,r,i, HASH coordinate ICRS TAN center, no further transformation. Background correction using Montage (IPAC)."
+        },
+        {
+          "id": 2931,
+          "name": "BMP J1613-5406",
+          "survey": "CDS/P/Skymapper/DR4/color",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FSkymapper%2FDR4%2Fcolor&width=400&height=400&projection=TAN&ra=243.2585&dec=-54.10897&fov=0.14888888888888888&coordsys=icrs&format=jpg",
+          "ok": true,
+          "sha256": "8fa1b92afc44390e1ec360dd12a853eb63a491626a663f0de6c32d03205d5179",
+          "width": 400,
+          "height": 400,
+          "contentType": "image/jpeg",
+          "nbytes": 61280,
+          "blank": false,
+          "notes": "SkyMapper: stellar field dominates; central extended source not distinguishable.",
+          "license": "ODbL 1.0",
+          "licenseURL": "https://opendatacommons.org/licenses/odbl/1-0/",
+          "sourceMetadata": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FSkymapper%2FDR4%2Fcolor&fmt=html&get=record",
+          "credit": "SkyMapper Team / ANU; DR4, CDS HiPS ODbL"
+        }
+      ],
+      "status": "PROVISIONAL_ADOPT_CANDIDATE",
+      "decision": "VPHAS: low contrast red elongated N-S diffuse structure in crowded star field, consistent with independently published Hα shape; provisional candidate only."
+    },
+    {
+      "hashId": 33847,
+      "png": "345.5+01.2",
+      "name": "DeGaPe 81",
+      "hashStatus": "T",
+      "ra": 255.14213,
+      "dec": -40.13934,
+      "major": 330,
+      "minor": null,
+      "prior20261226": {
+        "log": "pnmap-image-search-20261226-0910.json",
+        "decision": "HOLD - no candidate adopted"
+      },
+      "profileExists": true,
+      "priorReview": "0905/0910; 2732 candidate tally 1010",
+      "sources": [
+        "https://planetarynebulae.net/EN/page_np.php?id=1213",
+        "https://planetarynebulae.net/FR/page_article.php?id=57"
+      ],
+      "identityEvidence": "Exact HASH/PNG and central star coordinates. APO Team OIII/SHO and Capella Team HORGB dedicated images explicitly copyrighted; PNnet All Rights Reserved. OIII discovery east of IC4628 confirmed, no re-use license.",
+      "candidates": [
+        {
+          "id": 33847,
+          "name": "DeGaPe 81",
+          "survey": "CDS/P/VPHAS/DR4/color",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=400&height=400&projection=TAN&ra=255.14213&dec=-40.13934&fov=0.14666666666666667&coordsys=icrs&format=jpg",
+          "ok": true,
+          "sha256": "23f5fa94291c28a73156d01fa916828d11fa5b1b9c14ee51f573afee2d97eac5",
+          "width": 400,
+          "height": 400,
+          "contentType": "image/jpeg",
+          "nbytes": 16752,
+          "blank": false,
+          "notes": "VPHAS: faint red background and rectangular dark region; target not visually separable.",
+          "license": "CC BY 4.0 (VPHAS+), CDS HiPS ODbL1.0",
+          "licenseURL": "https://doi.org/10.18727/archive/65",
+          "sourceMetadata": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&fmt=html&get=record",
+          "credit": "VPHAS+ collaboration / ESO Science Archive (DOI:10.18727/archive/65) / CDS · CC BY 4.0 (VPHAS+); CDS HiPS DOI:10.26093/cds/aladin/vfrr-jh; ODbL 1.0 · HiPS2FITS rendered JPG from Halpha,u,g,r,i, HASH coordinate ICRS TAN center, no further transformation. Background correction using Montage (IPAC)."
+        },
+        {
+          "id": 33847,
+          "name": "DeGaPe 81",
+          "survey": "CDS/P/Skymapper/DR4/color",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FSkymapper%2FDR4%2Fcolor&width=400&height=400&projection=TAN&ra=255.14213&dec=-40.13934&fov=0.14666666666666667&coordsys=icrs&format=jpg",
+          "ok": true,
+          "sha256": "a2ca97e92f05033b5aafa6b53b8525fa0275271a193c8d7f68e5dac94a9e04fc",
+          "width": 400,
+          "height": 400,
+          "contentType": "image/jpeg",
+          "nbytes": 31738,
+          "blank": false,
+          "notes": "SkyMapper: stars and diffuse brown background; no centered shell.",
+          "license": "ODbL 1.0",
+          "licenseURL": "https://opendatacommons.org/licenses/odbl/1-0/",
+          "sourceMetadata": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FSkymapper%2FDR4%2Fcolor&fmt=html&get=record",
+          "credit": "SkyMapper Team / ANU; DR4, CDS HiPS ODbL"
+        }
+      ],
+      "status": "HOLD",
+      "decision": "no clear licensed alternative with definite PN signal"
+    },
+    {
+      "hashId": 2732,
+      "png": "298.7-07.5",
+      "name": "PHR J1202-7001",
+      "hashStatus": "T",
+      "ra": 180.73225,
+      "dec": -70.02306,
+      "major": 317,
+      "minor": 220,
+      "prior20261226": {
+        "log": "pnmap-image-search-20261226-0910.json",
+        "decision": "HOLD - no candidate adopted"
+      },
+      "profileExists": true,
+      "priorReview": "0905/0910; 2732 candidate tally 1010",
+      "sources": [
+        "https://doi.org/10.3847/1538-4357/ab3797",
+        "https://sedici.unlp.edu.ar/bitstream/handle/10915/124794/021-837-953-240-924.pdf-PDFA.pdf.pdf?sequence=1#page=2"
+      ],
+      "identityEvidence": "Old 0910 Hα crosscheck and 1010 prior225 provisional tally already established. New independent Ahumada et al. 2019 Table1 confirms PN G298.7−07.5, name variant PHR J1202−7000, diameter317″; CSPN12:02:55.46 −70:00:56.8 consistent HASH center. DECaPS JPEG re-fetched as requested for publication QA, no repeat DSS2/SHS.",
+      "candidates": [
+        {
+          "id": 2732,
+          "name": "PHR J1202-7001",
+          "survey": "CDS/P/DECaPS/DR2/color",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDECaPS%2FDR2%2Fcolor&width=400&height=400&projection=TAN&ra=180.73225&dec=-70.02306&fov=0.1408888888888889&coordsys=icrs&format=jpg",
+          "ok": true,
+          "sha256": "0710af6b3d8e8ca975db40fe4a920aaec5402dd11f2c4f6592b897aecc3bc2c2",
+          "width": 400,
+          "height": 400,
+          "contentType": "image/jpeg",
+          "nbytes": 55169,
+          "blank": false,
+          "notes": "DECaPS visibly green incomplete broad shell at center, faint diffuse arcs without severe seam. Synthetic color optical/NIR not natural, provisional only.",
+          "license": "ODbL 1.0 (CDS HiPS)",
+          "licenseURL": "https://opendatacommons.org/licenses/odbl/1-0/",
+          "sourceMetadata": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FDECaPS%2FDR2%2Fcolor&fmt=html&get=record",
+          "credit": "DECam Plane Survey / NOIRLab, DECaPS DR2 optical-near IR (g,r,z), CDS Aladin HiPS DOI:10.26093/cds/aladin/2pq9-w4b, contains information made available under ODbL 1.0 · Original HiPS2FITS rendered JPG, no further transformation; ICRS TAN center via API."
+        }
+      ],
+      "status": "PROVISIONAL_ADOPT_CANDIDATE",
+      "decision": "DECaPS visibly green incomplete broad shell at center, faint diffuse arcs without severe seam. Synthetic color optical/NIR not natural, provisional only."
+    },
+    {
+      "hashId": 2763,
+      "png": "303.3+00.0",
+      "name": "PHR J1255-6251",
+      "hashStatus": "T",
+      "ra": 193.82396,
+      "dec": -62.85056,
+      "major": 315,
+      "minor": 180,
+      "prior20261226": {
+        "log": "pnmap-image-search-20261226-0910.json",
+        "decision": "HOLD - no candidate adopted"
+      },
+      "profileExists": true,
+      "priorReview": "0905/0910; 2732 candidate tally 1010",
+      "sources": [
+        "https://simbad.idia.ac.za/simbad/sim-id?Ident=%403877862&Name=PHR+J1255-6251&submit=submit"
+      ],
+      "identityEvidence": "SIMBAD PN G303.3+00.0 exact; no separately licensed dedicated image.",
+      "candidates": [
+        {
+          "id": 2763,
+          "name": "PHR J1255-6251",
+          "survey": "CDS/P/VPHAS/DR4/color",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=400&height=400&projection=TAN&ra=193.82396&dec=-62.85056&fov=0.14&coordsys=icrs&format=jpg",
+          "ok": true,
+          "sha256": "e8b1080d00ea2361a762b14eb2a158c0d308c145c3cc290215872bad3ace27e1",
+          "width": 400,
+          "height": 400,
+          "contentType": "image/jpeg",
+          "nbytes": 32198,
+          "blank": false,
+          "notes": "VPHAS: dark star field, very faint reddish background; no definite central PN shape.",
+          "license": "CC BY 4.0 (VPHAS+), CDS HiPS ODbL1.0",
+          "licenseURL": "https://doi.org/10.18727/archive/65",
+          "sourceMetadata": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&fmt=html&get=record",
+          "credit": "VPHAS+ collaboration / ESO Science Archive (DOI:10.18727/archive/65) / CDS · CC BY 4.0 (VPHAS+); CDS HiPS DOI:10.26093/cds/aladin/vfrr-jh; ODbL 1.0 · HiPS2FITS rendered JPG from Halpha,u,g,r,i, HASH coordinate ICRS TAN center, no further transformation. Background correction using Montage (IPAC)."
+        },
+        {
+          "id": 2763,
+          "name": "PHR J1255-6251",
+          "survey": "CDS/P/Skymapper/DR4/color",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FSkymapper%2FDR4%2Fcolor&width=400&height=400&projection=TAN&ra=193.82396&dec=-62.85056&fov=0.14&coordsys=icrs&format=jpg",
+          "ok": true,
+          "sha256": "97db4367aac79fce646ac9ac85ec3e4a114bc5095429d79a3238cf40b09c6403",
+          "width": 400,
+          "height": 400,
+          "contentType": "image/jpeg",
+          "nbytes": 45336,
+          "blank": false,
+          "notes": "SkyMapper: dense star field; PN not resolved from stars.",
+          "license": "ODbL 1.0",
+          "licenseURL": "https://opendatacommons.org/licenses/odbl/1-0/",
+          "sourceMetadata": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FSkymapper%2FDR4%2Fcolor&fmt=html&get=record",
+          "credit": "SkyMapper Team / ANU; DR4, CDS HiPS ODbL"
+        }
+      ],
+      "status": "HOLD",
+      "decision": "no clear licensed alternative with definite PN signal"
+    },
+    {
+      "hashId": 8331,
+      "png": "182.3-03.7",
+      "name": "IPHASX J053650.8+245616",
+      "hashStatus": "L",
+      "ra": 84.21179,
+      "dec": 24.93797,
+      "major": 300,
+      "minor": 225,
+      "prior20261226": {
+        "log": "pnmap-image-search-20261226-0910.json",
+        "decision": "HOLD - no candidate adopted"
+      },
+      "profileExists": false,
+      "priorReview": "0905/0910; 2732 candidate tally 1010",
+      "sources": [
+        "https://www.iphas.org/data.html",
+        "https://arxiv.org/abs/1407.0109"
+      ],
+      "identityEvidence": "Public imaging archive and IPHAS extended PN paper are available; no specifically licensed dedicated image for this exact designation established.",
+      "candidates": [
+        {
+          "id": 8331,
+          "name": "IPHASX J053650.8+245616",
+          "survey": "CDS/P/IPHAS/DR2/Halpha",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FIPHAS%2FDR2%2FHalpha&width=400&height=400&projection=TAN&ra=84.21179&dec=24.93797&fov=0.13333333333333333&coordsys=icrs&format=jpg",
+          "ok": true,
+          "sha256": "0db5be91036350bc01d7bb56f891ff4390b6507af691c5ab113f5b51a004359d",
+          "width": 400,
+          "height": 400,
+          "contentType": "image/jpeg",
+          "nbytes": 34176,
+          "blank": false,
+          "notes": "IPHAS: prominent tiled vertical and horizontal seam dominates; faint patch insufficient.",
+          "license": "ODbL 1.0 (CDS HiPS)",
+          "licenseURL": "https://opendatacommons.org/licenses/odbl/1-0/",
+          "sourceMetadata": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FIPHAS%2FDR2%2Fhalpha&fmt=html&get=record",
+          "credit": "IPHAS/INT; CDS HiPS"
+        }
+      ],
+      "status": "HOLD",
+      "decision": "no clear licensed alternative with definite PN signal"
+    },
+    {
+      "hashId": 33562,
+      "png": "126.0-02.7",
+      "name": "MoMiJi 1",
+      "hashStatus": "L",
+      "ra": 19.18608,
+      "dec": 60.01464,
+      "major": 300,
+      "minor": null,
+      "prior20261226": {
+        "log": "pnmap-image-search-20261226-0910.json",
+        "decision": "HOLD - no candidate adopted"
+      },
+      "profileExists": false,
+      "priorReview": "0905/0910; 2732 candidate tally 1010",
+      "sources": [
+        "https://planetarynebulae.net/EN/page_np.php?id=1086",
+        "https://utkarshmishraimagi.wixsite.com/astrophotography/post/mohan-mishra-jimenez-1-newly-discovered-probable-planetary-nebula-in-cassiopea"
+      ],
+      "identityEvidence": "Discoverer describes >30h HaOIII/LRGB and signal only very faint Hα near IC63, exact PNG 126.0−02.7. Dedicated processing with Marcel Drechsler, no explicit reuse permission.",
+      "candidates": [
+        {
+          "id": 33562,
+          "name": "MoMiJi 1",
+          "survey": "CDS/P/IPHAS/DR2/Halpha",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FIPHAS%2FDR2%2FHalpha&width=400&height=400&projection=TAN&ra=19.18608&dec=60.01464&fov=0.13333333333333333&coordsys=icrs&format=jpg",
+          "ok": true,
+          "sha256": "0068a97d99356d033b3f05c5d025b47c69b5fd445a74aa297671a6f8db5ff6bd",
+          "width": 400,
+          "height": 400,
+          "contentType": "image/jpeg",
+          "nbytes": 22039,
+          "blank": false,
+          "notes": "IPHAS: very large tile brightness step with traces of artifacts; center nebulosity not uniquely distinguishable.",
+          "license": "ODbL 1.0 (CDS HiPS)",
+          "licenseURL": "https://opendatacommons.org/licenses/odbl/1-0/",
+          "sourceMetadata": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FIPHAS%2FDR2%2Fhalpha&fmt=html&get=record",
+          "credit": "IPHAS/INT; CDS HiPS"
+        }
+      ],
+      "status": "HOLD",
+      "decision": "no clear licensed alternative with definite PN signal"
+    }
+  ]
+}
