@@ -1,0 +1,15 @@
+# 別サーベイ差替 2026-12-26
+
+127件比較、明確な改善11件のみ差替。
+
+- HASH 902 IC 2621 → CDS/P/VPHAS/DR4/color: 星密集と白飛びが減り対象が明瞭。https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=400&height=400&projection=TAN&ra=165.0838&dec=-65.24938&fov=0.016666666666666666&coordsys=icrs&format=jpg
+- HASH 23463 Pa 59 → CDS/P/PanSTARRS/DR1/color-z-zg-g: 右側の明帯が消え淡い対象が見える。https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-z-zg-g&width=400&height=400&projection=TAN&ra=18.6625&dec=61.32889&fov=0.016666666666666666&coordsys=icrs&format=jpg
+- HASH 31812 CTIOJ180755.67-264114.1 → CDS/P/VPHAS/DR4/color: 星密集が解消し赤い対象が明瞭。https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=400&height=400&projection=TAN&ra=271.98196&dec=-26.68725&fov=0.016666666666666666&coordsys=icrs&format=jpg
+- HASH 32235 Dr 32 → CDS/P/PanSTARRS/DR1/color-z-zg-g: 横線が消え青い対象が見える。https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-z-zg-g&width=400&height=400&projection=TAN&ra=83.52788&dec=39.93422&fov=0.016666666666666666&coordsys=icrs&format=jpg
+- HASH 4789 PM 1-262 → CDS/P/IPHAS/DR2/Halpha: 中央の円盤状対象が孤立して判読可能。https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FIPHAS%2FDR2%2FHalpha&width=400&height=400&projection=TAN&ra=283.25822&dec=6.73759&fov=0.016666666666666666&coordsys=icrs&format=jpg
+- HASH 4959 PM 1-82 → CDS/P/VPHAS/DR4/color: 暗背景に赤い対象が分離。https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=400&height=400&projection=TAN&ra=216.02681&dec=-59.8406&fov=0.016666666666666666&coordsys=icrs&format=jpg
+- HASH 10156 IPHAS J201954.23+430559.6 → CDS/P/IPHAS/DR2/Halpha: 対象が孤立して判読可能。https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FIPHAS%2FDR2%2FHalpha&width=400&height=400&projection=TAN&ra=304.97595&dec=43.09989&fov=0.016666666666666666&coordsys=icrs&format=jpg
+- HASH 23056 Pre 6 → CDS/P/IPHAS/DR2/Halpha: 中央の拡がった対象が単独で判読可能。https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FIPHAS%2FDR2%2FHalpha&width=400&height=400&projection=TAN&ra=290.12525&dec=16.39264&fov=0.016666666666666666&coordsys=icrs&format=jpg
+- HASH 23381 Kn 98 → CDS/P/VPHAS/DR4/color: 暗背景に赤い対象が孤立。https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=400&height=400&projection=TAN&ra=256.58167&dec=-43.25917&fov=0.016666666666666666&coordsys=icrs&format=jpg
+- HASH 33004 MPA1736-2715 → CDS/P/PanSTARRS/DR1/color-z-zg-g: 橙色円盤状対象が大きく明瞭。https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-z-zg-g&width=400&height=400&projection=TAN&ra=264.12343&dec=-27.25568&fov=0.016666666666666666&coordsys=icrs&format=jpg
+- HASH 33596 Sl 3 → CDS/P/VPHAS/DR4/color: 暗背景に赤い対象が孤立。https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=400&height=400&projection=TAN&ra=256.822&dec=-42.78998&fov=0.016666666666666666&coordsys=icrs&format=jpg
