@@ -914,6 +914,15 @@ const astrobinReviewedTerms=new Map([
  ["341.2-24.6",["PK 341-24.1","PK341-24.1","ESO 184-18","ESO184-18","PK 341-24 1","PN G341.2-24.6","PN G 341.2-24.6","PNG 341.2-24.6"]], // Lo 18 verified title/description option r05
 ["068.3+02.6",["PN Ou 7","planetary nebula Ou 7","OU-7, OU-8","Outters 7","PN G068.3+02.6","PNG 068.3+02.6"]], // Ou 7 revalidated 2026-12-25 r08
 ]);
+function astrobinPNURL(p){
+ const id=p.hashMatchedAs||p.id;
+ const canonical=hashById.get(id)||p;
+ const audited=window.PNMAP_ASTROBIN_AUDITED_20261226?.get(Number(canonical.hashId));
+ if(audited && audited[0]===id && Number(canonical.hashId)===Number(p.hashId)){
+  return astrobinAnyURL(audited[1],{matchType:audited[2],onlySearchInTitlesAndDescriptions:audited[3]});
+ }
+ return astrobinAnyURL(astrobinPNQuery(p),astrobinReviewedOptions.get(id)||{});
+}
 function astrobinPNQuery(p){
  const id=p.hashMatchedAs||p.id,canonical=hashById.get(id)||p;
  const reviewed=astrobinReviewedTerms.get(id);
@@ -2475,7 +2484,7 @@ const preferred=primaryPNName(p), featured=(p.commonNames||[]).filter(a=>lang===
 
 // Never send abbreviated Minkowski names (e.g., M 1-4) to AstroBin:
 // the search service can mistake them for Messier M1 (the Crab Nebula).
-const searchUrl=astrobinAnyURL(astrobinPNQuery(p),astrobinReviewedOptions.get(p.hashMatchedAs||p.id)||{});
+const searchUrl=astrobinPNURL(p);
 renderObservation(p);
 const photoAstrobin=$('photoAstrobin');photoAstrobin.href=searchUrl;photoAstrobin.textContent=tr('astrobin')+' ↗';photoAstrobin.style.display='inline-block';
 const fields=[[tr('detailAngular'),Number.isFinite(p.major)?arcLabel(p.major)+(Number.isFinite(p.minor)?' × '+arcLabel(p.minor):''):p.theta?arcLabel(2*p.theta):'–'],[tr('detailDistance'),Number.isFinite(p.d)?rnd(p.d,3)+' kpc<br><span class="small">(+'+rnd(p.distE,3)+' / −'+rnd(p.diste,3)+' kpc)</span>':(lang==='ja'?'–（HASHに距離データなし）':'– (distance not available in HASH)')],[tr('detailSurface'),rnd(logHbetaSurfaceBrightness(p),2)+'<br><span class="small">erg s⁻¹ cm⁻² arcsec⁻²（log₁₀）</span>'],[tr('detailHbeta'),rnd(p.M,2)],[tr('detailPosition'),rnd(p.x,3)+' / '+rnd(p.y,3)+' / '+rnd(p.z,3)+' kpc'],[lang==='ja'?'赤経・赤緯（J2000）':'RA / Dec (J2000)',
