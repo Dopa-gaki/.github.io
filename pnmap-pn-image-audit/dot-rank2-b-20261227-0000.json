@@ -1,0 +1,527 @@
+{
+  "batch": "dot-rank2-b-20261227-0000",
+  "scope": "8 assigned rank-2 existing image improvements",
+  "startJST": "2026-12-27T00:00:00+09:00",
+  "endJST": "2026-12-27T00:02:24+09:00",
+  "elapsedSecondsApprox": 144,
+  "priorRead": [
+    "STATUS.md",
+    "visual-review-184-20261226.json",
+    "dss2-improve-20261226.json"
+  ],
+  "methods": "No AstroBin, no AI-generated images, no re-fetch original/DSS2; alternative cutouts centered on HASH, actual JPEG visually inspected, compare against prior visual audit. Unlicensed literature or private sites not used.",
+  "counts": {
+    "assigned": 8,
+    "adopt": 0,
+    "hold": 8,
+    "cutoutsAttempted": 17,
+    "cutoutsRetrieved": 13
+  },
+  "selected": [],
+  "licenses": {
+    "CDS/P/HST/color": {
+      "license": "ODbL1.0",
+      "sourceMetadata": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FHST%2Fcolor&fmt=html&get=record",
+      "credit": "T. Boch/CDS; based on NASA/ESA Hubble Space Telescope observations, STScI archive. STScI is operated by AURA under NASA contract NAS 5-26555; experimental composite."
+    },
+    "CDS/P/HST/wideV": {
+      "license": "Not independently verified; not selected"
+    },
+    "CDS/P/PanSTARRS/DR1/color-i-r-g": {
+      "license": "ODbL 1.0",
+      "sourceMetadata": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&fmt=html&get=record",
+      "credit": "PS1 Science Consortium, Chambers et al. 2016, CDS"
+    },
+    "CDS/P/Skymapper/DR4/color": {
+      "license": "ODbL 1.0",
+      "sourceMetadata": "https://skymapper.anu.edu.au/how-to-cite/",
+      "credit": "SkyMapper Team / ANU, Onken et al. 2024 PASA 41 e061, DOI:10.25914/5M47-S621; CDS"
+    },
+    "CDS/P/DECaPS/DR2/color": {
+      "license": "Prior survey license recorded in preceding audit; not selected"
+    },
+    "simg.de/P/NSNS/DR0_2/halpha": {
+      "license": "CC BY-NC-SA4.0",
+      "sourceMetadata": "https://www.simg.de/nebulae3/dr0_2/"
+    }
+  },
+  "rows": [
+    {
+      "id": "996",
+      "name": "Hen 2-113",
+      "catalogId": "321.0+03.9",
+      "rank": 2,
+      "note": "中心と周囲の赤い光芒が強い",
+      "next": "座標を重ね，高解像度画像や狭帯域画像と比較",
+      "major": 33,
+      "survey": "CDS/P/VPHAS/DR4/color",
+      "ra": 224.97301,
+      "dec": -54.302,
+      "field": "1.00′ × 1.00′",
+      "sha": "006c76bb210fbce71a5154782214abc570f24992f9b8db090aa8092237bc8ee6",
+      "centralWhite": 446,
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=400&height=400&projection=TAN&ra=224.97301&dec=-54.302&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+      "credit": "VPHAS+ collaboration / ESO Science Archive / CDS · CC BY 4.0 (VPHAS+); CDS HiPS ODbL 1.0 · HiPS2FITS rendered JPG, HASH coordinate ICRS TAN center, no further transformation.",
+      "licenseURL": "https://doi.org/10.18727/archive/65",
+      "decision": "HOLD_KEEP_EXISTING",
+      "selected": null,
+      "alternatives": [
+        {
+          "id": "996",
+          "name": "Hen 2-113",
+          "survey": "CDS/P/HST/color",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FHST%2Fcolor&width=400&height=400&projection=TAN&ra=224.97301&dec=-54.302&fov=0.002777777777777778&coordsys=icrs&format=jpg",
+          "ok": true,
+          "sha256": "7f35c227a4443c85f80b5bb543a8a4277020ac68c634f7228e724cdaac847434",
+          "width": 400,
+          "height": 400,
+          "contentType": "image/jpeg",
+          "nbytes": 25862,
+          "blank": false,
+          "visual": "10″ field crops 33″ catalogue extent; white saturated central object, faint halo/no detail"
+        },
+        {
+          "id": "996",
+          "name": "Hen 2-113",
+          "survey": "CDS/P/HST/wideV",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FHST%2FwideV&width=400&height=400&projection=TAN&ra=224.97301&dec=-54.302&fov=0.002777777777777778&coordsys=icrs&format=jpg",
+          "ok": true,
+          "sha256": "b9e73de99137534298264e23e29dd566f98b4c6716712c73d81a479df1721451",
+          "width": 400,
+          "height": 400,
+          "contentType": "image/jpeg",
+          "nbytes": 7287,
+          "blank": false,
+          "visual": "10″ field crops 33″ catalogue extent; saturated core, black background and diffraction; grayscale"
+        },
+        {
+          "id": "996",
+          "name": "Hen 2-113",
+          "survey": "CDS/P/DECaPS/DR2/color",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDECaPS%2FDR2%2Fcolor&width=400&height=400&projection=TAN&ra=224.97301&dec=-54.302&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+          "ok": true,
+          "sha256": "2f1142a3ef6bb37ce7bc207a07d4bcb5b7800ee73fd8395c496b95d677ce84d6",
+          "width": 400,
+          "height": 400,
+          "contentType": "image/jpeg",
+          "nbytes": 30991,
+          "blank": false,
+          "visual": "Dense star field, bright blown central image and streak/stripe"
+        }
+      ],
+      "sources": [
+        [
+          "https://simbad.harvard.edu/simbad/sim-id?Ident=Hen+2-113",
+          "Exact coordinates"
+        ],
+        [
+          "https://physics.mq.edu.au/~ashkbiz/publications/2015MNRAS.449L..56D.pdf",
+          "HST morphology paper, F814W, not adopted figure"
+        ],
+        [
+          "https://arxiv.org/abs/1101.2214",
+          "PK321+03#1 HST figure 117, reuse not verified"
+        ],
+        [
+          "https://academic.oup.com/mnras/article/417/1/32/978996",
+          "Core rings and halo morphology"
+        ]
+      ],
+      "reason": "HST core saturates and its 10″ crop misses catalogue extent; DECaPS clipped/streaked."
+    },
+    {
+      "id": "2171",
+      "name": "PHR J1804-2757",
+      "catalogId": "002.9-03.0",
+      "rank": 2,
+      "note": "淡い赤の広がりが輝星に近接",
+      "next": "座標を重ね，高解像度画像や狭帯域画像と比較",
+      "major": 37,
+      "survey": "CDS/P/VPHAS/DR4/color",
+      "ra": 271.072,
+      "dec": -27.9547,
+      "field": "1.00′ × 1.00′",
+      "sha": "b451355613f580a8ba1313ec41f82d5f44e9bcba82a0301a80d7ead4140a2a36",
+      "centralWhite": 0,
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=400&height=400&projection=TAN&ra=271.072&dec=-27.9547&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+      "credit": "VPHAS+ collaboration / ESO Science Archive / CDS · CC BY 4.0 (VPHAS+); CDS HiPS ODbL 1.0 · HiPS2FITS rendered JPG, HASH coordinate ICRS TAN center, no further transformation.",
+      "licenseURL": "https://doi.org/10.18727/archive/65",
+      "decision": "HOLD_KEEP_EXISTING",
+      "selected": null,
+      "alternatives": [
+        {
+          "id": "2171",
+          "name": "PHR J1804-2757",
+          "survey": "CDS/P/DECaPS/DR2/color",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDECaPS%2FDR2%2Fcolor&width=400&height=400&projection=TAN&ra=271.072&dec=-27.9547&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+          "ok": true,
+          "sha256": "3ff45868db434ffb228c5cdbef92237b519fb840c2e9bcb2237e51270313de85",
+          "width": 400,
+          "height": 400,
+          "contentType": "image/jpeg",
+          "nbytes": 31214,
+          "blank": false,
+          "visual": "Severe horizontal survey seam and cyan field mismatch, object not clear"
+        },
+        {
+          "id": "2171",
+          "name": "PHR J1804-2757",
+          "survey": "CDS/P/Skymapper/DR4/color",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FSkymapper%2FDR4%2Fcolor&width=400&height=400&projection=TAN&ra=271.072&dec=-27.9547&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+          "ok": true,
+          "sha256": "8267b9a1862a8ef6516729af2ffb64b3da3581fd8cd0a21137342ee5a0f8c7cd",
+          "width": 400,
+          "height": 400,
+          "contentType": "image/jpeg",
+          "nbytes": 25650,
+          "blank": false,
+          "visual": "Blurred star field, target not separable"
+        }
+      ],
+      "sources": [],
+      "reason": "Alternative surveys lack distinguishable target and DECaPS has gross seam."
+    },
+    {
+      "id": "4558",
+      "name": "RWT 152",
+      "catalogId": "219.2+07.5",
+      "rank": 2,
+      "note": "明るい中心に暗い点が残る",
+      "next": "座標を重ね，高解像度画像や狭帯域画像と比較",
+      "major": 27.5,
+      "survey": "CDS/P/PanSTARRS/DR1/color-z-zg-g",
+      "ra": 112.494,
+      "dec": -2.11042,
+      "field": "1.00′ × 1.00′",
+      "sha": "0843e320a8a922c98131d3430ac5390ca6a856857b22b81b1231aba56495b9e3",
+      "centralWhite": 16,
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-z-zg-g&width=400&height=400&projection=TAN&ra=112.494&dec=-2.11042&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+      "credit": "Pan-STARRS1 Science Consortium, PS1 DR1 (i,r,g), Chambers et al. 2016; CDS Aladin HiPS DOI 10.26093/cds/aladin/598a-0e. Contains information made available under ODbL 1.0. · HiPS2FITS rendered JPG; ICRS TAN centered on HASH coordinates; unmodified image, field and color as provider generated.",
+      "licenseURL": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "decision": "HOLD_KEEP_EXISTING",
+      "selected": null,
+      "alternatives": [
+        {
+          "id": "4558",
+          "name": "RWT 152",
+          "survey": "CDS/P/PanSTARRS/DR1/color-i-r-g",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=400&height=400&projection=TAN&ra=112.494&dec=-2.11042&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+          "ok": true,
+          "sha256": "52c503a9082624456473d33aa54ebab280ce3d520958a212c760060135c57b14",
+          "width": 400,
+          "height": 400,
+          "contentType": "image/jpeg",
+          "nbytes": 31733,
+          "blank": false,
+          "visual": "Bright central star with magenta dark core and green streak; equatorial/bipolar nebular structure not resolved"
+        },
+        {
+          "id": "4558",
+          "name": "RWT 152",
+          "survey": "CDS/P/Skymapper/DR4/color",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FSkymapper%2FDR4%2Fcolor&width=400&height=400&projection=TAN&ra=112.494&dec=-2.11042&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+          "ok": false,
+          "error": "<urlopen error timed out>",
+          "visual": "fetch timeout; uninspected"
+        }
+      ],
+      "sources": [
+        [
+          "https://academic.oup.com/mnras/article/462/4/3945/2589892",
+          "RWT152 bipolar morphology; reusable figure license unverified"
+        ],
+        [
+          "https://arxiv.org/abs/1608.01258",
+          "Primary research preprint"
+        ]
+      ],
+      "reason": "i-r-g retains central artifact; research morphology cannot be verified in this rendering; SkyMapper timeout."
+    },
+    {
+      "id": "8261",
+      "name": "IPHASX J231546.1+605551",
+      "catalogId": "111.5+00.1",
+      "rank": 2,
+      "note": "淡い構造が背景と分離しにくい",
+      "next": "座標を重ね，高解像度画像や狭帯域画像と比較",
+      "major": 60,
+      "survey": "CDS/P/IPHAS/DR2/Halpha",
+      "ra": 348.94231,
+      "dec": 60.93094,
+      "field": "1.60′ × 1.60′",
+      "sha": "157d9bae93349d9cd4946a2d915e2f6562f7298c3948b2bbbc3c1769fda58f10",
+      "centralWhite": 9,
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FIPHAS%2FDR2%2FHalpha&width=400&height=400&projection=TAN&ra=348.94231&dec=60.93094&fov=0.02666666666666667&coordsys=icrs&format=jpg",
+      "credit": "IPHAS collaboration / CDS Aladin HiPS · ODbL 1.0 (CDS HiPS) · HiPS2FITS rendered JPG, HASH coordinate ICRS TAN center, no further transformation.",
+      "licenseURL": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "decision": "HOLD_KEEP_EXISTING",
+      "selected": null,
+      "alternatives": [
+        {
+          "id": "8261",
+          "name": "IPHASX J231546.1+605551",
+          "survey": "CDS/P/PanSTARRS/DR1/color-i-r-g",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=400&height=400&projection=TAN&ra=348.94231&dec=60.93094&fov=0.02666666666666667&coordsys=icrs&format=jpg",
+          "ok": false,
+          "error": "<urlopen error timed out>",
+          "visual": "fetch timeout; uninspected"
+        },
+        {
+          "id": "8261",
+          "name": "IPHASX J231546.1+605551",
+          "survey": "simg.de/P/NSNS/DR0_2/halpha",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=simg.de%2FP%2FNSNS%2FDR0_2%2Fhalpha&width=400&height=400&projection=TAN&ra=348.94231&dec=60.93094&fov=0.02666666666666667&coordsys=icrs&format=jpg",
+          "ok": false,
+          "error": "<urlopen error timed out>",
+          "visual": "fetch timeout; uninspected"
+        }
+      ],
+      "sources": [
+        [
+          "https://arxiv.org/abs/1407.0109",
+          "IPHAS PN release"
+        ],
+        [
+          "https://academic.oup.com/mnras/article/508/2/1599/6373477",
+          "IPHAS study; exact designation not found in available text"
+        ]
+      ],
+      "reason": "Both new cutouts timeout; exact dedicated licensed image not verified."
+    },
+    {
+      "id": "8314",
+      "name": "IPHASX J051733.3+393027",
+      "catalogId": "167.9+00.9",
+      "rank": 2,
+      "note": "縦長の淡い構造が暗い背景に紛れる",
+      "next": "同一座標を別サーベイで比較し，継ぎ目のない画像を探す",
+      "major": 65,
+      "survey": "CDS/P/IPHAS/DR2/Halpha",
+      "ra": 79.38892,
+      "dec": 39.50765,
+      "field": "1.73′ × 1.73′",
+      "sha": "8bf4c56c70c5cdaa36f3c949b5457b3fd9009964b0dde215ac4ef8a3c147b673",
+      "centralWhite": 0,
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FIPHAS%2FDR2%2FHalpha&width=400&height=400&projection=TAN&ra=79.38892&dec=39.50765&fov=0.028888888888888888&coordsys=icrs&format=jpg",
+      "credit": "IPHAS collaboration / CDS Aladin HiPS · ODbL 1.0 (CDS HiPS) · HiPS2FITS rendered JPG, HASH coordinate ICRS TAN center, no further transformation.",
+      "licenseURL": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "decision": "HOLD_KEEP_EXISTING",
+      "selected": null,
+      "alternatives": [
+        {
+          "id": "8314",
+          "name": "IPHASX J051733.3+393027",
+          "survey": "CDS/P/PanSTARRS/DR1/color-i-r-g",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=400&height=400&projection=TAN&ra=79.38892&dec=39.50765&fov=0.028888888888888888&coordsys=icrs&format=jpg",
+          "ok": true,
+          "sha256": "7271a873e2900b3fdf89d16f6b4039f324a8c5c5f9b29281a6c722d3454a7cf6",
+          "width": 400,
+          "height": 400,
+          "contentType": "image/jpeg",
+          "nbytes": 34880,
+          "blank": false,
+          "visual": "Faint/no identifiable vertical PN structure, several nearby stars"
+        },
+        {
+          "id": "8314",
+          "name": "IPHASX J051733.3+393027",
+          "survey": "simg.de/P/NSNS/DR0_2/halpha",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=simg.de%2FP%2FNSNS%2FDR0_2%2Fhalpha&width=400&height=400&projection=TAN&ra=79.38892&dec=39.50765&fov=0.028888888888888888&coordsys=icrs&format=jpg",
+          "ok": true,
+          "sha256": "6b188313d56bebd5e0dd4aee43b36ff21e458fa2862b1dd8c17c3d8d529d997a",
+          "width": 400,
+          "height": 400,
+          "contentType": "image/jpeg",
+          "nbytes": 9921,
+          "blank": false,
+          "visual": "Very coarse Halpha pattern; cannot attribute extended patches to a 65″ PN"
+        }
+      ],
+      "sources": [
+        [
+          "https://planetarynebulae.net/EN/tableau_spectres.php?class=5",
+          "Exact designation as possible PN"
+        ],
+        [
+          "https://arxiv.org/abs/1407.0109",
+          "IPHAS PN release"
+        ]
+      ],
+      "reason": "Broadband undetected and NSNS loses detail;"
+    },
+    {
+      "id": "8546",
+      "name": "IPHASX J192510.5+113400",
+      "catalogId": "047.0-02.0",
+      "rank": 2,
+      "note": "星野が密で，中心の広がりが極めて淡い",
+      "next": "座標を重ね，高解像度画像や狭帯域画像と比較",
+      "major": 100,
+      "survey": "CDS/P/IPHAS/DR2/Halpha",
+      "ra": 291.29515,
+      "dec": 11.56488,
+      "field": "2.67′ × 2.67′",
+      "sha": "e8616982f78d1c38955cface60f51ea587708459db23cd9b0e3c13a5b681e6de",
+      "centralWhite": 0,
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FIPHAS%2FDR2%2FHalpha&width=400&height=400&projection=TAN&ra=291.29515&dec=11.56488&fov=0.044444444444444446&coordsys=icrs&format=jpg",
+      "credit": "IPHAS collaboration / CDS Aladin HiPS · ODbL 1.0 (CDS HiPS) · HiPS2FITS rendered JPG, HASH coordinate ICRS TAN center, no further transformation.",
+      "licenseURL": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "decision": "HOLD_KEEP_EXISTING",
+      "selected": null,
+      "alternatives": [
+        {
+          "id": "8546",
+          "name": "IPHASX J192510.5+113400",
+          "survey": "CDS/P/PanSTARRS/DR1/color-i-r-g",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=400&height=400&projection=TAN&ra=291.29515&dec=11.56488&fov=0.044444444444444446&coordsys=icrs&format=jpg",
+          "ok": true,
+          "sha256": "ec578c70f8310806db4f4e5e5a0cf58cc2d365d5f1adf0fc506e95f7824e562f",
+          "width": 400,
+          "height": 400,
+          "contentType": "image/jpeg",
+          "nbytes": 40222,
+          "blank": false,
+          "visual": "Dense star field; no confident centered extent"
+        },
+        {
+          "id": "8546",
+          "name": "IPHASX J192510.5+113400",
+          "survey": "simg.de/P/NSNS/DR0_2/halpha",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=simg.de%2FP%2FNSNS%2FDR0_2%2Fhalpha&width=400&height=400&projection=TAN&ra=291.29515&dec=11.56488&fov=0.044444444444444446&coordsys=icrs&format=jpg",
+          "ok": true,
+          "sha256": "58a1632e98a92066b5e90083ea4341e75a2bf6e763928687518d2a64f205769b",
+          "width": 400,
+          "height": 400,
+          "contentType": "image/jpeg",
+          "nbytes": 12453,
+          "blank": false,
+          "visual": "Broad coarse Halpha patches, unrelated diffuse background not separable"
+        }
+      ],
+      "sources": [
+        [
+          "https://arxiv.org/abs/1407.0109",
+          "IPHAS PN release"
+        ],
+        [
+          "https://academic.oup.com/mnras/article/508/2/1599/6373477",
+          "IPHAS study; exact designation not found in available text"
+        ]
+      ],
+      "reason": "Dense PS1 field and extremely coarse NSNS are not a visual improvement."
+    },
+    {
+      "id": "10886",
+      "name": "Kn 41",
+      "catalogId": "008.3+14.8",
+      "rank": 2,
+      "note": "青い弧が淡く，中心との対応が不明瞭",
+      "next": "座標を重ね，高解像度画像や狭帯域画像と比較",
+      "major": 28,
+      "survey": "CDS/P/PanSTARRS/DR1/color-z-zg-g",
+      "ra": 257.79208,
+      "dec": -13.95944,
+      "field": "1.00′ × 1.00′",
+      "sha": "d444ff72ae066adf127931f0d4c4324be9fc1851348634073f8d636e07e7249c",
+      "centralWhite": 0,
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-z-zg-g&width=400&height=400&projection=TAN&ra=257.79208&dec=-13.95944&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+      "credit": "Pan-STARRS1 Science Consortium, PS1 DR1 (i,r,g), Chambers et al. 2016; CDS Aladin HiPS DOI 10.26093/cds/aladin/598a-0e. Contains information made available under ODbL 1.0. · HiPS2FITS rendered JPG; ICRS TAN centered on HASH coordinates; unmodified image, field and color as provider generated.",
+      "licenseURL": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "decision": "HOLD_KEEP_EXISTING",
+      "selected": null,
+      "alternatives": [
+        {
+          "id": "10886",
+          "name": "Kn 41",
+          "survey": "CDS/P/PanSTARRS/DR1/color-i-r-g",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=400&height=400&projection=TAN&ra=257.79208&dec=-13.95944&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+          "ok": true,
+          "sha256": "0137117e34627e3e8498303ec92ad6553a78e0b9d042eff695285a9cb4461537",
+          "width": 400,
+          "height": 400,
+          "contentType": "image/jpeg",
+          "nbytes": 32832,
+          "blank": false,
+          "visual": "Faint blue patches but noisy and no confirmed improved central arc"
+        },
+        {
+          "id": "10886",
+          "name": "Kn 41",
+          "survey": "CDS/P/Skymapper/DR4/color",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FSkymapper%2FDR4%2Fcolor&width=400&height=400&projection=TAN&ra=257.79208&dec=-13.95944&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+          "ok": true,
+          "sha256": "e10ed891d93d1b858332ccd2c275f3988de1e594a6df6f73f92277619f8e3640",
+          "width": 400,
+          "height": 400,
+          "contentType": "image/jpeg",
+          "nbytes": 25417,
+          "blank": false,
+          "visual": "Low-information noisy field; no clear arc"
+        }
+      ],
+      "sources": [
+        [
+          "https://academic.oup.com/mnras/article-pdf/455/2/1459/16841166/stv1516.pdf#page=36",
+          "Kn41 PNG and 28x20″ confirm object"
+        ]
+      ],
+      "reason": "Alternate rendering still faint/noisy; no confirmed morphology."
+    },
+    {
+      "id": "32392",
+      "name": "StDr Objet 2",
+      "catalogId": "082.5+02.4",
+      "rank": 2,
+      "note": "上端に黒線があり背景が粗い",
+      "next": "座標を重ね，高解像度画像や狭帯域画像と比較",
+      "major": 36,
+      "survey": "CDS/P/IPHAS/DR2/Halpha",
+      "ra": 308.37975,
+      "dec": 44.14594,
+      "field": "1.00′ × 1.00′",
+      "sha": "55de19b6563c20262db48e42b55e7d958c4f2502a61b28c5a869b2860fef538a",
+      "centralWhite": 397,
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FIPHAS%2FDR2%2FHalpha&width=400&height=400&projection=TAN&ra=308.37975&dec=44.14594&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+      "credit": "IPHAS collaboration / CDS Aladin HiPS · ODbL 1.0 (CDS HiPS) · HiPS2FITS rendered JPG, HASH coordinate ICRS TAN center, no further transformation.",
+      "licenseURL": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "decision": "HOLD_KEEP_EXISTING",
+      "selected": null,
+      "alternatives": [
+        {
+          "id": "32392",
+          "name": "StDr Objet 2",
+          "survey": "CDS/P/PanSTARRS/DR1/color-i-r-g",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=400&height=400&projection=TAN&ra=308.37975&dec=44.14594&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+          "ok": false,
+          "error": "HTTP Error 503: Service Unavailable",
+          "visual": "503; uninspected"
+        },
+        {
+          "id": "32392",
+          "name": "StDr Objet 2",
+          "survey": "simg.de/P/NSNS/DR0_2/halpha",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=simg.de%2FP%2FNSNS%2FDR0_2%2Fhalpha&width=400&height=400&projection=TAN&ra=308.37975&dec=44.14594&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+          "ok": true,
+          "sha256": "d0e90631815ed412c403b8eddc5574bc99d35267e8b47cfde8cb1398c071912c",
+          "width": 400,
+          "height": 400,
+          "contentType": "image/jpeg",
+          "nbytes": 9368,
+          "blank": false,
+          "visual": "Very coarse, smooth diffuse emission without identifiable 36″ PN; removes black seam but loses detail"
+        }
+      ],
+      "sources": [
+        [
+          "https://planetarynebulae.net/EN/page_np.php?id=726",
+          "Exact StDr Objet 2; all rights reserved"
+        ],
+        [
+          "https://planetarynebulae.net/images/StDr_Objet_2_fiche.pdf#page=1",
+          "Existing IPHAS DR2 view, no reuse license"
+        ]
+      ],
+      "reason": "NSNS too low resolution; PS1 fetch 503; dedicated candidate has no explicit reuse license."
+    }
+  ]
+}
