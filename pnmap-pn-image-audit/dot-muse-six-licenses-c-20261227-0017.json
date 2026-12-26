@@ -1,0 +1,350 @@
+{
+  "generatedAt": "2026-12-27T00:22+09:00",
+  "owner": "dots/ほうじ茶 C",
+  "scope": "six missing Muse provisional candidates and two source-license checks; no image retrieval",
+  "astrobinAccessed": false,
+  "productionWrite": false,
+  "statusWrite": false,
+  "inputs": [
+    "STATUS.md at 51b484bc",
+    "pnmap-image-search-20261226-1134.json",
+    "provisional-20261226-dynamic-registration.json",
+    "provisional-20261226-dynamic-README.md (9e5cde0c)",
+    "pnmap-app.js at 08b80cc7 and current main",
+    "20261209-possible-queue-pass37.json",
+    "multi-survey-expansion-review-20261218-wave5.json",
+    "historical-reuse-index-20261226-2355.json",
+    "visual-review-184-20261226.json",
+    "dss2-improve-20261226.json",
+    "muse-lmc6-fov19-20261227.json"
+  ],
+  "summary": {
+    "oldProvisional28": 28,
+    "presentIn184": 22,
+    "absent": 6,
+    "priorProvisionalCandidateNotIndividuallyRejected": 6,
+    "newRegistrationConfirmed": 0,
+    "licenseCleared709": true,
+    "licenseCleared7450": false
+  },
+  "rows": [
+    {
+      "hashId": 2511,
+      "name": "FP J0721+0133",
+      "png": "214.9+07.4",
+      "raDeg": 110.42065,
+      "decDeg": 1.55894,
+      "majorArcsec": 720,
+      "minorArcsec": 720,
+      "hashStatus": "P",
+      "museOriginalDecision": "PROVISIONAL ADOPTION CANDIDATE (labeled; survey composite/narrowband)",
+      "museOriginalIdentityBasis": "Cutout centered on HASH coordinate; FOV = 1152 arcsec = max(1.6 x 720 arcsec major, 60 arcsec). Contact sheet of Legacy DR10/DECaPS DR2/PS1 DR1/VPHAS+ DR4 color and NSNS/IPHAS H-alpha inspected; candidates individually re-inspected. AstroBin not accessed.",
+      "museOriginalVisualRecord": "NSNS DR0.2 H-alpha shows a clear extended arc/bipolar shell centered on the HASH coordinate (bright southern rim, fainter northern extension), spanning roughly the listed 720 arcsec major diameter within the 1152 arcsec FOV. Narrowband H-alpha, provisional labeled candidate; individually re-inspected at full cutout.",
+      "museOriginalSelectedSource": {
+        "source": "NSNS DR0.2 H-alpha",
+        "sourceURL": "http://www.simg.de/nebulae3/dr0_2",
+        "author": "Stefan Ziegenbalg / NSNS",
+        "license": "CC BY-NC-SA 4.0",
+        "licenseEvidenceURL": "http://www.simg.de/nebulae3/dr0_2",
+        "imageURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=simg.de%2FP%2FNSNS%2FDR0_2%2Fhalpha&width=384&height=384&projection=TAN&ra=110.42065&dec=1.55894&fov=0.32&coordsys=icrs&format=jpg",
+        "coverage": true
+      },
+      "museOriginalDedicatedSearch": {
+        "found": false,
+        "kind": null,
+        "sourceURL": null,
+        "author": null,
+        "license": null,
+        "adoptable": false,
+        "note": "Web search ('FP J0721+0133' planetary nebula image, AstroBin excluded) found no dedicated imaging image; catalogue/paper mentions only."
+      },
+      "oldWave5": "PS1 native i/r/g HOLD due uncertain morphology; separate optical bands; not a rejection of NSNS H-alpha. ",
+      "oldPossibleQueueLegacyExcluded": true,
+      "registration184HasKey": false,
+      "appProfileBeforeAndAfter": {
+        "surveys": [
+          "nsns-ha",
+          "nsns-ohs"
+        ],
+        "fovDeg": 0.48,
+        "release": null
+      },
+      "decision": "RETAIN_OLD_PROVISIONAL_CANDIDATE_NOT_REJECTED; HOLD_NEW_REGISTRATION_PENDING_EVIDENCE_QA",
+      "reason": "No explicit individual exclusion rationale. Existing generic profile predates 184 addition, but has no release. Registration README says seven already registered excluded; a profile-as-registration confusion is plausible, not proven. Muse's 1134 text reports actual individual visual inspection and identity by coordinate/scale but lacks SHA and durable original image file. Do not repeat search or fetch in this audit; reuse saved source bytes/screens if available for parent QA. Treat HASH Possible as candidate, not confirmed PN."
+    },
+    {
+      "hashId": 8313,
+      "name": "IPHASX J051152.2+302751",
+      "png": "174.6-05.2",
+      "raDeg": 77.96754,
+      "decDeg": 30.46422,
+      "majorArcsec": 375,
+      "minorArcsec": 245,
+      "hashStatus": "P",
+      "museOriginalDecision": "PROVISIONAL ADOPTION CANDIDATE (labeled; survey composite/narrowband)",
+      "museOriginalIdentityBasis": "Cutout centered on HASH coordinate from fixed input queue (id 174.6-05.2); FOV = max(1.6 x major diameter, 60 arcsec) = 600 arcsec. Contact sheet of Legacy DR10/DECaPS DR2/PS1 DR1/VPHAS+ DR4 color and NSNS/IPHAS H-alpha inspected; candidates individually re-inspected. AstroBin not accessed.",
+      "museOriginalVisualRecord": "NSNS DR0.2 H-alpha shows a clear bright irregular ring/shell centered on the HASH coordinate, matching the catalogued large diameter; IPHAS H-alpha shows a corresponding very faint shell and PS1 only field stars. Narrowband, provisional labeled candidate; individually re-inspected.",
+      "museOriginalSelectedSource": {
+        "source": "NSNS DR0.2 H-alpha",
+        "sourceURL": "http://www.simg.de/nebulae3/dr0_2",
+        "author": "Stefan Ziegenbalg / NSNS",
+        "license": "CC BY-NC-SA 4.0",
+        "licenseEvidenceURL": "http://www.simg.de/nebulae3/dr0_2",
+        "imageURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=simg.de%2FP%2FNSNS%2FDR0_2%2Fhalpha&width=384&height=384&projection=TAN&ra=77.96754&dec=30.46422&fov=0.16666666666666666&coordsys=icrs&format=jpg",
+        "coverage": true
+      },
+      "museOriginalDedicatedSearch": {
+        "found": false,
+        "kind": null,
+        "sourceURL": null,
+        "author": null,
+        "license": null,
+        "adoptable": false,
+        "note": "Name/PNG/RP web image search for 'IPHASX J051152.2+302751' (two query variants, AstroBin excluded) found no dedicated imaging image with matching identity; generic planetary-nebula images and catalogue/paper mentions only, excluded by identity."
+      },
+      "oldWave5": "PS1 native i/r/g HOLD due uncertain morphology; separate optical bands; not a rejection of NSNS H-alpha. ",
+      "oldPossibleQueueLegacyExcluded": true,
+      "registration184HasKey": false,
+      "appProfileBeforeAndAfter": {
+        "surveys": [
+          "nsns-ha",
+          "nsns-ohs"
+        ],
+        "fovDeg": 0.25,
+        "release": null
+      },
+      "decision": "RETAIN_OLD_PROVISIONAL_CANDIDATE_NOT_REJECTED; HOLD_NEW_REGISTRATION_PENDING_EVIDENCE_QA",
+      "reason": "No explicit individual exclusion rationale. Existing generic profile predates 184 addition, but has no release. Registration README says seven already registered excluded; a profile-as-registration confusion is plausible, not proven. Muse's 1134 text reports actual individual visual inspection and identity by coordinate/scale but lacks SHA and durable original image file. Do not repeat search or fetch in this audit; reuse saved source bytes/screens if available for parent QA. Treat HASH Possible as candidate, not confirmed PN."
+    },
+    {
+      "hashId": 8506,
+      "name": "IPHASXJ190333",
+      "png": "043.8+02.1",
+      "raDeg": 285.90254,
+      "decDeg": 10.71769,
+      "majorArcsec": 460,
+      "minorArcsec": null,
+      "hashStatus": "P",
+      "museOriginalDecision": "PROVISIONAL ADOPTION CANDIDATE (labeled; survey composite/narrowband)",
+      "museOriginalIdentityBasis": "Cutout centered on HASH coordinate from fixed input queue (id 043.8+02.1); FOV = max(1.6 x major diameter, 60 arcsec) = 736 arcsec. Contact sheet of Legacy DR10/DECaPS DR2/PS1 DR1/VPHAS+ DR4 color and NSNS/IPHAS H-alpha inspected; candidates individually re-inspected. AstroBin not accessed.",
+      "museOriginalVisualRecord": "NSNS DR0.2 H-alpha shows a large round diffuse shell centered on the HASH coordinate, matching the catalogued diameter; IPHAS/PS1 show only field stars at this surface brightness. Narrowband, provisional labeled candidate; individually re-inspected.",
+      "museOriginalSelectedSource": {
+        "source": "NSNS DR0.2 H-alpha",
+        "sourceURL": "http://www.simg.de/nebulae3/dr0_2",
+        "author": "Stefan Ziegenbalg / NSNS",
+        "license": "CC BY-NC-SA 4.0",
+        "licenseEvidenceURL": "http://www.simg.de/nebulae3/dr0_2",
+        "imageURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=simg.de%2FP%2FNSNS%2FDR0_2%2Fhalpha&width=384&height=384&projection=TAN&ra=285.90254&dec=10.71769&fov=0.20444444444444446&coordsys=icrs&format=jpg",
+        "coverage": true
+      },
+      "museOriginalDedicatedSearch": {
+        "found": false,
+        "kind": null,
+        "sourceURL": null,
+        "author": null,
+        "license": null,
+        "adoptable": false,
+        "note": "Name/PNG/RP web image search for 'IPHASXJ190333' (two query variants, AstroBin excluded) found no dedicated imaging image with matching identity; generic planetary-nebula images and catalogue/paper mentions only, excluded by identity."
+      },
+      "oldWave5": "PS1 native i/r/g HOLD due uncertain morphology; separate optical bands; not a rejection of NSNS H-alpha. ",
+      "oldPossibleQueueLegacyExcluded": true,
+      "registration184HasKey": false,
+      "appProfileBeforeAndAfter": {
+        "surveys": [
+          "nsns-o",
+          "nsns-ohs"
+        ],
+        "fovDeg": 0.30667,
+        "release": null
+      },
+      "decision": "RETAIN_OLD_PROVISIONAL_CANDIDATE_NOT_REJECTED; HOLD_NEW_REGISTRATION_PENDING_EVIDENCE_QA",
+      "reason": "No explicit individual exclusion rationale. Existing generic profile predates 184 addition, but has no release. Registration README says seven already registered excluded; a profile-as-registration confusion is plausible, not proven. Muse's 1134 text reports actual individual visual inspection and identity by coordinate/scale but lacks SHA and durable original image file. Do not repeat search or fetch in this audit; reuse saved source bytes/screens if available for parent QA. Treat HASH Possible as candidate, not confirmed PN."
+    },
+    {
+      "hashId": 17598,
+      "name": "FP J0742-1338",
+      "png": "230.8+04.7",
+      "raDeg": 115.57083,
+      "decDeg": -13.64,
+      "majorArcsec": 840,
+      "minorArcsec": null,
+      "hashStatus": "P",
+      "museOriginalDecision": "PROVISIONAL ADOPTION CANDIDATE (labeled; survey composite/narrowband)",
+      "museOriginalIdentityBasis": "Cutout centered on HASH coordinate; FOV = 1344 arcsec (max(1.6 x major 840 arcsec, 60 arcsec)). Contact sheet of Legacy DR10/DECaPS DR2/PS1 DR1/VPHAS+ DR4 color and NSNS/IPHAS H-alpha inspected; candidates individually re-inspected. AstroBin not accessed.",
+      "museOriginalVisualRecord": "NSNS DR0.2 H-alpha shows a clear, round, diffuse H-alpha disk centered on the HASH coordinate and matching the listed 840-arcsec major diameter, standing out against the surrounding field in the original (unstretched) cutout; PS1/VPHAS+ color show only the crowded star field with no corresponding color shell. Narrowband survey image, provisional labeled candidate; individually re-inspected at full cutout, original and stretched.",
+      "museOriginalSelectedSource": {
+        "source": "NSNS DR0.2 H-alpha",
+        "sourceURL": "http://www.simg.de/nebulae3/dr0_2",
+        "author": "Stefan Ziegenbalg / NSNS",
+        "license": "CC BY-NC-SA 4.0",
+        "licenseEvidenceURL": "http://www.simg.de/nebulae3/dr0_2",
+        "imageURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=simg.de%2FP%2FNSNS%2FDR0_2%2Fhalpha&width=384&height=384&projection=TAN&ra=115.57083&dec=-13.64&fov=0.37333333333333335&coordsys=icrs&format=jpg",
+        "coverage": true
+      },
+      "museOriginalDedicatedSearch": {
+        "found": false,
+        "kind": null,
+        "sourceURL": null,
+        "author": null,
+        "license": null,
+        "adoptable": false,
+        "note": "Name web search for 'FP J0742-1338' (AstroBin excluded) found no dedicated imaging image; catalogue/paper mentions only."
+      },
+      "oldWave5": "PS1 native i/r/g HOLD due uncertain morphology; separate optical bands; not a rejection of NSNS H-alpha. VPHAS also HOLD.",
+      "oldPossibleQueueLegacyExcluded": true,
+      "registration184HasKey": false,
+      "appProfileBeforeAndAfter": {
+        "surveys": [],
+        "fovDeg": 0.56,
+        "release": null
+      },
+      "decision": "RETAIN_OLD_PROVISIONAL_CANDIDATE_NOT_REJECTED; HOLD_NEW_REGISTRATION_PENDING_EVIDENCE_QA",
+      "reason": "No explicit individual exclusion rationale. Existing generic profile predates 184 addition, but has no release. Registration README says seven already registered excluded; a profile-as-registration confusion is plausible, not proven. Muse's 1134 text reports actual individual visual inspection and identity by coordinate/scale but lacks SHA and durable original image file. Do not repeat search or fetch in this audit; reuse saved source bytes/screens if available for parent QA. Treat HASH Possible as candidate, not confirmed PN."
+    },
+    {
+      "hashId": 17626,
+      "name": "FP J1755-1301",
+      "png": "014.8+06.1",
+      "raDeg": 268.81667,
+      "decDeg": -13.02889,
+      "majorArcsec": 460,
+      "minorArcsec": 415,
+      "hashStatus": "P",
+      "museOriginalDecision": "PROVISIONAL ADOPTION CANDIDATE (labeled; survey composite/narrowband)",
+      "museOriginalIdentityBasis": "Cutout centered on HASH coordinate; FOV = 736 arcsec (max(1.6 x major 460 arcsec, 60 arcsec)). Contact sheet of Legacy DR10/DECaPS DR2/PS1 DR1/VPHAS+ DR4 color and NSNS/IPHAS H-alpha inspected; candidates individually re-inspected. AstroBin not accessed.",
+      "museOriginalVisualRecord": "NSNS DR0.2 H-alpha shows a clear, bright, round diffuse H-alpha disk centered on the HASH coordinate and matching the listed 460-arcsec major diameter in the original (unstretched) cutout; PS1 color shows only the dense star field. Narrowband survey image, provisional labeled candidate; individually re-inspected at full cutout, original and stretched.",
+      "museOriginalSelectedSource": {
+        "source": "NSNS DR0.2 H-alpha",
+        "sourceURL": "http://www.simg.de/nebulae3/dr0_2",
+        "author": "Stefan Ziegenbalg / NSNS",
+        "license": "CC BY-NC-SA 4.0",
+        "licenseEvidenceURL": "http://www.simg.de/nebulae3/dr0_2",
+        "imageURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=simg.de%2FP%2FNSNS%2FDR0_2%2Fhalpha&width=384&height=384&projection=TAN&ra=268.81667&dec=-13.02889&fov=0.20444444444444446&coordsys=icrs&format=jpg",
+        "coverage": true
+      },
+      "museOriginalDedicatedSearch": {
+        "found": false,
+        "kind": null,
+        "sourceURL": null,
+        "author": null,
+        "license": null,
+        "adoptable": false,
+        "note": "Name web search for 'FP J1755-1301' (AstroBin excluded) found no dedicated imaging image; catalogue/paper mentions only."
+      },
+      "oldWave5": "PS1 native i/r/g HOLD due uncertain morphology; separate optical bands; not a rejection of NSNS H-alpha. ",
+      "oldPossibleQueueLegacyExcluded": true,
+      "registration184HasKey": false,
+      "appProfileBeforeAndAfter": {
+        "surveys": [],
+        "fovDeg": 0.30667,
+        "release": null
+      },
+      "decision": "RETAIN_OLD_PROVISIONAL_CANDIDATE_NOT_REJECTED; HOLD_NEW_REGISTRATION_PENDING_EVIDENCE_QA",
+      "reason": "No explicit individual exclusion rationale. Existing generic profile predates 184 addition, but has no release. Registration README says seven already registered excluded; a profile-as-registration confusion is plausible, not proven. Muse's 1134 text reports actual individual visual inspection and identity by coordinate/scale but lacks SHA and durable original image file. Do not repeat search or fetch in this audit; reuse saved source bytes/screens if available for parent QA. Treat HASH Possible as candidate, not confirmed PN."
+    },
+    {
+      "hashId": 33427,
+      "name": "StDr 61",
+      "png": "134.3+02.5",
+      "raDeg": 38.84933,
+      "decDeg": 63.05065,
+      "majorArcsec": 780,
+      "minorArcsec": null,
+      "hashStatus": "P",
+      "museOriginalDecision": "PROVISIONAL ADOPTION CANDIDATE (labeled; survey composite/narrowband)",
+      "museOriginalIdentityBasis": "Cutout centered on HASH coordinate; FOV = 1248 arcsec (= max(1.6 x major 780 arcsec, 60 arcsec)). Contact sheet of Legacy DR10/DECaPS DR2/PS1 DR1/VPHAS+ DR4 color and NSNS/IPHAS H-alpha inspected; candidates individually re-inspected. AstroBin not accessed.",
+      "museOriginalVisualRecord": "NSNS DR0.2 H-alpha shows a large diffuse nebular shell/arc centered on the HASH coordinate (~780 arcsec, matching the listed major diameter); IPHAS coverage is partial and much fainter. Narrowband, provisional labeled candidate (CC BY-NC-SA 4.0, attribution/non-commercial/share-alike); individually re-inspected at full cutout and center crop.",
+      "museOriginalSelectedSource": {
+        "source": "NSNS DR0.2 H-alpha",
+        "sourceURL": "http://www.simg.de/nebulae3/dr0_2",
+        "author": "Stefan Ziegenbalg / NSNS",
+        "license": "CC BY-NC-SA 4.0",
+        "licenseEvidenceURL": "http://www.simg.de/nebulae3/dr0_2",
+        "imageURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=simg.de%2FP%2FNSNS%2FDR0_2%2Fhalpha&width=384&height=384&projection=TAN&ra=38.84933&dec=63.05065&fov=0.3466666666666667&coordsys=icrs&format=jpg",
+        "coverage": true
+      },
+      "museOriginalDedicatedSearch": {
+        "found": false,
+        "kind": null,
+        "sourceURL": null,
+        "author": null,
+        "license": null,
+        "adoptable": false,
+        "note": "Image/web search (\"StDr 61\" planetary nebula, AstroBin excluded) found no dedicated image of this object; results were generic catalogues, unrelated objects, or atlas pages."
+      },
+      "oldWave5": "PS1 native i/r/g HOLD due uncertain morphology; separate optical bands; not a rejection of NSNS H-alpha. ",
+      "oldPossibleQueueLegacyExcluded": true,
+      "registration184HasKey": false,
+      "appProfileBeforeAndAfter": {
+        "surveys": [
+          "nsns-o",
+          "nsns-ohs"
+        ],
+        "fovDeg": 0.52,
+        "release": null
+      },
+      "decision": "RETAIN_OLD_PROVISIONAL_CANDIDATE_NOT_REJECTED; HOLD_NEW_REGISTRATION_PENDING_EVIDENCE_QA",
+      "reason": "No explicit individual exclusion rationale. Existing generic profile predates 184 addition, but has no release. Registration README says seven already registered excluded; a profile-as-registration confusion is plausible, not proven. Muse's 1134 text reports actual individual visual inspection and identity by coordinate/scale but lacks SHA and durable original image file. Do not repeat search or fetch in this audit; reuse saved source bytes/screens if available for parent QA. Treat HASH Possible as candidate, not confirmed PN."
+    }
+  ],
+  "licenseReview": [
+    {
+      "hashId": 709,
+      "priorVisualSource": {
+        "id": 709,
+        "name": "K 2-1",
+        "survey": "CDS/P/PanSTARRS/DR1/color-i-r-g",
+        "ra": 76.78458,
+        "dec": 30.82178,
+        "fov": 0.091,
+        "field": "5.46′ × 5.46′",
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=480&height=480&projection=TAN&ra=76.78458&dec=30.82178&fov=0.091&coordsys=icrs&format=jpg",
+        "ok": true,
+        "sha256": "3e7c5c0325e91191aacdbc65db3eaee762af90b1b8f9e7d2e71991c853a2b484",
+        "width": 480,
+        "height": 480,
+        "contentType": "image/jpeg",
+        "nbytes": 49223,
+        "blank": false,
+        "license": "ODbL 1.0",
+        "licenseURL": "https://opendatacommons.org/licenses/odbl/1-0/",
+        "sourceMetadata": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&fmt=html&get=record",
+        "credit": "Pan-STARRS1 Science Consortium, PS1 DR1 (i,r,g), Chambers et al. 2016; CDS Aladin HiPS DOI 10.26093/cds/aladin/598a-0e; ODbL 1.0, HiPS2FITS rendered JPG, unmodified, ICRS TAN center.",
+        "visual": "Obvious extended asymmetric blue optical nebular structure at center spanning approximately catalogue extent; full field with moderate bright-star black-hole artifacts away from center. Optical rather than UV false color; nebular morphology clearer than prior description."
+      },
+      "decision": "SOURCE_REUSE_PERMISSION_CONFIRMED; recommend parent QA and production change if visual and identity accepted",
+      "originalProvider": "Pan-STARRS1 Science Consortium / STScI MAST",
+      "sourcePermissionURL": "https://registry.opendata.aws/mast-panstarrs/",
+      "basis": "Provider-managed official registry explicitly permits use, reproduction and public display of surveys data in all media worldwide, nonexclusive royalty-free nontransferable; registry identifies DR1/DR2 image files. Distinct from CDS HiPS ODbL database metadata.",
+      "acknowledgmentURL": "https://archive.stsci.edu/publishing/mission-acknowledgements",
+      "archiveURL": "https://archive.stsci.edu/missions-and-data/pan-starrs",
+      "creditGuidance": "Keep PS1/STScI MAST/CDS, DR1 i/r/g and HiPS2FITS source acknowledgments, link registry data-use rights and ODbL metadata. No additional sublicense or claim of public domain. Visual evidence reused from B, not independently re-downloaded."
+    },
+    {
+      "hashId": 7450,
+      "priorVisualSource": {
+        "id": "7450",
+        "name": "RP 1114",
+        "decision": "selected",
+        "reason": "SkyMapperで緑かぶり・赤帯が消え、中心の青い対象が明瞭",
+        "currentUrl": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDESI-Legacy-Surveys%2FDR10%2Fcolor&width=400&height=400&projection=TAN&ra=77.40513&dec=-70.81892&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+        "currentSha256": "f4ebbe97aae48d8770e2c82070d052f556902d79ea35db54da1bb022ff836724",
+        "newSurvey": "CDS/P/Skymapper/DR4/color",
+        "newUrl": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FSkymapper%2FDR4%2Fcolor&width=400&height=400&projection=TAN&ra=77.40513&dec=-70.81892&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+        "newSha256": "d04842e19325c49634b41a6d944eea8671b74adbed14441c9c596d267c0e9970",
+        "license": "ODbL 1.0",
+        "licenseURL": "https://opendatacommons.org/licenses/odbl/1-0/",
+        "credit": "SkyMapper Team / Australian National University, SkyMapper Southern Survey DR4 (i,r,g), Onken et al. 2024 PASA 41 e061, DOI:10.25914/5M47-S621; CDS Aladin HiPS (T. Boch), CNRS/Unistra, ODbL 1.0; HiPS2FITS rendered JPG; ICRS TAN centered on HASH coordinates, unmodified image."
+      },
+      "decision": "HOLD_SOURCE_REUSE_PERMISSION; keep current Legacy image",
+      "officialMetadataURL": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FSkymapper%2FDR4%2Fcolor&fmt=html&get=record",
+      "metadata": "hips_license=ODbL-1.0, hips_copyright=CNRS/Unistra, obs_copyright=Australian National University, creator Boch T(CDS), provenance DOI 10.25914/5M47-S621",
+      "officialDR4URL": "https://skymapper.anu.edu.au/data-release/dr4/",
+      "officialCitationURL": "https://skymapper.anu.edu.au/how-to-cite/",
+      "officialAboutURL": "https://skymapper.anu.edu.au/about-skymapper/",
+      "paperURL": "https://www.cambridge.org/core/journals/publications-of-the-astronomical-society-of-australia/article/skymapper-southern-survey-data-release-4/6B82BF8610330967098AB467FA4C6115",
+      "datasetDOI": "https://doi.org/10.25914/5M47-S621",
+      "basis": "Data release and scholarly-use acknowledgment do not establish explicit original image redistribution; DR4 article CC BY applies to article, not automatically to data. ODbL database-only may not settle image copyright. DataCite DOI/API inaccessible via available web lookup, no rights inference. Do not assume Wikimedia's CC claim; seek DOI dataset rights or official image-specific reuse statement. No new image fetched."
+    }
+  ]
+}
