@@ -1,0 +1,1340 @@
+{
+  "batch": "dot-coverage-b-20261227-0058",
+  "startJST": "2026-12-27T00:58:00+09:00",
+  "endJST": "2026-12-27T01:03:21+09:00",
+  "elapsedSecondsApprox": 321,
+  "method": "Read prior coverage disposition, individual/MOC/extra audit entries; new DR11 direct optical for five large targets and HST color for three small targets. For HST blank only, one publication-QA fetch of old DR11 authorized by parent, no search repeated, SHA all identical. Four poor optical DR11 fields use distinct new 2MASS near-IR band, not previously listed 15 survey MOC. Current relaxed provisional criteria permit weak image with correct sky field and source rights, not false morphology. Explicit central missing/saturation rejected. AstroBin not used.",
+  "counts": {
+    "assigned": 8,
+    "newSourceImages": 12,
+    "oldPublicationQAImages": 3,
+    "observedImages": 15,
+    "blankHST": 3,
+    "selected": 6,
+    "notAdopted": 2,
+    "selectedDistinctNew": 5,
+    "selectedOldQA": 1
+  },
+  "selected": [
+    {
+      "id": 31916,
+      "name": "Pa 163",
+      "survey": "Legacy Surveys DR11 direct viewer",
+      "ra": 141.23,
+      "dec": -31.7508,
+      "fov": 0.15888888888888889,
+      "field": "9.53′ × 9.53′",
+      "url": "https://www.legacysurvey.org/viewer/jpeg-cutout?ra=141.23&dec=-31.7508&layer=ls-dr11&pixscale=1.19166667&size=480",
+      "ok": true,
+      "sha256": "a9ce9ea458bbe7deaa8176fde75236845106254792f0b0eb92dfaaabd4fdd14a",
+      "width": 480,
+      "height": 480,
+      "contentType": "image/jpeg",
+      "nbytes": 74439,
+      "blank": false,
+      "centralStd": [
+        31.28791362589226,
+        31.372974602140072,
+        29.07344220602983
+      ],
+      "license": "CC BY4.0",
+      "licenseURL": "https://www.legacysurvey.org/acknowledgment/",
+      "sourceMetadata": "https://www.legacysurvey.org/dr11/description/",
+      "credit": "DESI Legacy Imaging Surveys / D. Lang (Perimeter Institute) / NOIRLab / NERSC; Legacy Surveys DR11 team rendered optical g/r/i/z combined JPEG, CC BY4.0; TAN center exact HASH; unmodified.",
+      "source": "https://www.legacysurvey.org/acknowledgment/",
+      "mode": "new-source",
+      "visual": "Full optical field, central coverage, mainly stellar field and weak/no confident PN structure; a few horizontal colored star spikes are off-center. No central hole. Eligible weak survey candidate.",
+      "hashId": 31916,
+      "hashStatus": "T",
+      "major": 220,
+      "minor": 216,
+      "newSurvey": "Legacy Surveys DR11 direct viewer",
+      "quality": "Provisional optical survey image; weak/no securely distinguished morphology",
+      "identityEvidence": "Exact HASH coordinate center (141.23, -31.7508); full major diameter 220″ lies within 9.53′ × 9.53′; real center coverage and no severe central defect. No confirmed distinct unrelated target at center; morphology not claimed."
+    },
+    {
+      "id": 1066,
+      "name": "DS 2",
+      "ra": 235.77101,
+      "dec": -39.30404,
+      "mode": "new-band",
+      "survey": "CDS/P/2MASS/color",
+      "fov": 0.13433333333333333,
+      "field": "8.06′ × 8.06′",
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2F2MASS%2Fcolor&width=480&height=480&projection=TAN&ra=235.77101&dec=-39.30404&fov=0.13433333333333333&coordsys=icrs&format=jpg",
+      "ok": true,
+      "sha256": "feff492c60c5a4d3571f42fe7c5954af1f4ca7e73565044c8bc3713629f7aea5",
+      "width": 480,
+      "height": 480,
+      "contentType": "image/jpeg",
+      "nbytes": 39675,
+      "blank": false,
+      "centralStd": [
+        19.083897567665662,
+        20.13081957560302,
+        22.101961458291875
+      ],
+      "license": "IRSA public 2MASS source data CC0; CDS HiPS ODbL1.0",
+      "licenseURL": "https://irsa.ipac.caltech.edu/data_use_terms.html",
+      "sourceMetadata": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2F2MASS%2Fcolor&fmt=html&get=record",
+      "credit": "2MASS / University of Massachusetts / IPAC-Caltech / NASA / NSF; CDS color compilation by A. Oberto and T. Boch, HiPS DOI 10.26093/cds/aladin/bzc8-nw; ODbL1.0, unmodified TAN JPEG; J/H/Ks near-infrared composite (not optical).",
+      "source": "https://www.ipac.caltech.edu/2mass/releases/allsky/faq.html",
+      "visual": "Full clean near-IR field, no clear PN morphology, centered HASH within real covered field, no severe central artifacts.",
+      "priorSHAEqual": null,
+      "hashId": 1066,
+      "hashStatus": "T",
+      "major": 186,
+      "minor": 186,
+      "newSurvey": "CDS/P/2MASS/color",
+      "quality": "Provisional near-infrared survey JHK color (not optical); no morphology claim",
+      "identityEvidence": "Exact HASH coordinate center (235.77101, -39.30404); full major diameter 186″ lies within 8.06′ × 8.06′; real center coverage and no severe central defect. No confirmed distinct unrelated target at center; morphology not claimed."
+    },
+    {
+      "id": 15573,
+      "name": "Pa 33",
+      "ra": 227.80492,
+      "dec": -42.17317,
+      "mode": "new-band",
+      "survey": "CDS/P/2MASS/color",
+      "fov": 0.11988888888888889,
+      "field": "7.19′ × 7.19′",
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2F2MASS%2Fcolor&width=480&height=480&projection=TAN&ra=227.80492&dec=-42.17317&fov=0.11988888888888889&coordsys=icrs&format=jpg",
+      "ok": true,
+      "sha256": "e31622772c0862c35251606027fd272636e23006af4196528576fb31000c4b15",
+      "width": 480,
+      "height": 480,
+      "contentType": "image/jpeg",
+      "nbytes": 36896,
+      "blank": false,
+      "centralStd": [
+        18.544050364481222,
+        19.428611126872955,
+        21.426046174162867
+      ],
+      "license": "IRSA public 2MASS source data CC0; CDS HiPS ODbL1.0",
+      "licenseURL": "https://irsa.ipac.caltech.edu/data_use_terms.html",
+      "sourceMetadata": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2F2MASS%2Fcolor&fmt=html&get=record",
+      "credit": "2MASS / University of Massachusetts / IPAC-Caltech / NASA / NSF; CDS color compilation by A. Oberto and T. Boch, HiPS DOI 10.26093/cds/aladin/bzc8-nw; ODbL1.0, unmodified TAN JPEG; J/H/Ks near-infrared composite (not optical).",
+      "source": "https://www.ipac.caltech.edu/2mass/releases/allsky/faq.html",
+      "visual": "Full clean near-IR field, no clear PN morphology, centered HASH within real covered field, no severe central artifacts.",
+      "priorSHAEqual": null,
+      "hashId": 15573,
+      "hashStatus": "T",
+      "major": 166,
+      "minor": 155,
+      "newSurvey": "CDS/P/2MASS/color",
+      "quality": "Provisional near-infrared survey JHK color (not optical); no morphology claim",
+      "identityEvidence": "Exact HASH coordinate center (227.80492, -42.17317); full major diameter 166″ lies within 7.19′ × 7.19′; real center coverage and no severe central defect. No confirmed distinct unrelated target at center; morphology not claimed."
+    },
+    {
+      "id": 1229,
+      "name": "Lo 17",
+      "ra": 276.9614,
+      "dec": -37.26589,
+      "mode": "new-band",
+      "survey": "CDS/P/2MASS/color",
+      "fov": 0.08377777777777778,
+      "field": "5.03′ × 5.03′",
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2F2MASS%2Fcolor&width=480&height=480&projection=TAN&ra=276.9614&dec=-37.26589&fov=0.08377777777777778&coordsys=icrs&format=jpg",
+      "ok": true,
+      "sha256": "5f9118b44f5134cad41d91ce191581670b86f415ba9f57e91958747074e2e385",
+      "width": 480,
+      "height": 480,
+      "contentType": "image/jpeg",
+      "nbytes": 34317,
+      "blank": false,
+      "centralStd": [
+        22.071994025967822,
+        23.774506560969474,
+        27.580405730084227
+      ],
+      "license": "IRSA public 2MASS source data CC0; CDS HiPS ODbL1.0",
+      "licenseURL": "https://irsa.ipac.caltech.edu/data_use_terms.html",
+      "sourceMetadata": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2F2MASS%2Fcolor&fmt=html&get=record",
+      "credit": "2MASS / University of Massachusetts / IPAC-Caltech / NASA / NSF; CDS color compilation by A. Oberto and T. Boch, HiPS DOI 10.26093/cds/aladin/bzc8-nw; ODbL1.0, unmodified TAN JPEG; J/H/Ks near-infrared composite (not optical).",
+      "source": "https://www.ipac.caltech.edu/2mass/releases/allsky/faq.html",
+      "visual": "Full clean near-IR field, no clear PN morphology, centered HASH within real covered field, no severe central artifacts.",
+      "priorSHAEqual": null,
+      "hashId": 1229,
+      "hashStatus": "T",
+      "major": 116,
+      "minor": 111,
+      "newSurvey": "CDS/P/2MASS/color",
+      "quality": "Provisional near-infrared survey JHK color (not optical); no morphology claim",
+      "identityEvidence": "Exact HASH coordinate center (276.9614, -37.26589); full major diameter 116″ lies within 5.03′ × 5.03′; real center coverage and no severe central defect. No confirmed distinct unrelated target at center; morphology not claimed."
+    },
+    {
+      "id": 4401,
+      "name": "Mu 1",
+      "ra": 226.57129,
+      "dec": -41.75514,
+      "mode": "new-band",
+      "survey": "CDS/P/2MASS/color",
+      "fov": 0.07944444444444444,
+      "field": "4.77′ × 4.77′",
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2F2MASS%2Fcolor&width=480&height=480&projection=TAN&ra=226.57129&dec=-41.75514&fov=0.07944444444444444&coordsys=icrs&format=jpg",
+      "ok": true,
+      "sha256": "c5f3ea83b8850942c8c46c82ebcd50e548867d1c020f73b884ea337014fdb227",
+      "width": 480,
+      "height": 480,
+      "contentType": "image/jpeg",
+      "nbytes": 28691,
+      "blank": false,
+      "centralStd": [
+        15.674239697802463,
+        16.79700108250124,
+        19.3980489984226
+      ],
+      "license": "IRSA public 2MASS source data CC0; CDS HiPS ODbL1.0",
+      "licenseURL": "https://irsa.ipac.caltech.edu/data_use_terms.html",
+      "sourceMetadata": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2F2MASS%2Fcolor&fmt=html&get=record",
+      "credit": "2MASS / University of Massachusetts / IPAC-Caltech / NASA / NSF; CDS color compilation by A. Oberto and T. Boch, HiPS DOI 10.26093/cds/aladin/bzc8-nw; ODbL1.0, unmodified TAN JPEG; J/H/Ks near-infrared composite (not optical).",
+      "source": "https://www.ipac.caltech.edu/2mass/releases/allsky/faq.html",
+      "visual": "Full clean near-IR field, no clear PN morphology, centered HASH within real covered field, no severe central artifacts.",
+      "priorSHAEqual": null,
+      "hashId": 4401,
+      "hashStatus": "T",
+      "major": 110,
+      "minor": 107,
+      "newSurvey": "CDS/P/2MASS/color",
+      "quality": "Provisional near-infrared survey JHK color (not optical); no morphology claim",
+      "identityEvidence": "Exact HASH coordinate center (226.57129, -41.75514); full major diameter 110″ lies within 4.77′ × 4.77′; real center coverage and no severe central defect. No confirmed distinct unrelated target at center; morphology not claimed."
+    },
+    {
+      "id": 1136,
+      "name": "IC 4699",
+      "ra": 274.63342,
+      "dec": -45.98381,
+      "mode": "old-publication-QA",
+      "survey": "Legacy Surveys DR11 direct viewer",
+      "fov": 0.0125,
+      "field": "0.75′ × 0.75′",
+      "url": "https://www.legacysurvey.org/viewer/jpeg-cutout?ra=274.6334200&dec=-45.9838100&layer=ls-dr11&pixscale=0.08789062&size=512",
+      "priorSHA": "d10b34b5ed6c0c14fdf6746a69c2123c6de52a2f56e121469f6b18a9cee84a50",
+      "ok": true,
+      "sha256": "d10b34b5ed6c0c14fdf6746a69c2123c6de52a2f56e121469f6b18a9cee84a50",
+      "width": 512,
+      "height": 512,
+      "contentType": "image/jpeg",
+      "nbytes": 87449,
+      "blank": false,
+      "centralStd": [
+        37.31549458486724,
+        55.296770267160944,
+        84.98801271005775
+      ],
+      "license": "CC BY4.0",
+      "licenseURL": "https://www.legacysurvey.org/acknowledgment/",
+      "sourceMetadata": "https://www.legacysurvey.org/dr11/description/",
+      "credit": "DESI Legacy Imaging Surveys / D. Lang (Perimeter Institute) / NOIRLab / NERSC; Legacy Surveys DR11 team rendered optical g/r/i/z combined JPEG, CC BY4.0; TAN center exact HASH; unmodified.",
+      "source": "https://www.legacysurvey.org/acknowledgment/",
+      "visual": "Centered distinct blue optical elliptical disk with bright central core and all extent visible. Color contrast strong and noisy, but no major central missing data; 512×512 identical prior SHA. Recommended provisional.",
+      "priorSHAEqual": true,
+      "hashId": 1136,
+      "hashStatus": "T",
+      "major": 12.6,
+      "minor": 8,
+      "newSurvey": "Legacy Surveys DR11 direct viewer",
+      "quality": "Provisional optical color, bright central elliptical nebula and noisy surrounding field",
+      "identityEvidence": "Exact HASH coordinate center (274.63342, -45.98381); full major diameter 12.6″ lies within 0.75′ × 0.75′; real center coverage and no severe central defect. Blue elliptical structure apparent; old image SHA identical"
+    }
+  ],
+  "rows": [
+    {
+      "hashId": 31916,
+      "png": "259.6+13.2",
+      "name": "Pa 163",
+      "hashStatus": "T",
+      "ra": 141.23,
+      "dec": -31.7508,
+      "major": 220,
+      "minor": 216,
+      "prior20261226": {
+        "log": "pnmap-image-search-20261226-0937.json",
+        "decision": "HOLD - no candidate adopted"
+      },
+      "profileExists": false,
+      "priorDisposition": {
+        "hashId": 31916,
+        "status": "NOT_ADOPTED_NO_COVERAGE_IN_TESTED_SURVEYS",
+        "pastAudit": "pnmap-image-search-20261226-0937.json",
+        "quality": "No survey coverage in inspected cutouts (all blank/no coverage).",
+        "holdReason": "No inspected non-AstroBin image simultaneously shows clear natural-color nebula morphology, confirmed identity, author and explicit license.",
+        "coverage": 0,
+        "sources": [
+          {
+            "name": "Legacy Surveys DR10 color",
+            "coverage": false
+          },
+          {
+            "name": "DECaPS DR2 color",
+            "coverage": false
+          },
+          {
+            "name": "Pan-STARRS1 DR1 color",
+            "coverage": false
+          },
+          {
+            "name": "VPHAS+ DR4 color",
+            "coverage": false
+          },
+          {
+            "name": "NSNS DR0.2 H-alpha",
+            "coverage": false
+          },
+          {
+            "name": "IPHAS DR2 H-alpha",
+            "coverage": false
+          }
+        ],
+        "priorDedicated": null,
+        "closure": "Close this already tested route; reopen only when distinct evidence or documented retrieval issue resolved. Does not assert no image exists."
+      },
+      "priorMOCReview": "all-survey-coverage-review-20261221.json; first-pass-dss2-review-20261221.json; next-pass-batch-review-20261222.json; galex-color-large-review-20261213.json checked for matching IDs",
+      "decision": "PROVISIONAL_CANDIDATE_RELAXED",
+      "alternatives": [
+        {
+          "id": 31916,
+          "name": "Pa 163",
+          "survey": "Legacy Surveys DR11 direct viewer",
+          "ra": 141.23,
+          "dec": -31.7508,
+          "fov": 0.15888888888888889,
+          "field": "9.53′ × 9.53′",
+          "url": "https://www.legacysurvey.org/viewer/jpeg-cutout?ra=141.23&dec=-31.7508&layer=ls-dr11&pixscale=1.19166667&size=480",
+          "ok": true,
+          "sha256": "a9ce9ea458bbe7deaa8176fde75236845106254792f0b0eb92dfaaabd4fdd14a",
+          "width": 480,
+          "height": 480,
+          "contentType": "image/jpeg",
+          "nbytes": 74439,
+          "blank": false,
+          "centralStd": [
+            31.28791362589226,
+            31.372974602140072,
+            29.07344220602983
+          ],
+          "license": "CC BY4.0",
+          "licenseURL": "https://www.legacysurvey.org/acknowledgment/",
+          "sourceMetadata": "https://www.legacysurvey.org/dr11/description/",
+          "credit": "DESI Legacy Imaging Surveys / D. Lang (Perimeter Institute) / NOIRLab / NERSC; Legacy Surveys DR11 team rendered optical g/r/i/z combined JPEG, CC BY4.0; TAN center exact HASH; unmodified.",
+          "source": "https://www.legacysurvey.org/acknowledgment/",
+          "mode": "new-source",
+          "visual": "Full optical field, central coverage, mainly stellar field and weak/no confident PN structure; a few horizontal colored star spikes are off-center. No central hole. Eligible weak survey candidate."
+        }
+      ],
+      "selected": {
+        "id": 31916,
+        "name": "Pa 163",
+        "survey": "Legacy Surveys DR11 direct viewer",
+        "ra": 141.23,
+        "dec": -31.7508,
+        "fov": 0.15888888888888889,
+        "field": "9.53′ × 9.53′",
+        "url": "https://www.legacysurvey.org/viewer/jpeg-cutout?ra=141.23&dec=-31.7508&layer=ls-dr11&pixscale=1.19166667&size=480",
+        "ok": true,
+        "sha256": "a9ce9ea458bbe7deaa8176fde75236845106254792f0b0eb92dfaaabd4fdd14a",
+        "width": 480,
+        "height": 480,
+        "contentType": "image/jpeg",
+        "nbytes": 74439,
+        "blank": false,
+        "centralStd": [
+          31.28791362589226,
+          31.372974602140072,
+          29.07344220602983
+        ],
+        "license": "CC BY4.0",
+        "licenseURL": "https://www.legacysurvey.org/acknowledgment/",
+        "sourceMetadata": "https://www.legacysurvey.org/dr11/description/",
+        "credit": "DESI Legacy Imaging Surveys / D. Lang (Perimeter Institute) / NOIRLab / NERSC; Legacy Surveys DR11 team rendered optical g/r/i/z combined JPEG, CC BY4.0; TAN center exact HASH; unmodified.",
+        "source": "https://www.legacysurvey.org/acknowledgment/",
+        "mode": "new-source",
+        "visual": "Full optical field, central coverage, mainly stellar field and weak/no confident PN structure; a few horizontal colored star spikes are off-center. No central hole. Eligible weak survey candidate."
+      },
+      "reason": "Full optical field, central coverage, mainly stellar field and weak/no confident PN structure; a few horizontal colored star spikes are off-center. No central hole. Eligible weak survey candidate."
+    },
+    {
+      "hashId": 1066,
+      "png": "335.5+12.4",
+      "name": "DS 2",
+      "hashStatus": "T",
+      "ra": 235.77101,
+      "dec": -39.30404,
+      "major": 186,
+      "minor": 186,
+      "prior20261226": {
+        "log": "pnmap-image-search-20261226-0920.json",
+        "decision": "HOLD - no candidate adopted"
+      },
+      "profileExists": false,
+      "priorDisposition": {
+        "hashId": 1066,
+        "status": "NOT_ADOPTED_NO_COVERAGE_IN_TESTED_SURVEYS",
+        "pastAudit": "pnmap-image-search-20261226-0920.json",
+        "quality": "No coverage in any inspected survey cutout (all blank).",
+        "holdReason": "No inspected non-AstroBin image simultaneously shows clear natural-color nebula morphology, confirmed identity, author and explicit license.",
+        "coverage": 0,
+        "sources": [
+          {
+            "name": "Legacy Surveys DR10 color",
+            "coverage": false
+          },
+          {
+            "name": "DECaPS DR2 color",
+            "coverage": false
+          },
+          {
+            "name": "Pan-STARRS1 DR1 color",
+            "coverage": false
+          },
+          {
+            "name": "VPHAS+ DR4 color",
+            "coverage": false
+          },
+          {
+            "name": "NSNS DR0.2 H-alpha",
+            "coverage": false
+          },
+          {
+            "name": "IPHAS DR2 H-alpha",
+            "coverage": false
+          }
+        ],
+        "priorDedicated": null,
+        "closure": "Close this already tested route; reopen only when distinct evidence or documented retrieval issue resolved. Does not assert no image exists."
+      },
+      "priorMOCReview": "all-survey-coverage-review-20261221.json; first-pass-dss2-review-20261221.json; next-pass-batch-review-20261222.json; galex-color-large-review-20261213.json checked for matching IDs",
+      "decision": "PROVISIONAL_CANDIDATE_RELAXED",
+      "alternatives": [
+        {
+          "id": 1066,
+          "name": "DS 2",
+          "survey": "Legacy Surveys DR11 direct viewer",
+          "ra": 235.77101,
+          "dec": -39.30404,
+          "fov": 0.13433333333333333,
+          "field": "8.06′ × 8.06′",
+          "url": "https://www.legacysurvey.org/viewer/jpeg-cutout?ra=235.77101&dec=-39.30404&layer=ls-dr11&pixscale=1.00750000&size=480",
+          "ok": true,
+          "sha256": "b1331914db4852dba6bde779c75f231644503705715ef9a7b2dc8290ffe3be06",
+          "width": 480,
+          "height": 480,
+          "contentType": "image/jpeg",
+          "nbytes": 109633,
+          "blank": false,
+          "centralStd": [
+            11.077755243123514,
+            49.17681961485699,
+            44.4069342030513
+          ],
+          "license": "CC BY4.0",
+          "licenseURL": "https://www.legacysurvey.org/acknowledgment/",
+          "sourceMetadata": "https://www.legacysurvey.org/dr11/description/",
+          "credit": "DESI Legacy Imaging Surveys / D. Lang (Perimeter Institute) / NOIRLab / NERSC; Legacy Surveys DR11 team rendered optical g/r/i/z combined JPEG, CC BY4.0; TAN center exact HASH; unmodified.",
+          "source": "https://www.legacysurvey.org/acknowledgment/",
+          "mode": "new-source",
+          "visual": "Cyan/bluish optical tile boundary and strong chromatic discontinuity; possible blue diffuse center but severe irregular coloring; prefer new band with no central artifact."
+        },
+        {
+          "id": 1066,
+          "name": "DS 2",
+          "ra": 235.77101,
+          "dec": -39.30404,
+          "mode": "new-band",
+          "survey": "CDS/P/2MASS/color",
+          "fov": 0.13433333333333333,
+          "field": "8.06′ × 8.06′",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2F2MASS%2Fcolor&width=480&height=480&projection=TAN&ra=235.77101&dec=-39.30404&fov=0.13433333333333333&coordsys=icrs&format=jpg",
+          "ok": true,
+          "sha256": "feff492c60c5a4d3571f42fe7c5954af1f4ca7e73565044c8bc3713629f7aea5",
+          "width": 480,
+          "height": 480,
+          "contentType": "image/jpeg",
+          "nbytes": 39675,
+          "blank": false,
+          "centralStd": [
+            19.083897567665662,
+            20.13081957560302,
+            22.101961458291875
+          ],
+          "license": "IRSA public 2MASS source data CC0; CDS HiPS ODbL1.0",
+          "licenseURL": "https://irsa.ipac.caltech.edu/data_use_terms.html",
+          "sourceMetadata": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2F2MASS%2Fcolor&fmt=html&get=record",
+          "credit": "2MASS / University of Massachusetts / IPAC-Caltech / NASA / NSF; CDS color compilation by A. Oberto and T. Boch, HiPS DOI 10.26093/cds/aladin/bzc8-nw; ODbL1.0, unmodified TAN JPEG; J/H/Ks near-infrared composite (not optical).",
+          "source": "https://www.ipac.caltech.edu/2mass/releases/allsky/faq.html",
+          "visual": "Full clean near-IR field, no clear PN morphology, centered HASH within real covered field, no severe central artifacts.",
+          "priorSHAEqual": null
+        }
+      ],
+      "selected": {
+        "id": 1066,
+        "name": "DS 2",
+        "ra": 235.77101,
+        "dec": -39.30404,
+        "mode": "new-band",
+        "survey": "CDS/P/2MASS/color",
+        "fov": 0.13433333333333333,
+        "field": "8.06′ × 8.06′",
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2F2MASS%2Fcolor&width=480&height=480&projection=TAN&ra=235.77101&dec=-39.30404&fov=0.13433333333333333&coordsys=icrs&format=jpg",
+        "ok": true,
+        "sha256": "feff492c60c5a4d3571f42fe7c5954af1f4ca7e73565044c8bc3713629f7aea5",
+        "width": 480,
+        "height": 480,
+        "contentType": "image/jpeg",
+        "nbytes": 39675,
+        "blank": false,
+        "centralStd": [
+          19.083897567665662,
+          20.13081957560302,
+          22.101961458291875
+        ],
+        "license": "IRSA public 2MASS source data CC0; CDS HiPS ODbL1.0",
+        "licenseURL": "https://irsa.ipac.caltech.edu/data_use_terms.html",
+        "sourceMetadata": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2F2MASS%2Fcolor&fmt=html&get=record",
+        "credit": "2MASS / University of Massachusetts / IPAC-Caltech / NASA / NSF; CDS color compilation by A. Oberto and T. Boch, HiPS DOI 10.26093/cds/aladin/bzc8-nw; ODbL1.0, unmodified TAN JPEG; J/H/Ks near-infrared composite (not optical).",
+        "source": "https://www.ipac.caltech.edu/2mass/releases/allsky/faq.html",
+        "visual": "Full clean near-IR field, no clear PN morphology, centered HASH within real covered field, no severe central artifacts.",
+        "priorSHAEqual": null
+      },
+      "reason": "Full clean near-IR field, no clear PN morphology, centered HASH within real covered field, no severe central artifacts."
+    },
+    {
+      "hashId": 15573,
+      "png": "328.8+13.5",
+      "name": "Pa 33",
+      "hashStatus": "T",
+      "ra": 227.80492,
+      "dec": -42.17317,
+      "major": 166,
+      "minor": 155,
+      "prior20261226": {
+        "log": "pnmap-image-search-20261226-0920.json",
+        "decision": "HOLD - no candidate adopted"
+      },
+      "profileExists": false,
+      "priorDisposition": {
+        "hashId": 15573,
+        "status": "NOT_ADOPTED_NO_COVERAGE_IN_TESTED_SURVEYS",
+        "pastAudit": "pnmap-image-search-20261226-0920.json",
+        "quality": "No coverage in any inspected survey cutout (all blank).",
+        "holdReason": "No inspected non-AstroBin image simultaneously shows clear natural-color nebula morphology, confirmed identity, author and explicit license.",
+        "coverage": 0,
+        "sources": [
+          {
+            "name": "Legacy Surveys DR10 color",
+            "coverage": false
+          },
+          {
+            "name": "DECaPS DR2 color",
+            "coverage": false
+          },
+          {
+            "name": "Pan-STARRS1 DR1 color",
+            "coverage": false
+          },
+          {
+            "name": "VPHAS+ DR4 color",
+            "coverage": false
+          },
+          {
+            "name": "NSNS DR0.2 H-alpha",
+            "coverage": false
+          },
+          {
+            "name": "IPHAS DR2 H-alpha",
+            "coverage": false
+          }
+        ],
+        "priorDedicated": null,
+        "closure": "Close this already tested route; reopen only when distinct evidence or documented retrieval issue resolved. Does not assert no image exists."
+      },
+      "priorMOCReview": "all-survey-coverage-review-20261221.json; first-pass-dss2-review-20261221.json; next-pass-batch-review-20261222.json; galex-color-large-review-20261213.json checked for matching IDs",
+      "decision": "PROVISIONAL_CANDIDATE_RELAXED",
+      "alternatives": [
+        {
+          "id": 15573,
+          "name": "Pa 33",
+          "survey": "Legacy Surveys DR11 direct viewer",
+          "ra": 227.80492,
+          "dec": -42.17317,
+          "fov": 0.11988888888888889,
+          "field": "7.19′ × 7.19′",
+          "url": "https://www.legacysurvey.org/viewer/jpeg-cutout?ra=227.80492&dec=-42.17317&layer=ls-dr11&pixscale=0.89916667&size=480",
+          "ok": true,
+          "sha256": "4cd552cdda213e933c97db203868b1085d05a31a8208197a05a42065d699f404",
+          "width": 480,
+          "height": 480,
+          "contentType": "image/jpeg",
+          "nbytes": 122638,
+          "blank": false,
+          "centralStd": [
+            35.13447677356512,
+            40.784983818475425,
+            35.19633450724162
+          ],
+          "license": "CC BY4.0",
+          "licenseURL": "https://www.legacysurvey.org/acknowledgment/",
+          "sourceMetadata": "https://www.legacysurvey.org/dr11/description/",
+          "credit": "DESI Legacy Imaging Surveys / D. Lang (Perimeter Institute) / NOIRLab / NERSC; Legacy Surveys DR11 team rendered optical g/r/i/z combined JPEG, CC BY4.0; TAN center exact HASH; unmodified.",
+          "source": "https://www.legacysurvey.org/acknowledgment/",
+          "mode": "new-source",
+          "visual": "Vertical bright green tile boundary crosses center, strong neighboring band inconsistencies; no clear PN morphology; prefer different survey."
+        },
+        {
+          "id": 15573,
+          "name": "Pa 33",
+          "ra": 227.80492,
+          "dec": -42.17317,
+          "mode": "new-band",
+          "survey": "CDS/P/2MASS/color",
+          "fov": 0.11988888888888889,
+          "field": "7.19′ × 7.19′",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2F2MASS%2Fcolor&width=480&height=480&projection=TAN&ra=227.80492&dec=-42.17317&fov=0.11988888888888889&coordsys=icrs&format=jpg",
+          "ok": true,
+          "sha256": "e31622772c0862c35251606027fd272636e23006af4196528576fb31000c4b15",
+          "width": 480,
+          "height": 480,
+          "contentType": "image/jpeg",
+          "nbytes": 36896,
+          "blank": false,
+          "centralStd": [
+            18.544050364481222,
+            19.428611126872955,
+            21.426046174162867
+          ],
+          "license": "IRSA public 2MASS source data CC0; CDS HiPS ODbL1.0",
+          "licenseURL": "https://irsa.ipac.caltech.edu/data_use_terms.html",
+          "sourceMetadata": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2F2MASS%2Fcolor&fmt=html&get=record",
+          "credit": "2MASS / University of Massachusetts / IPAC-Caltech / NASA / NSF; CDS color compilation by A. Oberto and T. Boch, HiPS DOI 10.26093/cds/aladin/bzc8-nw; ODbL1.0, unmodified TAN JPEG; J/H/Ks near-infrared composite (not optical).",
+          "source": "https://www.ipac.caltech.edu/2mass/releases/allsky/faq.html",
+          "visual": "Full clean near-IR field, no clear PN morphology, centered HASH within real covered field, no severe central artifacts.",
+          "priorSHAEqual": null
+        }
+      ],
+      "selected": {
+        "id": 15573,
+        "name": "Pa 33",
+        "ra": 227.80492,
+        "dec": -42.17317,
+        "mode": "new-band",
+        "survey": "CDS/P/2MASS/color",
+        "fov": 0.11988888888888889,
+        "field": "7.19′ × 7.19′",
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2F2MASS%2Fcolor&width=480&height=480&projection=TAN&ra=227.80492&dec=-42.17317&fov=0.11988888888888889&coordsys=icrs&format=jpg",
+        "ok": true,
+        "sha256": "e31622772c0862c35251606027fd272636e23006af4196528576fb31000c4b15",
+        "width": 480,
+        "height": 480,
+        "contentType": "image/jpeg",
+        "nbytes": 36896,
+        "blank": false,
+        "centralStd": [
+          18.544050364481222,
+          19.428611126872955,
+          21.426046174162867
+        ],
+        "license": "IRSA public 2MASS source data CC0; CDS HiPS ODbL1.0",
+        "licenseURL": "https://irsa.ipac.caltech.edu/data_use_terms.html",
+        "sourceMetadata": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2F2MASS%2Fcolor&fmt=html&get=record",
+        "credit": "2MASS / University of Massachusetts / IPAC-Caltech / NASA / NSF; CDS color compilation by A. Oberto and T. Boch, HiPS DOI 10.26093/cds/aladin/bzc8-nw; ODbL1.0, unmodified TAN JPEG; J/H/Ks near-infrared composite (not optical).",
+        "source": "https://www.ipac.caltech.edu/2mass/releases/allsky/faq.html",
+        "visual": "Full clean near-IR field, no clear PN morphology, centered HASH within real covered field, no severe central artifacts.",
+        "priorSHAEqual": null
+      },
+      "reason": "Full clean near-IR field, no clear PN morphology, centered HASH within real covered field, no severe central artifacts."
+    },
+    {
+      "hashId": 1229,
+      "png": "356.8-11.7",
+      "name": "Lo 17",
+      "hashStatus": "T",
+      "ra": 276.9614,
+      "dec": -37.26589,
+      "major": 116,
+      "minor": 111,
+      "prior20261226": {
+        "log": "pnmap-image-search-20261226-0930.json",
+        "decision": "HOLD - no candidate adopted"
+      },
+      "profileExists": false,
+      "priorDisposition": {
+        "hashId": 1229,
+        "status": "NOT_ADOPTED_NO_COVERAGE_IN_TESTED_SURVEYS",
+        "pastAudit": "pnmap-image-search-20261226-0930.json",
+        "quality": "No survey coverage in inspected cutouts (blank).",
+        "holdReason": "No inspected non-AstroBin image simultaneously shows clear natural-color nebula morphology, confirmed identity, author and explicit license.",
+        "coverage": 0,
+        "sources": [
+          {
+            "name": "Legacy Surveys DR10 color",
+            "coverage": false
+          },
+          {
+            "name": "DECaPS DR2 color",
+            "coverage": false
+          },
+          {
+            "name": "Pan-STARRS1 DR1 color",
+            "coverage": false
+          },
+          {
+            "name": "VPHAS+ DR4 color",
+            "coverage": false
+          },
+          {
+            "name": "NSNS DR0.2 H-alpha",
+            "coverage": false
+          },
+          {
+            "name": "IPHAS DR2 H-alpha",
+            "coverage": false
+          }
+        ],
+        "priorDedicated": null,
+        "closure": "Close this already tested route; reopen only when distinct evidence or documented retrieval issue resolved. Does not assert no image exists."
+      },
+      "priorMOCReview": "all-survey-coverage-review-20261221.json; first-pass-dss2-review-20261221.json; next-pass-batch-review-20261222.json; galex-color-large-review-20261213.json checked for matching IDs",
+      "decision": "PROVISIONAL_CANDIDATE_RELAXED",
+      "alternatives": [
+        {
+          "id": 1229,
+          "name": "Lo 17",
+          "survey": "Legacy Surveys DR11 direct viewer",
+          "ra": 276.9614,
+          "dec": -37.26589,
+          "fov": 0.08377777777777778,
+          "field": "5.03′ × 5.03′",
+          "url": "https://www.legacysurvey.org/viewer/jpeg-cutout?ra=276.9614&dec=-37.26589&layer=ls-dr11&pixscale=0.62833333&size=480",
+          "ok": true,
+          "sha256": "e0b996469268c58a729e05c65c745c967966b5186e9c62f84b2e56a530dfe421",
+          "width": 480,
+          "height": 480,
+          "contentType": "image/jpeg",
+          "nbytes": 82911,
+          "blank": false,
+          "centralStd": [
+            54.29161794691849,
+            6.943435784364735,
+            63.43774955809552
+          ],
+          "license": "CC BY4.0",
+          "licenseURL": "https://www.legacysurvey.org/acknowledgment/",
+          "sourceMetadata": "https://www.legacysurvey.org/dr11/description/",
+          "credit": "DESI Legacy Imaging Surveys / D. Lang (Perimeter Institute) / NOIRLab / NERSC; Legacy Surveys DR11 team rendered optical g/r/i/z combined JPEG, CC BY4.0; TAN center exact HASH; unmodified.",
+          "source": "https://www.legacysurvey.org/acknowledgment/",
+          "mode": "new-source",
+          "visual": "Extreme missing-color strips and severe magenta/blue mosaic discontinuities centrally; unsuitable."
+        },
+        {
+          "id": 1229,
+          "name": "Lo 17",
+          "ra": 276.9614,
+          "dec": -37.26589,
+          "mode": "new-band",
+          "survey": "CDS/P/2MASS/color",
+          "fov": 0.08377777777777778,
+          "field": "5.03′ × 5.03′",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2F2MASS%2Fcolor&width=480&height=480&projection=TAN&ra=276.9614&dec=-37.26589&fov=0.08377777777777778&coordsys=icrs&format=jpg",
+          "ok": true,
+          "sha256": "5f9118b44f5134cad41d91ce191581670b86f415ba9f57e91958747074e2e385",
+          "width": 480,
+          "height": 480,
+          "contentType": "image/jpeg",
+          "nbytes": 34317,
+          "blank": false,
+          "centralStd": [
+            22.071994025967822,
+            23.774506560969474,
+            27.580405730084227
+          ],
+          "license": "IRSA public 2MASS source data CC0; CDS HiPS ODbL1.0",
+          "licenseURL": "https://irsa.ipac.caltech.edu/data_use_terms.html",
+          "sourceMetadata": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2F2MASS%2Fcolor&fmt=html&get=record",
+          "credit": "2MASS / University of Massachusetts / IPAC-Caltech / NASA / NSF; CDS color compilation by A. Oberto and T. Boch, HiPS DOI 10.26093/cds/aladin/bzc8-nw; ODbL1.0, unmodified TAN JPEG; J/H/Ks near-infrared composite (not optical).",
+          "source": "https://www.ipac.caltech.edu/2mass/releases/allsky/faq.html",
+          "visual": "Full clean near-IR field, no clear PN morphology, centered HASH within real covered field, no severe central artifacts.",
+          "priorSHAEqual": null
+        }
+      ],
+      "selected": {
+        "id": 1229,
+        "name": "Lo 17",
+        "ra": 276.9614,
+        "dec": -37.26589,
+        "mode": "new-band",
+        "survey": "CDS/P/2MASS/color",
+        "fov": 0.08377777777777778,
+        "field": "5.03′ × 5.03′",
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2F2MASS%2Fcolor&width=480&height=480&projection=TAN&ra=276.9614&dec=-37.26589&fov=0.08377777777777778&coordsys=icrs&format=jpg",
+        "ok": true,
+        "sha256": "5f9118b44f5134cad41d91ce191581670b86f415ba9f57e91958747074e2e385",
+        "width": 480,
+        "height": 480,
+        "contentType": "image/jpeg",
+        "nbytes": 34317,
+        "blank": false,
+        "centralStd": [
+          22.071994025967822,
+          23.774506560969474,
+          27.580405730084227
+        ],
+        "license": "IRSA public 2MASS source data CC0; CDS HiPS ODbL1.0",
+        "licenseURL": "https://irsa.ipac.caltech.edu/data_use_terms.html",
+        "sourceMetadata": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2F2MASS%2Fcolor&fmt=html&get=record",
+        "credit": "2MASS / University of Massachusetts / IPAC-Caltech / NASA / NSF; CDS color compilation by A. Oberto and T. Boch, HiPS DOI 10.26093/cds/aladin/bzc8-nw; ODbL1.0, unmodified TAN JPEG; J/H/Ks near-infrared composite (not optical).",
+        "source": "https://www.ipac.caltech.edu/2mass/releases/allsky/faq.html",
+        "visual": "Full clean near-IR field, no clear PN morphology, centered HASH within real covered field, no severe central artifacts.",
+        "priorSHAEqual": null
+      },
+      "reason": "Full clean near-IR field, no clear PN morphology, centered HASH within real covered field, no severe central artifacts."
+    },
+    {
+      "hashId": 4401,
+      "png": "328.2+14.3",
+      "name": "Mu 1",
+      "hashStatus": "T",
+      "ra": 226.57129,
+      "dec": -41.75514,
+      "major": 110,
+      "minor": 107,
+      "prior20261226": {
+        "log": "pnmap-image-search-20261226-0930.json",
+        "decision": "HOLD - no candidate adopted"
+      },
+      "profileExists": false,
+      "priorDisposition": {
+        "hashId": 4401,
+        "status": "NOT_ADOPTED_NO_COVERAGE_IN_TESTED_SURVEYS",
+        "pastAudit": "pnmap-image-search-20261226-0930.json",
+        "quality": "No survey coverage in inspected cutouts (blank).",
+        "holdReason": "No inspected non-AstroBin image simultaneously shows clear natural-color nebula morphology, confirmed identity, author and explicit license.",
+        "coverage": 0,
+        "sources": [
+          {
+            "name": "Legacy Surveys DR10 color",
+            "coverage": false
+          },
+          {
+            "name": "DECaPS DR2 color",
+            "coverage": false
+          },
+          {
+            "name": "Pan-STARRS1 DR1 color",
+            "coverage": false
+          },
+          {
+            "name": "VPHAS+ DR4 color",
+            "coverage": false
+          },
+          {
+            "name": "NSNS DR0.2 H-alpha",
+            "coverage": false
+          },
+          {
+            "name": "IPHAS DR2 H-alpha",
+            "coverage": false
+          }
+        ],
+        "priorDedicated": null,
+        "closure": "Close this already tested route; reopen only when distinct evidence or documented retrieval issue resolved. Does not assert no image exists."
+      },
+      "priorMOCReview": "all-survey-coverage-review-20261221.json; first-pass-dss2-review-20261221.json; next-pass-batch-review-20261222.json; galex-color-large-review-20261213.json checked for matching IDs",
+      "decision": "PROVISIONAL_CANDIDATE_RELAXED",
+      "alternatives": [
+        {
+          "id": 4401,
+          "name": "Mu 1",
+          "survey": "Legacy Surveys DR11 direct viewer",
+          "ra": 226.57129,
+          "dec": -41.75514,
+          "fov": 0.07944444444444444,
+          "field": "4.77′ × 4.77′",
+          "url": "https://www.legacysurvey.org/viewer/jpeg-cutout?ra=226.57129&dec=-41.75514&layer=ls-dr11&pixscale=0.59583333&size=480",
+          "ok": true,
+          "sha256": "cca1fec144ec2190ed5b23a8fe4d651e4cd035fb0b5eb3fe498b7e5fc37de420",
+          "width": 480,
+          "height": 480,
+          "contentType": "image/jpeg",
+          "nbytes": 93169,
+          "blank": false,
+          "centralStd": [
+            28.68989582877385,
+            39.039991594320234,
+            38.032288926874394
+          ],
+          "license": "CC BY4.0",
+          "licenseURL": "https://www.legacysurvey.org/acknowledgment/",
+          "sourceMetadata": "https://www.legacysurvey.org/dr11/description/",
+          "credit": "DESI Legacy Imaging Surveys / D. Lang (Perimeter Institute) / NOIRLab / NERSC; Legacy Surveys DR11 team rendered optical g/r/i/z combined JPEG, CC BY4.0; TAN center exact HASH; unmodified.",
+          "source": "https://www.legacysurvey.org/acknowledgment/",
+          "mode": "new-source",
+          "visual": "Possible diffuse blue central oval but strong chromatic tile boundary across target and stars; prefer clean weak band."
+        },
+        {
+          "id": 4401,
+          "name": "Mu 1",
+          "ra": 226.57129,
+          "dec": -41.75514,
+          "mode": "new-band",
+          "survey": "CDS/P/2MASS/color",
+          "fov": 0.07944444444444444,
+          "field": "4.77′ × 4.77′",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2F2MASS%2Fcolor&width=480&height=480&projection=TAN&ra=226.57129&dec=-41.75514&fov=0.07944444444444444&coordsys=icrs&format=jpg",
+          "ok": true,
+          "sha256": "c5f3ea83b8850942c8c46c82ebcd50e548867d1c020f73b884ea337014fdb227",
+          "width": 480,
+          "height": 480,
+          "contentType": "image/jpeg",
+          "nbytes": 28691,
+          "blank": false,
+          "centralStd": [
+            15.674239697802463,
+            16.79700108250124,
+            19.3980489984226
+          ],
+          "license": "IRSA public 2MASS source data CC0; CDS HiPS ODbL1.0",
+          "licenseURL": "https://irsa.ipac.caltech.edu/data_use_terms.html",
+          "sourceMetadata": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2F2MASS%2Fcolor&fmt=html&get=record",
+          "credit": "2MASS / University of Massachusetts / IPAC-Caltech / NASA / NSF; CDS color compilation by A. Oberto and T. Boch, HiPS DOI 10.26093/cds/aladin/bzc8-nw; ODbL1.0, unmodified TAN JPEG; J/H/Ks near-infrared composite (not optical).",
+          "source": "https://www.ipac.caltech.edu/2mass/releases/allsky/faq.html",
+          "visual": "Full clean near-IR field, no clear PN morphology, centered HASH within real covered field, no severe central artifacts.",
+          "priorSHAEqual": null
+        }
+      ],
+      "selected": {
+        "id": 4401,
+        "name": "Mu 1",
+        "ra": 226.57129,
+        "dec": -41.75514,
+        "mode": "new-band",
+        "survey": "CDS/P/2MASS/color",
+        "fov": 0.07944444444444444,
+        "field": "4.77′ × 4.77′",
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2F2MASS%2Fcolor&width=480&height=480&projection=TAN&ra=226.57129&dec=-41.75514&fov=0.07944444444444444&coordsys=icrs&format=jpg",
+        "ok": true,
+        "sha256": "c5f3ea83b8850942c8c46c82ebcd50e548867d1c020f73b884ea337014fdb227",
+        "width": 480,
+        "height": 480,
+        "contentType": "image/jpeg",
+        "nbytes": 28691,
+        "blank": false,
+        "centralStd": [
+          15.674239697802463,
+          16.79700108250124,
+          19.3980489984226
+        ],
+        "license": "IRSA public 2MASS source data CC0; CDS HiPS ODbL1.0",
+        "licenseURL": "https://irsa.ipac.caltech.edu/data_use_terms.html",
+        "sourceMetadata": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2F2MASS%2Fcolor&fmt=html&get=record",
+        "credit": "2MASS / University of Massachusetts / IPAC-Caltech / NASA / NSF; CDS color compilation by A. Oberto and T. Boch, HiPS DOI 10.26093/cds/aladin/bzc8-nw; ODbL1.0, unmodified TAN JPEG; J/H/Ks near-infrared composite (not optical).",
+        "source": "https://www.ipac.caltech.edu/2mass/releases/allsky/faq.html",
+        "visual": "Full clean near-IR field, no clear PN morphology, centered HASH within real covered field, no severe central artifacts.",
+        "priorSHAEqual": null
+      },
+      "reason": "Full clean near-IR field, no clear PN morphology, centered HASH within real covered field, no severe central artifacts."
+    },
+    {
+      "hashId": 1136,
+      "png": "348.0-13.8",
+      "name": "IC 4699",
+      "hashStatus": "T",
+      "ra": 274.63342,
+      "dec": -45.98381,
+      "major": 12.6,
+      "minor": 8,
+      "prior20261226": {
+        "log": "pnmap-image-search-20261226-1020.json",
+        "decision": "HOLD - no candidate adopted"
+      },
+      "profileExists": false,
+      "priorDisposition": {
+        "hashId": 1136,
+        "status": "NOT_ADOPTED_NO_COVERAGE_IN_TESTED_SURVEYS",
+        "pastAudit": "pnmap-image-search-20261226-1020.json",
+        "quality": "Survey composite color (Legacy/DECaPS/PS1/VPHAS+) and narrowband (NSNS/IPHAS H-alpha) cutouts visually inspected via contact sheets; nebula morphology not clearly separable, off-center, saturated/artifact, or no coverage.",
+        "holdReason": "No inspected non-AstroBin image shows clear centered morphology (even under relaxed provisional criteria) with confirmed identity and explicit license; dedicated name search found no adoptable licensed dedicated image.",
+        "coverage": 0,
+        "sources": [
+          {
+            "name": "Legacy Surveys DR10 color",
+            "coverage": false
+          },
+          {
+            "name": "DECaPS DR2 color",
+            "coverage": false
+          },
+          {
+            "name": "Pan-STARRS1 DR1 color",
+            "coverage": false
+          },
+          {
+            "name": "VPHAS+ DR4 color",
+            "coverage": false
+          },
+          {
+            "name": "NSNS DR0.2 H-alpha",
+            "coverage": false
+          },
+          {
+            "name": "IPHAS DR2 H-alpha",
+            "coverage": false
+          }
+        ],
+        "priorDedicated": {
+          "found": false,
+          "kind": null,
+          "sourceURL": null,
+          "author": null,
+          "license": null,
+          "adoptable": false,
+          "note": "Name web search (AstroBin excluded) found no dedicated imaging image; catalogue/paper mentions only."
+        },
+        "closure": "Close this already tested route; reopen only when distinct evidence or documented retrieval issue resolved. Does not assert no image exists."
+      },
+      "priorMOCReview": "all-survey-coverage-review-20261221.json; first-pass-dss2-review-20261221.json; next-pass-batch-review-20261222.json; galex-color-large-review-20261213.json checked for matching IDs",
+      "decision": "PROVISIONAL_CANDIDATE_RELAXED",
+      "alternatives": [
+        {
+          "id": 1136,
+          "name": "IC 4699",
+          "survey": "CDS/P/HST/color",
+          "ra": 274.63342,
+          "dec": -45.98381,
+          "fov": 0.009099999999999999,
+          "field": "0.55′ × 0.55′",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FHST%2Fcolor&width=480&height=480&projection=TAN&ra=274.63342&dec=-45.98381&fov=0.009099999999999999&coordsys=icrs&format=jpg",
+          "ok": true,
+          "sha256": "b23a92a565e905cd0029df34bb84cc84dde8b407978396ca8b51498af98ab180",
+          "width": 480,
+          "height": 480,
+          "contentType": "image/jpeg",
+          "nbytes": 7111,
+          "blank": true,
+          "centralStd": [
+            0,
+            0,
+            0
+          ],
+          "license": "Public HST observations generally CC0 / CDS HiPS ODbL1.0",
+          "licenseURL": "https://archive.stsci.edu/publishing/data-use",
+          "sourceMetadata": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FHST%2Fcolor&fmt=html&get=record",
+          "credit": "NASA/ESA HST/STScI/AURA/CDS, T. Boch; NASA contract NAS5-26555",
+          "mode": "new-source",
+          "visual": "Uniform white blank HST cutout, no usable coverage."
+        },
+        {
+          "id": 1136,
+          "name": "IC 4699",
+          "ra": 274.63342,
+          "dec": -45.98381,
+          "mode": "old-publication-QA",
+          "survey": "Legacy Surveys DR11 direct viewer",
+          "fov": 0.0125,
+          "field": "0.75′ × 0.75′",
+          "url": "https://www.legacysurvey.org/viewer/jpeg-cutout?ra=274.6334200&dec=-45.9838100&layer=ls-dr11&pixscale=0.08789062&size=512",
+          "priorSHA": "d10b34b5ed6c0c14fdf6746a69c2123c6de52a2f56e121469f6b18a9cee84a50",
+          "ok": true,
+          "sha256": "d10b34b5ed6c0c14fdf6746a69c2123c6de52a2f56e121469f6b18a9cee84a50",
+          "width": 512,
+          "height": 512,
+          "contentType": "image/jpeg",
+          "nbytes": 87449,
+          "blank": false,
+          "centralStd": [
+            37.31549458486724,
+            55.296770267160944,
+            84.98801271005775
+          ],
+          "license": "CC BY4.0",
+          "licenseURL": "https://www.legacysurvey.org/acknowledgment/",
+          "sourceMetadata": "https://www.legacysurvey.org/dr11/description/",
+          "credit": "DESI Legacy Imaging Surveys / D. Lang (Perimeter Institute) / NOIRLab / NERSC; Legacy Surveys DR11 team rendered optical g/r/i/z combined JPEG, CC BY4.0; TAN center exact HASH; unmodified.",
+          "source": "https://www.legacysurvey.org/acknowledgment/",
+          "visual": "Centered distinct blue optical elliptical disk with bright central core and all extent visible. Color contrast strong and noisy, but no major central missing data; 512×512 identical prior SHA. Recommended provisional.",
+          "priorSHAEqual": true
+        }
+      ],
+      "selected": {
+        "id": 1136,
+        "name": "IC 4699",
+        "ra": 274.63342,
+        "dec": -45.98381,
+        "mode": "old-publication-QA",
+        "survey": "Legacy Surveys DR11 direct viewer",
+        "fov": 0.0125,
+        "field": "0.75′ × 0.75′",
+        "url": "https://www.legacysurvey.org/viewer/jpeg-cutout?ra=274.6334200&dec=-45.9838100&layer=ls-dr11&pixscale=0.08789062&size=512",
+        "priorSHA": "d10b34b5ed6c0c14fdf6746a69c2123c6de52a2f56e121469f6b18a9cee84a50",
+        "ok": true,
+        "sha256": "d10b34b5ed6c0c14fdf6746a69c2123c6de52a2f56e121469f6b18a9cee84a50",
+        "width": 512,
+        "height": 512,
+        "contentType": "image/jpeg",
+        "nbytes": 87449,
+        "blank": false,
+        "centralStd": [
+          37.31549458486724,
+          55.296770267160944,
+          84.98801271005775
+        ],
+        "license": "CC BY4.0",
+        "licenseURL": "https://www.legacysurvey.org/acknowledgment/",
+        "sourceMetadata": "https://www.legacysurvey.org/dr11/description/",
+        "credit": "DESI Legacy Imaging Surveys / D. Lang (Perimeter Institute) / NOIRLab / NERSC; Legacy Surveys DR11 team rendered optical g/r/i/z combined JPEG, CC BY4.0; TAN center exact HASH; unmodified.",
+        "source": "https://www.legacysurvey.org/acknowledgment/",
+        "visual": "Centered distinct blue optical elliptical disk with bright central core and all extent visible. Color contrast strong and noisy, but no major central missing data; 512×512 identical prior SHA. Recommended provisional.",
+        "priorSHAEqual": true
+      },
+      "reason": "Centered distinct blue optical elliptical disk with bright central core and all extent visible. Color contrast strong and noisy, but no major central missing data; 512×512 identical prior SHA. Recommended provisional."
+    },
+    {
+      "hashId": 136,
+      "png": "003.9-14.9",
+      "name": "Hb 7",
+      "hashStatus": "T",
+      "ra": 283.9077,
+      "dec": -32.26348,
+      "major": 3.5,
+      "minor": 3.5,
+      "prior20261226": {
+        "log": "pnmap-image-search-20261226-1106.json",
+        "decision": "HOLD - no candidate adopted"
+      },
+      "profileExists": false,
+      "priorDisposition": {
+        "hashId": 136,
+        "status": "NOT_ADOPTED_NO_COVERAGE_IN_TESTED_SURVEYS",
+        "pastAudit": "pnmap-image-search-20261226-1106.json",
+        "quality": "All six cutouts are blank (no survey coverage returned); no morphology can be confirmed.",
+        "holdReason": "No inspected non-AstroBin image shows clear centered morphology (even under relaxed provisional criteria) with confirmed identity and explicit license; dedicated name search found no adoptable licensed dedicated image.",
+        "coverage": 0,
+        "sources": [
+          {
+            "name": "Legacy Surveys DR10 color",
+            "coverage": false
+          },
+          {
+            "name": "DECaPS DR2 color",
+            "coverage": false
+          },
+          {
+            "name": "Pan-STARRS1 DR1 color",
+            "coverage": false
+          },
+          {
+            "name": "VPHAS+ DR4 color",
+            "coverage": false
+          },
+          {
+            "name": "NSNS DR0.2 H-alpha",
+            "coverage": false
+          },
+          {
+            "name": "IPHAS DR2 H-alpha",
+            "coverage": false
+          }
+        ],
+        "priorDedicated": {
+          "found": false,
+          "kind": null,
+          "sourceURL": null,
+          "author": null,
+          "license": null,
+          "adoptable": false,
+          "note": "Name web search (AstroBin excluded) found no dedicated imaging image; catalogue/paper mentions only."
+        },
+        "closure": "Close this already tested route; reopen only when distinct evidence or documented retrieval issue resolved. Does not assert no image exists."
+      },
+      "priorMOCReview": "all-survey-coverage-review-20261221.json; first-pass-dss2-review-20261221.json; next-pass-batch-review-20261222.json; galex-color-large-review-20261213.json checked for matching IDs",
+      "decision": "NOT_ADOPTED_CURRENT_ROUTES",
+      "alternatives": [
+        {
+          "id": 136,
+          "name": "Hb 7",
+          "survey": "CDS/P/HST/color",
+          "ra": 283.9077,
+          "dec": -32.26348,
+          "fov": 0.002777777777777778,
+          "field": "0.17′ × 0.17′",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FHST%2Fcolor&width=480&height=480&projection=TAN&ra=283.9077&dec=-32.26348&fov=0.002777777777777778&coordsys=icrs&format=jpg",
+          "ok": true,
+          "sha256": "30569677baa2ce901d9f308181aa3c03720ddca902f5567cda5e662ac1fb408a",
+          "width": 480,
+          "height": 480,
+          "contentType": "image/jpeg",
+          "nbytes": 7111,
+          "blank": true,
+          "centralStd": [
+            0,
+            0,
+            0
+          ],
+          "license": "Public HST observations generally CC0 / CDS HiPS ODbL1.0",
+          "licenseURL": "https://archive.stsci.edu/publishing/data-use",
+          "sourceMetadata": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FHST%2Fcolor&fmt=html&get=record",
+          "credit": "NASA/ESA HST/STScI/AURA/CDS, T. Boch; NASA contract NAS5-26555",
+          "mode": "new-source",
+          "visual": "Uniform white blank HST cutout, no usable coverage."
+        },
+        {
+          "id": 136,
+          "name": "Hb 7",
+          "ra": 283.9077,
+          "dec": -32.26348,
+          "mode": "old-publication-QA",
+          "survey": "Legacy Surveys DR11 direct viewer",
+          "fov": 0.0125,
+          "field": "0.75′ × 0.75′",
+          "url": "https://www.legacysurvey.org/viewer/jpeg-cutout?ra=283.9077000&dec=-32.2634800&layer=ls-dr11&pixscale=0.08789062&size=512",
+          "priorSHA": "5c1cf31c7eeb71d3fdfa36c7c3f8843dc7b32139234a1e0a054249cd9dd7ed50",
+          "ok": true,
+          "sha256": "5c1cf31c7eeb71d3fdfa36c7c3f8843dc7b32139234a1e0a054249cd9dd7ed50",
+          "width": 512,
+          "height": 512,
+          "contentType": "image/jpeg",
+          "nbytes": 79145,
+          "blank": false,
+          "centralStd": [
+            68.82556710180086,
+            9.566806215528807,
+            82.02474402260033
+          ],
+          "license": "CC BY4.0",
+          "licenseURL": "https://www.legacysurvey.org/acknowledgment/",
+          "sourceMetadata": "https://www.legacysurvey.org/dr11/description/",
+          "credit": "DESI Legacy Imaging Surveys / D. Lang (Perimeter Institute) / NOIRLab / NERSC; Legacy Surveys DR11 team rendered optical g/r/i/z combined JPEG, CC BY4.0; TAN center exact HASH; unmodified.",
+          "source": "https://www.legacysurvey.org/acknowledgment/",
+          "visual": "Central vertical black no-data strip covers HASH location, severe color seams; reject regardless of SHA match.",
+          "priorSHAEqual": true
+        }
+      ],
+      "selected": null,
+      "reason": "Central vertical black no-data strip covers HASH location, severe color seams; reject regardless of SHA match."
+    },
+    {
+      "hashId": 1023,
+      "png": "327.5+13.3",
+      "name": "Hen 2-118",
+      "hashStatus": "T",
+      "ra": 226.55721,
+      "dec": -42.99902,
+      "major": 1.3,
+      "minor": 1.3,
+      "prior20261226": {
+        "log": "pnmap-image-search-20261226-1106.json",
+        "decision": "HOLD - no candidate adopted"
+      },
+      "profileExists": true,
+      "priorDisposition": {
+        "hashId": 1023,
+        "status": "NOT_ADOPTED_NO_COVERAGE_IN_TESTED_SURVEYS",
+        "pastAudit": "pnmap-image-search-20261226-1106.json",
+        "quality": "No survey cutout meets the relaxed provisional criterion (clear morphology plus secure identity plus explicit license).",
+        "holdReason": "No coverage in any of the six survey cutouts (all blank).",
+        "coverage": 0,
+        "sources": [
+          {
+            "name": "Legacy Surveys DR10 color",
+            "coverage": false
+          },
+          {
+            "name": "DECaPS DR2 color",
+            "coverage": false
+          },
+          {
+            "name": "Pan-STARRS1 DR1 color",
+            "coverage": false
+          },
+          {
+            "name": "VPHAS+ DR4 color",
+            "coverage": false
+          },
+          {
+            "name": "NSNS DR0.2 H-alpha",
+            "coverage": false
+          },
+          {
+            "name": "IPHAS DR2 H-alpha",
+            "coverage": false
+          }
+        ],
+        "priorDedicated": {
+          "found": false,
+          "kind": null,
+          "sourceURL": null,
+          "author": null,
+          "license": null,
+          "adoptable": false,
+          "note": "Name web search (AstroBin excluded) found no dedicated imaging image; catalogue/paper mentions only."
+        },
+        "closure": "Close this already tested route; reopen only when distinct evidence or documented retrieval issue resolved. Does not assert no image exists."
+      },
+      "priorMOCReview": "all-survey-coverage-review-20261221.json; first-pass-dss2-review-20261221.json; next-pass-batch-review-20261222.json; galex-color-large-review-20261213.json checked for matching IDs",
+      "decision": "NOT_ADOPTED_CURRENT_ROUTES",
+      "alternatives": [
+        {
+          "id": 1023,
+          "name": "Hen 2-118",
+          "survey": "CDS/P/HST/color",
+          "ra": 226.55721,
+          "dec": -42.99902,
+          "fov": 0.002777777777777778,
+          "field": "0.17′ × 0.17′",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FHST%2Fcolor&width=480&height=480&projection=TAN&ra=226.55721&dec=-42.99902&fov=0.002777777777777778&coordsys=icrs&format=jpg",
+          "ok": true,
+          "sha256": "b707942558ff61e3904e93de82e272cca1dda6d69a7203de1a59f242c1fa340c",
+          "width": 480,
+          "height": 480,
+          "contentType": "image/jpeg",
+          "nbytes": 7111,
+          "blank": true,
+          "centralStd": [
+            0,
+            0,
+            0
+          ],
+          "license": "Public HST observations generally CC0 / CDS HiPS ODbL1.0",
+          "licenseURL": "https://archive.stsci.edu/publishing/data-use",
+          "sourceMetadata": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FHST%2Fcolor&fmt=html&get=record",
+          "credit": "NASA/ESA HST/STScI/AURA/CDS, T. Boch; NASA contract NAS5-26555",
+          "mode": "new-source",
+          "visual": "Uniform white blank HST cutout, no usable coverage."
+        },
+        {
+          "id": 1023,
+          "name": "Hen 2-118",
+          "ra": 226.55721,
+          "dec": -42.99902,
+          "mode": "old-publication-QA",
+          "survey": "Legacy Surveys DR11 direct viewer",
+          "fov": 0.0125,
+          "field": "0.75′ × 0.75′",
+          "url": "https://www.legacysurvey.org/viewer/jpeg-cutout?ra=226.5572100&dec=-42.9990200&layer=ls-dr11&pixscale=0.08789062&size=512",
+          "priorSHA": "f13500b85e3db1de005e3baefe1169e90d6476df511099a4650c025631a68318",
+          "ok": true,
+          "sha256": "f13500b85e3db1de005e3baefe1169e90d6476df511099a4650c025631a68318",
+          "width": 512,
+          "height": 512,
+          "contentType": "image/jpeg",
+          "nbytes": 81633,
+          "blank": false,
+          "centralStd": [
+            49.790233779501044,
+            8.825111567939514,
+            76.1890094471874
+          ],
+          "license": "CC BY4.0",
+          "licenseURL": "https://www.legacysurvey.org/acknowledgment/",
+          "sourceMetadata": "https://www.legacysurvey.org/dr11/description/",
+          "credit": "DESI Legacy Imaging Surveys / D. Lang (Perimeter Institute) / NOIRLab / NERSC; Legacy Surveys DR11 team rendered optical g/r/i/z combined JPEG, CC BY4.0; TAN center exact HASH; unmodified.",
+          "source": "https://www.legacysurvey.org/acknowledgment/",
+          "visual": "Strong magenta/blue field and central red/black rectangular saturation/detector artifact larger than 1.3″ target; reject. Prior SHA exact.",
+          "priorSHAEqual": true
+        }
+      ],
+      "selected": null,
+      "reason": "Strong magenta/blue field and central red/black rectangular saturation/detector artifact larger than 1.3″ target; reject. Prior SHA exact."
+    }
+  ]
+}
