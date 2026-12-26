@@ -1,0 +1,379 @@
+{
+  "generatedAt": "2026-12-27T00:30+09:00",
+  "owner": "dots/ほうじ茶 C",
+  "scope": "registered image quality flagged 8 fixed from STATUS 249b30c",
+  "inputs": [
+    "registered-quality-license-triage-20261227-0011.json",
+    "STATUS.md",
+    "dot-review-20261224-b20.json (2797)",
+    "decaps2-compact-review-200-20261211.json (2797)",
+    "20261208-retry-normal1.md (1051)",
+    "GitHub historical exact-name excerpts"
+  ],
+  "astrobinAccessed": false,
+  "productionWrite": false,
+  "statusWrite": false,
+  "environmentRecovery": "offline transport interrupted; one reattach succeeded, no image retries",
+  "method": "8 distinct alternative known public provider URLs, 8 HTTP 200 visual comparisons against previous descriptions only, old image bytes not retrieved. Legacy DECaPS and VPHAS+ color original reuse terms separately checked. No confirmed duplicate prior comparison; complete historical audit search not guaranteed.",
+  "summary": {
+    "assigned": 8,
+    "reviewed": 8,
+    "recommended": 1,
+    "keepCurrent": 7,
+    "actualImages": 8,
+    "blank": 3,
+    "oldImageDownloads": 0,
+    "elapsedMin": 4
+  },
+  "rows": [
+    {
+      "id": 319,
+      "name": "Pe 1-17",
+      "old": {
+        "id": 319,
+        "name": "Pe 1-17",
+        "label": "IAC morphology catalog · [N II] negative monochrome · 453×454 · point-symmetric lobes; central display clipping",
+        "credit": "A. Manchado, M. A. Guerrero, L. Stanghellini & M. Serra-Ricart (1996) / IAC Morphological Catalog · reuse with source credit (https://research.iac.es/proyecto/nebu/cgi-bin/nebulo.pl) · unchanged",
+        "source": "https://research.iac.es/proyecto/PNgroup/pn/pages/es/morphological-pn-catalog.php",
+        "url": "https://research.iac.es/proyecto/PNgroup/pn/media/nebu/images/pe1_17_n2_full.jpg",
+        "major": 14.7,
+        "hashStatus": "T"
+      },
+      "decision": "IMPROVEMENT_RECOMMENDED",
+      "reason": "VPHAS multiband image shows clear two red opposing lobes centered, matching point-symmetric IAC morphology. Central structure not clipped as in old label; conspicuous dark vertical stripe to right outside nebula, moderate blur. Provisional color composite rather than natural RGB; retain IAC alternate/source. Object coordinates from optical catalog (18h47m48.9s −09°09′07″), PNG 024.3−03.3; ~15″ across as expected.",
+      "new": {
+        "id": 319,
+        "name": "Pe 1-17",
+        "ra": 281.95375,
+        "dec": -9.151944,
+        "fovDeg": 0.012,
+        "source": "VPHAS+ DR4 color",
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=480&height=480&projection=TAN&ra=281.95375&dec=-9.151944&fov=0.012&coordsys=icrs&format=jpg",
+        "status": 200,
+        "sha256": "bbb05d467152c1baaa8c7d8cbc7b08efb1ca8a98cb4e8516a0952ff67edad6cc",
+        "bytes": 32862,
+        "contenttype": "image/jpeg",
+        "size": [
+          480,
+          480
+        ],
+        "blank": false,
+        "license": "CC BY 4.0",
+        "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceMetadata": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&fmt=html&get=record",
+        "credit": "VPHAS+ collaboration / ESO Science Archive Facility DOI 10.18727/archive/65; CDS / CNRS / Université de Strasbourg (ODbL 1.0 HiPS); Montage / IPAC, rendered TAN cutout; ESO original image data CC BY 4.0",
+        "visual": "VPHAS multiband image shows clear two red opposing lobes centered, matching point-symmetric IAC morphology. Central structure not clipped as in old label; conspicuous dark vertical stripe to right outside nebula, moderate blur. Provisional color composite rather than natural RGB; retain IAC alternate/source. Object coordinates from optical catalog (18h47m48.9s −09°09′07″), PNG 024.3−03.3; ~15″ across as expected."
+      },
+      "priorAuditReferences": [
+        "pnmap-pn-image-audit/20261208-other-pn-pass20.md",
+        "pnmap-pn-image-audit/20261208-other-pn-pass55.md",
+        "pnmap-pn-image-audit/20261208-other-pn-pass58.md",
+        "pnmap-pn-image-audit/20261208-priority-catalog-pass12.md",
+        "pnmap-pn-image-audit/20261208-other-pn-pass8.md",
+        "pnmap-pn-image-audit/20261208-possible-pass25.md"
+      ]
+    },
+    {
+      "id": 1051,
+      "name": "Hen 2-161",
+      "old": {
+        "id": 1051,
+        "name": "Hen 2-161",
+        "label": "Hubble WFPC2 · Hα (single-band colorized; 644×567; corner coverage gaps)",
+        "credit": "Judy Schmidt (geckzilla) · CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/) · unmodified",
+        "source": "https://commons.wikimedia.org/wiki/File:Hen_2-161_(10823235535).png",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Hen_2-161_(10823235535).png",
+        "major": 16.3,
+        "hashStatus": "T"
+      },
+      "decision": "KEEP_CURRENT",
+      "reason": "Color rendering shows centrally located elongated red nebulosity, but blurred pink saturated center and little internal fine morphology; old HST WFPC2 has resolved knot structure and broad faint bipolar emission with corner gaps outside target. Do not trade HST detail for blurred color.",
+      "new": {
+        "id": 1051,
+        "name": "Hen 2-161",
+        "ra": 246.1574583,
+        "dec": -53.3761389,
+        "fovDeg": 0.012,
+        "source": "VPHAS+ DR4 color",
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=480&height=480&projection=TAN&ra=246.1574583&dec=-53.3761389&fov=0.012&coordsys=icrs&format=jpg",
+        "status": 200,
+        "sha256": "b92f25322b5a63aebf12e8702c79bb6cbd9cc3714fffefaa5a3f73a770bfe006",
+        "bytes": 28589,
+        "contenttype": "image/jpeg",
+        "size": [
+          480,
+          480
+        ],
+        "blank": false,
+        "license": "CC BY 4.0",
+        "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceMetadata": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&fmt=html&get=record",
+        "credit": "VPHAS+ collaboration / ESO Science Archive Facility DOI 10.18727/archive/65; CDS / CNRS / Université de Strasbourg (ODbL 1.0 HiPS); Montage / IPAC, rendered TAN cutout; ESO original image data CC BY 4.0",
+        "visual": "Color rendering shows centrally located elongated red nebulosity, but blurred pink saturated center and little internal fine morphology; old HST WFPC2 has resolved knot structure and broad faint bipolar emission with corner gaps outside target. Do not trade HST detail for blurred color."
+      },
+      "priorAuditReferences": [
+        "pnmap-pn-image-audit/RETRY_QUEUE.md",
+        "pnmap-pn-image-audit/20261208-retry-normal1.md",
+        "pnmap-pn-image-audit/20261208-possible-pass2.md",
+        "pnmap-pn-image-audit/20261208-other-pn-pass18.md",
+        "pnmap-pn-image-audit/20261208-retry-exception1.md",
+        "pnmap-pn-image-audit/20261211-registration-snapshot-pass16.json"
+      ]
+    },
+    {
+      "id": 1302,
+      "name": "M 3-46",
+      "old": {
+        "id": 1302,
+        "name": "M 3-46",
+        "label": "M 3-46 · VPHAS+ DR4 Hα · reviewed survey cutout · 640×640 · bright barrel and diffuse lobes; saturated core",
+        "credit": "VPHAS+ collaboration / ESO Science Archive Facility (DOI 10.18727/archive/65) · CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) · CDS / CNRS / Université de Strasbourg HiPS (ODbL 1.0; https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&fmt=html&get=record) · TAN cutout, no additional processing",
+        "source": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&fmt=html&get=record",
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&width=640&height=640&projection=TAN&ra=268.7735800&dec=-31.2046800&fov=0.012000&coordsys=icrs&format=png",
+        "major": 15.5,
+        "hashStatus": "T"
+      },
+      "decision": "KEEP_CURRENT",
+      "reason": "Strong red/yellow and green exaggeration, saturated crowded field and black star artifacts; central shape cannot be distinguished as barrel/lobes. Existing Halpha more interpretable.",
+      "new": {
+        "id": 1302,
+        "name": "M 3-46",
+        "ra": 268.77358,
+        "dec": -31.20468,
+        "fovDeg": 0.012,
+        "source": "DECaPS DR2 Legacy Viewer layer",
+        "url": "https://www.legacysurvey.org/viewer/jpeg-cutout/?layer=decaps2&ra=268.77358&dec=-31.20468&pixscale=0.09000000000000001&size=480",
+        "status": 200,
+        "sha256": "18f33baff8cdc22ce090248bdeadc00f99f16285e061485c16801d3b25e66a77",
+        "bytes": 70849,
+        "contenttype": "image/jpeg",
+        "size": [
+          480,
+          480
+        ],
+        "blank": false,
+        "license": "CC BY 4.0",
+        "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceMetadata": "https://www.legacysurvey.org/acknowledgment/",
+        "credit": "Legacy Surveys / D. Lang (Perimeter Institute), DECaPS DR2 Legacy Viewer layer CC BY 4.0, rendered cutout",
+        "visual": "Strong red/yellow and green exaggeration, saturated crowded field and black star artifacts; central shape cannot be distinguished as barrel/lobes. Existing Halpha more interpretable."
+      },
+      "priorAuditReferences": []
+    },
+    {
+      "id": 2375,
+      "name": "PHR J1809-1300",
+      "old": {
+        "id": 2375,
+        "name": "PHR J1809-1300",
+        "label": "PHR J1809-1300 · VPHAS+ DR4 Hα · reviewed survey cutout · 640×640 · rounded shell; noisy background",
+        "credit": "VPHAS+ collaboration / ESO Science Archive Facility (DOI 10.18727/archive/65) · CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) · CDS / CNRS / Université de Strasbourg HiPS (ODbL 1.0; https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&fmt=html&get=record) · TAN cutout, no additional processing",
+        "source": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&fmt=html&get=record",
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&width=640&height=640&projection=TAN&ra=272.4008500&dec=-12.9994400&fov=0.012000&coordsys=icrs&format=png",
+        "major": 16,
+        "hashStatus": "T"
+      },
+      "decision": "KEEP_CURRENT",
+      "reason": "Uniform charcoal blank, same SHA as 2461, no coverage; do not retry.",
+      "new": {
+        "id": 2375,
+        "name": "PHR J1809-1300",
+        "ra": 272.40085,
+        "dec": -12.99944,
+        "fovDeg": 0.012,
+        "source": "DECaPS DR2 Legacy Viewer layer",
+        "url": "https://www.legacysurvey.org/viewer/jpeg-cutout/?layer=decaps2&ra=272.40085&dec=-12.99944&pixscale=0.09000000000000001&size=480",
+        "status": 200,
+        "sha256": "5e90e6a37eac718a4e0dd04f067997dbe0cd88920de9270bd4af29431b825545",
+        "bytes": 4228,
+        "contenttype": "image/jpeg",
+        "size": [
+          480,
+          480
+        ],
+        "blank": true,
+        "license": "CC BY 4.0",
+        "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceMetadata": "https://www.legacysurvey.org/acknowledgment/",
+        "credit": "Legacy Surveys / D. Lang (Perimeter Institute), DECaPS DR2 Legacy Viewer layer CC BY 4.0, rendered cutout",
+        "visual": "Uniform charcoal blank, same SHA as 2461, no coverage; do not retry."
+      },
+      "priorAuditReferences": []
+    },
+    {
+      "id": 2461,
+      "name": "PHR J1855-0510",
+      "old": {
+        "id": 2461,
+        "name": "PHR J1855-0510",
+        "label": "PHR J1855-0510 · VPHAS+ DR4 Hα · reviewed survey cutout · 640×640 · faint broad oval shell; noisy background",
+        "credit": "VPHAS+ collaboration / ESO Science Archive Facility (DOI 10.18727/archive/65) · CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) · CDS / CNRS / Université de Strasbourg HiPS (ODbL 1.0; https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&fmt=html&get=record) · TAN cutout, no additional processing",
+        "source": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&fmt=html&get=record",
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&width=640&height=640&projection=TAN&ra=283.8309600&dec=-5.1743600&fov=0.012000&coordsys=icrs&format=png",
+        "major": 16.5,
+        "hashStatus": "T"
+      },
+      "decision": "KEEP_CURRENT",
+      "reason": "Uniform charcoal blank, same SHA as 2375, no coverage; do not retry.",
+      "new": {
+        "id": 2461,
+        "name": "PHR J1855-0510",
+        "ra": 283.83096,
+        "dec": -5.17436,
+        "fovDeg": 0.012,
+        "source": "DECaPS DR2 Legacy Viewer layer",
+        "url": "https://www.legacysurvey.org/viewer/jpeg-cutout/?layer=decaps2&ra=283.83096&dec=-5.17436&pixscale=0.09000000000000001&size=480",
+        "status": 200,
+        "sha256": "5e90e6a37eac718a4e0dd04f067997dbe0cd88920de9270bd4af29431b825545",
+        "bytes": 4228,
+        "contenttype": "image/jpeg",
+        "size": [
+          480,
+          480
+        ],
+        "blank": true,
+        "license": "CC BY 4.0",
+        "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceMetadata": "https://www.legacysurvey.org/acknowledgment/",
+        "credit": "Legacy Surveys / D. Lang (Perimeter Institute), DECaPS DR2 Legacy Viewer layer CC BY 4.0, rendered cutout",
+        "visual": "Uniform charcoal blank, same SHA as 2375, no coverage; do not retry."
+      },
+      "priorAuditReferences": [
+        "pnmap-pn-image-audit/20261208-other-pn-pass18.md",
+        "pnmap-pn-image-audit/20261208-queryonly-batch-w.md"
+      ]
+    },
+    {
+      "id": 2797,
+      "name": "PHR J1341-6427",
+      "old": {
+        "id": 2797,
+        "name": "PHR J1341-6427",
+        "label": "MASH Hα − partial continuum · grayscale · PHR J1341-6427",
+        "credit": "MASH / SHS (Parker et al. 2006 MNRAS 373, 79; WFAU/ROE & AAO/UKST; VizieR Harvard); original Hα photographic FITS, 0.55× robust scaled red continuum subtracted; residual stars possible; monotone grayscale stretch, interpolated for display only",
+        "source": "https://vizier.cfa.harvard.edu/ftp/cats/V/127A/fits/1220_ha.fits",
+        "url": "assets/pnmap-review-20261224-dot20/HASH-2797.png",
+        "major": 15.1,
+        "hashStatus": "T"
+      },
+      "decision": "KEEP_CURRENT",
+      "reason": "White blank VPHAS color; prior DECaPS comparison HOLD not repeated. Existing MASH WCS matched oval and morphology, rights unresolved per separate source audit; don't claim explicit rights beyond prior evidence.",
+      "new": {
+        "id": 2797,
+        "name": "PHR J1341-6427",
+        "ra": 205.28127,
+        "dec": -64.46502,
+        "fovDeg": 0.01938333333,
+        "source": "VPHAS+ DR4 color",
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=480&height=480&projection=TAN&ra=205.28127&dec=-64.46502&fov=0.01938333333&coordsys=icrs&format=jpg",
+        "status": 200,
+        "sha256": "70921ad67f2ec116550f38d3a86c717351817656e6763126b31ac00eed470134",
+        "bytes": 7111,
+        "contenttype": "image/jpeg",
+        "size": [
+          480,
+          480
+        ],
+        "blank": true,
+        "license": "CC BY 4.0",
+        "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceMetadata": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&fmt=html&get=record",
+        "credit": "VPHAS+ collaboration / ESO Science Archive Facility DOI 10.18727/archive/65; CDS / CNRS / Université de Strasbourg (ODbL 1.0 HiPS); Montage / IPAC, rendered TAN cutout; ESO original image data CC BY 4.0",
+        "visual": "White blank VPHAS color; prior DECaPS comparison HOLD not repeated. Existing MASH WCS matched oval and morphology, rights unresolved per separate source audit; don't claim explicit rights beyond prior evidence."
+      },
+      "priorAuditReferences": [
+        "pnmap-pn-image-audit/20261208-other-pn-pass19.md",
+        "pnmap-pn-image-audit/20261208-queryonly-batch-y.md",
+        "pnmap-pn-image-audit/dot-review-20261224-b20.json",
+        "pnmap-pn-image-audit/decaps2-compact-review-200-20261211.json"
+      ]
+    },
+    {
+      "id": 3028,
+      "name": "MPA J1654-4041",
+      "old": {
+        "id": 3028,
+        "name": "MPA J1654-4041",
+        "label": "MPA J1654-4041 · VPHAS+ DR4 Hα · reviewed survey cutout · 640×640 · elongated patchy emission; noisy background",
+        "credit": "VPHAS+ collaboration / ESO Science Archive Facility (DOI 10.18727/archive/65) · CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) · CDS / CNRS / Université de Strasbourg HiPS (ODbL 1.0; https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&fmt=html&get=record) · TAN cutout, no additional processing",
+        "source": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&fmt=html&get=record",
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&width=640&height=640&projection=TAN&ra=253.6798900&dec=-40.6962900&fov=0.012000&coordsys=icrs&format=png",
+        "major": 15,
+        "hashStatus": "T"
+      },
+      "decision": "KEEP_CURRENT",
+      "reason": "Heavily red/blue noisy field; bright centered star/patch but elongated emission not clear, dramatic saturation and poor color. Existing Halpha retained.",
+      "new": {
+        "id": 3028,
+        "name": "MPA J1654-4041",
+        "ra": 253.67989,
+        "dec": -40.69629,
+        "fovDeg": 0.012,
+        "source": "DECaPS DR2 Legacy Viewer layer",
+        "url": "https://www.legacysurvey.org/viewer/jpeg-cutout/?layer=decaps2&ra=253.67989&dec=-40.69629&pixscale=0.09000000000000001&size=480",
+        "status": 200,
+        "sha256": "775cd0d2dceae6aafca6539f135ec6e62cf15bbc870e4920a800ad9998c0d62f",
+        "bytes": 93691,
+        "contenttype": "image/jpeg",
+        "size": [
+          480,
+          480
+        ],
+        "blank": false,
+        "license": "CC BY 4.0",
+        "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceMetadata": "https://www.legacysurvey.org/acknowledgment/",
+        "credit": "Legacy Surveys / D. Lang (Perimeter Institute), DECaPS DR2 Legacy Viewer layer CC BY 4.0, rendered cutout",
+        "visual": "Heavily red/blue noisy field; bright centered star/patch but elongated emission not clear, dramatic saturation and poor color. Existing Halpha retained."
+      },
+      "priorAuditReferences": []
+    },
+    {
+      "id": 3074,
+      "name": "RPZM 5",
+      "old": {
+        "id": 3074,
+        "name": "RPZM 5",
+        "label": "RPZM 5 · VPHAS+ DR4 Hα · reviewed survey cutout · 640×640 · diffuse elongated emission; noisy background",
+        "credit": "VPHAS+ collaboration / ESO Science Archive Facility (DOI 10.18727/archive/65) · CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) · CDS / CNRS / Université de Strasbourg HiPS (ODbL 1.0; https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&fmt=html&get=record) · TAN cutout, no additional processing",
+        "source": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&fmt=html&get=record",
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&width=640&height=640&projection=TAN&ra=258.1416300&dec=-35.7222400&fov=0.012278&coordsys=icrs&format=png",
+        "major": 17,
+        "hashStatus": "L"
+      },
+      "decision": "KEEP_CURRENT",
+      "reason": "Extremely red stars and green/red pixel noise; central light confused with star and diffuse background, no clear improved nebular morphology. Existing Halpha retained.",
+      "new": {
+        "id": 3074,
+        "name": "RPZM 5",
+        "ra": 258.14163,
+        "dec": -35.72224,
+        "fovDeg": 0.012278,
+        "source": "DECaPS DR2 Legacy Viewer layer",
+        "url": "https://www.legacysurvey.org/viewer/jpeg-cutout/?layer=decaps2&ra=258.14163&dec=-35.72224&pixscale=0.092085&size=480",
+        "status": 200,
+        "sha256": "b70665c83cce1face2505a58be9f7b9742708a080411aa82209dfba14ce49c44",
+        "bytes": 102324,
+        "contenttype": "image/jpeg",
+        "size": [
+          480,
+          480
+        ],
+        "blank": false,
+        "license": "CC BY 4.0",
+        "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceMetadata": "https://www.legacysurvey.org/acknowledgment/",
+        "credit": "Legacy Surveys / D. Lang (Perimeter Institute), DECaPS DR2 Legacy Viewer layer CC BY 4.0, rendered cutout",
+        "visual": "Extremely red stars and green/red pixel noise; central light confused with star and diffuse background, no clear improved nebular morphology. Existing Halpha retained."
+      },
+      "priorAuditReferences": [
+        "pnmap-pn-image-audit/20261208-other-pn-pass18.md",
+        "pnmap-pn-image-audit/20261208-queryonly-batch-w.md",
+        "pnmap-pn-image-audit/20261208-possible-pass24.md",
+        "pnmap-pn-image-audit/20261208-unknown-batch-b.md",
+        "pnmap-pn-image-audit/20261208-unknown-batch-c.md",
+        "pnmap-pn-image-audit/20261208-other-pn-pass48.md"
+      ]
+    }
+  ]
+}
