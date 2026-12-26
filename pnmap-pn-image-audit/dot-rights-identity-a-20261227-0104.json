@@ -1,0 +1,707 @@
+{
+  "batch": "dot-rights-identity-a-20261227-0104",
+  "beginJST": "01:04",
+  "finishJST": "01:07",
+  "processed": 8,
+  "selected": [
+    {
+      "id": 15583,
+      "ra": 270.46707,
+      "dec": -1.4387,
+      "survey": "CDS/P/allWISE/W3",
+      "fov": 0.016666666666666666,
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FallWISE%2FW3&width=640&height=640&projection=TAN&ra=270.46707&dec=-1.4387&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+      "bytes": 14690,
+      "sha256": "e02045dd36a6c4631f17b4714e98a2316a0656c51b14950993d620e13a8917dd",
+      "extrema": [
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ],
+      "stat": [
+        53.142754835944935,
+        53.142754835944935,
+        53.142754835944935
+      ],
+      "source": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FallWISE%2FW3&fmt=html&get=record",
+      "license": "AllWISE published use with standard acknowledgment (IPAC/NASA official linked source); NASA imagery policy; CDS HiPS database ODbL separate",
+      "licenseEvidenceURL": "https://irsa.ipac.caltech.edu/data/WISE/docs/release/AllWISE/expsup/sec1_6b.html",
+      "credit": "NASA/IPAC WISE / UCLA, JPL-Caltech, NEOWISE (Wright et al. 2010 AJ 140 1868), CDS/T. Boch CNRS/Unistra HiPS ODbL1.0. Data processing and published-use acknowledgment https://irsa.ipac.caltech.edu/data/WISE/docs/release/AllWISE/expsup/sec1_6b.html",
+      "label": "MCS 1 · AllWISE W3 (12 µm, mid-infrared grayscale) · provisional; low spatial resolution · 640×640",
+      "hashId": 15583,
+      "major": 11.4,
+      "name": "MCS 1",
+      "reason": "New AllWISE W3 12µm shows distinct centered broad bright source, consistent with Frew et al. 2014 independent W3/W4 centroid within 1″ of PN, offset from foreground DT Ser. 60″ field; low spatial resolution and central clipping, provisional non-optical only.",
+      "decision": "PROVISIONAL_NEW_ROUTE",
+      "identityBasis": "Frew et al. 2014 https://academic.oup.com/mnras/article/445/2/1605/1389904; independent W3 W4 astrometry within 1″ of PN and separates DT Ser.",
+      "hashStatus": "T"
+    },
+    {
+      "id": 23423,
+      "ra": 310.36792,
+      "dec": 47.10917,
+      "survey": "CDS/P/allWISE/W3",
+      "fov": 0.016666666666666666,
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FallWISE%2FW3&width=640&height=640&projection=TAN&ra=310.36792&dec=47.10917&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+      "bytes": 14611,
+      "sha256": "5c9ba833847c199033672f73ba8502d67db4aaa7858ce8a66091a388641a1463",
+      "extrema": [
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ],
+        [
+          0,
+          255
+        ]
+      ],
+      "stat": [
+        50.20464047386106,
+        50.20464047386106,
+        50.20464047386106
+      ],
+      "source": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FallWISE%2FW3&fmt=html&get=record",
+      "license": "AllWISE published use with standard acknowledgment (IPAC/NASA official linked source); NASA imagery policy; CDS HiPS database ODbL separate",
+      "licenseEvidenceURL": "https://irsa.ipac.caltech.edu/data/WISE/docs/release/AllWISE/expsup/sec1_6b.html",
+      "credit": "NASA/IPAC WISE / UCLA, JPL-Caltech, NEOWISE (Wright et al. 2010 AJ 140 1868), CDS/T. Boch CNRS/Unistra HiPS ODbL1.0. Data processing and published-use acknowledgment https://irsa.ipac.caltech.edu/data/WISE/docs/release/AllWISE/expsup/sec1_6b.html",
+      "label": "Pa 148 · AllWISE W3 (12 µm, mid-infrared grayscale) · provisional; low spatial resolution · 640×640",
+      "hashId": 23423,
+      "major": 6,
+      "name": "Pa 148",
+      "reason": "Pa148 independently spectroscopically verified 2017 (Garde et al. original observer listing, position 20:41:28.30 +47:06:33.00 exactly matches HASH). New W3 shows centered round infrared source with no other comparably bright source in 60″ field; instrumental PSF ~6.5″ comparable nominal 6″, not resolved morphology, provisional only.",
+      "decision": "PROVISIONAL_NEW_ROUTE",
+      "identityBasis": "https://planetarynebulae.net/EN/tableau_spectres.php?class=3 original spectroscopic observer list and precise coordinates",
+      "hashStatus": "T"
+    }
+  ],
+  "provisionalCandidates": 2,
+  "notAdopted": 6,
+  "actualNewImages": 5,
+  "nativeArchiveRequest": {
+    "proposal11558": "timeout, no data"
+  },
+  "oldRepeated": 0,
+  "method": "Read STATUS and old individual audits, plus 290ef663 HST audit and historical MOC. New five alternate survey JPEGs visually checked, new original archival HST query timeout, no prior image refetched. No AstroBin or production changes.",
+  "rows": [
+    {
+      "id": 15583,
+      "name": "MCS 1",
+      "hashStatus": "T",
+      "priorAudit": "pnmap-image-search-20261226-1020.json",
+      "oldDecision": {
+        "hashId": 15583,
+        "status": "NOT_ADOPTED_DEDICATED_RIGHTS_OR_IDENTITY",
+        "pastAudit": "pnmap-image-search-20261226-1020.json",
+        "quality": "Survey composite color (Legacy/DECaPS/PS1/VPHAS+) and narrowband (NSNS/IPHAS H-alpha) cutouts visually inspected via contact sheets; nebula morphology not clearly separable, off-center, saturated/artifact, or no coverage.",
+        "holdReason": "No inspected non-AstroBin image shows clear centered morphology (even under relaxed provisional criteria) with confirmed identity and explicit license; dedicated name search found no adoptable licensed dedicated image.",
+        "coverage": 2,
+        "sources": [
+          {
+            "name": "Legacy Surveys DR10 color",
+            "coverage": false
+          },
+          {
+            "name": "DECaPS DR2 color",
+            "coverage": false
+          },
+          {
+            "name": "Pan-STARRS1 DR1 color",
+            "coverage": true
+          },
+          {
+            "name": "VPHAS+ DR4 color",
+            "coverage": false
+          },
+          {
+            "name": "NSNS DR0.2 H-alpha",
+            "coverage": true
+          },
+          {
+            "name": "IPHAS DR2 H-alpha",
+            "coverage": false
+          }
+        ],
+        "priorDedicated": {
+          "found": true,
+          "kind": "paper archival multi-wavelength figures (DT Ser / MCS 1)",
+          "sourceURL": "https://arxiv.org/pdf/1403.7847",
+          "author": "Frew et al. (arXiv:1403.7847)",
+          "license": "No explicit CC license confirmed",
+          "adoptable": false,
+          "note": "Dedicated paper figures from archival data; no explicit license confirmed, not adoptable."
+        },
+        "closure": "Close this already tested route; reopen only when distinct evidence or documented retrieval issue resolved. Does not assert no image exists."
+      },
+      "decision": "PROVISIONAL_NEW_ROUTE",
+      "reason": "New AllWISE W3 12µm shows distinct centered broad bright source, consistent with Frew et al. 2014 independent W3/W4 centroid within 1″ of PN, offset from foreground DT Ser. 60″ field; low spatial resolution and central clipping, provisional non-optical only.",
+      "identityBasis": "Frew et al. 2014 https://academic.oup.com/mnras/article/445/2/1605/1389904; independent W3 W4 astrometry within 1″ of PN and separates DT Ser.",
+      "candidate": {
+        "id": 15583,
+        "ra": 270.46707,
+        "dec": -1.4387,
+        "survey": "CDS/P/allWISE/W3",
+        "fov": 0.016666666666666666,
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FallWISE%2FW3&width=640&height=640&projection=TAN&ra=270.46707&dec=-1.4387&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+        "bytes": 14690,
+        "sha256": "e02045dd36a6c4631f17b4714e98a2316a0656c51b14950993d620e13a8917dd",
+        "extrema": [
+          [
+            0,
+            255
+          ],
+          [
+            0,
+            255
+          ],
+          [
+            0,
+            255
+          ]
+        ],
+        "stat": [
+          53.142754835944935,
+          53.142754835944935,
+          53.142754835944935
+        ],
+        "source": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FallWISE%2FW3&fmt=html&get=record",
+        "license": "AllWISE published use with standard acknowledgment (IPAC/NASA official linked source); NASA imagery policy; CDS HiPS database ODbL separate",
+        "licenseEvidenceURL": "https://irsa.ipac.caltech.edu/data/WISE/docs/release/AllWISE/expsup/sec1_6b.html",
+        "credit": "NASA/IPAC WISE / UCLA, JPL-Caltech, NEOWISE (Wright et al. 2010 AJ 140 1868), CDS/T. Boch CNRS/Unistra HiPS ODbL1.0. Data processing and published-use acknowledgment https://irsa.ipac.caltech.edu/data/WISE/docs/release/AllWISE/expsup/sec1_6b.html",
+        "label": "MCS 1 · AllWISE W3 (12 µm, mid-infrared grayscale) · provisional; low spatial resolution · 640×640",
+        "hashId": 15583,
+        "major": 11.4
+      }
+    },
+    {
+      "id": 23390,
+      "name": "Pa 106",
+      "hashStatus": "L",
+      "priorAudit": "pnmap-image-search-20261226-1020.json",
+      "oldDecision": {
+        "hashId": 23390,
+        "status": "NOT_ADOPTED_IDENTITY_OR_RESOLUTION",
+        "pastAudit": "pnmap-image-search-20261226-1020.json",
+        "quality": "Bright pink/white round object ~10 arcsec SOUTH of HASH coordinate in PS1/VPHAS+ (off-center identity mismatch); NSNS is a coarse blur. Nothing nebular at the HASH center.",
+        "holdReason": "No inspected non-AstroBin image shows clear centered morphology (even under relaxed provisional criteria) with confirmed identity and explicit license; dedicated name search found no adoptable licensed dedicated image.",
+        "coverage": 3,
+        "sources": [
+          {
+            "name": "Legacy Surveys DR10 color",
+            "coverage": false
+          },
+          {
+            "name": "DECaPS DR2 color",
+            "coverage": false
+          },
+          {
+            "name": "Pan-STARRS1 DR1 color",
+            "coverage": true
+          },
+          {
+            "name": "VPHAS+ DR4 color",
+            "coverage": true
+          },
+          {
+            "name": "NSNS DR0.2 H-alpha",
+            "coverage": true
+          },
+          {
+            "name": "IPHAS DR2 H-alpha",
+            "coverage": false
+          }
+        ],
+        "priorDedicated": {
+          "found": false,
+          "kind": null,
+          "sourceURL": null,
+          "author": null,
+          "license": null,
+          "adoptable": false,
+          "note": "Name web search (AstroBin excluded) found no dedicated imaging image; catalogue/paper mentions only."
+        },
+        "closure": "Close this already tested route; reopen only when distinct evidence or documented retrieval issue resolved. Does not assert no image exists."
+      },
+      "decision": "NOT_ADOPTED_CURRENT_ROUTE",
+      "reason": "New VPHAS Hα confirms bright white compact source south of center ~10″, agrees with old color displacement. No independent corrected position found; reject wrong center.",
+      "identityBasis": "HASH catalogue position; independent finer evidence not obtained.",
+      "candidate": {
+        "id": 23390,
+        "ra": 277.93625,
+        "dec": -5.20917,
+        "survey": "CDS/P/VPHAS/DR4/Halpha",
+        "fov": 0.016666666666666666,
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&width=640&height=640&projection=TAN&ra=277.93625&dec=-5.20917&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+        "bytes": 36101,
+        "sha256": "da5663adc02c1310f8d3ce1740fbdefeced3e769d43b8ba57e370e80568a5937",
+        "extrema": [
+          [
+            0,
+            255
+          ],
+          [
+            0,
+            255
+          ],
+          [
+            0,
+            255
+          ]
+        ],
+        "stat": [
+          24.35292837071629,
+          24.35292837071629,
+          24.35292837071629
+        ],
+        "source": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&fmt=html&get=record",
+        "license": "ESO VPHAS+ CC BY4.0; CDS ODbL",
+        "licenseEvidenceURL": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&fmt=html&get=record",
+        "credit": "ESO VPHAS+ team / CDS",
+        "label": "Pa 106 · VPHAS+ DR4 Hα · 640×640",
+        "hashId": 23390,
+        "major": 11
+      }
+    },
+    {
+      "id": 4113,
+      "name": "GJJC 1",
+      "hashStatus": "L",
+      "priorAudit": "pnmap-image-search-20261226-1020.json",
+      "oldDecision": {
+        "hashId": 4113,
+        "status": "NOT_ADOPTED_DEDICATED_RIGHTS_OR_IDENTITY",
+        "pastAudit": "pnmap-image-search-20261226-1020.json",
+        "quality": "Inside globular cluster M22: PS1/VPHAS+ are saturated with cluster stars; the ~3 arcsec nebula is not separable at HASH coordinate.",
+        "holdReason": "No inspected non-AstroBin image shows clear centered morphology (even under relaxed provisional criteria) with confirmed identity and explicit license; dedicated image found but license not confirmed.",
+        "coverage": 2,
+        "sources": [
+          {
+            "name": "Legacy Surveys DR10 color",
+            "coverage": false
+          },
+          {
+            "name": "DECaPS DR2 color",
+            "coverage": false
+          },
+          {
+            "name": "Pan-STARRS1 DR1 color",
+            "coverage": true
+          },
+          {
+            "name": "VPHAS+ DR4 color",
+            "coverage": true
+          },
+          {
+            "name": "NSNS DR0.2 H-alpha",
+            "coverage": false
+          },
+          {
+            "name": "IPHAS DR2 H-alpha",
+            "coverage": false
+          }
+        ],
+        "priorDedicated": {
+          "found": true,
+          "kind": "dedicated [O III] continuum-subtracted image (George Jacoby KPNO PN sampler) reproduced on SEDS M22 PN page",
+          "sourceURL": "http://messier.obspm.fr/more/m022_pn.html",
+          "author": "George Jacoby / KPNO",
+          "license": "Not stated on page",
+          "adoptable": false,
+          "note": "Dedicated image exists but license unspecified and nebula (~3 arcsec in M22 core) is barely separable; permission candidate only."
+        },
+        "closure": "Close this already tested route; reopen only when distinct evidence or documented retrieval issue resolved. Does not assert no image exists."
+      },
+      "decision": "NOT_ADOPTED_CURRENT_ROUTE",
+      "reason": "Independent native HST ACS F502N GO11558 archive metadata request timed out; no original science image retrieved. Prior HiPS F502N/NII already checked and not repeated. Original paper figure rights remain unconfirmed.",
+      "identityBasis": "Earlier C audit 290ef663; native HST observing programs and coordinates identified there; no repeated HiPS.",
+      "candidate": null
+    },
+    {
+      "id": 4319,
+      "name": "JaFu 2",
+      "hashStatus": "T",
+      "priorAudit": "pnmap-image-search-20261226-1020.json",
+      "oldDecision": {
+        "hashId": 4319,
+        "status": "NOT_ADOPTED_DEDICATED_RIGHTS_OR_IDENTITY",
+        "pastAudit": "pnmap-image-search-20261226-1020.json",
+        "quality": "JaFu 2 lies in globular cluster NGC 6441; DECaPS center saturated/blown out by cluster stars, VPHAS+ shows only dense cluster star field with no separable nebula.",
+        "holdReason": "No inspected non-AstroBin image shows clear centered morphology (even under relaxed provisional criteria) with confirmed identity and explicit license; dedicated name search found no adoptable licensed dedicated image.",
+        "coverage": 2,
+        "sources": [
+          {
+            "name": "Legacy Surveys DR10 color",
+            "coverage": false
+          },
+          {
+            "name": "DECaPS DR2 color",
+            "coverage": true
+          },
+          {
+            "name": "Pan-STARRS1 DR1 color",
+            "coverage": false
+          },
+          {
+            "name": "VPHAS+ DR4 color",
+            "coverage": true
+          },
+          {
+            "name": "NSNS DR0.2 H-alpha",
+            "coverage": false
+          },
+          {
+            "name": "IPHAS DR2 H-alpha",
+            "coverage": false
+          }
+        ],
+        "priorDedicated": {
+          "found": true,
+          "kind": "dedicated (host-cluster HST image; PN not resolved)",
+          "sourceURL": "https://www.esa.int/ESA_Multimedia/Images/2020/06/Stellar_snowflakes",
+          "author": "ESA/Hubble (credit not stated in fetched page text)",
+          "license": null,
+          "adoptable": false,
+          "note": "Dedicated images exist but none adoptable: ESA/Hubble NGC 6441 cluster image mentions JaFu 2 hidden in the cluster (PN not resolved/separable, license not stated on fetched page); constellation-guide.com reproduces the Jacoby et al. (1997) H-alpha figure (paper copyright)."
+        },
+        "closure": "Close this already tested route; reopen only when distinct evidence or documented retrieval issue resolved. Does not assert no image exists."
+      },
+      "decision": "NOT_ADOPTED_CURRENT_ROUTE",
+      "reason": "Prior C audit established native WFPC2 F502N/F656N and ESO VLT MUSE source cubes; new publisher page access failed and no original calibrated image acquired. Prior HST HiPS not repeated; underlying FITS reconstruction requires WCS/DQ/continuum subtraction, no ready adoption.",
+      "identityBasis": "Earlier C audit 290ef663; native HST observing programs and coordinates identified there; no repeated HiPS.",
+      "candidate": null
+    },
+    {
+      "id": 23403,
+      "name": "Pa 128",
+      "hashStatus": "L",
+      "priorAudit": "pnmap-image-search-20261226-1020.json",
+      "oldDecision": {
+        "hashId": 23403,
+        "status": "NOT_ADOPTED_IDENTITY_OR_RESOLUTION",
+        "pastAudit": "pnmap-image-search-20261226-1020.json",
+        "quality": "PS1 center is an orange point offset south; NSNS H-alpha is a large unresolved blur (low resolution), IPHAS has no coverage at center. No clear morphology.",
+        "holdReason": "No inspected non-AstroBin image shows clear centered morphology (even under relaxed provisional criteria) with confirmed identity and explicit license; dedicated name search found no adoptable licensed dedicated image.",
+        "coverage": 2,
+        "sources": [
+          {
+            "name": "Legacy Surveys DR10 color",
+            "coverage": false
+          },
+          {
+            "name": "DECaPS DR2 color",
+            "coverage": false
+          },
+          {
+            "name": "Pan-STARRS1 DR1 color",
+            "coverage": true
+          },
+          {
+            "name": "VPHAS+ DR4 color",
+            "coverage": false
+          },
+          {
+            "name": "NSNS DR0.2 H-alpha",
+            "coverage": true
+          },
+          {
+            "name": "IPHAS DR2 H-alpha",
+            "coverage": false
+          }
+        ],
+        "priorDedicated": {
+          "found": false,
+          "kind": null,
+          "sourceURL": null,
+          "author": null,
+          "license": null,
+          "adoptable": false,
+          "note": "Name web search (AstroBin excluded) found no dedicated imaging image; catalogue/paper mentions only."
+        },
+        "closure": "Close this already tested route; reopen only when distinct evidence or documented retrieval issue resolved. Does not assert no image exists."
+      },
+      "decision": "NOT_ADOPTED_CURRENT_ROUTE",
+      "reason": "New SkyMapper red point slightly south of nominal center and noisy color speckle, old PS1 also displaced; insufficient independent coordinate for recovery.",
+      "identityBasis": "HASH catalogue position; independent finer evidence not obtained.",
+      "candidate": {
+        "id": 23403,
+        "ra": 287.8,
+        "dec": 11.79056,
+        "survey": "CDS/P/Skymapper/DR4/color",
+        "fov": 0.016666666666666666,
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FSkymapper%2FDR4%2Fcolor&width=640&height=640&projection=TAN&ra=287.8&dec=11.79056&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+        "bytes": 71675,
+        "sha256": "fb99df417cd964c65e4e3d6a87c017163252f0cb7eeb18ed7d9781a9739d55f3",
+        "extrema": [
+          [
+            0,
+            255
+          ],
+          [
+            0,
+            250
+          ],
+          [
+            0,
+            173
+          ]
+        ],
+        "stat": [
+          44.23874241498297,
+          28.15545660914979,
+          24.832653268966407
+        ],
+        "source": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FSkymapper%2FDR4%2Fcolor&fmt=html&get=record",
+        "license": "SkyMapper DR4 CC BY4.0 original dataset DataCite; CDS ODbL database",
+        "licenseEvidenceURL": "https://api.datacite.org/dois/10.25914/5M47-S621",
+        "credit": "SkyMapper Team / ANU DR4 DOI10.25914/5M47-S621 / CDS",
+        "label": "Pa 128 · SkyMapper DR4 color · 640×640",
+        "hashId": 23403,
+        "major": 6
+      }
+    },
+    {
+      "id": 23423,
+      "name": "Pa 148",
+      "hashStatus": "T",
+      "priorAudit": "pnmap-image-search-20261226-1020.json",
+      "oldDecision": {
+        "hashId": 23423,
+        "status": "NOT_ADOPTED_IDENTITY_OR_RESOLUTION",
+        "pastAudit": "pnmap-image-search-20261226-1020.json",
+        "quality": "PS1/IPHAS center essentially empty (faint smudge in IPHAS H-alpha only); NSNS unresolved blur offset. No clear morphology.",
+        "holdReason": "No inspected non-AstroBin image shows clear centered morphology (even under relaxed provisional criteria) with confirmed identity and explicit license; dedicated name search found no adoptable licensed dedicated image.",
+        "coverage": 3,
+        "sources": [
+          {
+            "name": "Legacy Surveys DR10 color",
+            "coverage": false
+          },
+          {
+            "name": "DECaPS DR2 color",
+            "coverage": false
+          },
+          {
+            "name": "Pan-STARRS1 DR1 color",
+            "coverage": true
+          },
+          {
+            "name": "VPHAS+ DR4 color",
+            "coverage": false
+          },
+          {
+            "name": "NSNS DR0.2 H-alpha",
+            "coverage": true
+          },
+          {
+            "name": "IPHAS DR2 H-alpha",
+            "coverage": true
+          }
+        ],
+        "priorDedicated": {
+          "found": false,
+          "kind": null,
+          "sourceURL": null,
+          "author": null,
+          "license": null,
+          "adoptable": false,
+          "note": "Name web search (AstroBin excluded) found no dedicated imaging image; catalogue/paper mentions only."
+        },
+        "closure": "Close this already tested route; reopen only when distinct evidence or documented retrieval issue resolved. Does not assert no image exists."
+      },
+      "decision": "PROVISIONAL_NEW_ROUTE",
+      "reason": "Pa148 independently spectroscopically verified 2017 (Garde et al. original observer listing, position 20:41:28.30 +47:06:33.00 exactly matches HASH). New W3 shows centered round infrared source with no other comparably bright source in 60″ field; instrumental PSF ~6.5″ comparable nominal 6″, not resolved morphology, provisional only.",
+      "identityBasis": "https://planetarynebulae.net/EN/tableau_spectres.php?class=3 original spectroscopic observer list and precise coordinates",
+      "candidate": {
+        "id": 23423,
+        "ra": 310.36792,
+        "dec": 47.10917,
+        "survey": "CDS/P/allWISE/W3",
+        "fov": 0.016666666666666666,
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FallWISE%2FW3&width=640&height=640&projection=TAN&ra=310.36792&dec=47.10917&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+        "bytes": 14611,
+        "sha256": "5c9ba833847c199033672f73ba8502d67db4aaa7858ce8a66091a388641a1463",
+        "extrema": [
+          [
+            0,
+            255
+          ],
+          [
+            0,
+            255
+          ],
+          [
+            0,
+            255
+          ]
+        ],
+        "stat": [
+          50.20464047386106,
+          50.20464047386106,
+          50.20464047386106
+        ],
+        "source": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FallWISE%2FW3&fmt=html&get=record",
+        "license": "AllWISE published use with standard acknowledgment (IPAC/NASA official linked source); NASA imagery policy; CDS HiPS database ODbL separate",
+        "licenseEvidenceURL": "https://irsa.ipac.caltech.edu/data/WISE/docs/release/AllWISE/expsup/sec1_6b.html",
+        "credit": "NASA/IPAC WISE / UCLA, JPL-Caltech, NEOWISE (Wright et al. 2010 AJ 140 1868), CDS/T. Boch CNRS/Unistra HiPS ODbL1.0. Data processing and published-use acknowledgment https://irsa.ipac.caltech.edu/data/WISE/docs/release/AllWISE/expsup/sec1_6b.html",
+        "label": "Pa 148 · AllWISE W3 (12 µm, mid-infrared grayscale) · provisional; low spatial resolution · 640×640",
+        "hashId": 23423,
+        "major": 6
+      }
+    },
+    {
+      "id": 23359,
+      "name": "Kn 76",
+      "hashStatus": "T",
+      "priorAudit": "pnmap-image-search-20261226-1106.json",
+      "oldDecision": {
+        "hashId": 23359,
+        "status": "NOT_ADOPTED_IDENTITY_OR_RESOLUTION",
+        "pastAudit": "pnmap-image-search-20261226-1106.json",
+        "quality": "Pan-STARRS1 DR1 color shows a distinct blue nebular disk/halo centered on the HASH coordinate, separable from surrounding stars; survey composite/narrowband rendering, provisional labeled candidate under the relaxed criterion.",
+        "holdReason": "See dot-provisional-gap-23359-20261227-0002.json: point-like blue source, exact coordinate and resolved nebula unverified.",
+        "coverage": 1,
+        "sources": [
+          {
+            "name": "Legacy Surveys DR10 color",
+            "coverage": false
+          },
+          {
+            "name": "DECaPS DR2 color",
+            "coverage": false
+          },
+          {
+            "name": "Pan-STARRS1 DR1 color",
+            "coverage": true
+          },
+          {
+            "name": "VPHAS+ DR4 color",
+            "coverage": false
+          },
+          {
+            "name": "NSNS DR0.2 H-alpha",
+            "coverage": false
+          },
+          {
+            "name": "IPHAS DR2 H-alpha",
+            "coverage": false
+          }
+        ],
+        "priorDedicated": {
+          "found": false,
+          "kind": null,
+          "sourceURL": null,
+          "author": null,
+          "license": null,
+          "adoptable": false,
+          "note": "Name web search (AstroBin excluded) found no dedicated imaging image; catalogue/paper mentions only."
+        },
+        "closure": "Close this already tested route; reopen only when distinct evidence or documented retrieval issue resolved. Does not assert no image exists."
+      },
+      "decision": "NOT_ADOPTED_CURRENT_ROUTE",
+      "reason": "Searched independent DSH original papers and discovery catalog, no precise individual Kn76 coordinate recovered; HASH rounded to 0.01° while nominal diameter 0.9″. Existing PS1 image not repeated; cannot resolve identity.",
+      "identityBasis": "HASH catalogue position; independent finer evidence not obtained.",
+      "candidate": null
+    },
+    {
+      "id": 23483,
+      "name": "Pa 88",
+      "hashStatus": "L",
+      "priorAudit": "pnmap-image-search-20261226-1112.json",
+      "oldDecision": {
+        "hashId": 23483,
+        "status": "NOT_ADOPTED_IDENTITY_OR_RESOLUTION",
+        "pastAudit": "pnmap-image-search-20261226-1112.json",
+        "quality": "PS1/VPHAS+ show at most a faint pink point-like source slightly offset/blended with field stars; no clear centered morphology.",
+        "holdReason": "No inspected non-AstroBin image shows clear centered morphology (even under relaxed provisional criteria) with confirmed identity and explicit license; dedicated name search found no adoptable licensed dedicated image.",
+        "coverage": 3,
+        "sources": [
+          {
+            "name": "Legacy Surveys DR10 color",
+            "coverage": false
+          },
+          {
+            "name": "DECaPS DR2 color",
+            "coverage": false
+          },
+          {
+            "name": "Pan-STARRS1 DR1 color",
+            "coverage": true
+          },
+          {
+            "name": "VPHAS+ DR4 color",
+            "coverage": true
+          },
+          {
+            "name": "NSNS DR0.2 H-alpha",
+            "coverage": true
+          },
+          {
+            "name": "IPHAS DR2 H-alpha",
+            "coverage": false
+          }
+        ],
+        "priorDedicated": {
+          "found": false,
+          "kind": null,
+          "sourceURL": null,
+          "author": null,
+          "license": null,
+          "adoptable": false,
+          "note": "Name web search for Pa 88 (AstroBin excluded) found no dedicated imaging image; catalogue/paper mentions only, same-number objects in other catalogues excluded by identity."
+        },
+        "closure": "Close this already tested route; reopen only when distinct evidence or documented retrieval issue resolved. Does not assert no image exists."
+      },
+      "decision": "NOT_ADOPTED_CURRENT_ROUTE",
+      "reason": "VPHAS Hα new cutout central signal is weak and crowded by field stars, no distinctive PN; known prior offset optical source ambiguity, no independent coordinate correction found.",
+      "identityBasis": "HASH catalogue position; independent finer evidence not obtained.",
+      "candidate": {
+        "id": 23483,
+        "ra": 271.14708,
+        "dec": -15.70278,
+        "survey": "CDS/P/VPHAS/DR4/Halpha",
+        "fov": 0.016666666666666666,
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&width=640&height=640&projection=TAN&ra=271.14708&dec=-15.70278&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+        "bytes": 42613,
+        "sha256": "b1888817d8e60d26a11cffcace962e2c5963a2956a12bbc245ce04e3c457f492",
+        "extrema": [
+          [
+            0,
+            255
+          ],
+          [
+            0,
+            255
+          ],
+          [
+            0,
+            255
+          ]
+        ],
+        "stat": [
+          27.659445418220262,
+          27.659445418220262,
+          27.659445418220262
+        ],
+        "source": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&fmt=html&get=record",
+        "license": "ESO VPHAS+ CC BY4.0; CDS ODbL",
+        "licenseEvidenceURL": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&fmt=html&get=record",
+        "credit": "ESO VPHAS+ team / CDS",
+        "label": "Pa 88 · VPHAS+ DR4 Hα · 640×640",
+        "hashId": 23483,
+        "major": null
+      }
+    }
+  ]
+}
