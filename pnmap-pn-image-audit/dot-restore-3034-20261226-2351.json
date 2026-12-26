@@ -1,0 +1,42 @@
+{
+  "hashId": 3034,
+  "name": "BMP J1651-3930",
+  "png": "344.9+03.0",
+  "source": "existing licensed SHS Hα monochrome portrait; no new survey fetch",
+  "imageURL": "assets/pnmap-review-20261225-dot56/HASH-3034.png",
+  "imageSha256": "5f29e492e4b3977ecc1332dd0f8eb245de7f10377c7e162b6bfc33e93d705275",
+  "sha256Verified": true,
+  "licenseEvidence": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS/P/SHS&get=record&fmt=html",
+  "license": "CDS HiPS ODbL-1.0; credit WFAU, AAO/UKST, PPARC/STFC, CNRS/Unistra, Parker et al. (2005)",
+  "identityEvidence": "Ahumada et al. 2019 DOI 10.3847/1538-4357/ab3797 Table 1 lists BMP J1651−3930, PNG344.9+03.0, dimension315 arcsec, central star 16h51m41.27s -39d30m27.4s. HASH center RA252.922 Dec−39.50758, matches central area (<1 arcsec); WCS field 10.85 arcmin. Existing 400px portrait shows central structured diffuse Hα emission of roughly expected scale; crowded stellar field, no false color.",
+  "priorReview": "0905/0937 natural color not sufficiently resolved; prior HOLD 0937 evaluated color surveys, not existing SHS FITS-derived image. The user permits temporary monochrome if no suitable color.",
+  "decision": "restore pre-existing verified provisional image by removing later duplicate no-release record, not a new dedicated color adoption",
+  "currentEffective": {
+    "fov": 0.24542,
+    "size": 896,
+    "surveys": []
+  },
+  "proposed": {
+    "fov": 0.18083333333333335,
+    "size": 400,
+    "surveys": [
+      "release"
+    ],
+    "limited": true,
+    "releases": [
+      {
+        "label": "BMP J1651-3930 · SHS Hα monochrome (provisional)",
+        "credit": "SuperCOSMOS Hα Survey (SHS), WFAU/AAO-UKST/PPARC-STFC, Parker et al. 2005 MNRAS 362,689 · Contains information from CDS/P/SHS (CNRS/Unistra), available under ODbL 1.0 · Direct WCS-centered SHS Hα+[NII] FITS; asinh stretch (45th–99th percentile, factor 18)",
+        "source": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FSHS&width=400&height=400&projection=TAN&ra=252.922&dec=-39.50758&fov=0.18083333333333335&coordsys=icrs&format=fits",
+        "url": "assets/pnmap-review-20261225-dot56/HASH-3034.png",
+        "field": "10.85′ × 10.85′",
+        "license": "ODbL 1.0",
+        "licenseURL": "https://opendatacommons.org/licenses/odbl/1-0/",
+        "reviewedSha256": "5f29e492e4b3977ecc1332dd0f8eb245de7f10377c7e162b6bfc33e93d705275",
+        "addedAt": "2026-12-24T18:48:24.939Z"
+      }
+    ]
+  },
+  "verification": "registry duplicate prevents live parser from refreshing; preserve earlier explicitly licensed portrait with provisional label; maintain audit and do not change other IDs",
+  "published": false
+}
