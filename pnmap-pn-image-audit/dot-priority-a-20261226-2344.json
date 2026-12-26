@@ -1,0 +1,756 @@
+{
+  "date": "2026-12-26",
+  "batch": "dot-priority-a-20261226-2344",
+  "startJST": "23:44",
+  "finishedReviewJST": "23:50",
+  "method": "Fixed 12 HASH IDs from STATUS; no AstroBin or DSS2 access. Each old and first alternative (SkyMapper DR4 i,r,g except 734 PS1 i,r,g) retrieved 400×400 JPEG, actual SHA256; all old hashes exact match visual-review. Ten additional VPHAS/DECaPS/DESI alternatives rendered at identical coordinate/FOV. Visual contact sheets compared at 250×250 display pixels; source JPEGs unchanged; blank image rejects not counted as valid data. Dedicated-image name search performed before comparison, no protected or uncertain-license candidate adopted. ODbL metadata and VPHAS CC BY confirmed at provider. Color approximations not exact visual colors; replacements remain provisional. No production or STATUS write.",
+  "processed": 12,
+  "selected": [
+    {
+      "id": "137",
+      "name": "M 3-29",
+      "rank": 1,
+      "oldSurvey": "CDS/P/PanSTARRS/DR1/color-z-zg-g",
+      "newSurvey": "CDS/P/Skymapper/DR4/color",
+      "reason": "色帯が消失し青い中心星雲を保つ。解像度はやや低下するが明確な品質改善。暫定ラベル継続。",
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FSkymapper%2FDR4%2Fcolor&width=400&height=400&projection=TAN&ra=279.85739&dec=-30.67686&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+      "sha256": "ffd1d2afbb3ebb2171a4491c28989734ac25cae132ceb4e5ecb9cfa01647be54",
+      "license": "ODbL 1.0",
+      "licenseURL": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "sourceMetadata": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FSkymapper%2FDR4%2Fcolor&fmt=html&get=record",
+      "credit": "SkyMapper Team / Australian National University, SkyMapper Southern Survey DR4 (i,r,g), Onken et al. 2024 PASA 41 e061, DOI:10.25914/5M47-S621; CDS Aladin HiPS (T. Boch), CNRS/Unistra, ODbL 1.0; HiPS2FITS rendered JPG; ICRS TAN centered on HASH coordinates, unmodified image. Acknowledgement: https://skymapper.anu.edu.au/how-to-cite/."
+    },
+    {
+      "id": "902",
+      "name": "IC 2621",
+      "rank": 1,
+      "oldSurvey": "CDS/P/DECaPS/DR2/color",
+      "newSurvey": "CDS/P/VPHAS/DR4/color",
+      "reason": "旧画像は白い飽和状の中心と多数の近傍星が混在。VPHAS+では中心白色域が小さく、青い周縁光と左上近傍星が分離し判読性が向上。内部構造は未分解のため暫定ラベル継続。",
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=400&height=400&projection=TAN&ra=165.0838&dec=-65.24938&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+      "sha256": "e7a72a5418d1e379cf4918ca59156f6b8e7dd524436ddac634ef8d21a8b339c2",
+      "license": "CC BY 4.0 (VPHAS+); CDS HiPS ODbL 1.0",
+      "licenseURL": "https://doi.org/10.18727/archive/65",
+      "sourceMetadata": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&fmt=html&get=record",
+      "credit": "VPHAS+ collaboration / ESO Science Archive (DOI:10.18727/archive/65) / CDS · CC BY 4.0 (VPHAS+); CDS HiPS DOI:10.26093/cds/aladin/vfrr-jh; ODbL 1.0 · HiPS2FITS rendered JPG from Halpha,u,g,r,i, HASH coordinate ICRS TAN center, no further transformation. Background correction using Montage (IPAC)."
+    }
+  ],
+  "held": 10,
+  "actualImageFetches": 34,
+  "oldHashesMatch": 12,
+  "newCandidates": 22,
+  "newCandidatesBlank": 7,
+  "surveyMetadata": {
+    "skyMapper": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FSkymapper%2FDR4%2Fcolor&fmt=html&get=record",
+    "panstarrs": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&fmt=html&get=record",
+    "decaps": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FDECaPS%2FDR2%2Fcolor&fmt=html&get=record",
+    "vphas": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&fmt=html&get=record",
+    "legacy": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FDESI-Legacy-Surveys%2FDR10%2Fcolor&fmt=html&get=record",
+    "skymapperCitation": "https://skymapper.anu.edu.au/how-to-cite/",
+    "skymapperPolicies": "https://skymapper.anu.edu.au/science-projects/"
+  },
+  "rows": [
+    {
+      "id": "137",
+      "name": "M 3-29",
+      "catalogId": "004.0-11.1",
+      "ra": 279.85739,
+      "dec": -30.67686,
+      "field": "1.00′ × 1.00′",
+      "major": 9.7,
+      "oldSurvey": "CDS/P/PanSTARRS/DR1/color-z-zg-g",
+      "oldURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-z-zg-g&width=400&height=400&projection=TAN&ra=279.85739&dec=-30.67686&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+      "oldExpectedSHA": "27928f1d6d3039ef27c3dbb694ee5437290b9915b8e4f0f6466d59d60cff7533",
+      "oldRetrieved": {
+        "sha256": "27928f1d6d3039ef27c3dbb694ee5437290b9915b8e4f0f6466d59d60cff7533",
+        "size": [
+          400,
+          400
+        ],
+        "bytes": 31677,
+        "contentType": "image/jpeg"
+      },
+      "oldHashMatches": true,
+      "oldNote": "斜めの赤青の帯が画面を横断",
+      "nameSearch": {
+        "sources": [
+          "https://simbad.idia.ac.za/simbad/sim-id?Ident=%402393897&Name=PN+M++3-29&submit=submit"
+        ],
+        "reason": "SIMBAD光学位置・名称の同定。専用カラー公開ライセンス画像未確認。"
+      },
+      "candidates": [
+        {
+          "survey": "CDS/P/Skymapper/DR4/color",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FSkymapper%2FDR4%2Fcolor&width=400&height=400&projection=TAN&ra=279.85739&dec=-30.67686&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+          "retrieved": {
+            "sha256": "ffd1d2afbb3ebb2171a4491c28989734ac25cae132ceb4e5ecb9cfa01647be54",
+            "size": [
+              400,
+              400
+            ],
+            "bytes": 21808,
+            "contentType": "image/jpeg"
+          },
+          "note": "色帯消失。中心の青い星雲を保つ（解像感はやや低下）。暫定採用候補。"
+        }
+      ],
+      "result": "PROVISIONAL_IMPROVEMENT",
+      "next": "parent QA and source credit then integrate; dedicated image still preferable"
+    },
+    {
+      "id": "734",
+      "name": "K 4-48",
+      "catalogId": "201.7+02.5",
+      "ra": 99.98283,
+      "dec": 11.10853,
+      "field": "1.00′ × 1.00′",
+      "major": 4,
+      "oldSurvey": "CDS/P/PanSTARRS/DR1/color-z-zg-g",
+      "oldURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-z-zg-g&width=400&height=400&projection=TAN&ra=99.98283&dec=11.10853&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+      "oldExpectedSHA": "1d5bb0e77f94acf03f044e6dd0cb8e49c1d6eb8a822524bce226f219cd68b5d9",
+      "oldRetrieved": {
+        "sha256": "1d5bb0e77f94acf03f044e6dd0cb8e49c1d6eb8a822524bce226f219cd68b5d9",
+        "size": [
+          400,
+          400
+        ],
+        "bytes": 31358,
+        "contentType": "image/jpeg"
+      },
+      "oldHashMatches": true,
+      "oldNote": "明るい星に青い穴，対象との分離が難しい",
+      "nameSearch": {
+        "sources": [
+          "https://web.williams.edu/Astronomy/research/PN/nebulae/search/index.php",
+          "https://www.eso.org/sci/libraries/historicaldocuments/Strasbourg-ESO_catalogue/Strasbourg-ESO_Catalogue_of_Galactical_Planetary_Nebulae_Part_II.pdf#page=452"
+        ],
+        "reason": "大学スペクトルギャラリー・ESOカタログに名称一致、ESO NTT画像への言及。個別画像転載ライセンス未確認。"
+      },
+      "candidates": [
+        {
+          "survey": "CDS/P/PanSTARRS/DR1/color-i-r-g",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=400&height=400&projection=TAN&ra=99.98283&dec=11.10853&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+          "retrieved": {
+            "sha256": "2d21e55094413dc3f3491144ce07b1c3a6b7500f3e5ed5bf433e3c634ece5d2e",
+            "size": [
+              400,
+              400
+            ],
+            "bytes": 33852,
+            "contentType": "image/jpeg"
+          },
+          "note": "中心周辺の円形青い穴がむしろ増強、色調も緑寄り。改善なし。"
+        }
+      ],
+      "result": "HOLD_RETAIN_OLD",
+      "next": "No repeat of known comparisons; consider genuinely new dedicated licensed exposure/alternative data only."
+    },
+    {
+      "id": "866",
+      "name": "IC 2501",
+      "catalogId": "281.0-05.6",
+      "ra": 144.69672,
+      "dec": -60.09192,
+      "field": "1.00′ × 1.00′",
+      "major": 8,
+      "oldSurvey": "CDS/P/DECaPS/DR2/color",
+      "oldURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDECaPS%2FDR2%2Fcolor&width=400&height=400&projection=TAN&ra=144.69672&dec=-60.09192&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+      "oldExpectedSHA": "8114ea1ca406252c2d356292dd44dc2ea6645fb7f219d0cde4cbfb0925e1dfb5",
+      "oldRetrieved": {
+        "sha256": "8114ea1ca406252c2d356292dd44dc2ea6645fb7f219d0cde4cbfb0925e1dfb5",
+        "size": [
+          400,
+          400
+        ],
+        "bytes": 29128,
+        "contentType": "image/jpeg"
+      },
+      "oldHashMatches": true,
+      "oldNote": "中心が広く白く，内部構造が見えない",
+      "nameSearch": {
+        "sources": [
+          "https://astrobasics.de/en/gallery/catalogs/ic-2/",
+          "https://web.williams.edu/Astronomy/research/PN/nebulae/search/index.php"
+        ],
+        "reason": "Astrobasicsは当該画像をWikiSky copyrightと記載（隣接記事のCC BYライセンスを誤適用しない）。Williamsの画像リンクは第三者blackskies、再利用許諾未確認。"
+      },
+      "candidates": [
+        {
+          "survey": "CDS/P/Skymapper/DR4/color",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FSkymapper%2FDR4%2Fcolor&width=400&height=400&projection=TAN&ra=144.69672&dec=-60.09192&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+          "retrieved": {
+            "sha256": "466d3612f7563f997d3f475382d3525846fec16c7a27335855bef5d7a75dbbac",
+            "size": [
+              400,
+              400
+            ],
+            "bytes": 25296,
+            "contentType": "image/jpeg"
+          },
+          "note": "中心の白色域が広がる。改善なし。"
+        },
+        {
+          "survey": "CDS/P/VPHAS/DR4/color",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=400&height=400&projection=TAN&ra=144.69672&dec=-60.09192&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+          "retrieved": {
+            "sha256": "928b5f9ce3acb1a1d901340094716ac2e4e211826a96e4aa954f8ca46400679c",
+            "size": [
+              400,
+              400
+            ],
+            "bytes": 6011,
+            "contentType": "image/jpeg"
+          },
+          "note": "白一色・実画像なし。"
+        }
+      ],
+      "result": "HOLD_RETAIN_OLD",
+      "next": "No repeat of known comparisons; consider genuinely new dedicated licensed exposure/alternative data only."
+    },
+    {
+      "id": "902",
+      "name": "IC 2621",
+      "catalogId": "291.6-04.8",
+      "ra": 165.0838,
+      "dec": -65.24938,
+      "field": "1.00′ × 1.00′",
+      "major": 4,
+      "oldSurvey": "CDS/P/DECaPS/DR2/color",
+      "oldURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDECaPS%2FDR2%2Fcolor&width=400&height=400&projection=TAN&ra=165.0838&dec=-65.24938&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+      "oldExpectedSHA": "731cec7291b82b0367d86739510c8068590056af2647341347972f5bb4b4f1d4",
+      "oldRetrieved": {
+        "sha256": "731cec7291b82b0367d86739510c8068590056af2647341347972f5bb4b4f1d4",
+        "size": [
+          400,
+          400
+        ],
+        "bytes": 33611,
+        "contentType": "image/jpeg"
+      },
+      "oldHashMatches": true,
+      "oldNote": "中心が白く，近傍の星と重なる",
+      "nameSearch": {
+        "sources": [
+          "https://simbad.cds.unistra.fr/simbad/sim-id?Ident=IC+2621",
+          "https://web.williams.edu/Astronomy/research/PN/nebulae/search/index.php"
+        ],
+        "reason": "IC/PK/PNG同定一致、大学ギャラリー外部画像の明示ライセンス未確認。"
+      },
+      "candidates": [
+        {
+          "survey": "CDS/P/Skymapper/DR4/color",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FSkymapper%2FDR4%2Fcolor&width=400&height=400&projection=TAN&ra=165.0838&dec=-65.24938&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+          "retrieved": {
+            "sha256": "d3b7c2c81213b6e51366b480955ab9d147b794eeb81f8662ab6f8162b86a9d61",
+            "size": [
+              400,
+              400
+            ],
+            "bytes": 23858,
+            "contentType": "image/jpeg"
+          },
+          "note": "中心が白いまま、左近傍星と混ざり判読性悪化。"
+        },
+        {
+          "survey": "CDS/P/VPHAS/DR4/color",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=400&height=400&projection=TAN&ra=165.0838&dec=-65.24938&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+          "retrieved": {
+            "sha256": "e7a72a5418d1e379cf4918ca59156f6b8e7dd524436ddac634ef8d21a8b339c2",
+            "size": [
+              400,
+              400
+            ],
+            "bytes": 26337,
+            "contentType": "image/jpeg"
+          },
+          "note": "中心白色域が縮小し、青い周縁光と左上近傍星の分離が明瞭。暫定採用候補。"
+        }
+      ],
+      "result": "PROVISIONAL_IMPROVEMENT",
+      "next": "parent QA and source credit then integrate; dedicated image still preferable"
+    },
+    {
+      "id": "904",
+      "name": "PB 8",
+      "catalogId": "292.4+04.1",
+      "ra": 173.32382,
+      "dec": -57.10389,
+      "field": "1.00′ × 1.00′",
+      "major": 6.6,
+      "oldSurvey": "CDS/P/DECaPS/DR2/color",
+      "oldURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDECaPS%2FDR2%2Fcolor&width=400&height=400&projection=TAN&ra=173.32382&dec=-57.10389&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+      "oldExpectedSHA": "bdc13af404bc4124febd3dc2ae095647a276d459d80dbe7a353c2dedc321989a",
+      "oldRetrieved": {
+        "sha256": "bdc13af404bc4124febd3dc2ae095647a276d459d80dbe7a353c2dedc321989a",
+        "size": [
+          400,
+          400
+        ],
+        "bytes": 28357,
+        "contentType": "image/jpeg"
+      },
+      "oldHashMatches": true,
+      "oldNote": "右側に広い欠損，中心も白い",
+      "nameSearch": {
+        "sources": [
+          "https://www.astro.physik.uni-potsdam.de/~ftp/helgetodt/pb8.pdf#page=8",
+          "https://academic.oup.com/mnras/article-pdf/423/1/934/18613056/mnras0423-0934.pdf#page=4",
+          "https://simbad.harvard.edu/simbad/sim-id?Ident=PN+PB+8"
+        ],
+        "reason": "Todt et al. Fig10の狭帯域 Hα/[NII]/[OIII] と Miszalski et al. Fig1のSHS色合成（淡い約80″ハロー）を発見。個別図の転載ライセンス未確認、採用保留。"
+      },
+      "candidates": [
+        {
+          "survey": "CDS/P/Skymapper/DR4/color",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FSkymapper%2FDR4%2Fcolor&width=400&height=400&projection=TAN&ra=173.32382&dec=-57.10389&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+          "retrieved": {
+            "sha256": "2788b0dc369eaa8e4510da6013d9225e62ca2346bef1c8c7058de3f3126dde53",
+            "size": [
+              400,
+              400
+            ],
+            "bytes": 25976,
+            "contentType": "image/jpeg"
+          },
+          "note": "欠損は消えるが、背景に斜め斑点模様が強く、青白い中心が白色のまま近傍星と接する。改善不十分。"
+        },
+        {
+          "survey": "CDS/P/VPHAS/DR4/color",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=400&height=400&projection=TAN&ra=173.32382&dec=-57.10389&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+          "retrieved": {
+            "sha256": "f11c1002c1a9b06a7b9f606d0f2543f6e86e0222d200d3e12e7eefbf0e61b229",
+            "size": [
+              400,
+              400
+            ],
+            "bytes": 6011,
+            "contentType": "image/jpeg"
+          },
+          "note": "白一色・実画像なし。"
+        }
+      ],
+      "result": "HOLD_RETAIN_OLD",
+      "next": "No repeat of known comparisons; consider genuinely new dedicated licensed exposure/alternative data only."
+    },
+    {
+      "id": "1085",
+      "name": "Lo 12",
+      "catalogId": "340.8+10.8",
+      "ra": 242.10967,
+      "dec": -37.14653,
+      "field": "2.25′ × 2.25′",
+      "major": 84.5,
+      "oldSurvey": "CDS/P/DECaPS/DR2/color",
+      "oldURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDECaPS%2FDR2%2Fcolor&width=400&height=400&projection=TAN&ra=242.10967&dec=-37.14653&fov=0.03755555555555556&coordsys=icrs&format=jpg",
+      "oldExpectedSHA": "6b19fee85428373f00cd68dabb779f2248852efcaf3cbe24190ab03b94561852",
+      "oldRetrieved": {
+        "sha256": "6b19fee85428373f00cd68dabb779f2248852efcaf3cbe24190ab03b94561852",
+        "size": [
+          400,
+          400
+        ],
+        "bytes": 40410,
+        "contentType": "image/jpeg"
+      },
+      "oldHashMatches": true,
+      "oldNote": "上部に欠損と横線，星雲に重なる",
+      "nameSearch": {
+        "sources": [
+          "https://sunguoyou.lamost.org/images/nebula/nebule.pdf#page=1"
+        ],
+        "reason": "Lo12をDSS2/Aladin Liteで例示する資料を発見。DSS2既比較のため再取得せず。"
+      },
+      "candidates": [
+        {
+          "survey": "CDS/P/Skymapper/DR4/color",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FSkymapper%2FDR4%2Fcolor&width=400&height=400&projection=TAN&ra=242.10967&dec=-37.14653&fov=0.03755555555555556&coordsys=icrs&format=jpg",
+          "retrieved": {
+            "sha256": "1b083819d1e96e37e900a152629812ae78e8f3ae4f0f1f15ae30c805956a0a88",
+            "size": [
+              400,
+              400
+            ],
+            "bytes": 31730,
+            "contentType": "image/jpeg"
+          },
+          "note": "旧画像の環状星雲が見えなくなる。改善なし。"
+        },
+        {
+          "survey": "CDS/P/DESI-Legacy-Surveys/DR10/color",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDESI-Legacy-Surveys%2FDR10%2Fcolor&width=400&height=400&projection=TAN&ra=242.10967&dec=-37.14653&fov=0.03755555555555556&coordsys=icrs&format=jpg",
+          "retrieved": {
+            "sha256": "0a65f371f82f2eaaba4b37907ff4b38d7d57f7a8345723cc8ead94ecdc5085d0",
+            "size": [
+              400,
+              400
+            ],
+            "bytes": 6011,
+            "contentType": "image/jpeg"
+          },
+          "note": "白一色・実画像なし。"
+        }
+      ],
+      "result": "HOLD_RETAIN_OLD",
+      "next": "No repeat of known comparisons; consider genuinely new dedicated licensed exposure/alternative data only."
+    },
+    {
+      "id": "2169",
+      "name": "PHR J1835-3135",
+      "catalogId": "002.8-10.7",
+      "ra": 278.8901,
+      "dec": -31.59566,
+      "field": "1.00′ × 1.00′",
+      "major": 15,
+      "oldSurvey": "CDS/P/DECaPS/DR2/color",
+      "oldURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDECaPS%2FDR2%2Fcolor&width=400&height=400&projection=TAN&ra=278.8901&dec=-31.59566&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+      "oldExpectedSHA": "6694120b60fc3dc2b607e67ba419dc7064374a9819ca65f81f65b1b782980c55",
+      "oldRetrieved": {
+        "sha256": "6694120b60fc3dc2b607e67ba419dc7064374a9819ca65f81f65b1b782980c55",
+        "size": [
+          400,
+          400
+        ],
+        "bytes": 37378,
+        "contentType": "image/jpeg"
+      },
+      "oldHashMatches": true,
+      "oldNote": "横方向の色線が対象の上縁を通る",
+      "nameSearch": {
+        "sources": [
+          "https://go-astronomy.com/planetary-nebulae.php"
+        ],
+        "reason": "名称表記一致のカタログのみ。公開ライセンス専用カラー画像未確認。"
+      },
+      "candidates": [
+        {
+          "survey": "CDS/P/Skymapper/DR4/color",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FSkymapper%2FDR4%2Fcolor&width=400&height=400&projection=TAN&ra=278.8901&dec=-31.59566&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+          "retrieved": {
+            "sha256": "f0fa27caa3cf73940787002cd1fcc0bc03a9430fff9c5107c795443174a303ca",
+            "size": [
+              400,
+              400
+            ],
+            "bytes": 23101,
+            "contentType": "image/jpeg"
+          },
+          "note": "旧画像の青い円盤が極めて淡く、判読性低下。"
+        },
+        {
+          "survey": "CDS/P/DESI-Legacy-Surveys/DR10/color",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDESI-Legacy-Surveys%2FDR10%2Fcolor&width=400&height=400&projection=TAN&ra=278.8901&dec=-31.59566&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+          "retrieved": {
+            "sha256": "4ba07627e0da6e526887f185cc55832aac9a2a6c3eae8a1810db4b5af61e4710",
+            "size": [
+              400,
+              400
+            ],
+            "bytes": 6011,
+            "contentType": "image/jpeg"
+          },
+          "note": "白一色・実画像なし。"
+        }
+      ],
+      "result": "HOLD_RETAIN_OLD",
+      "next": "No repeat of known comparisons; consider genuinely new dedicated licensed exposure/alternative data only."
+    },
+    {
+      "id": "2273",
+      "name": "MPA J1755-2212",
+      "catalogId": "006.9+01.5",
+      "ra": 268.90271,
+      "dec": -22.21312,
+      "field": "1.00′ × 1.00′",
+      "major": 4,
+      "oldSurvey": "CDS/P/VPHAS/DR4/color",
+      "oldURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=400&height=400&projection=TAN&ra=268.90271&dec=-22.21312&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+      "oldExpectedSHA": "d53163b6ed5c0e03d80e6242d6b9787f517a56f540ecb7ba3c6fb45abe9dd6e2",
+      "oldRetrieved": {
+        "sha256": "d53163b6ed5c0e03d80e6242d6b9787f517a56f540ecb7ba3c6fb45abe9dd6e2",
+        "size": [
+          400,
+          400
+        ],
+        "bytes": 25036,
+        "contentType": "image/jpeg"
+      },
+      "oldHashMatches": true,
+      "oldNote": "右に強い虹色の帯が伸びる",
+      "nameSearch": {
+        "sources": [],
+        "reason": "名称検索で適切な専用画像未確認。"
+      },
+      "candidates": [
+        {
+          "survey": "CDS/P/Skymapper/DR4/color",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FSkymapper%2FDR4%2Fcolor&width=400&height=400&projection=TAN&ra=268.90271&dec=-22.21312&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+          "retrieved": {
+            "sha256": "78c77abc49aab0d0f0182ade7f4c7548450bdf4a96f7fc30c41099d019123ae4",
+            "size": [
+              400,
+              400
+            ],
+            "bytes": 23810,
+            "contentType": "image/jpeg"
+          },
+          "note": "旧VPHASの虹色帯は消えるが中心の赤いPNが背景斑点と分離しにくく、判読性低下。"
+        },
+        {
+          "survey": "CDS/P/DECaPS/DR2/color",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDECaPS%2FDR2%2Fcolor&width=400&height=400&projection=TAN&ra=268.90271&dec=-22.21312&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+          "retrieved": {
+            "sha256": "077c6540acdd526b805f290f586cd3ac9a71d08e69077778d7d67ff41d1cd395",
+            "size": [
+              400,
+              400
+            ],
+            "bytes": 6011,
+            "contentType": "image/jpeg"
+          },
+          "note": "白一色・実画像なし。"
+        }
+      ],
+      "result": "HOLD_RETAIN_OLD",
+      "next": "No repeat of known comparisons; consider genuinely new dedicated licensed exposure/alternative data only."
+    },
+    {
+      "id": "2865",
+      "name": "PHR J1519-6032",
+      "catalogId": "320.1-02.7",
+      "ra": 229.85491,
+      "dec": -60.54389,
+      "field": "1.00′ × 1.00′",
+      "major": 12,
+      "oldSurvey": "CDS/P/DECaPS/DR2/color",
+      "oldURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDECaPS%2FDR2%2Fcolor&width=400&height=400&projection=TAN&ra=229.85491&dec=-60.54389&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+      "oldExpectedSHA": "2d8aa2d4eb58d2f990b3e02f7dcbfa0cc0a57a1bdfbe37c15387d2f9698b6327",
+      "oldRetrieved": {
+        "sha256": "2d8aa2d4eb58d2f990b3e02f7dcbfa0cc0a57a1bdfbe37c15387d2f9698b6327",
+        "size": [
+          400,
+          400
+        ],
+        "bytes": 37662,
+        "contentType": "image/jpeg"
+      },
+      "oldHashMatches": true,
+      "oldNote": "矩形の色むらが対象付近に重なる",
+      "nameSearch": {
+        "sources": [],
+        "reason": "名称検索で適切な専用画像未確認。"
+      },
+      "candidates": [
+        {
+          "survey": "CDS/P/Skymapper/DR4/color",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FSkymapper%2FDR4%2Fcolor&width=400&height=400&projection=TAN&ra=229.85491&dec=-60.54389&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+          "retrieved": {
+            "sha256": "aa6ea8a5bb92371cefeb57d4fa33d6410d5b92bb7216ce516fc21417267dad49",
+            "size": [
+              400,
+              400
+            ],
+            "bytes": 27082,
+            "contentType": "image/jpeg"
+          },
+          "note": "旧画像に見える青緑のPNが新画像では非常に淡く判読困難。"
+        },
+        {
+          "survey": "CDS/P/VPHAS/DR4/color",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=400&height=400&projection=TAN&ra=229.85491&dec=-60.54389&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+          "retrieved": {
+            "sha256": "ddf0976dcc90bf8e218eb08a4bc3d62e1ed6c91e51482fda8149465c21781e57",
+            "size": [
+              400,
+              400
+            ],
+            "bytes": 6011,
+            "contentType": "image/jpeg"
+          },
+          "note": "白一色・実画像なし。"
+        }
+      ],
+      "result": "HOLD_RETAIN_OLD",
+      "next": "No repeat of known comparisons; consider genuinely new dedicated licensed exposure/alternative data only."
+    },
+    {
+      "id": "3031",
+      "name": "MPA J1719-4336",
+      "catalogId": "344.8-03.5",
+      "ra": 259.80684,
+      "dec": -43.60953,
+      "field": "1.00′ × 1.00′",
+      "major": 6,
+      "oldSurvey": "CDS/P/DECaPS/DR2/color",
+      "oldURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDECaPS%2FDR2%2Fcolor&width=400&height=400&projection=TAN&ra=259.80684&dec=-43.60953&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+      "oldExpectedSHA": "125183055bbdaee16b758047e6c4b1a5bd0c947e767730604cf6d5a499c7851e",
+      "oldRetrieved": {
+        "sha256": "125183055bbdaee16b758047e6c4b1a5bd0c947e767730604cf6d5a499c7851e",
+        "size": [
+          400,
+          400
+        ],
+        "bytes": 32226,
+        "contentType": "image/jpeg"
+      },
+      "oldHashMatches": true,
+      "oldNote": "緑色の背景に色付きの横線",
+      "nameSearch": {
+        "sources": [],
+        "reason": "名称検索で適切な専用画像未確認。"
+      },
+      "candidates": [
+        {
+          "survey": "CDS/P/Skymapper/DR4/color",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FSkymapper%2FDR4%2Fcolor&width=400&height=400&projection=TAN&ra=259.80684&dec=-43.60953&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+          "retrieved": {
+            "sha256": "6c0eb098b840ba2952aca9fa5951c880ab6d4b8c2e63c505b889c578b959d1d7",
+            "size": [
+              400,
+              400
+            ],
+            "bytes": 26033,
+            "contentType": "image/jpeg"
+          },
+          "note": "緑色の背景と色横線は消えるが中央青点が淡く不明瞭。改善不十分。"
+        },
+        {
+          "survey": "CDS/P/VPHAS/DR4/color",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=400&height=400&projection=TAN&ra=259.80684&dec=-43.60953&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+          "retrieved": {
+            "sha256": "50f680cd7e442c534d27c946add7fc4394acba623f46f2557dd693e8667ba745",
+            "size": [
+              400,
+              400
+            ],
+            "bytes": 6011,
+            "contentType": "image/jpeg"
+          },
+          "note": "白一色・実画像なし。"
+        }
+      ],
+      "result": "HOLD_RETAIN_OLD",
+      "next": "No repeat of known comparisons; consider genuinely new dedicated licensed exposure/alternative data only."
+    },
+    {
+      "id": "3100",
+      "name": "PPA J1737-3650",
+      "catalogId": "352.4-02.7",
+      "ra": 264.40671,
+      "dec": -36.8383,
+      "field": "1.00′ × 1.00′",
+      "major": 6,
+      "oldSurvey": "CDS/P/VPHAS/DR4/color",
+      "oldURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=400&height=400&projection=TAN&ra=264.40671&dec=-36.8383&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+      "oldExpectedSHA": "04d75ab6c0cd72fba927f7ff9c5ec60d20cc14461f7ae38523e64e970ac6063c",
+      "oldRetrieved": {
+        "sha256": "04d75ab6c0cd72fba927f7ff9c5ec60d20cc14461f7ae38523e64e970ac6063c",
+        "size": [
+          400,
+          400
+        ],
+        "bytes": 25447,
+        "contentType": "image/jpeg"
+      },
+      "oldHashMatches": true,
+      "oldNote": "矩形の背景段差が明瞭",
+      "nameSearch": {
+        "sources": [],
+        "reason": "名称検索で適切な専用画像未確認。"
+      },
+      "candidates": [
+        {
+          "survey": "CDS/P/Skymapper/DR4/color",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FSkymapper%2FDR4%2Fcolor&width=400&height=400&projection=TAN&ra=264.40671&dec=-36.8383&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+          "retrieved": {
+            "sha256": "e026cb3c502a16d650c729e902753348df17e1bd771c9c7478b524a43e939716",
+            "size": [
+              400,
+              400
+            ],
+            "bytes": 27732,
+            "contentType": "image/jpeg"
+          },
+          "note": "矩形背景段差は消えるが赤い星雲が周囲と一体化、黄色赤かぶり。"
+        },
+        {
+          "survey": "CDS/P/DECaPS/DR2/color",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDECaPS%2FDR2%2Fcolor&width=400&height=400&projection=TAN&ra=264.40671&dec=-36.8383&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+          "retrieved": {
+            "sha256": "cd7ea054e8cc3da9ec7d842eae779a3795c9660593d8d543450fa55d425fb0d2",
+            "size": [
+              400,
+              400
+            ],
+            "bytes": 32947,
+            "contentType": "image/jpeg"
+          },
+          "note": "恒星が多く黄色白に明るく、対象の赤い光塊の識別性は下がる。"
+        }
+      ],
+      "result": "HOLD_RETAIN_OLD",
+      "next": "No repeat of known comparisons; consider genuinely new dedicated licensed exposure/alternative data only."
+    },
+    {
+      "id": "3290",
+      "name": "PPA J1738-2800",
+      "catalogId": "359.9+01.8",
+      "ra": 264.549,
+      "dec": -28.002,
+      "field": "1.00′ × 1.00′",
+      "major": 4,
+      "oldSurvey": "CDS/P/VPHAS/DR4/color",
+      "oldURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=400&height=400&projection=TAN&ra=264.549&dec=-28.002&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+      "oldExpectedSHA": "0fbc009972cb81248eea674f46c2713f3f54efc52ffa5f7ee2e54959846f7a10",
+      "oldRetrieved": {
+        "sha256": "0fbc009972cb81248eea674f46c2713f3f54efc52ffa5f7ee2e54959846f7a10",
+        "size": [
+          400,
+          400
+        ],
+        "bytes": 28033,
+        "contentType": "image/jpeg"
+      },
+      "oldHashMatches": true,
+      "oldNote": "縦の二重線が対象に近接",
+      "nameSearch": {
+        "sources": [
+          "https://simbad.idia.ac.za/simbad/sim-id?Ident=%403878151&Name=PN+G359.9%2B01.8&submit=submit",
+          "https://academic.oup.com/mnras/article/506/4/5223/6322834"
+        ],
+        "reason": "SIMBAD、K2論文の名称座標一致（PN G359.9+01.8、EPIC 251248607）。公開ライセンス専用カラー画像未確認。"
+      },
+      "candidates": [
+        {
+          "survey": "CDS/P/Skymapper/DR4/color",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FSkymapper%2FDR4%2Fcolor&width=400&height=400&projection=TAN&ra=264.549&dec=-28.002&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+          "retrieved": {
+            "sha256": "28d42aa5f1f4c0782d4402bcbc974a353919e9b7379aa286a460b729edc1b7ec",
+            "size": [
+              400,
+              400
+            ],
+            "bytes": 25040,
+            "contentType": "image/jpeg"
+          },
+          "note": "縦線消失するが対象赤い星雲が背景と分離しない。"
+        },
+        {
+          "survey": "CDS/P/DECaPS/DR2/color",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDECaPS%2FDR2%2Fcolor&width=400&height=400&projection=TAN&ra=264.549&dec=-28.002&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+          "retrieved": {
+            "sha256": "be1892bf80c5cc8cfe4b727e1e88dc0f809359734a24012731d96f538c38fa65",
+            "size": [
+              400,
+              400
+            ],
+            "bytes": 34064,
+            "contentType": "image/jpeg"
+          },
+          "note": "黄色白色の混雑した恒星像が対象赤い星雲に重なり、識別性が低下。"
+        }
+      ],
+      "result": "HOLD_RETAIN_OLD",
+      "next": "No repeat of known comparisons; consider genuinely new dedicated licensed exposure/alternative data only."
+    }
+  ]
+}
