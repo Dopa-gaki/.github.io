@@ -1,0 +1,360 @@
+{
+  "date": "2026-12-27T00:33+09:00",
+  "owner": "dots/ほうじ茶 C",
+  "scope": "8 fixed quality-flag existing PN images, STATUS f8548f7",
+  "method": "Use previous registered quality descriptions and exact-name old GitHub audit matches; independent selected alternative source route per target, one retrieval each, no old images retrieved or repeated known failed image URL. 7/8 HTTP200 and visual original 480px JPEG; one timeout no retry. Identity from previously verified HASH center and size, SIMBAD independent coordinates for NGC6439/IC351. No production or STATUS writes.",
+  "astrobinAccessed": false,
+  "oldImageDownloads": 0,
+  "summary": {
+    "assigned": 8,
+    "visual": 7,
+    "timeout": 1,
+    "improvement": 1,
+    "keepCurrent": 7,
+    "elapsedMin": 2
+  },
+  "sourceRights": {
+    "ps1": "STScI provider official registry grants nonexclusive, royalty-free worldwide reproduction and public display of PS1 data, DR1/DR2 images included; https://registry.opendata.aws/mast-panstarrs/ ; CDS HiPS ODbL separately. No sublicense/public-domain claim.",
+    "vphas": "CDS official metadata identifies underlying ESO archive data distributed CC BY4.0 and HiPS ODbL; https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&fmt=html&get=record ; DOI https://doi.org/10.18727/archive/65"
+  },
+  "rows": [
+    {
+      "id": 234,
+      "name": "NGC 6439",
+      "old": {
+        "id": 234,
+        "name": "NGC 6439",
+        "label": "SDSS DR14 · optical color · 800×800; compact cyan nebula, internal structure unresolved",
+        "credit": "Sloan Digital Sky Survey · CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) · https://www.sdss.org/ · unchanged",
+        "source": "https://commons.wikimedia.org/wiki/File:NGC6439_-_SDSS_DR14.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/2/2e/NGC6439_-_SDSS_DR14.jpg",
+        "major": 7,
+        "hashStatus": "T"
+      },
+      "decision": "KEEP_CURRENT",
+      "reason": "Bright cyan compact blob in dense field, central saturation and no resolved internal structure; not clear improvement over SDSS compact cyan nebula.",
+      "identityBasis": "SIMBAD exact NGC 6439 ICRS 17 48 19.820 -16 28 44.42",
+      "new": {
+        "id": 234,
+        "name": "NGC 6439",
+        "ra": 267.08258333,
+        "dec": -16.47900556,
+        "fovDeg": 0.012,
+        "source": "CDS/P/PanSTARRS/DR1/color-i-r-g",
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=480&height=480&projection=TAN&ra=267.08258333&dec=-16.47900556&fov=0.012&coordsys=icrs&format=jpg",
+        "status": 200,
+        "sha256": "561aebfd732c7819438933090321fc256016ad3b1c7c01561e7f126332659799",
+        "bytes": 26408,
+        "contenttype": "image/jpeg",
+        "size": [
+          480,
+          480
+        ],
+        "license": "STScI public display/reproduction license; HiPS ODbL 1.0",
+        "licenseURL": "https://registry.opendata.aws/mast-panstarrs/",
+        "sourceMetadata": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&fmt=html&get=record",
+        "credit": "PS1 Science Consortium / MAST STScI, DR1 i/r/g; CDS Aladin HiPS (ODbL1.0) DOI 10.26093/cds/aladin/598a-0e; STScI PS1 data display license, TAN cutout",
+        "visual": "Bright cyan compact blob in dense field, central saturation and no resolved internal structure; not clear improvement over SDSS compact cyan nebula."
+      },
+      "priorReferences": [
+        "pnmap-pn-image-audit/20261208-priority-catalog-pass11.md",
+        "pnmap-pn-image-audit/20261211-registration-snapshot-pass16.json",
+        "pnmap-pn-image-audit/20261211-registration-snapshot-pass20.json",
+        "pnmap-pn-image-audit/hst-hips-color-plan-20261213.json",
+        "pnmap-pn-image-audit/hst-hips-halpha-plan-20261213.json",
+        "pnmap-pn-image-audit/vvv-color-review-plan-20261213.json"
+      ]
+    },
+    {
+      "id": 693,
+      "name": "IC 351",
+      "old": {
+        "id": 693,
+        "name": "IC 351",
+        "label": "SDSS DR14 · optical color · 800×800; compact blue disk, internal structure unresolved",
+        "credit": "Sloan Digital Sky Survey (https://www.sdss.org/) · CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) · unchanged",
+        "source": "https://commons.wikimedia.org/wiki/File:IC351_-_SDSS_DR14.jpg",
+        "url": "https://upload.wikimedia.org/wikipedia/commons/d/d7/IC351_-_SDSS_DR14.jpg",
+        "major": 7.5,
+        "hashStatus": "T"
+      },
+      "decision": "KEEP_CURRENT",
+      "reason": "Centered blue oval with bright clipped/near-white core and uncertain internal structure. Not clear improvement over SDSS blue disk; earlier individual licensed Telescopius lead already failed retrieval, not repeated.",
+      "identityBasis": "SIMBAD exact IC 351 ICRS 03 47 32.9806443144 +35 02 48.639127308",
+      "new": {
+        "id": 693,
+        "name": "IC 351",
+        "ra": 56.88741935,
+        "dec": 35.0468442,
+        "fovDeg": 0.012,
+        "source": "CDS/P/PanSTARRS/DR1/color-i-r-g",
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=480&height=480&projection=TAN&ra=56.88741935&dec=35.0468442&fov=0.012&coordsys=icrs&format=jpg",
+        "status": 200,
+        "sha256": "280de63363a2acefe6473fb79f71eab6fdb3a1464f9e5cc0a4d69c868d51a023",
+        "bytes": 36210,
+        "contenttype": "image/jpeg",
+        "size": [
+          480,
+          480
+        ],
+        "license": "STScI public display/reproduction license; HiPS ODbL 1.0",
+        "licenseURL": "https://registry.opendata.aws/mast-panstarrs/",
+        "sourceMetadata": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&fmt=html&get=record",
+        "credit": "PS1 Science Consortium / MAST STScI, DR1 i/r/g; CDS Aladin HiPS (ODbL1.0) DOI 10.26093/cds/aladin/598a-0e; STScI PS1 data display license, TAN cutout",
+        "visual": "Centered blue oval with bright clipped/near-white core and uncertain internal structure. Not clear improvement over SDSS blue disk; earlier individual licensed Telescopius lead already failed retrieval, not repeated."
+      },
+      "priorReferences": [
+        "pnmap-pn-image-audit/RETRY_QUEUE.md",
+        "pnmap-pn-image-audit/20261208-retry-exception1.md",
+        "pnmap-pn-image-audit/20261208-priority-catalog-pass10.md",
+        "pnmap-pn-image-audit/20261211-registration-snapshot-pass16.json",
+        "pnmap-pn-image-audit/20261211-registration-snapshot-pass20.json",
+        "pnmap-pn-image-audit/pnmap-image-search-20261226-1020.md"
+      ]
+    },
+    {
+      "id": 2414,
+      "name": "PHR J1820-0810",
+      "old": {
+        "id": 2414,
+        "name": "PHR J1820-0810",
+        "label": "PHR J1820-0810 · VPHAS+ DR4 Hα · reviewed survey cutout · 640×640 · resolved irregular disk; high noise",
+        "credit": "VPHAS+ collaboration / ESO Science Archive Facility (DOI 10.18727/archive/65) · CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) · CDS / CNRS / Université de Strasbourg HiPS (ODbL 1.0; https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&fmt=html&get=record) · TAN cutout, no additional processing",
+        "source": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&fmt=html&get=record",
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&width=640&height=640&projection=TAN&ra=275.1825000&dec=-8.1671400&fov=0.012000&coordsys=icrs&format=png",
+        "major": 8,
+        "hashStatus": "L"
+      },
+      "decision": "KEEP_CURRENT",
+      "reason": "Target-sized red haze at center barely visible over background, no clear comparable irregular disk; Halpha remains better.",
+      "identityBasis": "HASH same center/fov as original recorded survey; size and visual morphology",
+      "new": {
+        "id": 2414,
+        "name": "PHR J1820-0810",
+        "ra": 275.1825,
+        "dec": -8.16714,
+        "fovDeg": 0.012,
+        "source": "CDS/P/VPHAS/DR4/color",
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=480&height=480&projection=TAN&ra=275.1825&dec=-8.16714&fov=0.012&coordsys=icrs&format=jpg",
+        "status": 200,
+        "sha256": "4989f052b320a8341bc4c22b2e08d6c2d74028f04cde30072f111ce1ffd3dd72",
+        "bytes": 26760,
+        "contenttype": "image/jpeg",
+        "size": [
+          480,
+          480
+        ],
+        "license": "CC BY 4.0; HiPS ODbL 1.0",
+        "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceMetadata": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&fmt=html&get=record",
+        "credit": "VPHAS+ collaboration / ESO Science Archive Facility DOI 10.18727/archive/65 (CC BY 4.0) / T. Boch CDS, CNRS/Université de Strasbourg HiPS ODbL 1.0; Montage/IPAC; TAN cutout",
+        "visual": "Target-sized red haze at center barely visible over background, no clear comparable irregular disk; Halpha remains better."
+      },
+      "priorReferences": [
+        "pnmap-pn-image-audit/20261208-other-pn-pass37.md",
+        "pnmap-pn-image-audit/20261208-queryonly-batch-ag.md"
+      ]
+    },
+    {
+      "id": 2475,
+      "name": "MPA J1852-0210",
+      "old": {
+        "id": 2475,
+        "name": "MPA J1852-0210",
+        "label": "MPA J1852-0210 · VPHAS+ DR4 Hα · reviewed survey cutout · 640×640 · compact ring; noisy field",
+        "credit": "VPHAS+ collaboration / ESO Science Archive Facility (DOI 10.18727/archive/65) · CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) · CDS / CNRS / Université de Strasbourg HiPS (ODbL 1.0; https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&fmt=html&get=record) · TAN cutout, no additional processing",
+        "source": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&fmt=html&get=record",
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&width=640&height=640&projection=TAN&ra=283.2326800&dec=-2.1823600&fov=0.012000&coordsys=icrs&format=png",
+        "major": 8,
+        "hashStatus": "T"
+      },
+      "decision": "IMPROVEMENT_RECOMMENDED",
+      "reason": "Clearly resolved red ellipse/ring with darker center at HASH coordinate, about 65–85 pixels (~6–8 arcsec) in 43.2 arcsec field; clean dark background with modest noise, substantially easier to identify in multiband color than noisy monochrome. VPHAS+ color includes Ha and broad bands, provisional survey composite.",
+      "identityBasis": "HASH same center/fov as original recorded survey; size and visual morphology",
+      "new": {
+        "id": 2475,
+        "name": "MPA J1852-0210",
+        "ra": 283.23268,
+        "dec": -2.18236,
+        "fovDeg": 0.012,
+        "source": "CDS/P/VPHAS/DR4/color",
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=480&height=480&projection=TAN&ra=283.23268&dec=-2.18236&fov=0.012&coordsys=icrs&format=jpg",
+        "status": 200,
+        "sha256": "1abe06df3ed5ea54b154bfdfbcf3c2147c593c703b431a555c94026e19b49941",
+        "bytes": 29388,
+        "contenttype": "image/jpeg",
+        "size": [
+          480,
+          480
+        ],
+        "license": "CC BY 4.0; HiPS ODbL 1.0",
+        "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceMetadata": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&fmt=html&get=record",
+        "credit": "VPHAS+ collaboration / ESO Science Archive Facility DOI 10.18727/archive/65 (CC BY 4.0) / T. Boch CDS, CNRS/Université de Strasbourg HiPS ODbL 1.0; Montage/IPAC; TAN cutout",
+        "visual": "Clearly resolved red ellipse/ring with darker center at HASH coordinate, about 65–85 pixels (~6–8 arcsec) in 43.2 arcsec field; clean dark background with modest noise, substantially easier to identify in multiband color than noisy monochrome. VPHAS+ color includes Ha and broad bands, provisional survey composite."
+      },
+      "priorReferences": [
+        "pnmap-pn-image-audit/20261208-other-pn-pass37.md",
+        "pnmap-pn-image-audit/20261208-queryonly-batch-ag.md"
+      ]
+    },
+    {
+      "id": 2602,
+      "name": "MPA J0842-4641",
+      "old": {
+        "id": 2602,
+        "name": "MPA J0842-4641",
+        "label": "MPA J0842-4641 · VPHAS+ DR4 Hα · reviewed survey cutout · 640×640 · faint disk; high noise",
+        "credit": "VPHAS+ collaboration / ESO Science Archive Facility (DOI 10.18727/archive/65) · CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) · CDS / CNRS / Université de Strasbourg HiPS (ODbL 1.0; https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&fmt=html&get=record) · TAN cutout, no additional processing",
+        "source": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&fmt=html&get=record",
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&width=640&height=640&projection=TAN&ra=130.7492800&dec=-46.6903600&fov=0.012000&coordsys=icrs&format=png",
+        "major": 8,
+        "hashStatus": "T"
+      },
+      "decision": "KEEP_CURRENT",
+      "reason": "Color disk faint and within a conspicuous square background seam and color discontinuities; worse than existing Halpha.",
+      "identityBasis": "HASH same center/fov as original recorded survey; size and visual morphology",
+      "new": {
+        "id": 2602,
+        "name": "MPA J0842-4641",
+        "ra": 130.74928,
+        "dec": -46.69036,
+        "fovDeg": 0.012,
+        "source": "CDS/P/VPHAS/DR4/color",
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=480&height=480&projection=TAN&ra=130.74928&dec=-46.69036&fov=0.012&coordsys=icrs&format=jpg",
+        "status": 200,
+        "sha256": "73cd3036aae7a6b84b7e28f3d2eb5b43304198bff8d0cc65f6611afcb1050a0a",
+        "bytes": 27074,
+        "contenttype": "image/jpeg",
+        "size": [
+          480,
+          480
+        ],
+        "license": "CC BY 4.0; HiPS ODbL 1.0",
+        "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceMetadata": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&fmt=html&get=record",
+        "credit": "VPHAS+ collaboration / ESO Science Archive Facility DOI 10.18727/archive/65 (CC BY 4.0) / T. Boch CDS, CNRS/Université de Strasbourg HiPS ODbL 1.0; Montage/IPAC; TAN cutout",
+        "visual": "Color disk faint and within a conspicuous square background seam and color discontinuities; worse than existing Halpha."
+      },
+      "priorReferences": [
+        "pnmap-pn-image-audit/20261208-other-pn-pass37.md",
+        "pnmap-pn-image-audit/20261208-queryonly-batch-ag.md"
+      ]
+    },
+    {
+      "id": 2823,
+      "name": "MPA J1428-6234",
+      "old": {
+        "id": 2823,
+        "name": "MPA J1428-6234",
+        "label": "MPA J1428-6234 · VPHAS+ DR4 Hα · reviewed survey cutout · 640×640 · faint ring; noisy field",
+        "credit": "VPHAS+ collaboration / ESO Science Archive Facility (DOI 10.18727/archive/65) · CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) · CDS / CNRS / Université de Strasbourg HiPS (ODbL 1.0; https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&fmt=html&get=record) · TAN cutout, no additional processing",
+        "source": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&fmt=html&get=record",
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&width=640&height=640&projection=TAN&ra=217.2118100&dec=-62.5702600&fov=0.012000&coordsys=icrs&format=png",
+        "major": 7,
+        "hashStatus": "T"
+      },
+      "decision": "KEEP_CURRENT",
+      "reason": "Only a weak red broken arc barely perceptible near central star, insufficient ring visibility.",
+      "identityBasis": "HASH same center/fov as original recorded survey; size and visual morphology",
+      "new": {
+        "id": 2823,
+        "name": "MPA J1428-6234",
+        "ra": 217.21181,
+        "dec": -62.57026,
+        "fovDeg": 0.012,
+        "source": "CDS/P/VPHAS/DR4/color",
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=480&height=480&projection=TAN&ra=217.21181&dec=-62.57026&fov=0.012&coordsys=icrs&format=jpg",
+        "status": 200,
+        "sha256": "f4243932e3e1d78546e688653c93f34124ce2b4b491c1669e741ba0d78327d88",
+        "bytes": 25662,
+        "contenttype": "image/jpeg",
+        "size": [
+          480,
+          480
+        ],
+        "license": "CC BY 4.0; HiPS ODbL 1.0",
+        "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceMetadata": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&fmt=html&get=record",
+        "credit": "VPHAS+ collaboration / ESO Science Archive Facility DOI 10.18727/archive/65 (CC BY 4.0) / T. Boch CDS, CNRS/Université de Strasbourg HiPS ODbL 1.0; Montage/IPAC; TAN cutout",
+        "visual": "Only a weak red broken arc barely perceptible near central star, insufficient ring visibility."
+      },
+      "priorReferences": []
+    },
+    {
+      "id": 3067,
+      "name": "MPA J1727-3851",
+      "old": {
+        "id": 3067,
+        "name": "MPA J1727-3851",
+        "label": "MPA J1727-3851 · VPHAS+ DR4 Hα · reviewed survey cutout · 640×640 · faint disk; noisy field",
+        "credit": "VPHAS+ collaboration / ESO Science Archive Facility (DOI 10.18727/archive/65) · CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) · CDS / CNRS / Université de Strasbourg HiPS (ODbL 1.0; https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&fmt=html&get=record) · TAN cutout, no additional processing",
+        "source": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&fmt=html&get=record",
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&width=640&height=640&projection=TAN&ra=261.9034600&dec=-38.8524000&fov=0.012000&coordsys=icrs&format=png",
+        "major": 7,
+        "hashStatus": "T"
+      },
+      "decision": "KEEP_CURRENT",
+      "reason": "Timed out on one attempt, no new image evidence, retain old Halpha without retry.",
+      "identityBasis": "HASH same center/fov as original recorded survey; size and visual morphology",
+      "new": {
+        "id": 3067,
+        "name": "MPA J1727-3851",
+        "ra": 261.90346,
+        "dec": -38.8524,
+        "fovDeg": 0.012,
+        "source": "CDS/P/VPHAS/DR4/color",
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=480&height=480&projection=TAN&ra=261.90346&dec=-38.8524&fov=0.012&coordsys=icrs&format=jpg",
+        "error": "<urlopen error timed out>",
+        "license": "CC BY 4.0; HiPS ODbL 1.0",
+        "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceMetadata": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&fmt=html&get=record",
+        "credit": "VPHAS+ collaboration / ESO Science Archive Facility DOI 10.18727/archive/65 (CC BY 4.0) / T. Boch CDS, CNRS/Université de Strasbourg HiPS ODbL 1.0; Montage/IPAC; TAN cutout",
+        "visual": "Timed out on one attempt, no new image evidence, retain old Halpha without retry."
+      },
+      "priorReferences": []
+    },
+    {
+      "id": 3280,
+      "name": "PPA J1727-2653",
+      "old": {
+        "id": 3280,
+        "name": "PPA J1727-2653",
+        "label": "PPA J1727-2653 · VPHAS+ DR4 Hα · reviewed survey cutout · 640×640 · extended disk; high noise",
+        "credit": "VPHAS+ collaboration / ESO Science Archive Facility (DOI 10.18727/archive/65) · CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) · CDS / CNRS / Université de Strasbourg HiPS (ODbL 1.0; https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&fmt=html&get=record) · TAN cutout, no additional processing",
+        "source": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&fmt=html&get=record",
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&width=640&height=640&projection=TAN&ra=261.9933000&dec=-26.8958000&fov=0.012000&coordsys=icrs&format=png",
+        "major": 8,
+        "hashStatus": "T"
+      },
+      "decision": "KEEP_CURRENT",
+      "reason": "No clear resolved center nebular emission, only stars and noise; current Halpha disk retained.",
+      "identityBasis": "HASH same center/fov as original recorded survey; size and visual morphology",
+      "new": {
+        "id": 3280,
+        "name": "PPA J1727-2653",
+        "ra": 261.9933,
+        "dec": -26.8958,
+        "fovDeg": 0.012,
+        "source": "CDS/P/VPHAS/DR4/color",
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=480&height=480&projection=TAN&ra=261.9933&dec=-26.8958&fov=0.012&coordsys=icrs&format=jpg",
+        "status": 200,
+        "sha256": "95522c471b1f89520c40438ff87315e8866da360050fb8d630189d1b73726954",
+        "bytes": 24564,
+        "contenttype": "image/jpeg",
+        "size": [
+          480,
+          480
+        ],
+        "license": "CC BY 4.0; HiPS ODbL 1.0",
+        "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+        "sourceMetadata": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&fmt=html&get=record",
+        "credit": "VPHAS+ collaboration / ESO Science Archive Facility DOI 10.18727/archive/65 (CC BY 4.0) / T. Boch CDS, CNRS/Université de Strasbourg HiPS ODbL 1.0; Montage/IPAC; TAN cutout",
+        "visual": "No clear resolved center nebular emission, only stars and noise; current Halpha disk retained."
+      },
+      "priorReferences": [
+        "pnmap-pn-image-audit/20261208-other-pn-pass37.md"
+      ]
+    }
+  ]
+}
