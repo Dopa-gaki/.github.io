@@ -1,0 +1,841 @@
+{
+  "date": "2026-12-26",
+  "startJST": "23:51",
+  "finishJST": "23:55",
+  "batch": "dot-large-a-20261226-2351",
+  "method": "Fixed eight previously unregistered large T/L HASH, compare only new survey IDs not contained in 0905/0910 sources. Existing previous image decisions reused without redownload. 17 new JPEG cutouts actual visually inspected, each centered on prior HASH position at same FOV=1.6×major. 16 first pass samples (400x400) checked as contact sheets at 250px and one additional SHASSA continuum-subtracted H-alpha checked at native 400x400 for 971. Two white-only JPEGs rejected. No AstroBin, no AI, no production or STATUS changes. Dedicated image search uses explicit name, excludes AstroBin. No adoption of images missing source license or identity.",
+  "processed": 8,
+  "selected": [
+    {
+      "id": "971",
+      "hashId": 971,
+      "name": "MeWe 2-4",
+      "png": "314.0+10.6",
+      "ra": 210.31438,
+      "dec": -50.66942,
+      "majorArcsec": 422,
+      "minorArcsec": 366,
+      "survey": "CDS/P/SHASSA/FL",
+      "newSurvey": "CDS/P/SHASSA/FL",
+      "label": "MeWe 2-4 · SHASSA continuum-subtracted H-alpha (provisional; low resolution)",
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FSHASSA%2FFL&width=400&height=400&projection=TAN&ra=210.31438&dec=-50.66942&fov=0.18755555555555556&coordsys=icrs&format=jpg",
+      "source": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FSHASSA%2FFL&width=400&height=400&projection=TAN&ra=210.31438&dec=-50.66942&fov=0.18755555555555556&coordsys=icrs&format=jpg",
+      "sha256": "0d247f4fad3322d526f4daa190276a9df0edb20078e0bc57355e582eff6c321f",
+      "reviewedSha256": "0d247f4fad3322d526f4daa190276a9df0edb20078e0bc57355e582eff6c321f",
+      "field": "11.25′ × 11.25′",
+      "fov": 0.18755555555555556,
+      "size": 400,
+      "license": "ODbL 1.0 (CDS HiPS)",
+      "licenseURL": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "sourceMetadata": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FSHASSA%2FFL&fmt=html&get=record",
+      "credit": "Southern H-Alpha Sky Survey Atlas (SHASSA), Gaustad et al. 2001 PASP 113,1326, supported by National Science Foundation; courtesy Swarthmore College and CDS Aladin HiPS ODbL 1.0. Continuum-subtracted H-alpha, monochrome, HiPS2FITS rendered JPG, HASH position ICRS TAN center, no further transformation. Low angular resolution ~0.8 arcmin.",
+      "reason": "SHASSA FLの画像でHASH中心に角径約7′に整合する広い独立輝度極大。Frew博士論文はSHASSA field 057でMeWe 2-4のHαフラックスを測定したことを明記。旧可視カラーでは未検出。単色かつ低解像なので内部構造を主張せず暫定のみ。",
+      "identityEvidence": [
+        "https://www.academia.edu/12435619/Planetary_Nebulae_in_the_Solar_Neighbourhood_Statistics_Distance_Scale_and_Luminosity_Function",
+        "https://academic.oup.com/mnras/article-pdf/455/2/1459/16841166/stv1516.pdf#page=45",
+        "https://simbad.idia.ac.za/simbad/sim-ref?bibcode=2000Ap%26SS.271..245A&simbo=on"
+      ],
+      "quality": "Provisional monochrome low-resolution source; no natural color or resolved shell claimed. Parent independent visual review recommended."
+    }
+  ],
+  "held": 7,
+  "imageFetches": 17,
+  "blankImages": 2,
+  "oldRepeated": 0,
+  "surveyMetadata": {
+    "simg.de/P/NSNS/DR0_2/halpha": "https://alasky.cds.unistra.fr/MocServer/query?ID=simg.de%2FP%2FNSNS%2FDR0_2%2Fhalpha&fmt=html&get=record",
+    "simg.de/P/NSNS/DR0_2/ohs8": "https://alasky.cds.unistra.fr/MocServer/query?ID=simg.de%2FP%2FNSNS%2FDR0_2%2Fohs8&fmt=html&get=record",
+    "CDS/P/IPHAS/DR2/halpha": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FIPHAS%2FDR2%2Fhalpha&fmt=html&get=record",
+    "CDS/P/VPHAS/DR4/Halpha": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&fmt=html&get=record",
+    "CDS/P/VPHAS/DR4/color": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&fmt=html&get=record",
+    "CDS/P/Skymapper/DR4/color": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FSkymapper%2FDR4%2Fcolor&fmt=html&get=record",
+    "CDS/P/allWISE/color": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FallWISE%2Fcolor&fmt=html&get=record",
+    "CDS/P/SHS": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FSHS&fmt=html&get=record",
+    "CDS/P/SHASSA/FL": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FSHASSA%2FFL&fmt=html&get=record"
+  },
+  "rows": [
+    {
+      "id": "17566",
+      "hashId": 17566,
+      "name": "Alves 3",
+      "png": "176.7-33.8",
+      "ra": 55.80958,
+      "dec": 10.49411,
+      "majorArcsec": 468,
+      "minorArcsec": null,
+      "hashStatus": "L",
+      "previousAudit": "pnmap-image-search-20261226-0905.json",
+      "priorDecision": "HOLD - no candidate adopted",
+      "priorVisual": "Legacy cutout inspected; nebula not visible. Dedicated Goodhew image exists but license unconfirmed.",
+      "priorSources": [
+        {
+          "source": "Legacy Surveys DR10 color",
+          "imageURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDESI-Legacy-Surveys%2FDR10%2Fcolor&width=640&height=640&projection=TAN&ra=55.80958&dec=10.49411&fov=0.20800000000000002&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "ImagingDeepSpace dedicated image",
+          "imageURL": "https://cdn1.artcltn.com/storage/31639/01a016ad-2000-7377-9afb-a30f7599af86/alves_3.jpg?w=1080"
+        }
+      ],
+      "dedicated": {
+        "url": "https://www.imagingdeepspace.com/alves-3",
+        "author": "Peter Goodhew; Filipe Alves data",
+        "note": "0905既調査済み専用画像、許諾不明を保持。再取得しない。新規明示ライセンス画像なし。"
+      },
+      "additionalCandidates": [
+        {
+          "id": 17566,
+          "index": 0,
+          "survey": "simg.de/P/NSNS/DR0_2/halpha",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=simg.de%2FP%2FNSNS%2FDR0_2%2Fhalpha&width=400&height=400&projection=TAN&ra=55.80958&dec=10.49411&fov=0.20800000000000002&coordsys=icrs&format=jpg",
+          "retrieved": {
+            "sha256": "16a7a43a3daa2aaa58d6330adfac3086f4c219b4e904694fb3355d5a6c7aa27a",
+            "size": [
+              400,
+              400
+            ],
+            "bytes": 28972,
+            "contentType": "image/jpeg",
+            "extrema": [
+              [
+                0,
+                255
+              ],
+              [
+                0,
+                255
+              ],
+              [
+                0,
+                255
+              ]
+            ]
+          },
+          "visual": "中央に不整形斑点状Hα輝度増加、輪郭がない。ノイズとの分離困難。"
+        },
+        {
+          "id": 17566,
+          "index": 1,
+          "survey": "simg.de/P/NSNS/DR0_2/ohs8",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=simg.de%2FP%2FNSNS%2FDR0_2%2Fohs8&width=400&height=400&projection=TAN&ra=55.80958&dec=10.49411&fov=0.20800000000000002&coordsys=icrs&format=jpg",
+          "retrieved": {
+            "sha256": "036a9e9023a8476599951a12c2baf0a7ea6f8809f2718b6bb5658438d9cc0586",
+            "size": [
+              400,
+              400
+            ],
+            "bytes": 25282,
+            "contentType": "image/jpeg",
+            "extrema": [
+              [
+                0,
+                255
+              ],
+              [
+                0,
+                255
+              ],
+              [
+                0,
+                255
+              ]
+            ]
+          },
+          "visual": "青いパッチと赤緑斑点が混在、対象輪郭・中心同定不確定。"
+        }
+      ],
+      "result": "HOLD",
+      "next": "Retain no image; don't repeat the same survey/name checks absent new evidence; dedicated license or previously unsearched deeper data required."
+    },
+    {
+      "id": "15660",
+      "hashId": 15660,
+      "name": "IPHASX J195328.9+370957",
+      "png": "072.5+04.9",
+      "ra": 298.37042,
+      "dec": 37.16599,
+      "majorArcsec": 482.9,
+      "minorArcsec": 482.9,
+      "hashStatus": "L",
+      "previousAudit": "pnmap-image-search-20261226-0910.json",
+      "priorDecision": "HOLD - no candidate adopted",
+      "priorVisual": "Legacy no coverage; DSS2 star field only; NSNS H-alpha bright patch offset from center, morphology not clearly the PN shell.",
+      "priorSources": [
+        {
+          "source": "Legacy Surveys DR10 color",
+          "imageURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDESI-Legacy-Surveys%2FDR10%2Fcolor&width=400&height=400&projection=TAN&ra=298.37042&dec=37.16599&fov=0.21462222222222221&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "DSS2 color",
+          "imageURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=400&height=400&projection=TAN&ra=298.37042&dec=37.16599&fov=0.21462222222222221&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "NSNS DR0.2 H-alpha",
+          "imageURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=simg.de%2FP%2FNSNS%2FDR0_2%2Fhalpha&width=400&height=400&projection=TAN&ra=298.37042&dec=37.16599&fov=0.21462222222222221&coordsys=icrs&format=jpg"
+        }
+      ],
+      "dedicated": {
+        "url": "https://urbanastrophotography.com/central-cygnus/",
+        "author": "Lee Pullen",
+        "note": "撮影範囲にIPHASX J195328.9+370957注記あり。ただしサイトは Photograph © Lee Pullen、CC BY-SAは注記のみ。広角写真の当該PN実信号も未確証。採用不可。"
+      },
+      "additionalCandidates": [
+        {
+          "id": 15660,
+          "index": 0,
+          "survey": "CDS/P/IPHAS/DR2/halpha",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FIPHAS%2FDR2%2Fhalpha&width=400&height=400&projection=TAN&ra=298.37042&dec=37.16599&fov=0.21462222222222221&coordsys=icrs&format=jpg",
+          "retrieved": {
+            "sha256": "bc30e2b983d3a11d50ac708910cdabb4ab678112c61c9294497da642dd3ba3b5",
+            "size": [
+              400,
+              400
+            ],
+            "bytes": 38130,
+            "contentType": "image/jpeg",
+            "extrema": [
+              [
+                0,
+                255
+              ],
+              [
+                0,
+                255
+              ],
+              [
+                0,
+                255
+              ]
+            ]
+          },
+          "visual": "星野のみで、横線アーティファクト。円形PN判別不可。"
+        },
+        {
+          "id": 15660,
+          "index": 1,
+          "survey": "simg.de/P/NSNS/DR0_2/ohs8",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=simg.de%2FP%2FNSNS%2FDR0_2%2Fohs8&width=400&height=400&projection=TAN&ra=298.37042&dec=37.16599&fov=0.21462222222222221&coordsys=icrs&format=jpg",
+          "retrieved": {
+            "sha256": "3438a8e4ada3c52059f8ca0c9d8c99b37750f7d25b45740741590eba4b80ce81",
+            "size": [
+              400,
+              400
+            ],
+            "bytes": 27390,
+            "contentType": "image/jpeg",
+            "extrema": [
+              [
+                0,
+                255
+              ],
+              [
+                70,
+                255
+              ],
+              [
+                19,
+                255
+              ]
+            ]
+          },
+          "visual": "強い色の斑点と右寄りの発光、明確な中心シェルを同定不可。"
+        }
+      ],
+      "result": "HOLD",
+      "next": "Retain no image; don't repeat the same survey/name checks absent new evidence; dedicated license or previously unsearched deeper data required."
+    },
+    {
+      "id": "33561",
+      "hashId": 33561,
+      "name": "StDrLu 1",
+      "png": "322.6-03.2",
+      "ra": 234.51721,
+      "dec": -59.59038,
+      "majorArcsec": 480,
+      "minorArcsec": null,
+      "hashStatus": "L",
+      "previousAudit": "pnmap-image-search-20261226-0910.json",
+      "priorDecision": "HOLD - no candidate adopted",
+      "priorVisual": "DECaPS crowded star field, no nebula separable; SHS star field only.",
+      "priorSources": [
+        {
+          "source": "DECaPS DR2 color",
+          "imageURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDECaPS%2FDR2%2Fcolor&width=400&height=400&projection=TAN&ra=234.51721&dec=-59.59038&fov=0.21333333333333335&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "DSS2 color",
+          "imageURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=400&height=400&projection=TAN&ra=234.51721&dec=-59.59038&fov=0.21333333333333335&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "SHS H-alpha",
+          "imageURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FSHS&width=400&height=400&projection=TAN&ra=234.51721&dec=-59.59038&fov=0.21333333333333335&coordsys=icrs&format=jpg"
+        }
+      ],
+      "dedicated": {
+        "url": "https://www.cosmic.kiwi/work/new-discoveries-snr-g321-3-3-9-the-hidden-snr-and-pn-candidates-stdrlu-1-7-stdrluldu-1",
+        "author": "Ludgate et al.",
+        "note": "発見画像にStDrLu1–7含む。対象同定はPNnet正式名・座標と整合。写真の明示再利用許諾は見つからず採用保留。PNnet https://planetarynebulae.net/EN/page_np_resultat.php?id=1134"
+      },
+      "additionalCandidates": [
+        {
+          "id": 33561,
+          "index": 0,
+          "survey": "CDS/P/VPHAS/DR4/Halpha",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&width=400&height=400&projection=TAN&ra=234.51721&dec=-59.59038&fov=0.21333333333333335&coordsys=icrs&format=jpg",
+          "retrieved": {
+            "sha256": "70809ed2e872c56c5cf47d5d7cd1598442196dd2b8b3e7de0aacf8ca89f0ec9c",
+            "size": [
+              400,
+              400
+            ],
+            "bytes": 6011,
+            "contentType": "image/jpeg",
+            "extrema": [
+              [
+                255,
+                255
+              ],
+              [
+                255,
+                255
+              ],
+              [
+                255,
+                255
+              ]
+            ]
+          },
+          "visual": "白一色、coverageなし。"
+        },
+        {
+          "id": 33561,
+          "index": 1,
+          "survey": "CDS/P/VPHAS/DR4/color",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=400&height=400&projection=TAN&ra=234.51721&dec=-59.59038&fov=0.21333333333333335&coordsys=icrs&format=jpg",
+          "retrieved": {
+            "sha256": "8de2ea4f36d6994e399fbef5302cf38b05b43a826f5391af453e8bfd1f0a1b41",
+            "size": [
+              400,
+              400
+            ],
+            "bytes": 6011,
+            "contentType": "image/jpeg",
+            "extrema": [
+              [
+                255,
+                255
+              ],
+              [
+                255,
+                255
+              ],
+              [
+                255,
+                255
+              ]
+            ]
+          },
+          "visual": "白一色、coverageなし。"
+        }
+      ],
+      "result": "HOLD",
+      "next": "Retain no image; don't repeat the same survey/name checks absent new evidence; dedicated license or previously unsearched deeper data required."
+    },
+    {
+      "id": "971",
+      "hashId": 971,
+      "name": "MeWe 2-4",
+      "png": "314.0+10.6",
+      "ra": 210.31438,
+      "dec": -50.66942,
+      "majorArcsec": 422,
+      "minorArcsec": 366,
+      "hashStatus": "T",
+      "previousAudit": "pnmap-image-search-20261226-0910.json",
+      "priorDecision": "HOLD - no candidate adopted",
+      "priorVisual": "DECaPS mostly blank/partial; DSS2 star field only; SHS no coverage.",
+      "priorSources": [
+        {
+          "source": "DECaPS DR2 color",
+          "imageURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDECaPS%2FDR2%2Fcolor&width=400&height=400&projection=TAN&ra=210.31438&dec=-50.66942&fov=0.18755555555555556&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "DSS2 color",
+          "imageURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=400&height=400&projection=TAN&ra=210.31438&dec=-50.66942&fov=0.18755555555555556&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "SHS H-alpha",
+          "imageURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FSHS&width=400&height=400&projection=TAN&ra=210.31438&dec=-50.66942&fov=0.18755555555555556&coordsys=icrs&format=jpg"
+        }
+      ],
+      "dedicated": {
+        "url": "https://planetarynebulae.net/EN/tableau_spectres.php?class=5",
+        "author": "2SPOT DSC (Chile)",
+        "note": "2026-01-27対象の観測記録あり、公開専用画像の明示許諾未確認。Fr2-8の第三者画像は別天体のため除外。Frew 2008 thesis/2016 catalogueでSHASSA同定根拠あり。"
+      },
+      "additionalCandidates": [
+        {
+          "id": 971,
+          "index": 0,
+          "survey": "CDS/P/Skymapper/DR4/color",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FSkymapper%2FDR4%2Fcolor&width=400&height=400&projection=TAN&ra=210.31438&dec=-50.66942&fov=0.18755555555555556&coordsys=icrs&format=jpg",
+          "retrieved": {
+            "sha256": "064070d827926aabc2648f697f1d025afe66786f26e19483a1ac7e9346df83f3",
+            "size": [
+              400,
+              400
+            ],
+            "bytes": 37504,
+            "contentType": "image/jpeg",
+            "extrema": [
+              [
+                0,
+                255
+              ],
+              [
+                0,
+                255
+              ],
+              [
+                0,
+                255
+              ]
+            ]
+          },
+          "visual": "恒星野のみ。中心星雲判読不可。"
+        },
+        {
+          "id": 971,
+          "index": 1,
+          "survey": "CDS/P/allWISE/color",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FallWISE%2Fcolor&width=400&height=400&projection=TAN&ra=210.31438&dec=-50.66942&fov=0.18755555555555556&coordsys=icrs&format=jpg",
+          "retrieved": {
+            "sha256": "422f1425dc8a58ce4c7f92adece3fb8a5c363c5c8b1413d67f57ce33e081498a",
+            "size": [
+              400,
+              400
+            ],
+            "bytes": 14180,
+            "contentType": "image/jpeg",
+            "extrema": [
+              [
+                0,
+                42
+              ],
+              [
+                0,
+                255
+              ],
+              [
+                0,
+                255
+              ]
+            ]
+          },
+          "visual": "星のみ、中心の拡散形態判読不可。"
+        },
+        {
+          "survey": "CDS/P/SHASSA/FL",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FSHASSA%2FFL&width=400&height=400&projection=TAN&ra=210.31438&dec=-50.66942&fov=0.18755555555555556&coordsys=icrs&format=jpg",
+          "retrieved": {
+            "sha256": "0d247f4fad3322d526f4daa190276a9df0edb20078e0bc57355e582eff6c321f",
+            "size": [
+              400,
+              400
+            ],
+            "bytes": 10952,
+            "contentType": "image/jpeg"
+          },
+          "visual": "SHASSA FLの画像でHASH中心に角径約7′に整合する広い独立輝度極大。Frew博士論文はSHASSA field 057でMeWe 2-4のHαフラックスを測定したことを明記。旧可視カラーでは未検出。単色かつ低解像なので内部構造を主張せず暫定のみ。"
+        }
+      ],
+      "result": "PROVISIONAL_NEW_LOW_RESOLUTION_H_ALPHA",
+      "next": "Independent parent visual confirmation, provisional only. Seek higher-resolution licensed optical image later."
+    },
+    {
+      "id": "2592",
+      "hashId": 2592,
+      "name": "BMP J0815-4053",
+      "png": "257.9-03.2",
+      "ra": 123.98683,
+      "dec": -40.88547,
+      "majorArcsec": 407,
+      "minorArcsec": 245,
+      "hashStatus": "L",
+      "previousAudit": "pnmap-image-search-20261226-0910.json",
+      "priorDecision": "HOLD - no candidate adopted",
+      "priorVisual": "DECaPS shows only a very faint green arc; not clear natural-color morphology. SHS faint arc likewise.",
+      "priorSources": [
+        {
+          "source": "DECaPS DR2 color",
+          "imageURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDECaPS%2FDR2%2Fcolor&width=400&height=400&projection=TAN&ra=123.98683&dec=-40.88547&fov=0.1808888888888889&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "DSS2 color",
+          "imageURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=400&height=400&projection=TAN&ra=123.98683&dec=-40.88547&fov=0.1808888888888889&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "SHS H-alpha",
+          "imageURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FSHS&width=400&height=400&projection=TAN&ra=123.98683&dec=-40.88547&fov=0.1808888888888889&coordsys=icrs&format=jpg"
+        }
+      ],
+      "dedicated": {
+        "url": "https://simbad.idia.ac.za/simbad/sim-id?Ident=%404700675&Name=BMP+J0815-4053&submit=submit",
+        "note": "位置・長径407″と一致。再利用可能専用画像見つからず。"
+      },
+      "additionalCandidates": [
+        {
+          "id": 2592,
+          "index": 0,
+          "survey": "CDS/P/VPHAS/DR4/Halpha",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&width=400&height=400&projection=TAN&ra=123.98683&dec=-40.88547&fov=0.1808888888888889&coordsys=icrs&format=jpg",
+          "retrieved": {
+            "sha256": "563fd7705ebb1501ffc9cad424f0f1dcbd5c97e3387a72d43669ebe18bf75a57",
+            "size": [
+              400,
+              400
+            ],
+            "bytes": 23831,
+            "contentType": "image/jpeg",
+            "extrema": [
+              [
+                0,
+                255
+              ],
+              [
+                0,
+                255
+              ],
+              [
+                0,
+                255
+              ]
+            ]
+          },
+          "visual": "星野のみで明確な弧やPN判読不可。"
+        },
+        {
+          "id": 2592,
+          "index": 1,
+          "survey": "CDS/P/VPHAS/DR4/color",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=400&height=400&projection=TAN&ra=123.98683&dec=-40.88547&fov=0.1808888888888889&coordsys=icrs&format=jpg",
+          "retrieved": {
+            "sha256": "6999a26eb6904d35b5872542062241f119032ba0be3b6b7c4adaec2ddf9efb7b",
+            "size": [
+              400,
+              400
+            ],
+            "bytes": 16630,
+            "contentType": "image/jpeg",
+            "extrema": [
+              [
+                0,
+                255
+              ],
+              [
+                0,
+                251
+              ],
+              [
+                0,
+                255
+              ]
+            ]
+          },
+          "visual": "紫に偏った星野に一部暗い帯。対象同定困難。"
+        }
+      ],
+      "result": "HOLD",
+      "next": "Retain no image; don't repeat the same survey/name checks absent new evidence; dedicated license or previously unsearched deeper data required."
+    },
+    {
+      "id": "2842",
+      "hashId": 2842,
+      "name": "PHR J1418-5144",
+      "png": "316.3+08.8",
+      "ra": 214.60746,
+      "dec": -51.74423,
+      "majorArcsec": 404,
+      "minorArcsec": 375,
+      "hashStatus": "T",
+      "previousAudit": "pnmap-image-search-20261226-0910.json",
+      "priorDecision": "HOLD - no candidate adopted",
+      "priorVisual": "DECaPS faint diffuse glow, not separable; SHS star field only.",
+      "priorSources": [
+        {
+          "source": "DECaPS DR2 color",
+          "imageURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDECaPS%2FDR2%2Fcolor&width=400&height=400&projection=TAN&ra=214.60746&dec=-51.74423&fov=0.17955555555555558&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "DSS2 color",
+          "imageURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=400&height=400&projection=TAN&ra=214.60746&dec=-51.74423&fov=0.17955555555555558&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "SHS H-alpha",
+          "imageURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FSHS&width=400&height=400&projection=TAN&ra=214.60746&dec=-51.74423&fov=0.17955555555555558&coordsys=icrs&format=jpg"
+        }
+      ],
+      "dedicated": {
+        "url": "https://go-astronomy.com/planetary-nebulae.php",
+        "note": "名称・404″一致のカタログのみ、適切な専用画像未確認。"
+      },
+      "additionalCandidates": [
+        {
+          "id": 2842,
+          "index": 0,
+          "survey": "CDS/P/Skymapper/DR4/color",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FSkymapper%2FDR4%2Fcolor&width=400&height=400&projection=TAN&ra=214.60746&dec=-51.74423&fov=0.17955555555555558&coordsys=icrs&format=jpg",
+          "retrieved": {
+            "sha256": "83c75ca742dc601cb891983cc310dd38a5f66829727af56b8fe3c0df346d5a46",
+            "size": [
+              400,
+              400
+            ],
+            "bytes": 37637,
+            "contentType": "image/jpeg",
+            "extrema": [
+              [
+                0,
+                255
+              ],
+              [
+                0,
+                255
+              ],
+              [
+                0,
+                255
+              ]
+            ]
+          },
+          "visual": "密集した恒星野、拡散光と対象の分離不可。"
+        },
+        {
+          "id": 2842,
+          "index": 1,
+          "survey": "CDS/P/allWISE/color",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FallWISE%2Fcolor&width=400&height=400&projection=TAN&ra=214.60746&dec=-51.74423&fov=0.17955555555555558&coordsys=icrs&format=jpg",
+          "retrieved": {
+            "sha256": "7d57f4f25391d8dd00e3431ddf602ab0c432c7b74d00b5ef0aaa5cacc2b32a05",
+            "size": [
+              400,
+              400
+            ],
+            "bytes": 15386,
+            "contentType": "image/jpeg",
+            "extrema": [
+              [
+                0,
+                42
+              ],
+              [
+                0,
+                255
+              ],
+              [
+                0,
+                255
+              ]
+            ]
+          },
+          "visual": "恒星しか見えず対象判読不可。"
+        }
+      ],
+      "result": "HOLD",
+      "next": "Retain no image; don't repeat the same survey/name checks absent new evidence; dedicated license or previously unsearched deeper data required."
+    },
+    {
+      "id": "2551",
+      "hashId": 2551,
+      "name": "PHR J0743-1951",
+      "png": "236.5+02.0",
+      "ra": 115.97979,
+      "dec": -19.86611,
+      "majorArcsec": 402,
+      "minorArcsec": 355,
+      "hashStatus": "T",
+      "previousAudit": "pnmap-image-search-20261226-0910.json",
+      "priorDecision": "HOLD - no candidate adopted",
+      "priorVisual": "Legacy/NSNS no coverage; DSS2 star field only.",
+      "priorSources": [
+        {
+          "source": "Legacy Surveys DR10 color",
+          "imageURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDESI-Legacy-Surveys%2FDR10%2Fcolor&width=400&height=400&projection=TAN&ra=115.97979&dec=-19.86611&fov=0.17866666666666667&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "DSS2 color",
+          "imageURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=400&height=400&projection=TAN&ra=115.97979&dec=-19.86611&fov=0.17866666666666667&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "NSNS DR0.2 H-alpha",
+          "imageURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=simg.de%2FP%2FNSNS%2FDR0_2%2Fhalpha&width=400&height=400&projection=TAN&ra=115.97979&dec=-19.86611&fov=0.17866666666666667&coordsys=icrs&format=jpg"
+        }
+      ],
+      "dedicated": {
+        "url": "https://www.imagingdeepspace.com/phr-j0743-1951",
+        "author": "Peter Goodhew / Astronomical Society of Edinburgh",
+        "note": "20h20min専用画像のページ発見。しかし記載のDec -10°51′58″がHASH/SIMBAD -19°51′49″と9°相違、説明に別PNG 015.5+02.8記載あり。ページ記載誤りか画像別天体か未確認。かつ明示再利用許諾なし、採用不可。SIMBAD https://simbad.idia.ac.za/simbad/sim-id?Ident=%403877734&Name=PHR+J0743-1951&submit=submit"
+      },
+      "additionalCandidates": [
+        {
+          "id": 2551,
+          "index": 0,
+          "survey": "CDS/P/VPHAS/DR4/Halpha",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&width=400&height=400&projection=TAN&ra=115.97979&dec=-19.86611&fov=0.17866666666666667&coordsys=icrs&format=jpg",
+          "retrieved": {
+            "sha256": "aabb74c76c71d4f5d4cc5b8dedd3af4f5dd5b0e585f80ce34956776a3b3686c2",
+            "size": [
+              400,
+              400
+            ],
+            "bytes": 24286,
+            "contentType": "image/jpeg",
+            "extrema": [
+              [
+                0,
+                255
+              ],
+              [
+                0,
+                255
+              ],
+              [
+                0,
+                255
+              ]
+            ]
+          },
+          "visual": "恒星野のみ、中央PN見えず。"
+        },
+        {
+          "id": 2551,
+          "index": 1,
+          "survey": "CDS/P/SHS",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FSHS&width=400&height=400&projection=TAN&ra=115.97979&dec=-19.86611&fov=0.17866666666666667&coordsys=icrs&format=jpg",
+          "retrieved": {
+            "sha256": "b0f92f1a58d3656243849b9c3815e9063c062e07c2ae2806fb4e3a7f87875216",
+            "size": [
+              400,
+              400
+            ],
+            "bytes": 26095,
+            "contentType": "image/jpeg",
+            "extrema": [
+              [
+                0,
+                255
+              ],
+              [
+                0,
+                255
+              ],
+              [
+                0,
+                255
+              ]
+            ]
+          },
+          "visual": "恒星野のみ、中央PN見えず。"
+        }
+      ],
+      "result": "HOLD",
+      "next": "Retain no image; don't repeat the same survey/name checks absent new evidence; dedicated license or previously unsearched deeper data required."
+    },
+    {
+      "id": "2564",
+      "hashId": 2564,
+      "name": "FP J0739-2709",
+      "png": "242.3-02.4",
+      "ra": 114.90883,
+      "dec": -27.15842,
+      "majorArcsec": 382,
+      "minorArcsec": null,
+      "hashStatus": "T",
+      "previousAudit": "pnmap-image-search-20261226-0910.json",
+      "priorDecision": "HOLD - no candidate adopted",
+      "priorVisual": "Legacy/NSNS no coverage; DSS2 star field only.",
+      "priorSources": [
+        {
+          "source": "Legacy Surveys DR10 color",
+          "imageURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDESI-Legacy-Surveys%2FDR10%2Fcolor&width=400&height=400&projection=TAN&ra=114.90883&dec=-27.15842&fov=0.16977777777777778&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "DSS2 color",
+          "imageURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=400&height=400&projection=TAN&ra=114.90883&dec=-27.15842&fov=0.16977777777777778&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "NSNS DR0.2 H-alpha",
+          "imageURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=simg.de%2FP%2FNSNS%2FDR0_2%2Fhalpha&width=400&height=400&projection=TAN&ra=114.90883&dec=-27.15842&fov=0.16977777777777778&coordsys=icrs&format=jpg"
+        }
+      ],
+      "dedicated": {
+        "url": "https://simbad.idia.ac.za/simbad/sim-id?Ident=%403877732&Name=FP+J0739-2709&submit=submit",
+        "note": "PNGと座標/角径の同定根拠。専用公開画像の明示ライセンス未確認。"
+      },
+      "additionalCandidates": [
+        {
+          "id": 2564,
+          "index": 0,
+          "survey": "CDS/P/VPHAS/DR4/Halpha",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&width=400&height=400&projection=TAN&ra=114.90883&dec=-27.15842&fov=0.16977777777777778&coordsys=icrs&format=jpg",
+          "retrieved": {
+            "sha256": "b0eabf01412a547304047100429b1dea72f7518092132c86812c980ace4a15a6",
+            "size": [
+              400,
+              400
+            ],
+            "bytes": 32342,
+            "contentType": "image/jpeg",
+            "extrema": [
+              [
+                0,
+                255
+              ],
+              [
+                0,
+                255
+              ],
+              [
+                0,
+                255
+              ]
+            ]
+          },
+          "visual": "恒星野のみ、中央PN見えず。"
+        },
+        {
+          "id": 2564,
+          "index": 1,
+          "survey": "CDS/P/SHS",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FSHS&width=400&height=400&projection=TAN&ra=114.90883&dec=-27.15842&fov=0.16977777777777778&coordsys=icrs&format=jpg",
+          "retrieved": {
+            "sha256": "625475e8f3c8c97c153f5bada1f1cfce49d0efda4db69ed4168b77efe3dabff8",
+            "size": [
+              400,
+              400
+            ],
+            "bytes": 26415,
+            "contentType": "image/jpeg",
+            "extrema": [
+              [
+                0,
+                255
+              ],
+              [
+                0,
+                255
+              ],
+              [
+                0,
+                255
+              ]
+            ]
+          },
+          "visual": "右寄りに極淡い弧状構造があるがHASH中心・長径と整合する全体形態を判読できずHOLD。"
+        }
+      ],
+      "result": "HOLD",
+      "next": "Retain no image; don't repeat the same survey/name checks absent new evidence; dedicated license or previously unsearched deeper data required."
+    }
+  ]
+}
