@@ -1,0 +1,404 @@
+{
+  "batch": "C: largest unregistered True/Likely priority (fixed 8)",
+  "start": "2026-12-26T23:49:00+09:00",
+  "end": "2026-12-26T14:55:42.804Z",
+  "base": "status 2337d6b / coverage 7becb3a",
+  "count": 8,
+  "adopted": 0,
+  "hold": 8,
+  "astrobinAccessed": false,
+  "productionWrite": false,
+  "priorReviewedLogs": [
+    "pnmap-image-search-20261226-0905.json",
+    "pnmap-image-search-20261226-0910.json",
+    "dot-review-20261224-b18.json",
+    "dot-review-20261224-b19.json",
+    "dot-review-20261224-b20.json",
+    "dot-review-20261224-b21.json",
+    "dot-review-20261224-b22.json"
+  ],
+  "priorNativeFITSMASHOverlap": 0,
+  "oldSurveyComparisonsRepeated": 0,
+  "newSurveyImagesVisuallyReviewed": 8,
+  "mashRightsNote": "VizieR V/127A official catalog page redirects to catalogue viewer, which lists native Hα/SR FITS and JPEGs but no explicit licence. G-VO registry lacks rights entry. CDS legal generic statements require dataset-specific terms; CDS/P/SHS ODbL covers the HiPS layer but does not prove native gallery image or FITS redistribution rights. Therefore do not adopt those without specific licence. Original gallery image for 2513 returned 404; no repeated retrieval attempted.",
+  "mashSourceURLs": [
+    "https://cdsarc.cds.unistra.fr/viz-bin/cat/V/127A",
+    "https://vizier.idia.ac.za/vizier/cat.html?id=V%2f127A",
+    "https://dc.g-vo.org/rr/q/lp/custom/CDS.VizieR/V/127A",
+    "https://cds.unistra.fr/legals/",
+    "https://cdsarc.cds.unistra.fr/vizier/MASH-II/gallery.htx"
+  ],
+  "rows": [
+    {
+      "hashId": 720,
+      "target": {
+        "hashId": 720,
+        "png": "191.4+33.0",
+        "name": "TK 1",
+        "hashStatus": "L",
+        "ra": 126.77313,
+        "dec": 31.50236,
+        "major": 2360,
+        "minor": 1690,
+        "prior20261226": {
+          "log": "pnmap-image-search-20261226-0905.json",
+          "decision": "HOLD - no candidate adopted"
+        },
+        "profileExists": true
+      },
+      "priorComparison": [
+        "Legacy Surveys DR10 color",
+        "NSNS DR0.2 H-alpha"
+      ],
+      "newComparison": {
+        "survey": "CDS/P/Finkbeiner",
+        "imageURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FFinkbeiner&width=640&height=640&projection=TAN&ra=126.77313&dec=31.50236&fov=1.048888888888889&coordsys=icrs&format=jpg",
+        "author": "Douglas Finkbeiner; CDS Aladin, 2003ApJS..146..407F",
+        "license": "ODbL-1.0 (HiPS)",
+        "licenseEvidenceURL": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FFinkbeiner&fmt=html&get=record",
+        "imageRetrieved": true,
+        "visuallyReviewed": true,
+        "naturalColor": false,
+        "visualFinding": "画像は粗い平滑勾配と明暗のみで、39′クラスのPNを同定できない。"
+      },
+      "dedicatedOrOriginalCandidates": [
+        {
+          "sourceURL": "https://www.distant-luminosity.com/tk1.html",
+          "author": "Distant Luminosity astrophotographer collective",
+          "identity": "Ton 320/TK1・RA 08h27m05s +31°31′08″、63h積算。HASH中心126.77313°,31.50236°と約1′差。専用作例のページ本文特定、画像本体は未目視。",
+          "license": "明示なし・HOLD"
+        },
+        {
+          "sourceURL": "https://www.reinervogel.net/LargePN/LargePN_e.html",
+          "author": "Reiner Vogel; Alessandro Maggiの画像例",
+          "identity": "PN G191.4+33.0、Ton 320、30′、DSS不可視、主に[N II]。",
+          "license": "明示なし・HOLD"
+        },
+        {
+          "sourceURL": "https://mdw.astro.columbia.edu/dr1_overview.html",
+          "author": "Mittelman–di Cicco–Walker Hα Survey team",
+          "identity": "北天DR1位置範囲には含まれる。星除去平均FITSあり。対象ファイル未取得、[N II]主成分を狭帯域Hαが測るとは限らない。",
+          "license": "CC BY 4.0 (VizieR catalogue metadata https://cdsarc.cds.unistra.fr/viz-bin/cat/J/AJ/171/17)、特定画像は未検証"
+        }
+      ],
+      "decision": "HOLD",
+      "reason": "新規サーベイでは対象PNの形態を確実に判読できず、専用・原典候補は画像目視または再利用ライセンスを満たさない。再検索には明示許諾または新規観測データが必要。"
+    },
+    {
+      "hashId": 2590,
+      "target": {
+        "hashId": 2590,
+        "png": "255.8+10.9",
+        "name": "FP J0905-3033",
+        "hashStatus": "T",
+        "ra": 136.21704,
+        "dec": -30.53983,
+        "major": 882,
+        "minor": 660,
+        "prior20261226": {
+          "log": "pnmap-image-search-20261226-0905.json",
+          "decision": "HOLD - no candidate adopted"
+        },
+        "profileExists": true
+      },
+      "priorComparison": [
+        "DECaPS DR2 color",
+        "SHS H-alpha"
+      ],
+      "newComparison": {
+        "survey": "CDS/P/skymapper/DR4/color",
+        "imageURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2Fskymapper%2FDR4%2Fcolor&width=640&height=640&projection=TAN&ra=136.21704&dec=-30.53983&fov=0.392&coordsys=icrs&format=jpg",
+        "author": "SkyMapper Southern Survey DR4, Onken et al. 2024; CDS Aladin",
+        "license": "ODbL-1.0 HiPS metadata; color i,r,g",
+        "licenseEvidenceURL": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FSkymapper%2FDR4%2Fcolor&fmt=html&get=record",
+        "imageRetrieved": true,
+        "visuallyReviewed": true,
+        "naturalColor": true,
+        "visualFinding": "自然に近いi,r,gの星野を目視。水平に赤味の濃淡・パネル境界があり中心の殻や弧を同定不可。"
+      },
+      "dedicatedOrOriginalCandidates": [
+        {
+          "sourceURL": "https://www.aanda.org/articles/aa/pdf/2020/06/aa37554-20.pdf",
+          "author": "Chornay & Walton 2020",
+          "identity": "原典でFP J0905-3033はHASHの位置とSIMBAD/CSPNの位置の差が大きい3天体の一つと記載。中心星136.2722°,-30.5534°（約3′差）とHASHの広がり中心を別物と扱う。",
+          "license": "同定のみ、画像使用なし"
+        }
+      ],
+      "decision": "HOLD",
+      "reason": "新規サーベイでは対象PNの形態を確実に判読できず、専用・原典候補は画像目視または再利用ライセンスを満たさない。再検索には明示許諾または新規観測データが必要。"
+    },
+    {
+      "hashId": 2513,
+      "target": {
+        "hashId": 2513,
+        "png": "215.7-03.9",
+        "name": "BMP J0642-0417",
+        "hashStatus": "T",
+        "ra": 100.57667,
+        "dec": -4.29684,
+        "major": 700,
+        "minor": 540,
+        "prior20261226": {
+          "log": "pnmap-image-search-20261226-0905.json",
+          "decision": "HOLD - no candidate adopted"
+        },
+        "profileExists": true
+      },
+      "priorComparison": [
+        "Pan-STARRS1 DR1 color-i-r-g",
+        "VPHAS+ DR4 color"
+      ],
+      "newComparison": {
+        "survey": "CDS/P/VPHAS/DR4/Halpha",
+        "imageURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&width=640&height=640&projection=TAN&ra=100.57667&dec=-4.29684&fov=0.39466666666666667&coordsys=icrs&format=jpg",
+        "author": "VPHAS+ collaboration/ESO, CDS Aladin, DOI 10.18727/archive/65",
+        "license": "CC BY 4.0 (ESO data)",
+        "licenseEvidenceURL": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&fmt=html&get=record",
+        "imageRetrieved": true,
+        "visuallyReviewed": true,
+        "naturalColor": false,
+        "visualFinding": "16:9ではなく正方形640px、原典888″を1.6倍幅として採用調査。中央付近の微弱な背景むらのみ、明確な外殻を特定できない。"
+      },
+      "dedicatedOrOriginalCandidates": [
+        {
+          "sourceURL": "https://academic.oup.com/mnras/article/384/2/525/1024243",
+          "author": "Miszalski et al. 2008",
+          "identity": "MASH-II原典はPN G215.7−03.9=BMP0642−0417、888×560″。HASH寸法700×540″より広いためHα FOVを拡大。",
+          "license": "MASH-II原典画像の明示再利用許諾未確認"
+        },
+        {
+          "sourceURL": "https://cdsarc.cds.unistra.fr/vizier/MASH-II/215.7-03.9.jpg",
+          "author": "Miszalski et al.; CDS/VizieR MASH-II",
+          "identity": "画像ギャラリーのPN G215.7-03.9リンク確認、ブラウザでHTTP404 Page unavailable。",
+          "license": "未確認"
+        }
+      ],
+      "decision": "HOLD",
+      "reason": "新規サーベイでは対象PNの形態を確実に判読できず、専用・原典候補は画像目視または再利用ライセンスを満たさない。再検索には明示許諾または新規観測データが必要。"
+    },
+    {
+      "hashId": 2571,
+      "target": {
+        "hashId": 2571,
+        "png": "245.1-05.5",
+        "name": "BMP J0733-3108",
+        "hashStatus": "T",
+        "ra": 113.3503,
+        "dec": -31.13463,
+        "major": 697,
+        "minor": 492,
+        "prior20261226": {
+          "log": "pnmap-image-search-20261226-0905.json",
+          "decision": "HOLD - no candidate adopted"
+        },
+        "profileExists": true
+      },
+      "priorComparison": [
+        "DECaPS DR2 color",
+        "VPHAS+ DR4 color"
+      ],
+      "newComparison": {
+        "survey": "CDS/P/SHS",
+        "imageURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FSHS&width=640&height=640&projection=TAN&ra=113.3503&dec=-31.13463&fov=0.30977777777777776&coordsys=icrs&format=jpg",
+        "author": "WFAU, AAO/UKST, PPARC/STFC; Parker et al. 2005; CDS",
+        "license": "ODbL-1.0 (HiPS)",
+        "licenseEvidenceURL": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FSHS&fmt=html&get=record",
+        "imageRetrieved": true,
+        "visuallyReviewed": true,
+        "naturalColor": false,
+        "visualFinding": "星が密なHα原板レンダー。中心の低コントラスト背景のみ、11.6′のPN殻を確実に描画したとは判定できない。"
+      },
+      "dedicatedOrOriginalCandidates": [
+        {
+          "sourceURL": "https://cdsarc.cds.unistra.fr/vizier/MASH-II/gallery.htx",
+          "author": "Miszalski et al. 2008",
+          "identity": "PN G245.1−05.5の画像項目がカタログギャラリーに存在することは確認。個別画像はweb取得エラー、同じCDSギャラリーで2513の個別画像は404。専用像の目視・明示ライセンス未確認。",
+          "license": "未確認"
+        },
+        {
+          "sourceURL": "https://simbad.idia.ac.za/simbad/sim-id?Ident=%404700670&Name=BMP+J0733-3108&submit=submit",
+          "author": "CDS/SIMBAD",
+          "identity": "同定と11.62×8.20′。",
+          "license": "画像採用なし"
+        }
+      ],
+      "decision": "HOLD",
+      "reason": "新規サーベイでは対象PNの形態を確実に判読できず、専用・原典候補は画像目視または再利用ライセンスを満たさない。再検索には明示許諾または新規観測データが必要。"
+    },
+    {
+      "hashId": 3238,
+      "target": {
+        "hashId": 3238,
+        "png": "357.7-04.8",
+        "name": "BMP J1759-3321",
+        "hashStatus": "T",
+        "ra": 269.93839,
+        "dec": -33.35361,
+        "major": 670,
+        "minor": 480,
+        "prior20261226": {
+          "log": "pnmap-image-search-20261226-0905.json",
+          "decision": "HOLD - no candidate adopted"
+        },
+        "profileExists": true
+      },
+      "priorComparison": [
+        "DECaPS DR2 color",
+        "VPHAS+ DR4 color"
+      ],
+      "newComparison": {
+        "survey": "CDS/P/SHS",
+        "imageURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FSHS&width=640&height=640&projection=TAN&ra=269.93839&dec=-33.35361&fov=0.29777777777777775&coordsys=icrs&format=jpg",
+        "author": "WFAU, AAO/UKST, PPARC/STFC; Parker et al. 2005; CDS",
+        "license": "ODbL-1.0 (HiPS)",
+        "licenseEvidenceURL": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FSHS&fmt=html&get=record",
+        "imageRetrieved": true,
+        "visuallyReviewed": true,
+        "naturalColor": false,
+        "visualFinding": "非常に混雑した白黒の星野、暗い星間物質の斑や明るい星はあるがPNの確実な殻が分からない。"
+      },
+      "dedicatedOrOriginalCandidates": [
+        {
+          "sourceURL": "https://academic.oup.com/mnras/article/384/2/525/1024243",
+          "author": "Miszalski et al. 2008; MASH-II",
+          "identity": "BMP J1759−3321、PN G357.7−04.8。原典データのVizieR V/127Aに追加調査可能性。ギャラリー画像の目視・具体ライセンス未確認。",
+          "license": "未確認"
+        }
+      ],
+      "decision": "HOLD",
+      "reason": "新規サーベイでは対象PNの形態を確実に判読できず、専用・原典候補は画像目視または再利用ライセンスを満たさない。再検索には明示許諾または新規観測データが必要。"
+    },
+    {
+      "hashId": 32557,
+      "target": {
+        "hashId": 32557,
+        "png": "235.0-00.8",
+        "name": "StDr Objet 9",
+        "hashStatus": "L",
+        "ra": 112.56933,
+        "dec": -19.98956,
+        "major": 660,
+        "minor": null,
+        "prior20261226": {
+          "log": "pnmap-image-search-20261226-0910.json",
+          "decision": "HOLD - no candidate adopted"
+        },
+        "profileExists": true
+      },
+      "priorComparison": [
+        "Legacy Surveys DR10 color",
+        "DSS2 color",
+        "NSNS DR0.2 H-alpha"
+      ],
+      "newComparison": {
+        "survey": "CDS/P/VPHAS/DR4/Halpha",
+        "imageURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&width=640&height=640&projection=TAN&ra=112.56933&dec=-19.98956&fov=0.29333333333333333&coordsys=icrs&format=jpg",
+        "author": "VPHAS+ collaboration/ESO, CDS Aladin, DOI 10.18727/archive/65",
+        "license": "CC BY 4.0 (ESO data)",
+        "licenseEvidenceURL": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&fmt=html&get=record",
+        "imageRetrieved": true,
+        "visuallyReviewed": true,
+        "naturalColor": false,
+        "visualFinding": "左下に複数の矩形タイル継ぎ目。中心付近で青い弧をHα上に同定不可。"
+      },
+      "dedicatedOrOriginalCandidates": [
+        {
+          "sourceURL": "https://www.spektrum.de/alias/wunder-des-weltalls/strottner-drechsler-objekt-9/1715066",
+          "author": "Marcel Drechsler（写真、発見チームXavier Strottner/Marcel Drechsler）",
+          "identity": "2019年11月発見と記載。StDr Object 9専用掲載を確認、画像未目視。",
+          "license": "明示なし・HOLD"
+        }
+      ],
+      "decision": "HOLD",
+      "reason": "新規サーベイでは対象PNの形態を確実に判読できず、専用・原典候補は画像目視または再利用ライセンスを満たさない。再検索には明示許諾または新規観測データが必要。"
+    },
+    {
+      "hashId": 33644,
+      "target": {
+        "hashId": 33644,
+        "png": "244.9-12.5",
+        "name": "Fal 1",
+        "hashStatus": "L",
+        "ra": 105.83958,
+        "dec": -34.06258,
+        "major": 600,
+        "minor": null,
+        "prior20261226": {
+          "log": "pnmap-image-search-20261226-0910.json",
+          "decision": "HOLD - no candidate adopted"
+        },
+        "profileExists": true
+      },
+      "priorComparison": [
+        "DECaPS DR2 color",
+        "DSS2 color",
+        "SHS H-alpha"
+      ],
+      "newComparison": {
+        "survey": "CDS/P/skymapper/DR4/color",
+        "imageURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2Fskymapper%2FDR4%2Fcolor&width=640&height=640&projection=TAN&ra=105.83958&dec=-34.06258&fov=0.26666666666666666&coordsys=icrs&format=jpg",
+        "author": "SkyMapper Southern Survey DR4, Onken et al. 2024; CDS Aladin",
+        "license": "ODbL-1.0 HiPS metadata; color i,r,g",
+        "licenseEvidenceURL": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FSkymapper%2FDR4%2Fcolor&fmt=html&get=record",
+        "imageRetrieved": true,
+        "visuallyReviewed": true,
+        "naturalColor": true,
+        "visualFinding": "i,r,g星野、星間のわずかな色むらだけ、10′のPN殻を同定できない。"
+      },
+      "dedicatedOrOriginalCandidates": [
+        {
+          "sourceURL": "https://planetarynebulae.net/EN/page_np.php?id=1144",
+          "author": "Planetarynebulae.net",
+          "identity": "Fal 1 Falls PN G244.9−12.5 RA07:03:21.50 Dec−34:03:45.29 10′ Likely、旧検索のFal Objet 1/Kyber Crystalとは異なる。同定根拠のみ。",
+          "license": "個別画像再利用許諾未確認"
+        }
+      ],
+      "decision": "HOLD",
+      "reason": "新規サーベイでは対象PNの形態を確実に判読できず、専用・原典候補は画像目視または再利用ライセンスを満たさない。再検索には明示許諾または新規観測データが必要。"
+    },
+    {
+      "hashId": 2368,
+      "target": {
+        "hashId": 2368,
+        "png": "015.5+02.8",
+        "name": "BMP J1808-1406",
+        "hashStatus": "T",
+        "ra": 272.14614,
+        "dec": -14.11195,
+        "major": 540,
+        "minor": 540,
+        "prior20261226": {
+          "log": "pnmap-image-search-20261226-0910.json",
+          "decision": "HOLD - no candidate adopted"
+        },
+        "profileExists": true
+      },
+      "priorComparison": [
+        "Legacy Surveys DR10 color",
+        "DSS2 color",
+        "NSNS DR0.2 H-alpha"
+      ],
+      "newComparison": {
+        "survey": "CDS/P/VPHAS/DR4/Halpha",
+        "imageURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&width=640&height=640&projection=TAN&ra=272.14614&dec=-14.11195&fov=0.24&coordsys=icrs&format=jpg",
+        "author": "VPHAS+ collaboration/ESO, CDS Aladin, DOI 10.18727/archive/65",
+        "license": "CC BY 4.0 (ESO data)",
+        "licenseEvidenceURL": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&fmt=html&get=record",
+        "imageRetrieved": true,
+        "visuallyReviewed": true,
+        "naturalColor": false,
+        "visualFinding": "円形の星雲光は中心で確信できず、淡い背景斑・大量の星。"
+      },
+      "dedicatedOrOriginalCandidates": [
+        {
+          "sourceURL": "https://www.imagingdeepspace.com/png-0155028",
+          "author": "Peter Goodhew + Astronomical Society of Edinburgh",
+          "identity": "中心にBMP J1808−1406の9′非常に淡い赤色輪が見える。本文RA18:08:35.1 Dec−14:06:43.02、Hα・RGB他の41h36m。右側の明るいSh2-46と左StDr31は別物。ブラウザで画像ヘッダーを目視確認。",
+          "license": "専用ページに再利用ライセンス明記なし・HOLD"
+        }
+      ],
+      "decision": "HOLD",
+      "reason": "新規サーベイでは対象PNの形態を確実に判読できず、専用・原典候補は画像目視または再利用ライセンスを満たさない。再検索には明示許諾または新規観測データが必要。"
+    }
+  ]
+}
