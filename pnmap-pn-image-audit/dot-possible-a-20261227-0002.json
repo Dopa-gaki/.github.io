@@ -1,0 +1,915 @@
+{
+  "date": "2026-12-27",
+  "startJST": "00:02",
+  "finishJST": "00:04",
+  "batch": "dot-possible-a-20261227-0002",
+  "method": "Read current STATUS, historical-reuse-index, old visual followup, MOC coverage, latest coordinate queue and Dec26 source lists for 32367/33888. Six old individual rights holds preserved without repeating rights search; all 16 new independent optical/narrowband survey cutouts visually inspected, two NSNS candidates further inspected native size, no blank. Current images only as actual evidence; no AstroBin, no AI images, no STATUS or production changes.",
+  "processed": 8,
+  "selected": [],
+  "held": 8,
+  "actualNewImages": 16,
+  "oldRepeated": 0,
+  "rows": [
+    {
+      "hashId": 23439,
+      "name": "Pa 32",
+      "history": {
+        "hashId": 23439,
+        "hashStatus": "P",
+        "name": "Pa 32",
+        "major": 73,
+        "oldPossible": {
+          "file": "20261209-possible-followup-part01.json",
+          "status": "image-lead",
+          "group": "image-lead",
+          "details": [
+            "image-lead",
+            "Stargazers Lounge indexed discussion by Dana Patchick identifies PNG 137.6+05.0 as Pa 32, discovered July 2013; page inaccessible on open. Image search returned HFG 1 and Abell 6 photos, not verified to show Pa 32; reject these as representative.",
+            "https://stargazerslounge.com/topic/428832-hfg-1-abell-6-and-introducing-png-1376050/?comment=4542217&do=findComment"
+          ]
+        },
+        "oldImageLeadFollowup": {
+          "id": 23439,
+          "name": "Pa 32",
+          "result": "Kinch's 2024-12-26 forum post and discoverer Dana Patchick's identification now accessible. Direct 370x252 annotated image crop posted by another member shows extremely faint circular red nebulosity marked by red ring; photographer confirms target. Kitt Peak 2.1m Halpha close-up mentioned but original not retrieved. APOD 2024-12-17 wide field is copyrighted by Jeff Horne and Drew Evans; no reuse licence for crop or original confirmed.",
+          "urls": [
+            "https://stargazerslounge.com/topic/428832-hfg-1-abell-6-and-introducing-png-1376050/",
+            "https://media.invisioncic.com/g327141/monthly_2024_12/image.png.f37ee9b2d844454e161a915175411d4b.png",
+            "https://apod.nasa.gov/apod/ap241217.html"
+          ],
+          "visual": true
+        },
+        "oldAlternateFollowup": null,
+        "oldDSS2": null,
+        "oldMOCFullyCovered": [
+          "ps1",
+          "iphas",
+          "nsns"
+        ],
+        "old20261221ImageReview": [],
+        "initial20261226": null
+      },
+      "decision": "HOLD",
+      "reason": "IPHAS low-contrast stars plus horizontal artifact; NSNS diffuse irregular patches no faint ring. Prior discoverer confirms Kitt Peak 2.1m close-up in forum, no independently verified archive image/observation ID; retain as original-source lead only, do not repeat amateur forum license checking.",
+      "identityBasis": "Exact HASH catalogue coordinate from image-coverage-queue-20261226-2347.json; MOC prechecked; coordinates alone do not prove visible nebula",
+      "next": "Revisit only on newly available licensed resolved narrowband/dedicated image or independent observation; avoid repeat source pair/rights search",
+      "actualNewImages": [
+        {
+          "id": 23439,
+          "survey": "CDS/P/IPHAS/DR2/halpha",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FIPHAS%2FDR2%2Fhalpha&width=400&height=400&projection=TAN&ra=47.77208&dec=63.8375&fov=0.03244444444444445&coordsys=icrs&format=jpg",
+          "ra": 47.77208,
+          "dec": 63.8375,
+          "major": 73,
+          "fov": 0.03244444444444445,
+          "sha256": "87f2ea4b23896c2c920793525501228f5e34e5dee766d71d6974f2ae9cfb3b41",
+          "bytes": 18197,
+          "extrema": [
+            [
+              0,
+              255
+            ],
+            [
+              0,
+              255
+            ],
+            [
+              0,
+              255
+            ]
+          ],
+          "stat": [
+            20.242031384658507,
+            20.242031384658507,
+            20.242031384658507
+          ],
+          "author": "IPHAS collaboration / CDS",
+          "license": "ODbL 1.0 CDS HiPS",
+          "licenseEvidence": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FIPHAS%2FDR2%2Fhalpha&fmt=html&get=record"
+        },
+        {
+          "id": 23439,
+          "survey": "simg.de/P/NSNS/DR0_2/ohs8",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=simg.de%2FP%2FNSNS%2FDR0_2%2Fohs8&width=400&height=400&projection=TAN&ra=47.77208&dec=63.8375&fov=0.03244444444444445&coordsys=icrs&format=jpg",
+          "ra": 47.77208,
+          "dec": 63.8375,
+          "major": 73,
+          "fov": 0.03244444444444445,
+          "sha256": "784fabeb8ae325dc39715fedc372e3ac76df8fac96a677f64a4c49504726f571",
+          "bytes": 11242,
+          "extrema": [
+            [
+              0,
+              185
+            ],
+            [
+              3,
+              124
+            ],
+            [
+              1,
+              221
+            ]
+          ],
+          "stat": [
+            27.68460933981909,
+            22.824533598397473,
+            38.54221254165481
+          ],
+          "author": "Stefan Ziegenbalg / Northern Sky Narrowband Survey",
+          "license": "CC BY-NC-SA 4.0",
+          "licenseEvidence": "http://www.simg.de/nebulae3/dr0_2"
+        }
+      ]
+    },
+    {
+      "hashId": 31959,
+      "name": "DeGaPe 53",
+      "history": {
+        "hashId": 31959,
+        "hashStatus": "P",
+        "name": "DeGaPe 53",
+        "major": 80,
+        "oldPossible": {
+          "file": "20261209-possible-followup-part01.json",
+          "status": "visual-not-adopted",
+          "group": "image-lead",
+          "details": [
+            "visual-not-adopted",
+            "PNnet exact HASH31959 and coordinate/PNG match; PNnet 60x54 vs HASH 80 arcsec. Sky Hunt fig6 DECaPS enhanced color crop directly viewed (640x486 displayed): noisy star field, diffuse faint nebulosity, morphology insufficiently distinct. APO narrowband image lead, no individual reuse grant confirmed; reflection nebula alternative noted. HASH P retained.",
+            "https://planetarynebulae.net/FR/page_np.php?id=60",
+            "https://skyhuntblog.wordpress.com/2019/08/",
+            "https://skyhuntblog.wordpress.com/wp-content/uploads/2019/08/degape_53_true_decaps.png?w=640"
+          ]
+        },
+        "oldImageLeadFollowup": {
+          "id": 31959,
+          "name": "DeGaPe 53",
+          "result": "2SPOT record sheet PDF page 2 screenshot inspected: two small colour fields, faint nebulosity not distinct enough for new representative; coordinate 08:21:24 -36:00:14; spectrum report notes Halpha and OIII. Original enhanced DECaPS blog image access failed this time. PDF image-specific reuse not confirmed.",
+          "urls": [
+            "https://planetarynebulae.net/images/DeGaPe_53_fiche.pdf",
+            "https://skyhuntblog.wordpress.com/wp-content/uploads/2019/08/degape_53_true_decaps.png?w=640"
+          ],
+          "visual": true
+        },
+        "oldAlternateFollowup": null,
+        "oldDSS2": null,
+        "oldMOCFullyCovered": [
+          "sky",
+          "vphas",
+          "vphasha"
+        ],
+        "old20261221ImageReview": [],
+        "initial20261226": null
+      },
+      "decision": "HOLD",
+      "reason": "VPHAS Halpha and derived color show noisy crowded stellar field, no separable PN. PNnet spectroscopic index reports exact coordinates and Possible NP classification. Do not assert confirmed PN or use original enhanced DECaPS crop again.",
+      "identityBasis": "Exact HASH catalogue coordinate from image-coverage-queue-20261226-2347.json; MOC prechecked; coordinates alone do not prove visible nebula",
+      "next": "Revisit only on newly available licensed resolved narrowband/dedicated image or independent observation; avoid repeat source pair/rights search",
+      "actualNewImages": [
+        {
+          "id": 31959,
+          "survey": "CDS/P/VPHAS/DR4/Halpha",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&width=400&height=400&projection=TAN&ra=125.35&dec=-36.00389&fov=0.035555555555555556&coordsys=icrs&format=jpg",
+          "ra": 125.35,
+          "dec": -36.00389,
+          "major": 80,
+          "fov": 0.035555555555555556,
+          "sha256": "2c9db6639b89dea8ab23ef66520061a514ab7adf07f5575f058562766c9d07c2",
+          "bytes": 25755,
+          "extrema": [
+            [
+              0,
+              255
+            ],
+            [
+              0,
+              255
+            ],
+            [
+              0,
+              255
+            ]
+          ],
+          "stat": [
+            23.329311386509268,
+            23.329311386509268,
+            23.329311386509268
+          ],
+          "author": "VPHAS+ collaboration / ESO / CDS",
+          "license": "CC BY 4.0 VPHAS+ / ODbL CDS HiPS",
+          "licenseEvidence": "https://doi.org/10.18727/archive/65"
+        },
+        {
+          "id": 31959,
+          "survey": "CDS/P/VPHAS/DR4/color",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=400&height=400&projection=TAN&ra=125.35&dec=-36.00389&fov=0.035555555555555556&coordsys=icrs&format=jpg",
+          "ra": 125.35,
+          "dec": -36.00389,
+          "major": 80,
+          "fov": 0.035555555555555556,
+          "sha256": "90586f3a24c4889816d57d13151352277e9f6d55152fd20def8514e958365eab",
+          "bytes": 20165,
+          "extrema": [
+            [
+              4,
+              255
+            ],
+            [
+              0,
+              248
+            ],
+            [
+              2,
+              255
+            ]
+          ],
+          "stat": [
+            18.760813683329037,
+            17.729400771454284,
+            18.440172905740166
+          ],
+          "author": "VPHAS+ collaboration / ESO / CDS",
+          "license": "CC BY 4.0 VPHAS+ / ODbL CDS HiPS",
+          "licenseEvidence": "https://doi.org/10.18727/archive/65"
+        }
+      ]
+    },
+    {
+      "hashId": 32367,
+      "name": "StDr 16",
+      "history": {
+        "hashId": 32367,
+        "hashStatus": "P",
+        "name": "StDr 16",
+        "major": 144,
+        "oldPossible": {
+          "file": "20261209-possible-followup-part01.json",
+          "status": "visual-license-pending",
+          "group": "image-lead",
+          "details": [
+            "visual-license-pending",
+            "AAPOD2 color crop visibly shows red and blue shell; PNG, 2.4 arcmin, coordinates match; image-search preview 512x512, not original resolution; alternate AstroBin Fabian Rodriguez Frustaglia 39h20m, license inaccessible; no adoption",
+            "https://www.aapod2.com/blog/b06gdp2zx95ysv77td3ylwl38oyt46",
+            "https://app.astrobin.com/i/x5xgwx"
+          ]
+        },
+        "oldImageLeadFollowup": {
+          "id": 32367,
+          "name": "StDr 16",
+          "result": "Two direct colour JPEGs visually inspected; 103h25m HaOIIIRGB, PNG039.1-04.5, source position 19:18:50.58 +03:27:20.82. AAPOD2 webpage sharing request does not conclusively license permanent third-party display; terms say owner retains copyright. Author reuse permission not verified. Hold.",
+          "urls": [
+            "https://www.aapod2.com/blog/b06gdp2zx95ysv77td3ylwl38oyt46",
+            "https://www.aapod2.com/terms-and-conditions",
+            "https://images.squarespace-cdn.com/content/v1/5debd4b16fcd7b02905712ff/1e2ff8f6-695c-41ce-9570-17166b68a593/A4009F55-8C53-49CC-91FE-580BEA641C15.jpeg",
+            "https://www.imagingdeepspace.com/stdr-16",
+            "https://01a016ad-2000-7377-9afb-a30f7599af86.assets.articulation.website/storage/31639/01a016ad-2000-7377-9afb-a30f7599af86/stdr-16_orig.jpg?w=1080"
+          ]
+        },
+        "oldAlternateFollowup": null,
+        "oldDSS2": null,
+        "oldMOCFullyCovered": [
+          "sky",
+          "ps1",
+          "iphas",
+          "nsns"
+        ],
+        "old20261221ImageReview": [],
+        "initial20261226": {
+          "log": "pnmap-image-search-20261226-0926.json",
+          "decision": "HOLD - no candidate adopted"
+        }
+      },
+      "decision": "HOLD",
+      "reason": "NSNS OHS broad colored patches near and surrounding center, no separable 2.4′ shell, SkyMapper natural color crowded stars only. Existing excellent AAPOD2/discoverer color images remain rights hold; no repeat rights search.",
+      "identityBasis": "Exact HASH catalogue coordinate from image-coverage-queue-20261226-2347.json; MOC prechecked; coordinates alone do not prove visible nebula",
+      "next": "Revisit only on newly available licensed resolved narrowband/dedicated image or independent observation; avoid repeat source pair/rights search",
+      "actualNewImages": [
+        {
+          "id": 32367,
+          "survey": "simg.de/P/NSNS/DR0_2/ohs8",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=simg.de%2FP%2FNSNS%2FDR0_2%2Fohs8&width=400&height=400&projection=TAN&ra=289.71075&dec=3.45573&fov=0.064&coordsys=icrs&format=jpg",
+          "ra": 289.71075,
+          "dec": 3.45573,
+          "major": 144,
+          "fov": 0.064,
+          "sha256": "f93ad5b86c6c432875d7955a355e00eb20475a85bac2e9e0c19f7b6c0851e7a2",
+          "bytes": 15876,
+          "extrema": [
+            [
+              0,
+              255
+            ],
+            [
+              8,
+              255
+            ],
+            [
+              7,
+              255
+            ]
+          ],
+          "stat": [
+            55.19568521868353,
+            29.702536749455813,
+            68.56529282443009
+          ],
+          "author": "Stefan Ziegenbalg / Northern Sky Narrowband Survey",
+          "license": "CC BY-NC-SA 4.0",
+          "licenseEvidence": "http://www.simg.de/nebulae3/dr0_2"
+        },
+        {
+          "id": 32367,
+          "survey": "CDS/P/Skymapper/DR4/color",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FSkymapper%2FDR4%2Fcolor&width=400&height=400&projection=TAN&ra=289.71075&dec=3.45573&fov=0.064&coordsys=icrs&format=jpg",
+          "ra": 289.71075,
+          "dec": 3.45573,
+          "major": 144,
+          "fov": 0.064,
+          "sha256": "7283330acd673689a35ea86aee9d5b45f3d5904212c660f00eacc4b75169163c",
+          "bytes": 49906,
+          "extrema": [
+            [
+              0,
+              255
+            ],
+            [
+              0,
+              255
+            ],
+            [
+              0,
+              255
+            ]
+          ],
+          "stat": [
+            45.00820552310434,
+            44.03996313331817,
+            36.13994072081069
+          ],
+          "author": "SkyMapper DR4 / ANU / CDS",
+          "license": "ODbL 1.0 CDS HiPS",
+          "licenseEvidence": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FSkymapper%2FDR4%2Fcolor&fmt=html&get=record"
+        }
+      ]
+    },
+    {
+      "hashId": 32864,
+      "name": "StDr 85",
+      "history": {
+        "hashId": 32864,
+        "hashStatus": "P",
+        "name": "StDr 85",
+        "major": 72,
+        "oldPossible": {
+          "file": "20261209-possible-followup-part01.json",
+          "status": "image-lead",
+          "group": "image-lead",
+          "details": [
+            "image-lead",
+            "PNnet exact HASH32864, coordinate and 72 arcsec match; IPHAS Halpha image and spectroscopy. No individual image viewed, reuse unverified.",
+            "https://planetarynebulae.net/EN/page_np.php?id=931"
+          ]
+        },
+        "oldImageLeadFollowup": {
+          "id": 32864,
+          "name": "StDr 85",
+          "result": "PNnet exact HASH32864, PNG054.6+00.7, 19:29:50.33 +19:34:20.42, 72 arcsec. PDF page2 screenshot shows noisy monochrome slit field and faint nebulosity; weak Halpha in raw spectrum. IPHAS credited but independent image-specific permission unverified. No suitable colour photo.",
+          "urls": [
+            "https://planetarynebulae.net/EN/page_np.php?id=931",
+            "https://planetarynebulae.net/images/StDr_85_fiche.pdf"
+          ],
+          "visual": true
+        },
+        "oldAlternateFollowup": null,
+        "oldDSS2": null,
+        "oldMOCFullyCovered": [
+          "ps1",
+          "iphas",
+          "nsns"
+        ],
+        "old20261221ImageReview": [],
+        "initial20261226": null
+      },
+      "decision": "HOLD",
+      "reason": "IPHAS Halpha shows crowded stars with faint central stellar point only; NSNS blue-green mottled background no 72″ PN shape. Old paper-slit image remains nonrepresentative.",
+      "identityBasis": "Exact HASH catalogue coordinate from image-coverage-queue-20261226-2347.json; MOC prechecked; coordinates alone do not prove visible nebula",
+      "next": "Revisit only on newly available licensed resolved narrowband/dedicated image or independent observation; avoid repeat source pair/rights search",
+      "actualNewImages": [
+        {
+          "id": 32864,
+          "survey": "CDS/P/IPHAS/DR2/halpha",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FIPHAS%2FDR2%2Fhalpha&width=400&height=400&projection=TAN&ra=292.45971&dec=19.57234&fov=0.032&coordsys=icrs&format=jpg",
+          "ra": 292.45971,
+          "dec": 19.57234,
+          "major": 72,
+          "fov": 0.032,
+          "sha256": "e746b0fb096da962ce5534136825131134fb63c68334f5c7cfffa729fbc73cec",
+          "bytes": 19959,
+          "extrema": [
+            [
+              0,
+              255
+            ],
+            [
+              0,
+              255
+            ],
+            [
+              0,
+              255
+            ]
+          ],
+          "stat": [
+            25.42866885985924,
+            25.42866885985924,
+            25.42866885985924
+          ],
+          "author": "IPHAS collaboration / CDS",
+          "license": "ODbL 1.0 CDS HiPS",
+          "licenseEvidence": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FIPHAS%2FDR2%2Fhalpha&fmt=html&get=record"
+        },
+        {
+          "id": 32864,
+          "survey": "simg.de/P/NSNS/DR0_2/ohs8",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=simg.de%2FP%2FNSNS%2FDR0_2%2Fohs8&width=400&height=400&projection=TAN&ra=292.45971&dec=19.57234&fov=0.032&coordsys=icrs&format=jpg",
+          "ra": 292.45971,
+          "dec": 19.57234,
+          "major": 72,
+          "fov": 0.032,
+          "sha256": "6ab7a4a49600e91dcc7202f563762f6bb4a153f8c836f9465563bd54388edab7",
+          "bytes": 11008,
+          "extrema": [
+            [
+              0,
+              174
+            ],
+            [
+              40,
+              168
+            ],
+            [
+              9,
+              255
+            ]
+          ],
+          "stat": [
+            38.333275634308876,
+            14.18045876566918,
+            77.9742983780513
+          ],
+          "author": "Stefan Ziegenbalg / Northern Sky Narrowband Survey",
+          "license": "CC BY-NC-SA 4.0",
+          "licenseEvidence": "http://www.simg.de/nebulae3/dr0_2"
+        }
+      ]
+    },
+    {
+      "hashId": 33570,
+      "name": "Maa 1",
+      "history": {
+        "hashId": 33570,
+        "hashStatus": "P",
+        "name": "Maa 1",
+        "major": 84,
+        "oldPossible": {
+          "file": "20261209-possible-followup-part01.json",
+          "status": "visual-license-pending",
+          "group": "image-lead",
+          "details": [
+            "visual-license-pending",
+            "Maa 1 Hazy Pearl Nebula. PNnet and discoverer Peter Maasewerd (Pete_xl) agree with HASH coordinates/PNG; size 66–69 arcsec vs HASH 84, discrepancy documented. PNnet HOO image3 (1000x504 displayed, two marked panels), image4 (1000x650 displayed, unmarked centered ring with red/cyan background) directly visually confirmed; unmarked version preferred. Discoverer 2022 Cloudy Nights reports 40h39m30s main image, overlapping SNR G65.3+5.7. AstroBin mkm0e1 and SSR inaccessible; Flickr photo pages inaccessible; PNnet © photographer, reuse not established. Applewood separate gallery index not licensed. No adoption.",
+            "https://planetarynebulae.net/EN/page_np.php?id=1094",
+            "https://planetarynebulae.net/images/Maa_1_image_4.png",
+            "https://planetarynebulae.net/images/Maa_1_image_3.jpg",
+            "https://www.cloudynights.com/forums/topic/852817-maa-1-the-hazy-pearl-nebula-a-new-pn-in-cygnus/",
+            "https://app.astrobin.com/i/mkm0e1",
+            "https://www.flickr.com/photo.gne?id=52532317508",
+            "https://www.applewood-astro.com/index.html"
+          ]
+        },
+        "oldImageLeadFollowup": {
+          "id": 33570,
+          "name": "Maa 1",
+          "result": "Search for explicit Creative Commons permission returned unrelated objects; no new image or permission established.",
+          "urls": []
+        },
+        "oldAlternateFollowup": null,
+        "oldDSS2": null,
+        "oldMOCFullyCovered": [
+          "ps1",
+          "nsns"
+        ],
+        "old20261221ImageReview": [],
+        "initial20261226": null
+      },
+      "decision": "HOLD",
+      "reason": "NSNS OHS saturated magenta/red background, plausibly SNR contamination, no isolated Hazy Pearl ring. PS1 only crowded star field. Existing PNnet unmarked HOO ring remains rights hold.",
+      "identityBasis": "Exact HASH catalogue coordinate from image-coverage-queue-20261226-2347.json; MOC prechecked; coordinates alone do not prove visible nebula",
+      "next": "Revisit only on newly available licensed resolved narrowband/dedicated image or independent observation; avoid repeat source pair/rights search",
+      "actualNewImages": [
+        {
+          "id": 33570,
+          "survey": "simg.de/P/NSNS/DR0_2/ohs8",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=simg.de%2FP%2FNSNS%2FDR0_2%2Fohs8&width=400&height=400&projection=TAN&ra=294.33263&dec=32.538&fov=0.037333333333333336&coordsys=icrs&format=jpg",
+          "ra": 294.33263,
+          "dec": 32.538,
+          "major": 84,
+          "fov": 0.037333333333333336,
+          "sha256": "b32e16089aed7d6c3fd5284314323bad85598de3509027b2cb9d39fdda10623d",
+          "bytes": 11525,
+          "extrema": [
+            [
+              43,
+              255
+            ],
+            [
+              0,
+              247
+            ],
+            [
+              0,
+              255
+            ]
+          ],
+          "stat": [
+            18.979387633066843,
+            20.786038340614596,
+            52.40845857454689
+          ],
+          "author": "Stefan Ziegenbalg / Northern Sky Narrowband Survey",
+          "license": "CC BY-NC-SA 4.0",
+          "licenseEvidence": "http://www.simg.de/nebulae3/dr0_2"
+        },
+        {
+          "id": 33570,
+          "survey": "CDS/P/PanSTARRS/DR1/color-z-zg-g",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-z-zg-g&width=400&height=400&projection=TAN&ra=294.33263&dec=32.538&fov=0.037333333333333336&coordsys=icrs&format=jpg",
+          "ra": 294.33263,
+          "dec": 32.538,
+          "major": 84,
+          "fov": 0.037333333333333336,
+          "sha256": "e06576a84eccd745ee097ce677fc2197c88e6ac1bfd432b60e07aa0c81786e6f",
+          "bytes": 37602,
+          "extrema": [
+            [
+              0,
+              255
+            ],
+            [
+              0,
+              255
+            ],
+            [
+              0,
+              255
+            ]
+          ],
+          "stat": [
+            32.939135349653206,
+            36.1617213643252,
+            39.652537000959484
+          ],
+          "author": "Pan-STARRS1 / STScI / CDS",
+          "license": "ODbL 1.0 CDS HiPS",
+          "licenseEvidence": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-z-zg-g&fmt=html&get=record"
+        }
+      ]
+    },
+    {
+      "hashId": 33774,
+      "name": "Lu 4",
+      "history": {
+        "hashId": 33774,
+        "hashStatus": "P",
+        "name": "Lu 4",
+        "major": 66,
+        "oldPossible": {
+          "file": "20261209-possible-followup-part01.json",
+          "status": "color-image-lead",
+          "group": "image-lead",
+          "details": [
+            "color-image-lead",
+            "PNnet exact HASH/PNG/position and 1.1 arcmin, Halpha OIII RGBHO © M. Ludgate, individual pixels and reuse unverified.",
+            "https://planetarynebulae.net/FR/page_np.php?id=1204"
+          ]
+        },
+        "oldImageLeadFollowup": {
+          "id": 33774,
+          "name": "Lu 4",
+          "result": "PNnet exact HASH33774, PNG310.1-05.9, 14:08:17.57 -67:41:31.02, 1.1 arcmin. Halpha/OIII/RGBHO gallery credit Mathew Ludgate; image-specific rights and pixels not confirmed. No independent original accessed.",
+          "urls": [
+            "https://planetarynebulae.net/FR/page_np.php?id=1204"
+          ],
+          "visual": false
+        },
+        "oldAlternateFollowup": null,
+        "oldDSS2": null,
+        "oldMOCFullyCovered": [
+          "sky"
+        ],
+        "old20261221ImageReview": [],
+        "initial20261226": null
+      },
+      "decision": "HOLD",
+      "reason": "SHS and SkyMapper crowded stellar field, no clear 66″ target. Existing Mathew Ludgate image rights hold, not re-investigated.",
+      "identityBasis": "Exact HASH catalogue coordinate from image-coverage-queue-20261226-2347.json; MOC prechecked; coordinates alone do not prove visible nebula",
+      "next": "Revisit only on newly available licensed resolved narrowband/dedicated image or independent observation; avoid repeat source pair/rights search",
+      "actualNewImages": [
+        {
+          "id": 33774,
+          "survey": "CDS/P/SHS",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FSHS&width=400&height=400&projection=TAN&ra=212.07321&dec=-67.69195&fov=0.029333333333333336&coordsys=icrs&format=jpg",
+          "ra": 212.07321,
+          "dec": -67.69195,
+          "major": 66,
+          "fov": 0.029333333333333336,
+          "sha256": "2f64a51f09e9533ed1489f8d6c35a5c7e28b6d3027501a1a4de4c0efd145e162",
+          "bytes": 13012,
+          "extrema": [
+            [
+              0,
+              255
+            ],
+            [
+              0,
+              255
+            ],
+            [
+              0,
+              255
+            ]
+          ],
+          "stat": [
+            31.92372757826396,
+            31.92372757826396,
+            31.92372757826396
+          ],
+          "author": "SuperCOSMOS H-alpha Survey / AAO / UKST / CDS",
+          "license": "ODbL 1.0 CDS HiPS",
+          "licenseEvidence": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FSHS&fmt=html&get=record"
+        },
+        {
+          "id": 33774,
+          "survey": "CDS/P/Skymapper/DR4/color",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FSkymapper%2FDR4%2Fcolor&width=400&height=400&projection=TAN&ra=212.07321&dec=-67.69195&fov=0.029333333333333336&coordsys=icrs&format=jpg",
+          "ra": 212.07321,
+          "dec": -67.69195,
+          "major": 66,
+          "fov": 0.029333333333333336,
+          "sha256": "c078b8ca0293e367d9aa0a91bf9e3c33f1b09ce1b9fdd0d07f342b679021855e",
+          "bytes": 30952,
+          "extrema": [
+            [
+              0,
+              255
+            ],
+            [
+              0,
+              255
+            ],
+            [
+              0,
+              255
+            ]
+          ],
+          "stat": [
+            41.99950868021358,
+            39.95716484170697,
+            34.044267791617195
+          ],
+          "author": "SkyMapper DR4 / ANU / CDS",
+          "license": "ODbL 1.0 CDS HiPS",
+          "licenseEvidence": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FSkymapper%2FDR4%2Fcolor&fmt=html&get=record"
+        }
+      ]
+    },
+    {
+      "hashId": 33888,
+      "name": "PaSter 1",
+      "history": {
+        "hashId": 33888,
+        "hashStatus": "P",
+        "name": "PaSter 1",
+        "major": 102,
+        "oldPossible": {
+          "file": "20261209-possible-followup-part01.json",
+          "status": "image-lead",
+          "group": "image-lead",
+          "details": [
+            "image-lead",
+            "PNnet English catalogue coordinates, 1.7 arcmin, PNG match; French listing contains discrepant PNG. Daniel Stern AstroBin discovery title matches Patchick-Stern 1 in Vela; direct image detail inaccessible in both app and SSR, license unknown. Unrelated visual search images rejected.",
+            "https://planetarynebulae.net/EN/page_np_nonpubliees.php?class=7",
+            "https://ssr.app.astrobin.com/u/dstern?i=8kqhl5",
+            "https://app.astrobin.com/i/8kqhl5"
+          ]
+        },
+        "oldImageLeadFollowup": {
+          "id": 33888,
+          "name": "Patchick-Stern 1",
+          "result": "Exact AstroBin discovery title retrieved; direct image page inaccessible. No image or licence verified. PaSter 2 is a distinct object, not substituted.",
+          "urls": [
+            "https://app.astrobin.com/u/dstern?i=8kqhl5",
+            "https://app.astrobin.com/i/8kqhl5"
+          ],
+          "visual": false
+        },
+        "oldAlternateFollowup": null,
+        "oldDSS2": null,
+        "oldMOCFullyCovered": [
+          "sky",
+          "vphas",
+          "vphasha"
+        ],
+        "old20261221ImageReview": [],
+        "initial20261226": {
+          "log": "pnmap-image-search-20261226-0930.json",
+          "decision": "HOLD - no candidate adopted"
+        }
+      },
+      "decision": "HOLD",
+      "reason": "SHS and VPHAS Halpha show point stars only; no 1.7′ structure. Prior identity concern French PNnet entry discrepant; exact catalogue J2000 used. PaSter2 explicitly distinct.",
+      "identityBasis": "Exact HASH catalogue coordinate from image-coverage-queue-20261226-2347.json; MOC prechecked; coordinates alone do not prove visible nebula",
+      "next": "Revisit only on newly available licensed resolved narrowband/dedicated image or independent observation; avoid repeat source pair/rights search",
+      "actualNewImages": [
+        {
+          "id": 33888,
+          "survey": "CDS/P/SHS",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FSHS&width=400&height=400&projection=TAN&ra=143.41025&dec=-46.45496&fov=0.04533333333333334&coordsys=icrs&format=jpg",
+          "ra": 143.41025,
+          "dec": -46.45496,
+          "major": 102,
+          "fov": 0.04533333333333334,
+          "sha256": "659f7f748b87989ea5f967524a4744d8646aa993cb527db0384a47d6e3faa879",
+          "bytes": 14324,
+          "extrema": [
+            [
+              0,
+              255
+            ],
+            [
+              0,
+              255
+            ],
+            [
+              0,
+              255
+            ]
+          ],
+          "stat": [
+            27.053311847786656,
+            27.053311847786656,
+            27.053311847786656
+          ],
+          "author": "SuperCOSMOS H-alpha Survey / AAO / UKST / CDS",
+          "license": "ODbL 1.0 CDS HiPS",
+          "licenseEvidence": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FSHS&fmt=html&get=record"
+        },
+        {
+          "id": 33888,
+          "survey": "CDS/P/VPHAS/DR4/Halpha",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&width=400&height=400&projection=TAN&ra=143.41025&dec=-46.45496&fov=0.04533333333333334&coordsys=icrs&format=jpg",
+          "ra": 143.41025,
+          "dec": -46.45496,
+          "major": 102,
+          "fov": 0.04533333333333334,
+          "sha256": "8b8579134ed4dadb0ce7502b9af7d736da05bc50f470481ebad9f5c966422386",
+          "bytes": 26617,
+          "extrema": [
+            [
+              0,
+              255
+            ],
+            [
+              0,
+              255
+            ],
+            [
+              0,
+              255
+            ]
+          ],
+          "stat": [
+            23.965769460302646,
+            23.965769460302646,
+            23.965769460302646
+          ],
+          "author": "VPHAS+ collaboration / ESO / CDS",
+          "license": "CC BY 4.0 VPHAS+ / ODbL CDS HiPS",
+          "licenseEvidence": "https://doi.org/10.18727/archive/65"
+        }
+      ]
+    },
+    {
+      "hashId": 34324,
+      "name": "Ek 17",
+      "history": {
+        "hashId": 34324,
+        "hashStatus": "P",
+        "name": "Ek 17",
+        "major": 72,
+        "oldPossible": {
+          "file": "20261209-possible-followup-part01.json",
+          "status": "image-lead",
+          "group": "image-lead",
+          "details": [
+            "image-lead",
+            "PNnet exact PNG and 22:30:17.97 +69:47:27.00, 1.2x0.5 arcmin match HASH; Sven Eklund Halpha/OIII/HOO gallery with copyright credit; no original image viewed and reuse unverified.",
+            "https://planetarynebulae.net/EN/page_np.php?id=1294"
+          ]
+        },
+        "oldImageLeadFollowup": {
+          "id": 34324,
+          "name": "Ek 17",
+          "result": "PNnet PNG111.2+10.1 22:30:17.97 +69:47:27.00, 1.2x0.5 arcmin. Halpha/OIII/HOO credited to Sven Eklund and PanSTARRS gallery; direct image not exposed in parsed page. Official PS1 filename query inaccessible. Image search returned Minkowski 4-17, excluded.",
+          "urls": [
+            "https://planetarynebulae.net/EN/page_np.php?id=1294",
+            "https://ps1images.stsci.edu/cgi-bin/ps1filenames.py?ra=337.574875&dec=69.7908333&filters=gri&type=stack"
+          ],
+          "visual": false
+        },
+        "oldAlternateFollowup": null,
+        "oldDSS2": null,
+        "oldMOCFullyCovered": [
+          "ps1",
+          "sdss",
+          "nsns"
+        ],
+        "old20261221ImageReview": [],
+        "initial20261226": null
+      },
+      "decision": "HOLD",
+      "reason": "PS1 star field only; NSNS orange-red area near center is extended diagonally but merges with diffuse multicolored patches and extends out of center. Examined native-size 400px; no secure 72×30″ morphology or clear representative. Previous copyrighted H/O candidate unchanged.",
+      "identityBasis": "Exact HASH catalogue coordinate from image-coverage-queue-20261226-2347.json; MOC prechecked; coordinates alone do not prove visible nebula",
+      "next": "Revisit only on newly available licensed resolved narrowband/dedicated image or independent observation; avoid repeat source pair/rights search",
+      "actualNewImages": [
+        {
+          "id": 34324,
+          "survey": "CDS/P/PanSTARRS/DR1/color-z-zg-g",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-z-zg-g&width=400&height=400&projection=TAN&ra=337.57488&dec=69.79083&fov=0.032&coordsys=icrs&format=jpg",
+          "ra": 337.57488,
+          "dec": 69.79083,
+          "major": 72,
+          "fov": 0.032,
+          "sha256": "abb0c9a4eb55a5359d58c1cd802f95496aeae2f5bbf004f6d1be985c271373e6",
+          "bytes": 34330,
+          "extrema": [
+            [
+              0,
+              255
+            ],
+            [
+              0,
+              255
+            ],
+            [
+              0,
+              255
+            ]
+          ],
+          "stat": [
+            22.133834484222586,
+            20.347256484750247,
+            19.006143327322114
+          ],
+          "author": "Pan-STARRS1 / STScI / CDS",
+          "license": "ODbL 1.0 CDS HiPS",
+          "licenseEvidence": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-z-zg-g&fmt=html&get=record"
+        },
+        {
+          "id": 34324,
+          "survey": "simg.de/P/NSNS/DR0_2/ohs8",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=simg.de%2FP%2FNSNS%2FDR0_2%2Fohs8&width=400&height=400&projection=TAN&ra=337.57488&dec=69.79083&fov=0.032&coordsys=icrs&format=jpg",
+          "ra": 337.57488,
+          "dec": 69.79083,
+          "major": 72,
+          "fov": 0.032,
+          "sha256": "14df3698a626adac98943fb72e919db3fae74288ebfdc9232180ed0385243de7",
+          "bytes": 9819,
+          "extrema": [
+            [
+              0,
+              177
+            ],
+            [
+              8,
+              102
+            ],
+            [
+              10,
+              210
+            ]
+          ],
+          "stat": [
+            38.75057649060638,
+            16.93870988813419,
+            28.298724666492678
+          ],
+          "author": "Stefan Ziegenbalg / Northern Sky Narrowband Survey",
+          "license": "CC BY-NC-SA 4.0",
+          "licenseEvidence": "http://www.simg.de/nebulae3/dr0_2"
+        }
+      ]
+    }
+  ]
+}
