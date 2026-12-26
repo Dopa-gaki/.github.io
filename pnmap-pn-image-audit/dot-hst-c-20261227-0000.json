@@ -1,0 +1,264 @@
+{
+  "date": "2026-12-27T00:04:00+09:00",
+  "start": "2026-12-27T00:00:00+09:00",
+  "durationSecondsApprox": 240,
+  "scope": "Assigned C 8 T/L HST MOC candidates. Independent audit only.",
+  "records": [
+    {
+      "hashId": 1062,
+      "png": "334.8-07.4",
+      "name": "Hen 3-1312",
+      "hashStatus": "T",
+      "ra": 255.76196,
+      "dec": -53.93171,
+      "major": 15.9,
+      "minor": 11.9,
+      "comparisonAlreadyDone": [
+        "dot-review-20261224-b15 F200LP saturation/diffraction",
+        "1015 DECaPS"
+      ],
+      "newImage": {
+        "source": "CDS/P/HST/V",
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FHST%2FV&width=640&height=640&projection=TAN&ra=255.76196&dec=-53.93171&fov=0.0083333&coordsys=icrs&format=png",
+        "author": "NASA/ESA HST, STScI archive, CDS HiPS (Daniel Durand)",
+        "license": "ODbL-1.0 (HiPS); MAST original mission data CC0",
+        "licenseEvidence": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FHST%2FV&fmt=html&get=record",
+        "visual": true,
+        "quality": "Blank grayscale field; no PN; not F200LP repeated.",
+        "identity": "HASH target coordinates used; actual object uncertain if no discernible PN. Not adoption evidence."
+      },
+      "originalObservationLead": {
+        "url": "https://www.aanda.org/articles/aa/pdf/2004/03/aa3913.pdf",
+        "note": "Hen 3-1312=SaSt 2-12, authors describe post-AGB binary and very low excitation; HASH T retained; clarify nature before any visual adoption. Prior F200LP already examined, alternate original observation not retrieved."
+      },
+      "decision": "HOLD"
+    },
+    {
+      "hashId": 4113,
+      "png": "009.8-07.5",
+      "name": "GJJC 1",
+      "hashStatus": "L",
+      "ra": 279.09574,
+      "dec": -23.92198,
+      "major": 8.5,
+      "minor": null,
+      "comparisonAlreadyDone": [
+        "wave5 HST OIII F502N",
+        "1020 PS1 and VPHAS+, Jacoby KPNO sampler"
+      ],
+      "newImage": {
+        "source": "CDS/P/HST/NII",
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FHST%2FNII&width=640&height=640&projection=TAN&ra=279.09574&dec=-23.92198&fov=0.0066667&coordsys=icrs&format=png",
+        "author": "NASA/ESA HST, STScI archive, CDS HiPS (Daniel Durand)",
+        "license": "ODbL-1.0 (HiPS); MAST original mission data CC0",
+        "licenseEvidence": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FHST%2FNII&fmt=html&get=record",
+        "visual": true,
+        "quality": "Uniform gray field, no visible PN; GJJC 1 H-poor emission mainly OIII, NII path not usable.",
+        "identity": "HASH target coordinates used; actual object uncertain if no discernible PN. Not adoption evidence."
+      },
+      "originalObservationLead": {
+        "url": "https://iopscience.iop.org/article/10.3847/1538-4357/836/1/93",
+        "note": "Jacoby et al. 2017 Table 1 and Fig 1 establish IRAS 18333-2357/M22 original WFPC2 F502N 1994-04-07 (3600s, GO5404 Harrington), ACS F502N 2010-03-02 (5306s, GO11558 De Marco), latter deeper. Bond et al.2020 Table1 confirms central star 18 36 22.862 -23 55 19.74, near HASH. Reprocess separate native ACS F502N (not same saturated HiPS); observation files not recovered.",
+        "identityUrl": "https://iopscience.iop.org/article/10.3847/1538-3881/ab8f9e/pdf"
+      },
+      "decision": "HOLD"
+    },
+    {
+      "hashId": 4319,
+      "png": "353.5-05.0",
+      "name": "JaFu 2",
+      "hashStatus": "T",
+      "ra": 267.54501,
+      "dec": -37.0572,
+      "major": 6,
+      "minor": 4.9,
+      "comparisonAlreadyDone": [
+        "wave5 HST OIII F502N",
+        "1020 DECaPS/VPHAS+, ESA cluster image, Jacoby 1997 paper"
+      ],
+      "newImage": {
+        "source": "CDS/P/HST/Halpha",
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FHST%2FHalpha&width=640&height=640&projection=TAN&ra=267.54501&dec=-37.05720&fov=0.0066667&coordsys=icrs&format=png",
+        "author": "NASA/ESA HST, STScI archive, CDS HiPS (Daniel Durand)",
+        "license": "ODbL-1.0 (HiPS); MAST original mission data CC0",
+        "licenseEvidence": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FHST%2FHalpha&fmt=html&get=record",
+        "visual": true,
+        "quality": "Dense stars, many streak artifacts, no securely distinct PN at HASH center.",
+        "identity": "HASH target coordinates used; actual object uncertain if no discernible PN. Not adoption evidence."
+      },
+      "originalObservationLead": {
+        "url": "https://adsabs.harvard.edu/pdf/1997AJ....114.2611J",
+        "note": "Jacoby et al.1997 section3.2: WFPC2 PC 1996-08-08 F656N 6×600s, F502N 2×1000s, plus F675W and F547M continuum. Table diameter 4.9″ and J2000 17h50m10.8s −37°03′25.6″ match HASH; Bond et al.2020 central star 17h50m10.923s −37°03′27.58″ (close but not identical). Original calibrated frames + accurate continuum subtraction required. Göttgens et al.2019 ESO VLT/MUSE continuum-subtracted [O III] map Fig8 new independent evidence, no explicit figure reuse license verified; source cubes could be acquired under ESO policy; currently not retrieved.",
+        "alternate": "https://www.aanda.org/articles/aa/pdf/2019/11/aa36485-19.pdf"
+      },
+      "decision": "HOLD"
+    },
+    {
+      "hashId": 7262,
+      "png": "rp398",
+      "name": "",
+      "hashStatus": "T",
+      "ra": 80.67067,
+      "dec": -71.31853,
+      "major": null,
+      "minor": null,
+      "comparisonAlreadyDone": [
+        "wave5 HST OIII",
+        "wave6 legacy10",
+        "b14 SMP55 gallery",
+        "1106"
+      ],
+      "newImage": {
+        "source": "CDS/P/HST/Halpha",
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FHST%2FHalpha&width=640&height=640&projection=TAN&ra=80.67067&dec=-71.31853&fov=0.0022222&coordsys=icrs&format=png",
+        "author": "NASA/ESA HST, STScI archive, CDS HiPS (Daniel Durand)",
+        "license": "ODbL-1.0 (HiPS); MAST original mission data CC0",
+        "licenseEvidence": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FHST%2FHalpha&fmt=html&get=record",
+        "visual": true,
+        "quality": "Central round bright source appears white-saturated with no recoverable visual detail; smaller nearby stellar sources and streaks. No claim of detector saturation.",
+        "identity": "HASH target coordinates used; actual object uncertain if no discernible PN. Not adoption evidence."
+      },
+      "originalObservationLead": {
+        "url": "https://archive.stsci.edu/hst/mcpn/papers/ApJ_V548p727.pdf",
+        "note": "b14 verified RP398=SMP55; Shaw et al.2001 Table3 WFPC2 GO6407 PI M. Dopita, 0.36″ round PN. Original F502N and F656N calibrated exposure, WCS and non-clipped stretch required; gallery OIII already checked, new Halpha HiPS display saturated."
+      },
+      "decision": "HOLD"
+    },
+    {
+      "hashId": 7279,
+      "png": "rp415",
+      "name": "",
+      "hashStatus": "T",
+      "ra": 82.99154,
+      "dec": -70.77951,
+      "major": null,
+      "minor": null,
+      "comparisonAlreadyDone": [
+        "b11 HST color and old20261221 same cutout",
+        "DSS2 field5146",
+        "1106"
+      ],
+      "newImage": {
+        "source": "CDS/P/HST/V",
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FHST%2FV&width=640&height=640&projection=TAN&ra=82.99154&dec=-70.77951&fov=0.0033333&coordsys=icrs&format=png",
+        "author": "NASA/ESA HST, STScI archive, CDS HiPS (Daniel Durand)",
+        "license": "ODbL-1.0 (HiPS); MAST original mission data CC0",
+        "licenseEvidence": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FHST%2FV&fmt=html&get=record",
+        "visual": true,
+        "quality": "Uniform light gray field; no V-band usable image.",
+        "identity": "HASH target coordinates used; actual object uncertain if no discernible PN. Not adoption evidence."
+      },
+      "originalObservationLead": {
+        "note": "No targeted native exposure or filter identity confirmed; HSTcolor previously reviewed, single V no usable signal. Original MAST coordinate search necessary."
+      },
+      "decision": "HOLD"
+    },
+    {
+      "hashId": 7323,
+      "png": "rp642",
+      "name": "",
+      "hashStatus": "T",
+      "ra": 80.87983,
+      "dec": -69.06789,
+      "major": null,
+      "minor": null,
+      "comparisonAlreadyDone": [
+        "wave5 HST OIII",
+        "b14 SMP56 gallery",
+        "1112"
+      ],
+      "newImage": {
+        "source": "CDS/P/HST/Halpha",
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FHST%2FHalpha&width=640&height=640&projection=TAN&ra=80.87983&dec=-69.06789&fov=0.0022222&coordsys=icrs&format=png",
+        "author": "NASA/ESA HST, STScI archive, CDS HiPS (Daniel Durand)",
+        "license": "ODbL-1.0 (HiPS); MAST original mission data CC0",
+        "licenseEvidence": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FHST%2FHalpha&fmt=html&get=record",
+        "visual": true,
+        "quality": "Bright white central near-round disk, display saturated, surrounding artifacts; no internal morphology.",
+        "identity": "HASH target coordinates used; actual object uncertain if no discernible PN. Not adoption evidence."
+      },
+      "originalObservationLead": {
+        "url": "https://archive.stsci.edu/hst/mcpn/papers/ApJ_V548p727.pdf",
+        "note": "b14 verified RP642=SMP56; Shaw et al.2001 Table3 WFPC2 GO6407 PI M. Dopita, 0.55″ round; native Halpha reprocessing recommended, not retrieved."
+      },
+      "decision": "HOLD"
+    },
+    {
+      "hashId": 7327,
+      "png": "rp646",
+      "name": "SMP LMC 77",
+      "hashStatus": "T",
+      "ra": 83.52617,
+      "dec": -69.43825,
+      "major": null,
+      "minor": null,
+      "comparisonAlreadyDone": [
+        "wave5 HST OIII",
+        "b14 SMP77 gallery",
+        "1112"
+      ],
+      "newImage": {
+        "source": "CDS/P/HST/Halpha",
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FHST%2FHalpha&width=640&height=640&projection=TAN&ra=83.52617&dec=-69.43825&fov=0.0022222&coordsys=icrs&format=png",
+        "author": "NASA/ESA HST, STScI archive, CDS HiPS (Daniel Durand)",
+        "license": "ODbL-1.0 (HiPS); MAST original mission data CC0",
+        "licenseEvidence": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FHST%2FHalpha&fmt=html&get=record",
+        "visual": true,
+        "quality": "Bright white circular centered-nearby disk and minor glare; rendered saturation, no internal detail.",
+        "identity": "HASH target coordinates used; actual object uncertain if no discernible PN. Not adoption evidence."
+      },
+      "originalObservationLead": {
+        "url": "https://archive.stsci.edu/hst/mcpn/papers/ApJ_V548p727.pdf",
+        "note": "RP646=SMP77; Shaw et al.2001 Table3 WFPC2 GO6407 PI M. Dopita, 0.56×0.53″ round; native Halpha reprocessing recommended, not retrieved."
+      },
+      "decision": "HOLD"
+    },
+    {
+      "hashId": 7338,
+      "png": "rp658",
+      "name": "",
+      "hashStatus": "T",
+      "ra": 83.37875,
+      "dec": -69.13703,
+      "major": null,
+      "minor": null,
+      "comparisonAlreadyDone": [
+        "b11 HST color and old20261221 same cutout",
+        "DSS2 field7328",
+        "1112"
+      ],
+      "newImage": {
+        "source": "CDS/P/HST/V",
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FHST%2FV&width=640&height=640&projection=TAN&ra=83.37875&dec=-69.13703&fov=0.0033333&coordsys=icrs&format=png",
+        "author": "NASA/ESA HST, STScI archive, CDS HiPS (Daniel Durand)",
+        "license": "ODbL-1.0 (HiPS); MAST original mission data CC0",
+        "licenseEvidence": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FHST%2FV&fmt=html&get=record",
+        "visual": true,
+        "quality": "Uniform light gray field; no V-band usable image.",
+        "identity": "HASH target coordinates used; actual object uncertain if no discernible PN. Not adoption evidence."
+      },
+      "originalObservationLead": {
+        "note": "No confirmed targeted native observation; HSTcolor previous and V single band blank. Original MAST coordinate search necessary."
+      },
+      "decision": "HOLD"
+    }
+  ],
+  "summary": {
+    "reviewed": 8,
+    "alternateImagesVisuallyReviewed": 8,
+    "clearAdoptable": 0,
+    "held": 8,
+    "oldImagesRepeated": 0,
+    "nativeOriginalsRetrieved": 0,
+    "astrobinAccessed": false,
+    "productionWritten": false,
+    "statusWritten": false
+  },
+  "sourceNotes": {
+    "dataLicense": "https://archive.stsci.edu/publishing/data-use",
+    "attribution": "https://stdatu.stsci.edu/publishing/data-attributions",
+    "nativeAccess": "Cloud shell MAST HTTPS read timed out after 10s; astropy/astroquery unavailable. Public MAST SIAv2 endpoint documented at https://archive.stsci.edu/virtual-observatory; attempted web-level retrieval unsuccessful. Do not assume no original data. For five named objects original observations identified in papers; use program metadata and public calibrated FITS with DQ/WCS, non-clipped monotone stretch, continuum subtraction where required. No full native retrieval accomplished.",
+    "gallery": "https://archive.stsci.edu/hst/mcpn/lmc_gallery.html explicitly says AURA all rights reserved on page; original public data policy is distinct. No gallery re-download or use.",
+    "warning": "A white preview can be display stretch saturation; original detector saturation not proven. HST MOC alone not evidence."
+  }
+}
