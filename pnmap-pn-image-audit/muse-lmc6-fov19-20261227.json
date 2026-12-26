@@ -1,0 +1,258 @@
+{
+ "date": "2026-12-27",
+ "batch": "muse-lmc6-fov19-20261227",
+ "method": "STATUS/visual-review/reconcile確認。DSS2比較済み再取得なし。6件はDECaPS/VPHAS+/SkyMapper DR4を同一座標・画角で取得し目視比較（DECaPS/VPHAS+は全件空白、7227 SkyMapperも空白）。AstroBin未アクセス。本番書込なし。",
+ "lmc6": [
+  {
+   "id": "7227",
+   "name": "RP 261",
+   "decision": "keep_current",
+   "reason": "代替候補は空白または中心対象の判読性が現行を上回らない",
+   "currentUrl": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDESI-Legacy-Surveys%2FDR10%2Fcolor&width=400&height=400&projection=TAN&ra=86.49229&dec=-69.14931&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+   "currentSha256": "9aa5ee8656457fa13de8b82bc1579b9f4a5dd56042b62c52bda22ee65c4f4cfc"
+  },
+  {
+   "id": "7292",
+   "name": "RP 493",
+   "decision": "keep_current",
+   "reason": "代替候補は空白または中心対象の判読性が現行を上回らない",
+   "currentUrl": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDESI-Legacy-Surveys%2FDR10%2Fcolor&width=400&height=400&projection=TAN&ra=84.29225&dec=-71.38721&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+   "currentSha256": "c76d706e4d1d174197b255f2d2d3fe6d572ea19e1e469c73185d8a7dfbe6f19d"
+  },
+  {
+   "id": "7301",
+   "name": "RP 548",
+   "decision": "keep_current",
+   "reason": "代替候補は空白または中心対象の判読性が現行を上回らない",
+   "currentUrl": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDESI-Legacy-Surveys%2FDR10%2Fcolor&width=400&height=400&projection=TAN&ra=83.28646&dec=-71.30093&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+   "currentSha256": "db72120847ee413eb82cfdc2e641facc947a060d2d328503e20e4922c163f09f"
+  },
+  {
+   "id": "7447",
+   "name": "RP 1092",
+   "decision": "keep_current",
+   "reason": "代替候補は空白または中心対象の判読性が現行を上回らない",
+   "currentUrl": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDESI-Legacy-Surveys%2FDR10%2Fcolor&width=400&height=400&projection=TAN&ra=80.57492&dec=-66.73083&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+   "currentSha256": "f758e10970563a38b5c7bfa1399f81492fa7150269c9669c5792f965195502e7"
+  },
+  {
+   "id": "7450",
+   "name": "RP 1114",
+   "decision": "selected",
+   "reason": "SkyMapperで緑かぶり・赤帯が消え、中心の青い対象が明瞭",
+   "currentUrl": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDESI-Legacy-Surveys%2FDR10%2Fcolor&width=400&height=400&projection=TAN&ra=77.40513&dec=-70.81892&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+   "currentSha256": "f4ebbe97aae48d8770e2c82070d052f556902d79ea35db54da1bb022ff836724",
+   "newSurvey": "CDS/P/Skymapper/DR4/color",
+   "newUrl": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FSkymapper%2FDR4%2Fcolor&width=400&height=400&projection=TAN&ra=77.40513&dec=-70.81892&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+   "newSha256": "d04842e19325c49634b41a6d944eea8671b74adbed14441c9c596d267c0e9970",
+   "license": "ODbL 1.0",
+   "licenseURL": "https://opendatacommons.org/licenses/odbl/1-0/",
+   "credit": "SkyMapper Team / Australian National University, SkyMapper Southern Survey DR4 (i,r,g), Onken et al. 2024 PASA 41 e061, DOI:10.25914/5M47-S621; CDS Aladin HiPS (T. Boch), CNRS/Unistra, ODbL 1.0; HiPS2FITS rendered JPG; ICRS TAN centered on HASH coordinates, unmodified image."
+  },
+  {
+   "id": "7453",
+   "name": "RP 1117",
+   "decision": "keep_current",
+   "reason": "代替候補は空白または中心対象の判読性が現行を上回らない",
+   "currentUrl": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDESI-Legacy-Surveys%2FDR10%2Fcolor&width=400&height=400&projection=TAN&ra=78.56121&dec=-70.84208&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+   "currentSha256": "f0f8a1c91346f1d3ea712b145eef17ea9463fd9d42bcb66618c6a1fdd6ca30c8"
+  }
+ ],
+ "fov19": [
+  {
+   "id": "4945",
+   "name": "PM 1-73",
+   "majorArcsec": 0,
+   "candidateFieldArcsec": 30,
+   "decision": "keep_original",
+   "reason": "既存監査に天体直径の独立根拠なし",
+   "candidateUrl": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=400&height=400&projection=TAN&ra=200.113&dec=-63.8291&fov=0.0083333333333333332&coordsys=icrs&format=jpg",
+   "candidateSha256": "ecb64a774c5d84a2ef71b9255fd3318a4ae193cbcd20f4883248e131fa7aa133"
+  },
+  {
+   "id": "413",
+   "name": "PM 2-40",
+   "majorArcsec": 0,
+   "candidateFieldArcsec": 30,
+   "decision": "keep_original",
+   "reason": "既存監査に天体直径の独立根拠なし",
+   "candidateUrl": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-z-zg-g&width=400&height=400&projection=TAN&ra=289.46066&dec=8.25232&fov=0.0083333333333333332&coordsys=icrs&format=jpg",
+   "candidateSha256": "fdb44f902106f1a85dde7ad29e0ec2d2eff8f7aa89686009aa28290a529c51ea"
+  },
+  {
+   "id": "4735",
+   "name": "PN PM 1-233",
+   "majorArcsec": 0,
+   "candidateFieldArcsec": 30,
+   "decision": "keep_original",
+   "reason": "既存監査に天体直径の独立根拠なし",
+   "candidateUrl": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=400&height=400&projection=TAN&ra=276.73413&dec=-16.95131&fov=0.0083333333333333332&coordsys=icrs&format=jpg",
+   "candidateSha256": "c22c00ab6f26f1a4e0cee26546b0309e9a1c6f0dcce2d008ef4fee766fab4726"
+  },
+  {
+   "id": "4760",
+   "name": "PM 1-259",
+   "majorArcsec": 0,
+   "candidateFieldArcsec": 30,
+   "decision": "keep_original",
+   "reason": "既存監査に天体直径の独立根拠なし",
+   "candidateUrl": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=400&height=400&projection=TAN&ra=282.76545&dec=-8.12229&fov=0.0083333333333333332&coordsys=icrs&format=jpg",
+   "candidateSha256": "f55fc3755f79c21e0f0a802a8b61092ccc83445f55cffe9937bd2fd35ff5c31f"
+  },
+  {
+   "id": "4940",
+   "name": "Y-C 2-14",
+   "majorArcsec": 0,
+   "candidateFieldArcsec": 30,
+   "decision": "keep_original",
+   "reason": "既存監査に天体直径の独立根拠なし",
+   "candidateUrl": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDECaPS%2FDR2%2Fcolor&width=400&height=400&projection=TAN&ra=190.83902&dec=-68.21132&fov=0.0083333333333333332&coordsys=icrs&format=jpg",
+   "candidateSha256": "e42748cab21626fb158d70ae5d8d03f8f1ede8ab8667e0479016b80a81447759"
+  },
+  {
+   "id": "8598",
+   "name": "IPHASX J200457.3+311416",
+   "majorArcsec": 26,
+   "candidateFieldArcsec": 30,
+   "decision": "keep_original",
+   "reason": "対象径26秒角に対し候補画角30秒角は余裕不足（1.2倍未満）",
+   "candidateUrl": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FIPHAS%2FDR2%2FHalpha&width=400&height=400&projection=TAN&ra=301.24083&dec=31.23819&fov=0.0083333333333333332&coordsys=icrs&format=jpg",
+   "candidateSha256": "b4400171db2ab305fdd8e396686f116a36d84c5d4d3b9a191f5719f5fc3bd8bd"
+  },
+  {
+   "id": "5229",
+   "name": "IRAS 16515-4050",
+   "majorArcsec": 0,
+   "candidateFieldArcsec": 30,
+   "decision": "keep_original",
+   "reason": "既存監査に天体直径の独立根拠なし",
+   "candidateUrl": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=400&height=400&projection=TAN&ra=253.75181&dec=-40.92629&fov=0.0083333333333333332&coordsys=icrs&format=jpg",
+   "candidateSha256": "d15e93ed7f0212a9fc1b0ba8fead73fb07e464865c4eb9a7169dc560bb750fcb"
+  },
+  {
+   "id": "4748",
+   "name": "PTB 20",
+   "majorArcsec": 0,
+   "candidateFieldArcsec": 30,
+   "decision": "keep_original",
+   "reason": "既存監査に天体直径の独立根拠なし",
+   "candidateUrl": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-z-zg-g&width=400&height=400&projection=TAN&ra=268.06258&dec=-11.17688&fov=0.0083333333333333332&coordsys=icrs&format=jpg",
+   "candidateSha256": "e0745ef87845f268bbee5d354f141776b8a28f72174d3537cb1a61dff49e745a"
+  },
+  {
+   "id": "9960",
+   "name": "IPHAS J184853.00+012852.2",
+   "majorArcsec": 0,
+   "candidateFieldArcsec": 30,
+   "decision": "keep_original",
+   "reason": "既存監査に天体直径の独立根拠なし",
+   "candidateUrl": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=400&height=400&projection=TAN&ra=282.22083&dec=1.48117&fov=0.0083333333333333332&coordsys=icrs&format=jpg",
+   "candidateSha256": "980938b1dd9050ca845a029601588607f07377a40f0661584eb0ea932f93a42a"
+  },
+  {
+   "id": "10035",
+   "name": "IPHAS J192348.79+052759.9",
+   "majorArcsec": 0,
+   "candidateFieldArcsec": 30,
+   "decision": "keep_original",
+   "reason": "既存監査に天体直径の独立根拠なし",
+   "candidateUrl": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-z-zg-g&width=400&height=400&projection=TAN&ra=290.95328&dec=5.46664&fov=0.0083333333333333332&coordsys=icrs&format=jpg",
+   "candidateSha256": "ed6cfc95430fe056651582737a4ad6299c27dc46df7b9ee283291ad952d0fada"
+  },
+  {
+   "id": "7227",
+   "name": "",
+   "majorArcsec": 0,
+   "candidateFieldArcsec": 30,
+   "decision": "keep_original",
+   "reason": "既存監査に天体直径の独立根拠なし",
+   "candidateUrl": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDESI-Legacy-Surveys%2FDR10%2Fcolor&width=400&height=400&projection=TAN&ra=86.49229&dec=-69.14931&fov=0.0083333333333333332&coordsys=icrs&format=jpg",
+   "candidateSha256": "4cfa9048b733f4a0329c0550021afb875ccaf9143c0a461e32142fbef6235050"
+  },
+  {
+   "id": "10009",
+   "name": "IPHAS J191508.90+150951.5",
+   "majorArcsec": 0,
+   "candidateFieldArcsec": 30,
+   "decision": "keep_original",
+   "reason": "既存監査に天体直径の独立根拠なし",
+   "candidateUrl": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FIPHAS%2FDR2%2FHalpha&width=400&height=400&projection=TAN&ra=288.78708&dec=15.16431&fov=0.0083333333333333332&coordsys=icrs&format=jpg",
+   "candidateSha256": "5557a0491a559d27acd7a6596a38ca6eb8a614f478803dbc2779411f3b5af133"
+  },
+  {
+   "id": "23910",
+   "name": "FBP3",
+   "majorArcsec": 0,
+   "candidateFieldArcsec": 30,
+   "decision": "keep_original",
+   "reason": "既存監査に天体直径の独立根拠なし",
+   "candidateUrl": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=400&height=400&projection=TAN&ra=273.97168&dec=-15.76488&fov=0.0083333333333333332&coordsys=icrs&format=jpg",
+   "candidateSha256": "ee2c998b0b8bbd1b500d2e8bf9e09110005c887f79b5c19004a6caa7f563afa2"
+  },
+  {
+   "id": "407",
+   "name": "K 3-14",
+   "majorArcsec": 0,
+   "candidateFieldArcsec": 30,
+   "decision": "keep_original",
+   "reason": "既存監査に天体直径の独立根拠なし",
+   "candidateUrl": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-z-zg-g&width=400&height=400&projection=TAN&ra=282.13675&dec=10.59743&fov=0.0083333333333333332&coordsys=icrs&format=jpg",
+   "candidateSha256": "d9cf75c91678edb64841653bc94935f5ac764e05c9f4080326dab062145f52b4"
+  },
+  {
+   "id": "1114",
+   "name": "Wray 16-278",
+   "majorArcsec": 0,
+   "candidateFieldArcsec": 30,
+   "decision": "keep_original",
+   "reason": "既存監査に天体直径の独立根拠なし",
+   "candidateUrl": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDECaPS%2FDR2%2Fcolor&width=400&height=400&projection=TAN&ra=262.51608&dec=-45.38074&fov=0.0083333333333333332&coordsys=icrs&format=jpg",
+   "candidateSha256": "2bb93e40347184ff03787be3d6f45e85c5bbf285b5e8e6b598201d85cc641365"
+  },
+  {
+   "id": "4758",
+   "name": "PN PM 1-256",
+   "majorArcsec": 0,
+   "candidateFieldArcsec": 30,
+   "decision": "keep_original",
+   "reason": "既存監査に天体直径の独立根拠なし",
+   "candidateUrl": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=400&height=400&projection=TAN&ra=281.44328&dec=-6.54897&fov=0.0083333333333333332&coordsys=icrs&format=jpg",
+   "candidateSha256": "7a7fdb35ff76a427d4af71f681c8401476d7877252d62f41150a0d20f477eb43"
+  },
+  {
+   "id": "4829",
+   "name": "PM 1-319",
+   "majorArcsec": 0,
+   "candidateFieldArcsec": 30,
+   "decision": "keep_original",
+   "reason": "既存監査に天体直径の独立根拠なし",
+   "candidateUrl": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FIPHAS%2FDR2%2FHalpha&width=400&height=400&projection=TAN&ra=302.65696&dec=31.63239&fov=0.0083333333333333332&coordsys=icrs&format=jpg",
+   "candidateSha256": "dbe074c12f2215ef3b11c0bde1079d18cba245216cf22aa54a0106f3d02d115d"
+  },
+  {
+   "id": "10045",
+   "name": "IPHAS J192847.9+211922",
+   "majorArcsec": 0,
+   "candidateFieldArcsec": 30,
+   "decision": "keep_original",
+   "reason": "既存監査に天体直径の独立根拠なし",
+   "candidateUrl": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FIPHAS%2FDR2%2FHalpha&width=400&height=400&projection=TAN&ra=292.19971&dec=21.323&fov=0.0083333333333333332&coordsys=icrs&format=jpg",
+   "candidateSha256": "b5c275f743375cc9085b0743118964e94610c75a41e96f30fa1f575670423c68"
+  },
+  {
+   "id": "32984",
+   "name": "PPA J1731-3312",
+   "majorArcsec": 0,
+   "candidateFieldArcsec": 30,
+   "decision": "keep_original",
+   "reason": "既存監査に天体直径の独立根拠なし",
+   "candidateUrl": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=400&height=400&projection=TAN&ra=262.78229&dec=-33.20381&fov=0.0083333333333333332&coordsys=icrs&format=jpg",
+   "candidateSha256": "1243677b367421dc64c472cfc2919c0272b4a0cd904265047ce78a915e1be72c"
+  }
+ ],
+ "summary": {
+  "lmc6Selected": 1,
+  "lmc6Keep": 5,
+  "fov19KeepOriginal": 19
+ }
+}
