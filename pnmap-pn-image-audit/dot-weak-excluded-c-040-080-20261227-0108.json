@@ -1,0 +1,2980 @@
+{
+  "date": "2026-12-27T01:08+09:00",
+  "owner": "dots C",
+  "scope": "weak queue excluded indexes 40–80 only (41), prior audits only",
+  "summary": {
+    "checked": 41,
+    "allSixCoverageFalse": 41,
+    "iphasOnly": 0,
+    "coverageNull": 0,
+    "geometryMismatchOldSix": 0,
+    "oldDSS2Evidence": 33,
+    "oldDSS2ExactCenteredSuitable": 4,
+    "oldDSS2ExactCenterWideGroup": 0,
+    "oldDSS2OffCenter": 29,
+    "oldDSS2NoEvidence": 8,
+    "oldHSTExactCentered": 3,
+    "oldHSTWeakOnlyCandidate": 1,
+    "autoAdopt": 0
+  },
+  "inputs": [
+    "pnmap-image-search-20261226-1134.json",
+    "current-route-disposition-20261227-0026.json",
+    "historical-reuse-index-20261226-2355.json",
+    "first-pass-dss2-review-20261221.json",
+    "all-survey-coverage-review-20261221.json",
+    "dot-license-a-20261227-0011.json"
+  ],
+  "notes": "8750 size825 arcsec and old field0.595833° =2145 arcsec (2.6× diameter), valid even though absolute field >0.3°. 7380 old HST hold only halo weak morphology, not reported coverage failure; proposed publication QA after specific source rights/geometry and center check. Other HST old combined rejection insufficient. Off-center broad crops cannot be directly registered. No new image requests.",
+  "astrobinAccessed": false,
+  "newDownloads": 0,
+  "productionWrite": false,
+  "statusWrite": false,
+  "rows": [
+    {
+      "id": 7380,
+      "name": "",
+      "png": null,
+      "hashStatus": "P",
+      "ra": 83.16546,
+      "dec": -69.51374,
+      "major": null,
+      "minor": null,
+      "oldAudit": "pnmap-image-search-20261226-1134.json",
+      "oldDisposition": "NO_COVERAGE_ALL_SIX_FALSE",
+      "oldCoverage": [
+        {
+          "source": "Legacy Surveys DR10 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDESI-Legacy-Surveys%2FDR10%2Fcolor&width=384&height=384&projection=TAN&ra=83.16546&dec=-69.51374&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "DECaPS DR2 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDECaPS%2FDR2%2Fcolor&width=384&height=384&projection=TAN&ra=83.16546&dec=-69.51374&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "Pan-STARRS1 DR1 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-z-zg-g&width=384&height=384&projection=TAN&ra=83.16546&dec=-69.51374&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "VPHAS+ DR4 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=384&height=384&projection=TAN&ra=83.16546&dec=-69.51374&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "NSNS DR0.2 H-alpha",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=simg.de%2FP%2FNSNS%2FDR0_2%2Fhalpha&width=384&height=384&projection=TAN&ra=83.16546&dec=-69.51374&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "IPHAS DR2 H-alpha",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FIPHAS%2FDR2%2FHalpha&width=384&height=384&projection=TAN&ra=83.16546&dec=-69.51374&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        }
+      ],
+      "oldQuality": "No survey cutout shows usable coverage at the HASH coordinate: Legacy DR10/DECaPS DR2/PS1 DR1/VPHAS+ DR4 color and NSNS/IPHAS H-alpha are blank or uniform (no stars at center) in the contact sheet; morphology cannot be assessed.",
+      "oldHold": "No inspected non-AstroBin image shows clear centered morphology (even under relaxed provisional criteria) with confirmed identity and explicit license; dedicated name search found no adoptable licensed dedicated image.",
+      "permissionCandidate": null,
+      "alternativeDSS2": {
+        "id": 7380,
+        "center": 5169,
+        "ra": 83.30109,
+        "dec": -69.7095,
+        "fov": 1.16,
+        "size": 2048,
+        "sha": "a7814f72852397f7bef8ebdceb0a92d7eac1b7211f59dca184d3e6e3db36c891",
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=2048&height=2048&projection=TAN&fov=1.160000&ra=83.3010900&dec=-69.7095000&coordsys=icrs&format=jpg",
+        "review": "baseline_no_secure_morphology",
+        "centered": false,
+        "major": null,
+        "centerOffsetArcsec": 725.1583563685228,
+        "geometryPass": false,
+        "source": "CDS/P/DSS2/color",
+        "rights": "DSS images/derived products CC BY-NC-SA 4.0 according to A official STScI policy; CDS HiPS ODbL distinct; prior A exact metadata was blue layer, policy applies DSS broadly",
+        "licenseEvidence": "https://archive.stsci.edu/publishing/data-use",
+        "oldImageEvidence": "first-pass-dss2-review-20261221.json all JPEG hashes/dimensions verified and coordinate-marked sheets reviewed; no secure morphology; no current visual QA",
+        "decision": "HOLD_OFFCENTER_GROUP_SOURCE_NEEDS_TARGET_CROP"
+      },
+      "alternativeHST": {
+        "source": "hstcolor",
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FHST%2Fcolor&width=640&height=640&projection=TAN&ra=83.1654600&dec=-69.5137400&fov=0.0046667&coordsys=icrs&format=png",
+        "fov": 0.004666666666666666,
+        "sha256": "de070b04965bc26bf93e94cb38b6cc9eb5b0211f9e3dd97f50024be65ab1edf3",
+        "dimensions": [
+          640,
+          640
+        ],
+        "quality": {
+          "opaque": 1,
+          "zero": 0.009482421875,
+          "nearWhite": 0.000302734375
+        },
+        "oldDecision": "hold",
+        "oldReason": "恒星周囲の弱いハローだけでPNの形態不確実",
+        "decision": "QA_CANDIDATE_OLD_WEAK_MORPHOLOGY_ONLY; pending per-image rights/geometry and central coverage check",
+        "rights": "STScI public HST observations generally CC0 via official data-use policy, individual observation provenance unresolved, experimental CDS HiPS ODbL; preserve exact source credit and no new image requests"
+      },
+      "otherMOC": [
+        "hstcolor",
+        "hstha",
+        "legacy11"
+      ],
+      "decision": "RECLASSIFY_NO_COVERAGE_SIX_WITH_DSS2_GROUP_CROP_LEAD",
+      "reason": "Existing 1134 source-coverage flags all false; correct weak-signal category mismatch. MOC coverage alone not image. No new image retrieval or auto-adoption."
+    },
+    {
+      "id": 7381,
+      "name": "",
+      "png": null,
+      "hashStatus": "P",
+      "ra": 83.16338,
+      "dec": -69.53139,
+      "major": null,
+      "minor": null,
+      "oldAudit": "pnmap-image-search-20261226-1134.json",
+      "oldDisposition": "NO_COVERAGE_ALL_SIX_FALSE",
+      "oldCoverage": [
+        {
+          "source": "Legacy Surveys DR10 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDESI-Legacy-Surveys%2FDR10%2Fcolor&width=384&height=384&projection=TAN&ra=83.16338&dec=-69.53139&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "DECaPS DR2 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDECaPS%2FDR2%2Fcolor&width=384&height=384&projection=TAN&ra=83.16338&dec=-69.53139&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "Pan-STARRS1 DR1 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-z-zg-g&width=384&height=384&projection=TAN&ra=83.16338&dec=-69.53139&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "VPHAS+ DR4 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=384&height=384&projection=TAN&ra=83.16338&dec=-69.53139&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "NSNS DR0.2 H-alpha",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=simg.de%2FP%2FNSNS%2FDR0_2%2Fhalpha&width=384&height=384&projection=TAN&ra=83.16338&dec=-69.53139&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "IPHAS DR2 H-alpha",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FIPHAS%2FDR2%2FHalpha&width=384&height=384&projection=TAN&ra=83.16338&dec=-69.53139&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        }
+      ],
+      "oldQuality": "No survey cutout shows usable coverage at the HASH coordinate: Legacy DR10/DECaPS DR2/PS1 DR1/VPHAS+ DR4 color and NSNS/IPHAS H-alpha are blank or uniform (no stars at center) in the contact sheet; morphology cannot be assessed.",
+      "oldHold": "No inspected non-AstroBin image shows clear centered morphology (even under relaxed provisional criteria) with confirmed identity and explicit license; dedicated name search found no adoptable licensed dedicated image.",
+      "permissionCandidate": null,
+      "alternativeDSS2": {
+        "id": 7381,
+        "center": 5169,
+        "ra": 83.30109,
+        "dec": -69.7095,
+        "fov": 1.16,
+        "size": 2048,
+        "sha": "a7814f72852397f7bef8ebdceb0a92d7eac1b7211f59dca184d3e6e3db36c891",
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=2048&height=2048&projection=TAN&fov=1.160000&ra=83.3010900&dec=-69.7095000&coordsys=icrs&format=jpg",
+        "review": "baseline_no_secure_morphology",
+        "centered": false,
+        "major": null,
+        "centerOffsetArcsec": 664.2191154571251,
+        "geometryPass": false,
+        "source": "CDS/P/DSS2/color",
+        "rights": "DSS images/derived products CC BY-NC-SA 4.0 according to A official STScI policy; CDS HiPS ODbL distinct; prior A exact metadata was blue layer, policy applies DSS broadly",
+        "licenseEvidence": "https://archive.stsci.edu/publishing/data-use",
+        "oldImageEvidence": "first-pass-dss2-review-20261221.json all JPEG hashes/dimensions verified and coordinate-marked sheets reviewed; no secure morphology; no current visual QA",
+        "decision": "HOLD_OFFCENTER_GROUP_SOURCE_NEEDS_TARGET_CROP"
+      },
+      "alternativeHST": null,
+      "otherMOC": [
+        "legacy11"
+      ],
+      "decision": "RECLASSIFY_NO_COVERAGE_SIX_WITH_DSS2_GROUP_CROP_LEAD",
+      "reason": "Existing 1134 source-coverage flags all false; correct weak-signal category mismatch. MOC coverage alone not image. No new image retrieval or auto-adoption."
+    },
+    {
+      "id": 7382,
+      "name": "",
+      "png": null,
+      "hashStatus": "P",
+      "ra": 81.07796,
+      "dec": -69.46845,
+      "major": null,
+      "minor": null,
+      "oldAudit": "pnmap-image-search-20261226-1134.json",
+      "oldDisposition": "NO_COVERAGE_ALL_SIX_FALSE",
+      "oldCoverage": [
+        {
+          "source": "Legacy Surveys DR10 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDESI-Legacy-Surveys%2FDR10%2Fcolor&width=384&height=384&projection=TAN&ra=81.07796&dec=-69.46845&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "DECaPS DR2 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDECaPS%2FDR2%2Fcolor&width=384&height=384&projection=TAN&ra=81.07796&dec=-69.46845&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "Pan-STARRS1 DR1 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-z-zg-g&width=384&height=384&projection=TAN&ra=81.07796&dec=-69.46845&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "VPHAS+ DR4 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=384&height=384&projection=TAN&ra=81.07796&dec=-69.46845&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "NSNS DR0.2 H-alpha",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=simg.de%2FP%2FNSNS%2FDR0_2%2Fhalpha&width=384&height=384&projection=TAN&ra=81.07796&dec=-69.46845&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "IPHAS DR2 H-alpha",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FIPHAS%2FDR2%2FHalpha&width=384&height=384&projection=TAN&ra=81.07796&dec=-69.46845&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        }
+      ],
+      "oldQuality": "No survey cutout shows usable coverage at the HASH coordinate: Legacy DR10/DECaPS DR2/PS1 DR1/VPHAS+ DR4 color and NSNS/IPHAS H-alpha are blank or uniform (no stars at center) in the contact sheet; morphology cannot be assessed.",
+      "oldHold": "No inspected non-AstroBin image shows clear centered morphology (even under relaxed provisional criteria) with confirmed identity and explicit license; dedicated name search found no adoptable licensed dedicated image.",
+      "permissionCandidate": null,
+      "alternativeDSS2": {
+        "id": 7382,
+        "center": 5098,
+        "ra": 81.73121,
+        "dec": -69.7321,
+        "fov": 1.16,
+        "size": 2048,
+        "sha": "499b97192b5c0838044be638b056fdbce7c20272da1c25744ac7f8fd26fc2f90",
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=2048&height=2048&projection=TAN&fov=1.160000&ra=81.7312100&dec=-69.7321000&coordsys=icrs&format=jpg",
+        "review": "baseline_no_secure_morphology",
+        "centered": false,
+        "major": null,
+        "centerOffsetArcsec": 1257.4396251449984,
+        "geometryPass": false,
+        "source": "CDS/P/DSS2/color",
+        "rights": "DSS images/derived products CC BY-NC-SA 4.0 according to A official STScI policy; CDS HiPS ODbL distinct; prior A exact metadata was blue layer, policy applies DSS broadly",
+        "licenseEvidence": "https://archive.stsci.edu/publishing/data-use",
+        "oldImageEvidence": "first-pass-dss2-review-20261221.json all JPEG hashes/dimensions verified and coordinate-marked sheets reviewed; no secure morphology; no current visual QA",
+        "decision": "HOLD_OFFCENTER_GROUP_SOURCE_NEEDS_TARGET_CROP"
+      },
+      "alternativeHST": null,
+      "otherMOC": [
+        "sky"
+      ],
+      "decision": "RECLASSIFY_NO_COVERAGE_SIX_WITH_DSS2_GROUP_CROP_LEAD",
+      "reason": "Existing 1134 source-coverage flags all false; correct weak-signal category mismatch. MOC coverage alone not image. No new image retrieval or auto-adoption."
+    },
+    {
+      "id": 7383,
+      "name": "",
+      "png": null,
+      "hashStatus": "P",
+      "ra": 82.07467,
+      "dec": -69.47136,
+      "major": null,
+      "minor": null,
+      "oldAudit": "pnmap-image-search-20261226-1134.json",
+      "oldDisposition": "NO_COVERAGE_ALL_SIX_FALSE",
+      "oldCoverage": [
+        {
+          "source": "Legacy Surveys DR10 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDESI-Legacy-Surveys%2FDR10%2Fcolor&width=384&height=384&projection=TAN&ra=82.07467&dec=-69.47136&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "DECaPS DR2 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDECaPS%2FDR2%2Fcolor&width=384&height=384&projection=TAN&ra=82.07467&dec=-69.47136&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "Pan-STARRS1 DR1 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-z-zg-g&width=384&height=384&projection=TAN&ra=82.07467&dec=-69.47136&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "VPHAS+ DR4 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=384&height=384&projection=TAN&ra=82.07467&dec=-69.47136&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "NSNS DR0.2 H-alpha",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=simg.de%2FP%2FNSNS%2FDR0_2%2Fhalpha&width=384&height=384&projection=TAN&ra=82.07467&dec=-69.47136&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "IPHAS DR2 H-alpha",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FIPHAS%2FDR2%2FHalpha&width=384&height=384&projection=TAN&ra=82.07467&dec=-69.47136&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        }
+      ],
+      "oldQuality": "No survey cutout shows usable coverage at the HASH coordinate: Legacy DR10/DECaPS DR2/PS1 DR1/VPHAS+ DR4 color and NSNS/IPHAS H-alpha are blank or uniform (no stars at center) in the contact sheet; morphology cannot be assessed.",
+      "oldHold": "No inspected non-AstroBin image shows clear centered morphology (even under relaxed provisional criteria) with confirmed identity and explicit license; dedicated name search found no adoptable licensed dedicated image.",
+      "permissionCandidate": null,
+      "alternativeDSS2": {
+        "id": 7383,
+        "center": 5098,
+        "ra": 81.73121,
+        "dec": -69.7321,
+        "fov": 1.16,
+        "size": 2048,
+        "sha": "499b97192b5c0838044be638b056fdbce7c20272da1c25744ac7f8fd26fc2f90",
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=2048&height=2048&projection=TAN&fov=1.160000&ra=81.7312100&dec=-69.7321000&coordsys=icrs&format=jpg",
+        "review": "baseline_no_secure_morphology",
+        "centered": false,
+        "major": null,
+        "centerOffsetArcsec": 1033.970321564997,
+        "geometryPass": false,
+        "source": "CDS/P/DSS2/color",
+        "rights": "DSS images/derived products CC BY-NC-SA 4.0 according to A official STScI policy; CDS HiPS ODbL distinct; prior A exact metadata was blue layer, policy applies DSS broadly",
+        "licenseEvidence": "https://archive.stsci.edu/publishing/data-use",
+        "oldImageEvidence": "first-pass-dss2-review-20261221.json all JPEG hashes/dimensions verified and coordinate-marked sheets reviewed; no secure morphology; no current visual QA",
+        "decision": "HOLD_OFFCENTER_GROUP_SOURCE_NEEDS_TARGET_CROP"
+      },
+      "alternativeHST": null,
+      "otherMOC": [
+        "legacy11",
+        "sky"
+      ],
+      "decision": "RECLASSIFY_NO_COVERAGE_SIX_WITH_DSS2_GROUP_CROP_LEAD",
+      "reason": "Existing 1134 source-coverage flags all false; correct weak-signal category mismatch. MOC coverage alone not image. No new image retrieval or auto-adoption."
+    },
+    {
+      "id": 7385,
+      "name": "",
+      "png": null,
+      "hashStatus": "P",
+      "ra": 81.04125,
+      "dec": -69.32986,
+      "major": null,
+      "minor": null,
+      "oldAudit": "pnmap-image-search-20261226-1134.json",
+      "oldDisposition": "NO_COVERAGE_ALL_SIX_FALSE",
+      "oldCoverage": [
+        {
+          "source": "Legacy Surveys DR10 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDESI-Legacy-Surveys%2FDR10%2Fcolor&width=384&height=384&projection=TAN&ra=81.04125&dec=-69.32986&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "DECaPS DR2 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDECaPS%2FDR2%2Fcolor&width=384&height=384&projection=TAN&ra=81.04125&dec=-69.32986&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "Pan-STARRS1 DR1 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-z-zg-g&width=384&height=384&projection=TAN&ra=81.04125&dec=-69.32986&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "VPHAS+ DR4 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=384&height=384&projection=TAN&ra=81.04125&dec=-69.32986&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "NSNS DR0.2 H-alpha",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=simg.de%2FP%2FNSNS%2FDR0_2%2Fhalpha&width=384&height=384&projection=TAN&ra=81.04125&dec=-69.32986&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "IPHAS DR2 H-alpha",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FIPHAS%2FDR2%2FHalpha&width=384&height=384&projection=TAN&ra=81.04125&dec=-69.32986&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        }
+      ],
+      "oldQuality": "No survey cutout shows usable coverage at the HASH coordinate: Legacy DR10/DECaPS DR2/PS1 DR1/VPHAS+ DR4 color and NSNS/IPHAS H-alpha are blank or uniform (no stars at center) in the contact sheet; morphology cannot be assessed.",
+      "oldHold": "No inspected non-AstroBin image shows clear centered morphology (even under relaxed provisional criteria) with confirmed identity and explicit license; dedicated name search found no adoptable licensed dedicated image.",
+      "permissionCandidate": null,
+      "alternativeDSS2": {
+        "id": 7385,
+        "center": 5098,
+        "ra": 81.73121,
+        "dec": -69.7321,
+        "fov": 1.16,
+        "size": 2048,
+        "sha": "499b97192b5c0838044be638b056fdbce7c20272da1c25744ac7f8fd26fc2f90",
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=2048&height=2048&projection=TAN&fov=1.160000&ra=81.7312100&dec=-69.7321000&coordsys=icrs&format=jpg",
+        "review": "baseline_no_secure_morphology",
+        "centered": false,
+        "major": null,
+        "centerOffsetArcsec": 1692.812526837236,
+        "geometryPass": false,
+        "source": "CDS/P/DSS2/color",
+        "rights": "DSS images/derived products CC BY-NC-SA 4.0 according to A official STScI policy; CDS HiPS ODbL distinct; prior A exact metadata was blue layer, policy applies DSS broadly",
+        "licenseEvidence": "https://archive.stsci.edu/publishing/data-use",
+        "oldImageEvidence": "first-pass-dss2-review-20261221.json all JPEG hashes/dimensions verified and coordinate-marked sheets reviewed; no secure morphology; no current visual QA",
+        "decision": "HOLD_OFFCENTER_GROUP_SOURCE_NEEDS_TARGET_CROP"
+      },
+      "alternativeHST": null,
+      "otherMOC": [
+        "legacy11",
+        "sky"
+      ],
+      "decision": "RECLASSIFY_NO_COVERAGE_SIX_WITH_DSS2_GROUP_CROP_LEAD",
+      "reason": "Existing 1134 source-coverage flags all false; correct weak-signal category mismatch. MOC coverage alone not image. No new image retrieval or auto-adoption."
+    },
+    {
+      "id": 7389,
+      "name": "",
+      "png": null,
+      "hashStatus": "P",
+      "ra": 81.1605,
+      "dec": -69.07003,
+      "major": null,
+      "minor": null,
+      "oldAudit": "pnmap-image-search-20261226-1134.json",
+      "oldDisposition": "NO_COVERAGE_ALL_SIX_FALSE",
+      "oldCoverage": [
+        {
+          "source": "Legacy Surveys DR10 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDESI-Legacy-Surveys%2FDR10%2Fcolor&width=384&height=384&projection=TAN&ra=81.1605&dec=-69.07003&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "DECaPS DR2 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDECaPS%2FDR2%2Fcolor&width=384&height=384&projection=TAN&ra=81.1605&dec=-69.07003&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "Pan-STARRS1 DR1 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-z-zg-g&width=384&height=384&projection=TAN&ra=81.1605&dec=-69.07003&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "VPHAS+ DR4 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=384&height=384&projection=TAN&ra=81.1605&dec=-69.07003&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "NSNS DR0.2 H-alpha",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=simg.de%2FP%2FNSNS%2FDR0_2%2Fhalpha&width=384&height=384&projection=TAN&ra=81.1605&dec=-69.07003&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "IPHAS DR2 H-alpha",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FIPHAS%2FDR2%2FHalpha&width=384&height=384&projection=TAN&ra=81.1605&dec=-69.07003&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        }
+      ],
+      "oldQuality": "No survey cutout shows usable coverage at the HASH coordinate: Legacy DR10/DECaPS DR2/PS1 DR1/VPHAS+ DR4 color and NSNS/IPHAS H-alpha are blank or uniform (no stars at center) in the contact sheet; morphology cannot be assessed.",
+      "oldHold": "No inspected non-AstroBin image shows clear centered morphology (even under relaxed provisional criteria) with confirmed identity and explicit license; dedicated name search found no adoptable licensed dedicated image.",
+      "permissionCandidate": null,
+      "alternativeDSS2": {
+        "id": 7389,
+        "center": 7324,
+        "ra": 80.95258,
+        "dec": -69.206,
+        "fov": 1.16,
+        "size": 2048,
+        "sha": "238d6fcdaef6fd65287237cef6370bca1898f5726de984e1808e3e7a63c4629c",
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=2048&height=2048&projection=TAN&fov=1.160000&ra=80.9525800&dec=-69.2060000&coordsys=icrs&format=jpg",
+        "review": "baseline_no_secure_morphology",
+        "centered": false,
+        "major": null,
+        "centerOffsetArcsec": 557.7624733578291,
+        "geometryPass": false,
+        "source": "CDS/P/DSS2/color",
+        "rights": "DSS images/derived products CC BY-NC-SA 4.0 according to A official STScI policy; CDS HiPS ODbL distinct; prior A exact metadata was blue layer, policy applies DSS broadly",
+        "licenseEvidence": "https://archive.stsci.edu/publishing/data-use",
+        "oldImageEvidence": "first-pass-dss2-review-20261221.json all JPEG hashes/dimensions verified and coordinate-marked sheets reviewed; no secure morphology; no current visual QA",
+        "decision": "HOLD_OFFCENTER_GROUP_SOURCE_NEEDS_TARGET_CROP"
+      },
+      "alternativeHST": null,
+      "otherMOC": [
+        "legacy11",
+        "sky"
+      ],
+      "decision": "RECLASSIFY_NO_COVERAGE_SIX_WITH_DSS2_GROUP_CROP_LEAD",
+      "reason": "Existing 1134 source-coverage flags all false; correct weak-signal category mismatch. MOC coverage alone not image. No new image retrieval or auto-adoption."
+    },
+    {
+      "id": 7390,
+      "name": "",
+      "png": null,
+      "hashStatus": "P",
+      "ra": 81.13683,
+      "dec": -69.00173,
+      "major": null,
+      "minor": null,
+      "oldAudit": "pnmap-image-search-20261226-1134.json",
+      "oldDisposition": "NO_COVERAGE_ALL_SIX_FALSE",
+      "oldCoverage": [
+        {
+          "source": "Legacy Surveys DR10 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDESI-Legacy-Surveys%2FDR10%2Fcolor&width=384&height=384&projection=TAN&ra=81.13683&dec=-69.00173&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "DECaPS DR2 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDECaPS%2FDR2%2Fcolor&width=384&height=384&projection=TAN&ra=81.13683&dec=-69.00173&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "Pan-STARRS1 DR1 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-z-zg-g&width=384&height=384&projection=TAN&ra=81.13683&dec=-69.00173&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "VPHAS+ DR4 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=384&height=384&projection=TAN&ra=81.13683&dec=-69.00173&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "NSNS DR0.2 H-alpha",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=simg.de%2FP%2FNSNS%2FDR0_2%2Fhalpha&width=384&height=384&projection=TAN&ra=81.13683&dec=-69.00173&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "IPHAS DR2 H-alpha",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FIPHAS%2FDR2%2FHalpha&width=384&height=384&projection=TAN&ra=81.13683&dec=-69.00173&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        }
+      ],
+      "oldQuality": "No survey cutout shows usable coverage at the HASH coordinate: Legacy DR10/DECaPS DR2/PS1 DR1/VPHAS+ DR4 color and NSNS/IPHAS H-alpha are blank or uniform (no stars at center) in the contact sheet; morphology cannot be assessed.",
+      "oldHold": "No inspected non-AstroBin image shows clear centered morphology (even under relaxed provisional criteria) with confirmed identity and explicit license; dedicated name search found no adoptable licensed dedicated image.",
+      "permissionCandidate": null,
+      "alternativeDSS2": {
+        "id": 7390,
+        "center": 7324,
+        "ra": 80.95258,
+        "dec": -69.206,
+        "fov": 1.16,
+        "size": 2048,
+        "sha": "238d6fcdaef6fd65287237cef6370bca1898f5726de984e1808e3e7a63c4629c",
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=2048&height=2048&projection=TAN&fov=1.160000&ra=80.9525800&dec=-69.2060000&coordsys=icrs&format=jpg",
+        "review": "baseline_no_secure_morphology",
+        "centered": false,
+        "major": null,
+        "centerOffsetArcsec": 772.8304961697168,
+        "geometryPass": false,
+        "source": "CDS/P/DSS2/color",
+        "rights": "DSS images/derived products CC BY-NC-SA 4.0 according to A official STScI policy; CDS HiPS ODbL distinct; prior A exact metadata was blue layer, policy applies DSS broadly",
+        "licenseEvidence": "https://archive.stsci.edu/publishing/data-use",
+        "oldImageEvidence": "first-pass-dss2-review-20261221.json all JPEG hashes/dimensions verified and coordinate-marked sheets reviewed; no secure morphology; no current visual QA",
+        "decision": "HOLD_OFFCENTER_GROUP_SOURCE_NEEDS_TARGET_CROP"
+      },
+      "alternativeHST": null,
+      "otherMOC": [
+        "legacy11",
+        "sky"
+      ],
+      "decision": "RECLASSIFY_NO_COVERAGE_SIX_WITH_DSS2_GROUP_CROP_LEAD",
+      "reason": "Existing 1134 source-coverage flags all false; correct weak-signal category mismatch. MOC coverage alone not image. No new image retrieval or auto-adoption."
+    },
+    {
+      "id": 7393,
+      "name": "",
+      "png": null,
+      "hashStatus": "P",
+      "ra": 83.98675,
+      "dec": -69.01258,
+      "major": null,
+      "minor": null,
+      "oldAudit": "pnmap-image-search-20261226-1134.json",
+      "oldDisposition": "NO_COVERAGE_ALL_SIX_FALSE",
+      "oldCoverage": [
+        {
+          "source": "Legacy Surveys DR10 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDESI-Legacy-Surveys%2FDR10%2Fcolor&width=384&height=384&projection=TAN&ra=83.98675&dec=-69.01258&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "DECaPS DR2 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDECaPS%2FDR2%2Fcolor&width=384&height=384&projection=TAN&ra=83.98675&dec=-69.01258&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "Pan-STARRS1 DR1 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-z-zg-g&width=384&height=384&projection=TAN&ra=83.98675&dec=-69.01258&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "VPHAS+ DR4 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=384&height=384&projection=TAN&ra=83.98675&dec=-69.01258&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "NSNS DR0.2 H-alpha",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=simg.de%2FP%2FNSNS%2FDR0_2%2Fhalpha&width=384&height=384&projection=TAN&ra=83.98675&dec=-69.01258&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "IPHAS DR2 H-alpha",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FIPHAS%2FDR2%2FHalpha&width=384&height=384&projection=TAN&ra=83.98675&dec=-69.01258&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        }
+      ],
+      "oldQuality": "No survey cutout shows usable coverage at the HASH coordinate: Legacy DR10/DECaPS DR2/PS1 DR1/VPHAS+ DR4 color and NSNS/IPHAS H-alpha are blank or uniform (no stars at center) in the contact sheet; morphology cannot be assessed.",
+      "oldHold": "No inspected non-AstroBin image shows clear centered morphology (even under relaxed provisional criteria) with confirmed identity and explicit license; dedicated name search found no adoptable licensed dedicated image.",
+      "permissionCandidate": null,
+      "alternativeDSS2": null,
+      "alternativeHST": null,
+      "otherMOC": [
+        "hstcolor",
+        "legacy11",
+        "legacy10"
+      ],
+      "decision": "RECLASSIFY_NO_COVERAGE_SIX_NO_EXISTING_ADOPTABLE_SOURCE",
+      "reason": "Existing 1134 source-coverage flags all false; correct weak-signal category mismatch. MOC coverage alone not image. No new image retrieval or auto-adoption."
+    },
+    {
+      "id": 7410,
+      "name": "",
+      "png": null,
+      "hashStatus": "P",
+      "ra": 82.8065,
+      "dec": -68.46172,
+      "major": null,
+      "minor": null,
+      "oldAudit": "pnmap-image-search-20261226-1134.json",
+      "oldDisposition": "NO_COVERAGE_ALL_SIX_FALSE",
+      "oldCoverage": [
+        {
+          "source": "Legacy Surveys DR10 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDESI-Legacy-Surveys%2FDR10%2Fcolor&width=384&height=384&projection=TAN&ra=82.8065&dec=-68.46172&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "DECaPS DR2 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDECaPS%2FDR2%2Fcolor&width=384&height=384&projection=TAN&ra=82.8065&dec=-68.46172&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "Pan-STARRS1 DR1 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-z-zg-g&width=384&height=384&projection=TAN&ra=82.8065&dec=-68.46172&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "VPHAS+ DR4 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=384&height=384&projection=TAN&ra=82.8065&dec=-68.46172&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "NSNS DR0.2 H-alpha",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=simg.de%2FP%2FNSNS%2FDR0_2%2Fhalpha&width=384&height=384&projection=TAN&ra=82.8065&dec=-68.46172&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "IPHAS DR2 H-alpha",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FIPHAS%2FDR2%2FHalpha&width=384&height=384&projection=TAN&ra=82.8065&dec=-68.46172&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        }
+      ],
+      "oldQuality": "No survey cutout shows usable coverage at the HASH coordinate: Legacy DR10/DECaPS DR2/PS1 DR1/VPHAS+ DR4 color and NSNS/IPHAS H-alpha are blank or uniform (no stars at center) in the contact sheet; morphology cannot be assessed.",
+      "oldHold": "No inspected non-AstroBin image shows clear centered morphology (even under relaxed provisional criteria) with confirmed identity and explicit license; dedicated name search found no adoptable licensed dedicated image.",
+      "permissionCandidate": null,
+      "alternativeDSS2": null,
+      "alternativeHST": null,
+      "otherMOC": [
+        "legacy11",
+        "sky",
+        "legacy10"
+      ],
+      "decision": "RECLASSIFY_NO_COVERAGE_SIX_NO_EXISTING_ADOPTABLE_SOURCE",
+      "reason": "Existing 1134 source-coverage flags all false; correct weak-signal category mismatch. MOC coverage alone not image. No new image retrieval or auto-adoption."
+    },
+    {
+      "id": 7413,
+      "name": "",
+      "png": null,
+      "hashStatus": "P",
+      "ra": 81.86821,
+      "dec": -68.34789,
+      "major": null,
+      "minor": null,
+      "oldAudit": "pnmap-image-search-20261226-1134.json",
+      "oldDisposition": "NO_COVERAGE_ALL_SIX_FALSE",
+      "oldCoverage": [
+        {
+          "source": "Legacy Surveys DR10 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDESI-Legacy-Surveys%2FDR10%2Fcolor&width=384&height=384&projection=TAN&ra=81.86821&dec=-68.34789&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "DECaPS DR2 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDECaPS%2FDR2%2Fcolor&width=384&height=384&projection=TAN&ra=81.86821&dec=-68.34789&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "Pan-STARRS1 DR1 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-z-zg-g&width=384&height=384&projection=TAN&ra=81.86821&dec=-68.34789&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "VPHAS+ DR4 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=384&height=384&projection=TAN&ra=81.86821&dec=-68.34789&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "NSNS DR0.2 H-alpha",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=simg.de%2FP%2FNSNS%2FDR0_2%2Fhalpha&width=384&height=384&projection=TAN&ra=81.86821&dec=-68.34789&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "IPHAS DR2 H-alpha",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FIPHAS%2FDR2%2FHalpha&width=384&height=384&projection=TAN&ra=81.86821&dec=-68.34789&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        }
+      ],
+      "oldQuality": "No survey cutout shows usable coverage at the HASH coordinate: Legacy DR10/DECaPS DR2/PS1 DR1/VPHAS+ DR4 color and NSNS/IPHAS H-alpha are blank or uniform (no stars at center) in the contact sheet; morphology cannot be assessed.",
+      "oldHold": "No inspected non-AstroBin image shows clear centered morphology (even under relaxed provisional criteria) with confirmed identity and explicit license; dedicated name search found no adoptable licensed dedicated image.",
+      "permissionCandidate": null,
+      "alternativeDSS2": {
+        "id": 7413,
+        "center": 5142,
+        "ra": 81.9845,
+        "dec": -68.1995,
+        "fov": 1.16,
+        "size": 2048,
+        "sha": "f0101a646129bf9e82cf7e0f5342e0a7ba9cb35fe5c7cada50675d8a8a1ecf6f",
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=2048&height=2048&projection=TAN&fov=1.160000&ra=81.9845000&dec=-68.1995000&coordsys=icrs&format=jpg",
+        "review": "baseline_no_secure_morphology",
+        "centered": false,
+        "major": null,
+        "centerOffsetArcsec": 556.0881175346609,
+        "geometryPass": false,
+        "source": "CDS/P/DSS2/color",
+        "rights": "DSS images/derived products CC BY-NC-SA 4.0 according to A official STScI policy; CDS HiPS ODbL distinct; prior A exact metadata was blue layer, policy applies DSS broadly",
+        "licenseEvidence": "https://archive.stsci.edu/publishing/data-use",
+        "oldImageEvidence": "first-pass-dss2-review-20261221.json all JPEG hashes/dimensions verified and coordinate-marked sheets reviewed; no secure morphology; no current visual QA",
+        "decision": "HOLD_OFFCENTER_GROUP_SOURCE_NEEDS_TARGET_CROP"
+      },
+      "alternativeHST": null,
+      "otherMOC": [
+        "legacy11",
+        "sky"
+      ],
+      "decision": "RECLASSIFY_NO_COVERAGE_SIX_WITH_DSS2_GROUP_CROP_LEAD",
+      "reason": "Existing 1134 source-coverage flags all false; correct weak-signal category mismatch. MOC coverage alone not image. No new image retrieval or auto-adoption."
+    },
+    {
+      "id": 7433,
+      "name": "",
+      "png": null,
+      "hashStatus": "P",
+      "ra": 82.96833,
+      "dec": -67.35082,
+      "major": null,
+      "minor": null,
+      "oldAudit": "pnmap-image-search-20261226-1134.json",
+      "oldDisposition": "NO_COVERAGE_ALL_SIX_FALSE",
+      "oldCoverage": [
+        {
+          "source": "Legacy Surveys DR10 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDESI-Legacy-Surveys%2FDR10%2Fcolor&width=384&height=384&projection=TAN&ra=82.96833&dec=-67.35082&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "DECaPS DR2 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDECaPS%2FDR2%2Fcolor&width=384&height=384&projection=TAN&ra=82.96833&dec=-67.35082&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "Pan-STARRS1 DR1 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-z-zg-g&width=384&height=384&projection=TAN&ra=82.96833&dec=-67.35082&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "VPHAS+ DR4 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=384&height=384&projection=TAN&ra=82.96833&dec=-67.35082&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "NSNS DR0.2 H-alpha",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=simg.de%2FP%2FNSNS%2FDR0_2%2Fhalpha&width=384&height=384&projection=TAN&ra=82.96833&dec=-67.35082&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "IPHAS DR2 H-alpha",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FIPHAS%2FDR2%2FHalpha&width=384&height=384&projection=TAN&ra=82.96833&dec=-67.35082&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        }
+      ],
+      "oldQuality": "No survey cutout shows usable coverage at the HASH coordinate: Legacy DR10/DECaPS DR2/PS1 DR1/VPHAS+ DR4 color and NSNS/IPHAS H-alpha are blank or uniform (no stars at center) in the contact sheet; morphology cannot be assessed.",
+      "oldHold": "No inspected non-AstroBin image shows clear centered morphology (even under relaxed provisional criteria) with confirmed identity and explicit license; dedicated name search found no adoptable licensed dedicated image.",
+      "permissionCandidate": null,
+      "alternativeDSS2": null,
+      "alternativeHST": null,
+      "otherMOC": [
+        "legacy11",
+        "sky",
+        "legacy10"
+      ],
+      "decision": "RECLASSIFY_NO_COVERAGE_SIX_NO_EXISTING_ADOPTABLE_SOURCE",
+      "reason": "Existing 1134 source-coverage flags all false; correct weak-signal category mismatch. MOC coverage alone not image. No new image retrieval or auto-adoption."
+    },
+    {
+      "id": 7434,
+      "name": "",
+      "png": null,
+      "hashStatus": "P",
+      "ra": 82.95771,
+      "dec": -67.35206,
+      "major": null,
+      "minor": null,
+      "oldAudit": "pnmap-image-search-20261226-1134.json",
+      "oldDisposition": "NO_COVERAGE_ALL_SIX_FALSE",
+      "oldCoverage": [
+        {
+          "source": "Legacy Surveys DR10 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDESI-Legacy-Surveys%2FDR10%2Fcolor&width=384&height=384&projection=TAN&ra=82.95771&dec=-67.35206&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "DECaPS DR2 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDECaPS%2FDR2%2Fcolor&width=384&height=384&projection=TAN&ra=82.95771&dec=-67.35206&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "Pan-STARRS1 DR1 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-z-zg-g&width=384&height=384&projection=TAN&ra=82.95771&dec=-67.35206&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "VPHAS+ DR4 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=384&height=384&projection=TAN&ra=82.95771&dec=-67.35206&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "NSNS DR0.2 H-alpha",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=simg.de%2FP%2FNSNS%2FDR0_2%2Fhalpha&width=384&height=384&projection=TAN&ra=82.95771&dec=-67.35206&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "IPHAS DR2 H-alpha",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FIPHAS%2FDR2%2FHalpha&width=384&height=384&projection=TAN&ra=82.95771&dec=-67.35206&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        }
+      ],
+      "oldQuality": "No survey cutout shows usable coverage at the HASH coordinate: Legacy DR10/DECaPS DR2/PS1 DR1/VPHAS+ DR4 color and NSNS/IPHAS H-alpha are blank or uniform (no stars at center) in the contact sheet; morphology cannot be assessed.",
+      "oldHold": "No inspected non-AstroBin image shows clear centered morphology (even under relaxed provisional criteria) with confirmed identity and explicit license; dedicated name search found no adoptable licensed dedicated image.",
+      "permissionCandidate": null,
+      "alternativeDSS2": null,
+      "alternativeHST": null,
+      "otherMOC": [
+        "legacy11",
+        "sky",
+        "legacy10"
+      ],
+      "decision": "RECLASSIFY_NO_COVERAGE_SIX_NO_EXISTING_ADOPTABLE_SOURCE",
+      "reason": "Existing 1134 source-coverage flags all false; correct weak-signal category mismatch. MOC coverage alone not image. No new image retrieval or auto-adoption."
+    },
+    {
+      "id": 7437,
+      "name": "",
+      "png": null,
+      "hashStatus": "P",
+      "ra": 82.93213,
+      "dec": -67.35806,
+      "major": null,
+      "minor": null,
+      "oldAudit": "pnmap-image-search-20261226-1134.json",
+      "oldDisposition": "NO_COVERAGE_ALL_SIX_FALSE",
+      "oldCoverage": [
+        {
+          "source": "Legacy Surveys DR10 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDESI-Legacy-Surveys%2FDR10%2Fcolor&width=384&height=384&projection=TAN&ra=82.93213&dec=-67.35806&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "DECaPS DR2 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDECaPS%2FDR2%2Fcolor&width=384&height=384&projection=TAN&ra=82.93213&dec=-67.35806&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "Pan-STARRS1 DR1 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-z-zg-g&width=384&height=384&projection=TAN&ra=82.93213&dec=-67.35806&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "VPHAS+ DR4 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=384&height=384&projection=TAN&ra=82.93213&dec=-67.35806&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "NSNS DR0.2 H-alpha",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=simg.de%2FP%2FNSNS%2FDR0_2%2Fhalpha&width=384&height=384&projection=TAN&ra=82.93213&dec=-67.35806&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "IPHAS DR2 H-alpha",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FIPHAS%2FDR2%2FHalpha&width=384&height=384&projection=TAN&ra=82.93213&dec=-67.35806&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        }
+      ],
+      "oldQuality": "No survey cutout shows usable coverage at the HASH coordinate: Legacy DR10/DECaPS DR2/PS1 DR1/VPHAS+ DR4 color and NSNS/IPHAS H-alpha are blank or uniform (no stars at center) in the contact sheet; morphology cannot be assessed.",
+      "oldHold": "No inspected non-AstroBin image shows clear centered morphology (even under relaxed provisional criteria) with confirmed identity and explicit license; dedicated name search found no adoptable licensed dedicated image.",
+      "permissionCandidate": null,
+      "alternativeDSS2": null,
+      "alternativeHST": null,
+      "otherMOC": [
+        "legacy11",
+        "sky",
+        "legacy10"
+      ],
+      "decision": "RECLASSIFY_NO_COVERAGE_SIX_NO_EXISTING_ADOPTABLE_SOURCE",
+      "reason": "Existing 1134 source-coverage flags all false; correct weak-signal category mismatch. MOC coverage alone not image. No new image retrieval or auto-adoption."
+    },
+    {
+      "id": 7438,
+      "name": "",
+      "png": null,
+      "hashStatus": "P",
+      "ra": 82.73063,
+      "dec": -67.33498,
+      "major": null,
+      "minor": null,
+      "oldAudit": "pnmap-image-search-20261226-1134.json",
+      "oldDisposition": "NO_COVERAGE_ALL_SIX_FALSE",
+      "oldCoverage": [
+        {
+          "source": "Legacy Surveys DR10 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDESI-Legacy-Surveys%2FDR10%2Fcolor&width=384&height=384&projection=TAN&ra=82.73063&dec=-67.33498&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "DECaPS DR2 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDECaPS%2FDR2%2Fcolor&width=384&height=384&projection=TAN&ra=82.73063&dec=-67.33498&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "Pan-STARRS1 DR1 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-z-zg-g&width=384&height=384&projection=TAN&ra=82.73063&dec=-67.33498&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "VPHAS+ DR4 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=384&height=384&projection=TAN&ra=82.73063&dec=-67.33498&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "NSNS DR0.2 H-alpha",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=simg.de%2FP%2FNSNS%2FDR0_2%2Fhalpha&width=384&height=384&projection=TAN&ra=82.73063&dec=-67.33498&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "IPHAS DR2 H-alpha",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FIPHAS%2FDR2%2FHalpha&width=384&height=384&projection=TAN&ra=82.73063&dec=-67.33498&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        }
+      ],
+      "oldQuality": "No survey cutout shows usable coverage at the HASH coordinate: Legacy DR10/DECaPS DR2/PS1 DR1/VPHAS+ DR4 color and NSNS/IPHAS H-alpha are blank or uniform (no stars at center) in the contact sheet; morphology cannot be assessed.",
+      "oldHold": "No inspected non-AstroBin image shows clear centered morphology (even under relaxed provisional criteria) with confirmed identity and explicit license; dedicated name search found no adoptable licensed dedicated image.",
+      "permissionCandidate": null,
+      "alternativeDSS2": {
+        "id": 7438,
+        "center": 7426,
+        "ra": 82.17146,
+        "dec": -67.56086,
+        "fov": 1.16,
+        "size": 2048,
+        "sha": "f95a456a53bac527791dd0a08f6c6658cb581c55cee61253414e81b6d19f8c75",
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=2048&height=2048&projection=TAN&fov=1.160000&ra=82.1714600&dec=-67.5608600&coordsys=icrs&format=jpg",
+        "review": "baseline_no_secure_morphology",
+        "centered": false,
+        "major": null,
+        "centerOffsetArcsec": 1123.8113818536995,
+        "geometryPass": false,
+        "source": "CDS/P/DSS2/color",
+        "rights": "DSS images/derived products CC BY-NC-SA 4.0 according to A official STScI policy; CDS HiPS ODbL distinct; prior A exact metadata was blue layer, policy applies DSS broadly",
+        "licenseEvidence": "https://archive.stsci.edu/publishing/data-use",
+        "oldImageEvidence": "first-pass-dss2-review-20261221.json all JPEG hashes/dimensions verified and coordinate-marked sheets reviewed; no secure morphology; no current visual QA",
+        "decision": "HOLD_OFFCENTER_GROUP_SOURCE_NEEDS_TARGET_CROP"
+      },
+      "alternativeHST": null,
+      "otherMOC": [
+        "legacy11",
+        "sky"
+      ],
+      "decision": "RECLASSIFY_NO_COVERAGE_SIX_WITH_DSS2_GROUP_CROP_LEAD",
+      "reason": "Existing 1134 source-coverage flags all false; correct weak-signal category mismatch. MOC coverage alone not image. No new image retrieval or auto-adoption."
+    },
+    {
+      "id": 7491,
+      "name": "",
+      "png": null,
+      "hashStatus": "P",
+      "ra": 80.23392,
+      "dec": -70.08702,
+      "major": null,
+      "minor": null,
+      "oldAudit": "pnmap-image-search-20261226-1134.json",
+      "oldDisposition": "NO_COVERAGE_ALL_SIX_FALSE",
+      "oldCoverage": [
+        {
+          "source": "Legacy Surveys DR10 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDESI-Legacy-Surveys%2FDR10%2Fcolor&width=384&height=384&projection=TAN&ra=80.23392&dec=-70.08702&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "DECaPS DR2 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDECaPS%2FDR2%2Fcolor&width=384&height=384&projection=TAN&ra=80.23392&dec=-70.08702&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "Pan-STARRS1 DR1 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-z-zg-g&width=384&height=384&projection=TAN&ra=80.23392&dec=-70.08702&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "VPHAS+ DR4 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=384&height=384&projection=TAN&ra=80.23392&dec=-70.08702&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "NSNS DR0.2 H-alpha",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=simg.de%2FP%2FNSNS%2FDR0_2%2Fhalpha&width=384&height=384&projection=TAN&ra=80.23392&dec=-70.08702&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "IPHAS DR2 H-alpha",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FIPHAS%2FDR2%2FHalpha&width=384&height=384&projection=TAN&ra=80.23392&dec=-70.08702&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        }
+      ],
+      "oldQuality": "No survey cutout shows usable coverage at the HASH coordinate: Legacy DR10/DECaPS DR2/PS1 DR1/VPHAS+ DR4 color and NSNS/IPHAS H-alpha are blank or uniform (no stars at center) in the contact sheet; morphology cannot be assessed.",
+      "oldHold": "No inspected non-AstroBin image shows clear centered morphology (even under relaxed provisional criteria) with confirmed identity and explicit license; dedicated name search found no adoptable licensed dedicated image.",
+      "permissionCandidate": null,
+      "alternativeDSS2": {
+        "id": 7491,
+        "center": 7263,
+        "ra": 81.11396,
+        "dec": -70.37325,
+        "fov": 1.16,
+        "size": 2048,
+        "sha": "690d9f8e13a5a7d7675de9699fb42450ea3adeaad2d8074b8d55b2b0dcc08d1a",
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=2048&height=2048&projection=TAN&fov=1.160000&ra=81.1139600&dec=-70.3732500&coordsys=icrs&format=jpg",
+        "review": "baseline_no_secure_morphology",
+        "centered": false,
+        "major": null,
+        "centerOffsetArcsec": 1492.0196758236673,
+        "geometryPass": false,
+        "source": "CDS/P/DSS2/color",
+        "rights": "DSS images/derived products CC BY-NC-SA 4.0 according to A official STScI policy; CDS HiPS ODbL distinct; prior A exact metadata was blue layer, policy applies DSS broadly",
+        "licenseEvidence": "https://archive.stsci.edu/publishing/data-use",
+        "oldImageEvidence": "first-pass-dss2-review-20261221.json all JPEG hashes/dimensions verified and coordinate-marked sheets reviewed; no secure morphology; no current visual QA",
+        "decision": "HOLD_OFFCENTER_GROUP_SOURCE_NEEDS_TARGET_CROP"
+      },
+      "alternativeHST": null,
+      "otherMOC": [
+        "legacy11",
+        "sky"
+      ],
+      "decision": "RECLASSIFY_NO_COVERAGE_SIX_WITH_DSS2_GROUP_CROP_LEAD",
+      "reason": "Existing 1134 source-coverage flags all false; correct weak-signal category mismatch. MOC coverage alone not image. No new image retrieval or auto-adoption."
+    },
+    {
+      "id": 7497,
+      "name": "",
+      "png": null,
+      "hashStatus": "P",
+      "ra": 78.50875,
+      "dec": -70.259,
+      "major": null,
+      "minor": null,
+      "oldAudit": "pnmap-image-search-20261226-1134.json",
+      "oldDisposition": "NO_COVERAGE_ALL_SIX_FALSE",
+      "oldCoverage": [
+        {
+          "source": "Legacy Surveys DR10 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDESI-Legacy-Surveys%2FDR10%2Fcolor&width=384&height=384&projection=TAN&ra=78.50875&dec=-70.259&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "DECaPS DR2 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDECaPS%2FDR2%2Fcolor&width=384&height=384&projection=TAN&ra=78.50875&dec=-70.259&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "Pan-STARRS1 DR1 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-z-zg-g&width=384&height=384&projection=TAN&ra=78.50875&dec=-70.259&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "VPHAS+ DR4 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=384&height=384&projection=TAN&ra=78.50875&dec=-70.259&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "NSNS DR0.2 H-alpha",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=simg.de%2FP%2FNSNS%2FDR0_2%2Fhalpha&width=384&height=384&projection=TAN&ra=78.50875&dec=-70.259&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "IPHAS DR2 H-alpha",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FIPHAS%2FDR2%2FHalpha&width=384&height=384&projection=TAN&ra=78.50875&dec=-70.259&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        }
+      ],
+      "oldQuality": "No survey cutout shows usable coverage at the HASH coordinate: Legacy DR10/DECaPS DR2/PS1 DR1/VPHAS+ DR4 color and NSNS/IPHAS H-alpha are blank or uniform (no stars at center) in the contact sheet; morphology cannot be assessed.",
+      "oldHold": "No inspected non-AstroBin image shows clear centered morphology (even under relaxed provisional criteria) with confirmed identity and explicit license; dedicated name search found no adoptable licensed dedicated image.",
+      "permissionCandidate": null,
+      "alternativeDSS2": {
+        "id": 7497,
+        "center": 7495,
+        "ra": 77.75192,
+        "dec": -70.08467,
+        "fov": 1.16,
+        "size": 2048,
+        "sha": "2dab5a52d4865e0729eb7244cdca86ff53595a7526f6886ef5fa872e4f6d7f99",
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=2048&height=2048&projection=TAN&fov=1.160000&ra=77.7519200&dec=-70.0846700&coordsys=icrs&format=jpg",
+        "review": "baseline_no_secure_morphology",
+        "centered": false,
+        "major": null,
+        "centerOffsetArcsec": 1113.9047788702233,
+        "geometryPass": false,
+        "source": "CDS/P/DSS2/color",
+        "rights": "DSS images/derived products CC BY-NC-SA 4.0 according to A official STScI policy; CDS HiPS ODbL distinct; prior A exact metadata was blue layer, policy applies DSS broadly",
+        "licenseEvidence": "https://archive.stsci.edu/publishing/data-use",
+        "oldImageEvidence": "first-pass-dss2-review-20261221.json all JPEG hashes/dimensions verified and coordinate-marked sheets reviewed; no secure morphology; no current visual QA",
+        "decision": "HOLD_OFFCENTER_GROUP_SOURCE_NEEDS_TARGET_CROP"
+      },
+      "alternativeHST": null,
+      "otherMOC": [
+        "legacy11",
+        "sky"
+      ],
+      "decision": "RECLASSIFY_NO_COVERAGE_SIX_WITH_DSS2_GROUP_CROP_LEAD",
+      "reason": "Existing 1134 source-coverage flags all false; correct weak-signal category mismatch. MOC coverage alone not image. No new image retrieval or auto-adoption."
+    },
+    {
+      "id": 7498,
+      "name": "",
+      "png": null,
+      "hashStatus": "P",
+      "ra": 77.44125,
+      "dec": -70.20954,
+      "major": null,
+      "minor": null,
+      "oldAudit": "pnmap-image-search-20261226-1134.json",
+      "oldDisposition": "NO_COVERAGE_ALL_SIX_FALSE",
+      "oldCoverage": [
+        {
+          "source": "Legacy Surveys DR10 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDESI-Legacy-Surveys%2FDR10%2Fcolor&width=384&height=384&projection=TAN&ra=77.44125&dec=-70.20954&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "DECaPS DR2 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDECaPS%2FDR2%2Fcolor&width=384&height=384&projection=TAN&ra=77.44125&dec=-70.20954&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "Pan-STARRS1 DR1 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-z-zg-g&width=384&height=384&projection=TAN&ra=77.44125&dec=-70.20954&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "VPHAS+ DR4 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=384&height=384&projection=TAN&ra=77.44125&dec=-70.20954&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "NSNS DR0.2 H-alpha",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=simg.de%2FP%2FNSNS%2FDR0_2%2Fhalpha&width=384&height=384&projection=TAN&ra=77.44125&dec=-70.20954&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "IPHAS DR2 H-alpha",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FIPHAS%2FDR2%2FHalpha&width=384&height=384&projection=TAN&ra=77.44125&dec=-70.20954&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        }
+      ],
+      "oldQuality": "No survey cutout shows usable coverage at the HASH coordinate: Legacy DR10/DECaPS DR2/PS1 DR1/VPHAS+ DR4 color and NSNS/IPHAS H-alpha are blank or uniform (no stars at center) in the contact sheet; morphology cannot be assessed.",
+      "oldHold": "No inspected non-AstroBin image shows clear centered morphology (even under relaxed provisional criteria) with confirmed identity and explicit license; dedicated name search found no adoptable licensed dedicated image.",
+      "permissionCandidate": null,
+      "alternativeDSS2": {
+        "id": 7498,
+        "center": 7495,
+        "ra": 77.75192,
+        "dec": -70.08467,
+        "fov": 1.16,
+        "size": 2048,
+        "sha": "2dab5a52d4865e0729eb7244cdca86ff53595a7526f6886ef5fa872e4f6d7f99",
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=2048&height=2048&projection=TAN&fov=1.160000&ra=77.7519200&dec=-70.0846700&coordsys=icrs&format=jpg",
+        "review": "baseline_no_secure_morphology",
+        "centered": false,
+        "major": null,
+        "centerOffsetArcsec": 587.7691010557987,
+        "geometryPass": false,
+        "source": "CDS/P/DSS2/color",
+        "rights": "DSS images/derived products CC BY-NC-SA 4.0 according to A official STScI policy; CDS HiPS ODbL distinct; prior A exact metadata was blue layer, policy applies DSS broadly",
+        "licenseEvidence": "https://archive.stsci.edu/publishing/data-use",
+        "oldImageEvidence": "first-pass-dss2-review-20261221.json all JPEG hashes/dimensions verified and coordinate-marked sheets reviewed; no secure morphology; no current visual QA",
+        "decision": "HOLD_OFFCENTER_GROUP_SOURCE_NEEDS_TARGET_CROP"
+      },
+      "alternativeHST": null,
+      "otherMOC": [
+        "legacy11",
+        "sky"
+      ],
+      "decision": "RECLASSIFY_NO_COVERAGE_SIX_WITH_DSS2_GROUP_CROP_LEAD",
+      "reason": "Existing 1134 source-coverage flags all false; correct weak-signal category mismatch. MOC coverage alone not image. No new image retrieval or auto-adoption."
+    },
+    {
+      "id": 7499,
+      "name": "",
+      "png": null,
+      "hashStatus": "P",
+      "ra": 80.32708,
+      "dec": -70.16501,
+      "major": null,
+      "minor": null,
+      "oldAudit": "pnmap-image-search-20261226-1134.json",
+      "oldDisposition": "NO_COVERAGE_ALL_SIX_FALSE",
+      "oldCoverage": [
+        {
+          "source": "Legacy Surveys DR10 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDESI-Legacy-Surveys%2FDR10%2Fcolor&width=384&height=384&projection=TAN&ra=80.32708&dec=-70.16501&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "DECaPS DR2 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDECaPS%2FDR2%2Fcolor&width=384&height=384&projection=TAN&ra=80.32708&dec=-70.16501&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "Pan-STARRS1 DR1 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-z-zg-g&width=384&height=384&projection=TAN&ra=80.32708&dec=-70.16501&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "VPHAS+ DR4 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=384&height=384&projection=TAN&ra=80.32708&dec=-70.16501&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "NSNS DR0.2 H-alpha",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=simg.de%2FP%2FNSNS%2FDR0_2%2Fhalpha&width=384&height=384&projection=TAN&ra=80.32708&dec=-70.16501&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "IPHAS DR2 H-alpha",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FIPHAS%2FDR2%2FHalpha&width=384&height=384&projection=TAN&ra=80.32708&dec=-70.16501&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        }
+      ],
+      "oldQuality": "No survey cutout shows usable coverage at the HASH coordinate: Legacy DR10/DECaPS DR2/PS1 DR1/VPHAS+ DR4 color and NSNS/IPHAS H-alpha are blank or uniform (no stars at center) in the contact sheet; morphology cannot be assessed.",
+      "oldHold": "No inspected non-AstroBin image shows clear centered morphology (even under relaxed provisional criteria) with confirmed identity and explicit license; dedicated name search found no adoptable licensed dedicated image.",
+      "permissionCandidate": null,
+      "alternativeDSS2": {
+        "id": 7499,
+        "center": 7263,
+        "ra": 81.11396,
+        "dec": -70.37325,
+        "fov": 1.16,
+        "size": 2048,
+        "sha": "690d9f8e13a5a7d7675de9699fb42450ea3adeaad2d8074b8d55b2b0dcc08d1a",
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=2048&height=2048&projection=TAN&fov=1.160000&ra=81.1139600&dec=-70.3732500&coordsys=icrs&format=jpg",
+        "review": "baseline_no_secure_morphology",
+        "centered": false,
+        "major": null,
+        "centerOffsetArcsec": 1218.970438627305,
+        "geometryPass": false,
+        "source": "CDS/P/DSS2/color",
+        "rights": "DSS images/derived products CC BY-NC-SA 4.0 according to A official STScI policy; CDS HiPS ODbL distinct; prior A exact metadata was blue layer, policy applies DSS broadly",
+        "licenseEvidence": "https://archive.stsci.edu/publishing/data-use",
+        "oldImageEvidence": "first-pass-dss2-review-20261221.json all JPEG hashes/dimensions verified and coordinate-marked sheets reviewed; no secure morphology; no current visual QA",
+        "decision": "HOLD_OFFCENTER_GROUP_SOURCE_NEEDS_TARGET_CROP"
+      },
+      "alternativeHST": null,
+      "otherMOC": [
+        "legacy11",
+        "sky"
+      ],
+      "decision": "RECLASSIFY_NO_COVERAGE_SIX_WITH_DSS2_GROUP_CROP_LEAD",
+      "reason": "Existing 1134 source-coverage flags all false; correct weak-signal category mismatch. MOC coverage alone not image. No new image retrieval or auto-adoption."
+    },
+    {
+      "id": 7504,
+      "name": "",
+      "png": null,
+      "hashStatus": "P",
+      "ra": 78.21117,
+      "dec": -69.69786,
+      "major": null,
+      "minor": null,
+      "oldAudit": "pnmap-image-search-20261226-1134.json",
+      "oldDisposition": "NO_COVERAGE_ALL_SIX_FALSE",
+      "oldCoverage": [
+        {
+          "source": "Legacy Surveys DR10 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDESI-Legacy-Surveys%2FDR10%2Fcolor&width=384&height=384&projection=TAN&ra=78.21117&dec=-69.69786&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "DECaPS DR2 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDECaPS%2FDR2%2Fcolor&width=384&height=384&projection=TAN&ra=78.21117&dec=-69.69786&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "Pan-STARRS1 DR1 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-z-zg-g&width=384&height=384&projection=TAN&ra=78.21117&dec=-69.69786&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "VPHAS+ DR4 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=384&height=384&projection=TAN&ra=78.21117&dec=-69.69786&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "NSNS DR0.2 H-alpha",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=simg.de%2FP%2FNSNS%2FDR0_2%2Fhalpha&width=384&height=384&projection=TAN&ra=78.21117&dec=-69.69786&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "IPHAS DR2 H-alpha",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FIPHAS%2FDR2%2FHalpha&width=384&height=384&projection=TAN&ra=78.21117&dec=-69.69786&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        }
+      ],
+      "oldQuality": "No survey cutout shows usable coverage at the HASH coordinate: Legacy DR10/DECaPS DR2/PS1 DR1/VPHAS+ DR4 color and NSNS/IPHAS H-alpha are blank or uniform (no stars at center) in the contact sheet; morphology cannot be assessed.",
+      "oldHold": "No inspected non-AstroBin image shows clear centered morphology (even under relaxed provisional criteria) with confirmed identity and explicit license; dedicated name search found no adoptable licensed dedicated image.",
+      "permissionCandidate": null,
+      "alternativeDSS2": {
+        "id": 7504,
+        "center": 5134,
+        "ra": 78.74142,
+        "dec": -69.5701,
+        "fov": 1.16,
+        "size": 2048,
+        "sha": "37b78c3772462f34c2b6feda9c8a6b4811a0a675a9e31615e58f253533aa8e13",
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=2048&height=2048&projection=TAN&fov=1.160000&ra=78.7414200&dec=-69.5701000&coordsys=icrs&format=jpg",
+        "review": "baseline_no_secure_morphology",
+        "centered": false,
+        "major": null,
+        "centerOffsetArcsec": 806.3654535704002,
+        "geometryPass": false,
+        "source": "CDS/P/DSS2/color",
+        "rights": "DSS images/derived products CC BY-NC-SA 4.0 according to A official STScI policy; CDS HiPS ODbL distinct; prior A exact metadata was blue layer, policy applies DSS broadly",
+        "licenseEvidence": "https://archive.stsci.edu/publishing/data-use",
+        "oldImageEvidence": "first-pass-dss2-review-20261221.json all JPEG hashes/dimensions verified and coordinate-marked sheets reviewed; no secure morphology; no current visual QA",
+        "decision": "HOLD_OFFCENTER_GROUP_SOURCE_NEEDS_TARGET_CROP"
+      },
+      "alternativeHST": null,
+      "otherMOC": [
+        "legacy11",
+        "sky"
+      ],
+      "decision": "RECLASSIFY_NO_COVERAGE_SIX_WITH_DSS2_GROUP_CROP_LEAD",
+      "reason": "Existing 1134 source-coverage flags all false; correct weak-signal category mismatch. MOC coverage alone not image. No new image retrieval or auto-adoption."
+    },
+    {
+      "id": 7508,
+      "name": "",
+      "png": null,
+      "hashStatus": "P",
+      "ra": 77.36304,
+      "dec": -69.39759,
+      "major": null,
+      "minor": null,
+      "oldAudit": "pnmap-image-search-20261226-1134.json",
+      "oldDisposition": "NO_COVERAGE_ALL_SIX_FALSE",
+      "oldCoverage": [
+        {
+          "source": "Legacy Surveys DR10 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDESI-Legacy-Surveys%2FDR10%2Fcolor&width=384&height=384&projection=TAN&ra=77.36304&dec=-69.39759&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "DECaPS DR2 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDECaPS%2FDR2%2Fcolor&width=384&height=384&projection=TAN&ra=77.36304&dec=-69.39759&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "Pan-STARRS1 DR1 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-z-zg-g&width=384&height=384&projection=TAN&ra=77.36304&dec=-69.39759&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "VPHAS+ DR4 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=384&height=384&projection=TAN&ra=77.36304&dec=-69.39759&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "NSNS DR0.2 H-alpha",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=simg.de%2FP%2FNSNS%2FDR0_2%2Fhalpha&width=384&height=384&projection=TAN&ra=77.36304&dec=-69.39759&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "IPHAS DR2 H-alpha",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FIPHAS%2FDR2%2FHalpha&width=384&height=384&projection=TAN&ra=77.36304&dec=-69.39759&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        }
+      ],
+      "oldQuality": "No survey cutout shows usable coverage at the HASH coordinate: Legacy DR10/DECaPS DR2/PS1 DR1/VPHAS+ DR4 color and NSNS/IPHAS H-alpha are blank or uniform (no stars at center) in the contact sheet; morphology cannot be assessed.",
+      "oldHold": "No inspected non-AstroBin image shows clear centered morphology (even under relaxed provisional criteria) with confirmed identity and explicit license; dedicated name search found no adoptable licensed dedicated image.",
+      "permissionCandidate": null,
+      "alternativeDSS2": {
+        "id": 7508,
+        "center": 5141,
+        "ra": 76.5535,
+        "dec": -69.5197,
+        "fov": 1.16,
+        "size": 2048,
+        "sha": "824c28335b8fd0e53a34cc1f932ed138984d5e33a1be9a12351a6d77d01ebab8",
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=2048&height=2048&projection=TAN&fov=1.160000&ra=76.5535000&dec=-69.5197000&coordsys=icrs&format=jpg",
+        "review": "baseline_no_secure_morphology",
+        "centered": false,
+        "major": null,
+        "centerOffsetArcsec": 1115.7507326582474,
+        "geometryPass": false,
+        "source": "CDS/P/DSS2/color",
+        "rights": "DSS images/derived products CC BY-NC-SA 4.0 according to A official STScI policy; CDS HiPS ODbL distinct; prior A exact metadata was blue layer, policy applies DSS broadly",
+        "licenseEvidence": "https://archive.stsci.edu/publishing/data-use",
+        "oldImageEvidence": "first-pass-dss2-review-20261221.json all JPEG hashes/dimensions verified and coordinate-marked sheets reviewed; no secure morphology; no current visual QA",
+        "decision": "HOLD_OFFCENTER_GROUP_SOURCE_NEEDS_TARGET_CROP"
+      },
+      "alternativeHST": null,
+      "otherMOC": [
+        "legacy11",
+        "sky"
+      ],
+      "decision": "RECLASSIFY_NO_COVERAGE_SIX_WITH_DSS2_GROUP_CROP_LEAD",
+      "reason": "Existing 1134 source-coverage flags all false; correct weak-signal category mismatch. MOC coverage alone not image. No new image retrieval or auto-adoption."
+    },
+    {
+      "id": 7509,
+      "name": "",
+      "png": null,
+      "hashStatus": "P",
+      "ra": 77.11504,
+      "dec": -69.42398,
+      "major": null,
+      "minor": null,
+      "oldAudit": "pnmap-image-search-20261226-1134.json",
+      "oldDisposition": "NO_COVERAGE_ALL_SIX_FALSE",
+      "oldCoverage": [
+        {
+          "source": "Legacy Surveys DR10 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDESI-Legacy-Surveys%2FDR10%2Fcolor&width=384&height=384&projection=TAN&ra=77.11504&dec=-69.42398&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "DECaPS DR2 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDECaPS%2FDR2%2Fcolor&width=384&height=384&projection=TAN&ra=77.11504&dec=-69.42398&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "Pan-STARRS1 DR1 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-z-zg-g&width=384&height=384&projection=TAN&ra=77.11504&dec=-69.42398&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "VPHAS+ DR4 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=384&height=384&projection=TAN&ra=77.11504&dec=-69.42398&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "NSNS DR0.2 H-alpha",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=simg.de%2FP%2FNSNS%2FDR0_2%2Fhalpha&width=384&height=384&projection=TAN&ra=77.11504&dec=-69.42398&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "IPHAS DR2 H-alpha",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FIPHAS%2FDR2%2FHalpha&width=384&height=384&projection=TAN&ra=77.11504&dec=-69.42398&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        }
+      ],
+      "oldQuality": "No survey cutout shows usable coverage at the HASH coordinate: Legacy DR10/DECaPS DR2/PS1 DR1/VPHAS+ DR4 color and NSNS/IPHAS H-alpha are blank or uniform (no stars at center) in the contact sheet; morphology cannot be assessed.",
+      "oldHold": "No inspected non-AstroBin image shows clear centered morphology (even under relaxed provisional criteria) with confirmed identity and explicit license; dedicated name search found no adoptable licensed dedicated image.",
+      "permissionCandidate": null,
+      "alternativeDSS2": {
+        "id": 7509,
+        "center": 5141,
+        "ra": 76.5535,
+        "dec": -69.5197,
+        "fov": 1.16,
+        "size": 2048,
+        "sha": "824c28335b8fd0e53a34cc1f932ed138984d5e33a1be9a12351a6d77d01ebab8",
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=2048&height=2048&projection=TAN&fov=1.160000&ra=76.5535000&dec=-69.5197000&coordsys=icrs&format=jpg",
+        "review": "baseline_no_secure_morphology",
+        "centered": false,
+        "major": null,
+        "centerOffsetArcsec": 789.6284957102577,
+        "geometryPass": false,
+        "source": "CDS/P/DSS2/color",
+        "rights": "DSS images/derived products CC BY-NC-SA 4.0 according to A official STScI policy; CDS HiPS ODbL distinct; prior A exact metadata was blue layer, policy applies DSS broadly",
+        "licenseEvidence": "https://archive.stsci.edu/publishing/data-use",
+        "oldImageEvidence": "first-pass-dss2-review-20261221.json all JPEG hashes/dimensions verified and coordinate-marked sheets reviewed; no secure morphology; no current visual QA",
+        "decision": "HOLD_OFFCENTER_GROUP_SOURCE_NEEDS_TARGET_CROP"
+      },
+      "alternativeHST": null,
+      "otherMOC": [
+        "legacy11",
+        "sky"
+      ],
+      "decision": "RECLASSIFY_NO_COVERAGE_SIX_WITH_DSS2_GROUP_CROP_LEAD",
+      "reason": "Existing 1134 source-coverage flags all false; correct weak-signal category mismatch. MOC coverage alone not image. No new image retrieval or auto-adoption."
+    },
+    {
+      "id": 7530,
+      "name": "",
+      "png": null,
+      "hashStatus": "P",
+      "ra": 79.56283,
+      "dec": -69.27259,
+      "major": null,
+      "minor": null,
+      "oldAudit": "pnmap-image-search-20261226-1134.json",
+      "oldDisposition": "NO_COVERAGE_ALL_SIX_FALSE",
+      "oldCoverage": [
+        {
+          "source": "Legacy Surveys DR10 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDESI-Legacy-Surveys%2FDR10%2Fcolor&width=384&height=384&projection=TAN&ra=79.56283&dec=-69.27259&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "DECaPS DR2 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDECaPS%2FDR2%2Fcolor&width=384&height=384&projection=TAN&ra=79.56283&dec=-69.27259&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "Pan-STARRS1 DR1 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-z-zg-g&width=384&height=384&projection=TAN&ra=79.56283&dec=-69.27259&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "VPHAS+ DR4 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=384&height=384&projection=TAN&ra=79.56283&dec=-69.27259&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "NSNS DR0.2 H-alpha",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=simg.de%2FP%2FNSNS%2FDR0_2%2Fhalpha&width=384&height=384&projection=TAN&ra=79.56283&dec=-69.27259&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "IPHAS DR2 H-alpha",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FIPHAS%2FDR2%2FHalpha&width=384&height=384&projection=TAN&ra=79.56283&dec=-69.27259&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        }
+      ],
+      "oldQuality": "No survey cutout shows usable coverage at the HASH coordinate: Legacy DR10/DECaPS DR2/PS1 DR1/VPHAS+ DR4 color and NSNS/IPHAS H-alpha are blank or uniform (no stars at center) in the contact sheet; morphology cannot be assessed.",
+      "oldHold": "No inspected non-AstroBin image shows clear centered morphology (even under relaxed provisional criteria) with confirmed identity and explicit license; dedicated name search found no adoptable licensed dedicated image.",
+      "permissionCandidate": null,
+      "alternativeDSS2": {
+        "id": 7530,
+        "center": 5134,
+        "ra": 78.74142,
+        "dec": -69.5701,
+        "fov": 1.16,
+        "size": 2048,
+        "sha": "37b78c3772462f34c2b6feda9c8a6b4811a0a675a9e31615e58f253533aa8e13",
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=2048&height=2048&projection=TAN&fov=1.160000&ra=78.7414200&dec=-69.5701000&coordsys=icrs&format=jpg",
+        "review": "baseline_no_secure_morphology",
+        "centered": false,
+        "major": null,
+        "centerOffsetArcsec": 1497.4771207061963,
+        "geometryPass": false,
+        "source": "CDS/P/DSS2/color",
+        "rights": "DSS images/derived products CC BY-NC-SA 4.0 according to A official STScI policy; CDS HiPS ODbL distinct; prior A exact metadata was blue layer, policy applies DSS broadly",
+        "licenseEvidence": "https://archive.stsci.edu/publishing/data-use",
+        "oldImageEvidence": "first-pass-dss2-review-20261221.json all JPEG hashes/dimensions verified and coordinate-marked sheets reviewed; no secure morphology; no current visual QA",
+        "decision": "HOLD_OFFCENTER_GROUP_SOURCE_NEEDS_TARGET_CROP"
+      },
+      "alternativeHST": {
+        "source": "hstcolor",
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FHST%2Fcolor&width=640&height=640&projection=TAN&ra=79.5628300&dec=-69.2725900&fov=0.0046667&coordsys=icrs&format=png",
+        "fov": 0.004666666666666666,
+        "sha256": "22299f5be5b959ee93b93fd0a87a3117c8ad6652be860edc0824cc1b9e967ad4",
+        "dimensions": [
+          640,
+          640
+        ],
+        "quality": {
+          "opaque": 1,
+          "zero": 0,
+          "nearWhite": 0
+        },
+        "oldDecision": "hold",
+        "oldReason": "強い色偏り，飽和や欠損，または確かな星雲形態の判別不能",
+        "decision": "HOLD_OLD_COMBINED_QUALITY_OR_COVERAGE_REASON; no individually proven safe center",
+        "rights": "STScI public HST observations generally CC0 via official data-use policy, individual observation provenance unresolved, experimental CDS HiPS ODbL; preserve exact source credit and no new image requests"
+      },
+      "otherMOC": [
+        "hstcolor",
+        "hstha",
+        "legacy11",
+        "sky"
+      ],
+      "decision": "RECLASSIFY_NO_COVERAGE_SIX_WITH_DSS2_GROUP_CROP_LEAD",
+      "reason": "Existing 1134 source-coverage flags all false; correct weak-signal category mismatch. MOC coverage alone not image. No new image retrieval or auto-adoption."
+    },
+    {
+      "id": 7532,
+      "name": "",
+      "png": null,
+      "hashStatus": "P",
+      "ra": 79.26063,
+      "dec": -69.38456,
+      "major": null,
+      "minor": null,
+      "oldAudit": "pnmap-image-search-20261226-1134.json",
+      "oldDisposition": "NO_COVERAGE_ALL_SIX_FALSE",
+      "oldCoverage": [
+        {
+          "source": "Legacy Surveys DR10 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDESI-Legacy-Surveys%2FDR10%2Fcolor&width=384&height=384&projection=TAN&ra=79.26063&dec=-69.38456&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "DECaPS DR2 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDECaPS%2FDR2%2Fcolor&width=384&height=384&projection=TAN&ra=79.26063&dec=-69.38456&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "Pan-STARRS1 DR1 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-z-zg-g&width=384&height=384&projection=TAN&ra=79.26063&dec=-69.38456&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "VPHAS+ DR4 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=384&height=384&projection=TAN&ra=79.26063&dec=-69.38456&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "NSNS DR0.2 H-alpha",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=simg.de%2FP%2FNSNS%2FDR0_2%2Fhalpha&width=384&height=384&projection=TAN&ra=79.26063&dec=-69.38456&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "IPHAS DR2 H-alpha",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FIPHAS%2FDR2%2FHalpha&width=384&height=384&projection=TAN&ra=79.26063&dec=-69.38456&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        }
+      ],
+      "oldQuality": "No survey cutout shows usable coverage at the HASH coordinate: Legacy DR10/DECaPS DR2/PS1 DR1/VPHAS+ DR4 color and NSNS/IPHAS H-alpha are blank or uniform (no stars at center) in the contact sheet; morphology cannot be assessed.",
+      "oldHold": "No inspected non-AstroBin image shows clear centered morphology (even under relaxed provisional criteria) with confirmed identity and explicit license; dedicated name search found no adoptable licensed dedicated image.",
+      "permissionCandidate": null,
+      "alternativeDSS2": {
+        "id": 7532,
+        "center": 5134,
+        "ra": 78.74142,
+        "dec": -69.5701,
+        "fov": 1.16,
+        "size": 2048,
+        "sha": "37b78c3772462f34c2b6feda9c8a6b4811a0a675a9e31615e58f253533aa8e13",
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=2048&height=2048&projection=TAN&fov=1.160000&ra=78.7414200&dec=-69.5701000&coordsys=icrs&format=jpg",
+        "review": "baseline_no_secure_morphology",
+        "centered": false,
+        "major": null,
+        "centerOffsetArcsec": 937.6934519019254,
+        "geometryPass": false,
+        "source": "CDS/P/DSS2/color",
+        "rights": "DSS images/derived products CC BY-NC-SA 4.0 according to A official STScI policy; CDS HiPS ODbL distinct; prior A exact metadata was blue layer, policy applies DSS broadly",
+        "licenseEvidence": "https://archive.stsci.edu/publishing/data-use",
+        "oldImageEvidence": "first-pass-dss2-review-20261221.json all JPEG hashes/dimensions verified and coordinate-marked sheets reviewed; no secure morphology; no current visual QA",
+        "decision": "HOLD_OFFCENTER_GROUP_SOURCE_NEEDS_TARGET_CROP"
+      },
+      "alternativeHST": null,
+      "otherMOC": [
+        "legacy11",
+        "sky"
+      ],
+      "decision": "RECLASSIFY_NO_COVERAGE_SIX_WITH_DSS2_GROUP_CROP_LEAD",
+      "reason": "Existing 1134 source-coverage flags all false; correct weak-signal category mismatch. MOC coverage alone not image. No new image retrieval or auto-adoption."
+    },
+    {
+      "id": 7534,
+      "name": "",
+      "png": null,
+      "hashStatus": "P",
+      "ra": 79.28863,
+      "dec": -69.59313,
+      "major": null,
+      "minor": null,
+      "oldAudit": "pnmap-image-search-20261226-1134.json",
+      "oldDisposition": "NO_COVERAGE_ALL_SIX_FALSE",
+      "oldCoverage": [
+        {
+          "source": "Legacy Surveys DR10 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDESI-Legacy-Surveys%2FDR10%2Fcolor&width=384&height=384&projection=TAN&ra=79.28863&dec=-69.59313&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "DECaPS DR2 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDECaPS%2FDR2%2Fcolor&width=384&height=384&projection=TAN&ra=79.28863&dec=-69.59313&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "Pan-STARRS1 DR1 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-z-zg-g&width=384&height=384&projection=TAN&ra=79.28863&dec=-69.59313&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "VPHAS+ DR4 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=384&height=384&projection=TAN&ra=79.28863&dec=-69.59313&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "NSNS DR0.2 H-alpha",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=simg.de%2FP%2FNSNS%2FDR0_2%2Fhalpha&width=384&height=384&projection=TAN&ra=79.28863&dec=-69.59313&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "IPHAS DR2 H-alpha",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FIPHAS%2FDR2%2FHalpha&width=384&height=384&projection=TAN&ra=79.28863&dec=-69.59313&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        }
+      ],
+      "oldQuality": "No survey cutout shows usable coverage at the HASH coordinate: Legacy DR10/DECaPS DR2/PS1 DR1/VPHAS+ DR4 color and NSNS/IPHAS H-alpha are blank or uniform (no stars at center) in the contact sheet; morphology cannot be assessed.",
+      "oldHold": "No inspected non-AstroBin image shows clear centered morphology (even under relaxed provisional criteria) with confirmed identity and explicit license; dedicated name search found no adoptable licensed dedicated image.",
+      "permissionCandidate": null,
+      "alternativeDSS2": {
+        "id": 7534,
+        "center": 5134,
+        "ra": 78.74142,
+        "dec": -69.5701,
+        "fov": 1.16,
+        "size": 2048,
+        "sha": "37b78c3772462f34c2b6feda9c8a6b4811a0a675a9e31615e58f253533aa8e13",
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=2048&height=2048&projection=TAN&fov=1.160000&ra=78.7414200&dec=-69.5701000&coordsys=icrs&format=jpg",
+        "review": "baseline_no_secure_morphology",
+        "centered": false,
+        "major": null,
+        "centerOffsetArcsec": 691.878389606604,
+        "geometryPass": false,
+        "source": "CDS/P/DSS2/color",
+        "rights": "DSS images/derived products CC BY-NC-SA 4.0 according to A official STScI policy; CDS HiPS ODbL distinct; prior A exact metadata was blue layer, policy applies DSS broadly",
+        "licenseEvidence": "https://archive.stsci.edu/publishing/data-use",
+        "oldImageEvidence": "first-pass-dss2-review-20261221.json all JPEG hashes/dimensions verified and coordinate-marked sheets reviewed; no secure morphology; no current visual QA",
+        "decision": "HOLD_OFFCENTER_GROUP_SOURCE_NEEDS_TARGET_CROP"
+      },
+      "alternativeHST": null,
+      "otherMOC": [
+        "legacy11",
+        "sky"
+      ],
+      "decision": "RECLASSIFY_NO_COVERAGE_SIX_WITH_DSS2_GROUP_CROP_LEAD",
+      "reason": "Existing 1134 source-coverage flags all false; correct weak-signal category mismatch. MOC coverage alone not image. No new image retrieval or auto-adoption."
+    },
+    {
+      "id": 7560,
+      "name": "",
+      "png": null,
+      "hashStatus": "P",
+      "ra": 80.149,
+      "dec": -68.81696,
+      "major": null,
+      "minor": null,
+      "oldAudit": "pnmap-image-search-20261226-1134.json",
+      "oldDisposition": "NO_COVERAGE_ALL_SIX_FALSE",
+      "oldCoverage": [
+        {
+          "source": "Legacy Surveys DR10 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDESI-Legacy-Surveys%2FDR10%2Fcolor&width=384&height=384&projection=TAN&ra=80.149&dec=-68.81696&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "DECaPS DR2 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDECaPS%2FDR2%2Fcolor&width=384&height=384&projection=TAN&ra=80.149&dec=-68.81696&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "Pan-STARRS1 DR1 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-z-zg-g&width=384&height=384&projection=TAN&ra=80.149&dec=-68.81696&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "VPHAS+ DR4 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=384&height=384&projection=TAN&ra=80.149&dec=-68.81696&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "NSNS DR0.2 H-alpha",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=simg.de%2FP%2FNSNS%2FDR0_2%2Fhalpha&width=384&height=384&projection=TAN&ra=80.149&dec=-68.81696&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "IPHAS DR2 H-alpha",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FIPHAS%2FDR2%2FHalpha&width=384&height=384&projection=TAN&ra=80.149&dec=-68.81696&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        }
+      ],
+      "oldQuality": "No survey cutout shows usable coverage at the HASH coordinate: Legacy DR10/DECaPS DR2/PS1 DR1/VPHAS+ DR4 color and NSNS/IPHAS H-alpha are blank or uniform (no stars at center) in the contact sheet; morphology cannot be assessed.",
+      "oldHold": "No inspected non-AstroBin image shows clear centered morphology (even under relaxed provisional criteria) with confirmed identity and explicit license; dedicated name search found no adoptable licensed dedicated image.",
+      "permissionCandidate": null,
+      "alternativeDSS2": {
+        "id": 7560,
+        "center": 7324,
+        "ra": 80.95258,
+        "dec": -69.206,
+        "fov": 1.16,
+        "size": 2048,
+        "sha": "238d6fcdaef6fd65287237cef6370bca1898f5726de984e1808e3e7a63c4629c",
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=2048&height=2048&projection=TAN&fov=1.160000&ra=80.9525800&dec=-69.2060000&coordsys=icrs&format=jpg",
+        "review": "baseline_no_secure_morphology",
+        "centered": false,
+        "major": null,
+        "centerOffsetArcsec": 1747.644482112394,
+        "geometryPass": false,
+        "source": "CDS/P/DSS2/color",
+        "rights": "DSS images/derived products CC BY-NC-SA 4.0 according to A official STScI policy; CDS HiPS ODbL distinct; prior A exact metadata was blue layer, policy applies DSS broadly",
+        "licenseEvidence": "https://archive.stsci.edu/publishing/data-use",
+        "oldImageEvidence": "first-pass-dss2-review-20261221.json all JPEG hashes/dimensions verified and coordinate-marked sheets reviewed; no secure morphology; no current visual QA",
+        "decision": "HOLD_OFFCENTER_GROUP_SOURCE_NEEDS_TARGET_CROP"
+      },
+      "alternativeHST": null,
+      "otherMOC": [
+        "legacy11",
+        "sky"
+      ],
+      "decision": "RECLASSIFY_NO_COVERAGE_SIX_WITH_DSS2_GROUP_CROP_LEAD",
+      "reason": "Existing 1134 source-coverage flags all false; correct weak-signal category mismatch. MOC coverage alone not image. No new image retrieval or auto-adoption."
+    },
+    {
+      "id": 7572,
+      "name": "",
+      "png": null,
+      "hashStatus": "P",
+      "ra": 80.14479,
+      "dec": -68.58837,
+      "major": null,
+      "minor": null,
+      "oldAudit": "pnmap-image-search-20261226-1134.json",
+      "oldDisposition": "NO_COVERAGE_ALL_SIX_FALSE",
+      "oldCoverage": [
+        {
+          "source": "Legacy Surveys DR10 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDESI-Legacy-Surveys%2FDR10%2Fcolor&width=384&height=384&projection=TAN&ra=80.14479&dec=-68.58837&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "DECaPS DR2 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDECaPS%2FDR2%2Fcolor&width=384&height=384&projection=TAN&ra=80.14479&dec=-68.58837&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "Pan-STARRS1 DR1 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-z-zg-g&width=384&height=384&projection=TAN&ra=80.14479&dec=-68.58837&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "VPHAS+ DR4 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=384&height=384&projection=TAN&ra=80.14479&dec=-68.58837&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "NSNS DR0.2 H-alpha",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=simg.de%2FP%2FNSNS%2FDR0_2%2Fhalpha&width=384&height=384&projection=TAN&ra=80.14479&dec=-68.58837&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "IPHAS DR2 H-alpha",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FIPHAS%2FDR2%2FHalpha&width=384&height=384&projection=TAN&ra=80.14479&dec=-68.58837&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        }
+      ],
+      "oldQuality": "No survey cutout shows usable coverage at the HASH coordinate: Legacy DR10/DECaPS DR2/PS1 DR1/VPHAS+ DR4 color and NSNS/IPHAS H-alpha are blank or uniform (no stars at center) in the contact sheet; morphology cannot be assessed.",
+      "oldHold": "No inspected non-AstroBin image shows clear centered morphology (even under relaxed provisional criteria) with confirmed identity and explicit license; dedicated name search found no adoptable licensed dedicated image.",
+      "permissionCandidate": null,
+      "alternativeDSS2": {
+        "id": 7572,
+        "center": 7399,
+        "ra": 80.64692,
+        "dec": -68.40703,
+        "fov": 1.16,
+        "size": 2048,
+        "sha": "c7a8abe2cf0344e9b801cafa444c6b7955b11b2c72ef90ce81aa36f9fa0c24cd",
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=2048&height=2048&projection=TAN&fov=1.160000&ra=80.6469200&dec=-68.4070300&coordsys=icrs&format=jpg",
+        "review": "baseline_no_secure_morphology",
+        "centered": false,
+        "major": null,
+        "centerOffsetArcsec": 928.2621103610882,
+        "geometryPass": false,
+        "source": "CDS/P/DSS2/color",
+        "rights": "DSS images/derived products CC BY-NC-SA 4.0 according to A official STScI policy; CDS HiPS ODbL distinct; prior A exact metadata was blue layer, policy applies DSS broadly",
+        "licenseEvidence": "https://archive.stsci.edu/publishing/data-use",
+        "oldImageEvidence": "first-pass-dss2-review-20261221.json all JPEG hashes/dimensions verified and coordinate-marked sheets reviewed; no secure morphology; no current visual QA",
+        "decision": "HOLD_OFFCENTER_GROUP_SOURCE_NEEDS_TARGET_CROP"
+      },
+      "alternativeHST": null,
+      "otherMOC": [
+        "legacy11",
+        "sky"
+      ],
+      "decision": "RECLASSIFY_NO_COVERAGE_SIX_WITH_DSS2_GROUP_CROP_LEAD",
+      "reason": "Existing 1134 source-coverage flags all false; correct weak-signal category mismatch. MOC coverage alone not image. No new image retrieval or auto-adoption."
+    },
+    {
+      "id": 7635,
+      "name": "",
+      "png": null,
+      "hashStatus": "P",
+      "ra": 74.46483,
+      "dec": -69.55919,
+      "major": null,
+      "minor": null,
+      "oldAudit": "pnmap-image-search-20261226-1134.json",
+      "oldDisposition": "NO_COVERAGE_ALL_SIX_FALSE",
+      "oldCoverage": [
+        {
+          "source": "Legacy Surveys DR10 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDESI-Legacy-Surveys%2FDR10%2Fcolor&width=384&height=384&projection=TAN&ra=74.46483&dec=-69.55919&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "DECaPS DR2 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDECaPS%2FDR2%2Fcolor&width=384&height=384&projection=TAN&ra=74.46483&dec=-69.55919&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "Pan-STARRS1 DR1 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-z-zg-g&width=384&height=384&projection=TAN&ra=74.46483&dec=-69.55919&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "VPHAS+ DR4 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=384&height=384&projection=TAN&ra=74.46483&dec=-69.55919&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "NSNS DR0.2 H-alpha",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=simg.de%2FP%2FNSNS%2FDR0_2%2Fhalpha&width=384&height=384&projection=TAN&ra=74.46483&dec=-69.55919&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "IPHAS DR2 H-alpha",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FIPHAS%2FDR2%2FHalpha&width=384&height=384&projection=TAN&ra=74.46483&dec=-69.55919&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        }
+      ],
+      "oldQuality": "No survey cutout shows usable coverage at the HASH coordinate: Legacy DR10/DECaPS DR2/PS1 DR1/VPHAS+ DR4 color and NSNS/IPHAS H-alpha are blank or uniform (no stars at center) in the contact sheet; morphology cannot be assessed.",
+      "oldHold": "No inspected non-AstroBin image shows clear centered morphology (even under relaxed provisional criteria) with confirmed identity and explicit license; dedicated name search found no adoptable licensed dedicated image.",
+      "permissionCandidate": null,
+      "alternativeDSS2": null,
+      "alternativeHST": null,
+      "otherMOC": [
+        "legacy11",
+        "sky",
+        "legacy10"
+      ],
+      "decision": "RECLASSIFY_NO_COVERAGE_SIX_NO_EXISTING_ADOPTABLE_SOURCE",
+      "reason": "Existing 1134 source-coverage flags all false; correct weak-signal category mismatch. MOC coverage alone not image. No new image retrieval or auto-adoption."
+    },
+    {
+      "id": 7658,
+      "name": "",
+      "png": null,
+      "hashStatus": "P",
+      "ra": 75.94017,
+      "dec": -69.06157,
+      "major": null,
+      "minor": null,
+      "oldAudit": "pnmap-image-search-20261226-1134.json",
+      "oldDisposition": "NO_COVERAGE_ALL_SIX_FALSE",
+      "oldCoverage": [
+        {
+          "source": "Legacy Surveys DR10 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDESI-Legacy-Surveys%2FDR10%2Fcolor&width=384&height=384&projection=TAN&ra=75.94017&dec=-69.06157&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "DECaPS DR2 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDECaPS%2FDR2%2Fcolor&width=384&height=384&projection=TAN&ra=75.94017&dec=-69.06157&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "Pan-STARRS1 DR1 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-z-zg-g&width=384&height=384&projection=TAN&ra=75.94017&dec=-69.06157&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "VPHAS+ DR4 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=384&height=384&projection=TAN&ra=75.94017&dec=-69.06157&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "NSNS DR0.2 H-alpha",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=simg.de%2FP%2FNSNS%2FDR0_2%2Fhalpha&width=384&height=384&projection=TAN&ra=75.94017&dec=-69.06157&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "IPHAS DR2 H-alpha",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FIPHAS%2FDR2%2FHalpha&width=384&height=384&projection=TAN&ra=75.94017&dec=-69.06157&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        }
+      ],
+      "oldQuality": "No survey cutout shows usable coverage at the HASH coordinate: Legacy DR10/DECaPS DR2/PS1 DR1/VPHAS+ DR4 color and NSNS/IPHAS H-alpha are blank or uniform (no stars at center) in the contact sheet; morphology cannot be assessed.",
+      "oldHold": "No inspected non-AstroBin image shows clear centered morphology (even under relaxed provisional criteria) with confirmed identity and explicit license; dedicated name search found no adoptable licensed dedicated image.",
+      "permissionCandidate": null,
+      "alternativeDSS2": {
+        "id": 7658,
+        "center": 7625,
+        "ra": 76.11542,
+        "dec": -68.96983,
+        "fov": 1.16,
+        "size": 2048,
+        "sha": "28b4bba2140ed0e051a60565fc409bfe328e3b20a59fec77c4199029cdc6c906",
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=2048&height=2048&projection=TAN&fov=1.160000&ra=76.1154200&dec=-68.9698300&coordsys=icrs&format=jpg",
+        "review": "baseline_no_secure_morphology",
+        "centered": false,
+        "major": null,
+        "centerOffsetArcsec": 399.88385308726146,
+        "geometryPass": false,
+        "source": "CDS/P/DSS2/color",
+        "rights": "DSS images/derived products CC BY-NC-SA 4.0 according to A official STScI policy; CDS HiPS ODbL distinct; prior A exact metadata was blue layer, policy applies DSS broadly",
+        "licenseEvidence": "https://archive.stsci.edu/publishing/data-use",
+        "oldImageEvidence": "first-pass-dss2-review-20261221.json all JPEG hashes/dimensions verified and coordinate-marked sheets reviewed; no secure morphology; no current visual QA",
+        "decision": "HOLD_OFFCENTER_GROUP_SOURCE_NEEDS_TARGET_CROP"
+      },
+      "alternativeHST": null,
+      "otherMOC": [
+        "legacy11",
+        "sky"
+      ],
+      "decision": "RECLASSIFY_NO_COVERAGE_SIX_WITH_DSS2_GROUP_CROP_LEAD",
+      "reason": "Existing 1134 source-coverage flags all false; correct weak-signal category mismatch. MOC coverage alone not image. No new image retrieval or auto-adoption."
+    },
+    {
+      "id": 7668,
+      "name": "",
+      "png": null,
+      "hashStatus": "P",
+      "ra": 74.62617,
+      "dec": -68.87078,
+      "major": null,
+      "minor": null,
+      "oldAudit": "pnmap-image-search-20261226-1134.json",
+      "oldDisposition": "NO_COVERAGE_ALL_SIX_FALSE",
+      "oldCoverage": [
+        {
+          "source": "Legacy Surveys DR10 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDESI-Legacy-Surveys%2FDR10%2Fcolor&width=384&height=384&projection=TAN&ra=74.62617&dec=-68.87078&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "DECaPS DR2 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDECaPS%2FDR2%2Fcolor&width=384&height=384&projection=TAN&ra=74.62617&dec=-68.87078&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "Pan-STARRS1 DR1 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-z-zg-g&width=384&height=384&projection=TAN&ra=74.62617&dec=-68.87078&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "VPHAS+ DR4 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=384&height=384&projection=TAN&ra=74.62617&dec=-68.87078&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "NSNS DR0.2 H-alpha",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=simg.de%2FP%2FNSNS%2FDR0_2%2Fhalpha&width=384&height=384&projection=TAN&ra=74.62617&dec=-68.87078&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "IPHAS DR2 H-alpha",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FIPHAS%2FDR2%2FHalpha&width=384&height=384&projection=TAN&ra=74.62617&dec=-68.87078&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        }
+      ],
+      "oldQuality": "No survey cutout shows usable coverage at the HASH coordinate: Legacy DR10/DECaPS DR2/PS1 DR1/VPHAS+ DR4 color and NSNS/IPHAS H-alpha are blank or uniform (no stars at center) in the contact sheet; morphology cannot be assessed.",
+      "oldHold": "No inspected non-AstroBin image shows clear centered morphology (even under relaxed provisional criteria) with confirmed identity and explicit license; dedicated name search found no adoptable licensed dedicated image.",
+      "permissionCandidate": null,
+      "alternativeDSS2": null,
+      "alternativeHST": null,
+      "otherMOC": [
+        "legacy11",
+        "sky",
+        "legacy10"
+      ],
+      "decision": "RECLASSIFY_NO_COVERAGE_SIX_NO_EXISTING_ADOPTABLE_SOURCE",
+      "reason": "Existing 1134 source-coverage flags all false; correct weak-signal category mismatch. MOC coverage alone not image. No new image retrieval or auto-adoption."
+    },
+    {
+      "id": 7669,
+      "name": "RP1809",
+      "png": null,
+      "hashStatus": "P",
+      "ra": 74.90629,
+      "dec": -68.83853,
+      "major": null,
+      "minor": null,
+      "oldAudit": "pnmap-image-search-20261226-1134.json",
+      "oldDisposition": "NO_COVERAGE_ALL_SIX_FALSE",
+      "oldCoverage": [
+        {
+          "source": "Legacy Surveys DR10 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDESI-Legacy-Surveys%2FDR10%2Fcolor&width=384&height=384&projection=TAN&ra=74.90629&dec=-68.83853&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "DECaPS DR2 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDECaPS%2FDR2%2Fcolor&width=384&height=384&projection=TAN&ra=74.90629&dec=-68.83853&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "Pan-STARRS1 DR1 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-z-zg-g&width=384&height=384&projection=TAN&ra=74.90629&dec=-68.83853&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "VPHAS+ DR4 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=384&height=384&projection=TAN&ra=74.90629&dec=-68.83853&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "NSNS DR0.2 H-alpha",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=simg.de%2FP%2FNSNS%2FDR0_2%2Fhalpha&width=384&height=384&projection=TAN&ra=74.90629&dec=-68.83853&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "IPHAS DR2 H-alpha",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FIPHAS%2FDR2%2FHalpha&width=384&height=384&projection=TAN&ra=74.90629&dec=-68.83853&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        }
+      ],
+      "oldQuality": "No survey cutout shows usable coverage at the HASH coordinate: Legacy DR10/DECaPS DR2/PS1 DR1/VPHAS+ DR4 color and NSNS/IPHAS H-alpha are blank or uniform (no stars at center) in the contact sheet; morphology cannot be assessed.",
+      "oldHold": "No inspected non-AstroBin image shows clear centered morphology (even under relaxed provisional criteria) with confirmed identity and explicit license; dedicated name search found no adoptable licensed dedicated image.",
+      "permissionCandidate": null,
+      "alternativeDSS2": null,
+      "alternativeHST": null,
+      "otherMOC": [
+        "legacy11",
+        "sky",
+        "legacy10"
+      ],
+      "decision": "RECLASSIFY_NO_COVERAGE_SIX_NO_EXISTING_ADOPTABLE_SOURCE",
+      "reason": "Existing 1134 source-coverage flags all false; correct weak-signal category mismatch. MOC coverage alone not image. No new image retrieval or auto-adoption."
+    },
+    {
+      "id": 7701,
+      "name": "",
+      "png": null,
+      "hashStatus": "P",
+      "ra": 85.91408,
+      "dec": -70.56769,
+      "major": null,
+      "minor": null,
+      "oldAudit": "pnmap-image-search-20261226-1134.json",
+      "oldDisposition": "NO_COVERAGE_ALL_SIX_FALSE",
+      "oldCoverage": [
+        {
+          "source": "Legacy Surveys DR10 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDESI-Legacy-Surveys%2FDR10%2Fcolor&width=384&height=384&projection=TAN&ra=85.91408&dec=-70.56769&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "DECaPS DR2 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDECaPS%2FDR2%2Fcolor&width=384&height=384&projection=TAN&ra=85.91408&dec=-70.56769&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "Pan-STARRS1 DR1 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-z-zg-g&width=384&height=384&projection=TAN&ra=85.91408&dec=-70.56769&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "VPHAS+ DR4 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=384&height=384&projection=TAN&ra=85.91408&dec=-70.56769&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "NSNS DR0.2 H-alpha",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=simg.de%2FP%2FNSNS%2FDR0_2%2Fhalpha&width=384&height=384&projection=TAN&ra=85.91408&dec=-70.56769&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "IPHAS DR2 H-alpha",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FIPHAS%2FDR2%2FHalpha&width=384&height=384&projection=TAN&ra=85.91408&dec=-70.56769&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        }
+      ],
+      "oldQuality": "No survey cutout shows usable coverage at the HASH coordinate: Legacy DR10/DECaPS DR2/PS1 DR1/VPHAS+ DR4 color and NSNS/IPHAS H-alpha are blank or uniform (no stars at center) in the contact sheet; morphology cannot be assessed.",
+      "oldHold": "No inspected non-AstroBin image shows clear centered morphology (even under relaxed provisional criteria) with confirmed identity and explicit license; dedicated name search found no adoptable licensed dedicated image.",
+      "permissionCandidate": null,
+      "alternativeDSS2": {
+        "id": 7701,
+        "center": 7184,
+        "ra": 86.59854,
+        "dec": -70.43218,
+        "fov": 1.16,
+        "size": 2048,
+        "sha": "728d2895900ee9b4a17955c254984f51eb4ad580cb3ad0a2809fdd22c75f092c",
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=2048&height=2048&projection=TAN&fov=1.160000&ra=86.5985400&dec=-70.4321800&coordsys=icrs&format=jpg",
+        "review": "baseline_no_secure_morphology",
+        "centered": false,
+        "major": null,
+        "centerOffsetArcsec": 953.9463202400904,
+        "geometryPass": false,
+        "source": "CDS/P/DSS2/color",
+        "rights": "DSS images/derived products CC BY-NC-SA 4.0 according to A official STScI policy; CDS HiPS ODbL distinct; prior A exact metadata was blue layer, policy applies DSS broadly",
+        "licenseEvidence": "https://archive.stsci.edu/publishing/data-use",
+        "oldImageEvidence": "first-pass-dss2-review-20261221.json all JPEG hashes/dimensions verified and coordinate-marked sheets reviewed; no secure morphology; no current visual QA",
+        "decision": "HOLD_OFFCENTER_GROUP_SOURCE_NEEDS_TARGET_CROP"
+      },
+      "alternativeHST": null,
+      "otherMOC": [
+        "legacy11",
+        "sky"
+      ],
+      "decision": "RECLASSIFY_NO_COVERAGE_SIX_WITH_DSS2_GROUP_CROP_LEAD",
+      "reason": "Existing 1134 source-coverage flags all false; correct weak-signal category mismatch. MOC coverage alone not image. No new image retrieval or auto-adoption."
+    },
+    {
+      "id": 7702,
+      "name": "",
+      "png": null,
+      "hashStatus": "P",
+      "ra": 84.56908,
+      "dec": -70.70091,
+      "major": null,
+      "minor": null,
+      "oldAudit": "pnmap-image-search-20261226-1134.json",
+      "oldDisposition": "NO_COVERAGE_ALL_SIX_FALSE",
+      "oldCoverage": [
+        {
+          "source": "Legacy Surveys DR10 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDESI-Legacy-Surveys%2FDR10%2Fcolor&width=384&height=384&projection=TAN&ra=84.56908&dec=-70.70091&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "DECaPS DR2 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDECaPS%2FDR2%2Fcolor&width=384&height=384&projection=TAN&ra=84.56908&dec=-70.70091&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "Pan-STARRS1 DR1 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-z-zg-g&width=384&height=384&projection=TAN&ra=84.56908&dec=-70.70091&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "VPHAS+ DR4 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=384&height=384&projection=TAN&ra=84.56908&dec=-70.70091&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "NSNS DR0.2 H-alpha",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=simg.de%2FP%2FNSNS%2FDR0_2%2Fhalpha&width=384&height=384&projection=TAN&ra=84.56908&dec=-70.70091&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "IPHAS DR2 H-alpha",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FIPHAS%2FDR2%2FHalpha&width=384&height=384&projection=TAN&ra=84.56908&dec=-70.70091&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        }
+      ],
+      "oldQuality": "No survey cutout shows usable coverage at the HASH coordinate: Legacy DR10/DECaPS DR2/PS1 DR1/VPHAS+ DR4 color and NSNS/IPHAS H-alpha are blank or uniform (no stars at center) in the contact sheet; morphology cannot be assessed.",
+      "oldHold": "No inspected non-AstroBin image shows clear centered morphology (even under relaxed provisional criteria) with confirmed identity and explicit license; dedicated name search found no adoptable licensed dedicated image.",
+      "permissionCandidate": null,
+      "alternativeDSS2": {
+        "id": 7702,
+        "center": 5146,
+        "ra": 84.33629,
+        "dec": -70.6722,
+        "fov": 1.16,
+        "size": 2048,
+        "sha": "be6ad2614d81bb8d92d49001443f04f3e7c4e793635959d44347a7f10ee4cd7f",
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=2048&height=2048&projection=TAN&fov=1.160000&ra=84.3362900&dec=-70.6722000&coordsys=icrs&format=jpg",
+        "review": "baseline_no_secure_morphology",
+        "centered": false,
+        "major": null,
+        "centerOffsetArcsec": 295.6290385681183,
+        "geometryPass": false,
+        "source": "CDS/P/DSS2/color",
+        "rights": "DSS images/derived products CC BY-NC-SA 4.0 according to A official STScI policy; CDS HiPS ODbL distinct; prior A exact metadata was blue layer, policy applies DSS broadly",
+        "licenseEvidence": "https://archive.stsci.edu/publishing/data-use",
+        "oldImageEvidence": "first-pass-dss2-review-20261221.json all JPEG hashes/dimensions verified and coordinate-marked sheets reviewed; no secure morphology; no current visual QA",
+        "decision": "HOLD_OFFCENTER_GROUP_SOURCE_NEEDS_TARGET_CROP"
+      },
+      "alternativeHST": null,
+      "otherMOC": [
+        "legacy11",
+        "sky"
+      ],
+      "decision": "RECLASSIFY_NO_COVERAGE_SIX_WITH_DSS2_GROUP_CROP_LEAD",
+      "reason": "Existing 1134 source-coverage flags all false; correct weak-signal category mismatch. MOC coverage alone not image. No new image retrieval or auto-adoption."
+    },
+    {
+      "id": 7707,
+      "name": "",
+      "png": null,
+      "hashStatus": "P",
+      "ra": 81.74483,
+      "dec": -69.21497,
+      "major": null,
+      "minor": null,
+      "oldAudit": "pnmap-image-search-20261226-1134.json",
+      "oldDisposition": "NO_COVERAGE_ALL_SIX_FALSE",
+      "oldCoverage": [
+        {
+          "source": "Legacy Surveys DR10 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDESI-Legacy-Surveys%2FDR10%2Fcolor&width=384&height=384&projection=TAN&ra=81.74483&dec=-69.21497&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "DECaPS DR2 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDECaPS%2FDR2%2Fcolor&width=384&height=384&projection=TAN&ra=81.74483&dec=-69.21497&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "Pan-STARRS1 DR1 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-z-zg-g&width=384&height=384&projection=TAN&ra=81.74483&dec=-69.21497&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "VPHAS+ DR4 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=384&height=384&projection=TAN&ra=81.74483&dec=-69.21497&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "NSNS DR0.2 H-alpha",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=simg.de%2FP%2FNSNS%2FDR0_2%2Fhalpha&width=384&height=384&projection=TAN&ra=81.74483&dec=-69.21497&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "IPHAS DR2 H-alpha",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FIPHAS%2FDR2%2FHalpha&width=384&height=384&projection=TAN&ra=81.74483&dec=-69.21497&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        }
+      ],
+      "oldQuality": "No survey cutout shows usable coverage at the HASH coordinate: Legacy DR10/DECaPS DR2/PS1 DR1/VPHAS+ DR4 color and NSNS/IPHAS H-alpha are blank or uniform (no stars at center) in the contact sheet; morphology cannot be assessed.",
+      "oldHold": "No inspected non-AstroBin image shows clear centered morphology (even under relaxed provisional criteria) with confirmed identity and explicit license; dedicated name search found no adoptable licensed dedicated image.",
+      "permissionCandidate": null,
+      "alternativeDSS2": {
+        "id": 7707,
+        "center": 7324,
+        "ra": 80.95258,
+        "dec": -69.206,
+        "fov": 1.16,
+        "size": 2048,
+        "sha": "238d6fcdaef6fd65287237cef6370bca1898f5726de984e1808e3e7a63c4629c",
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=2048&height=2048&projection=TAN&fov=1.160000&ra=80.9525800&dec=-69.2060000&coordsys=icrs&format=jpg",
+        "review": "baseline_no_secure_morphology",
+        "centered": false,
+        "major": null,
+        "centerOffsetArcsec": 1012.6189353998922,
+        "geometryPass": false,
+        "source": "CDS/P/DSS2/color",
+        "rights": "DSS images/derived products CC BY-NC-SA 4.0 according to A official STScI policy; CDS HiPS ODbL distinct; prior A exact metadata was blue layer, policy applies DSS broadly",
+        "licenseEvidence": "https://archive.stsci.edu/publishing/data-use",
+        "oldImageEvidence": "first-pass-dss2-review-20261221.json all JPEG hashes/dimensions verified and coordinate-marked sheets reviewed; no secure morphology; no current visual QA",
+        "decision": "HOLD_OFFCENTER_GROUP_SOURCE_NEEDS_TARGET_CROP"
+      },
+      "alternativeHST": null,
+      "otherMOC": [
+        "legacy11",
+        "sky"
+      ],
+      "decision": "RECLASSIFY_NO_COVERAGE_SIX_WITH_DSS2_GROUP_CROP_LEAD",
+      "reason": "Existing 1134 source-coverage flags all false; correct weak-signal category mismatch. MOC coverage alone not image. No new image retrieval or auto-adoption."
+    },
+    {
+      "id": 7708,
+      "name": "",
+      "png": null,
+      "hashStatus": "P",
+      "ra": 81.00179,
+      "dec": -69.24305,
+      "major": null,
+      "minor": null,
+      "oldAudit": "pnmap-image-search-20261226-1134.json",
+      "oldDisposition": "NO_COVERAGE_ALL_SIX_FALSE",
+      "oldCoverage": [
+        {
+          "source": "Legacy Surveys DR10 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDESI-Legacy-Surveys%2FDR10%2Fcolor&width=384&height=384&projection=TAN&ra=81.00179&dec=-69.24305&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "DECaPS DR2 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDECaPS%2FDR2%2Fcolor&width=384&height=384&projection=TAN&ra=81.00179&dec=-69.24305&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "Pan-STARRS1 DR1 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-z-zg-g&width=384&height=384&projection=TAN&ra=81.00179&dec=-69.24305&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "VPHAS+ DR4 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=384&height=384&projection=TAN&ra=81.00179&dec=-69.24305&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "NSNS DR0.2 H-alpha",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=simg.de%2FP%2FNSNS%2FDR0_2%2Fhalpha&width=384&height=384&projection=TAN&ra=81.00179&dec=-69.24305&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "IPHAS DR2 H-alpha",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FIPHAS%2FDR2%2FHalpha&width=384&height=384&projection=TAN&ra=81.00179&dec=-69.24305&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        }
+      ],
+      "oldQuality": "No survey cutout shows usable coverage at the HASH coordinate: Legacy DR10/DECaPS DR2/PS1 DR1/VPHAS+ DR4 color and NSNS/IPHAS H-alpha are blank or uniform (no stars at center) in the contact sheet; morphology cannot be assessed.",
+      "oldHold": "No inspected non-AstroBin image shows clear centered morphology (even under relaxed provisional criteria) with confirmed identity and explicit license; dedicated name search found no adoptable licensed dedicated image.",
+      "permissionCandidate": null,
+      "alternativeDSS2": {
+        "id": 7708,
+        "center": 7324,
+        "ra": 80.95258,
+        "dec": -69.206,
+        "fov": 1.16,
+        "size": 2048,
+        "sha": "238d6fcdaef6fd65287237cef6370bca1898f5726de984e1808e3e7a63c4629c",
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=2048&height=2048&projection=TAN&fov=1.160000&ra=80.9525800&dec=-69.2060000&coordsys=icrs&format=jpg",
+        "review": "baseline_no_secure_morphology",
+        "centered": false,
+        "major": null,
+        "centerOffsetArcsec": 147.41833430503945,
+        "geometryPass": false,
+        "source": "CDS/P/DSS2/color",
+        "rights": "DSS images/derived products CC BY-NC-SA 4.0 according to A official STScI policy; CDS HiPS ODbL distinct; prior A exact metadata was blue layer, policy applies DSS broadly",
+        "licenseEvidence": "https://archive.stsci.edu/publishing/data-use",
+        "oldImageEvidence": "first-pass-dss2-review-20261221.json all JPEG hashes/dimensions verified and coordinate-marked sheets reviewed; no secure morphology; no current visual QA",
+        "decision": "HOLD_OFFCENTER_GROUP_SOURCE_NEEDS_TARGET_CROP"
+      },
+      "alternativeHST": null,
+      "otherMOC": [
+        "legacy11",
+        "sky"
+      ],
+      "decision": "RECLASSIFY_NO_COVERAGE_SIX_WITH_DSS2_GROUP_CROP_LEAD",
+      "reason": "Existing 1134 source-coverage flags all false; correct weak-signal category mismatch. MOC coverage alone not image. No new image retrieval or auto-adoption."
+    },
+    {
+      "id": 7709,
+      "name": "",
+      "png": null,
+      "hashStatus": "P",
+      "ra": 82.02054,
+      "dec": -68.99643,
+      "major": null,
+      "minor": null,
+      "oldAudit": "pnmap-image-search-20261226-1134.json",
+      "oldDisposition": "NO_COVERAGE_ALL_SIX_FALSE",
+      "oldCoverage": [
+        {
+          "source": "Legacy Surveys DR10 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDESI-Legacy-Surveys%2FDR10%2Fcolor&width=384&height=384&projection=TAN&ra=82.02054&dec=-68.99643&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "DECaPS DR2 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDECaPS%2FDR2%2Fcolor&width=384&height=384&projection=TAN&ra=82.02054&dec=-68.99643&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "Pan-STARRS1 DR1 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-z-zg-g&width=384&height=384&projection=TAN&ra=82.02054&dec=-68.99643&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "VPHAS+ DR4 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=384&height=384&projection=TAN&ra=82.02054&dec=-68.99643&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "NSNS DR0.2 H-alpha",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=simg.de%2FP%2FNSNS%2FDR0_2%2Fhalpha&width=384&height=384&projection=TAN&ra=82.02054&dec=-68.99643&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "IPHAS DR2 H-alpha",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FIPHAS%2FDR2%2FHalpha&width=384&height=384&projection=TAN&ra=82.02054&dec=-68.99643&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        }
+      ],
+      "oldQuality": "No survey cutout shows usable coverage at the HASH coordinate: Legacy DR10/DECaPS DR2/PS1 DR1/VPHAS+ DR4 color and NSNS/IPHAS H-alpha are blank or uniform (no stars at center) in the contact sheet; morphology cannot be assessed.",
+      "oldHold": "No inspected non-AstroBin image shows clear centered morphology (even under relaxed provisional criteria) with confirmed identity and explicit license; dedicated name search found no adoptable licensed dedicated image.",
+      "permissionCandidate": null,
+      "alternativeDSS2": {
+        "id": 7709,
+        "center": 7324,
+        "ra": 80.95258,
+        "dec": -69.206,
+        "fov": 1.16,
+        "size": 2048,
+        "sha": "238d6fcdaef6fd65287237cef6370bca1898f5726de984e1808e3e7a63c4629c",
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=2048&height=2048&projection=TAN&fov=1.160000&ra=80.9525800&dec=-69.2060000&coordsys=icrs&format=jpg",
+        "review": "baseline_no_secure_morphology",
+        "centered": false,
+        "major": null,
+        "centerOffsetArcsec": 1571.0350321716382,
+        "geometryPass": false,
+        "source": "CDS/P/DSS2/color",
+        "rights": "DSS images/derived products CC BY-NC-SA 4.0 according to A official STScI policy; CDS HiPS ODbL distinct; prior A exact metadata was blue layer, policy applies DSS broadly",
+        "licenseEvidence": "https://archive.stsci.edu/publishing/data-use",
+        "oldImageEvidence": "first-pass-dss2-review-20261221.json all JPEG hashes/dimensions verified and coordinate-marked sheets reviewed; no secure morphology; no current visual QA",
+        "decision": "HOLD_OFFCENTER_GROUP_SOURCE_NEEDS_TARGET_CROP"
+      },
+      "alternativeHST": {
+        "source": "hstcolor",
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FHST%2Fcolor&width=640&height=640&projection=TAN&ra=82.0205400&dec=-68.9964300&fov=0.0046667&coordsys=icrs&format=png",
+        "fov": 0.004666666666666666,
+        "sha256": "cd153ccaaaee059e600e786c5709f81cacc59079131b82031f4c76fc75b778ef",
+        "dimensions": [
+          640,
+          640
+        ],
+        "quality": {
+          "opaque": 1,
+          "zero": 0.10602294921875,
+          "nearWhite": 0.00105224609375
+        },
+        "oldDecision": "hold",
+        "oldReason": "強い色偏り，飽和や欠損，または確かな星雲形態の判別不能",
+        "decision": "HOLD_OLD_COMBINED_QUALITY_OR_COVERAGE_REASON; no individually proven safe center",
+        "rights": "STScI public HST observations generally CC0 via official data-use policy, individual observation provenance unresolved, experimental CDS HiPS ODbL; preserve exact source credit and no new image requests"
+      },
+      "otherMOC": [
+        "hstcolor",
+        "legacy11",
+        "sky"
+      ],
+      "decision": "RECLASSIFY_NO_COVERAGE_SIX_WITH_DSS2_GROUP_CROP_LEAD",
+      "reason": "Existing 1134 source-coverage flags all false; correct weak-signal category mismatch. MOC coverage alone not image. No new image retrieval or auto-adoption."
+    },
+    {
+      "id": 7710,
+      "name": "",
+      "png": null,
+      "hashStatus": "P",
+      "ra": 82.34025,
+      "dec": -69.039,
+      "major": null,
+      "minor": null,
+      "oldAudit": "pnmap-image-search-20261226-1134.json",
+      "oldDisposition": "NO_COVERAGE_ALL_SIX_FALSE",
+      "oldCoverage": [
+        {
+          "source": "Legacy Surveys DR10 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDESI-Legacy-Surveys%2FDR10%2Fcolor&width=384&height=384&projection=TAN&ra=82.34025&dec=-69.039&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "DECaPS DR2 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDECaPS%2FDR2%2Fcolor&width=384&height=384&projection=TAN&ra=82.34025&dec=-69.039&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "Pan-STARRS1 DR1 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-z-zg-g&width=384&height=384&projection=TAN&ra=82.34025&dec=-69.039&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "VPHAS+ DR4 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=384&height=384&projection=TAN&ra=82.34025&dec=-69.039&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "NSNS DR0.2 H-alpha",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=simg.de%2FP%2FNSNS%2FDR0_2%2Fhalpha&width=384&height=384&projection=TAN&ra=82.34025&dec=-69.039&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "IPHAS DR2 H-alpha",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FIPHAS%2FDR2%2FHalpha&width=384&height=384&projection=TAN&ra=82.34025&dec=-69.039&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        }
+      ],
+      "oldQuality": "No survey cutout shows usable coverage at the HASH coordinate: Legacy DR10/DECaPS DR2/PS1 DR1/VPHAS+ DR4 color and NSNS/IPHAS H-alpha are blank or uniform (no stars at center) in the contact sheet; morphology cannot be assessed.",
+      "oldHold": "No inspected non-AstroBin image shows clear centered morphology (even under relaxed provisional criteria) with confirmed identity and explicit license; dedicated name search found no adoptable licensed dedicated image.",
+      "permissionCandidate": null,
+      "alternativeDSS2": {
+        "id": 7710,
+        "center": 7328,
+        "ra": 83.58863,
+        "dec": -68.97358,
+        "fov": 1.16,
+        "size": 2048,
+        "sha": "68d0497c1137ef35fd7016e95be4cb83d35256fc9b3d71c81773e372b7a2e51d",
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=2048&height=2048&projection=TAN&fov=1.160000&ra=83.5886300&dec=-68.9735800&coordsys=icrs&format=jpg",
+        "review": "baseline_no_secure_morphology",
+        "centered": false,
+        "major": null,
+        "centerOffsetArcsec": 1624.8679122631709,
+        "geometryPass": false,
+        "source": "CDS/P/DSS2/color",
+        "rights": "DSS images/derived products CC BY-NC-SA 4.0 according to A official STScI policy; CDS HiPS ODbL distinct; prior A exact metadata was blue layer, policy applies DSS broadly",
+        "licenseEvidence": "https://archive.stsci.edu/publishing/data-use",
+        "oldImageEvidence": "first-pass-dss2-review-20261221.json all JPEG hashes/dimensions verified and coordinate-marked sheets reviewed; no secure morphology; no current visual QA",
+        "decision": "HOLD_OFFCENTER_GROUP_SOURCE_NEEDS_TARGET_CROP"
+      },
+      "alternativeHST": null,
+      "otherMOC": [
+        "legacy11",
+        "sky"
+      ],
+      "decision": "RECLASSIFY_NO_COVERAGE_SIX_WITH_DSS2_GROUP_CROP_LEAD",
+      "reason": "Existing 1134 source-coverage flags all false; correct weak-signal category mismatch. MOC coverage alone not image. No new image retrieval or auto-adoption."
+    },
+    {
+      "id": 7711,
+      "name": "",
+      "png": null,
+      "hashStatus": "P",
+      "ra": 82.49008,
+      "dec": -70.967,
+      "major": null,
+      "minor": null,
+      "oldAudit": "pnmap-image-search-20261226-1134.json",
+      "oldDisposition": "NO_COVERAGE_ALL_SIX_FALSE",
+      "oldCoverage": [
+        {
+          "source": "Legacy Surveys DR10 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDESI-Legacy-Surveys%2FDR10%2Fcolor&width=384&height=384&projection=TAN&ra=82.49008&dec=-70.967&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "DECaPS DR2 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDECaPS%2FDR2%2Fcolor&width=384&height=384&projection=TAN&ra=82.49008&dec=-70.967&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "Pan-STARRS1 DR1 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-z-zg-g&width=384&height=384&projection=TAN&ra=82.49008&dec=-70.967&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "VPHAS+ DR4 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=384&height=384&projection=TAN&ra=82.49008&dec=-70.967&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "NSNS DR0.2 H-alpha",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=simg.de%2FP%2FNSNS%2FDR0_2%2Fhalpha&width=384&height=384&projection=TAN&ra=82.49008&dec=-70.967&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "IPHAS DR2 H-alpha",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FIPHAS%2FDR2%2FHalpha&width=384&height=384&projection=TAN&ra=82.49008&dec=-70.967&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        }
+      ],
+      "oldQuality": "No survey cutout shows usable coverage at the HASH coordinate: Legacy DR10/DECaPS DR2/PS1 DR1/VPHAS+ DR4 color and NSNS/IPHAS H-alpha are blank or uniform (no stars at center) in the contact sheet; morphology cannot be assessed.",
+      "oldHold": "No inspected non-AstroBin image shows clear centered morphology (even under relaxed provisional criteria) with confirmed identity and explicit license; dedicated name search found no adoptable licensed dedicated image.",
+      "permissionCandidate": null,
+      "alternativeDSS2": {
+        "id": 7711,
+        "center": 7269,
+        "ra": 82.69096,
+        "dec": -70.83772,
+        "fov": 1.16,
+        "size": 2048,
+        "sha": "193d6e83407c9a2f5e804a77ddbfd36ee8c73ca611f3306a02de262a24e0364d",
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=2048&height=2048&projection=TAN&fov=1.160000&ra=82.6909600&dec=-70.8377200&coordsys=icrs&format=jpg",
+        "review": "baseline_no_secure_morphology",
+        "centered": false,
+        "major": null,
+        "centerOffsetArcsec": 521.7493671330084,
+        "geometryPass": false,
+        "source": "CDS/P/DSS2/color",
+        "rights": "DSS images/derived products CC BY-NC-SA 4.0 according to A official STScI policy; CDS HiPS ODbL distinct; prior A exact metadata was blue layer, policy applies DSS broadly",
+        "licenseEvidence": "https://archive.stsci.edu/publishing/data-use",
+        "oldImageEvidence": "first-pass-dss2-review-20261221.json all JPEG hashes/dimensions verified and coordinate-marked sheets reviewed; no secure morphology; no current visual QA",
+        "decision": "HOLD_OFFCENTER_GROUP_SOURCE_NEEDS_TARGET_CROP"
+      },
+      "alternativeHST": null,
+      "otherMOC": [
+        "legacy11"
+      ],
+      "decision": "RECLASSIFY_NO_COVERAGE_SIX_WITH_DSS2_GROUP_CROP_LEAD",
+      "reason": "Existing 1134 source-coverage flags all false; correct weak-signal category mismatch. MOC coverage alone not image. No new image retrieval or auto-adoption."
+    },
+    {
+      "id": 8750,
+      "name": "Fr 2-24",
+      "png": "254.7-18.2",
+      "hashStatus": "P",
+      "ra": 103.61875,
+      "dec": -44.97572,
+      "major": 825,
+      "minor": 670,
+      "oldAudit": "pnmap-image-search-20261226-1134.json",
+      "oldDisposition": "NO_COVERAGE_ALL_SIX_FALSE",
+      "oldCoverage": [
+        {
+          "source": "Legacy Surveys DR10 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDESI-Legacy-Surveys%2FDR10%2Fcolor&width=384&height=384&projection=TAN&ra=103.61875&dec=-44.97572&fov=0.36666666666666664&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "DECaPS DR2 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDECaPS%2FDR2%2Fcolor&width=384&height=384&projection=TAN&ra=103.61875&dec=-44.97572&fov=0.36666666666666664&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "Pan-STARRS1 DR1 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-z-zg-g&width=384&height=384&projection=TAN&ra=103.61875&dec=-44.97572&fov=0.36666666666666664&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "VPHAS+ DR4 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=384&height=384&projection=TAN&ra=103.61875&dec=-44.97572&fov=0.36666666666666664&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "NSNS DR0.2 H-alpha",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=simg.de%2FP%2FNSNS%2FDR0_2%2Fhalpha&width=384&height=384&projection=TAN&ra=103.61875&dec=-44.97572&fov=0.36666666666666664&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "IPHAS DR2 H-alpha",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FIPHAS%2FDR2%2FHalpha&width=384&height=384&projection=TAN&ra=103.61875&dec=-44.97572&fov=0.36666666666666664&coordsys=icrs&format=jpg"
+        }
+      ],
+      "oldQuality": "No survey cutout shows usable coverage at the HASH coordinate: Legacy DR10/DECaPS DR2/PS1 DR1/VPHAS+ DR4 color and NSNS/IPHAS H-alpha are blank or uniform (no stars at center) in the contact sheet; morphology cannot be assessed.",
+      "oldHold": "No inspected non-AstroBin image shows clear centered morphology (even under relaxed provisional criteria) with confirmed identity and explicit license; dedicated name search found no adoptable licensed dedicated image.",
+      "permissionCandidate": null,
+      "alternativeDSS2": {
+        "id": 8750,
+        "center": 8750,
+        "ra": 103.61875,
+        "dec": -44.97572,
+        "fov": 0.5958333333333333,
+        "size": 320,
+        "sha": "157720502e4560f3798bfb56fd802281f09083c0b66a1e46cd268632f7dbd0fe",
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=320&height=320&projection=TAN&fov=0.595833&ra=103.6187500&dec=-44.9757200&coordsys=icrs&format=jpg",
+        "review": "baseline_no_secure_morphology",
+        "centered": true,
+        "major": 825,
+        "centerOffsetArcsec": 0,
+        "geometryPass": true,
+        "source": "CDS/P/DSS2/color",
+        "rights": "DSS images/derived products CC BY-NC-SA 4.0 according to A official STScI policy; CDS HiPS ODbL distinct; prior A exact metadata was blue layer, policy applies DSS broadly",
+        "licenseEvidence": "https://archive.stsci.edu/publishing/data-use",
+        "oldImageEvidence": "first-pass-dss2-review-20261221.json all JPEG hashes/dimensions verified and coordinate-marked sheets reviewed; no secure morphology; no current visual QA",
+        "decision": "QA_CANDIDATE_EXISTING_CENTERED_URL"
+      },
+      "alternativeHST": null,
+      "otherMOC": [
+        "legacy11",
+        "sky"
+      ],
+      "decision": "RECLASSIFY_NO_COVERAGE_SIX_BUT_OLD_DSS2_CANDIDATE",
+      "reason": "Existing 1134 source-coverage flags all false; correct weak-signal category mismatch. MOC coverage alone not image. No new image retrieval or auto-adoption."
+    },
+    {
+      "id": 23328,
+      "name": "Kn 105",
+      "png": "347.6-14.5",
+      "hashStatus": "P",
+      "ra": 275.33458,
+      "dec": -46.56167,
+      "major": 10,
+      "minor": null,
+      "oldAudit": "pnmap-image-search-20261226-1134.json",
+      "oldDisposition": "NO_COVERAGE_ALL_SIX_FALSE",
+      "oldCoverage": [
+        {
+          "source": "Legacy Surveys DR10 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDESI-Legacy-Surveys%2FDR10%2Fcolor&width=384&height=384&projection=TAN&ra=275.33458&dec=-46.56167&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "DECaPS DR2 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDECaPS%2FDR2%2Fcolor&width=384&height=384&projection=TAN&ra=275.33458&dec=-46.56167&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "Pan-STARRS1 DR1 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-z-zg-g&width=384&height=384&projection=TAN&ra=275.33458&dec=-46.56167&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "VPHAS+ DR4 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=384&height=384&projection=TAN&ra=275.33458&dec=-46.56167&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "NSNS DR0.2 H-alpha",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=simg.de%2FP%2FNSNS%2FDR0_2%2Fhalpha&width=384&height=384&projection=TAN&ra=275.33458&dec=-46.56167&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "IPHAS DR2 H-alpha",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FIPHAS%2FDR2%2FHalpha&width=384&height=384&projection=TAN&ra=275.33458&dec=-46.56167&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        }
+      ],
+      "oldQuality": "None of the six surveys (Legacy DR10/DECaPS DR2/PS1 DR1/VPHAS+ DR4 color, NSNS/IPHAS H-alpha) covers this position; all cutouts are blank, so no morphology can be assessed.",
+      "oldHold": "No inspected non-AstroBin image shows clear centered morphology (even under relaxed provisional criteria) with confirmed identity and explicit license; dedicated name/PNG-coordinate search found no adoptable licensed dedicated image.",
+      "permissionCandidate": null,
+      "alternativeDSS2": {
+        "id": 23328,
+        "center": 23328,
+        "ra": 275.33458,
+        "dec": -46.56167,
+        "fov": 0.035,
+        "size": 320,
+        "sha": "8e5e3af078a27d060abd3161b587cc581ea23a83b3b679f416c8837396697aa7",
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=320&height=320&projection=TAN&fov=0.035000&ra=275.3345800&dec=-46.5616700&coordsys=icrs&format=jpg",
+        "review": "baseline_no_secure_morphology",
+        "centered": true,
+        "major": 10,
+        "centerOffsetArcsec": 0,
+        "geometryPass": true,
+        "source": "CDS/P/DSS2/color",
+        "rights": "DSS images/derived products CC BY-NC-SA 4.0 according to A official STScI policy; CDS HiPS ODbL distinct; prior A exact metadata was blue layer, policy applies DSS broadly",
+        "licenseEvidence": "https://archive.stsci.edu/publishing/data-use",
+        "oldImageEvidence": "first-pass-dss2-review-20261221.json all JPEG hashes/dimensions verified and coordinate-marked sheets reviewed; no secure morphology; no current visual QA",
+        "decision": "QA_CANDIDATE_EXISTING_CENTERED_URL"
+      },
+      "alternativeHST": null,
+      "otherMOC": [
+        "legacy11",
+        "sky"
+      ],
+      "decision": "RECLASSIFY_NO_COVERAGE_SIX_BUT_OLD_DSS2_CANDIDATE",
+      "reason": "Existing 1134 source-coverage flags all false; correct weak-signal category mismatch. MOC coverage alone not image. No new image retrieval or auto-adoption."
+    },
+    {
+      "id": 23355,
+      "name": "Kn 72",
+      "png": "320.7-11.4",
+      "hashStatus": "P",
+      "ra": 243.30333,
+      "dec": -67.08306,
+      "major": 10,
+      "minor": 10,
+      "oldAudit": "pnmap-image-search-20261226-1134.json",
+      "oldDisposition": "NO_COVERAGE_ALL_SIX_FALSE",
+      "oldCoverage": [
+        {
+          "source": "Legacy Surveys DR10 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDESI-Legacy-Surveys%2FDR10%2Fcolor&width=384&height=384&projection=TAN&ra=243.30333&dec=-67.08306&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "DECaPS DR2 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDECaPS%2FDR2%2Fcolor&width=384&height=384&projection=TAN&ra=243.30333&dec=-67.08306&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "Pan-STARRS1 DR1 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-z-zg-g&width=384&height=384&projection=TAN&ra=243.30333&dec=-67.08306&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "VPHAS+ DR4 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=384&height=384&projection=TAN&ra=243.30333&dec=-67.08306&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "NSNS DR0.2 H-alpha",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=simg.de%2FP%2FNSNS%2FDR0_2%2Fhalpha&width=384&height=384&projection=TAN&ra=243.30333&dec=-67.08306&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "IPHAS DR2 H-alpha",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FIPHAS%2FDR2%2FHalpha&width=384&height=384&projection=TAN&ra=243.30333&dec=-67.08306&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        }
+      ],
+      "oldQuality": "None of the six surveys (Legacy DR10/DECaPS DR2/PS1 DR1/VPHAS+ DR4 color, NSNS/IPHAS H-alpha) covers this position; all cutouts are blank, so no morphology can be assessed.",
+      "oldHold": "No inspected non-AstroBin image shows clear centered morphology (even under relaxed provisional criteria) with confirmed identity and explicit license; dedicated name/PNG-coordinate search found no adoptable licensed dedicated image.",
+      "permissionCandidate": null,
+      "alternativeDSS2": {
+        "id": 23355,
+        "center": 23355,
+        "ra": 243.30333,
+        "dec": -67.08306,
+        "fov": 0.035,
+        "size": 320,
+        "sha": "9a908cd0703eb0c0b38ed1abc6230bf1950fd0728bbe953843b682869da8fed3",
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=320&height=320&projection=TAN&fov=0.035000&ra=243.3033300&dec=-67.0830600&coordsys=icrs&format=jpg",
+        "review": "baseline_no_secure_morphology",
+        "centered": true,
+        "major": 10,
+        "centerOffsetArcsec": 0,
+        "geometryPass": true,
+        "source": "CDS/P/DSS2/color",
+        "rights": "DSS images/derived products CC BY-NC-SA 4.0 according to A official STScI policy; CDS HiPS ODbL distinct; prior A exact metadata was blue layer, policy applies DSS broadly",
+        "licenseEvidence": "https://archive.stsci.edu/publishing/data-use",
+        "oldImageEvidence": "first-pass-dss2-review-20261221.json all JPEG hashes/dimensions verified and coordinate-marked sheets reviewed; no secure morphology; no current visual QA",
+        "decision": "QA_CANDIDATE_EXISTING_CENTERED_URL"
+      },
+      "alternativeHST": null,
+      "otherMOC": [
+        "legacy11",
+        "sky"
+      ],
+      "decision": "RECLASSIFY_NO_COVERAGE_SIX_BUT_OLD_DSS2_CANDIDATE",
+      "reason": "Existing 1134 source-coverage flags all false; correct weak-signal category mismatch. MOC coverage alone not image. No new image retrieval or auto-adoption."
+    },
+    {
+      "id": 32442,
+      "name": "PaKn 1",
+      "png": "355.3-12.9",
+      "hashStatus": "P",
+      "ra": 277.52042,
+      "dec": -39.16972,
+      "major": 10,
+      "minor": 10,
+      "oldAudit": "pnmap-image-search-20261226-1134.json",
+      "oldDisposition": "NO_COVERAGE_ALL_SIX_FALSE",
+      "oldCoverage": [
+        {
+          "source": "Legacy Surveys DR10 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDESI-Legacy-Surveys%2FDR10%2Fcolor&width=384&height=384&projection=TAN&ra=277.52042&dec=-39.16972&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "DECaPS DR2 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDECaPS%2FDR2%2Fcolor&width=384&height=384&projection=TAN&ra=277.52042&dec=-39.16972&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "Pan-STARRS1 DR1 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-z-zg-g&width=384&height=384&projection=TAN&ra=277.52042&dec=-39.16972&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "VPHAS+ DR4 color",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=384&height=384&projection=TAN&ra=277.52042&dec=-39.16972&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "NSNS DR0.2 H-alpha",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=simg.de%2FP%2FNSNS%2FDR0_2%2Fhalpha&width=384&height=384&projection=TAN&ra=277.52042&dec=-39.16972&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        },
+        {
+          "source": "IPHAS DR2 H-alpha",
+          "coverage": false,
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FIPHAS%2FDR2%2FHalpha&width=384&height=384&projection=TAN&ra=277.52042&dec=-39.16972&fov=0.016666666666666666&coordsys=icrs&format=jpg"
+        }
+      ],
+      "oldQuality": "Covering surveys (none of the six surveys) show no clear centered nebular morphology at the HASH coordinate under the relaxed provisional criteria: the center is stellar, blank, blended with field stars, or only pixelated/ambiguous diffuse emission (NSNS HiPS is coarse at this FOV where present).",
+      "oldHold": "No inspected non-AstroBin image shows clear centered morphology (even under relaxed provisional criteria) with confirmed identity and explicit license; dedicated name/PNG search found no adoptable licensed dedicated image.",
+      "permissionCandidate": null,
+      "alternativeDSS2": {
+        "id": 32442,
+        "center": 32442,
+        "ra": 277.52042,
+        "dec": -39.16972,
+        "fov": 0.035,
+        "size": 320,
+        "sha": "5ed01e4cfaa11f788c79e091412d42243ef9a60fd5ac91453445874a8a89b264",
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=320&height=320&projection=TAN&fov=0.035000&ra=277.5204200&dec=-39.1697200&coordsys=icrs&format=jpg",
+        "review": "baseline_no_secure_morphology",
+        "centered": true,
+        "major": 10,
+        "centerOffsetArcsec": 0,
+        "geometryPass": true,
+        "source": "CDS/P/DSS2/color",
+        "rights": "DSS images/derived products CC BY-NC-SA 4.0 according to A official STScI policy; CDS HiPS ODbL distinct; prior A exact metadata was blue layer, policy applies DSS broadly",
+        "licenseEvidence": "https://archive.stsci.edu/publishing/data-use",
+        "oldImageEvidence": "first-pass-dss2-review-20261221.json all JPEG hashes/dimensions verified and coordinate-marked sheets reviewed; no secure morphology; no current visual QA",
+        "decision": "QA_CANDIDATE_EXISTING_CENTERED_URL"
+      },
+      "alternativeHST": null,
+      "otherMOC": [
+        "legacy11",
+        "sky"
+      ],
+      "decision": "RECLASSIFY_NO_COVERAGE_SIX_BUT_OLD_DSS2_CANDIDATE",
+      "reason": "Existing 1134 source-coverage flags all false; correct weak-signal category mismatch. MOC coverage alone not image. No new image retrieval or auto-adoption."
+    }
+  ]
+}
