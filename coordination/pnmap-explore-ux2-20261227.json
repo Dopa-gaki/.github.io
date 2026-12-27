@@ -1,0 +1,64 @@
+{
+  "date": "2026-12-27",
+  "scope": "Second Explore UX pass after live QA, shared observing controls and clear optical mounting exclusions",
+  "base": {
+    "head": "e2f92c2fd983ddd61085fc14aa09db47add33770",
+    "oldAdvisor": "93fefe01baba6e9ab00859ae82fefb9037089af5",
+    "oldIndex": "fe9244f92394c4ba93a2b3976c8e6498967f3e85",
+    "oldApp": "1efa97daa92f045fb4d5d6b7604f5200b269431b",
+    "advisor": "77090b0e843b0744778399147994c3b6c29ce155",
+    "index": "3982ae9a93cea3b7fc1b2ed4b4c3beb682a7405f",
+    "appExpected": "b9cd2bbc05ebdf5c750eab484bd9428bc8ac6190"
+  },
+  "sourceCompatibility": {
+    "sha": "be78b2efba6a37f9b82db7f2c2c7ea8145ff6a26",
+    "recommendedPath": "assets/pnmap-mount-compatibility-audit-20261227.json",
+    "HAC125DX": "compact astronomical CMOS; M42 male BF 6.5 mm, female 12.5 mm; DSLR/mirrorless excluded",
+    "RASA8": "DSLR excluded; mirrorless adapter/size separately checked; RASA11 unchanged"
+  },
+  "changes": [
+    "Visible current date, altitude, lunar-separation, seeing and target context; canonical shared observation inputs synchronized bidirectionally; stale local values overridden by planner at open",
+    "Observation/within-budget/single-frame controls always visible; observable-only first-use true, saved preferences preserved",
+    "Clickable result title opens details; explicit reverse action clears old target-name query with notice; search clear button",
+    "Active model-filter summary and one-click clearing; page jump; compact page12, details20; compact cards show FoV/FWHM/f-number/exposure/relative timing, no duplicated lead; responsive detailed cards with cell labels",
+    "Preserve Explore tab, page, details, settings and scroll in session; active mode click no reset; existing gear editor navigation",
+    "Known native image-circle excess marked non-recommended and sorted after viable recommendations; no green best highlight when crop/known incompatible; known physical mount exclusions apply to catalog only, owner-entered equipment retained with identifiable caution",
+    "Compatibility check accepts future fixed scope/camera IDs, integrated smart catalog not yet applied",
+    "Mobile duplicate display-condition heading hidden via verified selector"
+  ],
+  "tests": {
+    "compile": true,
+    "physicalEvaluationByteUnchanged": true,
+    "guardedChanges": 73,
+    "mountHarness": {
+      "initialTonight": true,
+      "visibleConditions": true,
+      "compactCards": true,
+      "titleDetailNoNavigation": true,
+      "explicitReverseClearsSearch": true,
+      "clearNotice": true,
+      "detailStateRestored": true,
+      "activeButtonNoReset": true,
+      "equipmentEditorRoute": true,
+      "reopenRestoresDetail": true,
+      "mobileDataLabels": true
+    },
+    "sharedAndCompatibilityHarness": {
+      "staleLocalStorageOverridden": true,
+      "exploreToSharedAlt": true,
+      "sharedToExploreAlt": true,
+      "moonOffSync": true,
+      "dateSync": true,
+      "rightResetResync": true,
+      "HACRPEffectiveExcluded": true,
+      "HAC6DExcluded": true,
+      "RASA8DSLRExcluded": true,
+      "RASA8MirrorlessAllowedWithWarning": true,
+      "RASA11DSLRAllowed": true,
+      "ownerGearKeptAndWarned": true,
+      "noIncompatibleBest": true
+    },
+    "indexCacheTagOnly": true
+  },
+  "limitations": "Actual mountPNAdvisor executed in simulated DOM; prior live QA findings incorporated. This stage does not claim real browser layout proof; parent live verification after deployment. No unknown mount combinations declared compatible. Smart telescope catalog and later equipment expansion are separate."
+}

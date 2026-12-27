@@ -10234,12 +10234,7 @@ function renderTop10List(subset){
       ? '撮影難易度：'+(difficultyJa[f.difficulty]||f.difficulty)+'．'+f.reasonJa
       : 'Imaging difficulty: '+f.difficulty+'. '+f.reasonEn;
    }
-   if(rankMode==='diameter'){
-    const measured=arcLabel(2*p.theta);
-    // A catalogue angular extent does not establish PN identity: flag very large
-    // Possible objects without modifying the HASH catalogue values or ranking.
-    return measured+(p.hashStatus==='P'&&p.theta*2>=3600?pnAltText(' · PN未確認・大径値要検証',' · Possible PN; extent unverified'):'');
-   }
+    if(rankMode==='diameter')return arcLabel(2*p.theta);
    return rankMode==='name'?'':rankMode==='brightness'?logHbetaSurfaceBrightness(p).toFixed(2):rankMode==='altitude'?transitAltitude(p).toFixed(1)+'°':rankMode==='newmoon'?(nextSuitableNewMoon(p)?datePrint(nextSuitableNewMoon(p).ms):'—'):'';
   };
   // Keep actual qualifying hours prominent. The altitude-adjusted figure is
@@ -10253,7 +10248,6 @@ function renderTop10List(subset){
     pnAltText('最長連続','Longest continuous')+' '+m.continuous.toFixed(1)+' h'+
     (m.fit?' · '+pnAltText('画角候補：','Framing: ')+m.fit.name:'')+
     (Number.isFinite(m.sb)?' · Hβ log '+m.sb.toFixed(1):'')+
-    (p.hashStatus==='P'?pnAltText(' · PN未確認',' · Unconfirmed PN'):'')+
     (missing.length?' · '+pnAltText('値なし：','Missing: ')+missing.join(', '):'');
   };
   rankListData=ranked.map(p=>({p,name:displayName(p),value:metric(p),secondary:rankMode==='tonight'?metricDetail(p):undefined}));
