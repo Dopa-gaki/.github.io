@@ -353,7 +353,7 @@ let galacticFocus=null;
 let az=-.56,el=.52,drag=false,dragX=0,dragY=0,pointerId=null,dragStartX=0,dragStartY=0,dragMoved=false,mouseOverCanvas=false,lastMouseX=0,lastMouseY=0,points=[],width=900,height=700,dpr=1,needsDraw=false,selected=null;
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
 const rnd=(x,n=2)=>Number.isFinite(x)?x.toFixed(n):'–';
-const arcLabel=d=>d>=60?rnd(d/60,d>=120?1:2)+'′（'+rnd(d,1)+'″）':rnd(d,1)+'″';
+const arcLabel=d=>d>=60?rnd(d/60,d>=120?1:2)+'′':rnd(d,1)+'″';
 const logHbetaSurfaceBrightness=p=>Number.isFinite(p.logF)&&Number.isFinite(p.theta)&&p.theta>0 ? p.logF-Math.log10(Math.PI*p.theta*p.theta):null;
 
 
