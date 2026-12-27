@@ -1,0 +1,59 @@
+{
+  "date": "2026-12-27",
+  "scope": "Single independent official archive starfield request; no bulk or old blocked route, no further external acquisition.",
+  "hashID": 58,
+  "object": "Hen 2-262 / PN G001.2+02.1 (HASH T, 4.6×4.5 arcsec)",
+  "request": "https://skyview.gsfc.nasa.gov/cgi-bin/images?Survey=DSS2+Red&position=265.05341%2C-26.73927&Coordinates=J2000&Projection=Tan&Size=0.03333333333333333&Pixels=120&Return=FITS",
+  "http": 200,
+  "fits": {
+    "SHA256": "922d087411646cc8bc37ef6c5d75249bf8a3204077ea826780686ff414738b23",
+    "blob": "091622459da065421a658bcd47a1521ebc1aaf46",
+    "bytes": 69120,
+    "survey": "DSS2RED",
+    "CRVAL": [
+      265.05341,
+      -26.73927
+    ],
+    "CRPIX": [
+      60.5,
+      60.5
+    ],
+    "CDELT": [
+      -0.0002777777777777778,
+      0.0002777777777777778
+    ],
+    "CTYPE": [
+      "RA---TAN",
+      "DEC--TAN"
+    ],
+    "RADESYS": "FK5",
+    "equinox": 2000,
+    "naxis": [
+      120,
+      120
+    ],
+    "fieldArcsec": 120,
+    "pixelArcsec": 1,
+    "sample": "NNSampler",
+    "sourcePlate": "xs520",
+    "sourcePixels": 14400,
+    "allFinite": true
+  },
+  "render": {
+    "blob": "6a54e161b085e5ba99670eff404737287aab1869",
+    "path": "assets/pnmap-starfield-20261227/HASH-58-DSS2-Red.png",
+    "SHA256": "ce26bb53cc196a386d85bb257b515f4ee8d2de1a79e2078595a5377c5f13ecc7",
+    "dimensions": [
+      240,
+      240
+    ],
+    "processing": "North up, stretch P5=4912 to P99=16537.66 scaled densities, arcsinh factor5, 2× bilinear display enlargement only, monochrome; no generated imagery."
+  },
+  "visual": "Actual dense starfield on DSS2 Red, central coverage present, no blank mask or severe artifact; crowded unresolved stellar PSFs, object 4.6×4.5″ not independently identified.",
+  "license": "CC BY-NC-SA 4.0",
+  "licenseURL": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+  "rightsSource": "https://archive.stsci.edu/publishing/data-use#GSC_DSS",
+  "rightsEvidence": "Official MAST Data Use Policy GSC & DSS explicitly allows noncommercial science/education applications and websites incl derived products under CC BY-NC-SA4.0. Plate copyright may vary; acknowledge all original plate institutions per policy.",
+  "credit": "Second Digitized Sky Survey (Red) / ROE, AAO, Caltech, STScI; plate copyright as applicable SERC/PPARC/STFC or AAO Board, AURA/Caltech; NASA SkyView (NASA/GSFC HEASARC). CC BY-NC-SA 4.0. Display stretch and enlargement by PNmap.",
+  "decision": "starfield fallback only, representativeExcluded:true, verified:false; previous HST composite rights-hold not revived."
+}
