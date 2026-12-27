@@ -1,0 +1,119 @@
+{
+  "schema": "camera-compatibility constraints v1",
+  "rules": [
+    {
+      "scope": "Sky-Watcher HAC125DX",
+      "frontMounted": true,
+      "imageCircle": 16,
+      "centralObstructionDiameter": 53,
+      "allowedCameraType": [
+        "compact astronomy CMOS"
+      ],
+      "excludeFromRecommendations": [
+        "DSLR",
+        "mirrorless"
+      ],
+      "cameraMounts": [
+        {
+          "type": "1.25-inch nosepiece"
+        },
+        {
+          "type": "M42 camera male thread",
+          "cameraBackfocus": 6.5
+        },
+        {
+          "type": "M42 camera female thread",
+          "cameraBackfocus": 12.5
+        }
+      ],
+      "note": "Official listed configurations are compact CMOS; EOS RP/DSLR not eligible for recommended setups, not an assertion of absolute physical impossibility with every custom adapter; body dimensions/geometry need assessment. Manufacturer recommends 55 mm diameter SynCam, does not set universal max. 16 mm optical circle is distinct from mechanical fit.",
+      "sourceURLs": [
+        "https://www.skywatcher.com/product/hac125-dx/",
+        "https://www.skywatcher.jp/news/hac125dx.html",
+        "https://www.syumitto.jp/SHOP/SWB02033.html",
+        "https://skywatcher.com/product/syncam-585c-usb-30-colour-cmos-camera/"
+      ]
+    },
+    {
+      "scope": "Celestron RASA 6",
+      "frontMounted": true,
+      "D": 152,
+      "f": 335,
+      "imageCircle": 16,
+      "usableField": 22,
+      "maximumCameraDiameterRecommended": 90,
+      "maximumCameraBackfocus": 17.5,
+      "disallowedCameraType": [
+        "DSLR",
+        "mirrorless"
+      ],
+      "filterWheel": false,
+      "sourceURL": "https://www.celestron.com/products/6-rowe-ackermann-schmidt-astrograph-rasa-6-optical-tube-assembly-cg-5-dovetail"
+    },
+    {
+      "scope": "Celestron RASA 8",
+      "frontMounted": true,
+      "maximumCameraDiameterRecommended": 120,
+      "maximumCameraBackfocus": 25,
+      "disallowedCameraType": [
+        "DSLR"
+      ],
+      "note": "Mirrorless permissible conditional on body/backfocus; full-frame outside optimized circle gives worse edges; no unconditional DSLR-like body exclusion for all mirrorless.",
+      "sourceURL": "https://www.celestron.com/products/8-rowe-ackermann-schmidt-astrograph-rasa-8-optical-tube-assembly-cge-dovetail"
+    },
+    {
+      "scope": "Celestron RASA 11 V2",
+      "frontMounted": true,
+      "imageCircle": 43.3,
+      "usableField": 52,
+      "backfocusWithIncludedAdapter": 55,
+      "backfocusFromCollar": 72.8,
+      "centralObstructionDiameter": 114,
+      "allowedCameraType": [
+        "DSLR",
+        "astronomy CCD/CMOS"
+      ],
+      "note": "Do not block generic DSLR; verify actual spacing/adapter.",
+      "sourceURL": "https://www.celestron.com/products/11-rowe-ackermann-schmidt-astrograph-rasa-11-v2-optical-tube-assembly-cge-dovetail"
+    },
+    {
+      "scope": "Celestron RASA 36 cm",
+      "frontMounted": true,
+      "backfocusWithIncludedAdapter": 55,
+      "backfocusFromCollar": 77.5,
+      "note": "No generic camera exclusion supported by read evidence; verify adapters/geometry.",
+      "sourceURLs": [
+        "https://www.celestron.com/products/36-cm-rowe-ackermann-schmidt-astrograph-rasa-36-optical-tube-assembly-cge-dovetail",
+        "https://www.celestron.com/blogs/knowledgebase/understanding-your-telescope-s-back-focus"
+      ]
+    },
+    {
+      "scope": "Starizona HyperStar C6/C8 v4",
+      "frontMounted": true,
+      "standardCameraBackfocus": 17.5,
+      "disallowedCameraType": [
+        "DSLR"
+      ],
+      "disallowedSensorFormat": [
+        "full-frame"
+      ],
+      "note": "Manufacturer adapter explicitly excludes mirrored DSLR and full-frame C6/C8; custom/appropriate adapters for other backfocus are possible; 17.5 mm is preset, NOT a hard maximum.",
+      "sourceURLs": [
+        "https://starizona.com/products/hyperstar-camera-adapter",
+        "https://starizona.com/collections/starizona-hyperstars/products/hyperstar-6",
+        "https://starizona.com/collections/starizona-optics/products/hyperstar-8-v4"
+      ]
+    },
+    {
+      "scope": "Starizona HyperStar C9.25/C11/C14",
+      "frontMounted": true,
+      "note": "Manufacturer FAA supports mirrored DSLR for C14 and C9.25/C11 HyperStar 3; v4 requires specific adapter compatibility. No blanket DSLR exclusion. Standard adapter preset 17.5 mm on C9.25 v4; max sensor 28 mm is optical spec, not physical.",
+      "sourceURLs": [
+        "https://starizona.com/blogs/tutorials/hyperstar-faqs",
+        "https://starizona.com/collections/all-of-store/products/hyperstar-9-25-v4",
+        "https://starizona.com/products/hyperstar-camera-adapter"
+      ]
+    }
+  ],
+  "logic": "Hard incompatibility only explicit manufacturer model/type or backfocus limit with specified adapter / unable to meet spacing. Recommended camera body diameter separate soft filter, optical circle separate crop/vignetting warning. No unverified blanket restrictions on rear-focus telescopes. Unlisted product-specific adapters and mount geometry unknown."
+}

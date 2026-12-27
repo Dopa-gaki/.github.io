@@ -1,0 +1,136 @@
+{
+  "date": "2026-12-27",
+  "scope": "Explore market catalog default, expanded manufacturer datasets, smart telescope fixed units and explicit mounting constraints",
+  "stage": {
+    "head": "7d95f18cba34aa0c3112c40ec8d4ed30ca1fdfb2",
+    "oldAdvisor": "77090b0e843b0744778399147994c3b6c29ce155",
+    "oldIndex": "19b3335dfd83bdf9fad03a691f7ac14458e31f43",
+    "advisor": "f41b52ea1c788702e8e01962c1ce12ceabd32297",
+    "index": "91667ce7b73d60878bf537ccea5a57edfeb62930"
+  },
+  "catalogs": [
+    {
+      "role": "Scope+camera-lens dataset",
+      "sha": "b36af9306a9ae67d9e5d4f97765c96072b568480",
+      "counts": {
+        "total": 263,
+        "conventionalScopes": 174,
+        "lenses": 89
+      }
+    },
+    {
+      "role": "Camera dataset",
+      "sha": "558665709ae72ed3f02d91d2d9b2d52d527a8ccf",
+      "count": 139
+    },
+    {
+      "role": "Integrated smart telescope dataset",
+      "sha": "08114348772281bbe0f96368e684597e3c6c56a2",
+      "counts": {
+        "models": 22,
+        "nativeGeometryReady": 16,
+        "partial": 6,
+        "optionalDocumentedBinVariant": 1
+      }
+    },
+    {
+      "role": "Compatibility audit",
+      "sha": "be78b2efba6a37f9b82db7f2c2c7ea8145ff6a26"
+    },
+    {
+      "role": "Camera lens audit",
+      "sha": "bc111bf42c3def0f708a05a9a67041ac5c6a5435"
+    }
+  ],
+  "method": {
+    "marketDefault": "New target opens commercial catalog recommendations by default; saved explicitly chosen comparison tab retained; own and ideal modes remain",
+    "smart": "Independent fixed unit catalog; no optical/camera cross product or arbitrary reducer multiplier; native single-frame frame/scale/nominal 550 nm FWHM geometry-only, no SNR/exposure/relative sensitivity or budget filter; incomplete native data unranked; documented DWARF3 2×2 variant optional; Origin geometric collection area corrected for central obstruction",
+    "lens": "Native focal length and nominal aperture f/F at maximum aperture; only direct supported camera mount, Canon manufacturer EF/EF-S→RF adapter, or explicitly documented adapter source; absent astro-camera adapter or unsupported mount means not in recommendation, distinct from verified physical incompatibility; known format mismatch cautioned",
+    "mounts": "Known manufacturer exclusions, backfocus when both numbers verified, recommended camera diameter/known maximum image circle warning; unverified front-mounted adapter/backfocus detail only, no best recommendation; owner-entered rigs untouched",
+    "performance": "Stable explicit IDs; exact physical-input comparison score cache; no select with Cartesian product; official source links retained"
+  },
+  "tests": {
+    "fullJavascriptSyntax": true,
+    "conventionalPhysicsByteUnchanged": true,
+    "stableLegacyIdsAndOrder": true,
+    "previous254x134": {
+      "modelCounts": [
+        254,
+        134
+      ],
+      "theoreticalPairs": 34036,
+      "validPairsAllUses": 22482,
+      "lensPairs": 492,
+      "regularPairs": 21990,
+      "groupedAllUses": 9862,
+      "forbiddenPairs": 0,
+      "lensMountUnsupportedPairs": 0,
+      "HACDLSRMLPairs": 0,
+      "RASA8DSLRPairs": 0,
+      "RASA6DSLRMLPairs": 0,
+      "defaultM97Result": "7387 results / 16542 pairs",
+      "mountMs": 4,
+      "openM97DefaultMs": 339,
+      "allPairBuildMs": 82,
+      "geometryEvalSortGroupMs": 117,
+      "rigOptionCount": 3,
+      "pairSample": [
+        "Sky-Watcher HAC125DX + ASI715MC",
+        "Sky-Watcher HAC125DX + ASI2600MM/MC"
+      ]
+    },
+    "latest263x139": {
+      "scopes": 263,
+      "cameras": 139,
+      "theoretical": 36557,
+      "allValid": 24591,
+      "lensPairs": 540,
+      "regularPairs": 24051,
+      "groups": 11104,
+      "forbidden": 0,
+      "lensUnsupported": 0,
+      "defaultM97": "8494 results / 18327 pairs",
+      "openMs": 374,
+      "pageMs": 1,
+      "detailMs": 1,
+      "buildAllMs": 70,
+      "evaluateSortGroupMs": 108
+    },
+    "smart": {
+      "smartNativeModelsRanked": 16,
+      "partialModelsUnranked": 6,
+      "documentedBinVariant": true,
+      "fixedMultiplierIgnored": true,
+      "reverseIndependent": true,
+      "withinDisabled": true,
+      "exposureColumnsAbsent": true,
+      "OriginGeometricArea": true,
+      "rigSelectOptions": 3
+    },
+    "newEntry": {
+      "newTargetDefaultMarket": true,
+      "expandedSmart16And6": true,
+      "independentReverseSmart": true,
+      "withinDisabled": true,
+      "smartExposureColumnsAbsent": true,
+      "rigOptions": 2
+    },
+    "lensMountAndCache": {
+      "marketDefaultTab": 2,
+      "defaultM97": "7387件 / 16542組",
+      "mountMs": 4,
+      "openM97Ms": 300,
+      "cachedPageMs": 1,
+      "cachedDetailMs": 1,
+      "CanonEFtoRF": true,
+      "CanonRFtoEFBlocked": true,
+      "SigmaEFdirect": true,
+      "SigmaEFtoRFBlocked": true,
+      "AstroCameraNoAdapterBlocked": true,
+      "LensNativeFactor": true,
+      "HACUnverifiedNoBest": true,
+      "HACDetailCaution": true
+    }
+  },
+  "limits": "All functional checks used exact mountPNAdvisor and data in lightweight simulated DOM, not real browser CSS/layout. Performance is local JS harness timing, not guaranteed device latency. Actual public site QA after deployment; no availability/pricing claims. Smart FWHM is only common geometric reference, no actual stacking output performance inferred."
+}
