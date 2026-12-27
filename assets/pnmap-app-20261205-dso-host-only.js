@@ -7695,7 +7695,39 @@ function pnOverviewUnavailable(status){
  if(status==='invalid')return lang==='ja'?'取得した画像は空白または観測範囲の欠損があります。':'The retrieved images are blank or have missing coverage.';
  return lang==='ja'?'画像を取得できませんでした。':'Could not retrieve the image.';
 }
+let pnPositionStarFieldBadge;
+function pnUpdateStarFieldBadge(starField){
+ const img=$('photoImage'),frame=img.parentElement;
+ let badge=$('pnStarFieldBadge');
+ if(!starField){if(badge)badge.hidden=true;return;}
+ if(!badge||!pnPositionStarFieldBadge){
+  badge?.remove();
+  badge=document.createElement('span');
+  badge.id='pnStarFieldBadge';
+  badge.setAttribute('aria-hidden','true');
+  badge.style.cssText='position:absolute;z-index:2;right:5px;bottom:5px;padding:1px 4px;border-radius:3px;background:rgba(9,27,44,.8);color:#cce5f2;font-size:10px;line-height:1.45;pointer-events:none';
+  frame.append(badge);
+  // Align to the visible object-fit:contain image, excluding the empty margins.
+  function position(){
+   if(badge.hidden)return;
+   const canvas=$('pnDetailDecodedCanvas');
+   const useCanvas=canvas?.style.display==='block';
+   const w=useCanvas?canvas.width:img.naturalWidth,h=useCanvas?canvas.height:img.naturalHeight;
+   if(!w||!h)return;
+   const scale=Math.min(frame.clientWidth/w,frame.clientHeight/h);
+   badge.style.right=5+Math.round((frame.clientWidth-w*scale)/2)+'px';
+   badge.style.bottom=5+Math.round((frame.clientHeight-h*scale)/2)+'px';
+  }
+  img.addEventListener('load',position);
+  if(typeof ResizeObserver!=='undefined')new ResizeObserver(position).observe(frame);
+  pnPositionStarFieldBadge=position;
+ }
+ badge.textContent=lang==='ja'?'星野画像':'Star field';
+ badge.hidden=false;
+ pnPositionStarFieldBadge();
+}
 function setPNOverviewAlt(p,starField){
+ pnUpdateStarFieldBadge(starField);
  const name='PN G'+p.id;
  const label=starField?(lang==='ja'?name+' 周辺の星野':'Star field around '+name):
   (lang==='ja'?name+'：観測画像':'Observed image of '+name);
@@ -7841,8 +7873,7 @@ function pnOverviewCaption(candidate){
  const credit=formatPhotoAttribution(candidate.credit,candidate);
  const field=Number(candidate.fov);
  const view=candidate.field||(field>0?(field>=1?field.toFixed(2)+'°':field>=1/60?(field*60).toFixed(2)+'′':(field*3600).toFixed(1)+'″'):'');
- const kind=candidate.starField?(lang==='ja'?'星野画像':'Star field'):'';
- return [kind,credit,view].filter(Boolean).join(' · ');
+ return [credit,view].filter(Boolean).join(' · ');
 }
 function pnAppendPhotoDetails(caption,candidate,expanded){
  const detail=[candidate.credit,candidate.label].filter(Boolean).join(' · ');
@@ -8043,6 +8074,7 @@ function updatePhoto(p,forceSurvey=false,skipShared=false){
  cancelPhotoLoads();
  detailPhotoLoadingID=null;
  if(priorDetailID)notifyPNSharedPhoto(priorDetailID,{type:'cancel'});
+ pnUpdateStarFieldBadge(false);
  const img=$('photoImage'),msg=$('photoMessage');img.onerror=null;delete $('photoCredit').dataset.key;delete $('photoCredit').dataset.result;delete $('photoCredit').dataset.starField;pnRenderPhotoRights(null);
  const curated=(!pnOverviewProfile(p)||pnPreferClassicColor(p))&&featuredImages[p.id];
  $('photoSwitch').style.display=curated&&mode==='auto'?'inline-block':'none';
