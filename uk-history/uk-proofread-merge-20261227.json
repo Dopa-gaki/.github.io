@@ -1,0 +1,567 @@
+{
+  "audit": "UK modern history guarded proofreading and QA10 integration",
+  "base_index_blob": "c5d9515c0a92b515d9179aad8ab58b4760375574",
+  "base_source_audit_blob": "0d8ebfbd75ea1b348fc59772281b77a699a8fc84",
+  "base_handoff_blob": "fe770d37b7b606f29c64a77f068efbcb39eda0bb",
+  "interim_index_blob": "3b7cd6b0e218f5ba8676619fbb87c8e6dd2af92f",
+  "base_audit_commit": "3449253d62a0bffdce3b5b136d848f7332c83653",
+  "proposed_patch": "uk-history/uk-proofread-proposed-patch-20261227.md",
+  "qa10": "uk-history/uk-refs-qa10-20261227.md",
+  "target_version": "v1.574",
+  "scope": "67 guarded proofreading/version/audio edits, then 21 QA10+M1 corrections. Ten QA items were all dispositioned; QA6 narrows unverified contemporary policies (5 candidate public manifestos remain unread/not cited). Existing 246 references retained, 2 supplemental official sources added; all 246 original first-appearance relative order repaired. The two supplements deliberately appended and labeled to preserve stable old citation IDs. No false independent reread claim.",
+  "initial_patches": [
+    {
+      "k": "H1-a-1",
+      "old": "<tr><td>2026.12.08</td><td>政府が，16歳未満のSNSアカウント制限規則を議会に提出［245］</td><td>第6章</td></tr><tr><td>2026.12.17</td><td>バーナム首相が10年計画『Hope for Britain』を公表［243］</td><td>第6章</td></tr><tr><td>2026.12.17</td><td>イングランド銀行，政策金利4％を5対4で維持［244］</td><td>第6章</td></tr>",
+      "nw": "<tr><td>2026.12.08</td><td>政府が，16歳未満のSNSアカウント制限規則を議会に提出<span class=\"cite\">［<a href=\"#ref-108\">108</a>］</span></td><td>第6章</td></tr><tr><td>2026.12.17</td><td>バーナム首相が10年計画『Hope for Britain』を公表<span class=\"cite\">［<a href=\"#ref-106\">106</a>］</span></td><td>第6章</td></tr><tr><td>2026.12.17</td><td>イングランド銀行，政策金利4％を5対4で維持<span class=\"cite\">［<a href=\"#ref-107\">107</a>］</span></td><td>第6章</td></tr>"
+    },
+    {
+      "k": "H2-1",
+      "old": "<p class=\"toc-entry toc-section\"><a href=\"#foreign-middle-east\">8.4　中東外交と国際開発</a></p><p class=\"toc-entry\"><a href=\"#conclusion\">終章　離脱後の政治秩序</a></p>",
+      "nw": "<p class=\"toc-entry toc-section\"><a href=\"#foreign-middle-east\">8.4　中東外交と国際開発</a></p><p class=\"toc-entry\"><a href=\"#japan\">第9章　日英関係</a></p><p class=\"toc-entry toc-section\"><a href=\"#japan-overview\">9.1　離脱後の接近</a></p><p class=\"toc-entry toc-section\"><a href=\"#japan-economy\">9.2　経済関係</a></p><p class=\"toc-entry toc-section\"><a href=\"#japan-security\">9.3　安全保障協力</a></p><p class=\"toc-entry\"><a href=\"#conclusion\">終章　離脱後の政治秩序</a></p>"
+    },
+    {
+      "k": "H2-2",
+      "old": "<option value=\"foreign-middle-east\">8.4　中東外交と国際開発</option></optgroup><optgroup label=\"終章　離脱後の政治秩序\"><option value=\"conclusion\">章全体：終章　離脱後の政治秩序</option></optgroup>",
+      "nw": "<option value=\"foreign-middle-east\">8.4　中東外交と国際開発</option></optgroup><optgroup label=\"第9章　日英関係\"><option value=\"japan\">章全体：第9章　日英関係</option><option value=\"japan-overview\">9.1　離脱後の接近</option><option value=\"japan-economy\">9.2　経済関係</option><option value=\"japan-security\">9.3　安全保障協力</option></optgroup><optgroup label=\"終章　離脱後の政治秩序\"><option value=\"conclusion\">章全体：終章　離脱後の政治秩序</option></optgroup>"
+    },
+    {
+      "k": "H4-1",
+      "old": "<p>2026年自治議会選挙では，スコットランドでSNPが独立賛成者・社会住宅賃借層に，ウェールズでプライド・カムリがウェールズ語話者・若年・高学歴層に，リフォームUKが高齢・低学歴層に強く，離脱をめぐる対立も続いた．北アイルランドではカトリック層はシン・フェイン・社会民主労働党（SDLP），プロテスタント等の層はDUP・アルスター統一党（UUP）を中心に支持し，同盟党は両層から支持を得た<span class=\"cite\">［<a href=\"#ref-123\">123</a>，<a href=\"#ref-124\">124</a>，<a href=\"#ref-125\">125</a>］</span>．</p>",
+      "nw": "<p>2026年自治議会選挙では，スコットランドでSNPが独立賛成者・社会住宅賃借層に，ウェールズでプライド・カムリがウェールズ語話者・若年・高学歴層に，リフォームUKが高齢・低学歴層に強く，離脱をめぐる対立も続いた<span class=\"cite\">［<a href=\"#ref-123\">123</a>，<a href=\"#ref-124\">124</a>］</span>．北アイルランドについては，2024年の生活・態度調査（Northern Ireland Life and Times Survey）で，カトリック層ではシン・フェイン・社会民主労働党（SDLP），プロテスタント等の層ではDUP・アルスター統一党（UUP）への支持が中心であり，同盟党は両層から支持を得た<span class=\"cite\">［<a href=\"#ref-125\">125</a>］</span>．</p>"
+    },
+    {
+      "k": "H6-1",
+      "old": "2025年6月までに検討対象約10万3千人のうち不受理となったのは142人，移送されたのは38人にとどまった<span class=\"cite\">［<a href=\"#ref-77\">77</a>，<a href=\"#ref-78\">78</a>，<a href=\"#ref-79\">79</a>］</span>．",
+      "nw": "2021年1月から2025年6月までに不受理の検討対象となった約10万3千人のうち，不受理とされたのは142人，英国から移送されたのは38人（移送先は欧州諸国）にとどまった<span class=\"cite\">［<a href=\"#ref-77\">77</a>，<a href=\"#ref-78\">78</a>，<a href=\"#ref-79\">79</a>］</span>．"
+    },
+    {
+      "k": "H7-1",
+      "old": "600億ポンドの自治体住宅基金の創設や上院改革は，今後の予算措置と議会審議を経て実施する計画である<span class=\"cite\">［<a href=\"#ref-106\">106</a>］</span>．",
+      "nw": "600億ポンドの自治体住宅基金は2028年4月の開始が予定され，上院改革は今後の立法を要する方針である．いずれも2026年12月17日時点では未実施である<span class=\"cite\">［<a href=\"#ref-106\">106</a>］</span>．"
+    },
+    {
+      "k": "H1-b-1",
+      "old": "党首選出は[232]，首相退任は[49]",
+      "nw": "党首選出は[104]，首相退任は[99]"
+    },
+    {
+      "k": "H1-b-2",
+      "old": "政治声明本文の取得状況は[136]参照",
+      "nw": "政治声明本文の取得状況は[236]参照"
+    },
+    {
+      "k": "H1-b-3",
+      "old": "（スコットランド中心のリンク集．イングランド・ウェールズ緑の党とプライド・カムリは[58][129][130]等参照）",
+      "nw": "（スコットランド中心のリンク集）"
+    },
+    {
+      "k": "H1-b-4",
+      "old": "（1905・1965・1970・1971年の政党系譜；現代の政策は[61]参照）",
+      "nw": "（1905・1965・1970・1971年の政党系譜）"
+    },
+    {
+      "k": "H2-1",
+      "old": "<a href=\"#party-genealogy\">付録　現存する政党の系譜</a><a href=\"#chronology\">主要年表</a>",
+      "nw": "<a href=\"#party-genealogy\">付録　現存する政党の系譜</a><a href=\"#prime-ministers\">付録　歴代首相</a><a href=\"#chronology\">主要年表</a>"
+    },
+    {
+      "k": "H5-1",
+      "old": "9月23日，財務相クワーテングは約450億ポンドの減収を伴う減税策（ミニ・バジェット）を発表した．",
+      "nw": "9月23日，財務相クワシ・クワーテングは，2026–27年度に年約450億ポンドの減収が見込まれる減税策（ミニ・バジェット）を発表した．"
+    },
+    {
+      "k": "H8-1",
+      "old": "新規獲得58選挙区のうち55区では2016年の離脱支持が多数だった．",
+      "nw": "新規獲得58選挙区のうち55区では，推計によれば2016年の離脱支持が多数だった．"
+    },
+    {
+      "k": "H8-2",
+      "old": "純移民数は2023年3月までの1年間に94.4万人に達した後，流入減少と流出増加で低下し，2026年6月までの1年間には7.7万人となった．",
+      "nw": "純移民数は推計で2023年3月までの1年間に94.4万人に達した後，流入減少と流出増加で低下し，2026年6月までの1年間には暫定値で7.7万人となった．"
+    },
+    {
+      "k": "M4-1",
+      "old": "北アイルランドでは統一派が初めて連合維持派を議席数で上回った",
+      "nw": "北アイルランドではアイルランド統一派が初めて連合維持派を議席数で上回った"
+    },
+    {
+      "k": "M4-2",
+      "old": "5月の自治議会選挙では統一派シン・フェインが初の第1党となった",
+      "nw": "5月の自治議会選挙ではアイルランド統一派のシン・フェインが初の第1党となった"
+    },
+    {
+      "k": "M4-4",
+      "old": "同盟党は連合派とアイルランド統一派の両陣営を越えた協力を重視し",
+      "nw": "同盟党は連合維持派とアイルランド統一派の両陣営を越えた協力を重視し"
+    },
+    {
+      "k": "M5-1",
+      "old": "選挙では小選挙区制の維持を掲げた<span class=\"cite\">［<a href=\"#ref-229\">229</a>，<a href=\"#ref-112\">112</a>，<a href=\"#ref-113\">113</a>，<a href=\"#ref-94\">94</a>，<a href=\"#ref-242\">242</a>］</span>．",
+      "nw": "選挙では小選挙区制の維持を掲げた<span class=\"cite\">［<a href=\"#ref-112\">112</a>，<a href=\"#ref-113\">113</a>，<a href=\"#ref-242\">242</a>］</span>．"
+    },
+    {
+      "k": "M7-1",
+      "old": "独立を目指すスコットランド国民党（SNP）の下，1999年に自治議会が発足した<span class=\"cite\">［<a href=\"#ref-34\">34</a>］</span>．",
+      "nw": "独立を目指すスコットランド国民党（SNP）が活動するスコットランドでは，1999年に自治議会が発足した<span class=\"cite\">［<a href=\"#ref-34\">34</a>］</span>．"
+    },
+    {
+      "k": "M8-1",
+      "old": "2024年総選挙後には社会主義を掲げるユア・パーティーと移民抑制を掲げるリストア・ブリテンが成立し，下院議席を得た<span class=\"cite\">［<a href=\"#ref-117\">117</a>，<a href=\"#ref-118\">118</a>，<a href=\"#ref-119\">119</a>，<a href=\"#ref-111\">111</a>］</span>．",
+      "nw": "2024年総選挙後には社会主義を掲げるユア・パーティーと移民抑制を掲げるリストア・ブリテンが成立し，2026年12月時点でそれぞれ下院に1議席を有した<span class=\"cite\">［<a href=\"#ref-117\">117</a>，<a href=\"#ref-118\">118</a>，<a href=\"#ref-119\">119</a>，<a href=\"#ref-111\">111</a>］</span>．"
+    },
+    {
+      "k": "M9-1",
+      "old": "労働党内の対立を受けて加盟条件が再交渉され，政府が残留を推奨しつつ閣僚の離脱運動も認めた1975年の国民投票では67.2％が残留を支持した．サッチャー政権は予算負担の軽減を実現し市場統合を支持したが，1988年のブルージュ演説では権限集中に反対し主権国家間の協力を唱えた<span class=\"cite\">［<a href=\"#ref-1\">1</a>，<a href=\"#ref-4\">4</a>，<a href=\"#ref-5\">5</a>］</span>",
+      "nw": "労働党内の対立を受けて加盟条件が再交渉され，政府が残留を推奨しつつ閣僚の離脱運動も認めた1975年の国民投票では67.2％が残留を支持した<span class=\"cite\">［<a href=\"#ref-1\">1</a>，<a href=\"#ref-4\">4</a>］</span>．1988年のブルージュ演説でサッチャーは権限集中に反対し，主権国家間の協力を唱えた<span class=\"cite\">［<a href=\"#ref-5\">5</a>］</span>"
+    },
+    {
+      "k": "M9-2",
+      "old": "キャメロンは2016年2月に政治統合の深化を義務付けないことや移住者への就労関連給付の制限でEUと合意し，残留を訴えた．しかし保守党の閣僚・議員も離脱運動に参加し，党は分裂した<span class=\"cite\">［<a href=\"#ref-15\">15</a>］</span>",
+      "nw": "キャメロンは2016年2月に政治統合の深化を義務付けないことや移住者への就労関連給付の制限でEUと合意し，残留を訴えた<span class=\"cite\">［<a href=\"#ref-15\">15</a>］</span>"
+    },
+    {
+      "k": "M9-3",
+      "old": "緊縮転換を掲げる労働党が伸長し，保守党は317議席に減って単独過半数を失った．メイは北アイルランドの民主統一党（DUP）と閣外協力協定を結び，支持と引換えに10億ポンドの追加財政支援を約束したが",
+      "nw": "労働党が伸長し，保守党は317議席に減って単独過半数を失った．メイは北アイルランドの民主統一党（DUP）と閣外協力協定を結び，支持合意と併せて北アイルランド自治政府へ複数年項目の合計で総額10億ポンドの追加財政支援を約束したが"
+    },
+    {
+      "k": "M10-1",
+      "old": "2004年のEU東方拡大で新規加盟8か国からの就労を直ちに認めた後（2007年加盟国には制限を課した）",
+      "nw": "2004年のEU東方拡大で英国政府が中東欧の新規加盟8か国からの就労を直ちに認めた後（2007年加盟国には制限を課した）"
+    },
+    {
+      "k": "M10-2",
+      "old": "EUを創設した1992年のマーストリヒト条約で，英国は単一通貨への参加義務を免除された．",
+      "nw": "EUを創設したマーストリヒト条約（1992年署名）で，英国は単一通貨への参加義務を免除された．"
+    },
+    {
+      "k": "M10-3",
+      "old": "国境検査を廃止するシェンゲン協定にも英国は全面参加しなかった<span class=\"cite\">［<a href=\"#ref-1\">1</a>，<a href=\"#ref-6\">6</a>，<a href=\"#ref-7\">7</a>］</span>",
+      "nw": "参加国間の国境検査を廃止するシェンゲン協定のその部分にも英国は参加しなかった<span class=\"cite\">［<a href=\"#ref-1\">1</a>，<a href=\"#ref-6\">6</a>，<a href=\"#ref-7\">7</a>］</span>"
+    },
+    {
+      "k": "M10-4",
+      "old": "イングランドとウェールズでは離脱，スコットランド（全自治体で残留多数）と北アイルランドでは残留が多数で，イングランドではロンドンのみ残留が多数だった．",
+      "nw": "イングランドとウェールズでは離脱が多数だった．スコットランドでは全32集計区で残留が多数となり，北アイルランドでも残留が多数だった．イングランドの9地域ではロンドンだけが残留多数だった．"
+    },
+    {
+      "k": "M10-5",
+      "old": "永住資格を持ちながら証明書類のない戦後移住者が，資格確認の強化により就労・住宅・医療から排除され，一部は拘禁・国外退去となった．2018年にこの問題（ウィンドラッシュ問題）が表面化して内相が辞任し，",
+      "nw": "1973年以前に英連邦諸国から移住して永住資格を有していた人々が，証明書類を持たないために，資格確認の強化により就労・住宅・医療から排除され，一部は拘禁・国外退去となった．2018年にこの問題（ウィンドラッシュ問題）が表面化して内相アンバー・ラッドが辞任し，"
+    },
+    {
+      "k": "M10-6",
+      "old": "合意の有無を問わず10月末離脱を掲げ，施政方針演説の準備を理由に約5週間の議会閉会を女王に助言した．",
+      "nw": "合意の有無を問わず10月末離脱を掲げ，施政方針演説の準備を理由に，会期を終了させる約5週間の議会閉会（通常の休会とは異なる）を女王に助言した．"
+    },
+    {
+      "k": "M10-7",
+      "old": "離脱協定実施法案の日程案が否決され，",
+      "nw": "離脱協定実施法案は第二読会を通過したが日程案が否決され，"
+    },
+    {
+      "k": "M10-8",
+      "old": "2020年12月に英EU貿易協力協定（TCA）で合意し，翌年発効した．",
+      "nw": "2020年12月に英EU貿易協力協定（TCA）で合意し，2021年1月から暫定適用され，同年に発効した．"
+    },
+    {
+      "k": "M10-9",
+      "old": "警察・司法協力は欧州人権条約の遵守を基礎とした<span class=\"cite\">［<a href=\"#ref-50\">50</a>，<a href=\"#ref-19\">19</a>，<a href=\"#ref-52\">52</a>，<a href=\"#ref-53\">53</a>］</span>",
+      "nw": "警察・司法協力は欧州人権条約の遵守を基礎とした<span class=\"cite\">［<a href=\"#ref-19\">19</a>，<a href=\"#ref-53\">53</a>］</span>"
+    },
+    {
+      "k": "M10-10",
+      "old": "EUは並行交渉を退け，財政・市民の権利・国境を先に協議するよう求め，2017年末に原則合意した．",
+      "nw": "EUは並行交渉を退け，財政・市民の権利・国境を先に協議するよう求め，英EUは2017年末に原則合意した．"
+    },
+    {
+      "k": "M10-11",
+      "old": "EUも単一市場の自由の分割に反対した<span class=\"cite\">［<a href=\"#ref-32\">32</a>，<a href=\"#ref-36\">36</a>，<a href=\"#ref-37\">37</a>，<a href=\"#ref-19\">19</a>］</span>",
+      "nw": "EUも単一市場の自由の分割に反対した<span class=\"cite\">［<a href=\"#ref-36\">36</a>，<a href=\"#ref-19\">19</a>］</span>"
+    },
+    {
+      "k": "M10-12",
+      "old": "英国独立党（UKIP）の伸長と党内対立を背景に，キャメロンは2013年に再交渉・国民投票を約束した．2015年総選挙で保守党が単独過半数を得る一方，UKIPは12.6％の得票で1議席にとどまり，国民投票の実施が法律で決まった<span class=\"cite\">［<a href=\"#ref-11\">11</a>，<a href=\"#ref-12\">12</a>，<a href=\"#ref-13\">13</a>，<a href=\"#ref-14\">14</a>］</span>",
+      "nw": "英国独立党（UKIP）の伸長と党内対立を背景に，キャメロンは2013年に再交渉・国民投票を約束した．UKIPは2014年の欧州議会選挙で第1党となった．2015年総選挙で保守党が単独過半数を得る一方，UKIPは12.6％の得票で1議席にとどまり，国民投票の実施を定める法律が成立した<span class=\"cite\">［<a href=\"#ref-11\">11</a>，<a href=\"#ref-12\">12</a>，<a href=\"#ref-13\">13</a>，<a href=\"#ref-14\">14</a>，<a href=\"#ref-15\">15</a>］</span>"
+    },
+    {
+      "k": "M11-1",
+      "old": "政府は10月に減税策の大半を撤回し，新財務相ハントがその撤回を確定した．",
+      "nw": "政府は10月3日と14日に減税策の一部を撤回し，14日に就任した新財務相ジェレミー・ハントが17日に大半の撤回を発表した．"
+    },
+    {
+      "k": "M11-2",
+      "old": "ストーモント・ブレーキは，一部のEU規則改正に自治議会議員が最後の手段として異議を申し立てる仕組みだが，発動には英国政府の判断が必要であり，2024年12月には政府がその発動を拒否した<span class=\"cite\">［<a href=\"#ref-51\">51</a>，<a href=\"#ref-75\">75</a>，<a href=\"#ref-76\">76</a>］</span>．",
+      "nw": "ストーモント・ブレーキは，北アイルランドに適用される一部のEU物品規則の改正に対し，少なくとも2党に属する30人以上の自治議会議員が最後の手段として異議を申し立てる仕組みである．所定の要件を満たせば英国政府には発動義務が生じる<span class=\"cite\">［<a href=\"#ref-51\">51</a>，<a href=\"#ref-75\">75</a>］</span>．2024年12月には政府がその発動を拒否した<span class=\"cite\">［<a href=\"#ref-76\">76</a>］</span>．"
+    },
+    {
+      "k": "M11-3",
+      "old": "英国政府は2024年1月，英国との結び付きを強化する措置をDUPと合意し，権力分担の回復を条件に33億ポンドの財政支援を確定した．EU規則への不満は残ったが，2月3日にシン・フェインのミシェル・オニールが統一派初の自治政府首相，DUPのエマ・リトルペンゲリーが副首相となった．同年12月，北アイルランド自治議会は通商制度の継続を承認した．ただし，両共同体双方の支持を得る形ではなかったため，次回採決は2028年となった．2025年の検証は，北アイルランド側のEU立法への関与不足と，中小企業の負担を指摘した<span class=\"cite\">［<a href=\"#ref-74\">74</a>，<a href=\"#ref-76\">76</a>］</span>．",
+      "nw": "英国政府は2024年1月，英国との結び付きを強化する措置をDUPと合意し，権力分担の回復を条件に33億ポンドの財政支援を確定した．EU規則への不満は残ったが，2月3日にシン・フェインのミシェル・オニールがアイルランド統一派初の自治政府首相，DUPのエマ・リトルペンゲリーが副首相となった<span class=\"cite\">［<a href=\"#ref-74\">74</a>］</span>．同年12月，北アイルランド自治議会は通商制度の継続を承認した．ただし，共同体横断の支持要件を満たさなかったため，継続期間は4年となり，次回採決は2028年となった．2025年9月の独立検証は，北アイルランド側のEU立法への関与不足と，中小企業の負担を指摘した<span class=\"cite\">［<a href=\"#ref-76\">76</a>］</span>．"
+    },
+    {
+      "k": "M11-4",
+      "old": "Ipsosの調査では，2019年の保守党投票者の26％が2024年に棄権したと推計された．2019年の保守党投票者のうち2024年にも投票した人の中で，保守党にとどまったのは53％にすぎない．保守党から離れた理由は移民・難民，医療・生活費，他党の当選阻止など多様だった<span class=\"cite\">［<a href=\"#ref-84\">84</a>］</span>．",
+      "nw": "Ipsosの投票後調査に基づく推計では，2019年の保守党投票者の26％が2024年に棄権したとされたが，その理由は示されていない．2024年にも投票した人の中で保守党にとどまったのは53％にすぎない．移行先別にみると，リフォームUK移行者は庇護・移民，労働党・自由民主党移行者は医療・生活費を重視し，他党の当選阻止は自由民主党移行者の一部が挙げた理由だった<span class=\"cite\">［<a href=\"#ref-84\">84</a>］</span>．"
+    },
+    {
+      "k": "M11-5",
+      "old": "<span class=\"cite\">［<a href=\"#ref-85\">85</a>，<a href=\"#ref-88\">88</a>，<a href=\"#ref-86\">86</a>，<a href=\"#ref-87\">87</a>］</span>",
+      "nw": "<span class=\"cite\">［<a href=\"#ref-88\">88</a>］</span>"
+    },
+    {
+      "k": "M11-6",
+      "old": "同年雇用権法はストライキの最低サービス水準法を廃止して傷病手当等の要件を緩和した．不当解雇保護の拡充などは今後の施行を待つ",
+      "nw": "同年雇用権法はストライキの最低サービス水準法を廃止して法定傷病手当（SSP）の受給要件を緩和した．不当解雇保護の拡充などは2026年12月時点で施行を待つ"
+    },
+    {
+      "k": "M11-7",
+      "old": "就労査証の発給を縮小し，介護労働者の海外新規採用を終了した．永住資格の取得期間を5年から10年へ延長する構想も示され，一部技能労働者については2027年から10年とする規則改正が公表された<span class=\"cite\">［<a href=\"#ref-93\">93</a>，<a href=\"#ref-78\">78</a>］</span>．",
+      "nw": "介護労働者の海外新規採用を終了した．永住資格の取得期間を5年から10年へ延長する構想も示され，一部技能労働者については2027年から10年とする規則改正が公表された<span class=\"cite\">［<a href=\"#ref-93\">93</a>］</span>．"
+    },
+    {
+      "k": "M11-8",
+      "old": "グレーター・マンチェスター市長のアンディ・バーナムは6月18日の補欠選挙でリフォームUKを破り，下院に復帰した．労働党党首選では唯一の有効候補となり，",
+      "nw": "グレーター・マンチェスター市長のアンディ・バーナムは6月18日のメーカーフィールド補欠選挙でリフォームUKを破り，下院に復帰した．労働党党首選では推薦基準を満たした唯一の候補となり，"
+    },
+    {
+      "k": "M11-9",
+      "old": "消費者物価指数（CPI）上昇率3.6％は目標を上回り，利上げ派は基調的インフレを懸念した．",
+      "nw": "11月の消費者物価指数（CPI）上昇率3.6％（前年同月比）は目標の2％を上回り，政策金利を4.25％へ引き上げるべきだとした委員は基調的インフレを懸念した．"
+    },
+    {
+      "k": "M11-10",
+      "old": "社会政策では，政府が，16歳未満によるソーシャルメディア（SNS）アカウントの保有を制限する規則を提出した．2027年5月施行予定で，事業者に年齢確認が義務付けられる<span class=\"cite\">［<a href=\"#ref-108\">108</a>］</span>．",
+      "nw": "社会政策では，政府が12月8日に，16歳未満によるソーシャルメディア（SNS）アカウントの保有を制限する規則を議会に提出した．2027年5月26日施行予定で，SNS事業者に年齢確認が義務付けられる<span class=\"cite\">［<a href=\"#ref-108\">108</a>］</span>．"
+    },
+    {
+      "k": "L-1",
+      "old": "EU法の適用と英本土との通商障壁の撤廃を求めた",
+      "nw": "EU法の適用とグレートブリテンとの通商障壁の撤廃を求めた"
+    },
+    {
+      "k": "L-2",
+      "old": "2022年7月5～7日",
+      "nw": "2022年7月5–7日"
+    },
+    {
+      "k": "L-3",
+      "old": "18～31歳",
+      "nw": "18–31歳"
+    },
+    {
+      "k": "L-4",
+      "old": "（1800～2026年）",
+      "nw": "（1800–2026年）"
+    },
+    {
+      "k": "L-5",
+      "old": "本サイトは英国の欧州統合への参加とEU離脱の決定を概観したうえで",
+      "nw": "本サイトは英国の欧州統合への参加と欧州連合（EU）離脱の決定を概観したうえで"
+    },
+    {
+      "k": "L-6",
+      "old": "以下では，欧州連合（EU）離脱をめぐる政治の展開を軸に",
+      "nw": "以下では，EU離脱をめぐる政治の展開を軸に"
+    },
+    {
+      "k": "L-7",
+      "old": "右端の太枠は現存政党であり，その点から現在まで線を延ばして示す．",
+      "nw": "右端の太枠は現存政党であり，その点から確認時点まで線を延ばして示す．"
+    },
+    {
+      "k": "L-8",
+      "old": "総選挙は小選挙区制を採り",
+      "nw": "下院総選挙は小選挙区制を採り"
+    },
+    {
+      "k": "H3-1",
+      "old": "<p>サッチャー政権の公営住宅割引購入制度（Right to Buy）などにより，イングランドの自治体・住宅協会の賃貸住宅は1979年の550万戸から2022年の410万戸へ減少した．代替住宅の整備は遅れ，より高い家賃収入を新規供給の資金に充てる制度の下で低家賃の社会賃貸住宅も減り続けた．補助金不足や建設費・金利の上昇が新規供給を制約した．</p>",
+      "nw": "<p>サッチャー政権の公営住宅割引購入制度（Right to Buy）などにより，イングランドの自治体・住宅協会の賃貸住宅は1979年の550万戸から2022年の410万戸へ減少した．代替住宅の整備は遅れ，より高い家賃収入を新規供給の資金に充てる制度の下で低家賃の社会賃貸住宅も減り続けた．補助金不足や建設費・金利の上昇が新規供給を制約した<span class=\"cite\">［<a href=\"#ref-130\">130</a>，<a href=\"#ref-131\">131</a>］</span>．</p>"
+    },
+    {
+      "k": "M2",
+      "old": "年齢と住宅保有形態による政党支持の差は2017年・2019年総選挙で顕著だった．若年層と賃借層では労働党，高齢層と住宅ローンのない持家層では保守党が優位であり，2015年のUKIP投票者の多くは2017年に保守党へ移った<span class=\"cite\">［<a href=\"#ref-33\">33</a>，<a href=\"#ref-49\">49</a>］</span>．",
+      "nw": "グレートブリテンの調査推計では，年齢と住宅保有形態による政党支持の差は2017年・2019年総選挙で顕著だった．若年層と賃借層では労働党，高齢層と住宅ローンのない持家層では保守党が優位であり，2015年のUKIP投票者の多くは2017年に保守党へ移った<span class=\"cite\">［<a href=\"#ref-33\">33</a>，<a href=\"#ref-49\">49</a>］</span>．"
+    },
+    {
+      "k": "M3-1",
+      "old": "<p id=\"economy-nhs\">国民保健サービス（NHS）は税財源を中心に原則無料で医療を提供するが，介護には所得・資産に応じた負担がある．",
+      "nw": "<p id=\"economy-nhs\">イングランドの国民保健サービス（NHS）は税財源を中心に原則無料で医療を提供するが，介護には所得・資産に応じた負担がある．"
+    },
+    {
+      "k": "M3-2",
+      "old": "労働党政権はNHS支出の実質増額を計画し，2025年の医療10年計画で病院中心から地域医療への転換，デジタル化，予防を柱とした．2026年10月末の待機経路は約740万件で，紹介から18週以内に治療等を受けた割合は65.8％と改善したものの，基準の92％を下回った<span class=\"cite\">［<a href=\"#ref-85\">85</a>，<a href=\"#ref-88\">88</a>，<a href=\"#ref-136\">136</a>，<a href=\"#ref-137\">137</a>，<a href=\"#ref-135\">135</a>］</span>．",
+      "nw": "労働党政権はイングランドのNHS支出の実質増額を計画し，2025年のイングランドの医療10年計画で病院中心から地域医療への転換，デジタル化，予防を柱とした．イングランドの2026年10月末の待機経路は約740万件で，紹介から18週以内に治療等を受けた割合は65.8％と改善したものの，基準の92％を下回った<span class=\"cite\">［<a href=\"#ref-85\">85</a>，<a href=\"#ref-88\">88</a>，<a href=\"#ref-136\">136</a>，<a href=\"#ref-137\">137</a>，<a href=\"#ref-135\">135</a>］</span>．"
+    },
+    {
+      "k": "M3-3+H3-2",
+      "old": "民間賃貸では2025年賃借人権利法により，2026年5月から理由を示さない立退きが廃止され，家賃引上げは原則年1回に制限された．給付を受給していることや子供がいることを理由とする入居拒否も禁止された．住宅の安全性については第2.3節を参照されたい<span class=\"cite\">［<a href=\"#ref-130\">130</a>，<a href=\"#ref-131\">131</a>，<a href=\"#ref-132\">132</a>，<a href=\"#ref-44\">44</a>，<a href=\"#ref-133\">133</a>］</span>．",
+      "nw": "イングランドの民間賃貸では2025年賃借人権利法により，2026年5月から理由を示さない立退きが廃止され，家賃引上げは原則年1回に制限された．給付を受給していることや子供がいることを理由とする入居拒否も禁止された．住宅の安全性については第2.3節を参照されたい<span class=\"cite\">［<a href=\"#ref-132\">132</a>，<a href=\"#ref-44\">44</a>，<a href=\"#ref-133\">133</a>］</span>．"
+    },
+    {
+      "k": "M9-4",
+      "old": "その中で，行動制限に反する政府関係者の会合（パーティーゲート）は政府への信頼を損なった<span class=\"cite\">［<a href=\"#ref-57\">57</a>］</span>．",
+      "nw": ""
+    },
+    {
+      "k": "M6",
+      "old": "英国人と協力者らの退避の経緯をめぐって議会調査が始まった．2025年には英米が法的拘束力のない経済繁栄協定の基本条件に合意し，自動車関税の引下げ枠などを定めたが，包括的な自由貿易協定ではなく，残る関税や市場アクセスは交渉対象となった．輸出の58％はサービスで，輸出入の46％をEUが占めたため，政府は分野別協定，供給網の強靱化，不公正な輸入競争への対抗を重視した<span class=\"cite\">［<a href=\"#ref-191\">191</a>，<a href=\"#ref-192\">192</a>，<a href=\"#ref-193\">193</a>］</span>．",
+      "nw": "英国人と協力者らの退避の経緯をめぐって議会調査が始まった<span class=\"cite\">［<a href=\"#ref-191\">191</a>］</span>．2024年には輸出の58％をサービスが占め，物品・サービスを合わせた輸出入の46％はEUとの取引であったため，政府は分野別協定，供給網の強靱化，不公正な輸入競争への対抗を重視した<span class=\"cite\">［<a href=\"#ref-192\">192</a>］</span>．2025年には英米が法的拘束力のない経済繁栄協定の基本条件に合意し，自動車関税の引下げ枠などを定めたが，包括的な自由貿易協定ではなく，残る関税や市場アクセスは交渉対象となった<span class=\"cite\">［<a href=\"#ref-193\">193</a>］</span>．"
+    },
+    {
+      "k": "M10-9 citation relocation",
+      "old": "通関・規制適合の手続が復活し，金融業のEU域内共通の営業資格も失われた．",
+      "nw": "通関・規制適合の手続が復活した<span class=\"cite\">［<a href=\"#ref-52\">52</a>，<a href=\"#ref-53\">53</a>］</span>．金融業のEU域内共通の営業資格も失われた．"
+    },
+    {
+      "k": "M10-11 citation relocation",
+      "old": "英EUは2017年末に原則合意した．",
+      "nw": "英EUは2017年末に原則合意した<span class=\"cite\">［<a href=\"#ref-36\">36</a>，<a href=\"#ref-37\">37</a>］</span>．"
+    },
+    {
+      "k": "M10-12 remove unrelated 2016 source from 2013–15 claim",
+      "old": "<span class=\"cite\">［<a href=\"#ref-11\">11</a>，<a href=\"#ref-12\">12</a>，<a href=\"#ref-13\">13</a>，<a href=\"#ref-14\">14</a>，<a href=\"#ref-15\">15</a>］</span>",
+      "nw": "<span class=\"cite\">［<a href=\"#ref-11\">11</a>，<a href=\"#ref-12\">12</a>，<a href=\"#ref-13\">13</a>，<a href=\"#ref-14\">14</a>］</span>"
+    },
+    {
+      "k": "M9-4 neutral partygate fact supported by final committee report",
+      "old": "下院特権委員会は，首相の説明が議会による政府監視を妨げたかを調査し，",
+      "nw": "下院特権委員会は，行動制限下の政府関係者の会合（パーティーゲート）に関する首相の説明が議会による政府監視を妨げたかを調査し，"
+    },
+    {
+      "k": "version header",
+      "old": "HTML版 v1.573 · 2026.12.25",
+      "nw": "HTML版 v1.574 · 2026.12.27"
+    },
+    {
+      "k": "version log",
+      "old": "<p>v1.573（2026年12月25日）：1973年のEEC加盟がヒース政権下であることを明記．</p><footer>",
+      "nw": "<p>v1.573（2026年12月25日）：1973年のEEC加盟がヒース政権下であることを明記．</p><p>v1.574（2026年12月27日）：全体校閲に基づき，年表と参考文献の番号，目次・読み上げの第9章，地域・時期・推計の限定，引用範囲及び記述の明確さを修正．残る要確認点は別途検証する．</p><footer>"
+    },
+    {
+      "k": "current audio caveat",
+      "old": "音声版は本文改訂後の生成完了まで旧版の場合があります．",
+      "nw": "改訂本文と一致する録音音声のみ利用できます．新しい音声の生成完了までは端末のページ内読み上げをご利用ください．"
+    }
+  ],
+  "qa_patches": [
+    {
+      "k": "QA1",
+      "old": "2026年には中東紛争に伴うガス供給の混乱で卸売価格が再上昇し，料金上限も引き上げられた．政府は家庭用電力の付加価値税引下げの延長や世帯への給付，ガスの基本料金廃止の構想を示した<span class=\"cite\">［<a href=\"#ref-70\">70</a>］</span>．",
+      "nw": "2026年の中東紛争後，卸売ガス価格は再び上昇し，7月の停戦合意崩壊後にさらに上がった．2026年中の料金上限の上昇は比較的小さく，ガス・電力の単価は2027年1月にそれぞれ38％，24％引き上げられることとなった．政府は2026年予算で，2027年1月からの世帯への給付，家庭用電力の付加価値税引下げの2027年4月から7月までの延長，2027年末までのガス基本料金廃止の目標などを示した<span class=\"cite\">［<a href=\"#ref-70\">70</a>］</span>．"
+    },
+    {
+      "k": "QA2",
+      "old": "英国人と協力者らの退避の経緯をめぐって議会調査が始まった<span class=\"cite\">［<a href=\"#ref-191\">191</a>］</span>．",
+      "nw": "2021年9月には下院国防委員会と外交委員会が，撤退と英国人・協力者らの退避の経緯をめぐる調査を開始した<span class=\"cite\">［<a href=\"#ref-191\">191</a>］</span>．"
+    },
+    {
+      "k": "QA3",
+      "old": "国際開発担当閣外相も反対して辞任した．",
+      "nw": "国際開発担当閣外相アネリース・ドッズは2025年2月に反対して辞任した．"
+    },
+    {
+      "k": "QA4",
+      "old": "資産譲渡益税率の引上げと私立学校授業料への付加価値税課税も行った．2029–30年度には，従来計画と比べて増収約412億ポンド，支出増約742億ポンドとなり，借入は約330億ポンド増える見込みであった<span class=\"cite\">［<a href=\"#ref-85\">85</a>，<a href=\"#ref-86\">86</a>，<a href=\"#ref-87\">87</a>］</span>．",
+      "nw": "資産譲渡益税率の引上げと私立学校授業料への付加価値税課税も行った<span class=\"cite\">［<a href=\"#ref-85\">85</a>，<a href=\"#ref-86\">86</a>，<a href=\"#ref-87\">87</a>］</span>．財務省の政策決定表の直接試算では，2029–30年度に税制措置が約412億ポンドの増収，支出措置が約742億ポンドの支出増となり，差引き借入は約330億ポンド増える見込みであった<span class=\"cite\">［<a href=\"#ref-86\">86</a>］</span>．"
+    },
+    {
+      "k": "QA4-capital",
+      "old": "5年間で従来計画を1,000億ポンド超上回る資本投資を行い",
+      "nw": "2024年春予算で定めた前政権の計画に比べ，5年間で1,000億ポンド超の追加資本投資を行い"
+    },
+    {
+      "k": "QA5",
+      "old": "2026年5月の地方選挙では労働党と保守党が大きく議席を失い，リフォームUKと緑の党が伸びた．158自治体で単独過半数を持つ政党がなく，二大政党の優位が弱まった．",
+      "nw": "2026年5月7日にイングランド136自治体で実施された地方選挙では，労働党が1,498議席，保守党が563議席を純減し，リフォームUKが1,452議席，緑の党が441議席を純増した．選挙後，イングランド全317自治体のうち158自治体（約半数）で単独過半数を持つ政党がなく，二大政党の優位が弱まった．"
+    },
+    {
+      "k": "QA6-uup",
+      "old": "英国との連合維持，北アイルランドの自治制度の運営，公共サービス・地域経済を重視する．自治政府を通じた医療・教育・地域経済の改善を重視する<span class=\"cite\">［<a href=\"#ref-158\">158</a>，<a href=\"#ref-73\">73</a>］</span>．",
+      "nw": "1905年に起源を持つ連合維持派の政党である<span class=\"cite\">［<a href=\"#ref-158\">158</a>，<a href=\"#ref-73\">73</a>］</span>．"
+    },
+    {
+      "k": "QA6-tuv",
+      "old": "英国との連合維持を掲げ，シン・フェインとの権力分担や北アイルランドに適用されるEU規則に強く反対してきた．民主統一党との違いは連合維持という目標そのものより，民族派との権力分担やEU規則の適用をめぐる制度上の妥協をどこまで認めるかにある<span class=\"cite\">［<a href=\"#ref-158\">158</a>，<a href=\"#ref-73\">73</a>］</span>．",
+      "nw": "2007年に民主統一党から分裂して結党された連合維持派の政党である<span class=\"cite\">［<a href=\"#ref-158\">158</a>，<a href=\"#ref-73\">73</a>］</span>．"
+    },
+    {
+      "k": "QA6-sf",
+      "old": "アイルランド統一を目指す共和主義・左派の政党で，住宅，医療，労働者の生活を重視する．1970年の議会棄権方針をめぐる分裂で生まれた暫定派の系譜を引く．1986年にアイルランド下院，1998年に北アイルランド自治議会への出席拒否を撤回したが，英国下院では議員宣誓をせず議席に就かない点で社会民主労働党と異なる．北アイルランドの帰属を問う住民投票を重視する<span class=\"cite\">［<a href=\"#ref-158\">158</a>，<a href=\"#ref-233\">233</a>，<a href=\"#ref-73\">73</a>］</span>．",
+      "nw": "アイルランド統一を目指す共和主義・左派の政党である．1970年の議会棄権方針をめぐる分裂で生まれた暫定派の系譜を引く．1986年にアイルランド下院，1998年に北アイルランド自治議会への出席拒否を撤回したが，英国下院では議員宣誓をせず議席に就かない点で社会民主労働党と異なる<span class=\"cite\">［<a href=\"#ref-158\">158</a>，<a href=\"#ref-233\">233</a>，<a href=\"#ref-73\">73</a>］</span>．"
+    },
+    {
+      "k": "QA6-sdlp",
+      "old": "1970年に民族派・労働運動系の政治家が結成し，非暴力と合意に基づくアイルランド統一，社会民主主義，公共サービスの充実を掲げる．シン・フェインとは統一の目標を共有するが，歴史的に非暴力の政治運動を重視し，英国下院にも出席して立法活動を行う．和平合意を基礎とする地域間協力を重視する<span class=\"cite\">［<a href=\"#ref-158\">158</a>，<a href=\"#ref-73\">73</a>］</span>．",
+      "nw": "1970年に民族派・労働運動系の政治家が結成した政党であり，英国下院に出席して立法活動を行う点でシン・フェインと異なる<span class=\"cite\">［<a href=\"#ref-158\">158</a>，<a href=\"#ref-73\">73</a>］</span>．"
+    },
+    {
+      "k": "QA6-alliance",
+      "old": "英国との連合維持かアイルランド統一かを党の中心的争点とせず，宗派横断の協力，制度改革，人権，公共サービスを重視する．自治制度における政治的対立の解消を重視する<span class=\"cite\">［<a href=\"#ref-158\">158</a>，<a href=\"#ref-73\">73</a>］</span>．",
+      "nw": "1970年に宗派横断の政治運動から結党された政党である<span class=\"cite\">［<a href=\"#ref-158\">158</a>，<a href=\"#ref-73\">73</a>］</span>．"
+    },
+    {
+      "k": "QA7",
+      "old": "9月6日に首相となった．議会の支持が重要な制度の下で，議員と党員の選好の違いが露わになった．同月エリザベス2世が死去し，チャールズ3世が即位した<span class=\"cite\">［<a href=\"#ref-61\">61</a>，<a href=\"#ref-20\">20</a>，<a href=\"#ref-24\">24</a>，<a href=\"#ref-64\">64</a>］</span>．",
+      "nw": "9月6日に首相となった<span class=\"cite\">［<a href=\"#ref-20\">20</a>，<a href=\"#ref-24\">24</a>］</span>．議会の支持が重要な制度の下で，議員と党員の選好の違いが露わになった．9月8日にエリザベス2世が死去し，チャールズ3世が即位した<span class=\"cite\">［<a href=\"#ref-248\">248</a>］</span>．"
+    },
+    {
+      "k": "QA8",
+      "old": "</tbody></table></div><h2 id=\"references\">参考文献・史料</h2>",
+      "nw": "</tbody></table></div><p class=\"table-source\">注：引用のない項目は，関連章の本文とその引用に基づく要約である．</p><h2 id=\"references\">参考文献・史料</h2>"
+    },
+    {
+      "k": "QA9",
+      "old": "上院は任命された一代貴族や世襲貴族，聖職者らで構成され，法案の審査と修正を行うが，政府の存立や予算の決定では下院が優越する．下院総選挙は小選挙区制を採り，各選挙区で最多得票の候補者一人が当選するため，全国得票率と議席率は一致しない．",
+      "nw": "上院は任命された一代貴族とイングランド国教会の大主教・主教らで構成される．世襲貴族の議席は2026年4月に廃止された<span class=\"cite\">［<a href=\"#ref-247\">247</a>］</span>．上院は法案の審査と修正を行うが，政府の存立や予算の決定では下院が優越する．下院総選挙は小選挙区制を採り，各選挙区で最多得票の候補者一人が当選するため，全国得票率と議席率は一致しないことがある．"
+    },
+    {
+      "k": "QA9-H7",
+      "old": "上院改革は今後の立法を要する方針である．",
+      "nw": "追加の上院改革は今後の立法を要する方針である．"
+    },
+    {
+      "k": "QA10",
+      "old": "スターマーは翌日首相に就任した<span class=\"cite\">［<a href=\"#ref-49\">49</a>，<a href=\"#ref-80\">80</a>，<a href=\"#ref-82\">82</a>］</span>．",
+      "nw": "スターマーは翌日首相に就任した<span class=\"cite\">［<a href=\"#ref-80\">80</a>，<a href=\"#ref-82\">82</a>］</span>．"
+    },
+    {
+      "k": "M1-105",
+      "old": "<span class=\"cite\">［<a href=\"#ref-101\">101</a>，<a href=\"#ref-98\">98</a>，<a href=\"#ref-102\">102</a>，<a href=\"#ref-103\">103</a>，<a href=\"#ref-104\">104</a>］</span>",
+      "nw": "<span class=\"cite\">［<a href=\"#ref-101\">101</a>，<a href=\"#ref-98\">98</a>，<a href=\"#ref-102\">102</a>，<a href=\"#ref-103\">103</a>，<a href=\"#ref-104\">104</a>，<a href=\"#ref-105\">105</a>］</span>"
+    },
+    {
+      "k": "M1-110",
+      "old": "金融・専門サービスが集中するロンドンと他地域の生産性格差には，技能，産業集積，交通網が関係する．ジョンソン政権の地域格差是正（レベリング・アップ）や労働党政権の公共投資・地方分権も地域格差の是正を目指した．しかし，地方政府収入に占める交付金・補助金の割合は約63％と，経済協力開発機構（OECD）平均の約40％を大きく上回っていた<span class=\"cite\">［<a href=\"#ref-109\">109</a>，<a href=\"#ref-110\">110</a>，<a href=\"#ref-88\">88</a>，<a href=\"#ref-105\">105</a>，<a href=\"#ref-90\">90</a>］</span>．",
+      "nw": "金融・専門サービスが集中するロンドンと他地域の生産性格差には，技能，産業集積，交通網が関係する．ジョンソン政権の地域格差是正（レベリング・アップ）や労働党政権の公共投資・地方分権も地域格差の是正を目指した<span class=\"cite\">［<a href=\"#ref-109\">109</a>，<a href=\"#ref-110\">110</a>，<a href=\"#ref-88\">88</a>，<a href=\"#ref-90\">90</a>］</span>．しかし，経済協力開発機構（OECD）の2026年調査の集計では，英国の下位政府収入（分権政府は中央政府部門に分類され，主に地方自治体を反映する）に占める交付金・補助金は約63％で，OECD平均の約40％を大きく上回った<span class=\"cite\">［<a href=\"#ref-109\">109</a>］</span>．"
+    },
+    {
+      "k": "QA supplementary refs",
+      "old": "</p><h2 id=\"revisions\">改訂記録</h2>",
+      "nw": "</p><p class=\"table-source\">追補資料（既存の参照番号を維持するため末尾に掲載）</p><p class=\"reference\" id=\"ref-247\">[247] UK Parliament (2026). House of Lords (Hereditary Peers) Act 2026, c. 12. <a href=\"https://www.legislation.gov.uk/ukpga/2026/12/2026-03-18/data.htm?view=extent\">原資料（全6条）</a></p><p class=\"reference\" id=\"ref-248\">[248] The Royal Household. The King. <a href=\"https://www.royal.uk/the-king\">王室公式略歴</a></p><h2 id=\"revisions\">改訂記録</h2>"
+    },
+    {
+      "k": "version log QA10",
+      "old": "残る要確認点は別途検証する．</p><footer>",
+      "nw": "要確認10項目と地方分権の引用配分も検証し，旧番号を維持するため追補2点を巻末に加えた．北アイルランド諸党の未確認の現代個別政策は削除した．</p><footer>"
+    },
+    {
+      "k": "QA2-direct-official-announcement",
+      "old": "<p class=\"reference\" id=\"ref-191\">[191] UK Government. Afghanistan update: letter to MPs (27 August 2021). <a href=\"https://www.gov.uk/government/publications/afghanistan-update-letter-to-mps/afghanistan-update-letter-to-mps\">原資料</a> ／ Mills, C. &amp; Walker, N. (2021). Proposal for an inquiry into the UK’s involvement in the NATO-led mission to Afghanistan. House of Commons Library, 2 November 2021. <a href=\"https://commonslibrary.parliament.uk/research-briefings/CDP-2021-0174/\">撤退決定の経緯</a>（<a href=\"https://researchbriefings.files.parliament.uk/documents/CDP-2021-0174/CDP-2021-0174.pdf\">報告全文PDF</a>）</p>",
+      "nw": "<p class=\"reference\" id=\"ref-191\">[191] UK Government. Afghanistan update: letter to MPs (27 August 2021). <a href=\"https://www.gov.uk/government/publications/afghanistan-update-letter-to-mps/afghanistan-update-letter-to-mps\">原資料</a> ／ Mills, C. &amp; Walker, N. (2021). Proposal for an inquiry into the UK’s involvement in the NATO-led mission to Afghanistan. House of Commons Library, 2 November 2021. <a href=\"https://commonslibrary.parliament.uk/research-briefings/CDP-2021-0174/\">撤退決定の経緯</a>（<a href=\"https://researchbriefings.files.parliament.uk/documents/CDP-2021-0174/CDP-2021-0174.pdf\">報告全文PDF</a>） ／ House of Commons Defence Committee (2021). <a href=\"https://committees.parliament.uk/work/1482/withdrawal-from-afghanistan/news/157402/defence-committee-launch-inquiry-into-withdrawal-from-afghanistan/\">調査開始の公式発表</a></p>"
+    }
+  ],
+  "validation": {
+    "refs": 248,
+    "orderedIds": true,
+    "unique": 248,
+    "links": 483,
+    "orphan": [],
+    "invalid": [],
+    "existingFirstOrder": true,
+    "firstOrderExceptions": [
+      [
+        1,
+        247
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        4,
+        3
+      ]
+    ],
+    "firstSupplemental": 1,
+    "secondSupplemental": 65,
+    "dupNew": [],
+    "brokenAnchors": [],
+    "scriptUnchanged": true,
+    "jsSyntax": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "chronologyRows": 71,
+    "chronologyCites": 29,
+    "chapter9": [
+      {
+        "id": "japan",
+        "heading": true,
+        "toc": true,
+        "select": true
+      },
+      {
+        "id": "japan-overview",
+        "heading": true,
+        "toc": true,
+        "select": true
+      },
+      {
+        "id": "japan-economy",
+        "heading": true,
+        "toc": true,
+        "select": true
+      },
+      {
+        "id": "japan-security",
+        "heading": true,
+        "toc": true,
+        "select": true
+      }
+    ],
+    "versionCount": 2,
+    "oldRefsTextMatch": true,
+    "referenceLabelsAllMatch": true,
+    "citationLabelsAllMatch": true,
+    "numberedReferenceCount": 248,
+    "numberedCitations": 483,
+    "sourceAudit": 248,
+    "sourceAuditReadingScopes": {
+      "全文通読（対象資料単位）": 248
+    },
+    "legacyFirstOrderRepaired": true,
+    "appendedSupplemental": [
+      247,
+      248
+    ],
+    "oldIndexSha": "c5d9515c0a92b515d9179aad8ab58b4760375574",
+    "interimIndexSha": "3b7cd6b0e218f5ba8676619fbb87c8e6dd2af92f",
+    "sourceAuditBaseSha": "0d8ebfbd75ea1b348fc59772281b77a699a8fc84",
+    "HANDOFFBaseSha": "fe770d37b7b606f29c64a77f068efbcb39eda0bb",
+    "views": "Static checks, no browser execution or audio generation"
+  },
+  "sourceAuditChangedIds": [
+    70,
+    86,
+    100,
+    105,
+    109,
+    110,
+    158,
+    191,
+    223,
+    247,
+    248
+  ],
+  "remaining": [
+    "Five political-party manifestos require full-text confirmation before adding modern policies removed in QA6; this is optional enrichment, no unsupported individual policy claim retained.",
+    "The older low-priority paragraph-period unification and chapter 8.3 compression were not adopted as automatic bulk edits; change only if specifically warranted.",
+    "Recorded audio requires re-generation from revised HTML. Existing page narration verification prevents mismatched recordings; device speech available. Actual browser/deploy not verified at staging."
+  ],
+  "sourceNotes": [
+    "New supplement [247] legislative official full six articles; Muse full-text audit, integration endpoint unavailable so do not claim a second read.",
+    "New supplement [248] official Royal Household public article, Muse full-text; integration confirmed opening accession statement separately.",
+    "[191] linked the official committee announcement read by Muse, existing cited document title/primary retained. Evidence of starting an inquiry rather than proposal as requested.",
+    "M1 orphan risk resolved by relocating [105] to Burnham government biography section and [110] to the regional policy paragraph, [109] supports 63% statistical definition.",
+    "H1 year-end references updated; H2 four section IDs/TOC/static selection exact. Table3 71 rows, 29 linked citations, 42 without, now note about cross-reference source."
+  ]
+}
