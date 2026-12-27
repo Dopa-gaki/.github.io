@@ -1,0 +1,319 @@
+{
+  "date": "2026-12-27",
+  "sourcePermission": "https://amundsen.astro.swarthmore.edu/SHASSA/ack.html",
+  "credit": "Southern H-Alpha Sky Survey Atlas (SHASSA), supported by the National Science Foundation; Gaustad, McCullough, Rosing & Van Buren (2001), PASP 113, 1326. © Las Cumbres Observatory, Inc.; scientific/educational non-commercial use with acknowledgment.",
+  "sourceThesis": "Frew 2008 Fig. 2.13 and Table2.3; used for target/field dimensions only, no figure reuse",
+  "catalogSource": "https://doi.org/10.1017/S1743921306003413",
+  "method": "Original continuum-subtracted full field FITS from official SHASSA, downloaded once per field; TAN WCS reprojection at .8 arcmin native grid, linear stretch, image interpolation bilinear, no generative processing. Native 75×75 and 38×38 displayed 480px. Width of 38 samples at .8′ is 30.4′ nominal 30′. Final target saturated pixels 0. Existing DECaPS image metadata reviewed but remote images not reacquired.",
+  "records": [
+    {
+      "id": 2622,
+      "name": "Fr2-6",
+      "field": "031",
+      "ra": 130.095833333,
+      "de": -57.913611111,
+      "width": 60,
+      "diam": [
+        8.2,
+        6.3
+      ],
+      "hashRA": 130.09593,
+      "hashDec": -57.91364,
+      "sourceCompressedSHA256": "2f39dd87e106633419a765b5837cc2736e5fbe0b4ec01c2da4462dfc940cf45b",
+      "sourceRawSHA256": "4615f53000c63fa7d540c31b414b98ca38411d20f73da03cbfbe89f2a6be4e56",
+      "centerNativeXY0": [
+        625.9577593195373,
+        654.8086354669772
+      ],
+      "sourceHeader": {
+        "OBJECT": "031",
+        "CRVAL1": 133.302,
+        "CRVAL2": -60.188,
+        "CRPIX1": 518.9985,
+        "CRPIX2": 472.7739,
+        "CD1_1": -0.013133101165,
+        "CD1_2": -0.001564870356,
+        "CD2_1": -0.001567467349,
+        "CD2_2": 0.013136110269,
+        "BUNIT": "dR",
+        "NAXIS1": 1014,
+        "NAXIS2": 998,
+        "DATE-OBS": "1998-03-02"
+      },
+      "validFraction": 1,
+      "variants": [
+        {
+          "file": "HASH2622-raw.png",
+          "sha256": "3759482fd63ccce2604af33248cfa4b14c2c7990202fc41cffbc17fc6ac8a57d",
+          "stretch": [
+            185.71113580612595,
+            764.7858914992544
+          ],
+          "shape": [
+            75,
+            75
+          ]
+        },
+        {
+          "file": "HASH2622-med3.png",
+          "sha256": "7e838c3f31237eba57b1fd3ad213338d0a2daa0b3186066161d4c7c149cb2b32",
+          "stretch": [
+            207.47360352621774,
+            575.5837921748089
+          ],
+          "shape": [
+            75,
+            75
+          ]
+        },
+        {
+          "file": "HASH2622-med5.png",
+          "sha256": "2c6f066a9f5e4477cae0e2171781f96a7a5f4c0f163e88cc71ea9f4db5bc3580",
+          "stretch": [
+            211.1026563986524,
+            540.3554921725638
+          ],
+          "shape": [
+            75,
+            75
+          ]
+        }
+      ],
+      "final": {
+        "file": "HASH2622-SHASSA-Frew.png",
+        "sha256": "455087ae2f18ea77bc5c16782725fa646cc446c7a92065fb499770da2f83d748",
+        "stretch": [
+          202.76948884292344,
+          795.7624796654173
+        ],
+        "targetPeak": 765.1562304475167,
+        "targetSaturatedPixels": 0,
+        "median": "median3",
+        "outputSize": [
+          480,
+          480
+        ],
+        "nativeReprojectShape": [
+          75,
+          75
+        ],
+        "centerNativeXY0": [
+          625.9577593195373,
+          654.8086354669772
+        ],
+        "blob": "8dc8f46c603fc6753d603258afe42c2c6fb18e1d",
+        "path": "assets/pnmap-images/HASH2622-SHASSA-Frew.png"
+      },
+      "sourceUrl": "https://amundsen.astro.swarthmore.edu/SHASSA/Images/031.fl.fits.gz",
+      "fieldPage": "https://amundsen.astro.swarthmore.edu/SHASSA/ImagePages/031.html",
+      "decision": "retain_existing_color_if_visible; verified Halpha candidate",
+      "visualObservation": "WCS centered ~8′ extended emission; residual negative star near rim in raw; median3 cleans residual, peak remains distinct"
+    },
+    {
+      "id": 2705,
+      "name": "Fr2-7",
+      "field": "016",
+      "ra": 163.54166667,
+      "de": -70.19583333,
+      "width": 60,
+      "diam": [
+        8,
+        7.5
+      ],
+      "hashRA": 163.61376,
+      "hashDec": -70.21987,
+      "sourceCompressedSHA256": "1d51ae822e51d369814edeb5e19befe25c1301cf892f310daac7c17837289c0a",
+      "sourceRawSHA256": "cf8a6f7ff4c58a3fa29c7eb71a2750ce07da1d934b521ca13629b4f4f8b16fb2",
+      "centerNativeXY0": [
+        336.91843909107274,
+        438.03594875327667
+      ],
+      "sourceHeader": {
+        "OBJECT": "016",
+        "CRVAL1": 156.345,
+        "CRVAL2": -70.249,
+        "CRPIX1": 519.6506,
+        "CRPIX2": 467.8481,
+        "CD1_1": -0.013142247684,
+        "CD1_2": -0.001586049097,
+        "CD2_1": -0.001583572943,
+        "CD2_2": 0.013141466305,
+        "BUNIT": "dR",
+        "NAXIS1": 1014,
+        "NAXIS2": 998,
+        "DATE-OBS": "1998-03-28"
+      },
+      "validFraction": 1,
+      "variants": [
+        {
+          "file": "HASH2705-raw.png",
+          "sha256": "01ff5924f4f57a2a26728fafb69738bcf9492f79a5ef8cf242b5270136629e68",
+          "stretch": [
+            179.97891573499155,
+            688.5034643227361
+          ],
+          "shape": [
+            75,
+            75
+          ]
+        },
+        {
+          "file": "HASH2705-med3.png",
+          "sha256": "ff7bcdc82ea0caab65f85d13bcd6d198d1ac8fd8481661482c5e2c848dd1f64a",
+          "stretch": [
+            194.42346297599374,
+            360.14144670902795
+          ],
+          "shape": [
+            75,
+            75
+          ]
+        },
+        {
+          "file": "HASH2705-med5.png",
+          "sha256": "e806c068e7e9c415c175edbdf5ca794f495d73dada9cc08bd9b8197de53c56c1",
+          "stretch": [
+            198.09383423792798,
+            335.6374518385993
+          ],
+          "shape": [
+            75,
+            75
+          ]
+        }
+      ],
+      "final": {
+        "file": "HASH2705-SHASSA-Frew.png",
+        "sha256": "1c67ec89c95954e0fa4aa41fea89e3f8bf0f4290cab6909421a854b8a054ddfc",
+        "stretch": [
+          191.62291575899724,
+          403.3472377042144
+        ],
+        "targetPeak": 387.83388240789844,
+        "targetSaturatedPixels": 0,
+        "median": "median3",
+        "outputSize": [
+          480,
+          480
+        ],
+        "nativeReprojectShape": [
+          75,
+          75
+        ],
+        "centerNativeXY0": [
+          336.91843909107274,
+          438.03594875327667
+        ],
+        "blob": "a1eb5efe6b3533f45486718461ed3cfeee7489a4",
+        "path": "assets/pnmap-images/HASH2705-SHASSA-Frew.png"
+      },
+      "sourceUrl": "https://amundsen.astro.swarthmore.edu/SHASSA/Images/016.fl.fits.gz",
+      "fieldPage": "https://amundsen.astro.swarthmore.edu/SHASSA/ImagePages/016.html",
+      "decision": "retain_existing_color_if_visible; verified Halpha candidate",
+      "visualObservation": "Extended ~8′ faint diffuse enhancement at Frew and HASH positions, demonstrated raw and median3; clear Halpha identification; not assert shell morphology"
+    },
+    {
+      "id": 970,
+      "name": "Fr2-8",
+      "field": "057",
+      "ra": 210.17916667,
+      "de": -51.03666667,
+      "width": 30,
+      "diam": [
+        2,
+        1.9
+      ],
+      "hashRA": 210.174,
+      "hashDec": -51.041,
+      "sourceCompressedSHA256": "21d011b13a2770c3524e493ba3698bdee250296b6717447b29f268effc55c84b",
+      "sourceRawSHA256": "456740e7899860a2908f8d29e385fea8319384147b092db985e87512a550519a",
+      "centerNativeXY0": [
+        552.5311153374021,
+        419.00644166208593
+      ],
+      "sourceHeader": {
+        "OBJECT": "057",
+        "CRVAL1": 210.7995,
+        "CRVAL2": -50.235,
+        "CRPIX1": 516.476,
+        "CRPIX2": 477.231,
+        "CD1_1": -0.013129318133,
+        "CD1_2": -0.001568852575,
+        "CD2_1": -0.001576082665,
+        "CD2_2": 0.013135678135,
+        "BUNIT": "dR",
+        "NAXIS1": 1014,
+        "NAXIS2": 998,
+        "DATE-OBS": "1998-06-28"
+      },
+      "validFraction": 1,
+      "variants": [
+        {
+          "file": "HASH970-raw.png",
+          "sha256": "46b80f91ee380175a39f309fefbcd1ec7f3c695f4b62c567527cc5eff37f69b6",
+          "stretch": [
+            96.56143962312545,
+            474.6431453991015
+          ],
+          "shape": [
+            38,
+            38
+          ]
+        },
+        {
+          "file": "HASH970-med3.png",
+          "sha256": "c2691771efe2e1d90faaca8c5941bec56f48c2d140609f2fba75904f83ee4d96",
+          "stretch": [
+            112.42758712233662,
+            227.2613270862511
+          ],
+          "shape": [
+            38,
+            38
+          ]
+        },
+        {
+          "file": "HASH970-med5.png",
+          "sha256": "000fcd3f96ba8cfd6510122303eb765de99840d4a443af4d1cdc2ef47d772625",
+          "stretch": [
+            116.4995398187074,
+            196.64276255910818
+          ],
+          "shape": [
+            38,
+            38
+          ]
+        }
+      ],
+      "final": {
+        "file": "HASH970-SHASSA-Frew.png",
+        "sha256": "ae4a010b0fe6f03db13fdf9ef30696b3b5bbd31e060770ae84e335c16b486866",
+        "stretch": [
+          92.07262567333885,
+          560.1706572036031
+        ],
+        "targetPeak": 496.93445462762656,
+        "targetSaturatedPixels": 0,
+        "median": "raw",
+        "outputSize": [
+          480,
+          480
+        ],
+        "nativeReprojectShape": [
+          38,
+          38
+        ],
+        "centerNativeXY0": [
+          552.5311153374021,
+          419.00644166208593
+        ],
+        "blob": "466ef7a6ab6ae47fe0ac144ffb70ed2911b493e1",
+        "path": "assets/pnmap-images/HASH970-SHASSA-Frew.png"
+      },
+      "sourceUrl": "https://amundsen.astro.swarthmore.edu/SHASSA/Images/057.fl.fits.gz",
+      "fieldPage": "https://amundsen.astro.swarthmore.edu/SHASSA/ImagePages/057.html",
+      "decision": "adopt_new_compact_Halpha_unresolved",
+      "visualObservation": "Compact central Halpha detection matches both Frew and HASH; target is only 2–3 effective native pixels across, no resolved shape assertion"
+    }
+  ]
+}
