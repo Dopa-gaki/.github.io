@@ -1,0 +1,115 @@
+{
+  "hashId": 2968,
+  "previousAudit": "dot-fp-j1705-5415-identity-20261227.json",
+  "sources": [
+    "https://amundsen.astro.swarthmore.edu/SHASSA/ImagePages/559.html",
+    "https://amundsen.astro.swarthmore.edu/SHASSA/ImagePages/560.html"
+  ],
+  "rightsSource": "https://amundsen.astro.swarthmore.edu/SHASSA/ack.html",
+  "rights": "Scientific/educational use with source acknowledgement; commercial use needs permission. Southern H-Alpha Sky Survey Atlas (SHASSA), supported by NSF; Gaustad, McCullough, Rosing & Van Buren 2001 PASP 113,1326, DOI 10.1086/323969.",
+  "method": "Original unsmoothed continuum-subtracted .fl.fits.gz direct official download; reprojection TAN north-up east-left at native ~48 arcsec px; 60x60 pixels over 48 arcmin, bilinear visualization to 400x400; raw and median-filter3/5; linear percentile5–98 stretches; yellow 860x850 arcsec catalog ellipse overlay in diagnostic comparison only.",
+  "rows": [
+    {
+      "field": 559,
+      "nativeXY": [
+        152.6467013466701,
+        524.5345958757234
+      ],
+      "sourceSHA256": "d415923386605f28942e4d64064f9fa42d7f026588db36c4348125b64ee45721",
+      "sourceRawSHA256": "4fc885cafae6355d3e71bc5ac81d6a385ec74c02bfaef231f7d22535221af77d",
+      "header": {
+        "OBJECT": "559",
+        "CRVAL1": 248.5125,
+        "CRVAL2": -55.102,
+        "CRPIX1": 503.4059,
+        "CRPIX2": 496.9352,
+        "CD1_1": -0.013222002424,
+        "CD1_2": -0.000585923437,
+        "CD2_1": -0.000583093963,
+        "CD2_2": 0.013225201517,
+        "BUNIT": "dR",
+        "NAXIS1": 1014,
+        "NAXIS2": 998,
+        "DATE-OBS": "1999-05-20"
+      },
+      "variants": [
+        {
+          "name": "field559-raw.png",
+          "sha256": "5f37625e954770a9edd54ebe88a42a6375564ed8181523440452271bc3471457",
+          "stretch": [
+            194.1609207824852,
+            390.91740764764046
+          ]
+        },
+        {
+          "name": "field559-median3.png",
+          "sha256": "5ad327ddb0d6b579fd5deb2de43088b604c127661423d5de8fe3e08164cd9519",
+          "stretch": [
+            212.1727249160725,
+            345.18121111615045
+          ]
+        },
+        {
+          "name": "field559-median5.png",
+          "sha256": "16e86167b02162f5d0fceaf97ee7a0c47045304c84bc96e32b226ce18975e137",
+          "stretch": [
+            220.5560295540877,
+            331.00975003299465
+          ]
+        }
+      ]
+    },
+    {
+      "field": 560,
+      "nativeXY": [
+        815.2021296618307,
+        552.4728913293999
+      ],
+      "sourceSHA256": "82c38e068922be067cb5119158366bed8868eb8a32c5af50c607490ef4fdebc5",
+      "sourceRawSHA256": "3a7088404fcd6aafc353feb0f7de1ca46ae82843b204f1630032c50550097f88",
+      "header": {
+        "OBJECT": "560",
+        "CRVAL1": 263.5365,
+        "CRVAL2": -55.032,
+        "CRPIX1": 503.483,
+        "CRPIX2": 497.3659,
+        "CD1_1": -0.013225012459,
+        "CD1_2": -0.000582475623,
+        "CD2_1": -0.000584849739,
+        "CD2_2": 0.013223892078,
+        "BUNIT": "dR",
+        "NAXIS1": 1014,
+        "NAXIS2": 998,
+        "DATE-OBS": "1999-05-21"
+      },
+      "variants": [
+        {
+          "name": "field560-raw.png",
+          "sha256": "f41bf635c81892c310c91498183a91ece9258420a8a15e3c4ef766e182a81893",
+          "stretch": [
+            194.7133936198304,
+            403.41949785293434
+          ]
+        },
+        {
+          "name": "field560-median3.png",
+          "sha256": "cceaa2ceed9181315fd2b275e6e4a8a248437f018ce2148835d488f44a23d566",
+          "stretch": [
+            213.85475256719815,
+            339.4157104719928
+          ]
+        },
+        {
+          "name": "field560-median5.png",
+          "sha256": "051b1ac713a957030c9b32508ef0e61b9ee5fc2b01eee9c40be44257e83c688a",
+          "stretch": [
+            220.2940819161801,
+            325.01961160399605
+          ]
+        }
+      ]
+    }
+  ],
+  "comparisonSha256": "53fd6d93251f1ec970d95537ceb11d471addf8221d1f8825614174a4223275af",
+  "result": "Both independently acquired fields agree on dark central hollow and northern/eastern arc emission of roughly catalog size, but are contiguous with extended irregular Halpha emission. Clear standalone PN body remains uncertain; physical Possible status unchanged; do not promote as representative image. The current DECaPS starfield stays."
+}

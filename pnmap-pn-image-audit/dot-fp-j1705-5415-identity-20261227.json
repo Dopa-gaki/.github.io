@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-27",
+  "hashId": 2968,
+  "name": "FP J1705-5415",
+  "png": "334.8-07.9",
+  "coordinates": [
+    256.41194,
+    -54.25533
+  ],
+  "diameterArcsec": [
+    860,
+    850
+  ],
+  "current": {
+    "label": "FP J1705-5415 · DECaPS DR2 color · provisional",
+    "credit": "Legacy Surveys / D. Lang (Perimeter Institute) · DECaPS collaboration / Legacy Surveys team / NOIRLab / CDS; Legacy Surveys team image CC BY 4.0, CDS HiPS ODbL 1.0; TAN cutout.",
+    "source": "https://www.legacysurvey.org/acknowledgment/",
+    "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDECaPS%2FDR2%2Fcolor&width=384&height=384&projection=TAN&ra=256.41194&dec=-54.25533&fov=0.38222222222222224&coordsys=icrs&format=jpg",
+    "field": "22.93′ × 22.93′",
+    "license": "CC BY 4.0",
+    "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+    "reviewedSha256": "752b7b11d82c73b6217df04e1eba9fcdb2288034b6cdc5d88786b374f7f9d188",
+    "surveyGenerated": true,
+    "addedAt": "2026-12-26T16:44:25.350Z",
+    "rightsSource": "https://www.legacysurvey.org/acknowledgment/",
+    "conditions": "Official license explicitly covers DECaPS layers among own viewer products; active, unaltered exact attribution required for Legacy layers. Exact wording prudent to apply for DECaPS viewer-derived layers too, in addition to DECaPS/CDS; verify specific upstream HiPS credit as separate. Existing main credit fix covers releases but not dynamic candidate constructors.",
+    "secondaryLicense": "CDS HiPS ODbL 1.0 (data structure, separate from original image)",
+    "secondaryLicenseURL": "https://opendatacommons.org/licenses/odbl/1-0/"
+  },
+  "visual": {
+    "actualImageAccess": "Opened same public CDS hips2fits URL in ordinary browser; image 384x384 rendered, visual inspection",
+    "expectedPixels": [
+      240,
+      237
+    ],
+    "conclusion": "Dense stars, a horizontal tile boundary, no identifiable 14-arcminute nebula, cannot locate PN in the actual image. Reclassify existing image as starfield; preserve source/credit."
+  },
+  "primary": {
+    "citation": "Frew, Bojicic & Parker 2013 MNRAS431 2–26",
+    "url": "https://academic.oup.com/mnras/article-pdf/431/1/2/18750435/sts393.pdf#page=35",
+    "position": "17:05:38.9 −54:15:19",
+    "logFlux": -10.75,
+    "apertureArcmin": 8.6,
+    "surveyFlag": 1,
+    "note": "Positive SHASSA H-alpha measurement does not itself prove morphology. HASH Possible classification unchanged."
+  },
+  "followUp": {
+    "source": "https://amundsen.astro.swarthmore.edu/SHASSA/table_by_field.html",
+    "candidateFields": [
+      559,
+      560
+    ],
+    "note": "Both SHASSA fields cover coordinates; 560 center J2000 17h34m −55°02′, 559 16h34m −55°06′. Native 48 arcsec pixels provide ~18px catalog diameter. Use unsmoothed continuum-subtracted FITS and WCS, compare adjacent field and stellar subtraction residuals; not yet validated."
+  }
+}
