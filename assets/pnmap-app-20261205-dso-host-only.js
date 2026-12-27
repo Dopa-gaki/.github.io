@@ -10112,6 +10112,7 @@ function pnRegisteredImageKind(p){
  return 'none';
 }
 function pnHasRegisteredImage(p){return pnRegisteredImageKind(p)!=='none';}
+function pnHasRegisteredPortrait(p){return pnRegisteredImageKind(p)==='portrait';}
 let rankRegisteredEnabled=false;
 const rankRegisteredButton=$('rankRegistered')||document.createElement('button');
 rankRegisteredButton.id='rankRegistered';rankRegisteredButton.type='button';
@@ -10125,11 +10126,11 @@ if(!$('rankRegisteredStyle')){
 function rankRegisteredUI(){
  const counts={portrait:0,'star-field':0,none:0};
  for(const p of hashAll)counts[pnRegisteredImageKind(p)]++;
- const count=counts.portrait+counts['star-field'];
+ const count=counts.portrait;
  rankRegisteredButton.textContent=(lang==='ja'?'画像登録済み':'Registered images')+' ('+count.toLocaleString()+')';
  rankRegisteredButton.dataset.portraitCount=String(counts.portrait);
  rankRegisteredButton.dataset.starFieldCount=String(counts['star-field']);
- rankRegisteredButton.title=lang==='ja'?'代表画像 '+counts.portrait.toLocaleString()+'／登録星野画像 '+counts['star-field'].toLocaleString()+'（自動サーベイは除外）':'Portraits '+counts.portrait.toLocaleString()+' / Registered star fields '+counts['star-field'].toLocaleString()+' (automatic survey cutouts excluded)';
+ rankRegisteredButton.title=lang==='ja'?'星雲の登録画像（星野画像は除外）':'Registered nebula images (star fields excluded)';
  rankRegisteredButton.setAttribute('aria-pressed',String(rankRegisteredEnabled));
 }
 rankRegisteredButton.addEventListener('click',()=>{
@@ -10276,7 +10277,7 @@ function renderTop10List(subset){
  pnObsNightUpdateUI();
  const rankMode=$('rankSort').value;
  rankRegisteredUI();
- const imageFiltered=rankRegisteredEnabled?subset.filter(pnHasRegisteredImage):subset;
+ const imageFiltered=rankRegisteredEnabled?subset.filter(pnHasRegisteredPortrait):subset;
  const eligible=rankRecommendEnabled?imageFiltered:(rankMode==='brightness'?imageFiltered.filter(p=>Number.isFinite(logHbetaSurfaceBrightness(p))):imageFiltered);
  // Altitude depends on the observer; next-new-moon order depends on the date.
  // Include these dependencies in the list cache key so sorting cannot remain stale.
