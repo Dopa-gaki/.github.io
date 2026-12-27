@@ -1,0 +1,30 @@
+{
+  "fixed": [
+    "05020 鰺ヶ沢 1985",
+    "05022 青森西部 2013",
+    "05026 1968",
+    "05028 1962",
+    "05029 1990"
+  ],
+  "catalog_excluded": [
+    "05023",
+    "05024",
+    "05025"
+  ],
+  "progress": [
+    {
+      "sheet": "05020",
+      "source": "https://www.gsj.jp/data/50KGM/PDF/GSJ_MAP_G050_05020_1985_D.pdf",
+      "pdf_physical": 95,
+      "read_pdf": "1–10 (cover, TOC, geography and partial research history)",
+      "next_pdf": "11–95 full sequential; map",
+      "candidate": "none so far, no target-term hits in extracted text, not final"
+    },
+    {
+      "sheet": "05022",
+      "source": "https://www.gsj.jp/data/50KGM/PDF/GSJ_MAP_G050_05022_2013_D.pdf",
+      "status": "PDF extracted but shell tool truncated 118380 tokens; use separate page range extraction; no full-text claim."
+    }
+  ],
+  "next": "05020 PDF11 onward; 05022 paginated extraction; then 05026/28/29, avoid duplicate."
+}
