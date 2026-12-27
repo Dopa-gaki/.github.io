@@ -7639,7 +7639,7 @@ function pnCompactRightsLabel(item,language){
  const name=String(item?.name||'').trim(),url=String(item?.url||'');
  const ja=language==='ja';
  if(/ODbL\s*1\.0/i.test(name))return 'HiPS ODbL 1.0';
- if(/Pan.STARRS|PS1.*STScI/i.test(name))return ja?'Pan-STARRS データ利用条件':'Pan-STARRS data terms';
+ if(/Pan.STARRS|PS1.*STScI/i.test(name))return 'Pan-STARRS';
  if(/ESO Science Archive.*CC BY 4/i.test(name))return 'ESO CC BY 4.0';
  if(/ESA\/Hubble.*policy/i.test(name)&&/CC BY 4/i.test(name))return 'ESA/Hubble CC BY 4.0';
  const cc=name.match(/^CC\s*(BY(?:-[A-Z]+)*)\s*(\d+(?:\.\d+)*)/i);
@@ -7647,14 +7647,17 @@ function pnCompactRightsLabel(item,language){
  if(/^CC0(?:\s+\d+(?:\.\d+)*)?/i.test(name))return name.match(/^CC0(?:\s+\d+(?:\.\d+)*)?/i)[0];
  if(/ING.*public.domain/i.test(name))return ja?'ING パブリックドメイン':'ING public domain';
  if(/GALEX.*public domain/i.test(name))return ja?'GALEX パブリックドメイン':'GALEX public domain';
- if(/NASA\/JPL.Caltech.*Spitzer/i.test(name))return ja?'Spitzer 画像利用条件':'Spitzer image terms';
- if(/^NASA.*(?:permission|guidelines)/i.test(name))return ja?'NASA 画像利用条件':'NASA image terms';
- if(/^STScI Content Use/i.test(name))return ja?'STScI 利用条件':'STScI terms';
- if(/^SHASSA/i.test(name))return ja?'SHASSA 科学・教育利用条件':'SHASSA science/education terms';
- if(/^IAC Morphological/i.test(name))return ja?'IAC 利用条件':'IAC terms';
- if(/^Scientific and educational use/i.test(name))return ja?'科学・教育利用条件':'Science/education terms';
+ if(/NASA\/JPL.Caltech.*Spitzer/i.test(name))return 'Spitzer';
+ if(/^NASA.*(?:permission|guidelines)/i.test(name))return 'NASA';
+ if(/^STScI Content Use/i.test(name))return 'STScI';
+ if(/^SHASSA/i.test(name))return ja?'SHASSA（科学・教育）':'SHASSA (science/education)';
+ if(/^IAC Morphological/i.test(name))return 'IAC';
+ if(/^Scientific and educational use/i.test(name))return ja?'科学・教育用途':'Science/education use';
  if(/^Public domain$/i.test(name))return ja?'パブリックドメイン':'Public domain';
- return name;
+ // The row already identifies the link as a license or terms of use.
+ // Preserve specific license names and substantive restrictions, but omit repeated generic suffixes.
+ const compact=name.replace(/\s*(?:データ利用条件|画像利用条件|利用条件|利用規定)\s*$/u,'').replace(/\s+(?:(?:data|image|content)\s+)?(?:terms(?:\s+of\s+use)?|use\s+policy)\s*$/i,'').trim();
+ return compact||name;
 }
 
 function pnExplicitPhotoRights(candidate,language){
@@ -7749,7 +7752,11 @@ function pnRenderPhotoRights(candidate){
  if(info.secondary){row.append(document.createTextNode(' / '));appendLicense(info.secondary);}
  // Do not duplicate the linked license with parenthetical condition labels.
  const terms=pnLicenseLinkURL(candidate.rightsSource||(candidate.dynamicRights?candidate.source:''));
- if(terms&&terms!==info.url&&terms!==info.secondary?.url){const a=document.createElement('a');a.href=terms;a.target='_blank';a.rel='noopener noreferrer';a.textContent=lang==='ja'?' 出典・規定 ↗':' Source/terms ↗';row.append(a);}
+ // Standard CC licenses already link to their terms; the source is shown below.
+ // Keep a genuinely separate provider policy link only for nonstandard licenses.
+ const source=pnLicenseLinkURL(candidate.source||'');
+ const standard=/creativecommons\.org\/(?:licenses|publicdomain)\//i.test(info.url||'');
+ if(!standard&&terms&&terms!==source&&terms!==info.url&&terms!==info.secondary?.url){const a=document.createElement('a');a.href=terms;a.target='_blank';a.rel='noopener noreferrer';a.textContent=lang==='ja'?' 提供元規定 ↗':' Provider policy ↗';row.append(a);}
 }
 function pnOverviewCaption(candidate){
  const credit=formatPhotoAttribution(candidate.credit,candidate);
