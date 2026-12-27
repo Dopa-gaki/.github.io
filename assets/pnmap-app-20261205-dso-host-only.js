@@ -2583,15 +2583,15 @@ const searchUrl=astrobinPNURL(p);
 renderObservation(p);
 const photoAstrobin=$('photoAstrobin');photoAstrobin.href=searchUrl;photoAstrobin.textContent=tr('astrobin')+' ↗';photoAstrobin.style.display='inline-block';
 const fields=[[tr('detailAngular'),Number.isFinite(p.major)?arcLabel(p.major)+(Number.isFinite(p.minor)?' × '+arcLabel(p.minor):''):p.theta?arcLabel(2*p.theta):'–'],[tr('detailDistance'),Number.isFinite(p.d)?rnd(p.d,3)+' kpc<br><span class="small">(+'+rnd(p.distE,3)+' / −'+rnd(p.diste,3)+' kpc)</span>':(lang==='ja'?'–（HASHに距離データなし）':'– (distance not available in HASH)')],[tr('detailSurface'),rnd(logHbetaSurfaceBrightness(p),2)+'<br><span class="small">erg s⁻¹ cm⁻² arcsec⁻²</span>'],[tr('detailHbeta'),rnd(p.M,2)],[tr('detailPosition'),rnd(p.x,3)+' / '+rnd(p.y,3)+' / '+rnd(p.z,3)+' kpc'],[lang==='ja'?'赤経・赤緯（J2000）':'RA / Dec (J2000)',
-  '<span class="coord-line">RA '+escapeHTML(sexagesimalRA(p.ra))+'</span><br>'+
-  '<span class="coord-line">Dec '+escapeHTML(sexagesimalDec(p.dec))+'</span>']];
+  '<span class="coord-line">'+escapeHTML(sexagesimalRA(p.ra))+'</span><br>'+
+  '<span class="coord-line">'+escapeHTML(sexagesimalDec(p.dec))+'</span>']];
 const eqrows=equipments.map((e,i)=>{const z=sizePixels(p,e);return '<tr data-setup="'+i+'"><td>'+escapeHTML(e.name)+'</td><td class="pixel-scale">'+prettyNumber(z.scale,3)+'″/px</td></tr>'}).join('');
 const simbadURL='https://simbad.cds.unistra.fr/simbad/sim-id?Ident='+encodeURIComponent('PN G'+p.id);
 const catalogAuditLinks='<p class="small" style="margin:7px 0 10px">'+(p.hashStatus?'<b>HASH '+hashStatusLabel[p.hashStatus]+' · ID '+p.hashId+'</b>'+(p.morph?' · Morph: '+escapeHTML(p.morph+p.morphSub):'')+'<br>':'')+
  (ACKER_1992_PAGES[p.id]?' · Strasbourg–ESO 1992: '+(lang==='ja'?'PDF '+ACKER_1992_PAGES[p.id]+'ページ':'PDF p. '+ACKER_1992_PAGES[p.id]):'')+
  ' · <a href="'+simbadURL+'" target="_blank" rel="noopener noreferrer">SIMBAD ↗</a> · '+
- '<a href="https://hashpn.space/" target="_blank" rel="noopener noreferrer">HASH PN ↗</a></p>';
-$('focus').innerHTML=qaWarning(p)+(otherAliases.length?'<p class="pn-alias">'+(lang==='ja'?'別名：':'Other names: ')+escapeHTML(otherAliases.join(' / '))+'</p>':'')+catalogAuditLinks+
+ (p.id==='198.6-06.3'?'<a href="https://www.astroarts.co.jp/photo-gallery/photo/116885" target="_blank" rel="noopener noreferrer">'+(lang==='ja'?'カラー作例':'Color image')+' · mikoyan ↗</a> · ':'')+'<a href="https://hashpn.space/" target="_blank" rel="noopener noreferrer">HASH PN ↗</a></p>';
+$('focus').innerHTML=(otherAliases.length?'<p class="pn-alias">'+(lang==='ja'?'別名：':'Other names: ')+escapeHTML(otherAliases.join(' / '))+'</p>':'')+catalogAuditLinks+
 '<dl class="pn-details-grid">'+fields.map(([k,v])=>'<div class="pn-field"><dt>'+escapeHTML(k)+'</dt><dd>'+v+'</dd></div>').join('')+'</dl>';
 $('pnPixels').hidden=false;
 $('pnPixelResults').innerHTML=equipments.length?'<table class="pixel-table"><thead><tr><th style="width:62%">'+escapeHTML(tr('pixelName'))+'</th><th style="width:38%">'+escapeHTML(tr('pixelScale'))+'</th></tr></thead><tbody>'+eqrows+'</tbody></table>':'<p class="small">'+escapeHTML(tr('noEquipment'))+'</p>';
