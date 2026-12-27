@@ -7,6 +7,7 @@ function mountPNAdvisor(api) {
   // Fixed integrated systems are an independent catalog, not optics or cameras.
   const smartUnits=[{"id":"u:seestar-s50","name":"Seestar S50","manufacturer":"ZWO Seestar","type":"smart-telescope","fixedPair":true,"apertureMm":50,"focalLengthMm":250,"fRatio":5,"sensor":"IMX462","color":"color","pix":2.9,"w":1920,"h":1080,"sourceURL":"https://www.seestar.com/products/seestar-s50","notes":"Native single frame; alt-az/EQ depends on setup/firmware; portrait orientation in manual, width/height may rotate; raw FITS available.","pitchEvidence":"Sony IMX462 geometry as documented by astronomy camera manufacturer QHY comparison","supplementaryURL":"https://www.qhyccd.com/specifications-comparison/","nativePixelScaleArcsec":2.3926717496,"nativeFovWidthDeg":1.2760388556557831,"nativeFovHeightDeg":0.717792137668229,"geometryReady":true},{"id":"u:seestar-s30","name":"Seestar S30","manufacturer":"ZWO Seestar","type":"smart-telescope","fixedPair":true,"apertureMm":30,"focalLengthMm":150,"fRatio":5,"sensor":"IMX662","color":"color","pix":2.9,"w":1080,"h":1920,"sourceURL":"https://www.seestar.com/products/seestar-s30-all-in-one-smart-telescope","notes":"Telephoto only. 4K stacked output is not native. EQ 60 s only under accurate alignment.","pitchEvidence":"same IMX662 sensor geometry in ZWO ASI662 specifications","supplementaryURL":"https://www.zwoastro.com/product/asi662mc/","nativePixelScaleArcsec":3.987786249333333,"nativeFovWidthDeg":1.1962924147573504,"nativeFovHeightDeg":2.1265751749500668,"geometryReady":true},{"id":"u:seestar-s30-plus","name":"Seestar S30 Plus","manufacturer":"ZWO Seestar","type":"smart-telescope","fixedPair":true,"apertureMm":30,"focalLengthMm":160,"fRatio":5.33,"sensor":"SmartSens SC485SL","color":"color","pix":2.9,"w":1440,"h":2560,"sourceURL":"https://www.seestar.com/products/seestar-s30-plus-smart-telescope","notes":"Native vertical telephoto. Pitch confirmed in official brand comparison. EQ supports longer exposures.","supplementaryURL":"https://eu.seestar.com/blogs/seestar-guide/s30-plus-vs-s30-pro-a-budget-friendly-gateway-to-the-stars","nativePixelScaleArcsec":3.7385496087499996,"nativeFovWidthDeg":1.495334962718641,"nativeFovHeightDeg":2.658047348700956,"geometryReady":true},{"id":"u:seestar-s30-pro","name":"Seestar S30 Pro","manufacturer":"ZWO Seestar","type":"smart-telescope","fixedPair":true,"apertureMm":30,"focalLengthMm":160,"fRatio":5.33,"sensor":"IMX585","color":"color","pix":2.9,"w":2160,"h":3840,"sourceURL":"https://www.seestar.com/products/seestar-s30-pro","notes":"Telephoto only; vertical, individual FITS subframes; no 4K upscaling assumed.","supplementaryURL":"https://eu.seestar.com/blogs/seestar-guide/s30-plus-vs-s30-pro-a-budget-friendly-gateway-to-the-stars","nativePixelScaleArcsec":3.7385496087499996,"nativeFovWidthDeg":2.2428433258342504,"nativeFovHeightDeg":3.9861776332563137,"geometryReady":true},{"id":"u:seestar-s50-pro","name":"Seestar S50 Pro","manufacturer":"ZWO Seestar","type":"smart-telescope","fixedPair":true,"apertureMm":50,"focalLengthMm":260,"fRatio":5.2,"sensor":"OmniVision OS08B10","color":"color","pix":2.9,"w":2160,"h":3840,"sourceURL":"https://us.seestar.com/products/seestar-s50-pro-smart-telescope","notes":"NOT IMX585. 60 s EQ only; telephoto native geometry; supports ASCOM Alpaca; dual-band built in.","nativePixelScaleArcsec":2.300645913076923,"nativeFovWidthDeg":1.3803207860484323,"nativeFovHeightDeg":2.4536472599137307,"geometryReady":true},{"id":"u:dwarf-3","name":"DWARF 3","manufacturer":"DWARFLAB","type":"smart-telescope","fixedPair":true,"apertureMm":35,"focalLengthMm":150,"fRatio":4.29,"sensor":"IMX678","color":"color","pix":2,"w":3840,"h":2160,"sourceURL":"https://help.dwarflab.com/docs/DWARF-3-Smart-Telescope-Specifications?locale=ja&product=dwarf-3","notes":"Telephoto. Native frame geometry; manufacturer 2×2 binning uses 4µm / 1920×1080; verify mode in use; alt-az/EQ.","nativeBinningOptions":[{"bin":1,"pix":2,"w":3840,"h":2160},{"bin":2,"pix":4,"w":1920,"h":1080}],"nativePixelScaleArcsec":2.7501974133333333,"nativeFovWidthDeg":2.9329033204955652,"nativeFovHeightDeg":1.6500044079778216,"geometryReady":true},{"id":"u:dwarf-mini","name":"DWARF mini","manufacturer":"DWARFLAB","type":"smart-telescope","fixedPair":true,"apertureMm":30,"focalLengthMm":150,"fRatio":5,"sensor":"IMX662","color":"color","pix":2.9,"w":1920,"h":1080,"sourceURL":"https://www.dwarflab.com/us/products/dwarf-mini-smart-telescope","notes":"2 MP RAW supported; 1920×1080 corresponds to native IMX662 geometry, rather than an upsampled image; EQ supported.","supplementaryURL":"https://www.zwoastro.com/product/asi662mc/","nativePixelScaleArcsec":3.987786249333333,"nativeFovWidthDeg":2.1265751749500668,"nativeFovHeightDeg":1.1962924147573504,"geometryReady":true},{"id":"u:dwarf-ii","name":"DWARF II","manufacturer":"DWARFLAB","type":"smart-telescope","fixedPair":true,"apertureMm":24,"focalLengthMm":100,"fRatio":4.17,"sensor":"IMX415","color":"color","pix":null,"w":null,"h":null,"sourceURL":"https://www.dwarflab.com/ca/pages/birding-with-dwarf-3-smart-telescope","notes":"Telephoto 24mm and 100mm; official comparison identifies sensor but retrieved source did not show exact native dimensions/pitch together. Hold until documented, don't infer from 2×2 output.","status":"partial","geometryReady":false},{"id":"u:vespera","name":"Vespera","manufacturer":"Vaonis","type":"smart-telescope","fixedPair":true,"apertureMm":50,"focalLengthMm":200,"fRatio":4,"sensor":"IMX462","color":"color","pix":2.9,"w":1920,"h":1080,"sourceURL":"https://vaonis.com/blogs/travel-journal/vespera-vaonis-newborn-star","notes":"Original 2 MP; pitch from same IMX462 sensor manufacturer QHYCCD comparison. Automatic tracking and live processing.","supplementaryURL":"https://www.qhyccd.com/specifications-comparison/","nativePixelScaleArcsec":2.9908396869999994,"nativeFovWidthDeg":1.5950114870888783,"nativeFovHeightDeg":0.8972335713402038,"geometryReady":true},{"id":"u:stellina","name":"Stellina","manufacturer":"Vaonis","type":"smart-telescope","fixedPair":true,"apertureMm":80,"focalLengthMm":400,"fRatio":5,"sensor":"IMX178","color":"color","pix":2.4,"w":3072,"h":2080,"sourceURL":"https://vaonis.com/blogs/travel-journal/vespera-vaonis-newborn-star","notes":"Older product. Manufacturer's native crop 3072×2080; pitch 2.4µm from official astronomy camera sensor reference.","supplementaryURL":"https://www.celestron.com/products/celestron-origin-intelligent-home-observatory-12099-old-version","nativePixelScaleArcsec":1.2375888359999998,"nativeFovWidthDeg":1.056045910363571,"nativeFovHeightDeg":0.7150420477458839,"geometryReady":true},{"id":"u:vespera-ii","name":"Vespera II","manufacturer":"Vaonis","type":"smart-telescope","fixedPair":true,"apertureMm":50,"focalLengthMm":250,"fRatio":5,"sensor":"IMX585","color":"color","pix":2.9,"w":3840,"h":2160,"sourceURL":"https://vaonis.com/pages/product/vespera-ii","notes":"Native single-frame; no CovalENS mosaic upsampling in geometry; FITS/TIFF export.","nativePixelScaleArcsec":2.3926717496,"nativeFovWidthDeg":2.5517613315099736,"nativeFovHeightDeg":1.4355279522103166,"geometryReady":true},{"id":"u:vespera-ii-x-edition","name":"Vespera II X Edition","manufacturer":"Vaonis","type":"smart-telescope","fixedPair":true,"apertureMm":50,"focalLengthMm":250,"fRatio":5,"sensor":"IMX585","color":"color","pix":2.9,"w":3840,"h":2160,"sourceURL":"https://vaonis.com/pages/product/vespera-x-edition","notes":"Same nominal geometry as Vespera II; optical/thermal improvements not captured by geometric fit.","nativePixelScaleArcsec":2.3926717496,"nativeFovWidthDeg":2.5517613315099736,"nativeFovHeightDeg":1.4355279522103166,"geometryReady":true},{"id":"u:vespera-pro","name":"Vespera Pro","manufacturer":"Vaonis","type":"smart-telescope","fixedPair":true,"apertureMm":50,"focalLengthMm":250,"fRatio":5,"sensor":"IMX676","color":"color","pix":2,"w":3536,"h":3536,"sourceURL":"https://vaonis.com/de/products/vespera-pro","notes":"Native frame; optional mosaic not native; 16-bit RAW.","nativePixelScaleArcsec":1.650118448,"nativeFovWidthDeg":1.6206749431453935,"nativeFovHeightDeg":1.6206749431453935,"geometryReady":true},{"id":"u:vespera-3","name":"Vespera 3","manufacturer":"Vaonis","type":"smart-telescope","fixedPair":true,"apertureMm":50,"focalLengthMm":245,"fRatio":4.9,"sensor":"IMX585","color":"color","pix":2.9,"w":3840,"h":2160,"sourceURL":"https://vaonis.com/pages/vespera-new-generation","notes":"Manufacturer comparison: 245mm, f/4.9; native frame; mosaic separate.","nativePixelScaleArcsec":2.441501785306122,"nativeFovWidthDeg":2.6038203489413054,"nativeFovHeightDeg":1.4648212815910904,"geometryReady":true},{"id":"u:vespera-pro-2","name":"Vespera Pro 2","manufacturer":"Vaonis","type":"smart-telescope","fixedPair":true,"apertureMm":50,"focalLengthMm":245,"fRatio":4.9,"sensor":"IMX676","color":"color","pix":2,"w":3536,"h":3536,"sourceURL":"https://vaonis.com/pages/vespera-new-generation","notes":"Manufacturer comparison: 245mm, f/4.9; native frame; mosaic separate.","nativePixelScaleArcsec":1.6837943346938775,"nativeFovWidthDeg":1.653745395678946,"nativeFovHeightDeg":1.653745395678946,"geometryReady":true},{"id":"u:odyssey","name":"Odyssey","manufacturer":"UNISTELLAR","type":"smart-telescope","fixedPair":true,"apertureMm":85,"focalLengthMm":320,"fRatio":3.76,"sensor":"Manufacturer does not specify exact sensor model on comparison","color":"color","pix":1.45,"w":null,"h":null,"sourceURL":"https://help.unistellar.com/hc/en-us/articles/4406616411922-Compare-Our-Smart-Telescopes","notes":"Official field and native pixel pitch available; native output dimensions unconfirmed. Amplified Resolution/processed export can differ from sensor. Odyssey multi-depth binning and all alt-az; no fake w/h, direct field and sampling can be used for approximate geometry only.","officialFovWidthArcmin":45,"officialFovHeightArcmin":33.6,"nativePixelScaleArcsec":0.9346374021874999,"status":"FOV and sampling confirmed; pixel count partial","geometryReady":false},{"id":"u:odyssey-pro","name":"Odyssey Pro","manufacturer":"UNISTELLAR","type":"smart-telescope","fixedPair":true,"apertureMm":85,"focalLengthMm":320,"fRatio":3.76,"sensor":"Manufacturer does not specify exact sensor model on comparison","color":"color","pix":1.45,"w":null,"h":null,"sourceURL":"https://help.unistellar.com/hc/en-us/articles/4406616411922-Compare-Our-Smart-Telescopes","notes":"Official field and native pixel pitch available; native output dimensions unconfirmed. Amplified Resolution/processed export can differ from sensor. Odyssey multi-depth binning and all alt-az; no fake w/h, direct field and sampling can be used for approximate geometry only.","officialFovWidthArcmin":45,"officialFovHeightArcmin":33.6,"nativePixelScaleArcsec":0.9346374021874999,"status":"FOV and sampling confirmed; pixel count partial","geometryReady":false},{"id":"u:equinox-2","name":"eQuinox 2","manufacturer":"UNISTELLAR","type":"smart-telescope","fixedPair":true,"apertureMm":114,"focalLengthMm":450,"fRatio":3.95,"sensor":"Manufacturer does not specify exact sensor model on comparison","color":"color","pix":2.9,"w":null,"h":null,"sourceURL":"https://help.unistellar.com/hc/en-us/articles/4406616411922-Compare-Our-Smart-Telescopes","notes":"Official field and native pixel pitch available; native output dimensions unconfirmed. Amplified Resolution/processed export can differ from sensor. Odyssey multi-depth binning and all alt-az; no fake w/h, direct field and sampling can be used for approximate geometry only.","officialFovWidthArcmin":45.6,"officialFovHeightArcmin":34.2,"nativePixelScaleArcsec":1.3292620831111108,"status":"FOV and sampling confirmed; pixel count partial","geometryReady":false},{"id":"u:evscope-2","name":"eVscope 2","manufacturer":"UNISTELLAR","type":"smart-telescope","fixedPair":true,"apertureMm":114,"focalLengthMm":450,"fRatio":3.95,"sensor":"Manufacturer does not specify exact sensor model on comparison","color":"color","pix":2.9,"w":null,"h":null,"sourceURL":"https://help.unistellar.com/hc/en-us/articles/4406616411922-Compare-Our-Smart-Telescopes","notes":"Official field and native pixel pitch available; native output dimensions unconfirmed. Amplified Resolution/processed export can differ from sensor. Odyssey multi-depth binning and all alt-az; no fake w/h, direct field and sampling can be used for approximate geometry only.","officialFovWidthArcmin":45.6,"officialFovHeightArcmin":34.2,"nativePixelScaleArcsec":1.3292620831111108,"status":"FOV and sampling confirmed; pixel count partial","geometryReady":false},{"id":"u:equinox","name":"eQuinox","manufacturer":"UNISTELLAR","type":"smart-telescope","fixedPair":true,"apertureMm":114.3,"focalLengthMm":449.58,"fRatio":3.93,"sensor":"Not verified","color":"color","pix":null,"w":null,"h":null,"sourceURL":"https://help.unistellar.com/hc/en-us/article_attachments/19968347381404","notes":"Legacy. Manual aperture 4.5in/17.7in focal length; processed 4.9 MP not native; 30 arcmin official unspecified axis field.","status":"partial","officialFovArcmin":30,"geometryReady":false},{"id":"u:origin-imx178-","name":"Origin (IMX178)","manufacturer":"Celestron","type":"smart-telescope","fixedPair":true,"apertureMm":152,"focalLengthMm":335,"fRatio":2.2,"sensor":"IMX178LQJ","color":"color","pix":2.4,"w":3096,"h":2080,"sourceURL":"https://www.celestron.com/products/celestron-origin-intelligent-home-observatory-12099-old-version","notes":"First-gen original camera, RASA; official central obstruction 63mm. Can use official 678C upgrade only; normal arbitrary camera pair unavailable.","centralObstructionDiameterMm":63,"nativePixelScaleArcsec":1.4777180131343282,"nativeFovWidthDeg":1.270785395963783,"nativeFovHeightDeg":0.8537768323200907,"geometryReady":true},{"id":"u:origin-mark-ii-678c-","name":"Origin Mark II (678C)","manufacturer":"Celestron","type":"smart-telescope","fixedPair":true,"apertureMm":152,"focalLengthMm":335,"fRatio":2.2,"sensor":"IMX678-AAQR1","color":"color","pix":2,"w":3856,"h":2180,"sourceURL":"https://www.celestron.com/products/celestron-origin-intelligent-home-observatory","notes":"Official Mark II configuration. Central obstruction 77mm; 678C sold separately for authorized previous Origin upgrade; mount/filters supported variants do not justify arbitrary camera cross-pair.","centralObstructionDiameterMm":77,"nativePixelScaleArcsec":1.2314316776119403,"nativeFovWidthDeg":1.318941907051975,"nativeFovHeightDeg":0.7456897687514219,"geometryReady":true},{"id":"u:dwarf-3-bin2","name":"DWARF 3 (2×2)","manufacturer":"DWARFLAB","type":"smart-telescope","fixedPair":true,"apertureMm":35,"focalLengthMm":150,"fRatio":4.29,"sensor":"IMX678","color":"color","pix":4,"w":1920,"h":1080,"sourceURL":"https://help.dwarflab.com/docs/DWARF-3-Smart-Telescope-Specifications?locale=ja&product=dwarf-3","notes":"Telephoto. Native frame geometry; manufacturer 2×2 binning uses 4µm / 1920×1080; verify mode in use; alt-az/EQ.","nativeBinningOptions":[{"bin":1,"pix":2,"w":3840,"h":2160},{"bin":2,"pix":4,"w":1920,"h":1080}],"nativePixelScaleArcsec":2.7501974133333333,"nativeFovWidthDeg":2.9329033204955652,"nativeFovHeightDeg":1.6500044079778216,"geometryReady":true,"bin":2,"variantOf":"dwarf-3"}];
   const smartById=new Map(smartUnits.map(m=>[m.id,m]));
+  const catalogScopes=[...scopes,...smartUnits];
   const customScope = "s-custom", customCamera = "c-custom";
   const scopeById = new Map(scopes.map(m => [m.id, m]));
   const cameraById = new Map(cameras.map(m => [m.id, m]));
@@ -46,6 +47,12 @@ function mountPNAdvisor(api) {
     }
     saved.catalogVersion = 2;
   }
+  // Migrate former separate smart comparison and reverse modes.
+  if(saved.compareTab===4){saved.compareTab=2;saved.scope=smartById.has(saved.smartModel)?saved.smartModel:"*";saved.opticalType="smart";saved.scopeMaker=saved.smartMaker||"*";for(const k of ["camera","cameraMaker","cameraColor","sensorBand","apertureBand","focalBand"])saved[k]="*";saved.cameraPurpose="deep";}
+  if(saved.exploreTab===4)saved.exploreTab=2;
+  if(saved.rig==="smart"){saved.rig="catalog";saved.reverseScope=smartById.has(saved.reverseSmartModel)?saved.reverseSmartModel:smartUnits[0].id;}
+  if(!["scope","all"].includes(saved.marketView))saved.marketView="scope";
+  if(!["geometry","efficiency"].includes(saved.marketRank))saved.marketRank="geometry";
   // First-use target finder shows objects observable on the chosen date.
   // Retain any explicit condition stored by existing users.
   if(saved.tonight===undefined)saved.tonight=true;
@@ -114,7 +121,7 @@ function mountPNAdvisor(api) {
   const modelChoice=(k,label,list,custom,all,def)=>`<label>${label}<select name="${k}">${modelOptions(list,custom,all,saved[k]??def)}</select></label>`;
   let scopeMenuKey="",cameraMenuKey="";
   function updateCatalogMenus(c){
-    const scopeList=scopes.filter(m=>fitsScope(m,c)||m.id===c.scope);
+    const scopeList=catalogScopes.filter(m=>fitsScope(m,c)||m.id===c.scope);
     // Keep an explicit planetary/guiding selection accessible regardless of
     // the initial recommendation subset. Manufacturer/color/size filters apply.
     const camList=cameras.filter(m=>fitsCamera(m,{...c,cameraPurpose:"all"})||m.id===c.camera);
@@ -254,7 +261,7 @@ function mountPNAdvisor(api) {
   }
   const isLens=m=>/camera lens/i.test(m?.opticalType||"");
   const nativeFactor=m=>isLens(m)||m?.factorLocked===true;
-  const opticGroup = m => isLens(m)?"lens":/refractor/i.test(m.opticalType) ? "refractor" :
+  const opticGroup = m => smartById.has(m.id)?"smart":isLens(m)?"lens":/refractor/i.test(m.opticalType) ? "refractor" :
     /Newtonian/i.test(m.opticalType) ? "newtonian" :
     /astrograph|HyperStar|prime.focus/i.test(m.opticalType) ? "astrograph" :
     /APO|ED doublet|SD doublet|Quadruplet ED/i.test(m.opticalType) ? "refractor" : "cassegrain";
@@ -268,10 +275,11 @@ function mountPNAdvisor(api) {
   };
   const deepGroups = new Set(["deep-sky-cooled","deep-sky","DSLR","mirrorless"]);
   function fitsScope(m,c){
+    const smart=smartById.has(m.id),D=smart?m.apertureMm:m.D,f=smart?m.focalLengthMm:m.f;
     return (c.scopeMaker === "*" || c.scopeMaker === m.manufacturer) &&
       (c.opticalType === "*" || c.opticalType === opticGroup(m)) &&
-      (c.apertureBand === "*" || c.apertureBand === apertureGroup(m.D)) &&
-      (c.focalBand === "*" || c.focalBand === focalGroup(m.f*(nativeFactor(m)?1:c.factor)/m.D));
+      (c.apertureBand === "*" || D>0&&(c.apertureBand==="upto200"?D<=200:c.apertureBand === apertureGroup(D))) &&
+      (c.focalBand === "*" || D>0&&f>0&&c.focalBand === focalGroup(f*(smart||nativeFactor(m)?1:c.factor)/D));
   }
   function fitsCamera(m,c){
     return (c.cameraMaker === "*" || c.cameraMaker === m.manufacturer) &&
@@ -324,6 +332,7 @@ function mountPNAdvisor(api) {
   }
   const validRig = e => [e.D,e.f,e.pix,e.w,e.h].every(x=>Number.isFinite(x)&&x>0);
   function preset(sid,cid,c){
+    if(smartById.has(sid))return smartRig(sid);
     const s = sid===customScope?{id:customScope,name:t("任意鏡筒","Custom scope"),D:c.dia,f:c.focal}:scopeById.get(sid);
     const m = cid===customCamera?{id:customCamera,name:t("任意カメラ","Custom camera"),pix:c.pixel,w:c.width,h:c.height}:cameraById.get(cid);
     if(!s||!m||blockedCombination(s,m))return null;
@@ -365,9 +374,25 @@ function mountPNAdvisor(api) {
     const score=a>0?100*(frame*c.weights[0]+resolution*c.weights[1]+sampling*c.weights[3])/wsum*sampling**0.5*(occupancy>1?0.15:occupancy>c.fill*1.001?0.85:1):0;
     return {p,e,s,x,y,psf,bin:1,occupancy,hours:null,score,relative:null};
   }
-  function buildSmart(c){
-    return smartUnits.filter(m=>m.geometryReady&&(c.smartMaker==="*"||m.manufacturer===c.smartMaker)&&
-      (c.smartModel==="*"? !m.variantOf : c.smartModel===m.id)).map(m=>smartRig(m.id)).filter(Boolean);
+  function marketSmartMatches(m,c){
+    const explicit=c.scope===m.id;
+    if(!(explicit||c.scope==="*"&&!m.variantOf)||!fitsScope(m,c))return false;
+    return explicit||c.opticalType==="smart"||c.camera==="*"&&c.cameraMaker==="*"&&c.cameraColor==="*"&&c.sensorBand==="*";
+  }
+  function buildSmart(c){return smartUnits.filter(m=>m.geometryReady&&marketSmartMatches(m,c)).map(m=>smartRig(m.id)).filter(Boolean);}
+  function marketEvaluation(p,e,c){
+    const geo=smartEvaluation(p,e,c);
+    if(e.smart)return geo;
+    const physics=evaluate(p,e,c);
+    return {...physics,score:geo.score,physicalScore:physics.score,psf:geo.psf};
+  }
+  function scopeWinners(items){
+    const groups=new Map();
+    for(const r of items){const k=r.e.smart?r.e.id:r.e.scopeMeta?.id||r.e.id;
+      if(!groups.has(k))groups.set(k,{...r,otherCameras:0});
+      else groups.get(k).otherCameras++;
+    }
+    return [...groups.values()];
   }
   function lensFormatMismatch(e){
     if(!isLens(e.scopeMeta))return false;
@@ -440,12 +465,12 @@ function mountPNAdvisor(api) {
   let exploring = false,
     previous,
     full = false,
-    compareTab = [0,1,2,4].includes(saved.compareTab)?saved.compareTab:2,
+    compareTab = [0,1,2].includes(saved.compareTab)?saved.compareTab:2,
     targetPage = 0,
     targetSearch = "",
     rigDetail="",
     reverseNotice="",
-    lastExploreTab = [0,1,2,3,4].includes(saved.exploreTab)?saved.exploreTab:3;
+    lastExploreTab = [0,1,2,3].includes(saved.exploreTab)?saved.exploreTab:3;
   const tabPages=[0,0,0,0,0], tabDetails=[false,false,false,false,false], tabScroll=[0,0,0,0,0], tabSettings=[false,false,false,false,false];
   function localize() {
     const ja = api.ja(),
@@ -582,7 +607,6 @@ function mountPNAdvisor(api) {
     const labels = [
       [2,t("市販おすすめ","Catalog picks")],
       [1,t("登録機材","My equipment")],
-      [4,t("スマート望遠鏡","Smart telescopes")],
       [0,t("理想設計","Ideal design")],
     ];
     scopeMenuKey=cameraMenuKey="";
@@ -614,7 +638,7 @@ function mountPNAdvisor(api) {
   #pnAdvisor *{box-sizing:border-box}
   #pnAdvisor header,#pnAdvisor nav,#pnAdvisor .bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
   #pnAdvisor header{position:sticky;top:0;z-index:2;background:#12273c;padding:12px 16px;justify-content:space-between}
-  #pnAdvisor main{display:block;padding:16px;height:auto;overflow:visible;background:none}
+  #pnAdvisor main{display:block;padding:10px;height:auto;overflow:visible;background:none}
   #pnAdvisor .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(146px,100%),1fr));gap:10px;margin:10px 0}
   #pnAdvisor label{display:block;font-size:12px;color:#bed2e4;min-width:0;overflow-wrap:anywhere}
   #pnAdvisor :is(button,input,select){font:inherit;color:#e3effa;background:#142b42;border:1px solid #3d5970;border-radius:6px;padding:7px;max-width:100%;height:auto;margin:0}
@@ -635,17 +659,17 @@ function mountPNAdvisor(api) {
   #pnAdvisor .warn{color:#ffca87}
   #pnAdvisor [hidden]{display:none!important}
   @media(max-width:600px){#pnAdvisor main{padding:10px}#pnAdvisor nav button{flex:1 0 44%}#pnAdvisor header{font-size:12px}#pnAdvisor .grid{grid-template-columns:1fr 1fr}#pnAdvisor input,#pnAdvisor select{font-size:16px}}
-  #pnAdvisor nav{gap:0;border-bottom:1px solid #304861;margin-bottom:12px}
-  #pnAdvisor nav.subnav{margin:0 0 12px;border-bottom:0;gap:5px}
+  #pnAdvisor nav{gap:0;border-bottom:1px solid #304861;margin-bottom:5px}
+  #pnAdvisor nav.subnav{margin:0 0 5px;border-bottom:0;gap:5px}
   #pnAdvisor nav.subnav button{font-size:12px;border:1px solid #3d5970;border-radius:6px;padding:7px 4px;flex:1 1 0}
   #pnAdvisor nav.subnav button.active{background:#23575d;border-color:#70dace;color:white}
   #pnAdvisor nav.mode-tabs button{flex:1 1 0;min-width:0;white-space:normal}
   #pnAdvisor nav button{flex:1;background:none;border:none;border-radius:0;padding:10px 4px;color:#abc1d5}
   #pnAdvisor nav button.active{background:transparent;color:#86ebdc;border-bottom:2px solid #63dec8;font-weight:650}
   #pnAdvisor main{max-width:960px;margin:auto;container-type:inline-size}
-  #pnAdvisor .context-line{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;background:#10283b;border-radius:7px;margin:8px 0}
+  #pnAdvisor .context-line{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:5px 7px;background:#10283b;border-radius:6px;margin:4px 0}
   #pnAdvisor .context-line>div{min-width:0}
-  #pnAdvisor .context-line strong,#pnAdvisor .context-line span{display:block;overflow-wrap:anywhere}
+  #pnAdvisor .context-line strong,#pnAdvisor .context-line span{display:inline;overflow-wrap:anywhere}#pnAdvisor .context-line strong{margin-right:8px}
   #pnAdvisor .context-line span{font-size:12px;color:#b7ccdf}
   #pnAdvisor .context-line button{flex:none;white-space:nowrap;font-size:12px}
   #pnAdvisor .result-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:6px}
@@ -669,7 +693,7 @@ function mountPNAdvisor(api) {
   #pnAdvisor .fit-score{font-size:12px;white-space:nowrap;text-align:right;color:#82e1d2}
   #pnAdvisor .fit-score strong{font-size:17px;display:block;line-height:1.2}
   #pnAdvisor .result-metrics{display:flex;flex-wrap:wrap;gap:4px 13px;margin:4px 0;color:#bdcfe0;font-size:12px}
-  #pnAdvisor .result-metrics span{white-space:nowrap}
+  #pnAdvisor .result-metrics span{white-space:normal}
   #pnAdvisor .result-warning{color:#ffca87;font-size:12px;margin:4px 0 0}
   #pnAdvisor .result-guide{font-size:12px;margin:6px 0;color:#b7ccdf}
   @container (max-width:650px){
@@ -683,7 +707,7 @@ function mountPNAdvisor(api) {
     #pnAdvisor .context-line{align-items:flex-start}
     #pnAdvisor .context-line button{white-space:normal;max-width:42%}
   }
-  #pnAdvisor .tools{display:flex;gap:10px;align-items:end;flex-wrap:wrap;margin:10px 0 16px}
+  #pnAdvisor .tools{display:flex;gap:6px;align-items:end;flex-wrap:wrap;margin:4px 0 6px}
   #pnAdvisor .tools label{flex:1;min-width:120px}
   #pnAdvisor .tools button{font-size:13px;min-height:36px}
   #pnAdvisor .lead{padding:18px 16px;background:#122c3d;border-left:3px solid #55cfbe;border-radius:6px;margin:14px 0}
@@ -700,7 +724,7 @@ function mountPNAdvisor(api) {
   #pnAdvisor #ia-reverse input{font-size:13px}
   #pnAdvisor #ia-reverse label{font-size:13px}
   #pnAdvisor #ia-reverse-models{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  #pnAdvisor #ia-catalog-controls{background:#101f31;padding:10px 12px;border-radius:8px;margin:0 0 12px}
+  #pnAdvisor #ia-catalog-controls{background:#101f31;padding:0 8px;border-radius:6px;margin:0 0 6px}#pnAdvisor #ia-catalog-filters{margin:0;padding:5px 0;border:0}#pnAdvisor #ia-catalog-filters summary{font-size:12px;min-height:21px}#pnAdvisor #ia-catalog-controls{position:relative}#pnAdvisor #ia-catalog-filters summary{padding-right:64px;overflow-wrap:anywhere}#pnAdvisor #ia-catalog-controls .active-filters{position:absolute;right:4px;top:1px;margin:0}#pnAdvisor #ia-catalog-controls .active-filters button:disabled{visibility:hidden}#pnAdvisor .result-bar{gap:5px;flex-wrap:wrap;margin:6px 0}#pnAdvisor .result-bar button{font-size:11px;padding:4px 6px}#pnAdvisor .result-bar label{display:flex;align-items:center;gap:3px}#pnAdvisor .result-bar select{width:auto;margin:0;padding:4px 6px}
   #pnAdvisor #ia-catalog-controls .grid{margin:6px 0}
   #pnAdvisor .small-note{font-size:11px;color:#b7ccdf}
   @media(max-width:430px){#pnAdvisor #ia-reverse-models,#pnAdvisor #ia-catalog-controls .grid{grid-template-columns:1fr}}
@@ -722,29 +746,19 @@ function mountPNAdvisor(api) {
     ]),
     "Balanced",
   )}
+  <button id="ia-quick-aperture" data-cap200>${t("口径 ≤200 mm","Aperture ≤200 mm")}</button>
   <button id="ia-config" aria-expanded="false" aria-controls="ia-settings">${t("条件", "Settings")}</button></div>
   <section id="ia-catalog-controls" hidden>
-  <div class="grid">
-  ${modelChoice("scope",t("鏡筒","Scope"),scopes,customScope,true,"*")}
-  ${modelChoice("camera",t("カメラ","Camera"),cameras,customCamera,true,"*")}
-  </div>
-  <details id="ia-catalog-filters"><summary>${t("絞り込み","Filters")}</summary><div class="grid">
-  ${choice("scopeMaker",t("鏡筒メーカー","Scope maker"),makers(scopes),"*")}
-  ${choice("opticalType",t("光学方式","Optics"),[["*",t("すべて","All")],["refractor",t("屈折","Refractor")],["newtonian",t("ニュートン","Newtonian")],["astrograph",t("アストログラフ","Astrograph")],["lens",t("カメラレンズ","Camera lens")],["cassegrain",t("カセグレン系","Cassegrain")]],"*")}
-  ${choice("apertureBand",t("口径 mm","Aperture mm"),[["*",t("すべて","All")],["small","<80"],["medium","80–129"],["large","130–199"],["very-large","≥200"]],"*")}
+  <details id="ia-catalog-filters"><summary>${t("絞り込み","Filters")} <span id="ia-active-filters"></span></summary><div class="grid">${modelChoice("scope",t("光学系・一体型","Optics / integrated"),catalogScopes,customScope,true,"*")}<div id="ia-market-camera">${modelChoice("camera",t("カメラ","Camera"),cameras,customCamera,true,"*")}</div></div><div class="grid">
+  ${choice("scopeMaker",t("光学系メーカー","Optics maker"),makers(catalogScopes),"*")}
+  ${choice("opticalType",t("光学方式","Optics"),[["*",t("すべて","All")],["refractor",t("屈折","Refractor")],["newtonian",t("ニュートン","Newtonian")],["astrograph",t("アストログラフ","Astrograph")],["lens",t("カメラレンズ","Camera lens")],["smart",t("一体型","Integrated")],["cassegrain",t("カセグレン系","Cassegrain")]],"*")}
+  ${choice("apertureBand",t("口径 mm","Aperture mm"),[["*",t("すべて","All")],["upto200","≤200"],["small","<80"],["medium","80–129"],["large","130–199"],["very-large","≥200"]],"*")}
   ${choice("focalBand",t("F値","f-number"),[["*",t("すべて","All")],["fast","<3.5"],["medium","3.5–<6"],["slow","6–<8"],["very-slow","≥8"]],"*")}
-  ${choice("cameraMaker",t("カメラメーカー","Camera maker"),makers(cameras),"*")}
+  <div id="ia-market-camera-filters" style="display:contents">${choice("cameraMaker",t("カメラメーカー","Camera maker"),makers(cameras),"*")}
   ${choice("cameraColor",t("色方式","Color"),[["*",t("すべて","All")],["color",t("カラー","Color")],["mono",t("モノクロ","Mono")]],"*")}
   ${choice("sensorBand",t("センサー","Sensor"),[["*",t("すべて","All")],["small",t("小型","Small")],["one-inch","1″"],["four-thirds","4/3″"],["aps-c","APS-C"],["full-frame",t("フルサイズ","Full frame")],["medium-format",t("中判","Medium format")]],"*")}
-  ${choice("cameraPurpose",t("用途","Use"),[["deep",t("深空・一般","Deep sky / general")],["deepLucky",t("短秒露光も含む","Include lucky imaging")],["all",t("全用途","All uses")]],"deep")}
-  </div></details>
-  <div id="ia-filter-summary" class="active-filters"><span id="ia-active-filters"></span><button data-clear-catalog>${t("解除","Clear filters")}</button></div>
-  <p class="small-note">${t("寸法による比較．接続・合焦・補正範囲は別途確認．","Geometry comparison; verify adapters, focus and correction separately.")}</p>
-  </section>
-  <section id="ia-smart-controls" class="result-guide" hidden>
-  <div class="grid">${choice("smartMaker",t("メーカー","Maker"),makers(smartUnits),"*")}
-  ${choice("smartModel",t("機種","Model"),[["*",t("すべて","All")],...smartUnits.map(m=>[m.id,m.name])],"*")}</div>
-  <p>${t("専用カメラ一体型・単写の幾何比較．露光時間・相対感度は比較対象外．","Integrated cameras; native single-frame geometry only. Exposure and relative sensitivity are not comparable.")}</p></section>
+  ${choice("cameraPurpose",t("用途","Use"),[["deep",t("深空・一般","Deep sky / general")],["deepLucky",t("短秒露光も含む","Include lucky imaging")],["all",t("全用途","All uses")]],"deep")}</div>
+  </div></details><div id="ia-filter-summary" class="active-filters"><button data-clear-catalog>${t("解除","Clear filters")}</button></div></section>
   <div id="ia-settings" hidden><div class="grid">
   ${field("seeing", t("シーイング ″", "Seeing ″"), 2.5, 0.1, 30)}
   ${field("guide", t("追尾誤差 FWHM ″", "Guiding FWHM ″"), 0.5, 0, 30)}
@@ -788,9 +802,8 @@ function mountPNAdvisor(api) {
   </div>
   <div id="ia-reverse"><label>${t("機材", "Equipment")}<select id="ia-rig"></select></label><div class="search-line"><label>${t("天体検索", "Search")}<input id="ia-search" aria-label="${t("天体検索","Search PN")}" placeholder="PN G / HASH / name"></label><button data-clear-search>${t("解除","Clear")}</button></div>
   <div id="ia-reverse-models" hidden>
-    ${modelChoice("reverseScope",t("鏡筒","Scope"),scopes,customScope,false,scopes[0].id)}
-    ${modelChoice("reverseCamera",t("カメラ","Camera"),cameras,customCamera,false,cameras[0].id)}
-  </div><div id="ia-reverse-smart" hidden>${choice("reverseSmartModel",t("スマート望遠鏡","Smart telescope"),smartUnits.filter(m=>m.geometryReady).map(m=>[m.id,m.name]),smartUnits[0].id)}</div></div>
+    ${modelChoice("reverseScope",t("光学系・一体型","Optics / integrated"),catalogScopes,customScope,false,scopes[0].id)}
+    <div id="ia-reverse-camera">${modelChoice("reverseCamera",t("カメラ","Camera"),cameras,customCamera,false,cameras[0].id)}</div></div></div>
   <div id="ia-filters">
   ${field("budget",t("撮影枠 h","Budget h"),3,0.01,1000)}
   ${check("tonight",t("観測可能のみ","Observable only"))}
@@ -804,7 +817,7 @@ function mountPNAdvisor(api) {
     "長径を画面長辺に合わせ，短径不明時は円と仮定．Wide Field は径の2倍，Halo は指定倍率の領域を評価します．理想機材は口径上限とセンサー寸法の範囲で F値上限15，画素1–9 µm を探索した一案です．",
     "Major axis aligned with long side. Missing minor axis assumes a circle. Wide Field doubles the diameter. Halo uses your multiplier. Ideal is a candidate within the selected constraints, f/15 maximum and 1–9 µm pixels.",
   )}</p>
-  <p>${t("適合度は構図・解像度・感度・サンプリングの加重評価で，検出確率ではありません．逆検索では観測時間も加味します．", "Fit weights framing, resolution, sensitivity and sampling. It is not a detection probability. Reverse search also weights observing time.")} <span id="ia-weights"></span></p>
+  <p>${t("市販おすすめの幾何適合は共通の550 nm・構図・解像度・サンプリングで比較．通常機材の撮影効率は別評価，一体型は対象外．登録機材・逆検索には別途感度と観測時間を使用．", "Catalog geometry uses common 550 nm framing, resolution and sampling. Conventional efficiency is separate; fixed units excluded. Saved rigs and reverse search retain their fit and observing-time model.")} <span id="ia-weights"></span></p>
   <p>FWHM ≈ √(seeing² + guiding² + (0.212 λ[nm]/D[mm])²) · S/N = S√t / √(S + B + n(d + RN²/sub))</p>
   <p>${t("S，B は出力画素の天体と空の電子数/秒，n は合算画素数．平均 Hβ は既存の logF − log₁₀(πθ²)（θ は半径，単位は秒角）．露光は均一面の目安で，消光，恒星飽和，較正誤差，撮影間隔を含みません．ハロー，測光不足，出力画素未満の天体は算出対象外です．", "S and B are object and sky electrons/s per output pixel, n is native pixels combined. Mean Hβ uses logF − log₁₀(πθ²), radius in arcsec. Uniform surface only. Excludes extinction, saturation, calibration errors and overheads. No time for halos, missing photometry or subpixel targets.")}</p></details></main>`;
     el("config").onclick = () => setSettingsOpen(el("settings").hidden);
@@ -835,6 +848,7 @@ function mountPNAdvisor(api) {
         if(setSharedControl("pnObsNightDate",evt.target.value))return;
       }
       if (evt.target === el("rig")){saved.rig=evt.target.value;reverseNotice="";}
+      if(tab===2&&evt.target.name==="mode")saved.marketRank=evt.target.value==="Efficiency"?"efficiency":"geometry";
       if (["scope","camera","reverseScope","reverseCamera"].includes(evt.target.name) &&
           [customScope,customCamera].includes(evt.target.value)) {
         if(el("settings").hidden)el("config").click();
@@ -856,6 +870,7 @@ function mountPNAdvisor(api) {
     if(tab!==null&&tab!==undefined)tabSettings[tab]=open;
   }
   function switchTab(i) {
+    if(i===4)i=2;
     if(tab===i&&root.open)return;
     rememberTargets();
     rememberView();
@@ -865,7 +880,6 @@ function mountPNAdvisor(api) {
     setSettingsOpen(tabSettings[i]);
     el("filters").hidden = i !== 3;
     el("catalog-controls").hidden = i !== 2;
-    el("smart-controls").hidden=i!==4;
     el("compare-tabs").hidden = i === 3;
     page = i === 3 ? targetPage : tabPages[i];
     root.querySelectorAll("[data-section], [data-tab]").forEach((b) => {
@@ -891,11 +905,15 @@ function mountPNAdvisor(api) {
     if(d.clearSearch!=null){
       el("search").value=targetSearch="";reverseNotice="";page=targetPage=0;render();return;
     }
-    if(d.clearCatalog!=null){
+    if(d.cap200!=null){const n=root.querySelector("[name=apertureBand]");n.value=n.value==="upto200"?"*":"upto200";page=0;rigDetail="";render();return;}
+    if(d.clearCatalog!=null){evt.preventDefault?.();
       for(const k of ["scope","camera","scopeMaker","opticalType","apertureBand","focalBand","cameraMaker","cameraColor","sensorBand"]){root.querySelector("[name="+k+"]").value="*";}
       root.querySelector("[name=cameraPurpose]").value="deep";
       page=0;rigDetail="";render();return;
     }
+    if(d.marketGroup!=null){saved.marketView=saved.marketView==="scope"?"all":"scope";page=0;rigDetail="";render();return;}
+    if(d.marketRank!=null){saved.marketRank=saved.marketRank==="geometry"?"efficiency":"geometry";page=0;rigDetail="";render();return;}
+    if(d.moreCameras){root.querySelector("[name=scope]").value=d.moreCameras;root.querySelector("[name=camera]").value="*";el("catalog-filters").open=true;page=0;rigDetail="";render();return;}
     if(d.rigDetail){rigDetail=rigDetail===d.rigDetail?"":d.rigDetail;render();return;}
     if (d.full != null) {
       full = !full;
@@ -924,7 +942,7 @@ function mountPNAdvisor(api) {
         root.querySelector("[name=reverseScope]").value=sid;
         root.querySelector("[name=reverseCamera]").value=cid;
       }else if(smartById.get(d.rig)?.geometryReady){
-        saved.rig="smart";root.querySelector("[name=reverseSmartModel]").value=d.rig;
+        saved.rig="catalog";root.querySelector("[name=reverseScope]").value=d.rig;
       }else saved.rig=d.rig;
       if(el("search").value){
         el("search").value=targetSearch="";
@@ -1019,34 +1037,41 @@ function mountPNAdvisor(api) {
     const rk=JSON.stringify([api.ja(),own.map(e=>[e.id,e.name])]);
     if(rk!==rigListKey||!rig.options.length){
       rig.replaceChildren(...own.map(e=>new Option("★ "+e.name,e.id)),
-        new Option(t("市販・任意機材","Catalog / custom"),"catalog"),
-        new Option(t("スマート望遠鏡","Smart telescope"),"smart"));
+        new Option(t("市販・任意機材","Catalog / custom"),"catalog"));
       rigListKey=rk;
     }
     const desired=saved.rig;
-    rig.value=desired==="catalog"||desired==="smart"||own.some(e=>e.id===desired)?desired:(own[0]?.id||"catalog");
+    rig.value=desired==="catalog"||own.some(e=>e.id===desired)?desired:(own[0]?.id||"catalog");
     saved.rig=rig.value;
     el("reverse-models").hidden=rig.value!=="catalog"||tab!==3;
-    el("reverse-smart").hidden=rig.value!=="smart"||tab!==3;
+    const fixedReverse=rig.value==="catalog"&&smartById.has(c.reverseScope);
+    el("reverse-camera").hidden=fixedReverse;
     const withinInput=root.querySelector("[name=within]");
-    if(withinInput)withinInput.disabled=tab===3&&rig.value==="smart";
+    if(withinInput)withinInput.disabled=tab===3&&fixedReverse;
     el("guide").hidden=tab!==3;
     el("notice").textContent=tab===3?reverseNotice:"";
     el("notice").hidden=tab!==3||!reverseNotice;
+    el("quick-aperture").hidden=tab!==2;
+    el("quick-aperture").setAttribute("aria-pressed",String(c.apertureBand==="upto200"));
+    el("quick-aperture").classList.toggle("active",c.apertureBand==="upto200");
     if(tab===2){
       updateCatalogMenus(c);
+      const fixedMarket=smartById.has(c.scope)||c.opticalType==="smart";
+      el("market-camera").hidden=el("market-camera-filters").hidden=fixedMarket;
       const active=[];
-      for(const k of ["scopeMaker","opticalType","apertureBand","focalBand","cameraMaker","cameraColor","sensorBand","cameraPurpose"]){
+      for(const k of ["scope","camera","scopeMaker","opticalType","apertureBand","focalBand","cameraMaker","cameraColor","sensorBand","cameraPurpose"]){
+        if(fixedMarket&&["camera","cameraMaker","cameraColor","sensorBand","cameraPurpose"].includes(k))continue;
         const node=root.querySelector("[name="+k+"]"),v=node.value;
         if(v!=="*"&&!(k==="cameraPurpose"&&v==="deep"))active.push(node.selectedOptions?.[0]?.textContent||[...node.options].find(o=>o.value===v)?.textContent||v);
       }
-      el("active-filters").textContent=active.length?active.join(" · "):c.camera!=="*"?t("機種指定","Model selected"):t("絞り込みなし（深空・一般）","No filters (deep sky/general)");
+      el("active-filters").textContent=active.length?" · "+active.join(" · "):"";
       const clear=el("filter-summary").querySelector("button");
       if(clear)clear.disabled=!active.length&&c.scope==="*"&&c.camera==="*";
     }
-    setups=tab===1?own:tab===2?buildCatalog(c):tab===4?buildSmart(c):[];
-    const reverseRig=tab===3?(rig.value==="catalog"?preset(c.reverseScope,c.reverseCamera,c):rig.value==="smart"?smartRig(c.reverseSmartModel):own.find(e=>e.id===rig.value)):null;
-    const smartMode=tab===4||tab===3&&!!reverseRig?.smart;
+    setups=tab===1?own:tab===2?[...buildCatalog(c),...buildSmart(c)]:[];
+    const reverseRig=tab===3?(rig.value==="catalog"?preset(c.reverseScope,c.reverseCamera,c):own.find(e=>e.id===rig.value)):null;
+    const smartMode=tab===3&&!!reverseRig?.smart;
+    const mixedMode=tab===2;
     try {
       localStorage.setItem(key, JSON.stringify(saved));
     } catch {}
@@ -1066,8 +1091,8 @@ function mountPNAdvisor(api) {
       const sampling=m.nativePixelScaleArcsec?` · ${fmt(m.nativePixelScaleArcsec,3)}″/px`:"";
       return `<p>Ø${fmt(m.apertureMm)} mm · ${fmt(m.focalLengthMm)} mm · F${fmt(m.fRatio,2)}${field}${sampling}</p>`;
     }
-    const chosenSmart=tab===4?smartById.get(c.smartModel):null;
-    if(chosenSmart&&!chosenSmart.geometryReady&&(c.smartMaker==="*"||c.smartMaker===chosenSmart.manufacturer)){
+    const chosenSmart=tab===2?smartById.get(c.scope):tab===3&&fixedReverse?smartById.get(c.reverseScope):null;
+    if(chosenSmart&&!chosenSmart.geometryReady){
       out.innerHTML=`<div class="result-card"><strong>${esc(chosenSmart.name)}</strong>${smartSpecs(chosenSmart)}<p class="warn">${t("ネイティブ仕様が不完全なため順位・露光は算出しません．","Native specifications incomplete; no ranking or exposure estimate.")}</p><a href="${esc(chosenSmart.sourceURL)}" target="_blank" rel="noopener noreferrer">${t("メーカー仕様","Manufacturer specifications")} ↗</a></div>`;
       return;
     }
@@ -1101,7 +1126,7 @@ function mountPNAdvisor(api) {
               " by photon count among supplied lines",
             )
           : t("未判定．Hα と [O III] を試写", "Unknown. Test Hα and [O III]");
-      intro = `<div class="bar"><span>${fmt(a)}″ × ${fmt(b)}″ · ${t("撮影可能","Available")} ${fmt(m.available,2)} h</span><button data-show>${t("天球で表示","Show on sky")}</button></div>`;
+      intro = `<div class="bar result-bar"><span>${fmt(a)}″ × ${fmt(b)}″ · ${t("撮影可能","Available")} ${fmt(m.available,2)} h</span><button data-show>${t("天球","Sky")}</button></div>`;
       context += `<p>PN G${esc(target.id)}</p>
    <p>log Hβ / arcsec² ${fmt(sb, 2)} · ${t("フィルター候補", "Filter")} ${filter} · ${t("露光試算", "Estimate")} ${c.line} nm · S/N ${c.snr}</p>`;
       if (!a) {
@@ -1133,11 +1158,11 @@ function mountPNAdvisor(api) {
       }
       // Detail/page navigation must not re-score tens of thousands of
       // unchanged catalog pairs. Key all scoring inputs and the exact rig set.
-      const rigKey=tab===2?catalogCacheKey:tab===4?JSON.stringify([c.smartMaker,c.smartModel]):JSON.stringify(setups.map(e=>[e.id,e.name,e.D,e.f,e.pix,e.w,e.h,e.blockedConnection]));
+      const rigKey=tab===2?JSON.stringify([catalogCacheKey,setups.filter(e=>e.smart).map(e=>e.id),saved.marketRank,saved.marketView]):JSON.stringify(setups.map(e=>[e.id,e.name,e.D,e.f,e.pix,e.w,e.h,e.blockedConnection]));
       comparisonSignature=JSON.stringify([tab,target.id,...dim(target),api.sb(target),c.ratios[target.id]?.[c.line],api.ja(),rigKey,
         ...["mode","wave","seeing","region","scale","fill","sky","eff","dark","rn","sub","snr","ref","factor"].map(k=>c[k])]);
       comparisonCached=comparisonCache?.signature===comparisonSignature;
-      items=comparisonCached?comparisonCache.items:setups.filter(e=>!!e.own===(tab===1)).map(e=>e.smart?smartEvaluation(target,e,c):evaluate(target,e,c));
+      items=comparisonCached?comparisonCache.items:setups.filter(e=>!!e.own===(tab===1)).map(e=>mixedMode?marketEvaluation(target,e,c):evaluate(target,e,c));
     } else {
       const e = reverseRig,
         q = el("search").value.toLowerCase().replace(/\s/g, "");
@@ -1172,12 +1197,13 @@ function mountPNAdvisor(api) {
     let pairCount;
     if(comparisonCached)pairCount=comparisonCache.pairCount;
     else{
-      items.sort((a,b)=>tab===2?(Number(hardCircleMismatch(a.e,c))-Number(hardCircleMismatch(b.e,c))||Number(mountNeedsReview(a.e))-Number(mountNeedsReview(b.e))||b.score-a.score):b.score-a.score);
+      const efficiencyRank=r=>!r.e.smart&&r.s<=c.scale*1.001&&r.relative>0?r.relative:Infinity;
+      items.sort((a,b)=>tab===2?(Number(hardCircleMismatch(a.e,c))-Number(hardCircleMismatch(b.e,c))||Number(mountNeedsReview(a.e))-Number(mountNeedsReview(b.e))||(saved.marketRank==="efficiency"?(efficiencyRank(a)-efficiencyRank(b)||0):0)||b.score-a.score):b.score-a.score);
       pairCount=items.length;
-      if(tab===2&&c.camera==="*")items=uniqueGeometry(items);
+      if(tab===2&&saved.marketView==="scope"&&c.scope==="*")items=scopeWinners(items);
       if(comparisonSignature)comparisonCache={signature:comparisonSignature,items,pairCount};
     }
-    const per = full ? 20 : 12,
+    const per = full ? 20 : mixedMode&&saved.marketView==="scope"&&c.scope==="*"?5:12,
       last = Math.max(0, Math.ceil(items.length / per) - 1);
     page = Math.min(page, last);
     const rows = items
@@ -1192,11 +1218,11 @@ function mountPNAdvisor(api) {
             ? `<button data-pick="${page * per + j}">${name(p)}</button><br>${fmt(a)}″ × ${fmt(b)}″ · ${esc(p.hashStatus)}`
             : `<strong>${esc(e.name)}</strong><br><button data-rig="${esc(e.id)}">${t("この機材で天体を探す","Find targets with this rig")}</button><br>Ø${fmt(e.D)} · ${fmt(e.f)} mm · F${fmt(e.f / e.D, 2)}${r.similar?" · "+t("同等","Similar")+" "+(r.similar+1):""}${caution?`<br><span class="warn">${caution}</span>`:""}${sourceLinks?"<br>"+sourceLinks:""}${mountNeedsReview(e)?"<br>"+t("取付規格・バックフォーカス要確認","Check mounting and backfocus"):""}${isLens(e.scopeMeta)?"<br>"+t("開放Fの公称口径（f/F）","Nominal aperture at maximum f-ratio (f/F)"):e.scopeMeta?.factorLocked?"<br>"+t("補正済み公称焦点距離を使用","Nominal configured focal length"):""}${e.cameraMeta?.pitchSource&&/calculat|deriv|approx/i.test(e.cameraMeta.pitchSource)?"<br>"+t("画素寸法は近似","Approx. pixel pitch"):""}${e.scopeMeta?.verified===false?"<br>"+t("仕様値は未確認","Specifications unverified"):""}`
         }</td>
-   <td data-label="${smartMode?t("幾何適合","Geometry fit"):t("適合度","Fit")}">${a ? fmt(score) : "—"}</td>
+   <td data-label="${smartMode||mixedMode?t("幾何適合","Geometry fit"):t("適合度","Fit")}">${a ? fmt(score) : "—"}</td>
    ${tab === 3 ? `<td data-label="${t("時間／高度","Time / peak")}">${fmt(r.m.available, 2)} h<br>${r.m.peak > -90 ? fmt(r.m.peak) + "°" : "—"}</td>` : ""}
    <td data-label="${t("占有率／画角","Fill / FoV")}" class="${occupancy > c.fill * 1.001 ? "warn" : ""}">${a ? fmt(100 * occupancy) + "%" : "—"}${occupancy > 1 ? " · " + t("はみ出し", "Crop") : ""}<br>${fmt(x / 60)}′ × ${fmt(y / 60)}′</td>
-   <td data-label="${smartMode?t("画素スケール","Sampling"):t("スケール／縮小率","Scale / resize")}">${smartMode?fmt(s,3)+"″/px":`${fmt(s,3)}″ → ${fmt(s*bin,3)}″<br>${fmt(100/bin)}% ${s>c.scale*1.1?" · "+t("粗い","Coarse"):""}`}</td>
-   <td data-label="${smartMode?t("FWHM目安","Nominal FWHM"):"FWHM"}">${fmt(psf,2)}″</td>${smartMode?"":`<td data-label="${t("総露光","Exposure")}">${hours?time(hours):t("未推定","Unknown")}</td><td data-label="${t("相対時間","Relative time")}">${s<=c.scale*1.001&&c.sky+c.rn+c.dark>0?fmt(r.relative,3)+"×":"—"}</td>`}</tr>`;
+   <td data-label="${smartMode?t("画素スケール","Sampling"):t("スケール／縮小率","Scale / resize")}">${e.smart?fmt(s,3)+"″/px":`${fmt(s,3)}″ → ${fmt(s*bin,3)}″<br>${fmt(100/bin)}% ${s>c.scale*1.1?" · "+t("粗い","Coarse"):""}`}</td>
+   <td data-label="${smartMode?t("FWHM目安","Nominal FWHM"):"FWHM"}">${fmt(psf,2)}″</td>${smartMode?"":`<td data-label="${t("総露光","Exposure")}">${e.smart?"—":hours?time(hours):t("未推定","Unknown")}</td><td data-label="${t("相対時間","Relative time")}">${!e.smart&&s<=c.scale*1.001&&c.sky+c.rn+c.dark>0?fmt(r.relative,3)+"×":"—"}</td>`}</tr>`;
       })
       .join("");
     if(tab===3){
@@ -1214,19 +1240,20 @@ function mountPNAdvisor(api) {
       const relative=!e.smart&&r.s<=c.scale*1.001&&c.sky+c.rn+c.dark>0?fmt(r.relative,3)+"×":"—";
       const sources=[e.scopeMeta?.sourceURL,e.cameraMeta?.sourceURL,e.smartMeta?.sourceURL].filter(u=>/^https:\/\//i.test(u||"")).map((u,i)=>`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${t("仕様","Specs")} ${i+1} ↗</a>`).join(" · ");
       const details=!reverse&&rigDetail===e.id;
-      return `<article class="result-card ${!page&&!j&&!reverse&&r.occupancy<=1&&!hardCircleMismatch(e,c)&&!mountNeedsReview(e)?"best":""}"><div class="result-head"><button ${reverse?'data-pick="'+(page*per+j)+'"':'data-rig-detail="'+esc(e.id)+'" aria-expanded="'+details+'"'}>${esc(reverse?api.name(r.p):e.name)}${!reverse&&r.similar?` <small>（${t("同等","similar")} ${r.similar+1}）</small>`:""}</button><span class="fit-score">${e.smart?t("幾何適合","Geometry fit"):t("適合度","Fit")}<strong>${major?fmt(r.score,0):"—"}</strong></span></div>
-      <div class="result-metrics"><span>${reverse?`${fmt(major||NaN)}″ × ${fmt(minor||NaN)}″`:peak}</span><span>${reverse?peak:e.smart?`${fmt(r.s,3)}″/px`:`FWHM ${fmt(r.psf,2)}″`}</span></div>
-      <div class="result-metrics"><span>${t("占有率","Fill")} ${fill}</span>${e.smart?"":`<span>${exposureLabel}</span>${!reverse?`<span>${t("相対時間","Relative")} ${relative}</span>`:""}`}</div>
-      ${warning?`<p class="result-warning">${warning}</p>`:""}${!reverse&&e.scopeMeta?.verified===false?`<p class="result-warning">${t("仕様値は未確認","Specifications unverified")}</p>`:""}${details?`<div class="rig-extra">Ø${fmt(e.D)} mm · ${fmt(e.f)} mm · ${fmt(r.s,3)}″/px · ${fmt(e.pix,2)} µm ${sources?" · "+sources:""}${mountNeedsReview(e)?`<p>${t("取付規格・バックフォーカス要確認","Check mounting and backfocus")}</p>`:""}${isLens(e.scopeMeta)?`<p>${t("開放Fの公称口径（f/F）","Nominal aperture at maximum aperture (f/F)")}</p>`:e.scopeMeta?.factorLocked?`<p>${t("補正済み公称焦点距離を使用","Nominal configured focal length")}</p>`:""}${e.cameraMeta?.pitchSource&&/calculat|deriv|approx/i.test(e.cameraMeta.pitchSource)?" · "+t("画素寸法は近似","Approx. pixel pitch"):""}${e.smartMeta?.centralObstructionDiameterMm?` · ${t("幾何集光面積","Geometric collection area")} ${fmt(Math.PI/4*(e.D**2-e.smartMeta.centralObstructionDiameterMm**2)/100,1)} cm²`:""}${e.smart?`<p>${t("推定FWHM（550 nm）","Nominal FWHM (550 nm)")} ${fmt(r.psf,2)}″ · ${e.w} × ${e.h} px</p>`:""}</div>`:""}${!reverse?`<button class="card-action" data-rig="${esc(e.id)}">${t("この機材で天体を探す","Find targets with this rig")} →</button>`:""}</article>`;
+      return `<article class="result-card ${!page&&!j&&!reverse&&r.occupancy<=1&&!hardCircleMismatch(e,c)&&!mountNeedsReview(e)?"best":""}"><div class="result-head"><button ${reverse?'data-pick="'+(page*per+j)+'"':'data-rig-detail="'+esc(e.id)+'" aria-expanded="'+details+'"'}>${esc(reverse?api.name(r.p):e.name)}${!reverse&&r.otherCameras?` <small>（${t("他","other")} ${r.otherCameras} ${t("組","pairs")}）</small>`:""}</button><span class="fit-score">${e.smart||mixedMode?t("幾何適合","Geometry fit"):t("適合度","Fit")}<strong>${major?fmt(r.score,0):"—"}</strong></span></div>
+      <div class="result-metrics"><span>${reverse?`${fmt(major||NaN)}″ × ${fmt(minor||NaN)}″`:peak}</span><span>${reverse?peak:`FWHM ${fmt(r.psf,2)}″`}</span>${!reverse?`<span>${fmt(r.s,3)}″/px</span>`:""}</div>
+      <div class="result-metrics"><span>${t("占有率","Fill")} ${fill}</span>${e.smart?mixedMode?`<span>${t("総露光・相対時間 —","Exposure / relative —")}</span>`:"":`<span>${exposureLabel}</span>${!reverse?`<span>${t("相対時間","Relative")} ${relative}</span>`:""}`}</div>
+      ${warning?`<p class="result-warning">${warning}</p>`:""}${!reverse&&e.scopeMeta?.verified===false?`<p class="result-warning">${t("仕様値は未確認","Specifications unverified")}</p>`:""}${details?`<div class="rig-extra">Ø${fmt(e.D)} mm · ${fmt(e.f)} mm · ${fmt(r.s,3)}″/px · ${fmt(e.pix,2)} µm ${sources?" · "+sources:""}${mountNeedsReview(e)?`<p>${t("取付規格・バックフォーカス要確認","Check mounting and backfocus")}</p>`:""}${isLens(e.scopeMeta)?`<p>${t("開放Fの公称口径（f/F）","Nominal aperture at maximum aperture (f/F)")}</p>`:e.scopeMeta?.factorLocked?`<p>${t("補正済み公称焦点距離を使用","Nominal configured focal length")}</p>`:""}${e.cameraMeta?.pitchSource&&/calculat|deriv|approx/i.test(e.cameraMeta.pitchSource)?" · "+t("画素寸法は近似","Approx. pixel pitch"):""}${e.smartMeta?.centralObstructionDiameterMm?` · ${t("幾何集光面積","Geometric collection area")} ${fmt(Math.PI/4*(e.D**2-e.smartMeta.centralObstructionDiameterMm**2)/100,1)} cm²`:""}${e.smart?`<p>${t("推定FWHM（550 nm）","Nominal FWHM (550 nm)")} ${fmt(r.psf,2)}″ · ${e.w} × ${e.h} px</p>`:""}</div>`:""}${!reverse?`<button class="card-action" data-rig="${esc(e.id)}">${t("この機材で天体を探す","Find targets with this rig")} →</button>${r.otherCameras?` <button class="card-action" data-more-cameras="${esc(e.scopeMeta.id)}">${t("他のカメラ","Other cameras")}</button>`:""}`:""}</article>`;
     }).join("");
-    const partialSmart=tab===4&&c.smartModel==="*"?smartUnits.filter(m=>!m.geometryReady&&(c.smartMaker==="*"||m.manufacturer===c.smartMaker)):[];
+    const partialSmart=tab===2?smartUnits.filter(m=>!m.geometryReady&&marketSmartMatches(m,c)):[];
     const partialInfo=partialSmart.length?`<details><summary>${t("ネイティブ仕様未確認","Partial native specifications")}（${partialSmart.length}）</summary>${partialSmart.map(m=>`<div><strong>${esc(m.name)}</strong>${smartSpecs(m)}<a href="${esc(m.sourceURL)}" target="_blank" rel="noopener noreferrer">${t("メーカー仕様","Manufacturer specifications")} ↗</a></div>`).join("")}</details>`:"";
     const pager = last
       ? `<div class="bar"><button aria-label="${t("前のページ","Previous page")}" data-page="-1" ${page ? "" : "disabled"}>←</button><label>${t("ページ","Page")} <input id="ia-page-number" aria-label="${t("ページ番号","Page number")}" type="number" inputmode="numeric" min="1" max="${last+1}" value="${page+1}"> / ${last+1}</label><button aria-label="${t("次のページ","Next page")}" data-page="1" ${page < last ? "" : "disabled"}>→</button></div>`
       : "";
     out.innerHTML =
       intro +
-      `<div class="bar"><span>${t("結果","Results")}　${items.length}${t("件", " results")}${tab===2&&pairCount!==items.length?` / ${pairCount}${t("組"," pairs")}`:""}</span><button data-full>${full ? t("簡易表示", "Compact") : t("詳細比較", "Compare details")}</button></div>`;
+      `<div class="bar result-bar"><span>${t("結果","Results")} ${items.length}${t("件"," results")}${mixedMode&&pairCount!==items.length?` / ${pairCount}${t("組"," pairs")}`:""}</span>${mixedMode?`${c.scope==="*"?`<button data-market-group aria-pressed="${saved.marketView==="all"}">${saved.marketView==="scope"?t("全組み合わせ","All pairs"):t("鏡筒別上位","Top per optic")}</button>`:""}<button data-market-rank aria-pressed="${saved.marketRank==="efficiency"}" title="${saved.marketRank==="geometry"?t("通常機材のみの効率順に変更","Switch to conventional efficiency"):t("幾何適合順に変更","Switch to geometry")}">${saved.marketRank==="geometry"?t("幾何適合順","Geometry order"):t("効率順（通常機材）","Efficiency order (conventional)")}</button>`:""}<button data-full>${full?t("簡易表示","Compact"):t("詳細比較","Details")}</button></div>`;
+    if(mixedMode&&saved.marketRank==="efficiency")out.innerHTML+=`<p class="small-note">${t("一体型や未推定の組は効率比較の対象外です．","Integrated or unestimated setups are not compared for efficiency.")}</p>`;
     if (!items.length) {
       out.innerHTML+=tab===1?`<p>${t("登録機材の口径・寸法を確認してください．","Check aperture and dimensions of registered equipment.")}</p><button data-own-settings>${t("口径を設定","Set aperture")}</button>`:
         tab===2&&blockedCombination(scopeById.get(c.scope),cameraById.get(c.camera))?`<p class="warn">${isLens(scopeById.get(c.scope))?t("対応マウント／アダプターを確認できないため候補外です．","Excluded because a supported lens mount or adapter has not been established."):t("この組み合わせは取付条件に適合しないため候補外です．","This pair is excluded because it does not meet the mounting requirements.")}</p>`:
@@ -1241,8 +1268,8 @@ function mountPNAdvisor(api) {
     out.innerHTML +=
       context +
       `
-  <p>${smartMode?t("単写の幾何評価のみ．FWHMは550 nmの回折と入力シーイングによる目安．","Native single-frame geometry only; nominal FWHM assumes 550 nm diffraction and entered seeing."):t("露光は出力画素あたりの例．— は推定不可．相対時間は目標画素スケールでの微弱信号について，口径200 mm・縮小なしを1倍とした値です．粗い行は対象外です．","Exposure per output pixel. — unavailable. Relative time for faint emission vs a 200 mm aperture at target sampling without resizing. Excludes coarse rows.")}</p>
-  <div class="scroll"><table><thead><tr><th>${tab === 3 ? "PN" : t("機材", "Setup")}</th><th>${smartMode?t("幾何適合","Geometry fit"):t("適合度","Fit")}</th>${tab === 3 ? "<th>" + t("時間 / 高度", "Time / peak") + "</th>" : ""}<th>${t("占有率 / 画角", "Fill / FoV")}</th><th>${smartMode?"″/px":"″/px · "+t("出力倍率","Resize")}</th><th>${smartMode?t("FWHM目安","Nominal FWHM"):"FWHM"}</th>${smartMode?"":`<th>${t("総露光","Time")}</th><th>${t("相対時間","Relative time")}</th>`}</tr></thead><tbody>${rows}</tbody></table></div>${pager}${partialInfo}`;
+  <p>${mixedMode?t("共通の幾何適合は550 nmの構図・解像度・画素スケール．一体型の露光・相対時間は推定対象外．","Common geometry fit at 550 nm uses framing, resolution and sampling; integrated exposure/relative time unavailable. "):smartMode?t("単写の幾何評価のみ．FWHMは550 nmの回折と入力シーイングによる目安．","Native single-frame geometry only; nominal FWHM assumes 550 nm diffraction and entered seeing."):t("露光は出力画素あたりの例．— は推定不可．相対時間は目標画素スケールでの微弱信号について，口径200 mm・縮小なしを1倍とした値です．粗い行は対象外です．","Exposure per output pixel. — unavailable. Relative time for faint emission vs a 200 mm aperture at target sampling without resizing. Excludes coarse rows.")}</p>
+  <div class="scroll"><table><thead><tr><th>${tab === 3 ? "PN" : t("機材", "Setup")}</th><th>${smartMode||mixedMode?t("幾何適合","Geometry fit"):t("適合度","Fit")}</th>${tab === 3 ? "<th>" + t("時間 / 高度", "Time / peak") + "</th>" : ""}<th>${t("占有率 / 画角", "Fill / FoV")}</th><th>${smartMode?"″/px":"″/px · "+t("出力倍率","Resize")}</th><th>${smartMode?t("FWHM目安","Nominal FWHM"):"FWHM"}</th>${smartMode?"":`<th>${t("総露光","Time")}</th><th>${t("相対時間","Relative time")}</th>`}</tr></thead><tbody>${rows}</tbody></table></div>${pager}${partialInfo}`;
   }
   launch.onclick = () => open(api.current()?compareTab:3);
   root.addEventListener("keydown", (e) => {
