@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-27",
+  "task": "PNmap Explore rectilinear field angle and expanded equipment",
+  "base": {
+    "head": "5934e8f50d5226821b7254b8a84c82ad48d23e53",
+    "advisor": "f41b52ea1c788702e8e01962c1ce12ceabd32297",
+    "index": "91667ce7b73d60878bf537ccea5a57edfeb62930"
+  },
+  "sources": {
+    "scope64": "c15d33b6bc82b2f52fade68ee147999e2bd18d6a",
+    "camera40": "581887b23b40f40b74489906f5cf674bd2a9df67",
+    "lens40": "5502b51f704699b17e8eac5f8bf0abd67fd875ec"
+  },
+  "counts": {
+    "scope": 367,
+    "telescope": 238,
+    "lens": 129,
+    "camera": 179,
+    "smart": 22
+  },
+  "methods": [
+    "Rectilinear angular field 2*atan(sensor-side/(2*f)), angular arcseconds. Center sampling unchanged. Ideal focal length inverse tan formula. Does not model lens distortion. Camera dimensions based on native pitch and image dimensions; calculated pitch approximate.",
+    "Keep legacy scope/camera IDs/order and data, add factorLocked for named manufacturer-matched conversion configurations, both native lenses and smart units ignore arbitrary extra factor; normal and custom scopes retain factor; exact catalog configured image circle remains active. APO/ED/SD group classification repaired for the added data.",
+    "Every new model uses manufacturer's catalog data; canonical mounts retained. Distinct mounts/models at equal geometry retained; no price or stock claim. All direct supported combinations and previous blocked constraints verified."
+  ],
+  "test": {
+    "mountMs": 6,
+    "openMs": 633,
+    "shown": "15318 results / 32697 pairs",
+    "allValid": 43645,
+    "groups": 19840,
+    "buildMs": 112,
+    "evalMs": 165,
+    "blocked": 0,
+    "lensUnsupported": 0,
+    "rf28": [
+      65.38701403209758,
+      46.330780473476075
+    ],
+    "expected": [
+      65.38701403212812,
+      46.330780473497725
+    ],
+    "scale": [
+      42.43165714285714,
+      42.43165714285714
+    ],
+    "narrowRelativeDifference": 0.000048781697809641145,
+    "largeOccupancy": 0.7646778299962695,
+    "oldLargeOccupancy": 0.6798262379674641,
+    "locked": 260,
+    "regular": 200,
+    "lens": 28,
+    "group": "refractor"
+  },
+  "testScope": "Actual advisor code via simulated browser DOM entrypoint, not real browser or device timing. Public release remains parent QA."
+}
