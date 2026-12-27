@@ -1,0 +1,82 @@
+{
+  "date": "2026-12-27 JST",
+  "scope": "User requested explicit identification of PN Fr 2-42; review of previously inspected actual current Hα image and independent source, not reclassification of physical candidate.",
+  "catalog": {
+    "id": "030.5-18.4",
+    "hashId": 17498,
+    "hashStatus": "P",
+    "name": "Fr 2-42",
+    "ra": 298.39999,
+    "dec": -10.32472,
+    "major": 3600,
+    "minor": 1800,
+    "morph": "",
+    "morphSub": ""
+  },
+  "oldVisual": {
+    "hashId": 17498,
+    "png": "030.5-18.4",
+    "name": "Fr 2-42",
+    "status": "P",
+    "ra": 298.39999,
+    "dec": -10.32472,
+    "majorArcsec": 3600,
+    "minorArcsec": 1800,
+    "morph": "",
+    "profileFovDeg": 2.4,
+    "releaseIndex": 1,
+    "url": "assets/pnmap-review-20261223/HASH-17498.png",
+    "sha256": "fc96b6a4e4be69573a35fe7bb5072d0c372573f9eac3e2b0f2b004b2889850f3",
+    "source": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=simg.de%2FP%2FNSNS%2FDR0_2%2Fhalpha&width=320&height=320&projection=TAN&ra=298.39999&dec=-10.32472&fov=2.6&coordsys=icrs&format=fits",
+    "license": "CC BY-NC-SA 4.0",
+    "label": "Fr 2-42 · NSNS DR0.2 Hα monochrome · 9360″ field",
+    "imageClass": "representative",
+    "auditStatus": "current_image_visual_review_uncertain",
+    "evidence": [
+      {
+        "path": "dot-local-20261223-visual-115-175-20261227.json",
+        "decision": "HOLD",
+        "note": "Extended filament across field at catalog scale, PN morphology/identity ambiguous not mere nondetection"
+      }
+    ],
+    "priority": 1,
+    "release": {
+      "label": "Fr 2-42 · NSNS DR0.2 Hα monochrome · 9360″ field",
+      "credit": "S. Ziegenbalg, simg.de / NSNS DR0.2 via CDS HiPS · DOI:10.3847/2515-5172/ad9478 · WHAM background correction and calibration for Hα · continuum-subtraction residuals possible · Data and this rendering CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/ · PNmap: WCS-centered FITS cutout rendered in grayscale with asinh stretch. Limited survey resolution. · Stefan Ziegenbalg / Northern Sky Narrowband Survey DR0.2 (NSNS); DOI 10.3847/2515-5172/ad9478",
+      "addedAt": "2026-12-23T21:57:04+09:00",
+      "source": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=simg.de%2FP%2FNSNS%2FDR0_2%2Fhalpha&width=320&height=320&projection=TAN&ra=298.39999&dec=-10.32472&fov=2.6&coordsys=icrs&format=fits",
+      "url": "assets/pnmap-review-20261223/HASH-17498.png",
+      "field": "9360″ × 9360″",
+      "surveyGenerated": true,
+      "reviewedSha256": "fc96b6a4e4be69573a35fe7bb5072d0c372573f9eac3e2b0f2b004b2889850f3",
+      "scienceFitsSha256": "c051ea076baa1f43f9f1d82e4fb8c71a684b1e0aa018e6bd50be640f9e4b6352",
+      "license": "CC BY-NC-SA 4.0",
+      "licenseURL": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "rightsSource": "https://www.simg.de/nebulae3/dr0_2/",
+      "conditions": "Prior C audit 259d12d official source confirmed. Noncommercial only, derivative maintained under same license, attribution/link/changes; do not extend site licensing to others. No additional restrictions."
+    },
+    "actualGitBlob": "d8820d0ca89e551c92170baa8517009ac779c6a1",
+    "actualImageExamined": true,
+    "newDecision": "review_uncertain",
+    "visualReason": "Vertically extended filament crosses much of 9360″ field; emission exists, but 3600×1800″ candidate cannot be isolated unambiguously. Not merely a starfield; no fresh independent morphological identification."
+  },
+  "sourcePaper": "I. González-Santamaría et al. (2021), A&A 656 A51, Table 3 and Fig.24, https://arxiv.org/pdf/2109.12114",
+  "referenceCS": {
+    "ra": 298.4,
+    "dec": -10.3255,
+    "note": "Proposed central star and two possible comoving companions; close-up 2.21′×2.30′, does not delineate nebula."
+  },
+  "currentImageCenter": {
+    "ra": 298.39999,
+    "dec": -10.32472,
+    "offsetArcsec": 2.81
+  },
+  "currentImageExpectedCatalogBox": {
+    "widthPixels": 123.08,
+    "heightPixels": 61.54,
+    "scaleArcsecPerPixel": 29.25,
+    "orientation": "Position angle not available; dimensions only, not a traced boundary."
+  },
+  "visualReason": "An extended north–south filament passes through the catalog center but extends most of the 2.6-degree frame. A unique 1×0.5-degree nebular boundary cannot be isolated, and no independent source establishes what part of the filament belongs to the PN. The existing figure identifies only the central star, not nebular boundaries.",
+  "decision": "Keep image only as registered star field fallback. Do not interpret surrounding Hα emission as PN proof. Retain HASH Possible."
+}
