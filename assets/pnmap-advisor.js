@@ -51,12 +51,12 @@ function mountPNAdvisor(api) {
           : fmt(h, 2) + " h";
   const root = document.createElement("dialog");
   root.id = "pnAdvisor";
-  root.setAttribute("aria-label", "Imaging Advisor");
+  root.setAttribute("aria-label", "Explore");
   document.body.append(root);
   const launch = document.createElement("button");
   launch.id = "pnAdvisorOpen";
   launch.type = "button";
-  launch.textContent = "Imaging Advisor";
+  launch.textContent = "Compare equipment";
   launch.style.cssText =
     "background:#133f49;color:#abf6ea;border:1px solid #418e91;border-radius:7px;padding:8px 12px;cursor:pointer";
   document.getElementById("pnSelectedAltitude").after(launch);
@@ -279,17 +279,23 @@ function mountPNAdvisor(api) {
   document.head.append(style);
   let exploring = false,
     previous,
-    full = false;
+    full = false,
+    compareTab = 0,
+    targetPage = 0,
+    targetSearch = "";
   function localize() {
     const ja = api.ja(),
       small = document.body.dataset.pnLayout === "mobile";
     explore.textContent = ja ? (small ? "探索" : "探索モード") : "Explore";
     explore.setAttribute("aria-label", ja ? "探索モード" : "Explore");
+    launch.textContent = ja ? "撮影機材を比較" : "Compare equipment";
+    launch.setAttribute("aria-label", ja ? "探索モードで撮影機材を比較" : "Compare equipment in Explore");
+    root.setAttribute("aria-label", ja ? "探索モード" : "Explore");
   }
   localize();
   new MutationObserver(() => {
     localize();
-    if (root.open && currentJa !== api.ja()) open(exploring, tab);
+    if (root.open && currentJa !== api.ja()) open(tab);
   }).observe(document.getElementById("modeSky"), { childList: true });
   function markMode() {
     if (!exploring) return;
@@ -334,6 +340,7 @@ function mountPNAdvisor(api) {
   }
   function leave() {
     if (!exploring) return;
+    rememberTargets();
     root.close();
     exploring = false;
     chart.classList.remove("exploring");
@@ -348,31 +355,44 @@ function mountPNAdvisor(api) {
   bar.addEventListener(
     "click",
     (e) => {
-      if (e.target.closest("button") && e.target !== explore) leave();
+      const button = e.target.closest("button");
+      if (button && button !== explore) leave();
     },
     true,
   );
   explore.onclick = () => {
-    if (!exploring) open(true, 3);
+    if (!exploring) open(3);
+    else switchTab(3);
   };
   let currentJa;
-  function open(isExplore = false, start) {
+  function rememberTargets() {
+    if (tab === 3 && root.open) {
+      targetPage = page;
+      targetSearch = el("search").value;
+    }
+  }
+  function open(start = 3) {
+    const sameLanguage = currentJa === api.ja();
+    if (exploring && root.open && sameLanguage) {
+      if (api.current()) target = api.current();
+      switchTab(start);
+      return;
+    }
+    rememberTargets();
     currentJa = api.ja();
     if (root.open) root.close();
-    if (isExplore) {
-      if (!exploring) {
-        if (document.getElementById("modeDSO").classList.contains("active"))
-          document.getElementById("modeSky").click();
-        previous = bar.querySelector(".active");
-        previous?.classList.remove("active");
-        previous?.setAttribute("aria-pressed", "false");
-        exploring = true;
-        chart.classList.add("exploring");
-        chart.append(root);
-        explore.classList.add("active");
-        explore.setAttribute("aria-pressed", "true");
-      }
-    } else leave();
+    if (!exploring) {
+      if (document.getElementById("modeDSO").classList.contains("active"))
+        document.getElementById("modeSky").click();
+      previous = bar.querySelector(".active");
+      previous?.classList.remove("active");
+      previous?.setAttribute("aria-pressed", "false");
+      exploring = true;
+      chart.classList.add("exploring");
+      chart.append(root);
+      explore.classList.add("active");
+      explore.setAttribute("aria-pressed", "true");
+    }
     t = (ja, en) => (api.ja() ? ja : en);
     night = api.night();
     samples = api.samples(night, 10);
@@ -380,12 +400,11 @@ function mountPNAdvisor(api) {
     page = 0;
     objects = api.objects;
     target = api.current() || null;
-    tab = start ?? (target ? 0 : 3);
+    tab = null;
     const labels = [
       t("おすすめ", "Recommendation"),
       t("登録機材", "My equipment"),
       t("機材を探す", "Find equipment"),
-      t("天体を探す", "Find targets"),
     ];
     const options = (list) => [
       ["*", t("すべて", "All")],
@@ -439,7 +458,11 @@ function mountPNAdvisor(api) {
   #pnAdvisor .warn{color:#ffca87}
   #pnAdvisor [hidden]{display:none!important}
   @media(max-width:600px){#pnAdvisor main{padding:10px}#pnAdvisor nav button{flex:1 0 44%}#pnAdvisor header{font-size:12px}#pnAdvisor .grid{grid-template-columns:1fr 1fr}#pnAdvisor input,#pnAdvisor select{font-size:16px}}
-  #pnAdvisor nav{gap:0;border-bottom:1px solid #304861;margin-bottom:16px}
+  #pnAdvisor nav{gap:0;border-bottom:1px solid #304861;margin-bottom:12px}
+  #pnAdvisor nav.subnav{margin:0 0 12px;border-bottom:0;gap:5px}
+  #pnAdvisor nav.subnav button{font-size:12px;border:1px solid #3d5970;border-radius:6px;padding:7px 4px;flex:1 1 0}
+  #pnAdvisor nav.subnav button.active{background:#23575d;border-color:#70dace;color:white}
+  #pnAdvisor nav.mode-tabs button{flex:1 1 0;min-width:0;white-space:normal}
   #pnAdvisor nav button{flex:1;background:none;border:none;border-radius:0;padding:10px 4px;color:#abc1d5}
   #pnAdvisor nav button.active{background:transparent;color:#86ebdc;border-bottom:2px solid #63dec8;font-weight:650}
   #pnAdvisor main{max-width:960px;margin:auto}
@@ -464,8 +487,8 @@ function mountPNAdvisor(api) {
   #pnAdvisor .grid{grid-template-columns:repeat(auto-fit,minmax(min(145px,100%),1fr))}
   @media(max-width:560px){#pnAdvisor #ia-reverse{grid-template-columns:1fr}#pnAdvisor .row{gap:7px}#pnAdvisor .row button{font-size:13px}#pnAdvisor .lead{padding:12px}#pnAdvisor header{padding:8px}}
   </style>
-  <header ${exploring ? "hidden" : ""}><strong>Imaging Advisor</strong><span id="ia-title"></span><button id="ia-close" aria-label="Close">✕</button></header>
-  <main><nav>${(exploring ? [3, 2] : [0, 1]).map((i) => `<button data-tab="${i}">${labels[i]}</button>`).join("")}</nav>
+  <main><nav class="mode-tabs" aria-label="${t("探索機能", "Explore tools")}"><button data-section="targets">${t("天体を探す", "Find targets")}</button><button data-section="compare">${t("撮影機材を比較", "Compare equipment")}</button></nav>
+  <nav class="subnav" id="ia-compare-tabs" aria-label="${t("機材比較方法", "Comparison type")}" hidden>${labels.map((label, i) => `<button data-tab="${i}">${label}</button>`).join("")}</nav>
   <div class="tools">
   ${choice(
     "mode",
@@ -540,9 +563,10 @@ function mountPNAdvisor(api) {
         ? t("条件を変更", "Settings")
         : t("条件を閉じる", "Hide settings");
     };
-    el("close").onclick = () => root.close();
+    el("search").value = targetSearch;
     el("search").oninput = () => {
-      page = 0;
+      page = targetPage = 0;
+      targetSearch = el("search").value;
       render();
     };
     root.oninput = (evt) => {
@@ -559,25 +583,27 @@ function mountPNAdvisor(api) {
     };
     root.onclick = click;
     root.onkeydown = (e) => e.stopPropagation();
-    if (exploring) root.show();
-    else root.showModal();
+    root.show();
     root.scrollTop = 0;
-    switchTab(tab);
+    switchTab(start);
   }
   function switchTab(i) {
-    if (exploring !== i >= 2) {
-      open(i >= 2, i);
-      return;
-    }
+    rememberTargets();
     if (!el("settings").hidden) el("config").click();
     full = false;
     tab = i;
+    if (i !== 3) compareTab = i;
     root.scrollTop = 0;
     el("filters").hidden = i !== 3;
-    page = 0;
-    root
-      .querySelectorAll("[data-tab]")
-      .forEach((b) => b.classList.toggle("active", i === +b.dataset.tab));
+    el("compare-tabs").hidden = i === 3;
+    page = i === 3 ? targetPage : 0;
+    root.querySelectorAll("[data-section], [data-tab]").forEach((b) => {
+      const selected = b.dataset.section
+        ? b.dataset.section === (i === 3 ? "targets" : "compare")
+        : i === +b.dataset.tab;
+      b.classList.toggle("active", selected);
+      b.setAttribute("aria-pressed", String(selected));
+    });
     for (const [j, k] of ["design", "own", "presets", "reverse"].entries()) {
       el(k).hidden = j !== i && !(i === 3 && j > 0);
       if (j < 3) el(k).open = j === i;
@@ -588,6 +614,7 @@ function mountPNAdvisor(api) {
     const b = evt.target.closest("button");
     if (!b) return;
     const d = b.dataset;
+    if (d.section) switchTab(d.section === "targets" ? 3 : compareTab);
     if (d.tab != null) {
       switchTab(+d.tab);
       root.scrollTop = 0;
@@ -602,20 +629,18 @@ function mountPNAdvisor(api) {
       render();
     }
     if (d.rig) {
-      el("search").value = "";
       el("rig").value = d.rig;
-
+      targetPage = 0;
       switchTab(3);
     }
     if (d.pick != null) {
       target = items[+d.pick].p;
       api.select(target);
-      switchTab(2);
+      switchTab(0);
       root.scrollTop = 0;
     }
     if (d.show != null && target) {
       leave();
-      root.close();
       api.select(target);
       document.getElementById("modeSky").click();
     }
@@ -694,12 +719,7 @@ function mountPNAdvisor(api) {
       .map((n) => Math.round(n * 100) + "%")
       .join(" / ");
     const name = (p) => esc(api.name(p)) + " · PN G" + esc(p.id);
-    el("title").textContent =
-      tab === 3
-        ? objects.length + " PN"
-        : target
-          ? api.name(target) + " · PN G" + target.id
-          : "—";
+
     const nightInfo = `<p>${esc(night?.date || "—")} · ${esc(api.location())} · ≥ ${c.alt}° · ☾ ≥ ${c.moon}° · ${t("目標", "Goal")} ${fmt(c.scale, 3)}″/px</p>`;
     if (tab !== 3 && !target) {
       out.innerHTML = `<p>${t("天体を選ぶと，その天体に合う機材を比較できます．", "Choose a target to compare equipment.")}</p><button data-tab="3">${t("天体を選択", "Select a PN")}</button>`;
@@ -732,8 +752,7 @@ function mountPNAdvisor(api) {
               " by photon count among supplied lines",
             )
           : t("未判定．Hα と [O III] を試写", "Unknown. Test Hα and [O III]");
-      if (exploring)
-        intro = `<div class="bar"><strong>${esc(api.name(target))}</strong><button data-show>${t("天球で表示", "Show on sky")}</button></div>`;
+      intro = `<div class="bar"><strong>${esc(api.name(target))}</strong><button data-show>${t("天球で表示", "Show on sky")}</button></div>`;
       context += `<p>${name(target)} · ${fmt(a)}″ × ${fmt(b)}″ · ${t("撮影可能", "Available")} ${fmt(m.available, 2)} h</p>
    <p>log Hβ / arcsec² ${fmt(sb, 2)} · ${t("フィルター候補", "Filter")} ${filter} · ${t("露光試算", "Estimate")} ${c.line} nm · S/N ${c.snr}</p>`;
       if (!a) {
@@ -863,14 +882,17 @@ function mountPNAdvisor(api) {
   <p>${t("露光は出力画素あたりの例．— は推定不可．相対時間は目標画素スケールでの微弱信号について，口径200 mm・縮小なしを1倍とした値です．粗い行は対象外です．", "Exposure per output pixel. — unavailable. Relative time for faint emission vs a 200 mm aperture at target sampling without resizing. Excludes coarse rows.")}</p>
   <div class="scroll"><table><thead><tr><th>${tab === 3 ? "PN" : t("機材", "Setup")}</th><th>${t("適合度", "Fit")}</th>${tab === 3 ? "<th>" + t("時間 / 高度", "Time / peak") + "</th>" : ""}<th>${t("占有率 / 画角", "Fill / FoV")}</th><th>″/px · ${t("出力倍率", "Resize")}</th><th>FWHM</th><th>${t("総露光", "Time")}</th><th>${t("相対時間", "Relative time")}</th></tr></thead><tbody>${rows}</tbody></table></div>${pager}`;
   }
-  launch.onclick = () => open(!api.current());
+  launch.onclick = () => open(api.current() ? 0 : 3);
   root.addEventListener("keydown", (e) => {
-    if (exploring && e.key === "Escape") leave();
+    if (exploring && e.key === "Escape") {
+      e.preventDefault();
+      leave();
+    }
   });
   new MutationObserver(() => {
     if (exploring && root.open && api.current() !== target && api.current()) {
       target = api.current();
-      page = 0;
+      if (tab !== 3) page = 0;
       render();
     }
   }).observe(document.getElementById("photoTitle"), { childList: true });
