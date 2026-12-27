@@ -1046,10 +1046,7 @@ input[type="reset"]:disabled, [role="button"][aria-disabled="true"] { cursor:not
  #pnAltPanel .alt-controls label{margin:0}
 }
 </style>
-<style id="pnmap-offline-photo-tools-css">.pn-photo-offline-tools{margin:5px 9px 8px;color:#b9d1e4;font-size:11px}
-.pn-photo-offline-tools summary{cursor:pointer;width:max-content}.pn-offline-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:6px 0}
-.pn-offline-actions button{min-height:34px}.pn-photo-offline-tools small{display:inline;font-size:10px}.pn-photo-offline-tools a{font-size:10px;color:#85cbf9;margin-left:7px}
-</style>
+
 
 <style id="pnmap-alt-controls-one-row-20261125">
 /* The date, altitude threshold, Moon avoidance and basic exports share one compact row. */
@@ -1255,11 +1252,7 @@ body[data-pn-layout="mobile"] .headline>.pnmap-share>#pnmapShareButton{
 <option value="legacy">Legacy Surveys</option>
 <option value="sdss">SDSS カラー</option>
 </select><button id="photoRetry" type="button">再取得</button></div>
-<details class="pn-photo-offline-tools"><summary data-i18n="offlinePhotoTools">オフライン写真</summary>
-<div class="pn-offline-actions"><button id="pnOfflineDownload" type="button" data-i18n="offlinePhotoSave">写真を内蔵したHTMLを保存</button>
-<span id="pnOfflineStatus" role="status" aria-live="polite"></span></div>
-<small data-i18n="offlinePhotoInfo">代表8天体．オンラインで取得できた写真をHTML内に保存します．</small>
-<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a></details>
+
 <div class="photo-frame"><img alt="選択した惑星状星雲のサーベイ画像" decoding="async" fetchpriority="high" id="photoImage"/><div class="photo-message" data-i18n="photoInstruction" id="photoMessage">点をクリック，またはShiftを押しながらホバーしてください．</div></div>
 <div class="photo-caption"><div data-i18n="choosePN" id="photoTitle">天体を選択してください</div><div data-i18n="photoMethod" id="photoCredit">天体写真，またはDSS2の観測画像を表示します．</div><div class="photo-links"><a data-i18n="photoSource" href="https://archive.stsci.edu/cgi-bin/dss_form" id="photoSource" rel="noopener noreferrer" style="display:none" target="_blank">観測画像の提供元</a></div><div class="photo-primary-actions"><a class="astrobin-link photo-astrobin" href="https://www.astrobin.com/search/" id="photoAstrobin" rel="noopener noreferrer" style="display:none" target="_blank">AstroBinで写真を検索 ↗</a><button data-i18n="addToList" disabled="" id="saveSelectedPN" type="button">＋リストに追加</button><button disabled="" id="pnSelectedAltitude" type="button" aria-controls="pnAltPanel">高度曲線</button></div><span id="saveSelectionStatus" role="status"></span><div class="gpt-consult"><a aria-disabled="true" class="gpt-consult-link disabled" href="https://chatgpt.com/" id="askGPT" rel="noopener noreferrer" target="_blank">GPTに撮影相談 ↗</a><a aria-disabled="true" class="gpt-consult-link disabled" href="https://chatgpt.com/" id="askGPTScience" rel="noopener noreferrer" target="_blank">GPTに科学的解説を依頼 ↗</a></div><span class="gpt-consult-note" id="askGPTStatus" role="status"></span></div><div class="pn-info" data-i18n="selectHint" id="focus">地図の点をクリックして，惑星状星雲を選択してください．Shift＋ホバーでも選択できます．</div><section aria-label="Planning observing opportunities" class="pn-observe" id="obsPlanner">
 <h3 data-i18n="obsTitle">観測に適した時期</h3>
@@ -1468,7 +1461,7 @@ body[data-pn-layout="mobile"] .headline>.pnmap-share>#pnmapShareButton{
 <script id="hashEmbedded" type="application/json"></script><script src="assets/pnmap-hashEmbedded-01.js" data-pnmap-data></script><script src="assets/pnmap-hashEmbedded-02.js" data-pnmap-data></script>
 <script src="assets/pnmap-advisor.js?v=20261227-integrated-exploration"></script>
 <script src="assets/pnmap-astrobin-audited-20261226.js?v=20261226-audit2518"></script><script src="assets/pnmap-astrobin-all-aliases-20261227.js?v=20261227-allelias"></script>
-<script src="assets/pnmap-app-20261205-dso-host-only.js?v=20261227-1447-morphology-primary198" data-pnmap-app></script><div hidden="" id="fovTooltip" role="tooltip"></div><div aria-live="off" hidden="" id="newMoonTooltip" role="tooltip"></div><script id="pnmap-share-controls">
+<script src="assets/pnmap-app-20261205-dso-host-only.js?v=20261227-1448-no-offline-photo-button" data-pnmap-app></script><div hidden="" id="fovTooltip" role="tooltip"></div><div aria-live="off" hidden="" id="newMoonTooltip" role="tooltip"></div><script id="pnmap-share-controls">
 (function(){
  'use strict';
  // A local file always shares the public PNmap URL, not its file:// location.

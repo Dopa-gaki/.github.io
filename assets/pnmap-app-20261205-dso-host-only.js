@@ -10817,7 +10817,7 @@ applyPNLayout();
 
 $('bright').value='surface';updateAdditionalFilters();applyLanguage();renderObservation(null);updateProjectionUI();resize();pnAltInit();pnObsNightInit();pnImageDiagInit();
 // Background offline previews run only after the interface has started.
-$('pnOfflineDownload').addEventListener('click',pnExportHTMLWithPhotos);
+$('pnOfflineDownload')?.addEventListener('click',pnExportHTMLWithPhotos);
 setTimeout(pnPrefetchFeaturedThumbnails,5000);
 
 
