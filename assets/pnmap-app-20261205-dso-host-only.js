@@ -499,9 +499,67 @@ function localizedSurveyLabel(candidate){
 // Keep the original release credit intact. The visible caption omits
 // audit/processing narrative and license text (shown once in the rights row).
 function pnCompactProviderCredit(candidate){
- if(candidate?.dynamicRights)return String(candidate.credit||'');
  let raw=String(candidate?.credit||'').trim();
  const ja=lang==='ja';
+ // Normalize recurring institutional credits (retain all actual attribution
+ // parties, and keep the original credit in the caption tooltip).
+ const label=String(candidate?.label||'');
+ const cds=/\bCDS\b|CNRS\/Unistra|CNRS\/Université/i.test(raw);
+ const archive=cds?' / CDS (CNRS, Unistra)':'';
+ if(/Pan-STARRS|\bPS1\b/i.test(label)&&/PS1 Science Consortium|Pan-STARRS1 Science Consortium/i.test(raw)){
+  return 'PS1 Science Consortium / STScI MAST'+(/Chambers et al\.\s*2016/i.test(raw)?' (Chambers et al. 2016)':'')+archive;
+ }
+ if(/VPHAS\+|VPHAS DR/i.test(raw)&&(/VPHAS\+|VPHAS DR/i.test(label)||/^ESO\s*\/\s*VPHAS/i.test(raw))){
+  return 'VPHAS+ collaboration / ESO Science Archive (DOI: 10.18727/archive/65)'+archive+(/\bMontage\b/i.test(raw)?' / Montage':'');
+ }
+ if(/Legacy Surveys \/ D\. Lang \(Perimeter Institute\)/.test(raw)){
+  return 'Legacy Surveys / D. Lang (Perimeter Institute)'+(/DECaPS|DECam Plane Survey/i.test(raw)?' / DECaPS collaboration':'')+(/NOIRLab/i.test(raw)?' / NOIRLab':'')+archive;
+ }
+ if(/IPHAS collaboration|INT Photometric Hα Survey|IPHAS DR2/i.test(raw)&&(/\bIPHAS\b/i.test(label)||/^INT Photometric Hα Survey/i.test(raw))){
+  return 'IPHAS / INT / ING / IAC / CASU, Cambridge (Barentsen et al. 2014)'+(/Drew et al\.\s*2005/i.test(raw)?' / Drew et al. 2005':'')+archive;
+ }
+ if(/\bNSNS\b/i.test(label)&&/Ziegenbalg/i.test(raw)){
+  return 'Stefan Ziegenbalg / NSNS DR0.2'+(/WHAM/i.test(raw)?' / WHAM':'')+archive;
+ }
+ if(/2MASS/i.test(label)&&/2MASS/i.test(raw)&&/Caltech|IPAC/i.test(raw)){
+  return '2MASS / UMass / IPAC-Caltech / NASA / NSF'+(/Oberto/i.test(raw)?' / A. Oberto':'')+(/T\. Boch/i.test(raw)?' / T. Boch':'')+archive;
+ }
+ if(/DSS2|Digitized Sky Survey/i.test(label)&&/STScI/i.test(raw)&&!/individual provenance|permission pending/i.test(raw)){
+  return 'DSS2 / STScI / MAST'+(/Caltech|AURA|SERC|STFC|AAO Board/i.test(raw)?' / Caltech, AURA, UK SERC/STFC, AAO Board (as applicable)':'')+archive;
+ }
+ if(/Spitzer|MIPSGAL|SAGE/i.test(label)&&/NASA\s*\/\s*JPL|JPL.Caltech/.test(raw)&&/MIPS|SAGE|IRAC|MIPSGAL/i.test(raw)){
+  const team=/Meixner/i.test(raw)?' / SAGE (Meixner et al. 2006)':/MIPSGAL/i.test(raw)?' / MIPSGAL':'';
+  return 'NASA/JPL-Caltech / Spitzer'+team+(/SSC|\bIPAC\b/i.test(raw)?' / SSC/IPAC':'')+(/T\. Boch/i.test(raw)?' / T. Boch':'')+archive;
+ }
+ if(/HST|Hubble/i.test(label)&&/MCPN project team|Magellanic Cloud Planetary Nebulae/i.test(raw)){
+  return 'NASA/ESA HST / STScI MAST / MCPN project team';
+ }
+ if(/SkyMapper/i.test(raw)&&/Australian National University/i.test(raw)){
+  return 'SkyMapper Team / ANU (Onken et al. 2024)'+(/T\. Boch/i.test(raw)?' / T. Boch':'')+archive;
+ }
+ if(/SHASSA/i.test(raw)&&/Gaustad/i.test(raw)&&/Las Cumbres Observatory/i.test(raw)){
+  return 'SHASSA / Gaustad, McCullough, Rosing & Van Buren (2001) / © Las Cumbres Observatory Inc. / Swarthmore College / NSF'+archive;
+ }
+ if(/GALEX/i.test(raw)&&/NASA/i.test(raw)&&/M\. Buga|T\. Boch/i.test(raw)){
+  return 'NASA / GALEX / Caltech / STScI MAST'+(/M\. Buga/i.test(raw)?' / M. Buga':'')+(/T\. Boch/i.test(raw)?' / T. Boch':'')+archive;
+ }
+ if(/^NASA\/ESA Hubble Space Telescope, STScI\/MAST, HST program 9077 STIS/i.test(raw)){
+  return 'NASA/ESA HST / STScI MAST (program 9077)';
+ }
+ if(/NASA\/ESA Hubble Space Telescope, STScI\/MAST\/Hubble Legacy Archive/i.test(raw)&&/\bPI\b/i.test(raw)){
+  const pi=raw.match(/\bPI\s+([^,;]+?)(?=,|;|\s+program\s+\d)/i)?.[1];
+  if(pi)return 'NASA/ESA HST / STScI MAST / Hubble Legacy Archive / CADC / PI '+pi.trim();
+ }
+ if(/NASA\/HST WFPC2; R\. Sahai and J\. Trauger/i.test(raw)){
+  return 'NASA/HST / R. Sahai & J. Trauger / A. R. Hajian & Y. Terzian / STScI MAST';
+ }
+ if(/VISTA\s*\/\s*VVV/i.test(raw)&&/CASU/i.test(raw)){
+  return 'ESO / VISTA VVV / CASU'+(/M\. Buga/i.test(raw)?' / M. Buga':'')+(/T\. Boch/i.test(raw)?' / T. Boch':'')+archive;
+ }
+ if(/WISE/i.test(label)&&/WISE/i.test(raw)&&/T\. Boch|NEOWISE|IRSA/i.test(raw)){
+  return 'NASA / WISE (UCLA, JPL-Caltech)'+(/NEOWISE/i.test(raw)?' / NEOWISE':'')+' / IPAC IRSA'+(/T\. Boch/i.test(raw)?' / T. Boch':'')+archive;
+ }
+
  // These long, recurrent survey credits contain a distinct source citation
  // followed by processing and catalog-reconciliation notes.
  raw=raw.replace(/;\s*(?:CDS\/P\/SPITZER\/MIPS1 HiPS|NASA\/IPAC IRSA native MIPSGAL science mosaic)[\s\S]*$/i,
@@ -516,14 +574,14 @@ function pnCompactProviderCredit(candidate){
   // Credit preceding a license is often comma-delimited.
   part=part.replace(/\s*,?\s*(?:\b(?:ESO\s+)?CC\s+BY(?:-NC)?(?:-ND|-SA)?(?:\s+\d+(?:\.\d+)*(?:\s+US)?)?|\bCC0(?:\s+1\.0)?)(?:\s*\([^)]*\))?(?:\s*https?:\/\/[^\s)]+)?/gi,'');
   part=part.replace(/\s*[,(]?\s*ODbL\s+1\.0(?:\s*;\s*https?:\/\/[^\s)]+)?\s*\)?/gi,'');
-  part=part.replace(/https?:\/\/[^\s)]+/gi,'').replace(/\(\s*\)/g,'');
+  part=part.replace(/https?:\/\/[^\s)]+/gi,'').replace(/\(\s*\)/g,'').replace(/(?:[.;]\s+)(?:JPEG re-encoded|JPEG encoded|Reuse under|Reuse per|License:|Cropped from native|Extracted panel|left panel cropped|right panel cropped)[\s\S]*$/i,'');
   // Explicit note boundaries allow the author's name and institution to
   // remain intact, even for uncommon credits with several contributors.
   part=part.replace(/(?:[.;]\s+)(?:Unmodified(?:\b|\s)|Noncommercial(?:\b|\s)|non-commercial use|HASH (?:status|classification|coordinates)|Extracted panel|PNmap:|Native Hα FITS|original Hα photographic FITS|original Hα FITS|public science data|public data(?:\b|\s)|public image-use policy|public HST observations|public-use policy|unchanged\b|no further modification|axes cropped|original intensity palette|WCS-centered|monotone grayscale|grayscale bounded|bounded grayscale|unmodified cutout|limited survey resolution|survey filter color mapping|color is a survey band composite)[\s\S]*$/i,'');
   part=part.replace(/^[\s;,.]+/,'').replace(/[\s;,.]+$/,'').trim();
   part=part.replace(/\b(?:observation )?program\s+\d+\s*$/i,'').replace(/\bGO\d+\s*$/i,'');
-  const metadata=/^(?:(?:ESO\s+)?(?:HiPS\s+)?ODbL\s+1\.0|public (?:data|science|HST|survey|image-use)|public-use policy|original, unchanged|original intensity palette|TAN cutout|subject to|data and this rendering|source (?:credit|acknowledg)|reuse with source credit|unmodified|unchanged|noncommercial|non-commercial|no further modification|\bHASH\b|PNmap:|(?:HLA|original cutout|TAN cutout|DECaPS2 viewer) rendering|original cutout|native crop|grayscale|asinh|survey filter|color is a survey|limited (?:survey|resolution)|WHAM (?:data|background)|continuum-subtraction|individual (?:exposure|filter)|\bDOI\s*:?)\b/i;
-  if(!part.trim()||metadata.test(part.trim()))return '';
+  const metadata=/^(?:(?:ESO\s+)?(?:HiPS\s+)?ODbL\s+1\.0|public (?:data|science|HST|survey|image-use)|public-use policy|original, unchanged|original intensity palette|TAN cutout|subject to|data and this rendering|source (?:credit|acknowledg)|reuse with source credit|reuse (?:under|per) |license:|NASA image\/media usage guidelines|unmodified|unchanged|noncommercial|non-commercial|no further modification|\bHASH\b|PNmap:|(?:HLA|original cutout|TAN cutout|DECaPS2 viewer) rendering|original cutout|native crop|grayscale|asinh|survey filter|color is a survey|limited (?:survey|resolution)|WHAM (?:data|background)|continuum-subtraction|individual (?:exposure|filter)|\bDOI\s*:?)\b/i;
+  if(!part.trim()||/^License:\s*$/i.test(part)||metadata.test(part.trim()))return '';
   part=part.replace(/;\s*HiPS;\s*IRSA public data generally;\s*individual exposure provenance not resolved$/i,'');
   if(/^HiPS\s*$/i.test(part)||/^CDS HiPS\s*$/i.test(part)&&/CDS/.test(raw.split('·')[0]))return '';
   return part.replace(/\s+[.;,]+\s*$/,'').replace(/[.;,\s]+$/,'').trim();
@@ -546,7 +604,7 @@ function pnCompactImageLabel(candidate){
  // designation when the second part is recognizably the image category.
  const isType=v=>/^(?:optical\b|VPHAS|DECaPS|Pan-STARRS|PS1\b|HST\b|Hubble\b|NSNS\b|IPHAS\b|DESI\b|Legacy Surveys\b|SDSS\b|DSS\b|MASH\b|Spitzer\b|WISE\b|AllWISE\b|GALEX\b|Gemini\b|SHS\b|NOIRLab\b|B\/R|2MASS\b|SkyMapper\b)/i.test(v);
  if(parts.length>1&&isType(parts[1])&&(!isType(parts[0])||/^IPHAS\s+(?:X?J)\d/i.test(parts[0])))parts.shift();
- let clean=parts.filter(v=>!/^\d+\s*[×x]\s*\d+(?:\s+(?:native )?pixels?|\s+px)?$/i.test(v)
+ let clean=parts.filter(v=>!/^(?:provisional|reviewed|confirmed)$/i.test(v) && !/^\d+\s*[×x]\s*\d+(?:\s+(?:native )?pixels?|\s+px)?$/i.test(v)
    && !/^reviewed (?:survey cutout|nebular morphology|extended emission)$/i.test(v)
    && !/^(?:Likely|Possible|True) PN(?:\s*\(provisional\))?$/i.test(v)
    && !/^CC\s+BY(?:-NC)?(?:-ND|-SA)?(?:\s+[0-9.]+)?$/i.test(v)
@@ -7778,6 +7836,7 @@ function pnOverviewCaption(candidate){
 function pnRenderPhotoCaption(candidate){
  const caption=$('photoCredit');if(!caption)return;
  const text=pnOverviewCaption(candidate);
+ caption.title=String(candidate.credit||'')+(candidate.label?' · '+candidate.label:'');
  const legacy=pnLegacyCreditLink(candidate);
  if(legacy&&text.includes(legacy.textContent)){
   const i=text.indexOf(legacy.textContent);
