@@ -322,6 +322,7 @@ aside{background:transparent;border:0;padding:0;gap:12px}
 
 /* Multiple-provider fast survey display and fallback. */
 .photo-frame{isolation:isolate}
+#focus:empty{display:none}
 #photoMessage{z-index:2;background:rgba(7,18,32,.85);padding:9px 12px;border-radius:8px;max-width:95%;text-align:center}
 .photo-frame img{position:relative;z-index:1}
 .photo-status-spinner{display:inline-block;width:12px;height:12px;border-radius:50%;border:2px solid #7692a5;border-top-color:#c1efff;vertical-align:-2px;margin-right:5px;animation:pnImageSpin .9s linear infinite}
@@ -381,6 +382,7 @@ body[data-pn-layout="mobile"] .pn-mobile-tabs button[aria-selected="true"]{backg
 body[data-pn-layout="mobile"] aside#pnMobilePanels .pn-scroll-frame{position:static;display:block;height:auto!important;min-height:0;max-height:none;overflow:visible;margin:0;padding:12px;border-radius:10px}
 body[data-pn-layout="mobile"] aside#pnMobilePanels[data-mobile-panel="conditions"] #pnInspectorScroll{display:none}
 body[data-pn-layout="mobile"] aside#pnMobilePanels[data-mobile-panel="info"] #pnConditionsScroll{display:none}
+body[data-pn-layout="mobile"] #pnConditionsScroll > h2{display:none}
 body[data-pn-layout="mobile"] .pn-details-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 body[data-pn-layout="mobile"] .photo-frame{height:230px}
 body[data-pn-layout="mobile"] .obs-inputs input{font-size:16px;min-height:44px}
@@ -1253,10 +1255,10 @@ body[data-pn-layout="mobile"] .headline>.pnmap-share>#pnmapShareButton{
 <option value="sdss">SDSS カラー</option>
 </select><button id="photoRetry" type="button">再取得</button></div>
 
-<div class="photo-frame"><img alt="選択した惑星状星雲のサーベイ画像" decoding="async" fetchpriority="high" id="photoImage"/><div class="photo-message" data-i18n="photoInstruction" id="photoMessage">点をクリック，またはShiftを押しながらホバーしてください．</div></div>
-<div class="photo-caption"><div data-i18n="choosePN" id="photoTitle">天体を選択してください</div><div data-i18n="photoMethod" id="photoCredit">天体写真，またはDSS2の観測画像を表示します．</div><div class="photo-links"><a data-i18n="photoSource" href="https://archive.stsci.edu/cgi-bin/dss_form" id="photoSource" rel="noopener noreferrer" style="display:none" target="_blank">観測画像の提供元</a></div><div class="photo-primary-actions"><a class="astrobin-link photo-astrobin" href="https://www.astrobin.com/search/" id="photoAstrobin" rel="noopener noreferrer" style="display:none" target="_blank">AstroBinで写真を検索 ↗</a><button data-i18n="addToList" disabled="" id="saveSelectedPN" type="button">＋リストに追加</button><button disabled="" id="pnSelectedAltitude" type="button" aria-controls="pnAltPanel">高度曲線</button></div><span id="saveSelectionStatus" role="status"></span><div class="gpt-consult"><a aria-disabled="true" class="gpt-consult-link disabled" href="https://chatgpt.com/" id="askGPT" rel="noopener noreferrer" target="_blank">GPTに撮影相談 ↗</a><a aria-disabled="true" class="gpt-consult-link disabled" href="https://chatgpt.com/" id="askGPTScience" rel="noopener noreferrer" target="_blank">GPTに科学的解説を依頼 ↗</a></div><span class="gpt-consult-note" id="askGPTStatus" role="status"></span></div><div class="pn-info" data-i18n="selectHint" id="focus">地図の点をクリックして，惑星状星雲を選択してください．Shift＋ホバーでも選択できます．</div><section aria-label="Planning observing opportunities" class="pn-observe" id="obsPlanner">
-<h3 data-i18n="obsTitle">観測に適した時期</h3>
-<div class="obs-location-heading"><span data-i18n="obsPlace">観測地点（初期値：札幌市天文台）</span><div class="obs-place-actions"><button class="obs-geolocate" id="obsLocate" type="button">現在地を取得</button><button class="obs-reset" data-i18n="obsReset" id="obsReset" type="button">天文台に戻す</button></div></div>
+<div class="photo-frame"><img alt="選択した惑星状星雲のサーベイ画像" decoding="async" fetchpriority="high" id="photoImage"/><div class="photo-message" data-i18n="photoInstruction" id="photoMessage">天体を選択（クリック／タップ，Shift＋ホバー）</div></div>
+<div class="photo-caption"><div id="photoTitle"></div><div id="photoCredit"></div><div class="photo-links"><a data-i18n="photoSource" href="https://archive.stsci.edu/cgi-bin/dss_form" id="photoSource" rel="noopener noreferrer" style="display:none" target="_blank">観測画像の提供元</a></div><div class="photo-primary-actions"><a class="astrobin-link photo-astrobin" href="https://www.astrobin.com/search/" id="photoAstrobin" rel="noopener noreferrer" style="display:none" target="_blank">AstroBinで写真を検索 ↗</a><button data-i18n="addToList" disabled="" id="saveSelectedPN" type="button">＋リストに追加</button><button disabled="" id="pnSelectedAltitude" type="button" aria-controls="pnAltPanel">高度曲線</button></div><span id="saveSelectionStatus" role="status"></span><div class="gpt-consult"><a aria-disabled="true" class="gpt-consult-link disabled" href="https://chatgpt.com/" id="askGPT" rel="noopener noreferrer" target="_blank">GPTに撮影相談 ↗</a><a aria-disabled="true" class="gpt-consult-link disabled" href="https://chatgpt.com/" id="askGPTScience" rel="noopener noreferrer" target="_blank">GPTに科学的解説を依頼 ↗</a></div><span class="gpt-consult-note" id="askGPTStatus" role="status"></span></div><div class="pn-info" id="focus"></div><section aria-label="Planning observing opportunities" class="pn-observe" id="obsPlanner">
+<h3 data-i18n="obsTitle">観測に適した新月期</h3>
+<div class="obs-location-heading"><span data-i18n="obsPlace">観測地点</span><div class="obs-place-actions"><button class="obs-geolocate" id="obsLocate" type="button">現在地を取得</button><button class="obs-reset" data-i18n="obsReset" id="obsReset" type="button">札幌市天文台に戻す</button></div></div>
 <div class="obs-inputs">
 <label><span data-i18n="obsLat">緯度（北緯＋）</span><input id="obsLat" inputmode="decimal" max="90" min="-90" step="0.00001" type="number" value="43.04528"/></label>
 <label><span data-i18n="obsLon">経度（東経＋）</span><input id="obsLon" inputmode="decimal" max="180" min="-180" step="0.00001" type="number" value="141.35244"/></label>
@@ -1268,7 +1270,7 @@ body[data-pn-layout="mobile"] .headline>.pnmap-share>#pnmapShareButton{
 <div aria-live="polite" class="obs-result" id="obsResult"><p class="muted" data-i18n="obsSelect">PNを選択すると，観測に適した新月期が表示されます．</p></div>
 </section></section>
 <section class="pn-pixels" hidden="" id="pnPixels">
-<h3 data-i18n="pixelTitle">登録機材での大きさ</h3>
+<h3 data-i18n="pixelTitle">登録機材</h3>
 <div id="pnPixelResults"></div>
 </section>
 <details class="equipment-editor" id="equipmentEditor"><summary data-i18n="equipmentManager">撮影機材の登録・編集</summary>
@@ -1292,29 +1294,29 @@ body[data-pn-layout="mobile"] .headline>.pnmap-share>#pnmapShareButton{
  <div class="pn-night-summary" id="pnObsNightSummary" role="status"></div>
 </section>
 <div class="stats"><div class="stat"><strong id="shown">76</strong><span data-i18n="shown">表示中のPN</span></div></div>
-<label data-i18n="angularTitle">視直径（下限～上限）</label>
+<label data-i18n="angularTitle">視直径</label>
 <div aria-label="視直径の上下限を1本のバーで設定" class="dual-range" role="group">
 <div class="slider-track"></div><div class="slider-fill" id="diamFill"></div>
 <input aria-label="視直径の下限" id="diamLow" max="1000" min="0" step="1" type="range" value="0"/>
 <input aria-label="視直径の上限" id="diamHigh" max="1000" min="0" step="1" type="range" value="1000"/>
 </div>
 <div class="rangelimits"><span>0″</span><span>15′（900″）</span></div>
-<div class="rangerow"><strong id="angularInfo">0″～15′</strong><span id="diamCount"></span></div>
-<label data-i18n="sbFilterTitle">平均Hβ表面輝度（log₁₀，下限～上限）</label>
+<div class="rangerow"><strong id="angularInfo">0″～15′</strong><span id="diamCount" hidden></span></div>
+<label data-i18n="sbFilterTitle">平均Hβ表面輝度（log₁₀）</label>
 <div aria-label="平均Hβ表面輝度の範囲" class="dual-range" role="group">
 <div class="slider-track"></div><div class="slider-fill" id="sbFill"></div>
 <input aria-label="平均Hβ表面輝度の下限" id="sbLow" max="-10" min="-18" step="0.1" type="range" value="-18"/>
 <input aria-label="平均Hβ表面輝度の上限" id="sbHigh" max="-10" min="-18" step="0.1" type="range" value="-10"/>
 </div>
-<div class="filter-dual-info"><strong id="sbRangeText">−18.0 ～ −10.0</strong><span data-i18n="sbHint">大きい値（−12など）ほど明るい．V等級ではありません．</span></div>
-<label data-i18n="altFilterTitle">南中高度（下限～上限）</label>
+<div class="filter-dual-info"><strong id="sbRangeText">−18.0 ～ −10.0</strong><span data-i18n="sbHint">値が大きいほど明るい（V等級とは異なる）</span></div>
+<label data-i18n="altFilterTitle">南中高度</label>
 <div aria-label="南中高度の範囲" class="dual-range" role="group">
 <div class="slider-track"></div><div class="slider-fill" id="altFill"></div>
 <input aria-label="南中高度の下限" id="altLow" max="90" min="-90" step="1" type="range" value="-90"/>
 <input aria-label="南中高度の上限" id="altHigh" max="90" min="-90" step="1" type="range" value="90"/>
 </div>
 <div class="filter-dual-info"><strong id="altRangeText">−90° ～ +90°</strong><span data-i18n="altitudeHint">0°未満は南中しても地平線下</span></div>
-<label data-i18n="moonFilterTitle">次に適した新月期（今からの月数）</label>
+<label data-i18n="moonFilterTitle">次の好適な新月期</label>
 <div aria-label="次に適した新月期までの月数の範囲" class="dual-range" role="group">
 <div class="slider-track"></div><div class="slider-fill" id="moonFill"></div>
 <input aria-label="新月期の下限（月）" id="moonLow" max="14" min="0" step="1" type="range" value="0"/>
@@ -1377,26 +1379,26 @@ body[data-pn-layout="mobile"] .headline>.pnmap-share>#pnmapShareButton{
 <label data-dso-l10n="searchTitle" for="dsoFilterSearch">銀河・星団名，惑星状星雲の名前で検索</label>
 <input autocomplete="off" id="dsoFilterSearch" placeholder="例：M31 / NGC 891 / Pease 1" type="search"/>
 <section class="pn-night-chooser" id="dsoObsNightChooser" aria-labelledby="dsoObsNightTitle">
- <div class="pn-night-heading"><strong id="dsoObsNightTitle">観測日（夕方の日付）</strong><button type="button" id="dsoObsNightToday">自動設定に戻す</button></div>
- <div class="pn-night-date-row"><button type="button" id="dsoObsNightPrev" aria-label="前の日">‹</button><input id="dsoObsNightDate" type="date" aria-label="観測日（夕方の日付）"/><button type="button" id="dsoObsNightNext" aria-label="次の日">›</button></div>
+ <div class="pn-night-heading"><strong id="dsoObsNightTitle">観測日（夕方）</strong><button type="button" id="dsoObsNightToday">自動設定</button></div>
+ <div class="pn-night-date-row"><button type="button" id="dsoObsNightPrev" aria-label="前の日">‹</button><input id="dsoObsNightDate" type="date" aria-label="観測日（夕方）"/><button type="button" id="dsoObsNightNext" aria-label="次の日">›</button></div>
  <div class="pn-night-criteria"><label><span id="dsoObsNightMinAltLabel">最低高度</span><select id="dsoObsNightMinAlt"><option value="20">20°</option><option value="30">30°</option><option value="40">40°</option><option value="50">50°</option></select></label><label><span id="dsoObsNightMoonLabel">月離角（地平線上）</span><select id="dsoObsNightMoon"><option value="off">条件なし</option><option value="30">30°</option><option value="45">45°</option><option value="60">60°</option></select></label></div>
  <div class="pn-night-summary" id="dsoObsNightSummary" role="status"></div>
 </section>
 <div class="stats"><div class="stat"><strong id="dsoFilterCount">123 / 123</strong><span data-dso-l10n="shown">表示中のDSO</span></div></div>
-<label data-dso-l10n="sizeTitle">DSOの長径（下限～上限）</label>
+<label data-dso-l10n="sizeTitle">視直径</label>
 <div aria-label="DSO長径の範囲（分角）" class="dual-range" role="group"><div class="slider-track"></div><div class="slider-fill" id="dsoDiamFill"></div>
 <input aria-label="DSO長径の下限（分角）" id="dsoDiamLow" max="650" min="0" step="1" type="range" value="0"/>
 <input aria-label="DSO長径の上限（分角）" id="dsoDiamHigh" max="650" min="0" step="1" type="range" value="650"/>
 </div>
 <div class="rangelimits"><span>0′</span><span>650′</span></div>
 <div class="filter-dual-info"><strong id="dsoDiamRange">0′ ～ 650′</strong><span data-dso-l10n="sizeHint">視直径未登録のDSOは全範囲選択時だけ含まれます．</span></div>
-<label data-dso-l10n="altTitle">南中高度（下限～上限）</label>
+<label data-dso-l10n="altTitle">南中高度</label>
 <div aria-label="DSO南中高度の範囲" class="dual-range" role="group"><div class="slider-track"></div><div class="slider-fill" id="dsoAltFill"></div>
 <input aria-label="南中高度の下限" id="dsoAltLow" max="90" min="-90" step="1" type="range" value="-90"/>
 <input aria-label="南中高度の上限" id="dsoAltHigh" max="90" min="-90" step="1" type="range" value="90"/>
 </div>
 <div class="filter-dual-info"><strong id="dsoAltRange">−90° ～ +90°</strong><span data-dso-l10n="altHint">共通の観測地（初期値：札幌）を使用．</span></div>
-<label data-dso-l10n="moonTitle">次に適した新月期（今からの月数）</label>
+<label data-dso-l10n="moonTitle">次の好適な新月期</label>
 <div aria-label="DSOの新月期までの月数" class="dual-range" role="group"><div class="slider-track"></div><div class="slider-fill" id="dsoMoonFill"></div>
 <input aria-label="新月期までの月数の下限" id="dsoMoonLow" max="14" min="0" step="1" type="range" value="0"/>
 <input aria-label="新月期までの月数の上限" id="dsoMoonHigh" max="14" min="0" step="1" type="range" value="14"/>
@@ -1461,7 +1463,7 @@ body[data-pn-layout="mobile"] .headline>.pnmap-share>#pnmapShareButton{
 <script id="hashEmbedded" type="application/json"></script><script src="assets/pnmap-hashEmbedded-01.js" data-pnmap-data></script><script src="assets/pnmap-hashEmbedded-02.js" data-pnmap-data></script>
 <script src="assets/pnmap-advisor.js?v=20261227-integrated-exploration"></script>
 <script src="assets/pnmap-astrobin-audited-20261226.js?v=20261226-audit2518"></script><script src="assets/pnmap-astrobin-all-aliases-20261227.js?v=20261227-allelias"></script>
-<script src="assets/pnmap-app-20261205-dso-host-only.js?v=20261227-starfield-fallback" data-pnmap-app></script><div hidden="" id="fovTooltip" role="tooltip"></div><div aria-live="off" hidden="" id="newMoonTooltip" role="tooltip"></div><script id="pnmap-share-controls">
+<script src="assets/pnmap-app-20261205-dso-host-only.js?v=20261227-ui-concise" data-pnmap-app></script><div hidden="" id="fovTooltip" role="tooltip"></div><div aria-live="off" hidden="" id="newMoonTooltip" role="tooltip"></div><script id="pnmap-share-controls">
 (function(){
  'use strict';
  // A local file always shares the public PNmap URL, not its file:// location.

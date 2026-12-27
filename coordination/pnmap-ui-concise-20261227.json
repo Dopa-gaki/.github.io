@@ -1,0 +1,369 @@
+{
+  "base": "4f3891db00600ab1f93b8d77241e45d456b42924",
+  "files": {
+    "assets/pnmap-app-20261205-dso-host-only.js": "ea38415c240ebf8989ec0345c2cec4821eea1972",
+    "index.html": "a1f0025e41872c2e6ddf7dc656d501e174b48544"
+  },
+  "changes": [
+    {
+      "kind": "app",
+      "old": "photoInstruction:'点をクリック，またはShiftを押しながらホバーしてください．'",
+      "nw": "photoInstruction:'天体を選択（クリック／タップ，Shift＋ホバー）'",
+      "count": 1
+    },
+    {
+      "kind": "app",
+      "old": "photoInstruction:'Click a point, or hold Shift and hover to preview.'",
+      "nw": "photoInstruction:'Select a target (click/tap or Shift+hover)'",
+      "count": 1
+    },
+    {
+      "kind": "index",
+      "old": "data-i18n=\"photoInstruction\" id=\"photoMessage\">点をクリック，またはShiftを押しながらホバーしてください．",
+      "nw": "data-i18n=\"photoInstruction\" id=\"photoMessage\">天体を選択（クリック／タップ，Shift＋ホバー）",
+      "count": 1
+    },
+    {
+      "kind": "index",
+      "old": "<div data-i18n=\"choosePN\" id=\"photoTitle\">天体を選択してください</div><div data-i18n=\"photoMethod\" id=\"photoCredit\">天体写真，またはDSS2の観測画像を表示します．</div>",
+      "nw": "<div id=\"photoTitle\"></div><div id=\"photoCredit\"></div>",
+      "count": 1
+    },
+    {
+      "kind": "index",
+      "old": "<div class=\"pn-info\" data-i18n=\"selectHint\" id=\"focus\">地図の点をクリックして，惑星状星雲を選択してください．Shift＋ホバーでも選択できます．</div>",
+      "nw": "<div class=\"pn-info\" id=\"focus\"></div>",
+      "count": 1
+    },
+    {
+      "kind": "index",
+      "old": "#photoMessage{z-index:2;",
+      "nw": "#focus:empty{display:none}\n#photoMessage{z-index:2;",
+      "count": 1
+    },
+    {
+      "kind": "app",
+      "old": "a.toLowerCase().replace(/\\s+/g,'')!==preferred.toLowerCase().replace(/\\s+/g,''));",
+      "nw": "a.toLowerCase().replace(/\\s+/g,'')!==preferred.toLowerCase().replace(/\\s+/g,'')&&a.toLowerCase().replace(/\\s+/g,'')!==('PN G'+p.id).toLowerCase().replace(/\\s+/g,''));",
+      "count": 1
+    },
+    {
+      "kind": "index",
+      "old": "<span id=\"diamCount\"></span>",
+      "nw": "<span id=\"diamCount\" hidden></span>",
+      "count": 1
+    },
+    {
+      "kind": "index",
+      "old": "body[data-pn-layout=\"mobile\"] aside#pnMobilePanels[data-mobile-panel=\"info\"] #pnConditionsScroll{display:none}",
+      "nw": "body[data-pn-layout=\"mobile\"] aside#pnMobilePanels[data-mobile-panel=\"info\"] #pnConditionsScroll{display:none}\nbody[data-pn-layout=\"mobile\"] #pnConditionsScroll > h2{display:none}",
+      "count": 1
+    },
+    {
+      "kind": "app",
+      "old": "obsTitle:'観測に適した時期'",
+      "nw": "obsTitle:'観測に適した新月期'",
+      "count": 1
+    },
+    {
+      "kind": "app",
+      "old": "obsTitle:'Recommended observing periods'",
+      "nw": "obsTitle:'Favorable new-moon periods'",
+      "count": 1
+    },
+    {
+      "kind": "app",
+      "old": "  const culmination=isJa?'最大高度 '+alt.toFixed(1)+'°':'Max altitude '+alt.toFixed(1)+'°';\n",
+      "nw": "",
+      "count": 1
+    },
+    {
+      "kind": "app",
+      "old": "localTransit+' · '+culmination+' · '+moonString",
+      "nw": "localTransit+' · '+moonString",
+      "count": 1
+    },
+    {
+      "kind": "app",
+      "old": "el.innerHTML= '<div class=\"obs-section-label\">'+(isJa?'観測に適した新月期':'Favorable observing periods near new moon')+'</div>'+",
+      "nw": "el.innerHTML= '<div class=\"obs-section-label\">'+(isJa?'南中高度 ':'Meridian altitude ')+alt.toFixed(1)+'°</div>'+",
+      "count": 1
+    },
+    {
+      "kind": "app",
+      "old": "各候補にカーソルを重ねると高度グラフを表示します．",
+      "nw": "候補を選ぶと高度曲線を表示",
+      "count": 1
+    },
+    {
+      "kind": "app",
+      "old": "Hover over a date to see the altitude chart.",
+      "nw": "Select a date for the altitude curve.",
+      "count": 1
+    },
+    {
+      "kind": "index",
+      "old": "<h3 data-i18n=\"obsTitle\">観測に適した時期</h3>",
+      "nw": "<h3 data-i18n=\"obsTitle\">観測に適した新月期</h3>",
+      "count": 1
+    },
+    {
+      "kind": "app",
+      "old": "pixelTitle:'登録機材での大きさ'",
+      "nw": "pixelTitle:'登録機材'",
+      "count": 1
+    },
+    {
+      "kind": "app",
+      "old": "pixelTitle:'PN size by imaging setup'",
+      "nw": "pixelTitle:'Imaging setups'",
+      "count": 1
+    },
+    {
+      "kind": "app",
+      "old": "lang==='ja'?tr('pixelTitle'):'DSO / PN size by imaging setup'",
+      "nw": "lang==='ja'?'登録機材での大きさ':'DSO / PN size by imaging setup'",
+      "count": 1
+    },
+    {
+      "kind": "index",
+      "old": "<h3 data-i18n=\"pixelTitle\">登録機材での大きさ</h3>",
+      "nw": "<h3 data-i18n=\"pixelTitle\">登録機材</h3>",
+      "count": 1
+    },
+    {
+      "kind": "app",
+      "old": "erg s⁻¹ cm⁻² arcsec⁻²（log₁₀）</span>",
+      "nw": "erg s⁻¹ cm⁻² arcsec⁻²</span>",
+      "count": 1
+    },
+    {
+      "kind": "app",
+      "old": "function pnImageDiagLocalize(){const e=$('pnImageDiagLabel');if(e)e.textContent=lang==='ja'?'画像の取得診断（この画面の成功／試行）':'Image load diagnostics (this session: success/attempts)';}",
+      "nw": "function pnImageDiagLocalize(){const e=$('pnImageDiagLabel');if(e){e.textContent=lang==='ja'?'画像取得診断':'Image diagnostics';e.title=lang==='ja'?'この画面の成功／試行':'This session: success/attempts';}}",
+      "count": 1
+    },
+    {
+      "kind": "app",
+      "old": "angularTitle:'視直径（下限～上限）'",
+      "nw": "angularTitle:'視直径'",
+      "count": 1
+    },
+    {
+      "kind": "app",
+      "old": "angularTitle:'Angular diameter (min–max)'",
+      "nw": "angularTitle:'Angular diameter'",
+      "count": 1
+    },
+    {
+      "kind": "app",
+      "old": "sizeTitle:'視直径（下限～上限）'",
+      "nw": "sizeTitle:'視直径'",
+      "count": 1
+    },
+    {
+      "kind": "app",
+      "old": "sizeTitle:'Angular diameter (min–max)'",
+      "nw": "sizeTitle:'Angular diameter'",
+      "count": 1
+    },
+    {
+      "kind": "app",
+      "old": "sbFilterTitle:'平均Hβ表面輝度（log₁₀，下限～上限）'",
+      "nw": "sbFilterTitle:'平均Hβ表面輝度（log₁₀）'",
+      "count": 1
+    },
+    {
+      "kind": "app",
+      "old": "sbFilterTitle:'Mean Hβ surface brightness (log₁₀ range)'",
+      "nw": "sbFilterTitle:'Mean Hβ surface brightness (log₁₀)'",
+      "count": 1
+    },
+    {
+      "kind": "app",
+      "old": "sbHint:'値が大きい（−12など）ほどHβの平均表面輝度が高い'",
+      "nw": "sbHint:'値が大きいほど明るい（V等級とは異なる）'",
+      "count": 1
+    },
+    {
+      "kind": "app",
+      "old": "sbHint:'Higher (less negative) values are brighter in Hβ per unit area'",
+      "nw": "sbHint:'Higher values are brighter (not V magnitude)'",
+      "count": 1
+    },
+    {
+      "kind": "app",
+      "old": "altFilterTitle:'南中高度（下限～上限）'",
+      "nw": "altFilterTitle:'南中高度'",
+      "count": 1
+    },
+    {
+      "kind": "app",
+      "old": "altTitle:'南中高度（下限～上限）'",
+      "nw": "altTitle:'南中高度'",
+      "count": 1
+    },
+    {
+      "kind": "app",
+      "old": "altFilterTitle:'Meridian altitude (min–max)'",
+      "nw": "altFilterTitle:'Meridian altitude'",
+      "count": 1
+    },
+    {
+      "kind": "app",
+      "old": "altTitle:'Meridian altitude (min–max)'",
+      "nw": "altTitle:'Meridian altitude'",
+      "count": 1
+    },
+    {
+      "kind": "app",
+      "old": "moonFilterTitle:'次に条件のよい新月期（今からの月数）'",
+      "nw": "moonFilterTitle:'次の好適な新月期'",
+      "count": 1
+    },
+    {
+      "kind": "app",
+      "old": "moonTitle:'次に適した新月期（今からの月数）'",
+      "nw": "moonTitle:'次の好適な新月期'",
+      "count": 1
+    },
+    {
+      "kind": "app",
+      "old": "moonFilterTitle:'Next favorable new-moon period (months ahead)'",
+      "nw": "moonFilterTitle:'Next favorable new moon'",
+      "count": 1
+    },
+    {
+      "kind": "app",
+      "old": "moonTitle:'Next favorable new-moon period (months ahead)'",
+      "nw": "moonTitle:'Next favorable new moon'",
+      "count": 1
+    },
+    {
+      "kind": "app",
+      "old": "obsPlace:'観測地点（初期値：札幌市天文台）'",
+      "nw": "obsPlace:'観測地点'",
+      "count": 1
+    },
+    {
+      "kind": "app",
+      "old": "obsPlace:'Observing location (default: Sapporo Observatory)'",
+      "nw": "obsPlace:'Observing location'",
+      "count": 1
+    },
+    {
+      "kind": "app",
+      "old": "obsReset:'天文台に戻す'",
+      "nw": "obsReset:'札幌市天文台に戻す'",
+      "count": 1
+    },
+    {
+      "kind": "app",
+      "old": "obsReset:'Reset to observatory'",
+      "nw": "obsReset:'Reset to Sapporo Observatory'",
+      "count": 1
+    },
+    {
+      "kind": "app",
+      "old": "pnAltText('自動設定に戻す','Reset to automatic date')",
+      "nw": "pnAltText('自動設定','Auto date')",
+      "count": 2
+    },
+    {
+      "kind": "index",
+      "old": "観測地点（初期値：札幌市天文台）",
+      "nw": "観測地点",
+      "count": 1
+    },
+    {
+      "kind": "index",
+      "old": "天文台に戻す",
+      "nw": "札幌市天文台に戻す",
+      "count": 1
+    },
+    {
+      "kind": "index",
+      "old": "視直径（下限～上限）",
+      "nw": "視直径",
+      "count": 1
+    },
+    {
+      "kind": "index",
+      "old": "DSOの長径（下限～上限）",
+      "nw": "視直径",
+      "count": 1
+    },
+    {
+      "kind": "index",
+      "old": "平均Hβ表面輝度（log₁₀，下限～上限）",
+      "nw": "平均Hβ表面輝度（log₁₀）",
+      "count": 1
+    },
+    {
+      "kind": "index",
+      "old": "大きい値（−12など）ほど明るい．V等級ではありません．",
+      "nw": "値が大きいほど明るい（V等級とは異なる）",
+      "count": 1
+    },
+    {
+      "kind": "index",
+      "old": "南中高度（下限～上限）",
+      "nw": "南中高度",
+      "count": 2
+    },
+    {
+      "kind": "index",
+      "old": "次に適した新月期（今からの月数）",
+      "nw": "次の好適な新月期",
+      "count": 2
+    },
+    {
+      "kind": "index",
+      "old": "自動設定に戻す",
+      "nw": "自動設定",
+      "count": 1
+    },
+    {
+      "kind": "index",
+      "old": "v=20261227-starfield-fallback",
+      "nw": "v=20261227-ui-concise",
+      "count": 1
+    },
+    {
+      "kind": "app",
+      "old": "pnAltText('観測日（夕方の日付）','Observing date (evening date)')",
+      "nw": "pnAltText('観測日（夕方）','Observing date (evening)')",
+      "count": 3
+    },
+    {
+      "kind": "index",
+      "old": "観測日（夕方の日付）",
+      "nw": "観測日（夕方）",
+      "count": 2
+    }
+  ],
+  "tests": {
+    "parse": true,
+    "alias": [
+      "PN G 158.5+00.7",
+      "Sharpless 2-216"
+    ],
+    "function pnRenderPhotoCaption": true,
+    "function pnRenderPhotoRights": true,
+    "function pnRankingLegacyCredit": true,
+    "function updatePhoto": true,
+    "function pnOverviewCandidates": true,
+    "ids": true,
+    "initialEmpty": true,
+    "mobileCSS": true,
+    "countHidden": true,
+    "creditRestoration": true,
+    "i18nRestore": true,
+    "diag": true,
+    "obsJA": true,
+    "obsEN": true,
+    "obsThreeRows": true,
+    "currentPNNullOnly": true
+  },
+  "limitations": "Pre-change live public UI viewed on desktop EN/JA, list Sh 2-216, mobile and DSO settings. Patched JavaScript syntax parsed and alias/new-moon render unit-tested; initial empty view plus existing renderer restorations checked statically. Live patched browser QA remains for parent after deployment. No source/author/license/credit/coordinate, fallback, or adviser script modification."
+}
