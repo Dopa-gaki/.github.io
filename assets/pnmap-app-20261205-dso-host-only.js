@@ -7875,7 +7875,7 @@ function pnOverviewCaption(candidate){
  const view=candidate.field||(field>0?(field>=1?field.toFixed(2)+'°':field>=1/60?(field*60).toFixed(2)+'′':(field*3600).toFixed(1)+'″'):'');
  return [credit,view].filter(Boolean).join(' · ');
 }
-function pnAppendPhotoDetails(caption,candidate,expanded){
+function pnAppendPhotoDetails(caption,candidate){
  const shown=caption.textContent;
  // Expand only supplementary processing or archive information.
  const notes=String(candidate.credit||'').split(/\s*·\s*|[.;]\s+(?=PNmap:|Extracted panel|Cropped from native|JPEG (?:re-)?encoded|WCS-centered|axes cropped)/i)
@@ -7883,21 +7883,33 @@ function pnAppendPhotoDetails(caption,candidate,expanded){
  if(candidate.modifications&&!/^Reduced/.test(candidate.modifications))notes.push(candidate.modifications);
  const detail=[...new Set(notes.filter(v=>v&&!shown.includes(v)))].join(' · ');
  if(!detail)return;
- const button=document.createElement('button'),panel=document.createElement('div');
+ const note=document.createElement('div');note.textContent=detail;
+ note.style.marginTop='4px';caption.append(note);
+}
+function pnPhotoDisclosure(caption){
+ let panel=$('pnPhotoDetails');
+ if(!panel){
+  panel=document.createElement('div');panel.id='pnPhotoDetails';panel.hidden=true;
+  panel.style.cssText='margin:6px 0 8px;padding:6px 9px;border-left:2px solid #456381;line-height:1.55;overflow-wrap:anywhere';
+  caption.before(panel);panel.append(caption);
+  const rights=$('photoRights');if(rights)panel.append(rights);
+ }
+ const title=$('photoTitle');
+ title.querySelector('button')?.remove();
+ const button=document.createElement('button');
  button.type='button';
- button.style.cssText='margin:0 0 0 6px;padding:2px 7px;border:1px solid #456381;border-radius:5px;background:#193249;color:#cde8ff;font:inherit;line-height:1.5;white-space:nowrap;cursor:pointer';
- panel.id='pnPhotoDetails';
- panel.style.cssText='margin:6px 0;padding:6px 9px;border-left:2px solid #456381;line-height:1.55;overflow-wrap:anywhere';
- panel.textContent=detail;
+ button.style.cssText='margin-left:6px;padding:3px 7px;border:1px solid #456381;border-radius:5px;background:#193249;color:#cde8ff;font:500 11px/1.45 system-ui;white-space:nowrap;vertical-align:middle;cursor:pointer';
  button.setAttribute('aria-controls',panel.id);
+ const label=lang==='ja'?'画像詳細':'Image details';
+ button.setAttribute('aria-label',label);
  function toggle(open){
   panel.hidden=!open;
   button.setAttribute('aria-expanded',String(open));
-  button.textContent=open?(lang==='ja'?'▾ 閉じる':'▾ Close'):(lang==='ja'?'▸ 詳細':'▸ Details');
+  button.textContent=label+(open?' ▴':' ▾');
  }
- toggle(expanded);
+ toggle(!panel.hidden);
  button.addEventListener('click',()=>toggle(panel.hidden));
- caption.append(button,panel);
+ title.append(button);
 }
 function pnApplyPhotoFraming(element,candidate){
  // Use the same anchor for the contained image and the zoom so that
@@ -7909,7 +7921,7 @@ function pnApplyPhotoFraming(element,candidate){
 }
 function pnRenderPhotoCaption(candidate){
  const caption=$('photoCredit');if(!caption)return;
- const expanded=!!caption.querySelector('[aria-expanded="true"]');
+ pnPhotoDisclosure(caption);
  const text=pnOverviewCaption(candidate);
  const provider=candidate.classicPortrait?String(candidate.credit||''):pnCompactProviderCredit(candidate);
  const source=pnLicenseLinkURL(candidate.source||candidate.url);
@@ -7932,7 +7944,7 @@ function pnRenderPhotoCaption(candidate){
   link.style.cssText='color:#82cbf7;text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere';
   caption.append(link,text.slice(link.textContent.length));
  }else caption.textContent=text;
- pnAppendPhotoDetails(caption,candidate,expanded);
+ pnAppendPhotoDetails(caption,candidate);
 }
 function pnOverviewPixelsValid(image,candidate){
  if(!candidate.inspect){
@@ -8095,6 +8107,7 @@ function updatePhoto(p,forceSurvey=false,skipShared=false){
  detailPhotoLoadingID=null;
  if(priorDetailID)notifyPNSharedPhoto(priorDetailID,{type:'cancel'});
  pnUpdateStarFieldBadge(false);
+ if($('pnPhotoDetails'))$('pnPhotoDetails').hidden=true;
  const img=$('photoImage'),msg=$('photoMessage');img.onerror=null;delete $('photoCredit').dataset.key;delete $('photoCredit').dataset.result;delete $('photoCredit').dataset.starField;pnRenderPhotoRights(null);
  const curated=(!pnOverviewProfile(p)||pnPreferClassicColor(p))&&featuredImages[p.id];
  $('photoSwitch').style.display=curated&&mode==='auto'?'inline-block':'none';
