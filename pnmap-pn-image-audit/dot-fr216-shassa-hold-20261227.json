@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-27",
+  "hashID": 8758,
+  "object": "Fr 2-16 / PN G062.9-25.1; possible PN in HASH; H II? in Frew Table2.3",
+  "request": "https://skyview.gsfc.nasa.gov/cgi-bin/images?Survey=SHASSA+CC&position=319.57804%2C12.02564&Coordinates=J2000&Projection=Tan&Size=1.0&Pixels=75&Return=FITS",
+  "previous": "First request HTTP503; 15:05 JST normal official page HTTP200 check (no Retry-After) and single retry succeeded HTTP200 FITS after >5 minutes; no alternate URL.",
+  "source": "https://amundsen.astro.swarthmore.edu/SHASSA/",
+  "rights": "Same educational/scientific SHASSA acknowledgement permissions as dot-fr29-shassa-20261227.json.",
+  "fitsSHA256": "d6ee891aa65cea0502073398b8bfa0374e96b24e2af6e913d38b133b729466a5",
+  "fitsBlob": "ebed80452f11a774bfdffdbf7a797f7a1cfb9f94",
+  "fitsBytes": 34560,
+  "wcs": {
+    "CRVAL": [
+      319.57804,
+      12.02564
+    ],
+    "CRPIX": [
+      38,
+      38
+    ],
+    "CDELT": [
+      -0.013333333333333332,
+      0.013333333333333332
+    ],
+    "CTYPE": [
+      "RA---TAN",
+      "DEC--TAN"
+    ],
+    "NAXIS": [
+      75,
+      75
+    ],
+    "fieldArcmin": 60,
+    "pixelScaleArcsec": 48,
+    "BUNIT": "dR",
+    "survey": "SHASSA CC",
+    "input": "266.fl.fits.gz, 5625 pixels",
+    "resampler": "NNSampler"
+  },
+  "visual": "Raw with star-residual noise; median3 and median5 grayscale stretches reveal strong diffuse/filamentary emission concentrated upper left of 60′ field rather than centered, central region mottled with unclear target extent. Actual diffuse emission but not securely centered nebular morphology. No PN identity or boundaries asserted.",
+  "thesis": "Frew 2008 Table2.3 exact field266, RA 21h18m30s Dec +12°01′36″, 30×15′, Appendix B note very faint diffuse region possible contiguous with widespread filamentary emission. https://outters.fr/wp-content/uploads/2015/12/Frew_thesis_2008_final.pdf#page=90; thesis illustration not reused.",
+  "decision": "hold representative; keep current no-detection starfield excluded, original FITS reference for future targeted verification."
+}

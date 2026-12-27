@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-27",
+  "hashID": 8749,
+  "object": "Fr 2-3 / PN G229.2-36.1 (HASH Possible PN; HII? in Frew)",
+  "request": "https://skyview.gsfc.nasa.gov/cgi-bin/images?Survey=SHASSA+CC&position=74.30546%2C-28.13131&Coordinates=J2000&Projection=Tan&Size=1.0&Pixels=75&Return=FITS",
+  "source": "https://amundsen.astro.swarthmore.edu/SHASSA/",
+  "rights": "Same SHASSA educational/scientific acknowledgment as Fr2-9 audit",
+  "fitsSHA256": "6358daea34a8c17e78051fe34e1d3e93c47d8c928f2c2730195f1377fdfba8c2",
+  "fitsBlob": "9d715d09f2052e2ca343dbc688ef30738860270d",
+  "fitsBytes": 34560,
+  "wcs": {
+    "CRVAL": [
+      74.30546,
+      -28.13131
+    ],
+    "CRPIX": [
+      38,
+      38
+    ],
+    "CDELT": [
+      -0.013333333333333332,
+      0.013333333333333332
+    ],
+    "CTYPE": [
+      "RA---TAN",
+      "DEC--TAN"
+    ],
+    "NAXIS": [
+      75,
+      75
+    ],
+    "fieldArcmin": 60,
+    "pixArcsec": 48,
+    "survey": "SHASSA CC",
+    "BUNIT": "dR",
+    "inputs": {
+      "101": 3589,
+      "634": 2036
+    },
+    "resampler": "NNSampler"
+  },
+  "reference": "Frew thesis Table2.3 (20×15′, field101, RA04h56m20s, Dec−28°07′48″): https://outters.fr/wp-content/uploads/2015/12/Frew_thesis_2008_final.pdf#page=90",
+  "actualReview": "Raw and median3/5 showed diffuse enhancement strongest in upper right field. HASH center display (159.5,159.5), Frew center (approximately 222,159.5), peak about (210,85–105), ~10–14′ north; not confidently the target’s 20×15′ extent. No distinct centered nebula distinguished.",
+  "decision": "HOLD; no adoption and no more SHASSA request in this batch given two successive quality holds."
+}
