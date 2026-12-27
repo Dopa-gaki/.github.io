@@ -1,28 +1,17 @@
 // PNmap Imaging Advisor. Dimensions in mm, pixels in µm, angles in arcsec.
 function mountPNAdvisor(api) {
-  const scopes = [
-    ["Sky-Watcher HAC125DX", 125, 250],
-    ["Vixen R200SS", 200, 800],
-    ["Sky-Watcher MAK127", 127, 1500],
-    ["Askar 65PHQ", 65, 416],
-    ["Takahashi FSQ-106ED", 106, 530],
-    ["ZWO FF80", 80, 600],
-    ["Sharpstar 15028HNT", 150, 420],
-    ["Celestron RASA 8", 203, 400],
-    ["Sky-Watcher Quattro 250", 250, 1000],
-    ["Celestron C8", 203, 2032],
-    ["Celestron C11", 279.4, 2800],
-  ];
-  const cameras = [
-    ["ASI715MC", 1.45, 3864, 2192],
-    ["ASI2600MM/MC", 3.76, 6248, 4176],
-    ["ASI6200MM/MC", 3.76, 9576, 6388],
-    ["ASI533MM/MC", 3.76, 3008, 3008],
-    ["ASI585MC", 2.9, 3840, 2160],
-    ["ASI294MC", 4.63, 4144, 2822],
-    ["EOS RP", 5.76, 6240, 4160],
-    ["EOS 6D", 6.54, 5472, 3648],
-  ];
+  // Manufacturer-backed catalog; legacy 11 / 8 remain first in their original order.
+  // Source records are also published in the separate catalog JSON files.
+  const scopes = [{"name":"Sky-Watcher HAC125DX","D":125,"f":250,"opticalType":"Honders prime-focus astrograph","manufacturer":"Sky-Watcher","sourceURL":"https://www.skywatcher.jp/news/hac125dx.html","imageCircle":16,"obstructionDiameter":53,"verified":true,"id":"sSky-Watcher%20HAC125DX"},{"name":"Vixen R200SS","D":200,"f":800,"opticalType":"Newtonian reflector","manufacturer":"Vixen","sourceURL":"https://global.vixen.co.jp/en/vixen_cms/wp-content/uploads/manual/Manual_R200SS_UGE.pdf#page=4","verified":true,"id":"sVixen%20R200SS"},{"name":"Sky-Watcher MAK127","D":127,"f":1500,"opticalType":"Maksutov-Cassegrain","manufacturer":"Sky-Watcher","sourceURL":"https://www.skywatcher.jp/product/astronomical_telescope_set/virtuoso_gtiseries.html","variant":"Japanese MAK127; USA Skymax127 lists 1540mm, not same specification","verified":true,"id":"sSky-Watcher%20MAK127"},{"name":"Askar 65PHQ","D":65,"f":416,"opticalType":"Quintuplet flat-field refractor","manufacturer":"Askar","sourceURL":"https://www.sharpstar-optics.com/Products_1/39.html","imageCircle":44,"verified":true,"id":"sAskar%2065PHQ"},{"name":"Takahashi FSQ-106ED","D":106,"f":530,"opticalType":"Petzval flat-field refractor","manufacturer":"Takahashi","sourceURL":"https://www.takahashijapan.com/ct-products/prod-pdf/FSQ-106ED.pdf#page=3","imageCircle":88,"verified":true,"id":"sTakahashi%20FSQ-106ED"},{"name":"ZWO FF80","D":80,"f":600,"opticalType":"APO refractor","manufacturer":"ZWO","sourceURL":"https://www.zwoastro.com/product/zwo-ff80-apo/","verified":false,"note":"Official product exists, numeric specs are not text-accessible from this source. Keep current values pending independent official numeric verification; do not label manufacturer verified.","id":"sZWO%20FF80"},{"name":"Sharpstar 15028HNT","D":150,"f":420,"opticalType":"Hyperbolic Newtonian astrograph","manufacturer":"Sharpstar","sourceURL":"https://www.sharpstar-optics.com/Products_1/27.html","imageCircle":44,"obstructionDiameter":70,"verified":true,"id":"sSharpstar%2015028HNT"},{"name":"Celestron RASA 8","D":203,"f":400,"opticalType":"Rowe-Ackermann Schmidt Astrograph","manufacturer":"Celestron","sourceURL":"https://www.celestron.com/products/8-rowe-ackermann-schmidt-astrograph-rasa-8-imaging-kit","imageCircle":22,"usableField":32,"obstructionDiameter":93,"verified":true,"id":"sCelestron%20RASA%208"},{"name":"Sky-Watcher Quattro 250","D":254,"f":1000,"opticalType":"Newtonian reflector","manufacturer":"Sky-Watcher","sourceURL":"https://www.skywatcher.jp/product/telescope.ota/newtonhansya.html","oldD":250,"verified":true,"note":"Japan official effective diameter 254; change old rounded value.","id":"sSky-Watcher%20Quattro%20250"},{"name":"Celestron C8","D":203.2,"f":2032,"opticalType":"Schmidt-Cassegrain","manufacturer":"Celestron","sourceURL":"https://www.celestron.com/products/c8-optical-tube-assembly-cge-dovetail","oldD":203,"verified":true,"note":"minor rounding correction","id":"sCelestron%20C8"},{"name":"Celestron C11","D":279.4,"f":2800,"opticalType":"Schmidt-Cassegrain","manufacturer":"Celestron","sourceURL":"https://www.celestron.com/products/c11-optical-tube-assembly-cge-dovetail","obstructionDiameter":95,"verified":true,"id":"sCelestron%20C11"},{"name":"Sky-Watcher 130PDS","D":130,"f":650,"opticalType":"Newtonian reflector","sourceURL":"https://www.skywatcher.jp/product/telescope.ota/newtonhansya.html","manufacturer":"Sky-Watcher","variant":"native focus (Japan specification)","use":"general deep-sky","id":"sSky-Watcher%20130PDS"},{"name":"Sky-Watcher 150PDS","D":150,"f":750,"opticalType":"Newtonian reflector","sourceURL":"https://www.skywatcher.jp/product/telescope.ota/newtonhansya.html","manufacturer":"Sky-Watcher","variant":"native focus (Japan specification)","use":"general deep-sky","id":"sSky-Watcher%20150PDS"},{"name":"Sky-Watcher 200PDS","D":200,"f":1000,"opticalType":"Newtonian reflector","sourceURL":"https://www.skywatcher.jp/product/telescope.ota/newtonhansya.html","manufacturer":"Sky-Watcher","variant":"native focus (Japan specification)","use":"general deep-sky","id":"sSky-Watcher%20200PDS"},{"name":"Sky-Watcher 300PDS","D":300,"f":1500,"opticalType":"Newtonian reflector","sourceURL":"https://www.skywatcher.jp/product/telescope.ota/newtonhansya.html","manufacturer":"Sky-Watcher","variant":"native focus (Japan specification)","use":"small-object/detail, tracking-sensitive","id":"sSky-Watcher%20300PDS"},{"name":"Sky-Watcher Quattro 150P","D":150,"f":600,"opticalType":"Newtonian reflector","sourceURL":"https://www.skywatcher.jp/product/telescope.ota/newtonhansya.html","manufacturer":"Sky-Watcher","variant":"native focus (Japan specification)","correctedConfiguration":{"f":518,"variant":"included coma-corrector only; APS-C or smaller"},"use":"wide-field deep-sky","id":"sSky-Watcher%20Quattro%20150P"},{"name":"Sky-Watcher Quattro 200P","D":200,"f":800,"opticalType":"Newtonian reflector","sourceURL":"https://www.skywatcher.jp/product/telescope.ota/newtonhansya.html","manufacturer":"Sky-Watcher","variant":"native focus (Japan specification)","use":"general deep-sky","id":"sSky-Watcher%20Quattro%20200P"},{"name":"Sky-Watcher Quattro 300P","D":305,"f":1200,"opticalType":"Newtonian reflector","sourceURL":"https://www.skywatcherusa.com/collections/hohohota-savings/products/sky-watcher-quattro-300p-imaging-newtonian-12-305-mm","manufacturer":"Sky-Watcher","variant":"USA specification; native focus","use":"small-object/detail, tracking-sensitive","id":"sSky-Watcher%20Quattro%20300P"},{"name":"Sky-Watcher Esprit 100EDX","D":100,"f":550,"opticalType":"Triplet APO refractor","sourceURL":"https://www.skywatcherusa.com/collections/hoho-holiday-savings/products/esprit-100edx","manufacturer":"Sky-Watcher","use":"wide-field deep-sky","id":"sSky-Watcher%20Esprit%20100EDX"},{"name":"Sky-Watcher Esprit 120EDX","D":120,"f":840,"opticalType":"Triplet APO refractor","sourceURL":"https://www.skywatcherusa.com/products/esprit-120edx","manufacturer":"Sky-Watcher","use":"general deep-sky","id":"sSky-Watcher%20Esprit%20120EDX"},{"name":"Askar FRA300 Pro","D":60,"f":300,"opticalType":"Petzval-style flat-field refractor","sourceURL":"https://www.sharpstar-optics.com/Products_1/22.html","manufacturer":"Askar","imageCircle":44,"use":"wide-field deep-sky","id":"sAskar%20FRA300%20Pro"},{"name":"Askar FRA400","D":72,"f":400,"opticalType":"Petzval-style flat-field refractor","sourceURL":"https://www.sharpstar-optics.com/Products_1/34.html","manufacturer":"Askar","imageCircle":44,"use":"wide-field deep-sky","id":"sAskar%20FRA400"},{"name":"Askar FRA500","D":90,"f":500,"opticalType":"Petzval-style flat-field refractor","sourceURL":"https://www.sharpstar-optics.com/Products_1/35.html","manufacturer":"Askar","imageCircle":55,"use":"wide-field deep-sky","id":"sAskar%20FRA500"},{"name":"Askar FRA600","D":108,"f":600,"opticalType":"Petzval-style flat-field refractor","sourceURL":"https://www.sharpstar-optics.com/Products_1/36.html","manufacturer":"Askar","imageCircle":66,"use":"wide-field deep-sky","id":"sAskar%20FRA600"},{"name":"Sharpstar 61EDPH III","D":61,"f":360,"opticalType":"Triplet APO refractor","sourceURL":"https://www.sharpstar-optics.com/Products_1/72.html","manufacturer":"Sharpstar","use":"wide-field deep-sky","id":"sSharpstar%2061EDPH%20III"},{"name":"Sharpstar 76EDPH","D":76,"f":418,"opticalType":"Triplet APO refractor","sourceURL":"https://www.sharpstar-optics.com/Products_1/48.html","manufacturer":"Sharpstar","use":"wide-field deep-sky","modelStatus":"manufacturer discontinued section; retained for existing owners","id":"sSharpstar%2076EDPH"},{"name":"Sharpstar 94EDPH","D":94,"f":517,"opticalType":"Triplet APO refractor","sourceURL":"https://www.sharpstar-optics.com/Products_1/49.html","manufacturer":"Sharpstar","use":"wide-field deep-sky","modelStatus":"manufacturer discontinued section; retained for existing owners","id":"sSharpstar%2094EDPH"},{"name":"William Optics MiniCat 51 WIFD","D":51,"f":178,"opticalType":"Flat-field astrograph refractor","sourceURL":"https://support.williamoptics.com/products","manufacturer":"William Optics","variant":"exact family/model as manufacturer manual index","use":"very-wide / large nebulae","id":"sWilliam%20Optics%20MiniCat%2051%20WIFD"},{"name":"William Optics Cat 51 WIFD","D":51,"f":250,"opticalType":"Flat-field astrograph refractor","sourceURL":"https://support.williamoptics.com/products","manufacturer":"William Optics","variant":"exact family/model as manufacturer manual index","use":"very-wide / large nebulae","id":"sWilliam%20Optics%20Cat%2051%20WIFD"},{"name":"William Optics Cat 61 WIFD","D":61,"f":300,"opticalType":"Flat-field astrograph refractor","sourceURL":"https://support.williamoptics.com/products","manufacturer":"William Optics","variant":"exact family/model as manufacturer manual index","use":"wide-field deep-sky","id":"sWilliam%20Optics%20Cat%2061%20WIFD"},{"name":"William Optics Cat 71 WIFD","D":71,"f":350,"opticalType":"Flat-field astrograph refractor","sourceURL":"https://support.williamoptics.com/products","manufacturer":"William Optics","variant":"exact family/model as manufacturer manual index","use":"wide-field deep-sky","id":"sWilliam%20Optics%20Cat%2071%20WIFD"},{"name":"William Optics Cat 91 WIFD","D":91,"f":448,"opticalType":"Flat-field astrograph refractor","sourceURL":"https://support.williamoptics.com/products","manufacturer":"William Optics","variant":"exact family/model as manufacturer manual index","use":"wide-field deep-sky","id":"sWilliam%20Optics%20Cat%2091%20WIFD"},{"name":"William Optics Ultra-Cat 76","D":76,"f":365,"opticalType":"Flat-field astrograph refractor","sourceURL":"https://support.williamoptics.com/products","manufacturer":"William Optics","variant":"exact family/model as manufacturer manual index","use":"wide-field deep-sky","id":"sWilliam%20Optics%20Ultra-Cat%2076"},{"name":"William Optics Ultra-Cat 108","D":108,"f":518,"opticalType":"Flat-field astrograph refractor","sourceURL":"https://support.williamoptics.com/products","manufacturer":"William Optics","variant":"exact family/model as manufacturer manual index","use":"wide-field deep-sky","id":"sWilliam%20Optics%20Ultra-Cat%20108"},{"name":"William Optics Pleiades 68","D":68,"f":260,"opticalType":"Flat-field astrograph refractor","sourceURL":"https://support.williamoptics.com/products","manufacturer":"William Optics","variant":"exact family/model as manufacturer manual index","use":"very-wide / large nebulae","id":"sWilliam%20Optics%20Pleiades%2068"},{"name":"William Optics Pleiades 111","D":111,"f":528,"opticalType":"Flat-field astrograph refractor","sourceURL":"https://support.williamoptics.com/products","manufacturer":"William Optics","variant":"exact family/model as manufacturer manual index","use":"wide-field deep-sky","id":"sWilliam%20Optics%20Pleiades%20111"},{"name":"William Optics Pleiades 181","D":181,"f":998,"opticalType":"Flat-field astrograph refractor","sourceURL":"https://support.williamoptics.com/products","manufacturer":"William Optics","variant":"exact family/model as manufacturer manual index","use":"general deep-sky","id":"sWilliam%20Optics%20Pleiades%20181"},{"name":"William Optics Gran Turismo 71 II","D":71,"f":419,"opticalType":"APO refractor","sourceURL":"https://support.williamoptics.com/products","manufacturer":"William Optics","use":"wide-field deep-sky","id":"sWilliam%20Optics%20Gran%20Turismo%2071%20II"},{"name":"William Optics Gran Turismo 81 WIFD","D":81,"f":478,"opticalType":"APO refractor","sourceURL":"https://support.williamoptics.com/products","manufacturer":"William Optics","use":"wide-field deep-sky","id":"sWilliam%20Optics%20Gran%20Turismo%2081%20WIFD"},{"name":"William Optics Fluorostar 91","D":91,"f":540,"opticalType":"APO refractor","sourceURL":"https://support.williamoptics.com/products","manufacturer":"William Optics","use":"wide-field deep-sky","id":"sWilliam%20Optics%20Fluorostar%2091"},{"name":"William Optics Fluorostar 120","D":120,"f":780,"opticalType":"APO refractor","sourceURL":"https://support.williamoptics.com/products","manufacturer":"William Optics","use":"general deep-sky","id":"sWilliam%20Optics%20Fluorostar%20120"},{"name":"William Optics ZenithStar 61 II","D":61,"f":360,"opticalType":"APO refractor","sourceURL":"https://support.williamoptics.com/products","manufacturer":"William Optics","use":"wide-field deep-sky","id":"sWilliam%20Optics%20ZenithStar%2061%20II"},{"name":"William Optics ZenithStar 73 III","D":73,"f":430,"opticalType":"APO refractor","sourceURL":"https://support.williamoptics.com/products","manufacturer":"William Optics","use":"wide-field deep-sky","id":"sWilliam%20Optics%20ZenithStar%2073%20III"},{"name":"William Optics ZenithStar 81 WIFD","D":81,"f":559,"opticalType":"APO refractor","sourceURL":"https://support.williamoptics.com/products","manufacturer":"William Optics","use":"wide-field deep-sky","id":"sWilliam%20Optics%20ZenithStar%2081%20WIFD"},{"name":"Vixen SD81S","D":81,"f":625,"opticalType":"SD APO refractor","sourceURL":"https://global.vixen.co.jp/en/vixen_cms/wp-content/uploads/manual/Manual_SD_tube_UGE.pdf#page=8","manufacturer":"Vixen","use":"wide-field deep-sky","id":"sVixen%20SD81S"},{"name":"Vixen SD103S","D":103,"f":795,"opticalType":"SD APO refractor","sourceURL":"https://global.vixen.co.jp/en/vixen_cms/wp-content/uploads/manual/Manual_SD_tube_UGE.pdf#page=8","manufacturer":"Vixen","use":"general deep-sky","id":"sVixen%20SD103S"},{"name":"Vixen SD115S","D":115,"f":890,"opticalType":"SD APO refractor","sourceURL":"https://global.vixen.co.jp/en/vixen_cms/wp-content/uploads/manual/Manual_SD_tube_UGE.pdf#page=8","manufacturer":"Vixen","use":"general deep-sky","id":"sVixen%20SD115S"},{"name":"Vixen VC200L","D":200,"f":1800,"opticalType":"VISAC corrected Cassegrain","sourceURL":"https://global.vixen.co.jp/en/product/2632_02/","manufacturer":"Vixen","use":"small-object/detail, tracking-sensitive","id":"sVixen%20VC200L"},{"name":"Vixen VMC200L","D":200,"f":1950,"opticalType":"Maksutov-type Cassegrain","sourceURL":"https://global.vixen.co.jp/en/product/58291_0/","manufacturer":"Vixen","use":"small-object/detail, tracking-sensitive","id":"sVixen%20VMC200L"},{"name":"Takahashi Epsilon-130D","D":130,"f":430,"opticalType":"Hyperbolic astrograph","sourceURL":"https://www.takahashijapan.com/ct-products/products/E-130D.html","manufacturer":"Takahashi","imageCircle":44,"use":"wide-field deep-sky","id":"sTakahashi%20Epsilon-130D"},{"name":"Takahashi Epsilon-160ED","D":160,"f":530,"opticalType":"Hyperbolic astrograph","sourceURL":"https://www.takahashijapan.com/ct-products/new-catalog/202401_Catalog_web.pdf#page=46","manufacturer":"Takahashi","imageCircle":44,"use":"wide-field deep-sky","id":"sTakahashi%20Epsilon-160ED"},{"name":"Takahashi Epsilon-180ED","D":180,"f":500,"opticalType":"Hyperbolic astrograph","sourceURL":"https://www.takahashijapan.com/ct-products/products/E-180ED.html","manufacturer":"Takahashi","imageCircle":44,"use":"wide-field deep-sky","id":"sTakahashi%20Epsilon-180ED"},{"name":"Takahashi TSA-120","D":120,"f":900,"opticalType":"Triplet APO refractor","sourceURL":"https://www.takahashijapan.com/ct-products/prod-pdf/TSA-120.pdf#page=3","manufacturer":"Takahashi","use":"general deep-sky","id":"sTakahashi%20TSA-120"},{"name":"Takahashi FSQ-85ED","D":85,"f":450,"opticalType":"Petzval-style flat-field refractor","sourceURL":"https://www.takahashijapan.com/fsq85ed.html","manufacturer":"Takahashi","imageCircle":44,"use":"wide-field deep-sky","id":"sTakahashi%20FSQ-85ED"},{"name":"Takahashi TOA-130B","D":130,"f":1000,"opticalType":"Triplet APO refractor","sourceURL":"https://www.takahashijapan.com/ct-products/products/TOA-130B.html","manufacturer":"Takahashi","use":"general deep-sky","id":"sTakahashi%20TOA-130B"},{"name":"iOptron Photron RC6","D":150,"f":1370,"opticalType":"Ritchey-Chrétien","sourceURL":"https://www.ioptron.com/product-p/6111.htm","manufacturer":"iOptron","obstructionDiameter":67,"use":"small-object/detail, tracking-sensitive","id":"siOptron%20Photron%20RC6"},{"name":"iOptron Photron RC8","D":200,"f":1624,"opticalType":"Ritchey-Chrétien","sourceURL":"https://www.ioptron.com/product-p/6112.htm","manufacturer":"iOptron","obstructionDiameter":95,"use":"small-object/detail, tracking-sensitive","id":"siOptron%20Photron%20RC8"},{"name":"iOptron Photron RC10 (steel tube)","D":250,"f":2000,"opticalType":"Ritchey-Chrétien","sourceURL":"https://www.ioptron.com/product-p/6113.htm","manufacturer":"iOptron","obstructionDiameter":110,"use":"small-object/detail, tracking-sensitive","id":"siOptron%20Photron%20RC10%20(steel%20tube)"},{"name":"Celestron C6","D":150,"f":1500,"opticalType":"Schmidt-Cassegrain","sourceURL":"https://www.celestron.com/products/c6-optical-tube-assembly-cg-5-dovetail","manufacturer":"Celestron","use":"small-object/detail, tracking-sensitive","id":"sCelestron%20C6"},{"name":"Celestron RASA 11 V2","D":279,"f":620,"opticalType":"Rowe-Ackermann Schmidt Astrograph","sourceURL":"https://www.celestron.com/products/11-rowe-ackermann-schmidt-astrograph-rasa-11-v2-optical-tube-assembly-cge-dovetail","manufacturer":"Celestron","imageCircle":43.3,"usableField":52,"obstructionDiameter":114,"use":"wide-field deep-sky","id":"sCelestron%20RASA%2011%20V2"},{"name":"PlaneWave CDK12.5","D":318,"f":2541,"opticalType":"Corrected Dall-Kirkham","sourceURL":"https://planewave.com/products/cdk12-5-ota/?cp=2","manufacturer":"PlaneWave","imageCircle":52,"use":"small-object/detail, tracking-sensitive","obstructionFractionDiameter":0.42,"id":"sPlaneWave%20CDK12.5"}];
+  const cameras = [{"name":"ASI715MC","pix":1.45,"w":3864,"h":2192,"manufacturer":"ZWO","color":"color","sensor":"IMX715","recommendationGroup":"lucky-imaging","id":"cASI715MC"},{"name":"ASI2600MM/MC","pix":3.76,"w":6248,"h":4176,"manufacturer":"ZWO","color":"both","sensor":"IMX571","recommendationGroup":"deep-sky-cooled","id":"cASI2600MM%2FMC"},{"name":"ASI6200MM/MC","pix":3.76,"w":9576,"h":6388,"manufacturer":"ZWO","color":"both","sensor":"IMX455","recommendationGroup":"deep-sky-cooled","id":"cASI6200MM%2FMC"},{"name":"ASI533MM/MC","pix":3.76,"w":3008,"h":3008,"manufacturer":"ZWO","color":"both","sensor":"IMX533","recommendationGroup":"deep-sky-cooled","id":"cASI533MM%2FMC"},{"name":"ASI585MC","pix":2.9,"w":3840,"h":2160,"manufacturer":"ZWO","color":"color","sensor":"IMX585","recommendationGroup":"lucky-imaging","id":"cASI585MC"},{"name":"ASI294MC","pix":4.63,"w":4144,"h":2822,"manufacturer":"ZWO","color":"color","sensor":"IMX294","recommendationGroup":"deep-sky","id":"cASI294MC"},{"name":"EOS RP","pix":5.76,"w":6240,"h":4160,"manufacturer":"Canon","color":"color","sensor":"CMOS","recommendationGroup":"mirrorless","pitchSource":"legacy nominal","id":"cEOS%20RP"},{"name":"EOS 6D","pix":6.54,"w":5472,"h":3648,"manufacturer":"Canon","color":"color","sensor":"CMOS","recommendationGroup":"DSLR","pitchSource":"legacy nominal","id":"cEOS%206D"},{"name":"Zeus 455M PRO","pix":3.76,"w":9576,"h":6388,"manufacturer":"Player One","color":"mono","sensor":"IMX455","use":"cooled DSO","sourceURL":"https://player-one-astronomy.com/download/manuals/2025New%20Player%20One%20Company%20and%20Products%20instroduction2025.pdf","sensorWidthMm":36.006,"sensorHeightMm":24.019,"pitchSource":"manufacturer stated nominal pixel pitch","sensorSizeSource":"derived nominal pixel pitch × stated resolution","recommendationGroup":"deep-sky-cooled","id":"cZeus%20455M%20PRO"},{"name":"Zeus 455C PRO","pix":3.76,"w":9576,"h":6388,"manufacturer":"Player One","color":"color","sensor":"IMX455","use":"cooled DSO","sourceURL":"https://player-one-astronomy.com/download/manuals/2025New%20Player%20One%20Company%20and%20Products%20instroduction2025.pdf","sensorWidthMm":36.006,"sensorHeightMm":24.019,"pitchSource":"manufacturer stated nominal pixel pitch","sensorSizeSource":"derived nominal pixel pitch × stated resolution","recommendationGroup":"deep-sky-cooled","id":"cZeus%20455C%20PRO"},{"name":"Poseidon-M PRO","pix":3.76,"w":6252,"h":4176,"manufacturer":"Player One","color":"mono","sensor":"IMX571","use":"cooled DSO","sourceURL":"https://player-one-astronomy.com/download/manuals/2025New%20Player%20One%20Company%20and%20Products%20instroduction2025.pdf","sensorWidthMm":23.508,"sensorHeightMm":15.702,"pitchSource":"manufacturer stated nominal pixel pitch","sensorSizeSource":"derived nominal pixel pitch × stated resolution","recommendationGroup":"deep-sky-cooled","id":"cPoseidon-M%20PRO"},{"name":"Poseidon-C PRO","pix":3.76,"w":6252,"h":4176,"manufacturer":"Player One","color":"color","sensor":"IMX571","use":"cooled DSO","sourceURL":"https://player-one-astronomy.com/download/manuals/2025New%20Player%20One%20Company%20and%20Products%20instroduction2025.pdf","sensorWidthMm":23.508,"sensorHeightMm":15.702,"pitchSource":"manufacturer stated nominal pixel pitch","sensorSizeSource":"derived nominal pixel pitch × stated resolution","recommendationGroup":"deep-sky-cooled","id":"cPoseidon-C%20PRO"},{"name":"Artemis-M PRO","pix":2.3,"w":8288,"h":5648,"manufacturer":"Player One","color":"mono","sensor":"IMX492","use":"cooled DSO bin1","sourceURL":"https://player-one-astronomy.com/download/manuals/2025New%20Player%20One%20Company%20and%20Products%20instroduction2025.pdf","sensorWidthMm":19.062,"sensorHeightMm":12.99,"pitchSource":"manufacturer stated nominal pixel pitch","sensorSizeSource":"derived nominal pixel pitch × stated resolution","recommendationGroup":"deep-sky-cooled","id":"cArtemis-M%20PRO"},{"name":"Artemis-C PRO","pix":4.63,"w":4144,"h":2824,"manufacturer":"Player One","color":"color","sensor":"IMX294","use":"cooled DSO","sourceURL":"https://player-one-astronomy.com/download/manuals/2025New%20Player%20One%20Company%20and%20Products%20instroduction2025.pdf","sensorWidthMm":19.187,"sensorHeightMm":13.075,"pitchSource":"manufacturer stated nominal pixel pitch","sensorSizeSource":"derived nominal pixel pitch × stated resolution","recommendationGroup":"deep-sky-cooled","id":"cArtemis-C%20PRO"},{"name":"Ares-M PRO","pix":3.76,"w":3008,"h":3008,"manufacturer":"Player One","color":"mono","sensor":"IMX533","use":"cooled DSO","sourceURL":"https://player-one-astronomy.com/download/manuals/2025New%20Player%20One%20Company%20and%20Products%20instroduction2025.pdf","sensorWidthMm":11.31,"sensorHeightMm":11.31,"pitchSource":"manufacturer stated nominal pixel pitch","sensorSizeSource":"derived nominal pixel pitch × stated resolution","recommendationGroup":"deep-sky-cooled","id":"cAres-M%20PRO"},{"name":"Ares-C PRO","pix":3.76,"w":3008,"h":3008,"manufacturer":"Player One","color":"color","sensor":"IMX533","use":"cooled DSO","sourceURL":"https://player-one-astronomy.com/download/manuals/2025New%20Player%20One%20Company%20and%20Products%20instroduction2025.pdf","sensorWidthMm":11.31,"sensorHeightMm":11.31,"pitchSource":"manufacturer stated nominal pixel pitch","sensorSizeSource":"derived nominal pixel pitch × stated resolution","recommendationGroup":"deep-sky-cooled","id":"cAres-C%20PRO"},{"name":"Uranus-M PRO","pix":2.9,"w":3856,"h":2180,"manufacturer":"Player One","color":"mono","sensor":"IMX585","use":"cooled DSO","sourceURL":"https://player-one-astronomy.com/download/manuals/2025New%20Player%20One%20Company%20and%20Products%20instroduction2025.pdf","sensorWidthMm":11.182,"sensorHeightMm":6.322,"pitchSource":"manufacturer stated nominal pixel pitch","sensorSizeSource":"derived nominal pixel pitch × stated resolution","recommendationGroup":"deep-sky-cooled","id":"cUranus-M%20PRO"},{"name":"Uranus-C PRO","pix":2.9,"w":3856,"h":2180,"manufacturer":"Player One","color":"color","sensor":"IMX585","use":"cooled DSO","sourceURL":"https://player-one-astronomy.com/download/manuals/2025New%20Player%20One%20Company%20and%20Products%20instroduction2025.pdf","sensorWidthMm":11.182,"sensorHeightMm":6.322,"pitchSource":"manufacturer stated nominal pixel pitch","sensorSizeSource":"derived nominal pixel pitch × stated resolution","recommendationGroup":"deep-sky-cooled","id":"cUranus-C%20PRO"},{"name":"Apollo-M MAX PRO","pix":9,"w":1608,"h":1104,"manufacturer":"Player One","color":"mono","sensor":"IMX432","use":"cooled solar/science","sourceURL":"https://player-one-astronomy.com/download/manuals/2025New%20Player%20One%20Company%20and%20Products%20instroduction2025.pdf","sensorWidthMm":14.472,"sensorHeightMm":9.936,"pitchSource":"manufacturer stated nominal pixel pitch","sensorSizeSource":"derived nominal pixel pitch × stated resolution","recommendationGroup":"solar/science","id":"cApollo-M%20MAX%20PRO"},{"name":"Apollo 428M MAX PRO","pix":4.5,"w":3216,"h":2208,"manufacturer":"Player One","color":"mono","sensor":"IMX428","use":"cooled solar/science","sourceURL":"https://player-one-astronomy.com/download/manuals/2025New%20Player%20One%20Company%20and%20Products%20instroduction2025.pdf","sensorWidthMm":14.472,"sensorHeightMm":9.936,"pitchSource":"manufacturer stated nominal pixel pitch","sensorSizeSource":"derived nominal pixel pitch × stated resolution","recommendationGroup":"solar/science","id":"cApollo%20428M%20MAX%20PRO"},{"name":"Saturn-M SQR","pix":3.76,"w":3008,"h":3008,"manufacturer":"Player One","color":"mono","sensor":"IMX533","use":"planetary/lucky DSO","sourceURL":"https://player-one-astronomy.com/download/manuals/2025New%20Player%20One%20Company%20and%20Products%20instroduction2025.pdf","sensorWidthMm":11.31,"sensorHeightMm":11.31,"pitchSource":"manufacturer stated nominal pixel pitch","sensorSizeSource":"derived nominal pixel pitch × stated resolution","recommendationGroup":"lucky-imaging","id":"cSaturn-M%20SQR"},{"name":"Saturn-C SQR","pix":3.76,"w":3008,"h":3008,"manufacturer":"Player One","color":"color","sensor":"IMX533","use":"planetary/lucky DSO","sourceURL":"https://player-one-astronomy.com/download/manuals/2025New%20Player%20One%20Company%20and%20Products%20instroduction2025.pdf","sensorWidthMm":11.31,"sensorHeightMm":11.31,"pitchSource":"manufacturer stated nominal pixel pitch","sensorSizeSource":"derived nominal pixel pitch × stated resolution","recommendationGroup":"lucky-imaging","id":"cSaturn-C%20SQR"},{"name":"Uranus-M","pix":2.9,"w":3856,"h":2180,"manufacturer":"Player One","color":"mono","sensor":"IMX585","use":"planetary/lucky DSO","sourceURL":"https://player-one-astronomy.com/download/manuals/2025New%20Player%20One%20Company%20and%20Products%20instroduction2025.pdf","sensorWidthMm":11.182,"sensorHeightMm":6.322,"pitchSource":"manufacturer stated nominal pixel pitch","sensorSizeSource":"derived nominal pixel pitch × stated resolution","recommendationGroup":"lucky-imaging","id":"cUranus-M"},{"name":"Uranus-C","pix":2.9,"w":3856,"h":2180,"manufacturer":"Player One","color":"color","sensor":"IMX585","use":"planetary/lucky DSO","sourceURL":"https://player-one-astronomy.com/download/manuals/2025New%20Player%20One%20Company%20and%20Products%20instroduction2025.pdf","sensorWidthMm":11.182,"sensorHeightMm":6.322,"pitchSource":"manufacturer stated nominal pixel pitch","sensorSizeSource":"derived nominal pixel pitch × stated resolution","recommendationGroup":"lucky-imaging","id":"cUranus-C"},{"name":"Neptune 664C","pix":2.9,"w":2704,"h":1540,"manufacturer":"Player One","color":"color","sensor":"IMX664","use":"planetary","sourceURL":"https://player-one-astronomy.com/download/manuals/2025New%20Player%20One%20Company%20and%20Products%20instroduction2025.pdf","sensorWidthMm":7.842,"sensorHeightMm":4.466,"pitchSource":"manufacturer stated nominal pixel pitch","sensorSizeSource":"derived nominal pixel pitch × stated resolution","recommendationGroup":"planetary","id":"cNeptune%20664C"},{"name":"Neptune-C II","pix":2.9,"w":2712,"h":1538,"manufacturer":"Player One","color":"color","sensor":"IMX464","use":"planetary","sourceURL":"https://player-one-astronomy.com/download/manuals/2025New%20Player%20One%20Company%20and%20Products%20instroduction2025.pdf","sensorWidthMm":7.865,"sensorHeightMm":4.46,"pitchSource":"manufacturer stated nominal pixel pitch","sensorSizeSource":"derived nominal pixel pitch × stated resolution","recommendationGroup":"planetary","id":"cNeptune-C%20II"},{"name":"Neptune-M","pix":2.4,"w":3096,"h":2078,"manufacturer":"Player One","color":"mono","sensor":"IMX178","use":"planetary","sourceURL":"https://player-one-astronomy.com/download/manuals/2025New%20Player%20One%20Company%20and%20Products%20instroduction2025.pdf","sensorWidthMm":7.43,"sensorHeightMm":4.987,"pitchSource":"manufacturer stated nominal pixel pitch","sensorSizeSource":"derived nominal pixel pitch × stated resolution","recommendationGroup":"planetary","id":"cNeptune-M"},{"name":"Neptune-C","pix":2.4,"w":3096,"h":2078,"manufacturer":"Player One","color":"color","sensor":"IMX178","use":"planetary","sourceURL":"https://player-one-astronomy.com/download/manuals/2025New%20Player%20One%20Company%20and%20Products%20instroduction2025.pdf","sensorWidthMm":7.43,"sensorHeightMm":4.987,"pitchSource":"manufacturer stated nominal pixel pitch","sensorSizeSource":"derived nominal pixel pitch × stated resolution","recommendationGroup":"planetary","id":"cNeptune-C"},{"name":"Mars-M II","pix":2.9,"w":1944,"h":1096,"manufacturer":"Player One","color":"mono","sensor":"IMX462","use":"planetary","sourceURL":"https://player-one-astronomy.com/download/manuals/2025New%20Player%20One%20Company%20and%20Products%20instroduction2025.pdf","sensorWidthMm":5.638,"sensorHeightMm":3.178,"pitchSource":"manufacturer stated nominal pixel pitch","sensorSizeSource":"derived nominal pixel pitch × stated resolution","recommendationGroup":"planetary","id":"cMars-M%20II"},{"name":"Mars-C II","pix":2.9,"w":1936,"h":1100,"manufacturer":"Player One","color":"color","sensor":"IMX662","use":"planetary","sourceURL":"https://player-one-astronomy.com/download/manuals/2025New%20Player%20One%20Company%20and%20Products%20instroduction2025.pdf","sensorWidthMm":5.614,"sensorHeightMm":3.19,"pitchSource":"manufacturer stated nominal pixel pitch","sensorSizeSource":"derived nominal pixel pitch × stated resolution","recommendationGroup":"planetary","id":"cMars-C%20II"},{"name":"QHY600M PH","pix":3.76,"w":9576,"h":6388,"manufacturer":"QHYCCD","color":"mono","sensor":"IMX455","use":"cooled DSO","sourceURL":"https://www.qhyccd.com/specifications-comparison/","sensorWidthMm":36.006,"sensorHeightMm":24.019,"pitchSource":"manufacturer stated nominal pixel pitch","sensorSizeSource":"derived nominal pixel pitch × stated resolution","recommendationGroup":"deep-sky-cooled","id":"cQHY600M%20PH"},{"name":"QHY600C PH","pix":3.76,"w":9576,"h":6388,"manufacturer":"QHYCCD","color":"color","sensor":"IMX455","use":"cooled DSO","sourceURL":"https://www.qhyccd.com/specifications-comparison/","sensorWidthMm":36.006,"sensorHeightMm":24.019,"pitchSource":"manufacturer stated nominal pixel pitch","sensorSizeSource":"derived nominal pixel pitch × stated resolution","recommendationGroup":"deep-sky-cooled","id":"cQHY600C%20PH"},{"name":"QHY461PH","pix":3.76,"w":11760,"h":8896,"manufacturer":"QHYCCD","color":"mono","sensor":"IMX461","use":"cooled DSO","sourceURL":"https://www.qhyccd.com/specifications-comparison/","sensorWidthMm":44.218,"sensorHeightMm":33.449,"pitchSource":"manufacturer stated nominal pixel pitch","sensorSizeSource":"derived nominal pixel pitch × stated resolution","recommendationGroup":"deep-sky-cooled","id":"cQHY461PH"},{"name":"QHY294M Pro","pix":4.63,"w":4164,"h":2796,"manufacturer":"QHYCCD","color":"mono","sensor":"IMX492","use":"cooled DSO 11.7MP mode","sourceURL":"https://www.qhyccd.com/specifications-comparison/","sensorWidthMm":19.279,"sensorHeightMm":12.945,"pitchSource":"manufacturer stated nominal pixel pitch","sensorSizeSource":"derived nominal pixel pitch × stated resolution","recommendationGroup":"deep-sky-cooled","id":"cQHY294M%20Pro"},{"name":"QHY183M","pix":2.4,"w":5544,"h":3684,"manufacturer":"QHYCCD","color":"mono","sensor":"IMX183","use":"cooled DSO","sourceURL":"https://www.qhyccd.com/specifications-comparison/","sensorWidthMm":13.306,"sensorHeightMm":8.842,"pitchSource":"manufacturer stated nominal pixel pitch","sensorSizeSource":"derived nominal pixel pitch × stated resolution","recommendationGroup":"deep-sky-cooled","id":"cQHY183M"},{"name":"QHY183C","pix":2.4,"w":5544,"h":3684,"manufacturer":"QHYCCD","color":"color","sensor":"IMX183","use":"cooled DSO","sourceURL":"https://www.qhyccd.com/specifications-comparison/","sensorWidthMm":13.306,"sensorHeightMm":8.842,"pitchSource":"manufacturer stated nominal pixel pitch","sensorSizeSource":"derived nominal pixel pitch × stated resolution","recommendationGroup":"deep-sky-cooled","id":"cQHY183C"},{"name":"QHY367C PRO","pix":4.88,"w":7376,"h":4938,"manufacturer":"QHYCCD","color":"color","sensor":"IMX094","use":"cooled DSO","sourceURL":"https://www.qhyccd.com/specifications-comparison/","sensorWidthMm":35.995,"sensorHeightMm":24.097,"pitchSource":"manufacturer stated nominal pixel pitch","sensorSizeSource":"derived nominal pixel pitch × stated resolution","recommendationGroup":"deep-sky-cooled","id":"cQHY367C%20PRO"},{"name":"QHY5III568M","pix":2.74,"w":2472,"h":2064,"manufacturer":"QHYCCD","color":"mono","sensor":"IMX568","use":"planetary/guiding","sourceURL":"https://www.qhyccd.com/specifications-comparison/","sensorWidthMm":6.773,"sensorHeightMm":5.655,"pitchSource":"manufacturer stated nominal pixel pitch","sensorSizeSource":"derived nominal pixel pitch × stated resolution","recommendationGroup":"planetary","id":"cQHY5III568M"},{"name":"QHY5III568C","pix":2.74,"w":2472,"h":2064,"manufacturer":"QHYCCD","color":"color","sensor":"IMX568","use":"planetary/guiding","sourceURL":"https://www.qhyccd.com/specifications-comparison/","sensorWidthMm":6.773,"sensorHeightMm":5.655,"pitchSource":"manufacturer stated nominal pixel pitch","sensorSizeSource":"derived nominal pixel pitch × stated resolution","recommendationGroup":"planetary","id":"cQHY5III568C"},{"name":"QHY5III715C","pix":1.45,"w":3840,"h":2192,"manufacturer":"QHYCCD","color":"color","sensor":"IMX715","use":"planetary/guiding","sourceURL":"https://www.qhyccd.com/specifications-comparison/","sensorWidthMm":5.568,"sensorHeightMm":3.178,"pitchSource":"manufacturer stated nominal pixel pitch","sensorSizeSource":"derived nominal pixel pitch × stated resolution","recommendationGroup":"planetary","id":"cQHY5III715C"},{"name":"QHY5III678M","pix":2,"w":3856,"h":2180,"manufacturer":"QHYCCD","color":"mono","sensor":"IMX678","use":"planetary/guiding","sourceURL":"https://www.qhyccd.com/specifications-comparison/","sensorWidthMm":7.712,"sensorHeightMm":4.36,"pitchSource":"manufacturer stated nominal pixel pitch","sensorSizeSource":"derived nominal pixel pitch × stated resolution","recommendationGroup":"planetary","id":"cQHY5III678M"},{"name":"QHY5III678C","pix":2,"w":3856,"h":2180,"manufacturer":"QHYCCD","color":"color","sensor":"IMX678","use":"planetary/guiding","sourceURL":"https://www.qhyccd.com/specifications-comparison/","sensorWidthMm":7.712,"sensorHeightMm":4.36,"pitchSource":"manufacturer stated nominal pixel pitch","sensorSizeSource":"derived nominal pixel pitch × stated resolution","recommendationGroup":"planetary","id":"cQHY5III678C"},{"name":"QHY5III200M","pix":4,"w":1920,"h":1080,"manufacturer":"QHYCCD","color":"mono","sensor":"SC2210","use":"guiding","sourceURL":"https://www.qhyccd.com/specifications-comparison/","sensorWidthMm":7.68,"sensorHeightMm":4.32,"pitchSource":"manufacturer stated nominal pixel pitch","sensorSizeSource":"derived nominal pixel pitch × stated resolution","recommendationGroup":"guiding","id":"cQHY5III200M"},{"name":"QHY5III585C","pix":2.9,"w":3856,"h":2180,"manufacturer":"QHYCCD","color":"color","sensor":"IMX585","use":"planetary/guiding","sourceURL":"https://www.qhyccd.com/specifications-comparison/","sensorWidthMm":11.182,"sensorHeightMm":6.322,"pitchSource":"manufacturer stated nominal pixel pitch","sensorSizeSource":"derived nominal pixel pitch × stated resolution","recommendationGroup":"planetary","id":"cQHY5III585C"},{"name":"QHY5III462M","pix":2.9,"w":1920,"h":1080,"manufacturer":"QHYCCD","color":"mono","sensor":"IMX462","use":"planetary/guiding","sourceURL":"https://www.qhyccd.com/specifications-comparison/","sensorWidthMm":5.568,"sensorHeightMm":3.132,"pitchSource":"manufacturer stated nominal pixel pitch","sensorSizeSource":"derived nominal pixel pitch × stated resolution","recommendationGroup":"planetary","id":"cQHY5III462M"},{"name":"QHY5III462C","pix":2.9,"w":1920,"h":1080,"manufacturer":"QHYCCD","color":"color","sensor":"IMX462","use":"planetary/guiding","sourceURL":"https://www.qhyccd.com/specifications-comparison/","sensorWidthMm":5.568,"sensorHeightMm":3.132,"pitchSource":"manufacturer stated nominal pixel pitch","sensorSizeSource":"derived nominal pixel pitch × stated resolution","recommendationGroup":"planetary","id":"cQHY5III462C"},{"name":"QHY5III485C","pix":2.9,"w":3864,"h":2180,"manufacturer":"QHYCCD","color":"color","sensor":"IMX485","use":"planetary/guiding","sourceURL":"https://www.qhyccd.com/specifications-comparison/","sensorWidthMm":11.206,"sensorHeightMm":6.322,"pitchSource":"manufacturer stated nominal pixel pitch","sensorSizeSource":"derived nominal pixel pitch × stated resolution","recommendationGroup":"planetary","id":"cQHY5III485C"},{"name":"QHY5III174M","pix":5.86,"w":1920,"h":1200,"manufacturer":"QHYCCD","color":"mono","sensor":"IMX174","use":"planetary/guiding","sourceURL":"https://www.qhyccd.com/specifications-comparison/","sensorWidthMm":11.251,"sensorHeightMm":7.032,"pitchSource":"manufacturer stated nominal pixel pitch","sensorSizeSource":"derived nominal pixel pitch × stated resolution","recommendationGroup":"planetary","id":"cQHY5III174M"},{"name":"QHY268M PH","pix":3.76,"w":6252,"h":4176,"manufacturer":"QHYCCD","color":"mono","sensor":"IMX571","use":"cooled DSO","sourceURL":"https://www.qhyccd.com/astronomical-camera-qhy268/","sensorWidthMm":23.508,"sensorHeightMm":15.702,"pitchSource":"manufacturer stated nominal pixel pitch","sensorSizeSource":"derived nominal pixel pitch × stated resolution","recommendationGroup":"deep-sky-cooled","id":"cQHY268M%20PH"},{"name":"QHY268C PH","pix":3.76,"w":6252,"h":4176,"manufacturer":"QHYCCD","color":"color","sensor":"IMX571","use":"cooled DSO","sourceURL":"https://www.qhyccd.com/astronomical-camera-qhy268/","sensorWidthMm":23.508,"sensorHeightMm":15.702,"pitchSource":"manufacturer stated nominal pixel pitch","sensorSizeSource":"derived nominal pixel pitch × stated resolution","recommendationGroup":"deep-sky-cooled","id":"cQHY268C%20PH"},{"name":"ATR585M","pix":2.9,"w":3840,"h":2160,"manufacturer":"ToupTek","color":"mono","sensor":"IMX585","use":"cooled DSO","sourceURL":"https://www.touptekastro.com/products/atr585m","sensorWidthMm":11.136,"sensorHeightMm":6.264,"pitchSource":"manufacturer stated nominal pixel pitch","sensorSizeSource":"derived nominal pixel pitch × stated resolution","recommendationGroup":"deep-sky-cooled","id":"cATR585M"},{"name":"ATR2600C","pix":3.76,"w":6224,"h":4168,"manufacturer":"ToupTek","color":"color","sensor":"IMX571","use":"cooled DSO","sourceURL":"https://www.touptekastro.com/products/atr2600c","sensorWidthMm":23.402,"sensorHeightMm":15.672,"pitchSource":"manufacturer stated nominal pixel pitch","sensorSizeSource":"derived nominal pixel pitch × stated resolution","recommendationGroup":"deep-sky-cooled","id":"cATR2600C"},{"name":"ASI662MM","pix":2.9,"w":1920,"h":1080,"manufacturer":"ZWO","color":"mono","sensor":"IMX662","use":"planetary","sourceURL":"https://www.zwoastro.com/product/asi662mc/","sensorWidthMm":5.568,"sensorHeightMm":3.132,"pitchSource":"manufacturer stated nominal pixel pitch","sensorSizeSource":"derived nominal pixel pitch × stated resolution","recommendationGroup":"planetary","id":"cASI662MM"},{"name":"ASI662MC","pix":2.9,"w":1920,"h":1080,"manufacturer":"ZWO","color":"color","sensor":"IMX662","use":"planetary","sourceURL":"https://www.zwoastro.com/product/asi662mc/","sensorWidthMm":5.568,"sensorHeightMm":3.132,"pitchSource":"manufacturer stated nominal pixel pitch","sensorSizeSource":"derived nominal pixel pitch × stated resolution","recommendationGroup":"planetary","id":"cASI662MC"},{"name":"ASI676MM","pix":2,"w":3552,"h":3552,"manufacturer":"ZWO","color":"mono","sensor":"IMX676","use":"planetary/allsky","sourceURL":"https://www.zwoastro.com/product/asi676/","sensorWidthMm":7.104,"sensorHeightMm":7.104,"pitchSource":"manufacturer stated nominal pixel pitch","sensorSizeSource":"derived nominal pixel pitch × stated resolution","recommendationGroup":"planetary","id":"cASI676MM"},{"name":"ASI676MC","pix":2,"w":3552,"h":3552,"manufacturer":"ZWO","color":"color","sensor":"IMX676","use":"planetary/allsky","sourceURL":"https://www.zwoastro.com/product/asi676/","sensorWidthMm":7.104,"sensorHeightMm":7.104,"pitchSource":"manufacturer stated nominal pixel pitch","sensorSizeSource":"derived nominal pixel pitch × stated resolution","recommendationGroup":"planetary","id":"cASI676MC"},{"name":"ASI678MM","pix":2,"w":3840,"h":2160,"manufacturer":"ZWO","color":"mono","sensor":"IMX678","use":"planetary","sourceURL":"https://us.zwoastro.com/products/zwo-asi678mc","sensorWidthMm":7.68,"sensorHeightMm":4.32,"pitchSource":"manufacturer stated nominal pixel pitch","sensorSizeSource":"derived nominal pixel pitch × stated resolution","recommendationGroup":"planetary","id":"cASI678MM"},{"name":"ASI678MC","pix":2,"w":3840,"h":2160,"manufacturer":"ZWO","color":"color","sensor":"IMX678","use":"planetary","sourceURL":"https://us.zwoastro.com/products/zwo-asi678mc","sensorWidthMm":7.68,"sensorHeightMm":4.32,"pitchSource":"manufacturer stated nominal pixel pitch","sensorSizeSource":"derived nominal pixel pitch × stated resolution","recommendationGroup":"planetary","id":"cASI678MC"},{"name":"ASI183MM Pro","pix":2.4,"w":5496,"h":3672,"manufacturer":"ZWO","color":"mono","sensor":"IMX183","use":"cooled DSO","sourceURL":"https://www.zwoastro.com/product/asi183/","sensorWidthMm":13.19,"sensorHeightMm":8.813,"pitchSource":"manufacturer stated nominal pixel pitch","sensorSizeSource":"derived nominal pixel pitch × stated resolution","recommendationGroup":"deep-sky-cooled","id":"cASI183MM%20Pro"},{"name":"ASI183MC Pro","pix":2.4,"w":5496,"h":3672,"manufacturer":"ZWO","color":"color","sensor":"IMX183","use":"cooled DSO","sourceURL":"https://www.zwoastro.com/product/asi183/","sensorWidthMm":13.19,"sensorHeightMm":8.813,"pitchSource":"manufacturer stated nominal pixel pitch","sensorSizeSource":"derived nominal pixel pitch × stated resolution","recommendationGroup":"deep-sky-cooled","id":"cASI183MC%20Pro"},{"name":"ASI294MM Pro (bin1)","pix":2.3,"w":8288,"h":5644,"manufacturer":"ZWO","color":"mono","sensor":"IMX492","use":"cooled DSO bin1","sourceURL":"https://us.zwoastro.com/products/asi294","sensorWidthMm":19.062,"sensorHeightMm":12.981,"pitchSource":"manufacturer stated nominal pixel pitch","sensorSizeSource":"derived nominal pixel pitch × stated resolution","recommendationGroup":"deep-sky-cooled","id":"cASI294MM%20Pro%20(bin1)"},{"name":"ASI1600MM Pro","pix":3.8,"w":4656,"h":3520,"manufacturer":"ZWO","color":"mono","sensor":"4/3 CMOS","use":"cooled DSO","sourceURL":"https://i.zwoastro.com/zwo-website/manuals/ASI1600_Manual_EN_V1.5.pdf","sensorWidthMm":17.693,"sensorHeightMm":13.376,"pitchSource":"manufacturer stated nominal pixel pitch","sensorSizeSource":"derived nominal pixel pitch × stated resolution","recommendationGroup":"deep-sky-cooled","id":"cASI1600MM%20Pro"},{"name":"EOS R5","pix":4.39,"w":8192,"h":5464,"manufacturer":"Canon","color":"color","sensor":"CMOS","use":"mirrorless","sourceURL":"https://cam.start.canon/en/C003/manual/html/UG-09_Reference_0100.html","sensorWidthMm":36,"sensorHeightMm":24,"pitchSource":"derived from manufacturer nominal sensor width / recorded RAW or full-size image width; approximate","sensorSizeSource":"manufacturer nominal sensor dimensions","recommendationGroup":"mirrorless","id":"cEOS%20R5"},{"name":"EOS R5 Mark II","pix":4.39,"w":8192,"h":5464,"manufacturer":"Canon","color":"color","sensor":"CMOS","use":"mirrorless","sourceURL":"https://cam.start.canon/en/C017/manual/html/UG-10_Reference_0110.html","sensorWidthMm":36,"sensorHeightMm":24,"pitchSource":"derived from manufacturer nominal sensor width / recorded RAW or full-size image width; approximate","sensorSizeSource":"manufacturer nominal sensor dimensions","recommendationGroup":"mirrorless","id":"cEOS%20R5%20Mark%20II"},{"name":"EOS R6","pix":6.56,"w":5472,"h":3648,"manufacturer":"Canon","color":"color","sensor":"CMOS","use":"mirrorless","sourceURL":"https://cam.start.canon/en/C004/manual/html/UG-09_Reference_0100.html","sensorWidthMm":35.9,"sensorHeightMm":23.9,"pitchSource":"derived from manufacturer nominal sensor width / recorded RAW or full-size image width; approximate","sensorSizeSource":"manufacturer nominal sensor dimensions","recommendationGroup":"mirrorless","id":"cEOS%20R6"},{"name":"EOS R6 Mark II","pix":6,"w":6000,"h":4000,"manufacturer":"Canon","color":"color","sensor":"CMOS","use":"mirrorless","sourceURL":"https://cam.start.canon/en/C012/manual/html/UG-10_Reference_0100.html","sensorWidthMm":36,"sensorHeightMm":24,"pitchSource":"derived from manufacturer nominal sensor width / recorded RAW or full-size image width; approximate","sensorSizeSource":"manufacturer nominal sensor dimensions","recommendationGroup":"mirrorless","id":"cEOS%20R6%20Mark%20II"},{"name":"EOS R7","pix":3.2,"w":6960,"h":4640,"manufacturer":"Canon","color":"color","sensor":"CMOS","use":"mirrorless","sourceURL":"https://cam.start.canon/en/C005/manual/html/UG-10_Reference_0100.html","sensorWidthMm":22.3,"sensorHeightMm":14.8,"pitchSource":"derived from manufacturer nominal sensor width / recorded RAW or full-size image width; approximate","sensorSizeSource":"manufacturer nominal sensor dimensions","recommendationGroup":"mirrorless","id":"cEOS%20R7"},{"name":"Z 6","pix":5.94,"w":6048,"h":4024,"manufacturer":"Nikon","color":"color","sensor":"CMOS","use":"mirrorless","sourceURL":"https://onlinemanual.nikonimglib.com/z7_z6/en/14_technical_notes_06.html","sensorWidthMm":35.9,"sensorHeightMm":23.9,"pitchSource":"derived from manufacturer nominal sensor width / recorded RAW or full-size image width; approximate","sensorSizeSource":"manufacturer nominal sensor dimensions","recommendationGroup":"mirrorless","id":"cZ%206"},{"name":"Z 7","pix":4.35,"w":8256,"h":5504,"manufacturer":"Nikon","color":"color","sensor":"CMOS","use":"mirrorless","sourceURL":"https://onlinemanual.nikonimglib.com/z7_z6/en/14_technical_notes_06.html","sensorWidthMm":35.9,"sensorHeightMm":23.9,"pitchSource":"derived from manufacturer nominal sensor width / recorded RAW or full-size image width; approximate","sensorSizeSource":"manufacturer nominal sensor dimensions","recommendationGroup":"mirrorless","id":"cZ%207"},{"name":"Z 6II","pix":5.94,"w":6048,"h":4024,"manufacturer":"Nikon","color":"color","sensor":"CMOS","use":"mirrorless","sourceURL":"https://onlinemanual.nikonimglib.com/z7II_z6II/en/15_technical_notes_08.html","sensorWidthMm":35.9,"sensorHeightMm":23.9,"pitchSource":"derived from manufacturer nominal sensor width / recorded RAW or full-size image width; approximate","sensorSizeSource":"manufacturer nominal sensor dimensions","recommendationGroup":"mirrorless","id":"cZ%206II"},{"name":"Z 7II","pix":4.35,"w":8256,"h":5504,"manufacturer":"Nikon","color":"color","sensor":"CMOS","use":"mirrorless","sourceURL":"https://onlinemanual.nikonimglib.com/z7II_z6II/en/15_technical_notes_08.html","sensorWidthMm":35.9,"sensorHeightMm":23.9,"pitchSource":"derived from manufacturer nominal sensor width / recorded RAW or full-size image width; approximate","sensorSizeSource":"manufacturer nominal sensor dimensions","recommendationGroup":"mirrorless","id":"cZ%207II"},{"name":"D850","pix":4.35,"w":8256,"h":5504,"manufacturer":"Nikon","color":"color","sensor":"CMOS","use":"DSLR","sourceURL":"https://onlinemanual.nikonimglib.com/d850/en/19_technical_notes_11.html","sensorWidthMm":35.9,"sensorHeightMm":23.9,"pitchSource":"derived from manufacturer nominal sensor width / recorded RAW or full-size image width; approximate","sensorSizeSource":"manufacturer nominal sensor dimensions","recommendationGroup":"DSLR","id":"cD850"},{"name":"α7 III","pix":5.93,"w":6000,"h":4000,"manufacturer":"Sony","color":"color","sensor":"CMOS","use":"mirrorless","sourceURL":"https://www.sony.com/electronics/support/e-mount-body-ilce-7-series/ilce-7m3/specifications","sensorWidthMm":35.6,"sensorHeightMm":23.8,"pitchSource":"derived from manufacturer nominal sensor width / recorded RAW or full-size image width; approximate","sensorSizeSource":"manufacturer nominal sensor dimensions","recommendationGroup":"mirrorless","id":"c%CE%B17%20III"},{"name":"α7R IV","pix":3.76,"w":9504,"h":6336,"manufacturer":"Sony","color":"color","sensor":"CMOS","use":"mirrorless","sourceURL":"https://www.sony.com/en-tn/electronics/interchangeable-lens-cameras/ilce-7rm4/specifications","sensorWidthMm":35.7,"sensorHeightMm":23.8,"pitchSource":"derived from manufacturer nominal sensor width / recorded RAW or full-size image width; approximate","sensorSizeSource":"manufacturer nominal sensor dimensions","recommendationGroup":"mirrorless","id":"c%CE%B17R%20IV"},{"name":"α7R V","pix":3.76,"w":9504,"h":6336,"manufacturer":"Sony","color":"color","sensor":"CMOS","use":"mirrorless","sourceURL":"https://www.sony.com/electronics/support/e-mount-body/ilce-7rm5/specifications","sensorWidthMm":35.7,"sensorHeightMm":23.8,"pitchSource":"derived from manufacturer nominal sensor width / recorded RAW or full-size image width; approximate","sensorSizeSource":"manufacturer nominal sensor dimensions","recommendationGroup":"mirrorless","id":"c%CE%B17R%20V"}];
+  const customScope = "s-custom", customCamera = "c-custom";
+  const scopeById = new Map(scopes.map(m => [m.id, m]));
+  const cameraById = new Map(cameras.map(m => [m.id, m]));
+  const legacyScope = i => i === 11 ? customScope : i>=0&&i<11 ? scopes[i]?.id : undefined;
+  const legacyCamera = i => i === 8 ? customCamera : i>=0&&i<8 ? cameras[i]?.id : undefined;
+  const ownId = g => "o:" + encodeURIComponent(JSON.stringify([g.name,+g.focal,+g.pixel,+g.width,+g.height]));
+  const pairId = (s,c) => "p:" + s + "|" + c;
+  const splitPair = id => typeof id === "string" && id.startsWith("p:") ? id.slice(2).split("|") : [];
   const modes = {
     // framing, resolution, speed, sampling
     Balanced: [0.32, 0.22, 0.28, 0.18],
@@ -37,6 +26,23 @@ function mountPNAdvisor(api) {
   try {
     saved = JSON.parse(localStorage.getItem(key)) || {};
   } catch {}
+  // The old numeric choices used 11 / 8 for Custom; never reinterpret them
+  // as newly inserted manufacturer models.
+  if (saved.catalogVersion !== 2) {
+    if (/^\d+$/.test(String(saved.scope))) saved.scope = legacyScope(+saved.scope) || "*";
+    if (/^\d+$/.test(String(saved.camera))) saved.camera = legacyCamera(+saved.camera) || "*";
+    const pair = String(saved.rig || "").match(/^p(\d+)-(\d+)$/);
+    if (pair) {
+      saved.reverseScope = legacyScope(+pair[1]) || scopes[0].id;
+      saved.reverseCamera = legacyCamera(+pair[2]) || cameras[0].id;
+      saved.rig = "catalog";
+    } else if (/^o\d+$/.test(String(saved.rig))) {
+      const gear = api.gear()[+saved.rig.slice(1)];
+      if (gear) saved.rig = ownId(gear);
+      else delete saved.rig;
+    }
+    saved.catalogVersion = 2;
+  }
   const esc = (v) =>
     String(v).replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt(0) + ";");
   const fmt = (v, d = 1) =>
@@ -93,6 +99,25 @@ function mountPNAdvisor(api) {
     `<label>${label}<input name="${k}" type="number" step="${["width", "height"].includes(k) ? 1 : "any"}" min="${min}" max="${max}" ${optional ? "" : "required"} value="${esc(saved[k] ?? v)}"></label>`;
   const choice = (k, label, list, v) =>
     `<label>${label}<select name="${k}">${list.map(([id, n]) => `<option value="${esc(id)}" ${String(saved[k] ?? v) === String(id) ? "selected" : ""}>${esc(n)}</option>`).join("")}</select></label>`;
+  function modelOptions(list,custom,all,selected){
+    const option=(id,name)=>`<option value="${esc(id)}" ${String(id)===String(selected)?"selected":""}>${esc(name)}</option>`;
+    const groups=new Map();
+    for(const m of list){if(!groups.has(m.manufacturer))groups.set(m.manufacturer,[]);groups.get(m.manufacturer).push(m);}
+    return (all?option("*",t("すべて","All")):"")+[...groups].sort(([a],[b])=>a.localeCompare(b)).map(([brand,models])=>`<optgroup label="${esc(brand)}">${models.map(m=>option(m.id,m.name)).join("")}</optgroup>`).join("")+option(custom,t("任意入力","Custom"));
+  }
+  const modelChoice=(k,label,list,custom,all,def)=>`<label>${label}<select name="${k}">${modelOptions(list,custom,all,saved[k]??def)}</select></label>`;
+  let scopeMenuKey="",cameraMenuKey="";
+  function updateCatalogMenus(c){
+    const scopeList=scopes.filter(m=>fitsScope(m,c)||m.id===c.scope);
+    // Keep an explicit planetary/guiding selection accessible regardless of
+    // the initial recommendation subset. Manufacturer/color/size filters apply.
+    const camList=cameras.filter(m=>fitsCamera(m,{...c,cameraPurpose:"all"})||m.id===c.camera);
+    const sk=JSON.stringify([api.ja(),scopeList.map(m=>m.id),c.scope]);
+    const ck=JSON.stringify([api.ja(),camList.map(m=>m.id),c.camera]);
+    const s=root.querySelector("[name=scope]"),m=root.querySelector("[name=camera]");
+    if(sk!==scopeMenuKey){s.innerHTML=modelOptions(scopeList,customScope,true,c.scope);scopeMenuKey=sk;}
+    if(ck!==cameraMenuKey){m.innerHTML=modelOptions(camList,customCamera,true,c.camera);cameraMenuKey=ck;}
+  }
   const check = (k, label) =>
     `<label class="check"><input type="checkbox" name="${k}" ${saved[k] ? "checked" : ""}>${label}</label>`;
   function conditions(c) {
@@ -218,41 +243,76 @@ function mountPNAdvisor(api) {
     }
     return best;
   }
-  function builds(c) {
-    const own = api.gear().map((g, i) => ({
-      name: g.name,
-      D: c["D" + i],
-      f: g.focal,
-      pix: g.pixel,
-      w: g.width,
-      h: g.height,
-      own: true,
-      id: "o" + i,
-    }));
-    const optics = [...scopes, ["Custom", c.dia, c.focal]],
-      sensors = [...cameras, ["Custom", c.pixel, c.width, c.height]];
-    const rigs = [];
-    optics.forEach(([name, D, f], i) =>
-      sensors.forEach(([cam, pix, w, h], j) => {
-        if (
-          (c.scope === "*" || +c.scope === i) &&
-          (c.camera === "*" || +c.camera === j)
-        ) {
-          rigs.push({
-            name: name + " + " + cam + (c.factor === 1 ? "" : " ×" + c.factor),
-            D,
-            f: f * c.factor,
-            pix,
-            w,
-            h,
-            id: "p" + i + "-" + j,
-          });
-        }
-      }),
-    );
-    return [...own, ...rigs].filter((e) =>
-      [e.D, e.f, e.pix, e.w, e.h].every((x) => x > 0),
-    );
+  const opticGroup = m => /refractor/i.test(m.opticalType) ? "refractor" :
+    /Newtonian/i.test(m.opticalType) ? "newtonian" :
+    /astrograph/i.test(m.opticalType) ? "astrograph" : "cassegrain";
+  const apertureGroup = d => d < 80 ? "small" : d < 130 ? "medium" : d < 200 ? "large" : "very-large";
+  const focalGroup = n => n < 3.5 ? "fast" : n < 6 ? "medium" : n < 8 ? "slow" : "very-slow";
+  const sensorGroup = m => {
+    const diagonal = Math.hypot(m.pix*m.w/1000,m.pix*m.h/1000);
+    return diagonal >= 46 ? "medium-format" : diagonal >= 39 ? "full-frame" :
+      diagonal >= 25 ? "aps-c" : diagonal >= 18 ? "four-thirds" :
+      diagonal >= 12 ? "one-inch" : "small";
+  };
+  const deepGroups = new Set(["deep-sky-cooled","deep-sky","DSLR","mirrorless"]);
+  function fitsScope(m,c){
+    return (c.scopeMaker === "*" || c.scopeMaker === m.manufacturer) &&
+      (c.opticalType === "*" || c.opticalType === opticGroup(m)) &&
+      (c.apertureBand === "*" || c.apertureBand === apertureGroup(m.D)) &&
+      (c.focalBand === "*" || c.focalBand === focalGroup(m.f*c.factor/m.D));
+  }
+  function fitsCamera(m,c){
+    return (c.cameraMaker === "*" || c.cameraMaker === m.manufacturer) &&
+      (c.cameraColor === "*" || m.color === "both" || c.cameraColor === m.color) &&
+      (c.sensorBand === "*" || c.sensorBand === sensorGroup(m)) &&
+      (c.cameraPurpose === "all" || deepGroups.has(m.recommendationGroup) ||
+       c.cameraPurpose === "deepLucky" && m.recommendationGroup === "lucky-imaging");
+  }
+  function buildOwn(c){
+    return api.gear().map((g,i)=>({name:g.name,D:+c["D"+i],f:+g.focal,pix:+g.pixel,w:+g.width,h:+g.height,own:true,id:ownId(g)}))
+      .filter(validRig);
+  }
+  const validRig = e => [e.D,e.f,e.pix,e.w,e.h].every(x=>Number.isFinite(x)&&x>0);
+  function preset(sid,cid,c){
+    const s = sid===customScope?{id:customScope,name:t("任意鏡筒","Custom scope"),D:c.dia,f:c.focal}:scopeById.get(sid);
+    const m = cid===customCamera?{id:customCamera,name:t("任意カメラ","Custom camera"),pix:c.pixel,w:c.width,h:c.height}:cameraById.get(cid);
+    if(!s||!m)return null;
+    const e={name:s.name+" + "+m.name+(c.factor===1?"":" ×"+c.factor),D:s.D,f:s.f*c.factor,pix:m.pix,w:m.w,h:m.h,id:pairId(sid,cid),scopeMeta:s,cameraMeta:m};
+    return validRig(e)?e:null;
+  }
+  let catalogCacheKey="",catalogCache=[];
+  function buildCatalog(c){
+    const keys=["scope","camera","scopeMaker","opticalType","apertureBand","focalBand","cameraMaker","cameraColor","sensorBand","cameraPurpose","factor","dia","focal","pixel","width","height"];
+    const ck=JSON.stringify([api.ja(),...keys.map(k=>c[k])]);
+    if(ck===catalogCacheKey)return catalogCache;
+    const optics=c.scope===customScope?[customScope]:scopes.filter(m=>(c.scope==="*"||c.scope===m.id)&&fitsScope(m,c)).map(m=>m.id);
+    // A specifically selected camera is available even for guiding/planetary use;
+    // the default recommendation group only filters when All is selected.
+    const sensors=c.camera===customCamera?[customCamera]:cameras.filter(m=>(c.camera==="*"||c.camera===m.id)&&fitsCamera(m,c.camera==="*"?c:{...c,cameraPurpose:"all"})).map(m=>m.id);
+    catalogCacheKey=ck;
+    catalogCache=optics.flatMap(sid=>sensors.map(cid=>preset(sid,cid,c))).filter(Boolean);
+    return catalogCache;
+  }
+  function imageCircleWarning(e,c){
+    const s=e.scopeMeta;
+    if(!s||c.factor!==1||!(s.imageCircle>0))return "";
+    const diagonal=Math.hypot(e.pix*e.w/1000,e.pix*e.h/1000);
+    if(diagonal<=s.imageCircle+.05)return "";
+    return s.usableField&&diagonal<=s.usableField+.05?
+      t("最適像円を超える","Beyond optimal image circle"):
+      t("公称像円を超える","Beyond specified image circle");
+  }
+  function uniqueGeometry(items){
+    // Same scope and effectively identical pixel pitch / sensor dimensions.
+    // Keep every model available via selection; group only ranking display.
+    const groups=new Map();
+    for(const r of items){
+      const e=r.e, key=[e.scopeMeta?.id,e.f,e.pix.toFixed(2),(e.w*e.pix/1000).toFixed(1),(e.h*e.pix/1000).toFixed(1)].join("|");
+      const prior=groups.get(key);
+      if(prior){prior.similar=(prior.similar||0)+1;continue;}
+      groups.set(key,r);
+    }
+    return [...groups.values()];
   }
   function metric(p, c) {
     const k = p.id + "|" + c.alt + "|" + c.moon;
@@ -406,21 +466,19 @@ function mountPNAdvisor(api) {
       t("登録機材", "My equipment"),
       t("機材を探す", "Find equipment"),
     ];
-    const options = (list) => [
-      ["*", t("すべて", "All")],
-      ...[...list, [t("任意入力", "Custom")]].map(([n], i) => [i, n]),
-    ];
+    scopeMenuKey=cameraMenuKey="";
+    const makers = list => [["*",t("すべて","All")],...[...new Set(list.map(m=>m.manufacturer))].sort().map(m=>[m,m])];
     const diameters = api
       .gear()
       .map((g, i) => {
-        const match = [...scopes, ["R150S", 150], ["Sigma 600mm F8", 75]].find(
-          ([n]) =>
+        const match = [...scopes,{name:"R150S",D:150},{name:"Sigma 600mm F8",D:75}].find(
+          ({name:n}) =>
             g.name.toLowerCase().includes(n.toLowerCase()) ||
             (["HAC125DX", "R200SS", "MAK127"].includes(n.split(" ").at(-1)) &&
               g.name.toLowerCase().includes(n.split(" ").at(-1).toLowerCase())),
         );
         const id = "aperture:" + g.name + "|" + g.focal;
-        saved["D" + i] = saved[id] ?? match?.[1] ?? "";
+        saved["D" + i] = saved[id] ?? match?.D ?? "";
         return field(
           "D" + i,
           esc(g.name) + " · mm",
@@ -482,6 +540,11 @@ function mountPNAdvisor(api) {
   #pnAdvisor #ia-reverse{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end}
   #pnAdvisor #ia-reverse input{font-size:13px}
   #pnAdvisor #ia-reverse label{font-size:13px}
+  #pnAdvisor #ia-reverse-models{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  #pnAdvisor #ia-catalog-controls{background:#101f31;padding:10px 12px;border-radius:8px;margin:0 0 12px}
+  #pnAdvisor #ia-catalog-controls .grid{margin:6px 0}
+  #pnAdvisor .small-note{font-size:11px;color:#b7ccdf}
+  @media(max-width:430px){#pnAdvisor #ia-reverse-models,#pnAdvisor #ia-catalog-controls .grid{grid-template-columns:1fr}}
   #pnAdvisor #ia-title{max-width:52%;overflow-wrap:anywhere}
   #pnAdvisor header{flex-wrap:nowrap}
   #pnAdvisor .grid{grid-template-columns:repeat(auto-fit,minmax(min(145px,100%),1fr))}
@@ -500,6 +563,23 @@ function mountPNAdvisor(api) {
     "Balanced",
   )}
   <button id="ia-config" aria-expanded="false" aria-controls="ia-settings">${t("条件を変更", "Settings")}</button></div>
+  <section id="ia-catalog-controls" hidden>
+  <div class="grid">
+  ${modelChoice("scope",t("鏡筒","Scope"),scopes,customScope,true,"*")}
+  ${modelChoice("camera",t("カメラ","Camera"),cameras,customCamera,true,"*")}
+  </div>
+  <details id="ia-catalog-filters"><summary>${t("絞り込み","Filters")}</summary><div class="grid">
+  ${choice("scopeMaker",t("鏡筒メーカー","Scope maker"),makers(scopes),"*")}
+  ${choice("opticalType",t("光学方式","Optics"),[["*",t("すべて","All")],["refractor",t("屈折","Refractor")],["newtonian",t("ニュートン","Newtonian")],["astrograph",t("アストログラフ","Astrograph")],["cassegrain",t("カセグレン系","Cassegrain")]],"*")}
+  ${choice("apertureBand",t("口径 mm","Aperture mm"),[["*",t("すべて","All")],["small","<80"],["medium","80–129"],["large","130–199"],["very-large","≥200"]],"*")}
+  ${choice("focalBand",t("F値","f-number"),[["*",t("すべて","All")],["fast","<3.5"],["medium","3.5–<6"],["slow","6–<8"],["very-slow","≥8"]],"*")}
+  ${choice("cameraMaker",t("カメラメーカー","Camera maker"),makers(cameras),"*")}
+  ${choice("cameraColor",t("色方式","Color"),[["*",t("すべて","All")],["color",t("カラー","Color")],["mono",t("モノクロ","Mono")]],"*")}
+  ${choice("sensorBand",t("センサー","Sensor"),[["*",t("すべて","All")],["small",t("小型","Small")],["one-inch","1″"],["four-thirds","4/3″"],["aps-c","APS-C"],["full-frame",t("フルサイズ","Full frame")],["medium-format",t("中判","Medium format")]],"*")}
+  ${choice("cameraPurpose",t("用途","Use"),[["deep",t("深空・一般","Deep sky / general")],["deepLucky",t("短秒露光も含む","Include lucky imaging")],["all",t("全用途","All uses")]],"deep")}
+  </div></details>
+  <p class="small-note">${t("寸法による比較．接続・合焦・補正範囲は別途確認．","Geometry comparison; verify adapters, focus and correction separately.")}</p>
+  </section>
   <div id="ia-settings" hidden><div class="grid">
   ${field("seeing", t("シーイング ″", "Seeing ″"), 2.5, 0.1, 30)}
   ${field("guide", t("追尾誤差 FWHM ″", "Guiding FWHM ″"), 0.5, 0, 30)}
@@ -514,12 +594,11 @@ function mountPNAdvisor(api) {
   ${field("sh", t("センサー短辺 mm", "Sensor short mm"), 15.7, 1, 100)}</div></details>
   <details id="ia-own"><summary>${t("登録機材の有効口径を入力・確認", "Check aperture of saved setups")}</summary>
   <p>${t("口径・センサー寸法が未入力の機材は除外します．画素数は機材登録画面で設定します．", "Incomplete rigs are omitted. Set sensor dimensions in Equipment.")}</p><div class="grid">${diameters}</div></details>
-  <details id="ia-presets"><summary>${t("機種の絞り込み・任意の光学系とカメラ", "Filter models or enter custom specifications")}</summary><div class="grid">
-  ${choice("scope", t("鏡筒", "Scope"), options(scopes), "*")}${choice("camera", t("カメラ", "Camera"), options(cameras), "*")}
-  ${field("factor", t("レデューサー／バロー倍率", "Reducer / Barlow ×"), 1, 0.1, 10)}
-  </div><div class="grid">${field("dia", "Custom D mm", 200, 1, 5000)}${field("focal", "Custom f mm", 1000, 5, 50000)}
-  ${field("pixel", "Custom µm", 3.76, 0.1, 50)}${field("width", "Custom W px", 4000, 1, 100000)}${field("height", "Custom H px", 3000, 1, 100000)}</div>
-  <p>${t("倍率は探索用の全鏡筒に適用します．寸法上の比較です．接続，補正範囲，周辺減光，合焦，可搬重量は別途確認してください．", "Multiplier applies to all explorer optics. Check adapters, image circle, vignetting, focus and mount capacity separately.")}</p></details>
+  <details id="ia-presets"><summary>${t("補正倍率・任意機材", "Multiplier / custom equipment")}</summary><div class="grid">
+  ${field("factor", t("補正倍率 ×", "Reducer / Barlow ×"), 1, 0.1, 10)}
+  </div><div class="grid">${field("dia", t("任意口径 mm","Custom aperture mm"), 200, 1, 5000)}${field("focal", t("任意焦点距離 mm","Custom focal length mm"), 1000, 5, 50000)}
+  ${field("pixel", t("任意画素 µm","Custom pixel µm"), 3.76, 0.1, 50)}${field("width", t("長辺 px","Width px"), 4000, 1, 100000)}${field("height", t("短辺 px","Height px"), 3000, 1, 100000)}</div>
+  <p>${t("倍率は市販・任意鏡筒に適用．補正後の像円は未評価．", "Multiplier applies to catalog/custom optics; corrected image circle unknown.")}</p></details>
   <details><summary>${t("フィルター・露光計算・ハローの仮定", "Passband, exposure and halo assumptions")}</summary>
   <div class="grid">${choice(
     "line",
@@ -546,7 +625,11 @@ function mountPNAdvisor(api) {
   ${check("within", t("撮影枠と観測可能時間内に完了", "Fits budget and night"))}
   ${check("fits", t("単写画角内のみ", "Fits one frame"))}
   </div></div>
-  <div id="ia-reverse"><label>${t("機材", "Equipment")}<select id="ia-rig"></select></label><label>${t("天体名・番号", "Search")}<input id="ia-search" aria-label="Search PN" placeholder="PN G / HASH ID / name"></label></div>
+  <div id="ia-reverse"><label>${t("機材", "Equipment")}<select id="ia-rig"></select></label><label>${t("天体検索", "Search")}<input id="ia-search" aria-label="${t("天体検索","Search PN")}" placeholder="PN G / HASH / name"></label>
+  <div id="ia-reverse-models" hidden>
+    ${modelChoice("reverseScope",t("鏡筒","Scope"),scopes,customScope,false,scopes[0].id)}
+    ${modelChoice("reverseCamera",t("カメラ","Camera"),cameras,customCamera,false,cameras[0].id)}
+  </div></div>
   <div id="ia-result"></div>
   <details><summary>${t("計算方法と制限", "Methods and limitations")}</summary><p>${t(
     "長径を画面長辺に合わせ，短径不明時は円と仮定．Wide Field は径の2倍，Halo は指定倍率の領域を評価します．理想機材は口径上限とセンサー寸法の範囲で F値上限15，画素1–9 µm を探索した一案です．",
@@ -567,17 +650,19 @@ function mountPNAdvisor(api) {
     el("search").oninput = () => {
       page = targetPage = 0;
       targetSearch = el("search").value;
-      render();
+      renderSoon();
     };
     root.oninput = (evt) => {
-      if (evt.target.type === "number" && evt.target.validity.valid) render();
+      if (evt.target.type === "number" && evt.target.validity.valid) renderSoon();
     };
     root.onchange = (evt) => {
-      if (
-        evt.target === el("search") ||
-        (evt.target.type === "number" && evt.target.validity.valid)
-      )
-        return;
+      if (evt.target === el("search"))return;
+      if (evt.target === el("rig"))saved.rig=evt.target.value;
+      if (["scope","camera","reverseScope","reverseCamera"].includes(evt.target.name) &&
+          [customScope,customCamera].includes(evt.target.value)) {
+        if(el("settings").hidden)el("config").click();
+        el("presets").hidden=false;el("presets").open=true;
+      }
       page = 0;
       render();
     };
@@ -595,6 +680,7 @@ function mountPNAdvisor(api) {
     if (i !== 3) compareTab = i;
     root.scrollTop = 0;
     el("filters").hidden = i !== 3;
+    el("catalog-controls").hidden = i !== 2;
     el("compare-tabs").hidden = i === 3;
     page = i === 3 ? targetPage : 0;
     root.querySelectorAll("[data-section], [data-tab]").forEach((b) => {
@@ -629,7 +715,12 @@ function mountPNAdvisor(api) {
       render();
     }
     if (d.rig) {
-      el("rig").value = d.rig;
+      const [sid,cid]=splitPair(d.rig);
+      if(sid&&cid){
+        saved.rig="catalog";
+        root.querySelector("[name=reverseScope]").value=sid;
+        root.querySelector("[name=reverseCamera]").value=cid;
+      }else saved.rig=d.rig;
       targetPage = 0;
       switchTab(3);
     }
@@ -645,7 +736,13 @@ function mountPNAdvisor(api) {
       document.getElementById("modeSky").click();
     }
   }
+  let renderTimer=null,rigListKey="";
+  function renderSoon(){
+    clearTimeout(renderTimer);
+    renderTimer=setTimeout(()=>{renderTimer=null;if(root.open)render();},180);
+  }
   function render() {
+    clearTimeout(renderTimer);renderTimer=null;
     const out = el("result");
     if ([...root.querySelectorAll("input")].some((n) => !n.validity.valid)) {
       out.textContent = t(
@@ -704,14 +801,22 @@ function mountPNAdvisor(api) {
       Math.sqrt(
         Math.max(1e-12, c.sky * A * c.scale ** 2 + c.dark + c.rn ** 2 / c.sub),
       );
-    setups = builds(c);
-    const rig = el("rig"),
-      old = rig.value || saved.rig;
-    rig.replaceChildren(
-      ...setups.map((e) => new Option((e.own ? "★ " : "") + e.name, e.id)),
-    );
-    if (setups.some((e) => e.id === old)) rig.value = old;
-    saved.rig = rig.value;
+    // The reverse selector never contains a Cartesian product: it has only
+    // saved rigs and one catalog/custom choice. Models are independent.
+    const own = buildOwn(c),rig=el("rig");
+    const rk=JSON.stringify([api.ja(),own.map(e=>[e.id,e.name])]);
+    if(rk!==rigListKey||!rig.options.length){
+      rig.replaceChildren(...own.map(e=>new Option("★ "+e.name,e.id)),
+        new Option(t("市販・任意機材","Catalog / custom"),"catalog"));
+      rigListKey=rk;
+    }
+    const desired=saved.rig;
+    rig.value=desired==="catalog"||own.some(e=>e.id===desired)?desired:(own[0]?.id||"catalog");
+    saved.rig=rig.value;
+    el("reverse-models").hidden=rig.value!=="catalog"||tab!==3;
+    if(tab===2)updateCatalogMenus(c);
+    setups=tab===1?own:tab===2?buildCatalog(c):[];
+    const reverseRig=tab===3?(rig.value==="catalog"?preset(c.reverseScope,c.reverseCamera,c):own.find(e=>e.id===rig.value)):null;
     try {
       localStorage.setItem(key, JSON.stringify(saved));
     } catch {}
@@ -795,8 +900,9 @@ function mountPNAdvisor(api) {
         .filter((e) => !!e.own === (tab === 1))
         .map((e) => evaluate(target, e, c));
     } else {
-      const e = setups.find((e) => e.id === rig.value),
+      const e = reverseRig,
         q = el("search").value.toLowerCase().replace(/\s/g, "");
+      if(!e){out.textContent=t("機材の寸法を確認してください．","Check equipment specifications.");return;}
       items = [];
       for (const p of objects) {
         if (
@@ -820,9 +926,11 @@ function mountPNAdvisor(api) {
         r.score *= 0.65 + 0.35 * Math.min(1, m.weightedHours / c.budget);
         items.push(r);
       }
-      context += `<p>${t("★ 登録機材．視直径不明は評価なし．時間内フィルターは露光推定不能の天体を除外します．", "★ Saved rig. Unknown sizes are unranked. Time filter excludes unknown exposures.")} · ${esc(e.name)} · ${fmt(e.D)} / ${fmt(e.f)} mm</p>`;
+      context += `<p>${esc(e.name)} · Ø${fmt(e.D)} / ${fmt(e.f)} mm${imageCircleWarning(e,c)?" · "+imageCircleWarning(e,c):""}</p><p>${t("視直径・露光推定不明の対象は該当する条件で除外．","Unknown size or exposure is excluded by the corresponding filter.")}</p>`;
     }
     items.sort((a, b) => b.score - a.score);
+    const pairCount=items.length;
+    if(tab===2&&c.camera==="*")items=uniqueGeometry(items);
     const per = full ? 30 : 6,
       last = Math.max(0, Math.ceil(items.length / per) - 1);
     page = Math.min(page, last);
@@ -831,10 +939,12 @@ function mountPNAdvisor(api) {
       .map((r, j) => {
         const { p, e, s, x, y, bin, occupancy, hours, score, psf } = r;
         const [a, b] = dim(p);
+        const caution=imageCircleWarning(e,c);
+        const sourceLinks=[e.scopeMeta?.sourceURL,e.cameraMeta?.sourceURL].filter(u=>/^https:\/\//i.test(u||"")).map((u,i)=>`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${t("仕様","Specs")} ${i+1} ↗</a>`).join(" · ");
         return `<tr><td>${
           tab === 3
             ? `<button data-pick="${page * per + j}">${name(p)}</button><br>${fmt(a)}″ × ${fmt(b)}″ · ${esc(p.hashStatus)}`
-            : `<button data-rig="${e.id}">${esc(e.name)}</button><br>Ø${fmt(e.D)} · ${fmt(e.f)} mm · F${fmt(e.f / e.D, 2)}`
+            : `<button data-rig="${esc(e.id)}">${esc(e.name)}</button><br>Ø${fmt(e.D)} · ${fmt(e.f)} mm · F${fmt(e.f / e.D, 2)}${r.similar?" · "+t("同等","Similar")+" "+(r.similar+1):""}${caution?`<br><span class="warn">${caution}</span>`:""}${sourceLinks?"<br>"+sourceLinks:""}${e.cameraMeta?.pitchSource&&/calculat|deriv|approx/i.test(e.cameraMeta.pitchSource)?"<br>"+t("画素寸法は近似","Approx. pixel pitch"):""}${e.scopeMeta?.verified===false?"<br>"+t("仕様値は未確認","Specifications unverified"):""}`
         }</td>
    <td>${a ? fmt(score) : "—"}</td>
    ${tab === 3 ? `<td>${fmt(r.m.available, 2)} h<br>${r.m.peak > -90 ? fmt(r.m.peak) + "°" : "—"}</td>` : ""}
@@ -844,15 +954,18 @@ function mountPNAdvisor(api) {
       })
       .join("");
     const top = items[0];
-    if (tab === 3 && !full)
-      intro += `<p>${esc(night?.date || "")} · ${t("高度", "Altitude")} ≥ ${c.alt}° · ${t("月との離角", "Moon separation")} ≥ ${c.moon}°</p>`;
+    if (tab === 3 && !full){
+      intro += `<p>${esc(night?.date || "")} · ${t("高度", "Altitude")} ≥ ${c.alt}° · ☾ ≥ ${c.moon}°</p>`;
+      const warning=imageCircleWarning(reverseRig,c);
+      if(warning)intro+=`<p class="warn">${warning}</p>`;
+    }
     if (top && tab !== 3 && !page && !full)
-      intro += `<div class="lead"><strong>${top.occupancy > 1 ? t("画角不足", "Insufficient field") : t("おすすめ", "Best fit")}</strong><b>${esc(top.e.name)}</b>${reason(top)} · ${exposure(top)}</div>`;
+      intro += `<div class="lead"><strong>${top.occupancy > 1 ? t("画角不足", "Insufficient field") : t("おすすめ", "Best fit")}</strong><b>${esc(top.e.name)}</b>${reason(top)} · ${exposure(top)}${imageCircleWarning(top.e,c)?`<p class="warn">${imageCircleWarning(top.e,c)}</p>`:""}${top.e.scopeMeta?.verified===false?`<p class="warn">${t("仕様値は未確認","Specifications unverified")}</p>`:""}</div>`;
     const list = items
       .slice(page * per, (page + 1) * per)
       .map((r, j) => {
         const reverse = tab === 3;
-        return `<div class="row"><button ${reverse ? 'data-pick="' + (page * per + j) + '"' : 'data-rig="' + r.e.id + '"'}>${esc(reverse ? api.name(r.p) : r.e.name)}</button>
+        return `<div class="row"><button ${reverse ? 'data-pick="' + (page * per + j) + '"' : 'data-rig="' + esc(r.e.id) + '"'}>${esc(reverse ? api.name(r.p) : r.e.name)}${!reverse&&r.similar?` <small>（${t("同等","similar")} ${r.similar+1}）</small>`:""}${!reverse&&imageCircleWarning(r.e,c)?` <small class="warn">${imageCircleWarning(r.e,c)}</small>`:""}</button>
       <span>${reverse ? fmt(r.m.available, 1) + " h" : r.occupancy > 1 ? t("画角不足", "Crop") : fmt(100 * r.occupancy) + "%"}</span><strong>${dim(r.p)[0] ? fmt(r.score, 0) : "—"}</strong></div>`;
       })
       .join("");
@@ -861,7 +974,7 @@ function mountPNAdvisor(api) {
       : "";
     out.innerHTML =
       intro +
-      `<div class="bar"><span>${tab === 3 ? t("撮影可能時間・適合度", "Hours · Fit") : t("占有率・適合度", "Fill · Fit")}　${items.length}${t("件", " results")}</span><button data-full>${full ? t("簡易表示", "Compact") : t("詳細比較", "Compare details")}</button></div>`;
+      `<div class="bar"><span>${tab === 3 ? t("撮影可能時間・適合度", "Hours · Fit") : t("占有率・適合度", "Fill · Fit")}　${items.length}${t("件", " results")}${tab===2&&pairCount!==items.length?` / ${pairCount}${t("組"," pairs")}`:""}</span><button data-full>${full ? t("簡易表示", "Compact") : t("詳細比較", "Compare details")}</button></div>`;
     if (!items.length) {
       out.innerHTML +=
         "<p>" +

@@ -1,0 +1,101 @@
+{
+  "date": "2026-12-27",
+  "scope": "Explore mode equipment catalog expansion and concise performance redesign; independent from image selection patch",
+  "baseHead": "b982cc692f8c1362fcc2cb5903d63b3eb9aefcc8",
+  "files": [
+    {
+      "path": "assets/pnmap-advisor.js",
+      "old": "37978d225bc63b881c3551c61b27a7e7c53f0022",
+      "new": "93fefe01baba6e9ab00859ae82fefb9037089af5"
+    },
+    {
+      "path": "index.html",
+      "old": "302c1ac033bc2c313417f3c3405f364a755bb3fd",
+      "new": "fe9244f92394c4ba93a2b3976c8e6498967f3e85"
+    },
+    {
+      "path": "assets/pnmap-scope-catalog-20261227.json",
+      "new": "6305627f0b4a90030eb442af3a49f9ea1f8f8ebb"
+    },
+    {
+      "path": "assets/pnmap-camera-catalog-20261227.json",
+      "new": "84a33726ef1207400768ee179849fb7569924535"
+    }
+  ],
+  "catalog": {
+    "scopes": 61,
+    "cameras": 75,
+    "addedScopes": 50,
+    "addedCameras": 67,
+    "allCommercialPairs": 4575,
+    "defaultPrimaryPairs": 2684,
+    "defaultGroupedRows": 1464,
+    "oldScopeIndices": 11,
+    "oldCameraIndices": 8,
+    "unverifiedLegacyScope": "ZWO FF80; original numeric values retained and marked as unverified",
+    "verifiedCorrections": [
+      "Sky-Watcher Quattro250 aperture 254 mm",
+      "Celestron C8 aperture 203.2 mm",
+      "ASI715MC 1.45µm unchanged",
+      "ASI294MC size/pitch unchanged"
+    ],
+    "officialSourcesInData": true,
+    "pricesAndStockNotInferred": true
+  },
+  "ux": {
+    "reversePairSelect": "saved rigs + one catalog/custom option; separate grouped scope and camera menus",
+    "filters": [
+      "scope maker",
+      "optical category",
+      "aperture",
+      "effective f-number",
+      "camera maker",
+      "color",
+      "sensor class",
+      "camera purpose"
+    ],
+    "performance": [
+      "catalog pair builds cached by exact relevant inputs",
+      "reverse only one selected rig evaluated",
+      "no all-pair DOM select",
+      "filter menu rebuild only when model list or choice changes",
+      "numeric/search input 180ms debounce",
+      "geometry grouping within same scope when all camera models selected"
+    ],
+    "migration": "schema version 2; explicit mapping of old numbered scope/camera and pair IDs including legacy Custom index 11/8; registered gear uses name/focal/pixel/dimensions stable signature and old aperture keys; numerical string specs accepted",
+    "limitations": "same numerical optics/SNR model; known native image circle cautions only (factor=1), adapters, focus, reducer compatibility not inferred; user can explicitly choose planetary, guiding, solar, lucky variants, default excludes non-general groups."
+  },
+  "tests": {
+    "compile": true,
+    "physicalFunctionsByteUnchanged": true,
+    "guardedPatchCount": 31,
+    "modelCounts": [
+      61,
+      75
+    ],
+    "mountHarness": {
+      "legacyMigration": true,
+      "customPair": true,
+      "allResult": "1464件 / 2684組",
+      "filterResult": "144件 / 264組",
+      "rigOptions": 3,
+      "clickPairReverse": true,
+      "reverseCatalog": "catalog",
+      "ownAperture": 127,
+      "preservedSeeing": 3.2
+    },
+    "mountHarness2": {
+      "ownedNumericStrings": true,
+      "legacyOwnMigration": true,
+      "allCommercialPairs": 4575,
+      "allUsesFilter": true,
+      "detailSource": true,
+      "imageCircleWarning": true,
+      "rigOptions": 3,
+      "gearReorderSelectionPreserved": true,
+      "defaultPairs": 2684
+    },
+    "indexRebaseSingleExactCacheTag": true
+  },
+  "limits": "Actual JavaScript mount function tested against lightweight simulated DOM at its entry point. This checks selections, rendering result strings, storage migration, no giant selector, filters, detail links and warning; does not prove CSS/mobile layout in a real browser. No price/current availability claims. Live page verification after deployment pending parent."
+}
