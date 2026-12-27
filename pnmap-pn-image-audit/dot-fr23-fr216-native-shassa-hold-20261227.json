@@ -1,0 +1,169 @@
+{
+  "date": "2026-12-27",
+  "title": "Fr2-3 / Fr2-16 native SHASSA reconstruction, Frew field widths",
+  "scope": "Fixed HASH 8749,8758; no VTSS redistribution; no thesis images copied. Visual review of actual reprocessed original observational pixels, no claim of exact figure stretch correspondence.",
+  "sourceRights": "https://amundsen.swarthmore.edu/ack.html",
+  "sourceCitation": "Gaustad, J. E., McCullough, P. R., Rosing, W., & Van Buren, D. (2001) PASP 113, 1326; Southern H-Alpha Sky Survey Atlas (SHASSA), supported by NSF.",
+  "method": "Swarthmore native continuum-corrected .fl FITS, gzip decompression, WCS TAN native CD plane bilinear reproject onto N-up E-left tangent plane at Frew table positions. 48 arcsec/pixel, median 3/5 px variants, linear 10th–99th percentile stretch; smooth variants are display only. Raw and both filtered views inspected alongside diagnostic extent ellipse; no thesis panel reproduced.",
+  "thesis": "Frew (2008), thesis Table2.3 and Figs2.13/2.14 (pp66–67); indexed text verified but original figure image not viewed.",
+  "statusReadSHA": "d3072a7c1c6881372eaf22012e567cb321372af1",
+  "records": [
+    {
+      "id": 8749,
+      "name": "Fr2-3",
+      "field": "101",
+      "ra": 74.083333333,
+      "de": -28.13,
+      "width": 240,
+      "diam": [
+        20,
+        15
+      ],
+      "hashRA": 74.30546,
+      "hashDec": -28.13131,
+      "sourceCompressedSHA256": "6fdfb6042da5012e389ae13cdb1ecdfc29080d66cbcadd18d49f25678180da9b",
+      "sourceRawSHA256": "51873a05f8441d5fc89c186da6c17f487bad4ae38d073165125b18123ae6a19f",
+      "centerNativeXY0": [
+        189.29060292441852,
+        566.802031053764
+      ],
+      "sourceHeader": {
+        "OBJECT": "101",
+        "CRVAL1": 69.4845,
+        "CRVAL2": -29.911,
+        "CRPIX1": 509.8292,
+        "CRPIX2": 475.9243,
+        "CD1_1": -0.013136637397,
+        "CD1_2": -0.001538996468,
+        "CD2_1": -0.001536553493,
+        "CD2_2": 0.013139140792,
+        "BUNIT": "dR",
+        "NAXIS1": 1014,
+        "NAXIS2": 998,
+        "DATE-OBS": "1998-01-28"
+      },
+      "validFraction": 0.9943333333333333,
+      "variants": [
+        {
+          "file": "HASH8749-raw.png",
+          "sha256": "3f03e949e434d380604cce4a0765563d2a0d9b2667064c09ab50914878c8789c",
+          "stretch": [
+            -2.004035729234557,
+            116.82468187204994
+          ],
+          "shape": [
+            300,
+            300
+          ]
+        },
+        {
+          "file": "HASH8749-med3.png",
+          "sha256": "1d0c0b2b3d95577e7578084dfcd5f3f300269368d418d4c9c8605408f5bad0b2",
+          "stretch": [
+            3.5389906457660407,
+            74.16780594556882
+          ],
+          "shape": [
+            300,
+            300
+          ]
+        },
+        {
+          "file": "HASH8749-med5.png",
+          "sha256": "87a84053d718b42011ce01994e7f59db5b4394b16b92529cefe3fdfce4f9e8bf",
+          "stretch": [
+            5.212084149971206,
+            67.6236243118507
+          ],
+          "shape": [
+            300,
+            300
+          ]
+        }
+      ],
+      "sourceURL": "https://amundsen.swarthmore.edu/SHASSA/Images/101.fl.fits.gz",
+      "verdict": "HOLD — independent nebula signal not confirmed",
+      "visual": "At exact 4° field width the strongest diffuse patch is just north of the expected 20×15′ ellipse and not independently identifiable within the ellipse. HASH point offset ~11.8′ east of Frew centre; ellipse contains faint diffuse structure only. No defensible separate target morphology. Native coverage 99.43%."
+    },
+    {
+      "id": 8758,
+      "name": "Fr2-16",
+      "field": "266",
+      "ra": 319.625,
+      "de": 12.026666667,
+      "width": 60,
+      "diam": [
+        30,
+        15
+      ],
+      "hashRA": 319.57804,
+      "hashDec": 12.02564,
+      "sourceCompressedSHA256": "dea22797d9eb0cb147b5ec900d8e212d2eff18a1794a5ad80c036088e727dfea",
+      "sourceRawSHA256": "01eac123624a6927bb7f080e64c7012ebb84f9cc5fc9b0992c3dfef1b363ac7b",
+      "centerNativeXY0": [
+        586.5120659757639,
+        641.2089966335363
+      ],
+      "sourceHeader": {
+        "OBJECT": "266",
+        "CRVAL1": 320.604,
+        "CRVAL2": 10.212,
+        "CRPIX1": 522.1479,
+        "CRPIX2": 501.5325,
+        "CD1_1": -0.013211973011,
+        "CD1_2": -0.00067168707,
+        "CD2_1": -0.000665432308,
+        "CD2_2": 0.013225205243,
+        "BUNIT": "dR",
+        "NAXIS1": 1014,
+        "NAXIS2": 998,
+        "DATE-OBS": "1998-10-17"
+      },
+      "validFraction": 1,
+      "variants": [
+        {
+          "file": "HASH8758-raw.png",
+          "sha256": "dd9800858323875a8aa2e6598fa0fb1fcdb38d6a3083ddaf2b64bee0b436d593",
+          "stretch": [
+            -9.68890496455966,
+            155.46849058465565
+          ],
+          "shape": [
+            75,
+            75
+          ]
+        },
+        {
+          "file": "HASH8758-med3.png",
+          "sha256": "da024913acf173f68c5144294607374c257255b407feae8c8e6d5b75b1b63ac3",
+          "stretch": [
+            1.5769387610026828,
+            68.06461361757421
+          ],
+          "shape": [
+            75,
+            75
+          ]
+        },
+        {
+          "file": "HASH8758-med5.png",
+          "sha256": "6c41af3885344f056364d9993c1346aead39e7cfba94b0b291d3d545c0e2f9e6",
+          "stretch": [
+            6.451169565898834,
+            44.480773007619085
+          ],
+          "shape": [
+            75,
+            75
+          ]
+        }
+      ],
+      "sourceURL": "https://amundsen.swarthmore.edu/SHASSA/Images/266.fl.fits.gz",
+      "verdict": "HOLD — independent nebula signal not confirmed",
+      "visual": "At exact 1° field width diffuse signal is stronger northwest of expected 30×15′ footprint; interior contains fragmented weak diffuse structure with some brighter isolated residual-like spots. No clear independently identifiable centered nebula. Native coverage 100%. Frew indicates possible contribution from widespread filaments."
+    }
+  ],
+  "adoptionCount": 0,
+  "holdCount": 2,
+  "mainChanged": false
+}
