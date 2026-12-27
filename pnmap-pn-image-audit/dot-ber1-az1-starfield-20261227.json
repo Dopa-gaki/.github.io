@@ -1,0 +1,95 @@
+{
+  "date": "2026-12-27 JST",
+  "scope": "Independent actual current image visual audit in public PNmap; non-detection concerns for Ber 1/AZ 1; not a physical PN classification change.",
+  "baseAppBlob": "2f9cc4aa192784e9a127487f74410e9312bcfaa9",
+  "rows": [
+    {
+      "catalog": {
+        "id": "158.7+15.9",
+        "hashId": 33594,
+        "hashStatus": "P",
+        "name": "Ber 1",
+        "ra": 91.711,
+        "dec": 54.97335,
+        "major": 1800,
+        "minor": null,
+        "morph": "",
+        "morphSub": ""
+      },
+      "release": {
+        "label": "DSS2 Blue · inverted contrast",
+        "credit": "STScI Digitized Sky Survey 2 / CDS · inverted and contrast adjusted · DSS2/STScI NASA / original survey rights holders (see MAST data-use policy); CDS HiPS (CNRS/Unistra) ODbL-1.0 database layer; inverted and contrast-adjusted PNmap image CC BY-NC-SA 4.0 (noncommercial, attribution, share alike). · DSS2 / STScI / MAST; digitized plate rights Caltech, AURA, UK SERC/STFC, AAO Board as applicable",
+        "field": "1.20° × 1.20°",
+        "source": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fblue&width=896&height=896&projection=TAN&fov=1.200000&ra=91.7110000&dec=54.9733500&coordsys=icrs&format=jpg",
+        "url": "assets/pnmap-ber1-dss2-blue.jpg",
+        "representativeExcluded": true,
+        "starFieldFallback": true,
+        "reviewedSha256": "81a5437e8e27f86f865cd7688b83847c4ec8aef198affcc0028955401bff3100",
+        "license": "CC BY-NC-SA 4.0",
+        "licenseURL": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "rightsSource": "https://archive.stsci.edu/publishing/data-use",
+        "conditions": "Scientific, educational and nonprofit website; no commercial exploitation, share derivative under same license, identify modifications. DSS color inherits rights of all input plates. Do not use general MAST public CC0 for DSS. Link official plate rights list and exact license; don't imply ODbL covers plates. Use same terms when re-rendered or cached. Preserve full creator identity, source and license in detail/list/DSO.",
+        "secondaryLicense": "CDS HiPS ODbL 1.0 (data structure, separate from original image)",
+        "secondaryLicenseURL": "https://opendatacommons.org/licenses/odbl/1-0/"
+      },
+      "imageActualReview": "Actual GitHub JPEG (896x896) verified, full pixel visual inspection; inspected public PNmap display; centered TAN query; no 30 arcmin structure identifiable.",
+      "imageCenterPixels": [
+        448,
+        448
+      ],
+      "catalogSizePixels": [
+        373.33,
+        373.33
+      ],
+      "pixelScaleArcsec": 4.82143,
+      "visualReason": "Several scattered diffuse patches and stellar halos within catalog-size region; no uniquely identifiable coherent 30′ PN; discoverer catalog labels Possible/unpublished, DSS blue/PanSTARRS origin.",
+      "independentCatalog": "https://planetarynebulae.net/EN/page_np.php?id=1124 (PN G and position and dimension match; page reports different HASH ID 33605; do not overwrite V/163 ID)",
+      "decision": "Keep licensed real sky field with starFieldFallback, representativeExcluded; don't claim identified PN; retain original source and rights."
+    },
+    {
+      "catalog": {
+        "id": "243.9+00.1",
+        "hashId": 34304,
+        "hashStatus": "P",
+        "name": "AZ 1",
+        "ra": 118.29542,
+        "dec": -27.18472,
+        "major": 900,
+        "minor": 810,
+        "morph": "A",
+        "morphSub": "ar"
+      },
+      "release": {
+        "label": "AZ 1 · VPHAS+ DR4 color · provisional",
+        "representativeExcluded": true,
+        "starFieldFallback": true,
+        "credit": "VPHAS+ collaboration / ESO Science Archive Facility DOI 10.18727/archive/65, CC BY 4.0; CDS HiPS ODbL 1.0; TAN cutout. · VPHAS+ collaboration / ESO Science Archive Facility (DOI 10.18727/archive/65)",
+        "source": "https://doi.org/10.18727/archive/65",
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=384&height=384&projection=TAN&ra=118.29542&dec=-27.18472&fov=0.4&coordsys=icrs&format=jpg",
+        "field": "24.00′ × 24.00′",
+        "license": "CC BY 4.0",
+        "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+        "reviewedSha256": "f20c667b448c71d6a7319bfc83d8e2eeca14ba40fe07d7bf0fa255d73bd8b4e7",
+        "surveyGenerated": true,
+        "addedAt": "2026-12-26T16:44:25.350Z",
+        "rightsSource": "https://archive.eso.org/cms/eso-data-access-policy.html",
+        "conditions": "Prior audit 7ccc5df and ESO official policy verified. Credit original provenance, link license, indicate changes; preserve FITS file headers if redistributing FITS. Do not confuse ODbL with original images.",
+        "secondaryLicense": "CDS HiPS ODbL 1.0 (data structure, separate from original image)",
+        "secondaryLicenseURL": "https://opendatacommons.org/licenses/odbl/1-0/"
+      },
+      "imageActualReview": "Actual public PNmap VPHAS+ image viewed and image detail credit/license verified; no live byte hash recomputation here; existing SHA retained from published prior audit.",
+      "imageCenterPixels": [
+        192,
+        192
+      ],
+      "catalogSizePixels": [
+        240,
+        216
+      ],
+      "pixelScaleArcsec": 3.75,
+      "visualReason": "Point sources, bright off-center star and diffuse weak background; no coherent 15×13.5′ structure matching catalogued morphology discernible in displayed image.",
+      "independentCatalog": "HASH V/163 main embedded catalog (RA/Dec, diameter, Possible, morphology A ar). No additional independent PN identification verified.",
+      "decision": "Keep licensed real sky field with starFieldFallback, representativeExcluded; don't claim identified PN; retain original source and rights."
+    }
+  ]
+}
