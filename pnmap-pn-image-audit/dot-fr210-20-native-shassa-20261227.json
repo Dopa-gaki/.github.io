@@ -1,0 +1,278 @@
+{
+  "date": "2026-12-27",
+  "scope": "Frew (2008) Fig2.14–2.15 Fr2-10 to Fr2-20, current catalogue and image profile reconciliation; no rework already-completed Fr2-16",
+  "currentMainBlobs": {
+    "status": "bcaf1ee5fb4ff27b557e65574a33752d4be379ab",
+    "index": "4f090177800f4343c4edab702a03095b24ba9259",
+    "catalog": [
+      "401ae086d54369e9ada2fc0fd998f66bf54b82c1",
+      "4b9b0f037e7dac6f31270884c0f2bd9151773f61"
+    ],
+    "app": "b9cd2bbc05ebdf5c750eab484bd9428bc8ac6190"
+  },
+  "thesis": "https://outters.fr/wp-content/uploads/2015/12/Frew_thesis_2008_final.pdf#page=90",
+  "figures": "Frew Fig2.14 and 2.15 caption/image field widths indexed, not figure images copied or claimed exact stretch match",
+  "roster": [
+    {
+      "name": "Fr2-10",
+      "field": "720",
+      "width": 240,
+      "reason": "no same object in current HASH catalogue"
+    },
+    {
+      "name": "Fr2-11",
+      "field": "037",
+      "width": 60,
+      "reason": "no same object in current HASH catalogue; CV in Frew"
+    },
+    {
+      "name": "Fr2-12",
+      "field": "038",
+      "width": 60,
+      "id": 2958,
+      "reason": "clear centered diffuse signal, new registered candidate"
+    },
+    {
+      "name": "Fr2-13",
+      "field": "Her13 VTSS",
+      "width": 60,
+      "reason": "no same object in current HASH catalogue, VTSS permission not confirmed"
+    },
+    {
+      "name": "Fr2-14",
+      "field": "Cep08 VTSS",
+      "width": 240,
+      "reason": "no same object in current HASH catalogue, VTSS permission not confirmed"
+    },
+    {
+      "name": "Fr2-15",
+      "field": "265",
+      "width": 60,
+      "id": 4413,
+      "reason": "existing NSNS better resolved; keep"
+    },
+    {
+      "name": "Fr2-16",
+      "field": "266",
+      "width": 60,
+      "id": 8758,
+      "reason": "prior native reconstruction examined, HOLD; current starfield retained"
+    },
+    {
+      "name": "Fr2-17",
+      "field": "041",
+      "width": 60,
+      "reason": "no same object in current HASH catalogue"
+    },
+    {
+      "name": "Fr2-18",
+      "field": "Peg13 VTSS",
+      "width": 60,
+      "id": 8759,
+      "reason": "VTSS permission not confirmed, existing PS1 starfield retained"
+    },
+    {
+      "name": "Fr2-19",
+      "field": "116",
+      "width": 120,
+      "reason": "no same object in current HASH catalogue"
+    },
+    {
+      "name": "Fr2-20",
+      "field": "265",
+      "width": 240,
+      "reason": "near Pa26 is 13 arcsec compact source 16.1′ away, not same catalogue object"
+    }
+  ],
+  "rights": "https://amundsen.swarthmore.edu/ack.html",
+  "credit": "Southern H-Alpha Sky Survey Atlas (SHASSA), supported by NSF; Gaustad, McCullough, Rosing & Van Buren (2001), PASP 113, 1326.",
+  "records": [
+    {
+      "id": 2958,
+      "name": "Fr2-12",
+      "field": "038",
+      "ra": 260.2875,
+      "de": -56.906944444,
+      "width": 60,
+      "diam": [
+        7.3,
+        6
+      ],
+      "hashRA": 260.321,
+      "hashDec": -56.9081,
+      "sourceCompressedSHA256": "a0cddc2a1c59a1a3ca9dfd2da8758d32d42d4d714b200ac22d1faf6d608adb5d",
+      "sourceRawSHA256": "b4c3702fd2b8253abc475c70ebc68f1dabad404bf6accaf1c93a4cc389204b36",
+      "centerNativeXY0": [
+        771.0280237419138,
+        727.8269494514158
+      ],
+      "sourceHeader": {
+        "OBJECT": "038",
+        "CRVAL1": 267.1065,
+        "CRVAL2": -60.016,
+        "CRPIX1": 518.8344,
+        "CRPIX2": 475.418,
+        "CD1_1": -0.013133617118,
+        "CD1_2": -0.001585285412,
+        "CD2_1": -0.001588236657,
+        "CD2_2": 0.013132679276,
+        "BUNIT": "dR",
+        "NAXIS1": 1014,
+        "NAXIS2": 998,
+        "DATE-OBS": "1998-07-27"
+      },
+      "validFraction": 1,
+      "variants": [
+        {
+          "file": "HASH2958-raw.png",
+          "sha256": "f517e3fab34159da1d48ff8f97438b289f0f72a6ec3c14c514611dfd3f9d7829",
+          "stretch": [
+            134.00243068057594,
+            452.9969522466716
+          ],
+          "shape": [
+            75,
+            75
+          ]
+        },
+        {
+          "file": "HASH2958-med3.png",
+          "sha256": "5e8e689cfa7750ff738425174c8a722860d01b905a73755f540e3e76ff1c60cf",
+          "stretch": [
+            146.20266478012263,
+            330.43778542157224
+          ],
+          "shape": [
+            75,
+            75
+          ]
+        },
+        {
+          "file": "HASH2958-med5.png",
+          "sha256": "12ba7cbe59bcb1135365cdf8c0a0b5200a420a1cda4f2c5058f2fd2b46a8e06d",
+          "stretch": [
+            150.4531408279404,
+            312.27287335910006
+          ],
+          "shape": [
+            75,
+            75
+          ]
+        }
+      ],
+      "sourceURL": "https://amundsen.swarthmore.edu/SHASSA/Images/038.fl.fits.gz",
+      "method": "Original continuum-corrected native .fl FITS TAN WCS/CD; reprojection 48″/pixel to Frew discovery center, east left/north up; raw and median 3/5 visually checked; p10–p99 linear grayscale display. Candidate uses high cutoff p99.8 to retain nebular brightness structure.",
+      "verdict": "ADOPT provisional Hα: actual diffuse central emission at Frew ellipse/HASH position (~1.1′ difference); surrounding diffuse background present, no shell morphology claimed. Current profile has no release or surveys.",
+      "prior": {
+        "profile": "2958:{fov:0.28,size:896,surveys:[],limited:true}"
+      },
+      "candidate": {
+        "file": "HASH2958-native-60-med3-balanced.png",
+        "gitBlob": "39d0192077241eb1ee6a7c6339ed279f6be3e659",
+        "sha256": "5c6e0cbfe60da01990486485a0135896c60c221439b471d7a02d6e834f9ed2d0",
+        "displaySize": [
+          450,
+          450
+        ],
+        "nativeSize": [
+          75,
+          75
+        ],
+        "stretch": [
+          146.20266478012263,
+          490.74996175363276
+        ],
+        "field": "60′ × 60′",
+        "starFieldFallback": false,
+        "license": "SHASSA non-commercial scientific/educational use with required acknowledgement",
+        "proposedPath": "assets/pnmap-review-20261227-fr/HASH-2958.png"
+      }
+    },
+    {
+      "id": 4413,
+      "name": "Fr2-15",
+      "field": "265",
+      "ra": 306.816666667,
+      "de": 11.822222222,
+      "width": 60,
+      "diam": [
+        25,
+        20
+      ],
+      "hashRA": 306.80208,
+      "hashDec": 11.88556,
+      "sourceCompressedSHA256": "2a5503375a3a06cfab85f240c8e68f6219882343ca0ea20b3b882274582ba3ac",
+      "sourceRawSHA256": "4a99f631be8d191f3fe20906739918a4887676cd018f4df27f943bfc6e10163e",
+      "centerNativeXY0": [
+        786.9900425188746,
+        636.9380863153357
+      ],
+      "sourceHeader": {
+        "OBJECT": "265",
+        "CRVAL1": 310.602,
+        "CRVAL2": 10.175,
+        "CRPIX1": 514.9593,
+        "CRPIX2": 496.1241,
+        "CD1_1": -0.013211118989,
+        "CD1_2": -0.000737849041,
+        "CD2_1": -0.000740240852,
+        "CD2_2": 0.013221007772,
+        "BUNIT": "dR",
+        "NAXIS1": 1014,
+        "NAXIS2": 998,
+        "DATE-OBS": "1999-05-14"
+      },
+      "validFraction": 1,
+      "variants": [
+        {
+          "file": "HASH4413-raw.png",
+          "sha256": "634c22a3d78b488f9d291c838e2c0332c08305b0d9fa8230895d3d74c7271134",
+          "stretch": [
+            -8.531163872713291,
+            247.23323898031475
+          ],
+          "shape": [
+            75,
+            75
+          ]
+        },
+        {
+          "file": "HASH4413-med3.png",
+          "sha256": "bbdad059f60d98996f5fc404d2d010f9ea6dfc874f4fa8673fb68a3c8ee7a31f",
+          "stretch": [
+            5.745792466233942,
+            130.85089846284365
+          ],
+          "shape": [
+            75,
+            75
+          ]
+        },
+        {
+          "file": "HASH4413-med5.png",
+          "sha256": "f1ad52e569f94d40a62171227ebbbdb5a80de7eb41d8b30263d3e646c3313076",
+          "stretch": [
+            12.101155409579512,
+            106.19244866635631
+          ],
+          "shape": [
+            75,
+            75
+          ]
+        }
+      ],
+      "sourceURL": "https://amundsen.swarthmore.edu/SHASSA/Images/265.fl.fits.gz",
+      "method": "Original continuum-corrected native .fl FITS TAN WCS/CD; reprojection 48″/pixel to Frew discovery center, east left/north up; raw and median 3/5 visually checked; p10–p99 linear grayscale display. Candidate uses high cutoff p99.8 to retain nebular brightness structure.",
+      "verdict": "KEEP: existing NSNS DR0.2 original release visually much sharper and depicts diffuse body and elongated south feature; SHASSA corroborates but lower resolution.",
+      "prior": {
+        "url": "assets/pnmap-review-20261223/HASH-4413.png",
+        "sha256": "ab61185d995b75e31f753bd48ca98574d202f41bad250538e1557f302c50f244",
+        "gitBlob": "74b325d5da69cd346557572a493bcf61d27cb4cf",
+        "license": "CC BY-NC-SA 4.0"
+      },
+      "candidate": null
+    }
+  ],
+  "summary": "11 figure objects assessed, 4 current HASH matches. 2 newly reconstructed SHASSA, 1 adoption candidate (2958), 1 retain (4413), 1 existing prior HOLD (8758), 1 VTSS hold (8759), 7 absent.",
+  "mainChanged": false
+}
