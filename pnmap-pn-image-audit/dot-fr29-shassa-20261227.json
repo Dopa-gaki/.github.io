@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-27",
+  "hashID": 8753,
+  "object": "Fr 2-9 / PN G337.3+47.3, possible PN catalog; in Frew et al. 2006 and thesis explicitly H II or ionized ISM candidate, not assumed PN",
+  "query": "https://skyview.gsfc.nasa.gov/cgi-bin/images?Survey=SHASSA+CC&position=215.66804%2C-9.28939&Coordinates=J2000&Projection=Tan&Size=2.1333333333333333&Pixels=160&Return=FITS",
+  "source": "https://amundsen.astro.swarthmore.edu/SHASSA/",
+  "rightsSource": "https://amundsen.astro.swarthmore.edu/SHASSA/ack.html",
+  "rights": "SHASSA terms educational/scientific use with acknowledgment; not stated as Creative Commons. Link rights page and preserve acknowledgment. Root independently verified terms.",
+  "credit": "The Southern H-Alpha Sky Survey Atlas (SHASSA), supported by the National Science Foundation. Gaustad, McCullough, Rosing & Van Buren (2001), PASP 113, 1326. Courtesy NASA SkyView (NASA/GSFC HEASARC); continuum-corrected Hα, median 5 pixels and grayscale stretch by PNmap.",
+  "fitsBlob": "cf63dac0388cd5562c74167b6e3a7b53a0b26c08",
+  "fitsSHA256": "0ca535af8a36d62e7abd6074e45adefe06ef01a1cc3cdd606614c7b67f23876a",
+  "fitsBytes": 115200,
+  "wcs": {
+    "CRVAL": [
+      215.66804,
+      -9.28939
+    ],
+    "CRPIX": [
+      80.5,
+      80.5
+    ],
+    "CTYPE": [
+      "RA---TAN",
+      "DEC--TAN"
+    ],
+    "CDELT": [
+      -0.013333333333333332,
+      0.013333333333333332
+    ],
+    "EQUINOX": 2000,
+    "RADESYS": "FK5",
+    "BUNIT": "dR",
+    "NAXIS": [
+      160,
+      160
+    ],
+    "SURVEY": "SHASSA CC",
+    "pixelScaleArcsec": 48,
+    "fieldArcmin": 128,
+    "inputs": {
+      "183": 4806,
+      "184": 4407,
+      "683": 5,
+      "719": 16382
+    },
+    "resampling": "NNSampler"
+  },
+  "renderedBlob": "3f0aa5efb60453e4e3ce74fb36e6d7705b672450",
+  "renderedSHA256": "1e532fd235ac79ef13064b1a2b601c2b78be6a2c86684274c126de11d94f2469",
+  "renderedDimensions": [
+    320,
+    320
+  ],
+  "processing": "Read FITS source big-endian f32, north up by vertical reversal, 5×5 median filter (4 arcmin) with edge padding; linear fixed 0..45 dR clipping and 8-bit monochrome conversion; 2× bilinear display enlargement only, no extra detail; no artificial contours or simulated data.",
+  "actualReview": "Raw image noisy but 5×5 median reveals extended diffuse enhanced Hα emission at and just left/south of central field, roughly north-south. HASH center 159.5,159.5 in display; Frew Table2.3 center 215.87917,-9.31333 about (128,163) after TAN geometry. Broad signal around both; no crisp shell or PN identity asserted. Thesis Fig2.13 page 88 metadata confirms discovery panel, but exact original image could not be opened during this task, so no claim of visual match.",
+  "thesis": "https://outters.fr/wp-content/uploads/2015/12/Frew_thesis_2008_final.pdf#page=88",
+  "decision": "Representative H-alpha diffuse emission candidate; not natural color and not independently proven PN; old PS1 manual only. No reuse of thesis rendering."
+}
