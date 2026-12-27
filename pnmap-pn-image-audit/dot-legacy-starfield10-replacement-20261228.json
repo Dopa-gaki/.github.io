@@ -1,0 +1,300 @@
+{
+  "date": "2026-12-28",
+  "baseAppSha": "1b1fdcdd2e6c5b794aa1bb4df540ba8040e7bb86",
+  "method": "Actual original and new JPG/PNG decoded; visually inspected all 20 plus 5 VPHAS and single DSS red. Same catalog ICRS TAN geometry, no invented images. Preserve quality even for starfield. DSS photographic survey rights CC BY-NC-SA4.0, plate copyright and institutional credits preserved; CDS HiPS ODbL1.0 secondary. ESO data CC BY4.0 no images selected.",
+  "sourceRights": {
+    "DSS": "https://archive.stsci.edu/publishing/data-use#GSC_DSS",
+    "CDS": "https://aladin.cds.unistra.fr/hips/",
+    "VPHAS": "https://archive.eso.org/cms/eso-data-access-policy.html",
+    "surveyMetadata": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&fmt=html&get=record"
+  },
+  "counts": {
+    "reviewedStarFields": 10,
+    "adoptable": 1,
+    "retain": 9
+  },
+  "rows": [
+    {
+      "hashId": 2968,
+      "name": "FP J1705-5415",
+      "ra": 256.41194,
+      "dec": -54.25533,
+      "fov": 0.38222222222222224,
+      "diameterArcsec": [
+        860,
+        850
+      ],
+      "old": {
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDECaPS%2FDR2%2Fcolor&width=384&height=384&projection=TAN&ra=256.41194&dec=-54.25533&fov=0.38222222222222224&coordsys=icrs&format=jpg",
+        "sha256": "752b7b11d82c73b6217df04e1eba9fcdb2288034b6cdc5d88786b374f7f9d188",
+        "expectedSha256": "752b7b11d82c73b6217df04e1eba9fcdb2288034b6cdc5d88786b374f7f9d188",
+        "match": true
+      },
+      "dssColor": {
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=384&height=384&projection=TAN&ra=256.41194&dec=-54.25533&fov=0.38222222222222224&coordsys=icrs&format=jpg",
+        "sha256": "a7a2c20f68a5199da2fe008d68f8aadfc63c53a64e7c4e2d141c8e5f6c33f33e",
+        "status": "rejected"
+      },
+      "other": {
+        "name": "DSS2 Red",
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fred&width=384&height=384&projection=TAN&ra=256.41194&dec=-54.25533&fov=0.38222222222222224&coordsys=icrs&format=jpg",
+        "sha256": "05c4a536e1d426b97f641088195532a9818a5559fd6185303f5d062824dd333f",
+        "assetBlob": "86de4047ad8fc0ba27d0f1d2707f1225aa6ed714",
+        "assetPath": "assets/pnmap-starfield-20261228/HASH-2968-DSS2-Red.jpg",
+        "status": "approved star field"
+      },
+      "decision": "replace starfield",
+      "visualReason": "DSS2 red mono has same FOV and matching bright stars, clean full-field without the old horizontal tile boundary. Color DSS orange-only failed; red is an honest usable wide star field, no PN identified."
+    },
+    {
+      "hashId": 1102,
+      "name": "Cn 1-4",
+      "ra": 261.95329,
+      "dec": -46.92814,
+      "fov": 0.016666666666666666,
+      "diameterArcsec": [
+        8,
+        null
+      ],
+      "old": {
+        "url": "https://dopa-gaki.github.io/.github.io/assets/pnmap-starfield-20261227/HASH-1102.png",
+        "sha256": "6e5f64cff3d4d6fa98cae3d529e8f3403f8a5d5edd995ee04a6f00d5b32e4efa",
+        "expectedSha256": "6e5f64cff3d4d6fa98cae3d529e8f3403f8a5d5edd995ee04a6f00d5b32e4efa",
+        "match": true
+      },
+      "dssColor": {
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=384&height=384&projection=TAN&ra=261.95329&dec=-46.92814&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+        "sha256": "5b883714d2cd3a51baf4b96d84debe28fd0d7523214379fdf07819b75915c8f5",
+        "status": "rejected"
+      },
+      "other": null,
+      "decision": "retain existing",
+      "visualReason": "DSS2 severe PSF blur and blended central stars; old resolves materially more starfield detail"
+    },
+    {
+      "hashId": 2581,
+      "name": "PHR J0744-3553",
+      "ra": 116.14204,
+      "dec": -35.89915,
+      "fov": 0.016666666666666666,
+      "diameterArcsec": [
+        26,
+        25
+      ],
+      "old": {
+        "url": "https://dopa-gaki.github.io/.github.io/assets/pnmap-starfield-20261227/HASH-2581.png",
+        "sha256": "f40d8b07d5f3681a6eb0dc14a7d9fdcbef8b3d0bc82aa6e7e7720f76c3523999",
+        "expectedSha256": "f40d8b07d5f3681a6eb0dc14a7d9fdcbef8b3d0bc82aa6e7e7720f76c3523999",
+        "match": true
+      },
+      "dssColor": {
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=384&height=384&projection=TAN&ra=116.14204&dec=-35.89915&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+        "sha256": "87d0b4ef141277e86de11be3bcd1e8d53e353e3a99e9a61e05f5b02238185849",
+        "status": "rejected"
+      },
+      "other": null,
+      "decision": "retain existing",
+      "visualReason": "DSS2 darker and far fewer resolved stars with color-dependent shifts"
+    },
+    {
+      "hashId": 2827,
+      "name": "PHR J1437-6356",
+      "ra": 219.44947,
+      "dec": -63.93387,
+      "fov": 0.01688888888888889,
+      "diameterArcsec": [
+        38,
+        26
+      ],
+      "old": {
+        "url": "https://dopa-gaki.github.io/.github.io/assets/pnmap-starfield-20261227/HASH-2827.png",
+        "sha256": "28b2414f84d2740ae630f74c013566a1ddc8a8d32c31767ec37ef39f202e3bce",
+        "expectedSha256": "28b2414f84d2740ae630f74c013566a1ddc8a8d32c31767ec37ef39f202e3bce",
+        "match": true
+      },
+      "dssColor": {
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=384&height=384&projection=TAN&ra=219.44947&dec=-63.93387&fov=0.01688888888888889&coordsys=icrs&format=jpg",
+        "sha256": "e3587b8112caf582edc91e46ce4339cbd08ac65a8c55ce0a3fde0b0ad373f624",
+        "status": "rejected"
+      },
+      "other": {
+        "name": "VPHAS+",
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=384&height=384&projection=TAN&ra=219.44947&dec=-63.93387&fov=0.01688888888888889&coordsys=icrs&format=png",
+        "sha256": "7ba8c538d1aa9e7963cf818927584e489332c1e2823506b84207206a18a33a12",
+        "status": "blank"
+      },
+      "decision": "retain existing",
+      "visualReason": "DSS2 blurred dense field and less detail; VPHAS blank"
+    },
+    {
+      "hashId": 2893,
+      "name": "BMP J1513-5010",
+      "ra": 228.49239,
+      "dec": -50.16774,
+      "fov": 0.016666666666666666,
+      "diameterArcsec": [
+        27,
+        27
+      ],
+      "old": {
+        "url": "https://dopa-gaki.github.io/.github.io/assets/pnmap-starfield-20261227/HASH-2893.png",
+        "sha256": "bf40bef1af1d1b5d55e3fcf24c1b54bbf86ab976957b1e8422d4a68345878508",
+        "expectedSha256": "bf40bef1af1d1b5d55e3fcf24c1b54bbf86ab976957b1e8422d4a68345878508",
+        "match": true
+      },
+      "dssColor": {
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=384&height=384&projection=TAN&ra=228.49239&dec=-50.16774&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+        "sha256": "c97ad9f1f29018fb828916129b1ec78ca2bdcbdfc9a528e1c895d1a7554277b1",
+        "status": "rejected"
+      },
+      "other": null,
+      "decision": "retain existing",
+      "visualReason": "DSS2 blurred sparse field and loses more subtle stellar detail"
+    },
+    {
+      "hashId": 2906,
+      "name": "BMP J1525-4957",
+      "ra": 231.30868,
+      "dec": -49.96128,
+      "fov": 0.012777777777777779,
+      "diameterArcsec": [
+        23,
+        21
+      ],
+      "old": {
+        "url": "https://dopa-gaki.github.io/.github.io/assets/pnmap-review-20261225-dot54/HASH-2906.jpg",
+        "sha256": "f37641c104f98c6f026c778da8297b508e2b018943e9186548532ed1c97ce358",
+        "expectedSha256": "f37641c104f98c6f026c778da8297b508e2b018943e9186548532ed1c97ce358",
+        "match": true
+      },
+      "dssColor": {
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=384&height=384&projection=TAN&ra=231.30868&dec=-49.96128&fov=0.012777777777777779&coordsys=icrs&format=jpg",
+        "sha256": "2dab1a1d1c955029153013117c00a2155de1c4ebbd809190e2ccd3a01a06577c",
+        "status": "rejected"
+      },
+      "other": null,
+      "decision": "retain existing",
+      "visualReason": "DSS2 blurred sparse field, central blue point not clear; old preserved"
+    },
+    {
+      "hashId": 2922,
+      "name": "MPA J1619-5638",
+      "ra": 244.97851,
+      "dec": -56.63724,
+      "fov": 0.016666666666666666,
+      "diameterArcsec": [
+        10,
+        10
+      ],
+      "old": {
+        "url": "https://dopa-gaki.github.io/.github.io/assets/pnmap-starfield-20261227/HASH-2922.png",
+        "sha256": "7ea334c89b71fa35b2123a18f51e3bd670c24051da8f1fed537e7d8982955c46",
+        "expectedSha256": "7ea334c89b71fa35b2123a18f51e3bd670c24051da8f1fed537e7d8982955c46",
+        "match": true
+      },
+      "dssColor": {
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=384&height=384&projection=TAN&ra=244.97851&dec=-56.63724&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+        "sha256": "9c4f3307cca9c1e350eb10bfac7fe5a95988c4706a49438c066f6db29660d8e5",
+        "status": "rejected"
+      },
+      "other": {
+        "name": "VPHAS+",
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=384&height=384&projection=TAN&ra=244.97851&dec=-56.63724&fov=0.016666666666666666&coordsys=icrs&format=png",
+        "sha256": "818dca98f195ad973042e5f1a2454f1accf9101f8daa30f4a6dd969839351f4b",
+        "status": "partial coverage only"
+      },
+      "decision": "retain existing",
+      "visualReason": "DSS2 blur and merged stellar PSFs; VPHAS partial wedge outside target center (no valid image)"
+    },
+    {
+      "hashId": 3041,
+      "name": "PHR J1719-4153",
+      "ra": 259.88039,
+      "dec": -41.88586,
+      "fov": 0.016666666666666666,
+      "diameterArcsec": [
+        28,
+        28
+      ],
+      "old": {
+        "url": "https://dopa-gaki.github.io/.github.io/assets/pnmap-starfield-20261227/HASH-3041.png",
+        "sha256": "5e473221d70475faed78718cdd2d609afa1d62a5e1ddc9489219c101bdec9271",
+        "expectedSha256": "5e473221d70475faed78718cdd2d609afa1d62a5e1ddc9489219c101bdec9271",
+        "match": true
+      },
+      "dssColor": {
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=384&height=384&projection=TAN&ra=259.88039&dec=-41.88586&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+        "sha256": "1046cc494bb0af45980dc849f21905555d8a5eb142aa072f3f4306fa28a786e3",
+        "status": "rejected"
+      },
+      "other": {
+        "name": "VPHAS+",
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=384&height=384&projection=TAN&ra=259.88039&dec=-41.88586&fov=0.016666666666666666&coordsys=icrs&format=png",
+        "sha256": "7ba8c538d1aa9e7963cf818927584e489332c1e2823506b84207206a18a33a12",
+        "status": "blank"
+      },
+      "decision": "retain existing",
+      "visualReason": "DSS2 overbright merged PSFs; loses field detail; VPHAS blank"
+    },
+    {
+      "hashId": 3051,
+      "name": "PHR J1651-3621",
+      "ra": 252.86163,
+      "dec": -36.36006,
+      "fov": 0.016666666666666666,
+      "diameterArcsec": [
+        33,
+        20
+      ],
+      "old": {
+        "url": "https://dopa-gaki.github.io/.github.io/assets/pnmap-starfield-20261227/HASH-3051.png",
+        "sha256": "3aa466985970c9afbb4fff49528c00f31bf2f8a0faa0eba0f52b1341d369c0a3",
+        "expectedSha256": "3aa466985970c9afbb4fff49528c00f31bf2f8a0faa0eba0f52b1341d369c0a3",
+        "match": true
+      },
+      "dssColor": {
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=384&height=384&projection=TAN&ra=252.86163&dec=-36.36006&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+        "sha256": "56ecb9a47839ddf1388fa8e6156188b21cfa44f7559eae18d473e12b628e342c",
+        "status": "rejected"
+      },
+      "other": {
+        "name": "VPHAS+",
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=384&height=384&projection=TAN&ra=252.86163&dec=-36.36006&fov=0.016666666666666666&coordsys=icrs&format=png",
+        "sha256": "7ba8c538d1aa9e7963cf818927584e489332c1e2823506b84207206a18a33a12",
+        "status": "blank"
+      },
+      "decision": "retain existing",
+      "visualReason": "DSS2 lower density and blur, limited small field; VPHAS blank"
+    },
+    {
+      "hashId": 5231,
+      "name": "IRAS 17167-4153",
+      "ra": 260.07999,
+      "dec": -41.9425,
+      "fov": 0.016666666666666666,
+      "diameterArcsec": [
+        null,
+        null
+      ],
+      "old": {
+        "url": "https://dopa-gaki.github.io/.github.io/assets/pnmap-starfield-20261227/HASH-5231.png",
+        "sha256": "4741159e174098f4be47fca7b1ddd6c5b1e29ab24d9b03f7698608916663a881",
+        "expectedSha256": "4741159e174098f4be47fca7b1ddd6c5b1e29ab24d9b03f7698608916663a881",
+        "match": true
+      },
+      "dssColor": {
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=384&height=384&projection=TAN&ra=260.07999&dec=-41.9425&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+        "sha256": "2cb3759f039742d50a39c39b67b8640f084881d0abf2121d6076d5e38a46a2a4",
+        "status": "rejected"
+      },
+      "other": {
+        "name": "VPHAS+",
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=384&height=384&projection=TAN&ra=260.07999&dec=-41.9425&fov=0.016666666666666666&coordsys=icrs&format=png",
+        "sha256": "7ba8c538d1aa9e7963cf818927584e489332c1e2823506b84207206a18a33a12",
+        "status": "blank"
+      },
+      "decision": "retain existing",
+      "visualReason": "DSS2 bright star saturation and little detail; VPHAS blank"
+    }
+  ]
+}
