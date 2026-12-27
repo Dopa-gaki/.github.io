@@ -502,7 +502,7 @@ function pnCompactProviderCredit(candidate){
  let raw=String(candidate?.credit||'').trim();
  const ja=lang==='ja';
  // Normalize recurring institutional credits (retain all actual attribution
- // parties, and keep the original credit in the expandable details).
+ // parties, with supplementary processing notes in expandable details).
  const label=String(candidate?.label||'');
  const cds=/\bCDS\b|CNRS\/Unistra|CNRS\/Université/i.test(raw);
  const archive=cds?' / CDS (CNRS, Unistra)':'';
@@ -602,7 +602,7 @@ function pnCompactImageLabel(candidate){
  const parts=label.split(/\s*·\s*/).map(v=>v.trim()).filter(Boolean);
  // The object name already appears above the image. Remove only a lead
  // designation when the second part is recognizably the image category.
- const isType=v=>/^(?:optical\b|VPHAS|DECaPS|Pan-STARRS|PS1\b|HST\b|Hubble\b|NSNS\b|IPHAS\b|DESI\b|Legacy Surveys\b|SDSS\b|DSS\b|MASH\b|Spitzer\b|WISE\b|AllWISE\b|GALEX\b|Gemini\b|SHS\b|NOIRLab\b|B\/R|2MASS\b|SkyMapper\b)/i.test(v);
+ const isType=v=>/^(?:optical\b|SHASSA|VPHAS|DECaPS|Pan-STARRS|PS1\b|HST\b|Hubble\b|NSNS\b|IPHAS\b|DESI\b|Legacy Surveys\b|SDSS\b|DSS\b|MASH\b|Spitzer\b|WISE\b|AllWISE\b|GALEX\b|Gemini\b|SHS\b|NOIRLab\b|B\/R|2MASS\b|SkyMapper\b)/i.test(v);
  if(parts.length>1&&isType(parts[1])&&(!isType(parts[0])||/^IPHAS\s+(?:X?J)\d/i.test(parts[0])))parts.shift();
  let clean=parts.filter(v=>!/^(?:provisional|reviewed|confirmed)$/i.test(v) && !/^\d+\s*[×x]\s*\d+(?:\s+(?:native )?pixels?|\s+px)?$/i.test(v)
    && !/^reviewed (?:survey cutout|nebular morphology|extended emission)$/i.test(v)
@@ -3840,7 +3840,7 @@ const pnOverviewProfiles={
   728:{"size":896,"surveys":["release","nsns-ha"],"limited":true,"releases":[{"label":"WeDe 1 · NSNS DR0.2 Hα monochrome · 2652″ field","credit":"S. Ziegenbalg, simg.de / NSNS DR0.2 via CDS HiPS · DOI:10.3847/2515-5172/ad9478 · WHAM background correction and calibration for Hα · continuum-subtraction residuals possible · Data and this rendering CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/ · PNmap: WCS-centered FITS cutout rendered in grayscale with asinh stretch. Limited survey resolution. · Stefan Ziegenbalg / Northern Sky Narrowband Survey DR0.2 (NSNS); DOI 10.3847/2515-5172/ad9478","addedAt":"2026-12-23T21:57:04+09:00","source":"https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=simg.de%2FP%2FNSNS%2FDR0_2%2Fhalpha&width=320&height=320&projection=TAN&ra=89.85363&dec=10.69456&fov=0.73666667&coordsys=icrs&format=fits","url":"assets/pnmap-review-20261223/HASH-728.png","field":"2652″ × 2652″","surveyGenerated":true,"reviewedSha256":"5b5b402dd3c4b67490c6f1a1370b02a52405d0899e7d3a4ffdec7ec944045026","scienceFitsSha256":"188157110fd919c001aab745868538becac0e70995d6ca5f2e10460df7eec33b","license":"CC BY-NC-SA 4.0","licenseURL":"https://creativecommons.org/licenses/by-nc-sa/4.0/","rightsSource":"https://www.simg.de/nebulae3/dr0_2/","conditions":"Prior C audit 259d12d official source confirmed. Noncommercial only, derivative maintained under same license, attribution/link/changes; do not extend site licensing to others. No additional restrictions."}],"fov":0.72},
   729:{"size":640,"surveys":["release"],"limited":true,"releases":[{"label":"Abell 14 · Pan-STARRS1 stack i/r/g assigned RGB · 640×640","credit":"Pan-STARRS1 Surveys / PS1 Science Consortium / STScI MAST · public data use https://registry.opendata.aws/mast-panstarrs/ · original cutout rendering","source":"https://registry.opendata.aws/mast-panstarrs/","url":"https://ps1images.stsci.edu/cgi-bin/fitscut.cgi?ra=92.78615&dec=11.77871&size=400&output_size=640&format=jpg&red=%2Frings.v3.skycell%2F1524%2F095%2Frings.v3.skycell.1524.095.stk.i.unconv.fits&green=%2Frings.v3.skycell%2F1524%2F095%2Frings.v3.skycell.1524.095.stk.r.unconv.fits&blue=%2Frings.v3.skycell%2F1524%2F095%2Frings.v3.skycell.1524.095.stk.g.unconv.fits","field":"100 arcsec square","surveyGenerated":true,"reviewedSha256":"c1d48b41b212654efc855b653f71e2c2334c3666ecf640092a8ac42215c22b4d","license":"STScI Pan-STARRS public data use/display permission","licenseURL":"https://registry.opendata.aws/mast-panstarrs/","rightsSource":"https://registry.opendata.aws/mast-panstarrs/","conditions":"Existing 709 and later audits confirmed explicit use/reproduce/public-display grant; royalty-free nonexclusive nontransferable grant should not be restated as unrestricted CC or sublicense. Link provider policy; source acknowledgment and no implication of endorsement."}]},
   730:{"fov":0.072,"size":896,"surveys":["release","legacy"],"releases":[{"label":"Hubble · optical color","credit":"NASA, ESA, Andrew Fruchter (STScI), and the ERO team (STScI + ST-ECF) · CC BY 4.0 · License: https://creativecommons.org/licenses/by/4.0/","source":"https://esahubble.org/images/heic9910a/","url":"https://cdn.esahubble.org/archives/images/screen/heic9910a.jpg","license":"CC BY 4.0","licenseURL":"https://creativecommons.org/licenses/by/4.0/","licenseEvidenceURL":"https://esahubble.org/images/heic9910a/"}],"limitedSurveys":["legacy"]},
-  731:{"size":640,"surveys":["release"],"limited":true,"releases":[{"framing":{"x":52,"y":42.8,"zoom":5.8},"label":"Abell 12 – the hidden planetary","credit":"Maciej Mindziak / AstroBin · CC BY-NC-SA","source":"https://app.astrobin.com/i/xd35rg","url":"https://cdn.astrobin.com/thumbs/XZ6-QTQgIjeL_2560x0_f-yqiVcY.png?v=1777780848","license":"CC BY-NC-SA","licenseURL":"https://app.astrobin.com/i/xd35rg","licenseEvidenceURL":"https://app.astrobin.com/i/xd35rg","rightsConditions":["Attribution","Non-commercial","ShareAlike"]},{"label":"NOIRLab DECam · r-band monochrome · 500×548; bright Mu Orionis saturation obscures western edge","credit":"NOIRLab DECam & Melina Thévenot · CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/) · unchanged","source":"https://commons.wikimedia.org/wiki/File:Abell_12.png","url":"https://upload.wikimedia.org/wikipedia/commons/7/79/Abell_12.png","license":"CC BY-SA 4.0","licenseURL":"https://creativecommons.org/licenses/by-sa/4.0","licenseEvidenceURL":"https://commons.wikimedia.org/wiki/File:Abell_12.png"}]},
+  731:{"size":640,"surveys":["release"],"limited":true,"releases":[{"framing":{"x":52,"y":42.8,"zoom":5.8},"title":"Abell 12 – the hidden planetary","label":"","credit":"Maciej Mindziak / AstroBin · CC BY-NC-SA","source":"https://app.astrobin.com/i/xd35rg","url":"https://cdn.astrobin.com/thumbs/XZ6-QTQgIjeL_2560x0_f-yqiVcY.png?v=1777780848","license":"CC BY-NC-SA","licenseURL":"https://app.astrobin.com/i/xd35rg","licenseEvidenceURL":"https://app.astrobin.com/i/xd35rg","rightsConditions":["Attribution","Non-commercial","ShareAlike"]},{"label":"NOIRLab DECam · r-band monochrome · 500×548; bright Mu Orionis saturation obscures western edge","credit":"NOIRLab DECam & Melina Thévenot · CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/) · unchanged","source":"https://commons.wikimedia.org/wiki/File:Abell_12.png","url":"https://upload.wikimedia.org/wikipedia/commons/7/79/Abell_12.png","license":"CC BY-SA 4.0","licenseURL":"https://creativecommons.org/licenses/by-sa/4.0","licenseEvidenceURL":"https://commons.wikimedia.org/wiki/File:Abell_12.png"}]},
   733:{"size":640,"surveys":["release"],"limited":true,"releases":[{"label":"Abell 19 · NSNS DR0.2 [O III] red / Hα green / [S II] blue · 640×640","credit":"NSNS DR0.2 (S. Ziegenbalg, simg.de), CC BY-NC-SA 4.0, via CDS HiPS · https://creativecommons.org/licenses/by-nc-sa/4.0/ · non-commercial use; unmodified cutout · DOI:10.3847/2515-5172/ad9478 · WHAM data used for background correction and intensity calibration · Stefan Ziegenbalg / Northern Sky Narrowband Survey DR0.2 (NSNS); DOI 10.3847/2515-5172/ad9478","source":"https://dc.g-vo.org/nsns/q/ohs8/info","url":"https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=simg.de%2FP%2FNSNS%2FDR0_2%2Fohs8&width=640&height=640&projection=TAN&ra=104.9872200&dec=14.6092500&fov=0.054167&coordsys=icrs&format=png","field":"3.25′ × 3.25′","surveyGenerated":true,"reviewedSha256":"96233bb812da1d7914b528529f86e621b8cbc724cb31a82915df697e595c94ac","license":"CC BY-NC-SA 4.0","licenseURL":"https://creativecommons.org/licenses/by-nc-sa/4.0/","rightsSource":"https://www.simg.de/nebulae3/dr0_2/","conditions":"Prior C audit 259d12d official source confirmed. Noncommercial only, derivative maintained under same license, attribution/link/changes; do not extend site licensing to others. No additional restrictions."}]},
   734:{"fov":0.016666666666666666,"size":400,"surveys":["release"],"limited":true,"releases":[{"label":"K 4-48 · Pan-STARRS i,r,g (provisional)","credit":"Pan-STARRS1 Science Consortium, PS1 DR1 (i,r,g), Chambers et al. 2016; CDS Aladin HiPS DOI 10.26093/cds/aladin/598a-0e. Contains information made available under ODbL 1.0. · HiPS2FITS rendered JPG; ICRS TAN centered on HASH coordinates; unmodified image, field and color as provider generated. · Pan-STARRS1 Surveys / PS1 Science Consortium / STScI MAST","source":"https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-z-zg-g&width=400&height=400&projection=TAN&ra=99.98283&dec=11.10853&fov=0.016666666666666666&coordsys=icrs&format=jpg","url":"https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-z-zg-g&width=400&height=400&projection=TAN&ra=99.98283&dec=11.10853&fov=0.016666666666666666&coordsys=icrs&format=jpg","field":"1.00′ × 1.00′","license":"STScI Pan-STARRS public data use/display permission","licenseURL":"https://registry.opendata.aws/mast-panstarrs/","reviewedSha256":"1d5bb0e77f94acf03f044e6dd0cb8e49c1d6eb8a822524bce226f219cd68b5d9","addedAt":"2026-12-26T02:35:00.000Z","rightsSource":"https://registry.opendata.aws/mast-panstarrs/","conditions":"Existing 709 and later audits confirmed explicit use/reproduce/public-display grant; royalty-free nonexclusive nontransferable grant should not be restated as unrestricted CC or sublicense. Link provider policy; source acknowledgment and no implication of endorsement. HiPS data structure license separate.","secondaryLicense":"CDS HiPS ODbL 1.0 (data structure, separate from original image)","secondaryLicenseURL":"https://opendatacommons.org/licenses/odbl/1-0/"}]},
   735:{"size":512,"surveys":["release"],"limited":true,"releases":[{"label":"We 1-4 · SDSS DR9 optical color · 512×512","credit":"SDSS collaboration / CDS P. Fernique · SDSS public data; source credit · CDS HiPS ODbL 1.0 · unmodified cutout; limited survey resolution; survey filter color mapping · Sloan Digital Sky Survey (SDSS DR9 imagery); CDS P. Fernique","source":"https://sdss.org/collaboration/image-use-policy/","url":"https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FSDSS9%2Fcolor-alt&width=512&height=512&projection=TAN&ra=93.6404800&dec=7.5749600&fov=0.0322000&coordsys=icrs&format=jpg","field":"1.93′ × 1.93′","surveyGenerated":true,"reviewedSha256":"962f892bc612812e9aabab629b2870c0b7c2a679045a44052a6d2486456deaac","license":"CC BY 4.0","licenseURL":"https://creativecommons.org/licenses/by/4.0/","rightsSource":"https://www.sdss.org/collaboration/image-use-policy/","conditions":"Official image-use policy CC BY 4.0: credit SDSS, link back, indicate processing; CDS HiPS data structure ODbL separate.","secondaryLicense":"CDS HiPS ODbL 1.0 (data structure, separate from original image)","secondaryLicenseURL":"https://opendatacommons.org/licenses/odbl/1-0/"}]},
@@ -7876,8 +7876,13 @@ function pnOverviewCaption(candidate){
  return [credit,view].filter(Boolean).join(' · ');
 }
 function pnAppendPhotoDetails(caption,candidate,expanded){
- const detail=[candidate.credit,candidate.label].filter(Boolean).join(' · ');
- if(!detail||detail===caption.textContent)return;
+ const shown=caption.textContent;
+ // Expand only supplementary processing or archive information.
+ const notes=String(candidate.credit||'').split(/\s*·\s*|[.;]\s+(?=PNmap:|Extracted panel|Cropped from native|JPEG (?:re-)?encoded|WCS-centered|axes cropped)/i)
+  .map(v=>v.trim()).filter(v=>/^(?:PNmap:|Extracted panel|Cropped from native|JPEG (?:re-)?encoded|WCS-centered|axes cropped|native crop|grayscale|asinh|survey filter|continuum-subtraction|DOI\s*:|(?:HLA|original cutout|TAN cutout|DECaPS2 viewer) rendering)/i.test(v));
+ if(candidate.modifications&&!/^Reduced/.test(candidate.modifications))notes.push(candidate.modifications);
+ const detail=[...new Set(notes.filter(v=>v&&!shown.includes(v)))].join(' · ');
+ if(!detail)return;
  const button=document.createElement('button'),panel=document.createElement('div');
  button.type='button';
  button.style.cssText='margin:0 0 0 6px;padding:2px 7px;border:1px solid #456381;border-radius:5px;background:#193249;color:#cde8ff;font:inherit;line-height:1.5;white-space:nowrap;cursor:pointer';
@@ -7908,8 +7913,19 @@ function pnRenderPhotoCaption(candidate){
  const text=pnOverviewCaption(candidate);
  const provider=candidate.classicPortrait?String(candidate.credit||''):pnCompactProviderCredit(candidate);
  const source=pnLicenseLinkURL(candidate.source||candidate.url);
+ const legacy=pnLegacyCreditLink(candidate);
  caption.replaceChildren();
- if(source&&text){
+ if(legacy&&text.startsWith(legacy.textContent)&&legacy.href!==source){
+  legacy.style.cssText='color:#82cbf7;text-decoration:underline;overflow-wrap:anywhere';
+  caption.append(legacy);
+  if(source){
+   const ref=document.createElement('a');
+   ref.href=source;ref.target='_blank';ref.rel='noopener noreferrer';
+   ref.textContent=' ↗';ref.setAttribute('aria-label',lang==='ja'?'画像の提供元':'Image source');
+   caption.append(ref);
+  }
+  caption.append(text.slice(legacy.textContent.length));
+ }else if(source&&text){
   const link=document.createElement('a');
   link.href=source;link.target='_blank';link.rel='noopener noreferrer';
   link.textContent=provider&&text.startsWith(provider)?provider:text.split(' · ')[0];
@@ -7917,15 +7933,6 @@ function pnRenderPhotoCaption(candidate){
   caption.append(link,text.slice(link.textContent.length));
  }else caption.textContent=text;
  pnAppendPhotoDetails(caption,candidate,expanded);
- // Some archive pages differ from the required Legacy Surveys acknowledgement.
- const legacy=pnLegacyCreditLink(candidate);
- if(legacy&&legacy.href!==source){
-  const panel=caption.querySelector('#pnPhotoDetails')||caption;
-  legacy.style.cssText='color:inherit;text-decoration:underline;overflow-wrap:anywhere';
-  const raw=panel.textContent,i=raw.indexOf(legacy.textContent);
-  if(panel!==caption&&i>=0)panel.replaceChildren(raw.slice(0,i),legacy,raw.slice(i+legacy.textContent.length));
-  else panel.append(' · ',legacy);
- }
 }
 function pnOverviewPixelsValid(image,candidate){
  if(!candidate.inspect){
