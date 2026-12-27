@@ -150,13 +150,62 @@ const PNMAP_COMMON_NAMES={
  "k1-22":["南のふくろう星雲", "Southern Owl Nebula", "ESO 378-1"],
  "iphasxj012507.9+635652":["Príncipes de Asturias Nebula", "Nebulosa de los Príncipes de Asturias"]
 };
+
+// Names in full are catalogue-name expansions, not new coordinate associations.
+// See the audit for the source and numbering convention. Do not expand ambiguous
+// St, Br, Ra, PTB labels globally; only verified individual cross-identifications.
+function pnCatalogueExpansions(value){
+ const n=astrobinName(value).replace(/^PN\s+(?!G)/i,'');
+ let m;
+ if((m=n.match(/^H\s*([12])\s*-\s*(\d+)$/)))return ['Haro '+(Number(m[1])+1)+'-'+Number(m[2])];
+ if(/^H\s*3\s*-\s*75$/.test(n))return ['Haro 6-75'];
+ if(/^Ra\s*1$/.test(n))return ['Raffaelli 1'];
+ if(/^Br\s*15$/.test(n))return ['Bresseler 15'];
+ if((m=n.match(/^M\s*([1-4])\s*-\s*(\d+)$/)))return ['Minkowski '+Number(m[1])+'-'+Number(m[2])];
+ if((m=n.match(/^K\s*([1-6])\s*-\s*(\d+)$/)))return ['Kohoutek '+Number(m[1])+'-'+Number(m[2])];
+ if((m=n.match(/^(?:Hen|He)\s*([123])\s*-\s*(\d+)$/)))return ['Henize '+Number(m[1])+'-'+Number(m[2])];
+ if((m=n.match(/^PK\s*(\d{1,3}[+-]\d{1,2}[. ]+\d+)$/i)))return ['Perek-Kohoutek '+m[1].replace(/\s+/g,'.')];
+ if((m=n.match(/^Sh\s*2\s*[- ]\s*(\d+)$/i)))return ['Sharpless 2-'+Number(m[1])];
+ if((m=n.match(/^M\s*(27|57|76|97)$/)))return ['Messier '+m[1]];
+ if((m=n.match(/^C\s*(\d{1,3})$/)))return ['Caldwell '+m[1]];
+ const prefixes={Pa:'Patchick',Kn:'Kronberger',Pe:'Perek',Th:'Thé',JaSt:'Jacoby-van de Steene',MeWe:'Melmer-Weinberger',Dr:'Drechsler',LoTr:'Longmore-Tritton',StDr:'Strottner-Drechsler',PM:'Preite-Martinez',PC:'Peimbert-Costero',PB:'Peimbert-Bátiz',Al:'Allen',We:'Weinberger',Lo:'Longmore',HaTr:'Hartl-Tritton',HaWe:'Hartl-Weinberger',Sa:'Sanduleak',Fr:'Frew',SB:'Beaulieu',EGB:'Ellis-Grayson-Bond',HFG:'Heckathorn-Fesen-Gull',JnEr:'Jones-Emberson',PuWe:'Purgathofer-Weinberger'};
+ m=n.match(/^([A-Za-z]+)\s*-?\s*(\d+(?:\s*-\s*\d+)?[A-Za-z]?)$/);
+ return m&&Object.hasOwn(prefixes,m[1])?[prefixes[m[1]]+' '+m[2].replace(/\s+/g,'')]:[];
+}
+function pnAliasRecord(p){
+ const id=p.hashMatchedAs||p.id,c=hashById.get(id)||p;
+ const record=window.PNMAP_EXTRA_CATALOGUE_ALIASES_20261227?.get(Number(c.hashId));
+ return record&&record[0]===id&&Number(c.hashId)===Number(p.hashId)?record:null;
+}
+function pnCanonicalIdentifier(id){
+ return /^\d{1,3}\.\d[+-]\d{1,2}\.\d[a-z]?$/i.test(id)?'PN G '+id:/^rp\d+$/i.test(id)?'RP '+id.slice(2):id;
+}
+function pnRawAliasLabels(p){
+ const id=p.hashMatchedAs||p.id,c=hashById.get(id)||p,record=pnAliasRecord(p);
+ const labels=[p.name,p.hashName,c.name,c.hashName,...(p.aliases||[]),...(c.aliases||[]),...(p.commonNames||[]),...(c.commonNames||[]),pnCanonicalIdentifier(id),...(record?.[1]||[])];
+ if(p.hashMatchedAs)labels.push(pnCanonicalIdentifier(p.id));
+ return [...new Set(labels.flatMap(v=>String(v||'').split(/\s+\/\s+/)).map(v=>astrobinName(v).replace(/"/g,'')).filter(v=>v&&!/^HASH\s*\d+$/i.test(v)&&!(/^PN\s*G/i.test(v)&&!/^PN\s*G\s*\d/i.test(v))))];
+}
+function pnAliasDisplayLabels(p){
+ const raw=pnRawAliasLabels(p),seen=new Set();
+ return [...raw,...raw.flatMap(pnCatalogueExpansions)].map(v=>v.replace(/^PNG\s*(?=\d)/i,'PN G ').replace(/^PN G\s*(?=\d)/i,'PN G ')).filter(v=>{
+  let key=v.toLowerCase().replace(/\s+/g,'');
+  const pk=v.match(/^(PK|Perek-Kohoutek)\s*(\d{1,3})([+-])(\d{1,2})[. ]+(\d+)$/i);
+  if(pk)key=pk[1].toLowerCase()+Number(pk[2])+pk[3]+Number(pk[4])+'.'+Number(pk[5]);
+  const png=v.match(/^(?:PN\s*G|PNG)\s*(\d{1,3}\.\d)([+-])(\d{1,2}\.\d)([a-z]?)$/i);
+  if(png)key='png'+Number(png[1])+png[2]+Number(png[3])+png[4].toLowerCase();
+  if(seen.has(key))return false;
+  seen.add(key);return true;
+ });
+}
+
 const aliasIndex=new Map();
 const aliasAmbiguities=new Map();
 for(const p of hashAll){
  const catalogNames=[p.name,p.hashName,...(p.aliases||[])];
  const commonNames=[...new Set(catalogNames.flatMap(n=>PNMAP_COMMON_NAMES[normalizePNQuery(n)]||[]))];
  p.commonNames=commonNames;
- const names=['PN G'+p.id, 'PNG '+p.id,'HASH '+p.hashId, p.name, p.hashName,...(p.aliases||[]),...commonNames];
+ const names=['PN G'+p.id, 'PNG '+p.id,'HASH '+p.hashId, p.name, p.hashName,...(p.aliases||[]),...commonNames,...pnAliasDisplayLabels(p)];
  // Keep the original catalog designation searchable alongside the explicit name.
  p.searchAliases=[...new Set(names.flatMap(n=>n?[n,clarifyMinkowskiName(n)]:[]))];
  for(const name of p.searchAliases){const key=normalizePNQuery(name);if(!key)continue;
@@ -914,32 +963,31 @@ function astrobinPNURL(p){
  if(audited && audited[0]===id && Number(canonical.hashId)===Number(p.hashId)){
   return astrobinAnyURL(audited[1],{matchType:audited[2],onlySearchInTitlesAndDescriptions:audited[3]});
  }
- return astrobinAnyURL(astrobinPNQuery(p),astrobinReviewedOptions.get(id)||{});
+ return astrobinAnyURL(astrobinPNQuery(p),{matchType:'ANY',onlySearchInTitlesAndDescriptions:false});
 }
 function astrobinPNQuery(p){
- const id=p.hashMatchedAs||p.id,canonical=hashById.get(id)||p;
- const reviewed=astrobinReviewedTerms.get(id);
- if(reviewed)return reviewed.map(astrobinPhrase).join(' ');
- const override=astrobinPNOverrides.get(id);
- const parts=[override,primaryPNName(p),primaryPNName(canonical),canonical.hashName,canonical.name,
-  ...(canonical.aliases||[]),...(p.aliases||[]),...(canonical.commonNames||[]),'PN G'+id]
-  .flatMap(v=>String(v||'').split(/\s+\/\s+/));
- const terms=new Set();
- const ambiguousCommon=/^(?:Medusa|Butterfly|Ring|Southern Ring|Owl|Snowball|Soap Bubble|Ghost|Dumbbell) Nebula$/i;
- const belongs=name=>{
-  const matches=aliasIndex.get(normalizePNQuery(name));
-  return !matches||matches.every(x=>(x.hashMatchedAs||x.id)===id);
- };
- for(const raw of parts){
-  const name=clarifyMinkowskiName(astrobinName(raw.replace(/"/g,'')));
-  if(!name||name.length>110||/^(?:HASH\s*\d+|[A-Z]{0,2}\s*\d{1,3})$/i.test(name)&&!/^M\s*(27|57|76|97)$/i.test(name)||ambiguousCommon.test(name)||!belongs(name))continue;
-  if(!/\d/.test(name)&&!(canonical.commonNames||[]).includes(name))continue;
-  for(const v of astrobinAliasVariants(name)){if(belongs(v))terms.add(v);}
+ const id=p.hashMatchedAs||p.id,canonical=hashById.get(id)||p,record=pnAliasRecord(p);
+ const names=pnRawAliasLabels(p),terms=new Set();
+ // Unoptimized objects use the union of all known aliases, not a curated
+ // subset. Ambiguous genuine designations are retained as requested.
+ for(const name of [...names,...names.flatMap(pnCatalogueExpansions),...(record?.[2]||[])]){
+  const v=astrobinName(name).replace(/"/g,'');
+  if(!v||(/^PN\s*G/i.test(v)&&!/^PN\s*G\s*\d/i.test(v))||/^HASH\s*\d+$/i.test(v))continue;
+  // A bare SMC J-number is not an unqualified sky designation. Use its
+  // independently identified SMC-qualified names instead.
+  if(/^J\d+$/i.test(id)&&v.toLowerCase()===id.toLowerCase()&&record?.[2]?.length)continue;
+  for(const variant of astrobinAliasVariants(v))terms.add(variant);
+  const m=v.match(/^(?:PN\s*G|PNG)\s*(\d{1,3}\.\d[+-]\d{1,2}\.\d[a-z]?)$/i);
+  if(m)terms.add('PN G '+m[1]);
  }
- // Preserve the old M1-67 special search without making other Minkowski
- // designations resolve to Messier objects.
- if(parts.some(v=>/^(?:M1-67|M\s*1-67|Minkowski 1-67|Sh\s*2-80|WR\s*-?\s*124)$/i.test(String(v).replace(/"/g,''))))terms.add('M1-67');
- if(!terms.size)terms.add('PN G'+id);
+ if(/^\d{1,3}\.\d[+-]\d{1,2}\.\d[a-z]?$/i.test(id)){
+  // Retain independently reviewed search forms, including real aliases with
+  // non-current catalogue formatting.
+  for(const v of astrobinReviewedTerms.get(id)||[])if(v&&!/^HASH\s*\d+$/i.test(v))terms.add(astrobinName(v));
+  const override=astrobinPNOverrides.get(id);
+  if(override)terms.add(astrobinName(override.replace(/"/g,'')));
+ }
+ if(!terms.size)terms.add(pnCanonicalIdentifier(id));
  return [...terms].map(astrobinPhrase).join(' ');
 }
 function astrobinDSOQuery(p){
@@ -2472,11 +2520,8 @@ function qaWarning(p){
  return '<div class="qa-warning" role="note"><strong>'+(lang==='ja'?'SIMBAD名称照合：要確認':'SIMBAD cross-ID: review needed')+'</strong><div>'+escapeHTML(msg)+'</div></div>';
 }
 function renderPNInfo(p){
-const preferred=primaryPNName(p), featured=(p.commonNames||[]).filter(a=>lang==='ja'?/[ぁ-んァ-ヶ一-龥]/.test(a):/Nebula|Jupiter/i.test(a)), otherAliases=[...new Set([...featured,...(p.aliases||[]),...(p.commonNames||[])])].filter(a=>a!==preferred);
-// Alternate names are sourced only from HASH representative names and retained cross-IDs.
-
-// Never send abbreviated Minkowski names (e.g., M 1-4) to AstroBin:
-// the search service can mistake them for Messier M1 (the Crab Nebula).
+const preferred=primaryPNName(p), featured=(p.commonNames||[]).filter(a=>lang==='ja'?/[ぁ-んァ-ヶ一-龥]/.test(a):/Nebula|Jupiter/i.test(a)), otherAliases=[...new Set([...featured,...pnAliasDisplayLabels(p)])].filter(a=>a.toLowerCase().replace(/\s+/g,'')!==preferred.toLowerCase().replace(/\s+/g,''));
+// Alias list includes source-backed cross-identifications and expanded catalogue labels.
 const searchUrl=astrobinPNURL(p);
 renderObservation(p);
 const photoAstrobin=$('photoAstrobin');photoAstrobin.href=searchUrl;photoAstrobin.textContent=tr('astrobin')+' ↗';photoAstrobin.style.display='inline-block';

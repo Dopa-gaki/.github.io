@@ -1,0 +1,4072 @@
+{
+  "date": "2026-12-27",
+  "owner": "dots / ほうじ茶",
+  "base": "c6f30665a3fea79a85f0562bd49da833024905a1",
+  "assignment": "All 2174 not already published as individually audited search settings; right pane all 4692 HASH objects. Preserve existing audited links byte-for-byte. User elected to conclude search-optimization work with broad OR fallback rather than continue individual native search trials.",
+  "verification": {
+    "all": 4692,
+    "audited_preserved": 2518,
+    "or_fallback": 2174,
+    "objects_with_catalogue_expansion": 1839,
+    "expansion_labels": 4267,
+    "objects_with_only_one_display_name": 106,
+    "errors": [],
+    "legacy_distance_audited_preserved": 17,
+    "haro_example": [
+      "H 2-13",
+      "ESO 455-12",
+      "Sa 3-59",
+      "Wray 17-86",
+      "PK 357+2.6",
+      "PN G 357.2+02.0",
+      "Haro 3-13",
+      "Sanduleak 3-59",
+      "Perek-Kohoutek 357+2.6"
+    ]
+  },
+  "sources": {
+    "existing": "HASH, Acker 1992, embedded SIMBAD crossidentifications, imported crossIDs, curated common names and historical crossmatches",
+    "Muse": "muse-alias24-20261227.json (cbac13f); muse-alias30-next-20261227.json (c6f3066); individually assessed, not blindly adopted",
+    "RP2006": "https://doi.org/10.1111/j.1365-2966.2006.11087.x; Table 6–7, exact RP number and coordinates <=3 arcsec",
+    "RP2014": "MNRAS 438:2642; exact number and coordinates <=3 arcsec",
+    "RP_seeds": "rp651-coordinate-verified-seeds-20261225.jsonl",
+    "Haro": [
+      "https://simbad.idia.ac.za/simbad/sim-id?Ident=%402410428&Name=PN+H++2-13&submit=submit",
+      "https://simbad.idia.ac.za/simbad/sim-id?Ident=%402519361&Name=PN+H++1-64&submit=submit",
+      "https://simbad.idia.ac.za/simbad/sim-id?Ident=%402523031&Name=PN+H++2-48&submit=submit",
+      "https://simbad.idia.ac.za/simbad/sim-id?Ident=%40824505&Name=PN+H++3-75&submit=submit"
+    ],
+    "catalogue_expansion": [
+      "https://doi.org/10.1093/mnras/stv249",
+      "https://www.eso.org/sci/libraries/historicaldocuments/Strasbourg-ESO_catalogue/Strasbourg-ESO_Catalogue_of_Galactical_Planetary_Nebulae_Part_II.pdf",
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC9444993/",
+      "https://planetarynebulae.net/EN/page_np.php?id=440",
+      "https://oup.silverchair-cdn.com/article-minimal/1244465",
+      "https://doi.org/10.1093/mnras/staa1518",
+      "https://doi.org/10.1093/mnras/stad1624",
+      "https://doi.org/10.1093/mnras/stv1516",
+      "https://planetarynebulae.net/FR/page_np.php?id=231",
+      "https://planetarynebulae.net/EN/page_np.php?id=1243",
+      "https://www.astronomy.com/observing/the-perek-kohoutek-catalog/",
+      "https://astrobasics.de/galerie/kataloge/sonstige/",
+      "https://www.coelum.com/articoli/risorse/tabella-acronimi"
+    ]
+  },
+  "notes": [
+    "No AstroBin network requests, no live hit count or claim of strict optimization for fallback; existing audited search links unchanged.",
+    "Reid-Parker labels use existing raw HASH identifiers, 78 exact RP2006 and 3 exact 2014 crossmatches; 131 remaining RP records have no further confirmed match in inspected tables (15 coordinate mismatch, 116 not found). Do not invent coordinate-derived RPJ designation.",
+    "H 1-n / H 2-n map to Haro 2-n / Haro 3-n catalogue series evidenced by checked SIMBAD examples; H 3-75 maps individually to Haro 6-75. H 3/4 other numbering, St, PTB not inferred. Expanded labels are catalogue expansions, not independent new identifier matches. Preserve real aliases even if ambiguous. No fabricated PN G for non-coordinate HASH keys. SMC J-number uses qualified aliases.",
+    "Exclude unrelated central stars V348 Sgr and Lan 21, conflicting N52, malformed RPJ. Right display deduplicates case, space, PN G and PK padding; query retains spelling forms.",
+    "Supplementary crossidentifications and provenance below. No image data changed."
+  ],
+  "supplemental_crossidentifications": {
+    "106": {
+      "id": "002.7+01.6",
+      "terms": [
+        "PN G002.8+01.7",
+        "PN G 002.8+01.7",
+        "PNG 002.8+01.7"
+      ],
+      "sources": [
+        "Current PNmap historicalPNGCrossmatch <=8 arcsec, next-nearest >=30 arcsec; prior aliases from Acker/PNmap data"
+      ]
+    },
+    "224": {
+      "id": "010.0+00.7",
+      "terms": [
+        "PN G010.1+00.7",
+        "PN G 010.1+00.7",
+        "PNG 010.1+00.7",
+        "NGC 6537"
+      ],
+      "sources": [
+        "Current PNmap historicalPNGCrossmatch <=8 arcsec, next-nearest >=30 arcsec; prior aliases from Acker/PNmap data"
+      ]
+    },
+    "238": {
+      "id": "011.1-07.9",
+      "terms": [
+        "PN G011.1-07.9"
+      ],
+      "sources": [
+        "muse-alias24-20261227.json; https://arxiv.org/pdf/astro-ph/0110382"
+      ]
+    },
+    "297": {
+      "id": "020.1-00.6",
+      "terms": [
+        "PK 20-0.1",
+        "A55 33",
+        "VV' 415"
+      ],
+      "sources": [
+        "muse-alias24-20261227.json; https://www.deepsky.ch/obj/a45.en.php"
+      ]
+    },
+    "323": {
+      "id": "025.4-04.6",
+      "terms": [
+        "PN G025.3-04.6",
+        "PN G 025.3-04.6",
+        "PNG 025.3-04.6",
+        "Kohoutek 4-8",
+        "PK 25-4.1",
+        "Sa 2-374",
+        "Sanduleak 2-374"
+      ],
+      "sources": [
+        "Current PNmap historicalPNGCrossmatch <=8 arcsec, next-nearest >=30 arcsec; prior aliases from Acker/PNmap data",
+        "muse-alias24-20261227.json; https://www.deepsky.ch/obj/ngc6712.en.php"
+      ]
+    },
+    "335": {
+      "id": "027.3-03.3",
+      "terms": [
+        "PN G027.3-03.4",
+        "PN G 027.3-03.4",
+        "PNG 027.3-03.4",
+        "Abell 49",
+        "PK 27-3.1",
+        "A55 37",
+        "VV' 461"
+      ],
+      "sources": [
+        "Current PNmap historicalPNGCrossmatch <=8 arcsec, next-nearest >=30 arcsec; prior aliases from Acker/PNmap data",
+        "muse-alias24-20261227.json; https://www.astrocorner.net/objects?catalogue=abell_pn&page=2"
+      ]
+    },
+    "368": {
+      "id": "033.0-05.2",
+      "terms": [
+        "PN G033.0-05.3",
+        "PN G 033.0-05.3",
+        "PNG 033.0-05.3",
+        "Abell 55",
+        "PK 33-5.1",
+        "A55 43",
+        "VV' 480"
+      ],
+      "sources": [
+        "Current PNmap historicalPNGCrossmatch <=8 arcsec, next-nearest >=30 arcsec; prior aliases from Acker/PNmap data",
+        "muse-alias24-20261227.json; https://www.astrocorner.net/objects?catalogue=abell_pn&page=2"
+      ]
+    },
+    "382": {
+      "id": "036.0-01.3",
+      "terms": [
+        "PN G035.9-01.1",
+        "PN G 035.9-01.1",
+        "PNG 035.9-01.1",
+        "Sh2-71",
+        "PK 036-01.1"
+      ],
+      "sources": [
+        "Current PNmap historicalPNGCrossmatch <=8 arcsec, next-nearest >=30 arcsec; prior aliases from Acker/PNmap data"
+      ]
+    },
+    "387": {
+      "id": "037.6-05.1",
+      "terms": [
+        "PK 37-5.1",
+        "A55 45",
+        "ARO 150",
+        "VV' 489"
+      ],
+      "sources": [
+        "muse-alias24-20261227.json; https://www.astrocorner.net/objects?catalogue=abell_pn&page=2"
+      ]
+    },
+    "450": {
+      "id": "051.0-04.6",
+      "terms": [
+        "PN G051.0-04.5",
+        "PN G 051.0-04.5",
+        "PNG 051.0-04.5",
+        "PK 51-4.1",
+        "Peimbert-Costero 22"
+      ],
+      "sources": [
+        "Current PNmap historicalPNGCrossmatch <=8 arcsec, next-nearest >=30 arcsec; prior aliases from Acker/PNmap data",
+        "muse-alias24-20261227.json; https://arxiv.org/html/1702.00029v1"
+      ]
+    },
+    "490": {
+      "id": "059.1-00.7",
+      "terms": [
+        "Kronberger PN J1944.9+2245"
+      ],
+      "sources": [
+        "muse-alias24-20261227.json; https://manuel-astro.ch/project/ngc-6823-and-sh2-86/"
+      ]
+    },
+    "511": {
+      "id": "064.6+48.3",
+      "terms": [
+        "PN G064.6+48.2",
+        "PN G 064.6+48.2",
+        "PNG 064.6+48.2",
+        "NGC 6058"
+      ],
+      "sources": [
+        "Current PNmap historicalPNGCrossmatch <=8 arcsec, next-nearest >=30 arcsec; prior aliases from Acker/PNmap data"
+      ]
+    },
+    "540": {
+      "id": "072.6-17.1",
+      "terms": [
+        "PK 72-17.1",
+        "A55 61",
+        "ARO 193",
+        "VV' 546"
+      ],
+      "sources": [
+        "muse-alias24-20261227.json; https://www.deepsky.ch/obj/a74.en.php"
+      ]
+    },
+    "545": {
+      "id": "076.3+14.1",
+      "terms": [
+        "Patchick 5",
+        "PN G076.3+14.1"
+      ],
+      "sources": [
+        "muse-alias24-20261227.json; http://www.astrophoton.com/PN_Patchick5.htm"
+      ]
+    },
+    "560": {
+      "id": "082.1-07.8",
+      "terms": [
+        "Kronberger 24",
+        "PN G082.1-07.8"
+      ],
+      "sources": [
+        "muse-alias24-20261227.json; https://academic.oup.com/mnras/article/520/1/773/6759436"
+      ]
+    },
+    "572": {
+      "id": "086.5+01.8",
+      "terms": [
+        "Ear Nebula",
+        "PN G086.5+01.8",
+        "IPHASX J205012.9+465519"
+      ],
+      "sources": [
+        "muse-alias24-20261227.json; https://wiki.ax-h.com/content/wikipedia_en_all_maxi_2026-08/Ear_Nebula"
+      ]
+    },
+    "651": {
+      "id": "124.2-07.7",
+      "terms": [
+        "PN G124.3-07.7",
+        "PK 124-7.1"
+      ],
+      "sources": [
+        "muse-alias24-20261227.json; https://www.deepsky.ch/catalogs.en.php?const=Cas&cat=PNG"
+      ]
+    },
+    "657": {
+      "id": "129.6+03.4",
+      "terms": [
+        "Fe 6",
+        "Ferrero 6",
+        "PN G129.6+03.4",
+        "J015625.5+652827"
+      ],
+      "sources": [
+        "muse-alias24-20261227.json; https://www.imagingdeepspace.com/planetary-nebula-fe-6.html"
+      ]
+    },
+    "667": {
+      "id": "135.6+01.0",
+      "terms": [
+        "PN G135.6+01.0"
+      ],
+      "sources": [
+        "muse-alias24-20261227.json; https://arxiv.org/pdf/astro-ph/0209418"
+      ]
+    },
+    "668": {
+      "id": "136.0+04.9",
+      "terms": [
+        "PN G136.1+04.9",
+        "PN G 136.1+04.9",
+        "PNG 136.1+04.9",
+        "Abell 6",
+        "PK 136+4.1",
+        "A55 5",
+        "ARO 207"
+      ],
+      "sources": [
+        "Current PNmap historicalPNGCrossmatch <=8 arcsec, next-nearest >=30 arcsec; prior aliases from Acker/PNmap data",
+        "muse-alias24-20261227.json; https://www.deepsky.ch/obj/a6.en.php"
+      ]
+    },
+    "730": {
+      "id": "197.8+17.4",
+      "terms": [
+        "PN G197.8+17.3",
+        "PN G 197.8+17.3",
+        "PNG 197.8+17.3",
+        "NGC 2392",
+        "C 39"
+      ],
+      "sources": [
+        "Current PNmap historicalPNGCrossmatch <=8 arcsec, next-nearest >=30 arcsec; prior aliases from Acker/PNmap data"
+      ]
+    },
+    "744": {
+      "id": "209.4+09.4",
+      "terms": [
+        "Ellis-Grayson-Bond 9",
+        "PN G209.4+09.4"
+      ],
+      "sources": [
+        "muse-alias24-20261227.json; http://planetarynebulae.net/tableau_spectres/EGB_9_fiche.pdf"
+      ]
+    },
+    "803": {
+      "id": "249.3-05.5",
+      "terms": [
+        "PK 249-5.1",
+        "ARO 542",
+        "ESO 368-10"
+      ],
+      "sources": [
+        "muse-alias24-20261227.json; https://www.deepsky.ch/obj/a23.en.php"
+      ]
+    },
+    "851": {
+      "id": "275.3-04.6",
+      "terms": [
+        "PN G275.3-04.7",
+        "PN G 275.3-04.7",
+        "PNG 275.3-04.7",
+        "Hen 2-21"
+      ],
+      "sources": [
+        "Current PNmap historicalPNGCrossmatch <=8 arcsec, next-nearest >=30 arcsec; prior aliases from Acker/PNmap data"
+      ]
+    },
+    "887": {
+      "id": "286.5+11.7",
+      "terms": [
+        "PN G286.5+11.6",
+        "PN G 286.5+11.6",
+        "PNG 286.5+11.6",
+        "Longmore 5",
+        "PK 286+11.1"
+      ],
+      "sources": [
+        "Current PNmap historicalPNGCrossmatch <=8 arcsec, next-nearest >=30 arcsec; prior aliases from Acker/PNmap data",
+        "muse-alias24-20261227.json; https://members.pcug.org.au/~stevec/Lo5_STL6303_RC.htm"
+      ]
+    },
+    "1082": {
+      "id": "339.8+88.4",
+      "terms": [
+        "Longmore-Tritton 5",
+        "PN G339.9+88.4",
+        "PK 339+88.1"
+      ],
+      "sources": [
+        "muse-alias24-20261227.json; https://academic.oup.com/mnras/article/305/2/241/1020005"
+      ]
+    },
+    "1169": {
+      "id": "352.9+11.3",
+      "terms": [
+        "Kohoutek 2-16",
+        "PN G352.9+11.4"
+      ],
+      "sources": [
+        "muse-alias24-20261227.json; https://arxiv.org/pdf/astro-ph/0506428"
+      ]
+    },
+    "1295": {
+      "id": "358.9+03.3",
+      "terms": [
+        "PN G358.9+03.4",
+        "PN G 358.9+03.4",
+        "PNG 358.9+03.4"
+      ],
+      "sources": [
+        "Current PNmap historicalPNGCrossmatch <=8 arcsec, next-nearest >=30 arcsec; prior aliases from Acker/PNmap data"
+      ]
+    },
+    "4103": {
+      "id": "002.1-13.4",
+      "terms": [
+        "PN G002.0-13.4",
+        "PN G 002.0-13.4",
+        "PNG 002.0-13.4"
+      ],
+      "sources": [
+        "Current PNmap historicalPNGCrossmatch <=8 arcsec, next-nearest >=30 arcsec; prior aliases from Acker/PNmap data"
+      ]
+    },
+    "7161": {
+      "id": "rp10",
+      "terms": [
+        "RP10",
+        "RP 10",
+        "RP-10",
+        "[RP2006] 10",
+        "[RP2006]10",
+        "Reid Parker 10",
+        "Reid-Parker 10",
+        "LM 2-42",
+        "LM2-42",
+        "LM-2-42",
+        "LM2-42 LMC",
+        "LMC LM2-42",
+        "LM 2-42 LMC",
+        "LMC LM 2-42",
+        "SMP LMC 88",
+        "SMP LMC88",
+        "SMP LMC-88",
+        "SMP88 LMC",
+        "LMC SMP88",
+        "SMP 88 LMC",
+        "LMC SMP 88",
+        "WSPN 27",
+        "WSPN27",
+        "WSPN-27",
+        "WS27 LMC",
+        "LMC WS27",
+        "WS 27 LMC",
+        "LMC WS 27",
+        "SMP88",
+        "SMP L88",
+        "WS27"
+      ],
+      "sources": [
+        "rp651-coordinate-verified-seeds-20261225.jsonl",
+        "Reid & Parker 2006 MNRAS 373:521 Tables 6–7, exact RP id and coordinate <=3 arcsec"
+      ]
+    },
+    "7190": {
+      "id": "rp120",
+      "terms": [
+        "RP120",
+        "RP 120",
+        "[RP2006] 120",
+        "Reid Parker 120"
+      ],
+      "sources": [
+        "Reid 2014 MNRAS 438:2642 exact catalog identifier/classification table coordinate <=3 arcsec; classification unchanged"
+      ]
+    },
+    "7196": {
+      "id": "rp133",
+      "terms": [
+        "RP133",
+        "RP 133",
+        "RP-133",
+        "[RP2006] 133",
+        "[RP2006]133",
+        "Reid Parker 133",
+        "Reid-Parker 133",
+        "LM 156",
+        "LM156",
+        "LM-156",
+        "LM156 LMC",
+        "LMC LM156",
+        "LM 156 LMC",
+        "LMC LM 156",
+        "LHA 120-N 178",
+        "LHA 120-N178",
+        "LHA 120-N-178",
+        "N178 LMC",
+        "LMC N178",
+        "N 178 LMC",
+        "LMC N 178",
+        "SMP LMC 89",
+        "SMP LMC89",
+        "SMP LMC-89",
+        "SMP89 LMC",
+        "LMC SMP89",
+        "SMP 89 LMC",
+        "LMC SMP 89",
+        "WSPN 38",
+        "WSPN38",
+        "WSPN-38",
+        "WS38 LMC",
+        "LMC WS38",
+        "WS 38 LMC",
+        "LMC WS 38",
+        "N178",
+        "SMP89",
+        "SMP L89",
+        "WS38"
+      ],
+      "sources": [
+        "rp651-coordinate-verified-seeds-20261225.jsonl",
+        "Reid & Parker 2006 MNRAS 373:521 Tables 6–7, exact RP id and coordinate <=3 arcsec"
+      ]
+    },
+    "7197": {
+      "id": "rp134",
+      "terms": [
+        "RP134",
+        "RP 134",
+        "RP-134",
+        "[RP2006] 134",
+        "[RP2006]134",
+        "Reid Parker 134",
+        "Reid-Parker 134",
+        "[M94b] 39",
+        "[M94b]39",
+        "[M94b]-39",
+        "Mo39 LMC",
+        "LMC Mo39",
+        "Mo 39 LMC",
+        "LMC Mo 39",
+        "Mo39"
+      ],
+      "sources": [
+        "rp651-coordinate-verified-seeds-20261225.jsonl",
+        "Reid & Parker 2006 MNRAS 373:521 Tables 6–7, exact RP id and coordinate <=3 arcsec"
+      ]
+    },
+    "7217": {
+      "id": "rp213",
+      "terms": [
+        "RP213",
+        "RP 213",
+        "RP-213",
+        "[RP2006] 213",
+        "[RP2006]213",
+        "Reid Parker 213",
+        "Reid-Parker 213",
+        "LM 18",
+        "LM18",
+        "LM-18",
+        "LM18 LMC",
+        "LMC LM18",
+        "LM 18 LMC",
+        "LMC LM 18",
+        "LHA 120-N 170",
+        "LHA 120-N170",
+        "LHA 120-N-170",
+        "N170 LMC",
+        "LMC N170",
+        "N 170 LMC",
+        "LMC N 170",
+        "SMP LMC 92",
+        "SMP LMC92",
+        "SMP LMC-92",
+        "SMP92 LMC",
+        "LMC SMP92",
+        "SMP 92 LMC",
+        "LMC SMP 92",
+        "WSPN 39",
+        "WSPN39",
+        "WSPN-39",
+        "WS39 LMC",
+        "LMC WS39",
+        "WS 39 LMC",
+        "LMC WS 39",
+        "N170",
+        "SMP92",
+        "SMP L92",
+        "WS39"
+      ],
+      "sources": [
+        "rp651-coordinate-verified-seeds-20261225.jsonl",
+        "Reid & Parker 2006 MNRAS 373:521 Tables 6–7, exact RP id and coordinate <=3 arcsec"
+      ]
+    },
+    "7226": {
+      "id": "rp254",
+      "terms": [
+        "RP254",
+        "RP 254",
+        "[RP2006] 254",
+        "Reid Parker 254"
+      ],
+      "sources": [
+        "Reid 2014 MNRAS 438:2642 exact catalog identifier/classification table coordinate <=3 arcsec; classification unchanged"
+      ]
+    },
+    "7244": {
+      "id": "rp317",
+      "terms": [
+        "RP317",
+        "RP 317",
+        "RP-317",
+        "[RP2006] 317",
+        "[RP2006]317",
+        "Reid Parker 317",
+        "Reid-Parker 317",
+        "LM 1-52",
+        "LM1-52",
+        "LM-1-52",
+        "LM1-52 LMC",
+        "LMC LM1-52",
+        "LM 1-52 LMC",
+        "LMC LM 1-52",
+        "LHA 120-N 66",
+        "LHA 120-N66",
+        "LHA 120-N-66",
+        "N66 LMC",
+        "LMC N66",
+        "N 66 LMC",
+        "LMC N 66",
+        "SMP LMC 83",
+        "SMP LMC83",
+        "SMP LMC-83",
+        "SMP83 LMC",
+        "LMC SMP83",
+        "SMP 83 LMC",
+        "LMC SMP 83",
+        "WSPN 35",
+        "WSPN35",
+        "WSPN-35",
+        "WS35 LMC",
+        "LMC WS35",
+        "WS 35 LMC",
+        "LMC WS 35",
+        "N66",
+        "SMP83",
+        "SMP L83",
+        "WS35"
+      ],
+      "sources": [
+        "rp651-coordinate-verified-seeds-20261225.jsonl",
+        "Reid & Parker 2006 MNRAS 373:521 Tables 6–7, exact RP id and coordinate <=3 arcsec"
+      ]
+    },
+    "7262": {
+      "id": "rp398",
+      "terms": [
+        "RP398",
+        "RP 398",
+        "RP-398",
+        "[RP2006] 398",
+        "[RP2006]398",
+        "Reid Parker 398",
+        "Reid-Parker 398",
+        "LM 2-21",
+        "LM2-21",
+        "LM-2-21",
+        "LM2-21 LMC",
+        "LMC LM2-21",
+        "LM 2-21 LMC",
+        "LMC LM 2-21",
+        "LHA 120-N 199",
+        "LHA 120-N199",
+        "LHA 120-N-199",
+        "N199 LMC",
+        "LMC N199",
+        "N 199 LMC",
+        "LMC N 199",
+        "SMP LMC 55",
+        "SMP LMC55",
+        "SMP LMC-55",
+        "SMP55 LMC",
+        "LMC SMP55",
+        "SMP 55 LMC",
+        "LMC SMP 55",
+        "N199",
+        "SMP55",
+        "SMP L55"
+      ],
+      "sources": [
+        "rp651-coordinate-verified-seeds-20261225.jsonl",
+        "Reid & Parker 2006 MNRAS 373:521 Tables 6–7, exact RP id and coordinate <=3 arcsec"
+      ]
+    },
+    "7264": {
+      "id": "rp400",
+      "terms": [
+        "RP400",
+        "RP 400",
+        "RP-400",
+        "[RP2006] 400",
+        "[RP2006]400",
+        "Reid Parker 400",
+        "Reid-Parker 400",
+        "SMP LMC 60",
+        "SMP LMC60",
+        "SMP LMC-60",
+        "SMP60 LMC",
+        "LMC SMP60",
+        "SMP 60 LMC",
+        "LMC SMP 60",
+        "SMP60",
+        "SMP L60"
+      ],
+      "sources": [
+        "rp651-coordinate-verified-seeds-20261225.jsonl",
+        "Reid & Parker 2006 MNRAS 373:521 Tables 6–7, exact RP id and coordinate <=3 arcsec"
+      ]
+    },
+    "7265": {
+      "id": "rp401",
+      "terms": [
+        "RP401",
+        "RP 401",
+        "RP-401",
+        "[RP2006] 401",
+        "[RP2006]401",
+        "Reid Parker 401",
+        "Reid-Parker 401",
+        "LM 1-38",
+        "LM1-38",
+        "LM-1-38",
+        "LM1-38 LMC",
+        "LMC LM1-38",
+        "LM 1-38 LMC",
+        "LMC LM 1-38",
+        "LHA 120-N 201",
+        "LHA 120-N201",
+        "LHA 120-N-201",
+        "N201 LMC",
+        "LMC N201",
+        "N 201 LMC",
+        "LMC N 201",
+        "SMP LMC 62",
+        "SMP LMC62",
+        "SMP LMC-62",
+        "SMP62 LMC",
+        "LMC SMP62",
+        "SMP 62 LMC",
+        "LMC SMP 62",
+        "WSPN 25",
+        "WSPN25",
+        "WSPN-25",
+        "WS25 LMC",
+        "LMC WS25",
+        "WS 25 LMC",
+        "LMC WS 25",
+        "N201",
+        "SMP62",
+        "SMP L62",
+        "WS25"
+      ],
+      "sources": [
+        "rp651-coordinate-verified-seeds-20261225.jsonl",
+        "Reid & Parker 2006 MNRAS 373:521 Tables 6–7, exact RP id and coordinate <=3 arcsec"
+      ]
+    },
+    "7268": {
+      "id": "rp404",
+      "terms": [
+        "RP404",
+        "RP 404",
+        "RP-404",
+        "[RP2006] 404",
+        "[RP2006]404",
+        "Reid Parker 404",
+        "Reid-Parker 404",
+        "LHA 120-N 207",
+        "LHA 120-N207",
+        "LHA 120-N-207",
+        "N207 LMC",
+        "LMC N207",
+        "N 207 LMC",
+        "LMC N 207",
+        "SMP LMC 71",
+        "SMP LMC71",
+        "SMP LMC-71",
+        "SMP71 LMC",
+        "LMC SMP71",
+        "SMP 71 LMC",
+        "LMC SMP 71",
+        "N207",
+        "SMP71",
+        "SMP L71"
+      ],
+      "sources": [
+        "rp651-coordinate-verified-seeds-20261225.jsonl",
+        "Reid & Parker 2006 MNRAS 373:521 Tables 6–7, exact RP id and coordinate <=3 arcsec"
+      ]
+    },
+    "7270": {
+      "id": "rp406",
+      "terms": [
+        "RP406",
+        "RP 406",
+        "RP-406",
+        "[RP2006] 406",
+        "[RP2006]406",
+        "Reid Parker 406",
+        "Reid-Parker 406",
+        "LHA 120-N 208",
+        "LHA 120-N208",
+        "LHA 120-N-208",
+        "N208 LMC",
+        "LMC N208",
+        "N 208 LMC",
+        "LMC N 208",
+        "SMP LMC 73",
+        "SMP LMC73",
+        "SMP LMC-73",
+        "SMP73 LMC",
+        "LMC SMP73",
+        "SMP 73 LMC",
+        "LMC SMP 73",
+        "N208",
+        "SMP73",
+        "SMP L73"
+      ],
+      "sources": [
+        "rp651-coordinate-verified-seeds-20261225.jsonl",
+        "Reid & Parker 2006 MNRAS 373:521 Tables 6–7, exact RP id and coordinate <=3 arcsec"
+      ]
+    },
+    "7271": {
+      "id": "rp407",
+      "terms": [
+        "RP407",
+        "RP 407",
+        "RP-407",
+        "[RP2006] 407",
+        "[RP2006]407",
+        "Reid Parker 407",
+        "Reid-Parker 407",
+        "LM 2-37",
+        "LM2-37",
+        "LM-2-37",
+        "LM2-37 LMC",
+        "LMC LM2-37",
+        "LM 2-37 LMC",
+        "LMC LM 2-37",
+        "LHA 120-N 203",
+        "LHA 120-N203",
+        "LHA 120-N-203",
+        "N203 LMC",
+        "LMC N203",
+        "N 203 LMC",
+        "LMC N 203",
+        "SMP LMC 80",
+        "SMP LMC80",
+        "SMP LMC-80",
+        "SMP80 LMC",
+        "LMC SMP80",
+        "SMP 80 LMC",
+        "LMC SMP 80",
+        "WSPN 24",
+        "WSPN24",
+        "WSPN-24",
+        "WS24 LMC",
+        "LMC WS24",
+        "WS 24 LMC",
+        "LMC WS 24",
+        "N203",
+        "SMP80",
+        "SMP L80",
+        "WS24"
+      ],
+      "sources": [
+        "rp651-coordinate-verified-seeds-20261225.jsonl",
+        "Reid & Parker 2006 MNRAS 373:521 Tables 6–7, exact RP id and coordinate <=3 arcsec"
+      ]
+    },
+    "7323": {
+      "id": "rp642",
+      "terms": [
+        "RP642",
+        "RP 642",
+        "RP-642",
+        "[RP2006] 642",
+        "[RP2006]642",
+        "Reid Parker 642",
+        "Reid-Parker 642",
+        "[BE74] 263",
+        "[BE74]263",
+        "[BE74]-263",
+        "BE 263",
+        "BE263",
+        "BE-263",
+        "BE263 LMC",
+        "LMC BE263",
+        "BE 263 LMC",
+        "LMC BE 263",
+        "LM 2-23",
+        "LM2-23",
+        "LM-2-23",
+        "LM2-23 LMC",
+        "LMC LM2-23",
+        "LM 2-23 LMC",
+        "LMC LM 2-23",
+        "LHA 120-N 36",
+        "LHA 120-N36",
+        "LHA 120-N-36",
+        "N36 LMC",
+        "LMC N36",
+        "N 36 LMC",
+        "LMC N 36",
+        "SMP LMC 56",
+        "SMP LMC56",
+        "SMP LMC-56",
+        "SMP56 LMC",
+        "LMC SMP56",
+        "SMP 56 LMC",
+        "LMC SMP 56",
+        "N36",
+        "SMP56",
+        "SMP L56"
+      ],
+      "sources": [
+        "rp651-coordinate-verified-seeds-20261225.jsonl",
+        "Reid & Parker 2006 MNRAS 373:521 Tables 6–7, exact RP id and coordinate <=3 arcsec"
+      ]
+    },
+    "7325": {
+      "id": "rp644",
+      "terms": [
+        "RP644",
+        "RP 644",
+        "RP-644",
+        "[RP2006] 644",
+        "[RP2006]644",
+        "Reid Parker 644",
+        "Reid-Parker 644",
+        "LM 1-36",
+        "LM1-36",
+        "LM-1-36",
+        "LM1-36 LMC",
+        "LMC LM1-36",
+        "LM 1-36 LMC",
+        "LMC LM 1-36",
+        "LHA 120-N 13",
+        "LHA 120-N13",
+        "LHA 120-N-13",
+        "N13 LMC",
+        "LMC N13",
+        "N 13 LMC",
+        "LMC N 13",
+        "SMP LMC 58",
+        "SMP LMC58",
+        "SMP LMC-58",
+        "SMP58 LMC",
+        "LMC SMP58",
+        "SMP 58 LMC",
+        "LMC SMP 58",
+        "WSPN 23",
+        "WSPN23",
+        "WSPN-23",
+        "WS23 LMC",
+        "LMC WS23",
+        "WS 23 LMC",
+        "LMC WS 23",
+        "N13",
+        "(113)",
+        "SMP58",
+        "SMP L58",
+        "WS23"
+      ],
+      "sources": [
+        "rp651-coordinate-verified-seeds-20261225.jsonl",
+        "Reid & Parker 2006 MNRAS 373:521 Tables 6–7, exact RP id and coordinate <=3 arcsec"
+      ]
+    },
+    "7326": {
+      "id": "rp645",
+      "terms": [
+        "RP645",
+        "RP 645",
+        "RP-645",
+        "[RP2006] 645",
+        "[RP2006]645",
+        "Reid Parker 645",
+        "Reid-Parker 645",
+        "LM 1-40",
+        "LM1-40",
+        "LM-1-40",
+        "LM1-40 LMC",
+        "LMC LM1-40",
+        "LM 1-40 LMC",
+        "LMC LM 1-40",
+        "LHA 120-N 145",
+        "LHA 120-N145",
+        "LHA 120-N-145",
+        "N145 LMC",
+        "LMC N145",
+        "N 145 LMC",
+        "LMC N 145",
+        "SMP LMC 64",
+        "SMP LMC64",
+        "SMP LMC-64",
+        "SMP64 LMC",
+        "LMC SMP64",
+        "SMP 64 LMC",
+        "LMC SMP 64",
+        "N145",
+        "SMP64",
+        "SMP L64"
+      ],
+      "sources": [
+        "rp651-coordinate-verified-seeds-20261225.jsonl",
+        "Reid & Parker 2006 MNRAS 373:521 Tables 6–7, exact RP id and coordinate <=3 arcsec"
+      ]
+    },
+    "7327": {
+      "id": "rp646",
+      "terms": [
+        "RP646",
+        "RP 646",
+        "RP-646",
+        "[RP2006] 646",
+        "[RP2006]646",
+        "Reid Parker 646",
+        "Reid-Parker 646",
+        "LHA 120-N 152",
+        "LHA 120-N152",
+        "LHA 120-N-152",
+        "N152 LMC",
+        "LMC N152",
+        "N 152 LMC",
+        "LMC N 152",
+        "SMP LMC 77",
+        "SMP LMC77",
+        "SMP LMC-77",
+        "SMP77 LMC",
+        "LMC SMP77",
+        "SMP 77 LMC",
+        "LMC SMP 77",
+        "N152",
+        "SMP77",
+        "SMP L77"
+      ],
+      "sources": [
+        "rp651-coordinate-verified-seeds-20261225.jsonl",
+        "Reid & Parker 2006 MNRAS 373:521 Tables 6–7, exact RP id and coordinate <=3 arcsec"
+      ]
+    },
+    "7328": {
+      "id": "rp647",
+      "terms": [
+        "RP647",
+        "RP 647",
+        "RP-647",
+        "[RP2006] 647",
+        "[RP2006]647",
+        "Reid Parker 647",
+        "Reid-Parker 647",
+        "LM 1-49",
+        "LM1-49",
+        "LM-1-49",
+        "LM1-49 LMC",
+        "LMC LM1-49",
+        "LM 1-49 LMC",
+        "LMC LM 1-49",
+        "LHA 120-N 153",
+        "LHA 120-N153",
+        "LHA 120-N-153",
+        "N153 LMC",
+        "LMC N153",
+        "N 153 LMC",
+        "LMC N 153",
+        "SMP LMC 78",
+        "SMP LMC78",
+        "SMP LMC-78",
+        "SMP78 LMC",
+        "LMC SMP78",
+        "SMP 78 LMC",
+        "LMC SMP 78",
+        "WSPN 33",
+        "WSPN33",
+        "WSPN-33",
+        "WS33 LMC",
+        "LMC WS33",
+        "WS 33 LMC",
+        "LMC WS 33",
+        "N153",
+        "SMP78",
+        "SMP L78",
+        "WS33"
+      ],
+      "sources": [
+        "rp651-coordinate-verified-seeds-20261225.jsonl",
+        "Reid & Parker 2006 MNRAS 373:521 Tables 6–7, exact RP id and coordinate <=3 arcsec"
+      ]
+    },
+    "7338": {
+      "id": "rp658",
+      "terms": [
+        "RP658",
+        "RP 658",
+        "RP-658",
+        "[RP2006] 658",
+        "[RP2006]658",
+        "Reid Parker 658",
+        "Reid-Parker 658",
+        "MGPN LMC 60",
+        "MGPN LMC60",
+        "MGPN LMC-60",
+        "MG60 LMC",
+        "LMC MG60",
+        "MG 60 LMC",
+        "LMC MG 60",
+        "MG60"
+      ],
+      "sources": [
+        "rp651-coordinate-verified-seeds-20261225.jsonl",
+        "Reid & Parker 2006 MNRAS 373:521 Tables 6–7, exact RP id and coordinate <=3 arcsec"
+      ]
+    },
+    "7396": {
+      "id": "rp890",
+      "terms": [
+        "RP890",
+        "RP 890",
+        "RP-890",
+        "[RP2006] 890",
+        "[RP2006]890",
+        "Reid Parker 890",
+        "Reid-Parker 890",
+        "[L63] 120",
+        "[L63]120",
+        "[L63]-120",
+        "L120 LMC",
+        "LMC L120",
+        "L 120 LMC",
+        "LMC L 120",
+        "LM 1-39",
+        "LM1-39",
+        "LM-1-39",
+        "LM1-39 LMC",
+        "LMC LM1-39",
+        "LM 1-39 LMC",
+        "LMC LM 1-39",
+        "LHA 120-N 141",
+        "LHA 120-N141",
+        "LHA 120-N-141",
+        "N141 LMC",
+        "LMC N141",
+        "N 141 LMC",
+        "LMC N 141",
+        "SMP LMC 63",
+        "SMP LMC63",
+        "SMP LMC-63",
+        "SMP63 LMC",
+        "LMC SMP63",
+        "SMP 63 LMC",
+        "LMC SMP 63",
+        "WSPN 26",
+        "WSPN26",
+        "WSPN-26",
+        "WS26 LMC",
+        "LMC WS26",
+        "WS 26 LMC",
+        "LMC WS 26",
+        "L120",
+        "N141",
+        "SMP63",
+        "SMP L63",
+        "WS26"
+      ],
+      "sources": [
+        "rp651-coordinate-verified-seeds-20261225.jsonl",
+        "Reid & Parker 2006 MNRAS 373:521 Tables 6–7, exact RP id and coordinate <=3 arcsec"
+      ]
+    },
+    "7397": {
+      "id": "rp891",
+      "terms": [
+        "RP891",
+        "RP 891",
+        "RP-891",
+        "[RP2006] 891",
+        "[RP2006]891",
+        "Reid Parker 891",
+        "Reid-Parker 891",
+        "LM 1-47",
+        "LM1-47",
+        "LM-1-47",
+        "LM1-47 LMC",
+        "LMC LM1-47",
+        "LM 1-47 LMC",
+        "LMC LM 1-47",
+        "LHA 120-N 151",
+        "LHA 120-N151",
+        "LHA 120-N-151",
+        "N151 LMC",
+        "LMC N151",
+        "N 151 LMC",
+        "LMC N 151",
+        "SMP LMC 75",
+        "SMP LMC75",
+        "SMP LMC-75",
+        "SMP75 LMC",
+        "LMC SMP75",
+        "SMP 75 LMC",
+        "LMC SMP 75",
+        "WSPN 31",
+        "WSPN31",
+        "WSPN-31",
+        "WS31 LMC",
+        "LMC WS31",
+        "WS 31 LMC",
+        "LMC WS 31",
+        "N151",
+        "SMP75",
+        "SMP L75",
+        "WS31"
+      ],
+      "sources": [
+        "rp651-coordinate-verified-seeds-20261225.jsonl",
+        "Reid & Parker 2006 MNRAS 373:521 Tables 6–7, exact RP id and coordinate <=3 arcsec"
+      ]
+    },
+    "7398": {
+      "id": "rp892",
+      "terms": [
+        "RP892",
+        "RP 892",
+        "RP-892",
+        "[RP2006] 892",
+        "[RP2006]892",
+        "Reid Parker 892",
+        "Reid-Parker 892",
+        "LHA 120-N 60",
+        "LHA 120-N60",
+        "LHA 120-N-60",
+        "N60 LMC",
+        "LMC N60",
+        "N 60 LMC",
+        "LMC N 60",
+        "SMP LMC 76",
+        "SMP LMC76",
+        "SMP LMC-76",
+        "SMP76 LMC",
+        "LMC SMP76",
+        "SMP 76 LMC",
+        "LMC SMP 76",
+        "WSPN 32",
+        "WSPN32",
+        "WSPN-32",
+        "WS32 LMC",
+        "LMC WS32",
+        "WS 32 LMC",
+        "LMC WS 32",
+        "N60",
+        "SMP76",
+        "SMP L76",
+        "WS32"
+      ],
+      "sources": [
+        "rp651-coordinate-verified-seeds-20261225.jsonl",
+        "Reid & Parker 2006 MNRAS 373:521 Tables 6–7, exact RP id and coordinate <=3 arcsec"
+      ]
+    },
+    "7426": {
+      "id": "rp1047",
+      "terms": [
+        "RP1047",
+        "RP 1047",
+        "RP-1047",
+        "[RP2006] 1047",
+        "[RP2006]1047",
+        "Reid Parker 1047",
+        "Reid-Parker 1047",
+        "SMP LMC 66",
+        "SMP LMC66",
+        "SMP LMC-66",
+        "SMP66 LMC",
+        "LMC SMP66",
+        "SMP 66 LMC",
+        "LMC SMP 66",
+        "N52",
+        "SMP66",
+        "SMP L66"
+      ],
+      "sources": [
+        "rp651-coordinate-verified-seeds-20261225.jsonl",
+        "Reid & Parker 2006 MNRAS 373:521 Tables 6–7, exact RP id and coordinate <=3 arcsec"
+      ]
+    },
+    "7427": {
+      "id": "rp1048",
+      "terms": [
+        "RP1048",
+        "RP 1048",
+        "RP-1048",
+        "[RP2006] 1048",
+        "[RP2006]1048",
+        "Reid Parker 1048",
+        "Reid-Parker 1048",
+        "LM 1-43",
+        "LM1-43",
+        "LM-1-43",
+        "LM1-43 LMC",
+        "LMC LM1-43",
+        "LM 1-43 LMC",
+        "LMC LM 1-43",
+        "LHA 120-N 53",
+        "LHA 120-N53",
+        "LHA 120-N-53",
+        "N53 LMC",
+        "LMC N53",
+        "N 53 LMC",
+        "LMC N 53",
+        "SMP LMC 67",
+        "SMP LMC67",
+        "SMP LMC-67",
+        "SMP67 LMC",
+        "LMC SMP67",
+        "SMP 67 LMC",
+        "LMC SMP 67",
+        "N53",
+        "SMP67",
+        "SMP L67"
+      ],
+      "sources": [
+        "rp651-coordinate-verified-seeds-20261225.jsonl",
+        "Reid & Parker 2006 MNRAS 373:521 Tables 6–7, exact RP id and coordinate <=3 arcsec"
+      ]
+    },
+    "7428": {
+      "id": "rp1049",
+      "terms": [
+        "RP1049",
+        "RP 1049",
+        "RP-1049",
+        "[RP2006] 1049",
+        "[RP2006]1049",
+        "Reid Parker 1049",
+        "Reid-Parker 1049",
+        "LM 2-27",
+        "LM2-27",
+        "LM-2-27",
+        "LM2-27 LMC",
+        "LMC LM2-27",
+        "LM 2-27 LMC",
+        "LMC LM 2-27",
+        "LHA 120-N 54",
+        "LHA 120-N54",
+        "LHA 120-N-54",
+        "N54 LMC",
+        "LMC N54",
+        "N 54 LMC",
+        "LMC N 54",
+        "SMP LMC 69",
+        "SMP LMC69",
+        "SMP LMC-69",
+        "SMP69 LMC",
+        "LMC SMP69",
+        "SMP 69 LMC",
+        "LMC SMP 69",
+        "N54",
+        "SMP69",
+        "SMP L69"
+      ],
+      "sources": [
+        "rp651-coordinate-verified-seeds-20261225.jsonl",
+        "Reid & Parker 2006 MNRAS 373:521 Tables 6–7, exact RP id and coordinate <=3 arcsec"
+      ]
+    },
+    "7450": {
+      "id": "rp1114",
+      "terms": [
+        "RP1114",
+        "RP 1114",
+        "RP-1114",
+        "[RP2006] 1114",
+        "[RP2006]1114",
+        "Reid Parker 1114",
+        "Reid-Parker 1114",
+        "LM 1-20",
+        "LM1-20",
+        "LM-1-20",
+        "LM1-20 LMC",
+        "LMC LM1-20",
+        "LM 1-20 LMC",
+        "LMC LM 1-20",
+        "LHA 120-N 192",
+        "LHA 120-N192",
+        "LHA 120-N-192",
+        "N192 LMC",
+        "LMC N192",
+        "N 192 LMC",
+        "LMC N 192",
+        "SMP LMC 32",
+        "SMP LMC32",
+        "SMP LMC-32",
+        "SMP32 LMC",
+        "LMC SMP32",
+        "SMP 32 LMC",
+        "LMC SMP 32",
+        "WSPN 10",
+        "WSPN10",
+        "WSPN-10",
+        "WS10 LMC",
+        "LMC WS10",
+        "WS 10 LMC",
+        "LMC WS 10",
+        "N192",
+        "SMP32",
+        "SMP L32",
+        "WS10"
+      ],
+      "sources": [
+        "rp651-coordinate-verified-seeds-20261225.jsonl",
+        "Reid & Parker 2006 MNRAS 373:521 Tables 6–7, exact RP id and coordinate <=3 arcsec"
+      ]
+    },
+    "7452": {
+      "id": "rp1116",
+      "terms": [
+        "RP1116",
+        "RP 1116",
+        "RP-1116",
+        "[RP2006] 1116",
+        "[RP2006]1116",
+        "Reid Parker 1116",
+        "Reid-Parker 1116",
+        "LHA 120-N 196",
+        "LHA 120-N196",
+        "LHA 120-N-196",
+        "N196 LMC",
+        "LMC N196",
+        "N 196 LMC",
+        "LMC N 196",
+        "SMP LMC 49",
+        "SMP LMC49",
+        "SMP LMC-49",
+        "SMP49 LMC",
+        "LMC SMP49",
+        "SMP 49 LMC",
+        "LMC SMP 49",
+        "N196",
+        "SMP49",
+        "SMP L49"
+      ],
+      "sources": [
+        "rp651-coordinate-verified-seeds-20261225.jsonl",
+        "Reid & Parker 2006 MNRAS 373:521 Tables 6–7, exact RP id and coordinate <=3 arcsec"
+      ]
+    },
+    "7471": {
+      "id": "rp1212",
+      "terms": [
+        "RP1212",
+        "RP 1212",
+        "RP-1212",
+        "[RP2006] 1212",
+        "[RP2006]1212",
+        "Reid Parker 1212",
+        "Reid-Parker 1212",
+        "LM 1-25",
+        "LM1-25",
+        "LM-1-25",
+        "LM1-25 LMC",
+        "LMC LM1-25",
+        "LM 1-25 LMC",
+        "LMC LM 1-25",
+        "LHA 120-N 110",
+        "LHA 120-N110",
+        "LHA 120-N-110",
+        "N110 LMC",
+        "LMC N110",
+        "N 110 LMC",
+        "LMC N 110",
+        "SMP LMC 38",
+        "SMP LMC38",
+        "SMP LMC-38",
+        "SMP38 LMC",
+        "LMC SMP38",
+        "SMP 38 LMC",
+        "LMC SMP 38",
+        "WSPN 15",
+        "WSPN15",
+        "WSPN-15",
+        "WS15 LMC",
+        "LMC WS15",
+        "WS 15 LMC",
+        "LMC WS 15",
+        "N110",
+        "SMP38",
+        "SMP L38",
+        "WS15"
+      ],
+      "sources": [
+        "rp651-coordinate-verified-seeds-20261225.jsonl",
+        "Reid & Parker 2006 MNRAS 373:521 Tables 6–7, exact RP id and coordinate <=3 arcsec"
+      ]
+    },
+    "7474": {
+      "id": "rp1215",
+      "terms": [
+        "RP1215",
+        "RP 1215",
+        "RP-1215",
+        "[RP2006] 1215",
+        "[RP2006]1215",
+        "Reid Parker 1215",
+        "Reid-Parker 1215",
+        "Jacoby LMC 27",
+        "Jacoby LMC27",
+        "Jacoby LMC-27",
+        "J27 LMC",
+        "LMC J27",
+        "J 27 LMC",
+        "LMC J 27",
+        "LM 1-29",
+        "LM1-29",
+        "LM-1-29",
+        "LM1-29 LMC",
+        "LMC LM1-29",
+        "LM 1-29 LMC",
+        "LMC LM 1-29",
+        "LHA 120-N 123",
+        "LHA 120-N123",
+        "LHA 120-N-123",
+        "N123 LMC",
+        "LMC N123",
+        "N 123 LMC",
+        "LMC N 123",
+        "SMP LMC 48",
+        "SMP LMC48",
+        "SMP LMC-48",
+        "SMP48 LMC",
+        "LMC SMP48",
+        "SMP 48 LMC",
+        "LMC SMP 48",
+        "WSPN 19",
+        "WSPN19",
+        "WSPN-19",
+        "WS19 LMC",
+        "LMC WS19",
+        "WS 19 LMC",
+        "LMC WS 19",
+        "J27",
+        "N123",
+        "SMP48",
+        "SMP L48",
+        "WS19"
+      ],
+      "sources": [
+        "rp651-coordinate-verified-seeds-20261225.jsonl",
+        "Reid & Parker 2006 MNRAS 373:521 Tables 6–7, exact RP id and coordinate <=3 arcsec"
+      ]
+    },
+    "7475": {
+      "id": "rp1216",
+      "terms": [
+        "RP1216",
+        "RP 1216",
+        "RP-1216",
+        "[RP2006] 1216",
+        "[RP2006]1216",
+        "Reid Parker 1216",
+        "Reid-Parker 1216",
+        "LM 1-32",
+        "LM1-32",
+        "LM-1-32",
+        "LM1-32 LMC",
+        "LMC LM1-32",
+        "LM 1-32 LMC",
+        "LMC LM 1-32",
+        "LHA 120-N 125",
+        "LHA 120-N125",
+        "LHA 120-N-125",
+        "N125 LMC",
+        "LMC N125",
+        "N 125 LMC",
+        "LMC N 125",
+        "SMP LMC 51",
+        "SMP LMC51",
+        "SMP LMC-51",
+        "SMP51 LMC",
+        "LMC SMP51",
+        "SMP 51 LMC",
+        "LMC SMP 51",
+        "N125",
+        "SMP51",
+        "SMP L51"
+      ],
+      "sources": [
+        "rp651-coordinate-verified-seeds-20261225.jsonl",
+        "Reid & Parker 2006 MNRAS 373:521 Tables 6–7, exact RP id and coordinate <=3 arcsec"
+      ]
+    },
+    "7476": {
+      "id": "rp1217",
+      "terms": [
+        "RP1217",
+        "RP 1217",
+        "RP-1217",
+        "[RP2006] 1217",
+        "[RP2006]1217",
+        "Reid Parker 1217",
+        "Reid-Parker 1217",
+        "Jacoby LMC 5",
+        "Jacoby LMC5",
+        "Jacoby LMC-5",
+        "J5 LMC",
+        "LMC J5",
+        "J 5 LMC",
+        "LMC J 5",
+        "LM 2-13",
+        "LM2-13",
+        "LM-2-13",
+        "LM2-13 LMC",
+        "LMC LM2-13",
+        "LM 2-13 LMC",
+        "LMC LM 2-13",
+        "SMP LMC 109",
+        "SMP LMC109",
+        "SMP LMC-109",
+        "Sa109 LMC",
+        "LMC Sa109",
+        "Sa 109 LMC",
+        "LMC Sa 109",
+        "J5",
+        "Sa109"
+      ],
+      "sources": [
+        "rp651-coordinate-verified-seeds-20261225.jsonl",
+        "Reid & Parker 2006 MNRAS 373:521 Tables 6–7, exact RP id and coordinate <=3 arcsec"
+      ]
+    },
+    "7481": {
+      "id": "rp1222",
+      "terms": [
+        "RP1222",
+        "RP 1222",
+        "RP-1222",
+        "[RP2006] 1222",
+        "[RP2006]1222",
+        "Reid Parker 1222",
+        "Reid-Parker 1222",
+        "Jacoby LMC 15",
+        "Jacoby LMC15",
+        "Jacoby LMC-15",
+        "J15 LMC",
+        "LMC J15",
+        "J 15 LMC",
+        "LMC J 15",
+        "SMP LMC 111",
+        "SMP LMC111",
+        "SMP LMC-111",
+        "Sa111 LMC",
+        "LMC Sa111",
+        "Sa 111 LMC",
+        "LMC Sa 111",
+        "J15",
+        "Sa111"
+      ],
+      "sources": [
+        "rp651-coordinate-verified-seeds-20261225.jsonl",
+        "Reid & Parker 2006 MNRAS 373:521 Tables 6–7, exact RP id and coordinate <=3 arcsec"
+      ]
+    },
+    "7485": {
+      "id": "rp1227",
+      "terms": [
+        "RP1227",
+        "RP 1227",
+        "RP-1227",
+        "[RP2006] 1227",
+        "[RP2006]1227",
+        "Reid Parker 1227",
+        "Reid-Parker 1227",
+        "Jacoby LMC 20",
+        "Jacoby LMC20",
+        "Jacoby LMC-20",
+        "J20 LMC",
+        "LMC J20",
+        "J 20 LMC",
+        "LMC J 20",
+        "SMP LMC 112",
+        "SMP LMC112",
+        "SMP LMC-112",
+        "Sa112 LMC",
+        "LMC Sa112",
+        "Sa 112 LMC",
+        "LMC Sa 112",
+        "J20",
+        "Sa112"
+      ],
+      "sources": [
+        "rp651-coordinate-verified-seeds-20261225.jsonl",
+        "Reid & Parker 2006 MNRAS 373:521 Tables 6–7, exact RP id and coordinate <=3 arcsec"
+      ]
+    },
+    "7490": {
+      "id": "rp1232",
+      "terms": [
+        "RP1232",
+        "RP 1232",
+        "RP-1232",
+        "[RP2006] 1232",
+        "[RP2006]1232",
+        "Reid Parker 1232",
+        "Reid-Parker 1232",
+        "Jacoby LMC 26",
+        "Jacoby LMC26",
+        "Jacoby LMC-26",
+        "J26 LMC",
+        "LMC J26",
+        "J 26 LMC",
+        "LMC J 26",
+        "SMP LMC 113",
+        "SMP LMC113",
+        "SMP LMC-113",
+        "Sa113 LMC",
+        "LMC Sa113",
+        "Sa 113 LMC",
+        "LMC Sa 113",
+        "J26",
+        "Sa113"
+      ],
+      "sources": [
+        "rp651-coordinate-verified-seeds-20261225.jsonl",
+        "Reid & Parker 2006 MNRAS 373:521 Tables 6–7, exact RP id and coordinate <=3 arcsec"
+      ]
+    },
+    "7491": {
+      "id": "rp1233",
+      "terms": [
+        "RP1233",
+        "RP 1233",
+        "RP-1233",
+        "[RP2006] 1233",
+        "[RP2006]1233",
+        "Reid Parker 1233",
+        "Reid-Parker 1233",
+        "Jacoby LMC 31",
+        "Jacoby LMC31",
+        "Jacoby LMC-31",
+        "J31 LMC",
+        "LMC J31",
+        "J 31 LMC",
+        "LMC J 31",
+        "SMP LMC 114",
+        "SMP LMC114",
+        "SMP LMC-114",
+        "Sa114 LMC",
+        "LMC Sa114",
+        "Sa 114 LMC",
+        "LMC Sa 114",
+        "J31",
+        "Sa114"
+      ],
+      "sources": [
+        "rp651-coordinate-verified-seeds-20261225.jsonl",
+        "Reid & Parker 2006 MNRAS 373:521 Tables 6–7, exact RP id and coordinate <=3 arcsec"
+      ]
+    },
+    "7493": {
+      "id": "rp1235",
+      "terms": [
+        "RP1235",
+        "RP 1235",
+        "RP-1235",
+        "[RP2006] 1235",
+        "[RP2006]1235",
+        "Reid Parker 1235",
+        "Reid-Parker 1235",
+        "Jacoby LMC 33",
+        "Jacoby LMC33",
+        "Jacoby LMC-33",
+        "J33 LMC",
+        "LMC J33",
+        "J 33 LMC",
+        "LMC J 33",
+        "SMP LMC 115",
+        "SMP LMC115",
+        "SMP LMC-115",
+        "Sa115 LMC",
+        "LMC Sa115",
+        "Sa 115 LMC",
+        "LMC Sa 115",
+        "J33",
+        "Sa115"
+      ],
+      "sources": [
+        "rp651-coordinate-verified-seeds-20261225.jsonl",
+        "Reid & Parker 2006 MNRAS 373:521 Tables 6–7, exact RP id and coordinate <=3 arcsec"
+      ]
+    },
+    "7537": {
+      "id": "rp1396",
+      "terms": [
+        "RP1396",
+        "RP 1396",
+        "RP-1396",
+        "[RP2006] 1396",
+        "[RP2006]1396",
+        "Reid Parker 1396",
+        "Reid-Parker 1396",
+        "LM 1-19",
+        "LM1-19",
+        "LM-1-19",
+        "LM1-19 LMC",
+        "LMC LM1-19",
+        "LM 1-19 LMC",
+        "LMC LM 1-19",
+        "LHA 120-N 102",
+        "LHA 120-N102",
+        "LHA 120-N-102",
+        "N102 LMC",
+        "LMC N102",
+        "N 102 LMC",
+        "LMC N 102",
+        "SMP LMC 29",
+        "SMP LMC29",
+        "SMP LMC-29",
+        "SMP29 LMC",
+        "LMC SMP29",
+        "SMP 29 LMC",
+        "LMC SMP 29",
+        "WSPN 9",
+        "WSPN9",
+        "WSPN-9",
+        "WS9 LMC",
+        "LMC WS9",
+        "WS 9 LMC",
+        "LMC WS 9",
+        "N102",
+        "SMP29",
+        "SMP L29",
+        "WS9"
+      ],
+      "sources": [
+        "rp651-coordinate-verified-seeds-20261225.jsonl",
+        "Reid & Parker 2006 MNRAS 373:521 Tables 6–7, exact RP id and coordinate <=3 arcsec"
+      ]
+    },
+    "7538": {
+      "id": "rp1397",
+      "terms": [
+        "RP1397",
+        "RP 1397",
+        "RP-1397",
+        "[RP2006] 1397",
+        "[RP2006]1397",
+        "Reid Parker 1397",
+        "Reid-Parker 1397",
+        "LM 2-9",
+        "LM2-9",
+        "LM-2-9",
+        "LM2-9 LMC",
+        "LMC LM2-9",
+        "LM 2-9 LMC",
+        "LMC LM 2-9",
+        "LHA 120-N 25",
+        "LHA 120-N25",
+        "LHA 120-N-25",
+        "N25 LMC",
+        "LMC N25",
+        "N 25 LMC",
+        "LMC N 25",
+        "SMP LMC 31",
+        "SMP LMC31",
+        "SMP LMC-31",
+        "SMP31 LMC",
+        "LMC SMP31",
+        "SMP 31 LMC",
+        "LMC SMP 31",
+        "N25",
+        "SMP31",
+        "SMP L31"
+      ],
+      "sources": [
+        "rp651-coordinate-verified-seeds-20261225.jsonl",
+        "Reid & Parker 2006 MNRAS 373:521 Tables 6–7, exact RP id and coordinate <=3 arcsec"
+      ]
+    },
+    "7539": {
+      "id": "rp1398",
+      "terms": [
+        "RP1398",
+        "RP 1398",
+        "RP-1398",
+        "[RP2006] 1398",
+        "[RP2006]1398",
+        "Reid Parker 1398",
+        "Reid-Parker 1398",
+        "[BE74] 216",
+        "[BE74]216",
+        "[BE74]-216",
+        "BE 216",
+        "BE216",
+        "BE-216",
+        "BE216 LMC",
+        "LMC BE216",
+        "BE 216 LMC",
+        "LMC BE 216",
+        "LM 1-21",
+        "LM1-21",
+        "LM-1-21",
+        "LM1-21 LMC",
+        "LMC LM1-21",
+        "LM 1-21 LMC",
+        "LMC LM 1-21",
+        "SMP LMC 33",
+        "SMP LMC33",
+        "SMP LMC-33",
+        "SMP33 LMC",
+        "LMC SMP33",
+        "SMP 33 LMC",
+        "LMC SMP 33",
+        "WSPN 11",
+        "WSPN11",
+        "WSPN-11",
+        "WS11 LMC",
+        "LMC WS11",
+        "WS 11 LMC",
+        "LMC WS 11",
+        "SMP33",
+        "SMP L33",
+        "WS11"
+      ],
+      "sources": [
+        "rp651-coordinate-verified-seeds-20261225.jsonl",
+        "Reid & Parker 2006 MNRAS 373:521 Tables 6–7, exact RP id and coordinate <=3 arcsec"
+      ]
+    },
+    "7540": {
+      "id": "rp1399",
+      "terms": [
+        "RP1399",
+        "RP 1399",
+        "RP-1399",
+        "[RP2006] 1399",
+        "[RP2006]1399",
+        "Reid Parker 1399",
+        "Reid-Parker 1399",
+        "LM 2-10",
+        "LM2-10",
+        "LM-2-10",
+        "LM2-10 LMC",
+        "LMC LM2-10",
+        "LM 2-10 LMC",
+        "LMC LM 2-10",
+        "LHA 120-N 106",
+        "LHA 120-N106",
+        "LHA 120-N-106",
+        "N106 LMC",
+        "LMC N106",
+        "N 106 LMC",
+        "LMC N 106",
+        "SMP LMC 34",
+        "SMP LMC34",
+        "SMP LMC-34",
+        "SMP34 LMC",
+        "LMC SMP34",
+        "SMP 34 LMC",
+        "LMC SMP 34",
+        "N106",
+        "SMP34",
+        "SMP L34"
+      ],
+      "sources": [
+        "rp651-coordinate-verified-seeds-20261225.jsonl",
+        "Reid & Parker 2006 MNRAS 373:521 Tables 6–7, exact RP id and coordinate <=3 arcsec"
+      ]
+    },
+    "7541": {
+      "id": "rp1400",
+      "terms": [
+        "RP1400",
+        "RP 1400",
+        "RP-1400",
+        "[RP2006] 1400",
+        "[RP2006]1400",
+        "Reid Parker 1400",
+        "Reid-Parker 1400",
+        "LM 1-23",
+        "LM1-23",
+        "LM-1-23",
+        "LM1-23 LMC",
+        "LMC LM1-23",
+        "LM 1-23 LMC",
+        "LMC LM 1-23",
+        "LHA 120-N 107",
+        "LHA 120-N107",
+        "LHA 120-N-107",
+        "N107 LMC",
+        "LMC N107",
+        "N 107 LMC",
+        "LMC N 107",
+        "SMP LMC 36",
+        "SMP LMC36",
+        "SMP LMC-36",
+        "SMP36 LMC",
+        "LMC SMP36",
+        "SMP 36 LMC",
+        "LMC SMP 36",
+        "WSPN 13",
+        "WSPN13",
+        "WSPN-13",
+        "WS13 LMC",
+        "LMC WS13",
+        "WS 13 LMC",
+        "LMC WS 13",
+        "N107",
+        "SMP36",
+        "SMP L36",
+        "WS13"
+      ],
+      "sources": [
+        "rp651-coordinate-verified-seeds-20261225.jsonl",
+        "Reid & Parker 2006 MNRAS 373:521 Tables 6–7, exact RP id and coordinate <=3 arcsec"
+      ]
+    },
+    "7542": {
+      "id": "rp1401",
+      "terms": [
+        "RP1401",
+        "RP 1401",
+        "RP-1401",
+        "[RP2006] 1401",
+        "[RP2006]1401",
+        "Reid Parker 1401",
+        "Reid-Parker 1401",
+        "LM 1-24",
+        "LM1-24",
+        "LM-1-24",
+        "LM1-24 LMC",
+        "LMC LM1-24",
+        "LM 1-24 LMC",
+        "LMC LM 1-24",
+        "LHA 120-N 28",
+        "LHA 120-N28",
+        "LHA 120-N-28",
+        "N28 LMC",
+        "LMC N28",
+        "N 28 LMC",
+        "LMC N 28",
+        "SMP LMC 37",
+        "SMP LMC37",
+        "SMP LMC-37",
+        "SMP37 LMC",
+        "LMC SMP37",
+        "SMP 37 LMC",
+        "LMC SMP 37",
+        "WSPN 14",
+        "WSPN14",
+        "WSPN-14",
+        "WS14 LMC",
+        "LMC WS14",
+        "WS 14 LMC",
+        "LMC WS 14",
+        "N28",
+        "SMP37",
+        "SMP L37",
+        "WS14"
+      ],
+      "sources": [
+        "rp651-coordinate-verified-seeds-20261225.jsonl",
+        "Reid & Parker 2006 MNRAS 373:521 Tables 6–7, exact RP id and coordinate <=3 arcsec"
+      ]
+    },
+    "7546": {
+      "id": "rp1405",
+      "terms": [
+        "RP1405",
+        "RP 1405",
+        "RP-1405",
+        "[RP2006] 1405",
+        "[RP2006]1405",
+        "Reid Parker 1405",
+        "Reid-Parker 1405",
+        "Jacoby LMC 34",
+        "Jacoby LMC34",
+        "Jacoby LMC-34",
+        "J34 LMC",
+        "LMC J34",
+        "J 34 LMC",
+        "LMC J 34",
+        "LM 1-33",
+        "LM1-33",
+        "LM-1-33",
+        "LM1-33 LMC",
+        "LMC LM1-33",
+        "LM 1-33 LMC",
+        "LMC LM 1-33",
+        "LHA 120-N 124",
+        "LHA 120-N124",
+        "LHA 120-N-124",
+        "N124 LMC",
+        "LMC N124",
+        "N 124 LMC",
+        "LMC N 124",
+        "SMP LMC 52",
+        "SMP LMC52",
+        "SMP LMC-52",
+        "SMP52 LMC",
+        "LMC SMP52",
+        "SMP 52 LMC",
+        "LMC SMP 52",
+        "WSPN 21",
+        "WSPN21",
+        "WSPN-21",
+        "WS21 LMC",
+        "LMC WS21",
+        "WS 21 LMC",
+        "LMC WS 21",
+        "J34",
+        "N124",
+        "SMP52",
+        "SMP L52",
+        "WS21"
+      ],
+      "sources": [
+        "rp651-coordinate-verified-seeds-20261225.jsonl",
+        "Reid & Parker 2006 MNRAS 373:521 Tables 6–7, exact RP id and coordinate <=3 arcsec"
+      ]
+    },
+    "7547": {
+      "id": "rp1406",
+      "terms": [
+        "RP1406",
+        "RP 1406",
+        "RP-1406",
+        "[RP2006] 1406",
+        "[RP2006]1406",
+        "Reid Parker 1406",
+        "Reid-Parker 1406",
+        "Jacoby LMC 35",
+        "Jacoby LMC35",
+        "Jacoby LMC-35",
+        "J35 LMC",
+        "LMC J35",
+        "J 35 LMC",
+        "LMC J 35",
+        "LM 2-18",
+        "LM2-18",
+        "LM-2-18",
+        "LM2-18 LMC",
+        "LMC LM2-18",
+        "LM 2-18 LMC",
+        "LMC LM 2-18",
+        "SMP LMC 54",
+        "SMP LMC54",
+        "SMP LMC-54",
+        "SMP54 LMC",
+        "LMC SMP54",
+        "SMP 54 LMC",
+        "LMC SMP 54",
+        "J35",
+        "SMP54",
+        "SMP L54"
+      ],
+      "sources": [
+        "rp651-coordinate-verified-seeds-20261225.jsonl",
+        "Reid & Parker 2006 MNRAS 373:521 Tables 6–7, exact RP id and coordinate <=3 arcsec"
+      ]
+    },
+    "7585": {
+      "id": "rp1554",
+      "terms": [
+        "RP1554",
+        "RP 1554",
+        "RP-1554",
+        "[RP2006] 1554",
+        "[RP2006]1554",
+        "Reid Parker 1554",
+        "Reid-Parker 1554",
+        "LM 1-27",
+        "LM1-27",
+        "LM-1-27",
+        "LM1-27 LMC",
+        "LMC LM1-27",
+        "LM 1-27 LMC",
+        "LMC LM 1-27",
+        "SMP LMC 45",
+        "SMP LMC45",
+        "SMP LMC-45",
+        "SMP45 LMC",
+        "LMC SMP45",
+        "SMP 45 LMC",
+        "LMC SMP 45",
+        "WSPN 17",
+        "WSPN17",
+        "WSPN-17",
+        "WS17 LMC",
+        "LMC WS17",
+        "WS 17 LMC",
+        "LMC WS 17",
+        "SMP45",
+        "SMP L45",
+        "WS17"
+      ],
+      "sources": [
+        "rp651-coordinate-verified-seeds-20261225.jsonl",
+        "Reid & Parker 2006 MNRAS 373:521 Tables 6–7, exact RP id and coordinate <=3 arcsec"
+      ]
+    },
+    "7586": {
+      "id": "rp1555",
+      "terms": [
+        "RP1555",
+        "RP 1555",
+        "RP-1555",
+        "[RP2006] 1555",
+        "[RP2006]1555",
+        "Reid Parker 1555",
+        "Reid-Parker 1555",
+        "LM 1-31",
+        "LM1-31",
+        "LM-1-31",
+        "LM1-31 LMC",
+        "LMC LM1-31",
+        "LM 1-31 LMC",
+        "LMC LM 1-31",
+        "LHA 120-N 39",
+        "LHA 120-N39",
+        "LHA 120-N-39",
+        "N39 LMC",
+        "LMC N39",
+        "N 39 LMC",
+        "LMC N 39",
+        "SMP LMC 50",
+        "SMP LMC50",
+        "SMP LMC-50",
+        "SMP50 LMC",
+        "LMC SMP50",
+        "SMP 50 LMC",
+        "LMC SMP 50",
+        "WSPN 20",
+        "WSPN20",
+        "WSPN-20",
+        "WS20 LMC",
+        "LMC WS20",
+        "WS 20 LMC",
+        "LMC WS 20",
+        "N39",
+        "SMP50",
+        "SMP L50",
+        "WS20"
+      ],
+      "sources": [
+        "rp651-coordinate-verified-seeds-20261225.jsonl",
+        "Reid & Parker 2006 MNRAS 373:521 Tables 6–7, exact RP id and coordinate <=3 arcsec"
+      ]
+    },
+    "7587": {
+      "id": "rp1556",
+      "terms": [
+        "RP1556",
+        "RP 1556",
+        "RP-1556",
+        "[RP2006] 1556",
+        "[RP2006]1556",
+        "Reid Parker 1556",
+        "Reid-Parker 1556",
+        "LM 1-34",
+        "LM1-34",
+        "LM-1-34",
+        "LM1-34 LMC",
+        "LMC LM1-34",
+        "LM 1-34 LMC",
+        "LMC LM 1-34",
+        "LHA 120-N 42",
+        "LHA 120-N42",
+        "LHA 120-N-42",
+        "N42 LMC",
+        "LMC N42",
+        "N 42 LMC",
+        "LMC N 42",
+        "SMP LMC 53",
+        "SMP LMC53",
+        "SMP LMC-53",
+        "SMP53 LMC",
+        "LMC SMP53",
+        "SMP 53 LMC",
+        "LMC SMP 53",
+        "WSPN 22",
+        "WSPN22",
+        "WSPN-22",
+        "WS22 LMC",
+        "LMC WS22",
+        "WS 22 LMC",
+        "LMC WS 22",
+        "N42",
+        "SMP53",
+        "SMP L53",
+        "WS22"
+      ],
+      "sources": [
+        "rp651-coordinate-verified-seeds-20261225.jsonl",
+        "Reid & Parker 2006 MNRAS 373:521 Tables 6–7, exact RP id and coordinate <=3 arcsec"
+      ]
+    },
+    "7597": {
+      "id": "rp1602",
+      "terms": [
+        "RP1602",
+        "RP 1602",
+        "RP-1602",
+        "[RP2006] 1602",
+        "[RP2006]1602",
+        "Reid Parker 1602",
+        "Reid-Parker 1602",
+        "LM 1-9",
+        "LM1-9",
+        "LM-1-9",
+        "LM1-9 LMC",
+        "LMC LM1-9",
+        "LM 1-9 LMC",
+        "LMC LM 1-9",
+        "SMP LMC 13",
+        "SMP LMC13",
+        "SMP LMC-13",
+        "SMP13 LMC",
+        "LMC SMP13",
+        "SMP 13 LMC",
+        "LMC SMP 13",
+        "WSPN 4",
+        "WSPN4",
+        "WSPN-4",
+        "WS4 LMC",
+        "LMC WS4",
+        "WS 4 LMC",
+        "LMC WS 4",
+        "SMP13",
+        "SMP L13",
+        "WS4"
+      ],
+      "sources": [
+        "rp651-coordinate-verified-seeds-20261225.jsonl",
+        "Reid & Parker 2006 MNRAS 373:521 Tables 6–7, exact RP id and coordinate <=3 arcsec"
+      ]
+    },
+    "7598": {
+      "id": "rp1603",
+      "terms": [
+        "RP1603",
+        "RP 1603",
+        "RP-1603",
+        "[RP2006] 1603",
+        "[RP2006]1603",
+        "Reid Parker 1603",
+        "Reid-Parker 1603",
+        "LM 2-4",
+        "LM2-4",
+        "LM-2-4",
+        "LM2-4 LMC",
+        "LMC LM2-4",
+        "LM 2-4 LMC",
+        "LMC LM 2-4",
+        "LHA 120-N 184",
+        "LHA 120-N184",
+        "LHA 120-N-184",
+        "N184 LMC",
+        "LMC N184",
+        "N 184 LMC",
+        "LMC N 184",
+        "SMP LMC 14",
+        "SMP LMC14",
+        "SMP LMC-14",
+        "SMP14 LMC",
+        "LMC SMP14",
+        "SMP 14 LMC",
+        "LMC SMP 14",
+        "WSPN 2",
+        "WSPN2",
+        "WSPN-2",
+        "WS2 LMC",
+        "LMC WS2",
+        "WS 2 LMC",
+        "LMC WS 2",
+        "N184",
+        "SMP14",
+        "SMP L14",
+        "WS2"
+      ],
+      "sources": [
+        "rp651-coordinate-verified-seeds-20261225.jsonl",
+        "Reid & Parker 2006 MNRAS 373:521 Tables 6–7, exact RP id and coordinate <=3 arcsec"
+      ]
+    },
+    "7600": {
+      "id": "rp1605",
+      "terms": [
+        "RP1605",
+        "RP 1605",
+        "RP-1605",
+        "[RP2006] 1605",
+        "[RP2006]1605",
+        "Reid Parker 1605",
+        "Reid-Parker 1605",
+        "LM 1-13",
+        "LM1-13",
+        "LM-1-13",
+        "LM1-13 LMC",
+        "LMC LM1-13",
+        "LM 1-13 LMC",
+        "LMC LM 1-13",
+        "LHA 120-N 188",
+        "LHA 120-N188",
+        "LHA 120-N-188",
+        "N188 LMC",
+        "LMC N188",
+        "N 188 LMC",
+        "LMC N 188",
+        "SMP LMC 19",
+        "SMP LMC19",
+        "SMP LMC-19",
+        "SMP19 LMC",
+        "LMC SMP19",
+        "SMP 19 LMC",
+        "LMC SMP 19",
+        "WSPN 6",
+        "WSPN6",
+        "WSPN-6",
+        "WS6 LMC",
+        "LMC WS6",
+        "WS 6 LMC",
+        "LMC WS 6",
+        "N188",
+        "SMP19",
+        "SMP L19",
+        "WS6"
+      ],
+      "sources": [
+        "rp651-coordinate-verified-seeds-20261225.jsonl",
+        "Reid & Parker 2006 MNRAS 373:521 Tables 6–7, exact RP id and coordinate <=3 arcsec"
+      ]
+    },
+    "7603": {
+      "id": "rp1608",
+      "terms": [
+        "RP1608",
+        "RP 1608",
+        "RP-1608",
+        "[RP2006] 1608",
+        "[RP2006]1608",
+        "Reid Parker 1608",
+        "Reid-Parker 1608",
+        "[M94b] 11",
+        "[M94b]11",
+        "[M94b]-11",
+        "Mo11 LMC",
+        "LMC Mo11",
+        "Mo 11 LMC",
+        "LMC Mo 11",
+        "Mo11"
+      ],
+      "sources": [
+        "rp651-coordinate-verified-seeds-20261225.jsonl",
+        "Reid & Parker 2006 MNRAS 373:521 Tables 6–7, exact RP id and coordinate <=3 arcsec"
+      ]
+    },
+    "7604": {
+      "id": "rp1609",
+      "terms": [
+        "RP1609",
+        "RP 1609",
+        "RP-1609",
+        "[RP2006] 1609",
+        "[RP2006]1609",
+        "Reid Parker 1609",
+        "Reid-Parker 1609",
+        "[M94b] 14",
+        "[M94b]14",
+        "[M94b]-14",
+        "Mo14 LMC",
+        "LMC Mo14",
+        "Mo 14 LMC",
+        "LMC Mo 14",
+        "Mo14"
+      ],
+      "sources": [
+        "rp651-coordinate-verified-seeds-20261225.jsonl",
+        "Reid & Parker 2006 MNRAS 373:521 Tables 6–7, exact RP id and coordinate <=3 arcsec"
+      ]
+    },
+    "7616": {
+      "id": "rp1677",
+      "terms": [
+        "RP1677",
+        "RP 1677",
+        "RP-1677",
+        "[RP2006] 1677",
+        "[RP2006]1677",
+        "Reid Parker 1677",
+        "Reid-Parker 1677",
+        "LM 1-11",
+        "LM1-11",
+        "LM-1-11",
+        "LM1-11 LMC",
+        "LMC LM1-11",
+        "LM 1-11 LMC",
+        "LMC LM 1-11",
+        "SMP LMC 16",
+        "SMP LMC16",
+        "SMP LMC-16",
+        "SMP16 LMC",
+        "LMC SMP16",
+        "SMP 16 LMC",
+        "LMC SMP 16",
+        "SMP16",
+        "SMP L16"
+      ],
+      "sources": [
+        "rp651-coordinate-verified-seeds-20261225.jsonl",
+        "Reid & Parker 2006 MNRAS 373:521 Tables 6–7, exact RP id and coordinate <=3 arcsec"
+      ]
+    },
+    "7617": {
+      "id": "rp1678",
+      "terms": [
+        "RP1678",
+        "RP 1678",
+        "RP-1678",
+        "[RP2006] 1678",
+        "[RP2006]1678",
+        "Reid Parker 1678",
+        "Reid-Parker 1678",
+        "LM 1-12",
+        "LM1-12",
+        "LM-1-12",
+        "LM1-12 LMC",
+        "LMC LM1-12",
+        "LM 1-12 LMC",
+        "LMC LM 1-12",
+        "LHA 120-N 96",
+        "LHA 120-N96",
+        "LHA 120-N-96",
+        "N96 LMC",
+        "LMC N96",
+        "N 96 LMC",
+        "LMC N 96",
+        "SMP LMC 17",
+        "SMP LMC17",
+        "SMP LMC-17",
+        "SMP17 LMC",
+        "LMC SMP17",
+        "SMP 17 LMC",
+        "LMC SMP 17",
+        "N96",
+        "SMP17",
+        "SMP L17"
+      ],
+      "sources": [
+        "rp651-coordinate-verified-seeds-20261225.jsonl",
+        "Reid & Parker 2006 MNRAS 373:521 Tables 6–7, exact RP id and coordinate <=3 arcsec"
+      ]
+    },
+    "7618": {
+      "id": "rp1679",
+      "terms": [
+        "RP1679",
+        "RP 1679",
+        "RP-1679",
+        "[RP2006] 1679",
+        "[RP2006]1679",
+        "Reid Parker 1679",
+        "Reid-Parker 1679",
+        "[L63] 95",
+        "[L63]95",
+        "[L63]-95",
+        "L95 LMC",
+        "LMC L95",
+        "L 95 LMC",
+        "LMC L 95",
+        "SMP LMC 18",
+        "SMP LMC18",
+        "SMP LMC-18",
+        "SMP18 LMC",
+        "LMC SMP18",
+        "SMP 18 LMC",
+        "LMC SMP 18",
+        "L95",
+        "SMP18",
+        "SMP L18"
+      ],
+      "sources": [
+        "rp651-coordinate-verified-seeds-20261225.jsonl",
+        "Reid & Parker 2006 MNRAS 373:521 Tables 6–7, exact RP id and coordinate <=3 arcsec"
+      ]
+    },
+    "7619": {
+      "id": "rp1680",
+      "terms": [
+        "RP1680",
+        "RP 1680",
+        "RP-1680",
+        "[RP2006] 1680",
+        "[RP2006]1680",
+        "Reid Parker 1680",
+        "Reid-Parker 1680",
+        "LM 2-5",
+        "LM2-5",
+        "LM-2-5",
+        "LM2-5 LMC",
+        "LMC LM2-5",
+        "LM 2-5 LMC",
+        "LMC LM 2-5",
+        "SMP LMC 20",
+        "SMP LMC20",
+        "SMP LMC-20",
+        "SMP20 LMC",
+        "LMC SMP20",
+        "SMP 20 LMC",
+        "LMC SMP 20",
+        "SMP20",
+        "SMP L20"
+      ],
+      "sources": [
+        "rp651-coordinate-verified-seeds-20261225.jsonl",
+        "Reid & Parker 2006 MNRAS 373:521 Tables 6–7, exact RP id and coordinate <=3 arcsec"
+      ]
+    },
+    "7620": {
+      "id": "rp1681",
+      "terms": [
+        "RP1681",
+        "RP 1681",
+        "RP-1681",
+        "[RP2006] 1681",
+        "[RP2006]1681",
+        "Reid Parker 1681",
+        "Reid-Parker 1681",
+        "SMP LMC 22",
+        "SMP LMC22",
+        "SMP LMC-22",
+        "SMP22 LMC",
+        "LMC SMP22",
+        "SMP 22 LMC",
+        "LMC SMP 22",
+        "SMP22",
+        "SMP L22"
+      ],
+      "sources": [
+        "rp651-coordinate-verified-seeds-20261225.jsonl",
+        "Reid & Parker 2006 MNRAS 373:521 Tables 6–7, exact RP id and coordinate <=3 arcsec"
+      ]
+    },
+    "7621": {
+      "id": "rp1682",
+      "terms": [
+        "RP1682",
+        "RP 1682",
+        "RP-1682",
+        "[RP2006] 1682",
+        "[RP2006]1682",
+        "Reid Parker 1682",
+        "Reid-Parker 1682",
+        "SMP LMC 24",
+        "SMP LMC24",
+        "SMP LMC-24",
+        "SMP24 LMC",
+        "LMC SMP24",
+        "SMP 24 LMC",
+        "LMC SMP 24",
+        "SMP24",
+        "SMP L24"
+      ],
+      "sources": [
+        "rp651-coordinate-verified-seeds-20261225.jsonl",
+        "Reid & Parker 2006 MNRAS 373:521 Tables 6–7, exact RP id and coordinate <=3 arcsec"
+      ]
+    },
+    "7622": {
+      "id": "rp1683",
+      "terms": [
+        "RP1683",
+        "RP 1683",
+        "RP-1683",
+        "[RP2006] 1683",
+        "[RP2006]1683",
+        "Reid Parker 1683",
+        "Reid-Parker 1683",
+        "[BE74] 206",
+        "[BE74]206",
+        "[BE74]-206",
+        "BE 206",
+        "BE206",
+        "BE-206",
+        "BE206 LMC",
+        "LMC BE206",
+        "BE 206 LMC",
+        "LMC BE 206",
+        "[L63] 124",
+        "[L63]124",
+        "[L63]-124",
+        "L124 LMC",
+        "LMC L124",
+        "L 124 LMC",
+        "LMC L 124",
+        "SMP LMC 25",
+        "SMP LMC25",
+        "SMP LMC-25",
+        "SMP25 LMC",
+        "LMC SMP25",
+        "SMP 25 LMC",
+        "LMC SMP 25",
+        "L124",
+        "SMP25",
+        "SMP L25"
+      ],
+      "sources": [
+        "rp651-coordinate-verified-seeds-20261225.jsonl",
+        "Reid & Parker 2006 MNRAS 373:521 Tables 6–7, exact RP id and coordinate <=3 arcsec"
+      ]
+    },
+    "7623": {
+      "id": "rp1684",
+      "terms": [
+        "RP1684",
+        "RP 1684",
+        "RP-1684",
+        "[RP2006] 1684",
+        "[RP2006]1684",
+        "Reid Parker 1684",
+        "Reid-Parker 1684",
+        "SMP LMC 105",
+        "SMP LMC105",
+        "SMP LMC-105",
+        "Sa105 LMC",
+        "LMC Sa105",
+        "Sa 105 LMC",
+        "LMC Sa 105",
+        "Sa105"
+      ],
+      "sources": [
+        "rp651-coordinate-verified-seeds-20261225.jsonl",
+        "Reid & Parker 2006 MNRAS 373:521 Tables 6–7, exact RP id and coordinate <=3 arcsec"
+      ]
+    },
+    "7624": {
+      "id": "rp1685",
+      "terms": [
+        "RP1685",
+        "RP 1685",
+        "RP-1685",
+        "[RP2006] 1685",
+        "[RP2006]1685",
+        "Reid Parker 1685",
+        "Reid-Parker 1685",
+        "LM 2-6",
+        "LM2-6",
+        "LM-2-6",
+        "LM2-6 LMC",
+        "LMC LM2-6",
+        "LM 2-6 LMC",
+        "LMC LM 2-6",
+        "SMP LMC 107",
+        "SMP LMC107",
+        "SMP LMC-107",
+        "Sa107 LMC",
+        "LMC Sa107",
+        "Sa 107 LMC",
+        "LMC Sa 107",
+        "Sa107"
+      ],
+      "sources": [
+        "rp651-coordinate-verified-seeds-20261225.jsonl",
+        "Reid & Parker 2006 MNRAS 373:521 Tables 6–7, exact RP id and coordinate <=3 arcsec"
+      ]
+    },
+    "7625": {
+      "id": "rp1686",
+      "terms": [
+        "RP1686",
+        "RP 1686",
+        "RP-1686",
+        "[RP2006] 1686",
+        "[RP2006]1686",
+        "Reid Parker 1686",
+        "Reid-Parker 1686",
+        "MGPN LMC 14",
+        "MGPN LMC14",
+        "MGPN LMC-14",
+        "MG14 LMC",
+        "LMC MG14",
+        "MG 14 LMC",
+        "LMC MG 14",
+        "MG14"
+      ],
+      "sources": [
+        "rp651-coordinate-verified-seeds-20261225.jsonl",
+        "Reid & Parker 2006 MNRAS 373:521 Tables 6–7, exact RP id and coordinate <=3 arcsec"
+      ]
+    },
+    "7626": {
+      "id": "rp1687",
+      "terms": [
+        "RP1687",
+        "RP 1687",
+        "RP-1687",
+        "[RP2006] 1687",
+        "[RP2006]1687",
+        "Reid Parker 1687",
+        "Reid-Parker 1687",
+        "[M94b] 12",
+        "[M94b]12",
+        "[M94b]-12",
+        "Mo12 LMC",
+        "LMC Mo12",
+        "Mo 12 LMC",
+        "LMC Mo 12",
+        "Mo12"
+      ],
+      "sources": [
+        "rp651-coordinate-verified-seeds-20261225.jsonl",
+        "Reid & Parker 2006 MNRAS 373:521 Tables 6–7, exact RP id and coordinate <=3 arcsec"
+      ]
+    },
+    "7627": {
+      "id": "rp1688",
+      "terms": [
+        "RP1688",
+        "RP 1688",
+        "RP-1688",
+        "[RP2006] 1688",
+        "[RP2006]1688",
+        "Reid Parker 1688",
+        "Reid-Parker 1688",
+        "[M94b] 13",
+        "[M94b]13",
+        "[M94b]-13",
+        "Mo13 LMC",
+        "LMC Mo13",
+        "Mo 13 LMC",
+        "LMC Mo 13",
+        "Mo13"
+      ],
+      "sources": [
+        "rp651-coordinate-verified-seeds-20261225.jsonl",
+        "Reid & Parker 2006 MNRAS 373:521 Tables 6–7, exact RP id and coordinate <=3 arcsec"
+      ]
+    },
+    "7628": {
+      "id": "rp1689",
+      "terms": [
+        "RP1689",
+        "RP 1689",
+        "RP-1689",
+        "[RP2006] 1689",
+        "[RP2006]1689",
+        "Reid Parker 1689",
+        "Reid-Parker 1689",
+        "[M94b] 16",
+        "[M94b]16",
+        "[M94b]-16",
+        "Mo16 LMC",
+        "LMC Mo16",
+        "Mo 16 LMC",
+        "LMC Mo 16",
+        "Mo16"
+      ],
+      "sources": [
+        "rp651-coordinate-verified-seeds-20261225.jsonl",
+        "Reid & Parker 2006 MNRAS 373:521 Tables 6–7, exact RP id and coordinate <=3 arcsec"
+      ]
+    },
+    "7659": {
+      "id": "rp1797",
+      "terms": [
+        "RP1797",
+        "RP 1797",
+        "RP-1797",
+        "[RP2006] 1797",
+        "[RP2006]1797",
+        "Reid Parker 1797",
+        "Reid-Parker 1797",
+        "LM 1-16",
+        "LM1-16",
+        "LM-1-16",
+        "LM1-16 LMC",
+        "LMC LM1-16",
+        "LM 1-16 LMC",
+        "LMC LM 1-16",
+        "LHA 120-N 97",
+        "LHA 120-N97",
+        "LHA 120-N-97",
+        "N97 LMC",
+        "LMC N97",
+        "N 97 LMC",
+        "LMC N 97",
+        "SMP LMC 21",
+        "SMP LMC21",
+        "SMP LMC-21",
+        "SMP21 LMC",
+        "LMC SMP21",
+        "SMP 21 LMC",
+        "LMC SMP 21",
+        "WSPN 7",
+        "WSPN7",
+        "WSPN-7",
+        "WS7 LMC",
+        "LMC WS7",
+        "WS 7 LMC",
+        "LMC WS 7",
+        "N97",
+        "SMP21",
+        "SMP L21",
+        "WS7"
+      ],
+      "sources": [
+        "rp651-coordinate-verified-seeds-20261225.jsonl",
+        "Reid & Parker 2006 MNRAS 373:521 Tables 6–7, exact RP id and coordinate <=3 arcsec"
+      ]
+    },
+    "7660": {
+      "id": "rp1798",
+      "terms": [
+        "RP1798",
+        "RP 1798",
+        "RP-1798",
+        "[RP2006] 1798",
+        "[RP2006]1798",
+        "Reid Parker 1798",
+        "Reid-Parker 1798",
+        "LM 1-17",
+        "LM1-17",
+        "LM-1-17",
+        "LM1-17 LMC",
+        "LMC LM1-17",
+        "LM 1-17 LMC",
+        "LMC LM 1-17",
+        "LHA 120-N 24",
+        "LHA 120-N24",
+        "LHA 120-N-24",
+        "N24 LMC",
+        "LMC N24",
+        "N 24 LMC",
+        "LMC N 24",
+        "SMP LMC 23",
+        "SMP LMC23",
+        "SMP LMC-23",
+        "SMP23 LMC",
+        "LMC SMP23",
+        "SMP 23 LMC",
+        "LMC SMP 23",
+        "WSPN 8",
+        "WSPN8",
+        "WSPN-8",
+        "WS8 LMC",
+        "LMC WS8",
+        "WS 8 LMC",
+        "LMC WS 8",
+        "N24",
+        "SMP23",
+        "SMP L23",
+        "WS8"
+      ],
+      "sources": [
+        "rp651-coordinate-verified-seeds-20261225.jsonl",
+        "Reid & Parker 2006 MNRAS 373:521 Tables 6–7, exact RP id and coordinate <=3 arcsec"
+      ]
+    },
+    "7661": {
+      "id": "rp1799",
+      "terms": [
+        "RP1799",
+        "RP 1799",
+        "RP-1799",
+        "[RP2006] 1799",
+        "[RP2006]1799",
+        "Reid Parker 1799",
+        "Reid-Parker 1799",
+        "SMP LMC 106",
+        "SMP LMC106",
+        "SMP LMC-106",
+        "Sa106 LMC",
+        "LMC Sa106",
+        "Sa 106 LMC",
+        "LMC Sa 106",
+        "Sa106"
+      ],
+      "sources": [
+        "rp651-coordinate-verified-seeds-20261225.jsonl",
+        "Reid & Parker 2006 MNRAS 373:521 Tables 6–7, exact RP id and coordinate <=3 arcsec"
+      ]
+    },
+    "7662": {
+      "id": "rp1800",
+      "terms": [
+        "RP1800",
+        "RP 1800",
+        "RP-1800",
+        "[RP2006] 1800",
+        "[RP2006]1800",
+        "Reid Parker 1800",
+        "Reid-Parker 1800",
+        "MGPN LMC 8",
+        "MGPN LMC8",
+        "MGPN LMC-8",
+        "MG8 LMC",
+        "LMC MG8",
+        "MG 8 LMC",
+        "LMC MG 8",
+        "MG8"
+      ],
+      "sources": [
+        "rp651-coordinate-verified-seeds-20261225.jsonl",
+        "Reid & Parker 2006 MNRAS 373:521 Tables 6–7, exact RP id and coordinate <=3 arcsec"
+      ]
+    },
+    "7663": {
+      "id": "rp1801",
+      "terms": [
+        "RP1801",
+        "RP 1801",
+        "RP-1801",
+        "[RP2006] 1801",
+        "[RP2006]1801",
+        "Reid Parker 1801",
+        "Reid-Parker 1801",
+        "MGPN LMC 10",
+        "MGPN LMC10",
+        "MGPN LMC-10",
+        "MG10 LMC",
+        "LMC MG10",
+        "MG 10 LMC",
+        "LMC MG 10",
+        "MG10"
+      ],
+      "sources": [
+        "rp651-coordinate-verified-seeds-20261225.jsonl",
+        "Reid & Parker 2006 MNRAS 373:521 Tables 6–7, exact RP id and coordinate <=3 arcsec"
+      ]
+    },
+    "7664": {
+      "id": "rp1802",
+      "terms": [
+        "RP1802",
+        "RP 1802",
+        "RP-1802",
+        "[RP2006] 1802",
+        "[RP2006]1802",
+        "Reid Parker 1802",
+        "Reid-Parker 1802",
+        "MGPN LMC 15",
+        "MGPN LMC15",
+        "MGPN LMC-15",
+        "MG15 LMC",
+        "LMC MG15",
+        "MG 15 LMC",
+        "LMC MG 15",
+        "MG15"
+      ],
+      "sources": [
+        "rp651-coordinate-verified-seeds-20261225.jsonl",
+        "Reid & Parker 2006 MNRAS 373:521 Tables 6–7, exact RP id and coordinate <=3 arcsec"
+      ]
+    },
+    "7684": {
+      "id": "rp1894",
+      "terms": [
+        "RP1894",
+        "RP 1894",
+        "RP-1894",
+        "[RP2006] 1894",
+        "[RP2006]1894",
+        "Reid Parker 1894",
+        "Reid-Parker 1894",
+        "SMP LMC 27",
+        "SMP LMC27",
+        "SMP LMC-27",
+        "SMP27 LMC",
+        "LMC SMP27",
+        "SMP 27 LMC",
+        "LMC SMP 27",
+        "SMP27",
+        "SMP L27"
+      ],
+      "sources": [
+        "rp651-coordinate-verified-seeds-20261225.jsonl",
+        "Reid & Parker 2006 MNRAS 373:521 Tables 6–7, exact RP id and coordinate <=3 arcsec"
+      ]
+    },
+    "7685": {
+      "id": "rp1895",
+      "terms": [
+        "RP1895",
+        "RP 1895",
+        "RP-1895",
+        "[RP2006] 1895",
+        "[RP2006]1895",
+        "Reid Parker 1895",
+        "Reid-Parker 1895",
+        "MGPN LMC 9",
+        "MGPN LMC9",
+        "MGPN LMC-9",
+        "MG9 LMC",
+        "LMC MG9",
+        "MG 9 LMC",
+        "LMC MG 9",
+        "MG9"
+      ],
+      "sources": [
+        "rp651-coordinate-verified-seeds-20261225.jsonl",
+        "Reid & Parker 2006 MNRAS 373:521 Tables 6–7, exact RP id and coordinate <=3 arcsec"
+      ]
+    },
+    "7686": {
+      "id": "rp1896",
+      "terms": [
+        "RP1896",
+        "RP 1896",
+        "RP-1896",
+        "[RP2006] 1896",
+        "[RP2006]1896",
+        "Reid Parker 1896",
+        "Reid-Parker 1896",
+        "MGPN LMC 11",
+        "MGPN LMC11",
+        "MGPN LMC-11",
+        "MG11 LMC",
+        "LMC MG11",
+        "MG 11 LMC",
+        "LMC MG 11",
+        "MG11"
+      ],
+      "sources": [
+        "rp651-coordinate-verified-seeds-20261225.jsonl",
+        "Reid & Parker 2006 MNRAS 373:521 Tables 6–7, exact RP id and coordinate <=3 arcsec"
+      ]
+    },
+    "7687": {
+      "id": "rp1897",
+      "terms": [
+        "RP1897",
+        "RP 1897",
+        "RP-1897",
+        "[RP2006] 1897",
+        "[RP2006]1897",
+        "Reid Parker 1897",
+        "Reid-Parker 1897",
+        "MGPN LMC 12",
+        "MGPN LMC12",
+        "MGPN LMC-12",
+        "MG12 LMC",
+        "LMC MG12",
+        "MG 12 LMC",
+        "LMC MG 12",
+        "MG12"
+      ],
+      "sources": [
+        "rp651-coordinate-verified-seeds-20261225.jsonl",
+        "Reid & Parker 2006 MNRAS 373:521 Tables 6–7, exact RP id and coordinate <=3 arcsec"
+      ]
+    },
+    "7688": {
+      "id": "rp1898",
+      "terms": [
+        "RP1898",
+        "RP 1898",
+        "RP-1898",
+        "[RP2006] 1898",
+        "[RP2006]1898",
+        "Reid Parker 1898",
+        "Reid-Parker 1898",
+        "[M94b] 17",
+        "[M94b]17",
+        "[M94b]-17",
+        "Mo17 LMC",
+        "LMC Mo17",
+        "Mo 17 LMC",
+        "LMC Mo 17",
+        "Mo17"
+      ],
+      "sources": [
+        "rp651-coordinate-verified-seeds-20261225.jsonl",
+        "Reid & Parker 2006 MNRAS 373:521 Tables 6–7, exact RP id and coordinate <=3 arcsec"
+      ]
+    },
+    "7701": {
+      "id": "rp1958",
+      "terms": [
+        "RP1958",
+        "RP 1958",
+        "[RP2006] 1958",
+        "Reid Parker 1958"
+      ],
+      "sources": [
+        "Reid 2014 MNRAS 438:2642 exact catalog identifier/classification table coordinate <=3 arcsec; classification unchanged"
+      ]
+    },
+    "7707": {
+      "id": "rp2143",
+      "terms": [
+        "RP2143",
+        "RP 2143",
+        "[RP2006] 2143",
+        "Reid Parker 2143"
+      ],
+      "sources": [
+        "Reid & Parker 2006 MNRAS 373:521 Tables 6–7, exact RP id and coordinate <=3 arcsec"
+      ]
+    },
+    "7709": {
+      "id": "rp2180",
+      "terms": [
+        "RP2180",
+        "RP 2180",
+        "[RP2006] 2180",
+        "Reid Parker 2180"
+      ],
+      "sources": [
+        "Reid & Parker 2006 MNRAS 373:521 Tables 6–7, exact RP id and coordinate <=3 arcsec"
+      ]
+    },
+    "7710": {
+      "id": "rp2184",
+      "terms": [
+        "RP2184",
+        "RP 2184",
+        "[RP2006] 2184",
+        "Reid Parker 2184"
+      ],
+      "sources": [
+        "Reid & Parker 2006 MNRAS 373:521 Tables 6–7, exact RP id and coordinate <=3 arcsec"
+      ]
+    },
+    "7711": {
+      "id": "rp2193",
+      "terms": [
+        "RP2193",
+        "RP 2193",
+        "[RP2006] 2193",
+        "Reid Parker 2193"
+      ],
+      "sources": [
+        "Reid & Parker 2006 MNRAS 373:521 Tables 6–7, exact RP id and coordinate <=3 arcsec"
+      ]
+    },
+    "23618": {
+      "id": "J12",
+      "terms": [
+        "Jacoby SMC 12",
+        "Jacoby SMC12",
+        "Jacoby SMC-12",
+        "SMC J12",
+        "SMC J 12",
+        "SMC J-12",
+        "SMC-J12",
+        "SMC-J-12",
+        "SMC Jacoby 12"
+      ],
+      "sources": [
+        "identity-nonRP-five-B-20261226.json"
+      ]
+    },
+    "23620": {
+      "id": "J15",
+      "terms": [
+        "Jacoby SMC 15",
+        "Jacoby SMC15",
+        "Jacoby SMC-15",
+        "SMC J15",
+        "SMC J 15",
+        "SMC J-15",
+        "SMC-J15",
+        "SMC-J-15",
+        "SMC Jacoby 15"
+      ],
+      "sources": [
+        "identity-nonRP-five-B-20261226.json"
+      ]
+    },
+    "23621": {
+      "id": "J16",
+      "terms": [
+        "Jacoby SMC 16",
+        "Jacoby SMC16",
+        "Jacoby SMC-16",
+        "SMC J16",
+        "SMC J 16",
+        "SMC J-16",
+        "SMC-J16",
+        "SMC-J-16",
+        "SMC Jacoby 16"
+      ],
+      "sources": [
+        "identity-nonRP-five-B-20261226.json"
+      ]
+    },
+    "23622": {
+      "id": "J22",
+      "terms": [
+        "Jacoby SMC 22",
+        "Jacoby SMC22",
+        "Jacoby SMC-22",
+        "SMC J22",
+        "SMC J 22",
+        "SMC J-22",
+        "SMC-J22",
+        "SMC-J-22",
+        "SMC Jacoby 22"
+      ],
+      "sources": [
+        "identity-nonRP-five-B-20261226.json"
+      ]
+    },
+    "31182": {
+      "id": "BOJnvss10",
+      "terms": [
+        "BOJnvss10",
+        "BOJnvss 10",
+        "BOJnvss-10",
+        "PNG BOJnvss10"
+      ],
+      "sources": [
+        "identity-nonRP-five-B-20261226.json"
+      ]
+    }
+  },
+  "rp_unmatched": [
+    {
+      "id": 7173,
+      "png": "rp73",
+      "reason": "not in Table6/7"
+    },
+    {
+      "id": 7175,
+      "png": "rp75",
+      "reason": "separation >3",
+      "dist": 3.1623408775317925,
+      "table": [
+        "RP75",
+        "Mo40",
+        "05 46 25.29",
+        "-71 23 22.3"
+      ]
+    },
+    {
+      "id": 7195,
+      "png": "rp130",
+      "reason": "separation >3",
+      "dist": 7.7682930219215764,
+      "table": [
+        "RP130",
+        "RPJ 054819-700523",
+        "05 48 19.38",
+        "-70 05 23.8"
+      ]
+    },
+    {
+      "id": 7198,
+      "png": "rp135",
+      "reason": "separation >3",
+      "dist": 5.883660862918881,
+      "table": [
+        "RP135",
+        "RPJ 054238-700438",
+        "05 42 38.83",
+        "-70 04 38.4"
+      ]
+    },
+    {
+      "id": 7211,
+      "png": "rp180",
+      "reason": "separation >3",
+      "dist": 5.575708941890719,
+      "table": [
+        "RP180",
+        "RPJ 053701-695436",
+        "05 37 01.07",
+        "-69 54 36.7"
+      ]
+    },
+    {
+      "id": 7215,
+      "png": "rp207",
+      "reason": "separation >3",
+      "dist": 5.450633671238081,
+      "table": [
+        "RP207",
+        "RPJ 054614-685350",
+        "05 46 14.66",
+        "-68 53 50.8"
+      ]
+    },
+    {
+      "id": 7231,
+      "png": "rp267",
+      "reason": "separation >3",
+      "dist": 13.503273897838326,
+      "table": [
+        "RP267",
+        "MG68",
+        "05 38 17.55",
+        "-68 58 46.6"
+      ]
+    },
+    {
+      "id": 7242,
+      "png": "rp313",
+      "reason": "not in Table6/7"
+    },
+    {
+      "id": 7245,
+      "png": "rp318",
+      "reason": "not in Table6/7"
+    },
+    {
+      "id": 7246,
+      "png": "rp327",
+      "reason": "not in Table6/7"
+    },
+    {
+      "id": 7286,
+      "png": "rp469",
+      "reason": "not in Table6/7"
+    },
+    {
+      "id": 7298,
+      "png": "rp528",
+      "reason": "not in Table6/7"
+    },
+    {
+      "id": 7322,
+      "png": "rp637",
+      "reason": "separation >3",
+      "dist": 15.886570590492623,
+      "table": [
+        "RP637",
+        "RPJ 054437-691947",
+        "05 44 37.27",
+        "-69 19 47.5"
+      ]
+    },
+    {
+      "id": 7348,
+      "png": "rp676",
+      "reason": "separation >3",
+      "dist": 4.027845133855984,
+      "table": [
+        "RP676",
+        "RPJ 052321-701305",
+        "05 23 21.68",
+        "-70 13 05.0"
+      ]
+    },
+    {
+      "id": 7379,
+      "png": "rp771",
+      "reason": "separation >3",
+      "dist": 4.041499354219104,
+      "table": [
+        "RP771",
+        "RPJ 053009-693445",
+        "05 30 09.20",
+        "-69 34 45.1"
+      ]
+    },
+    {
+      "id": 7383,
+      "png": "rp782",
+      "reason": "not in Table6/7"
+    },
+    {
+      "id": 7401,
+      "png": "rp895",
+      "reason": "separation >3",
+      "dist": 3600.0000000006826,
+      "table": [
+        "RP895",
+        "MG62",
+        "05 34 36.53",
+        "-69 18 27.9"
+      ]
+    },
+    {
+      "id": 7403,
+      "png": "rp900",
+      "reason": "separation >3",
+      "dist": 3.201048701388849,
+      "table": [
+        "RP900",
+        "RPJ 052158-685859",
+        "05 21 58.81",
+        "-68 58 59.6"
+      ]
+    },
+    {
+      "id": 7411,
+      "png": "rp932",
+      "reason": "separation >3",
+      "dist": 55.15238539851718,
+      "table": [
+        "RP932",
+        "RPJ 053228-682531",
+        "05 32 28.78",
+        "-68 25 31.5"
+      ]
+    },
+    {
+      "id": 7424,
+      "png": "rp1045",
+      "reason": "not in Table6/7"
+    },
+    {
+      "id": 7517,
+      "png": "rp1317",
+      "reason": "separation >3",
+      "dist": 3.211327506255292,
+      "table": [
+        "RP1317",
+        "RPJ 051232-690452",
+        "05 12 32.65",
+        "-69 04 52.8"
+      ]
+    },
+    {
+      "id": 7532,
+      "png": "rp1377",
+      "reason": "not in Table6/7"
+    },
+    {
+      "id": 7534,
+      "png": "rp1380",
+      "reason": "not in Table6/7"
+    },
+    {
+      "id": 7614,
+      "png": "rp1664",
+      "reason": "separation >3",
+      "dist": 66.53356022781396,
+      "table": [
+        "RP1664",
+        "RPJ 050118-701251",
+        "05 01 18.03",
+        "-70 12 51.6"
+      ]
+    },
+    {
+      "id": 7669,
+      "png": "rp1809",
+      "reason": "not in Table6/7"
+    },
+    {
+      "id": 7683,
+      "png": "rp1886",
+      "reason": "separation >3",
+      "dist": 43.65413881272888,
+      "table": [
+        "RP1886",
+        "RPJ 050421-673809",
+        "05 04 21.11",
+        "-67 38 09.0"
+      ]
+    },
+    {
+      "id": 7703,
+      "png": "rp2110",
+      "reason": "not in Table6/7"
+    },
+    {
+      "id": 7704,
+      "png": "rp2111",
+      "reason": "not in Table6/7"
+    },
+    {
+      "id": 7705,
+      "png": "rp2112",
+      "reason": "not in Table6/7"
+    },
+    {
+      "id": 7706,
+      "png": "rp2113",
+      "reason": "not in Table6/7"
+    },
+    {
+      "id": 7708,
+      "png": "rp2159",
+      "reason": "not in Table6/7"
+    },
+    {
+      "id": 7713,
+      "png": "rp2235",
+      "reason": "not in Table6/7"
+    },
+    {
+      "id": 7714,
+      "png": "rp2236",
+      "reason": "not in Table6/7"
+    },
+    {
+      "id": 7715,
+      "png": "rp2237",
+      "reason": "not in Table6/7"
+    },
+    {
+      "id": 7716,
+      "png": "rp2238",
+      "reason": "not in Table6/7"
+    },
+    {
+      "id": 7717,
+      "png": "rp2239",
+      "reason": "not in Table6/7"
+    },
+    {
+      "id": 7718,
+      "png": "rp2240",
+      "reason": "not in Table6/7"
+    },
+    {
+      "id": 7719,
+      "png": "rp2241",
+      "reason": "not in Table6/7"
+    },
+    {
+      "id": 7720,
+      "png": "rp2242",
+      "reason": "not in Table6/7"
+    },
+    {
+      "id": 7721,
+      "png": "rp2243",
+      "reason": "not in Table6/7"
+    },
+    {
+      "id": 7722,
+      "png": "rp2244",
+      "reason": "not in Table6/7"
+    },
+    {
+      "id": 7723,
+      "png": "rp2245",
+      "reason": "not in Table6/7"
+    },
+    {
+      "id": 7724,
+      "png": "rp2246",
+      "reason": "not in Table6/7"
+    },
+    {
+      "id": 7725,
+      "png": "rp2247",
+      "reason": "not in Table6/7"
+    },
+    {
+      "id": 7726,
+      "png": "rp2248",
+      "reason": "not in Table6/7"
+    },
+    {
+      "id": 7727,
+      "png": "rp2249",
+      "reason": "not in Table6/7"
+    },
+    {
+      "id": 7728,
+      "png": "rp2250",
+      "reason": "not in Table6/7"
+    },
+    {
+      "id": 7729,
+      "png": "rp2251",
+      "reason": "not in Table6/7"
+    },
+    {
+      "id": 7730,
+      "png": "rp2252",
+      "reason": "not in Table6/7"
+    },
+    {
+      "id": 7731,
+      "png": "rp2253",
+      "reason": "not in Table6/7"
+    },
+    {
+      "id": 7732,
+      "png": "rp2254",
+      "reason": "not in Table6/7"
+    },
+    {
+      "id": 7733,
+      "png": "rp2255",
+      "reason": "not in Table6/7"
+    },
+    {
+      "id": 7734,
+      "png": "rp2256",
+      "reason": "not in Table6/7"
+    },
+    {
+      "id": 7735,
+      "png": "rp2257",
+      "reason": "not in Table6/7"
+    },
+    {
+      "id": 7736,
+      "png": "rp2258",
+      "reason": "not in Table6/7"
+    },
+    {
+      "id": 7737,
+      "png": "rp2259",
+      "reason": "not in Table6/7"
+    },
+    {
+      "id": 7739,
+      "png": "rp2261",
+      "reason": "not in Table6/7"
+    },
+    {
+      "id": 7740,
+      "png": "rp2262",
+      "reason": "not in Table6/7"
+    },
+    {
+      "id": 7741,
+      "png": "rp2263",
+      "reason": "not in Table6/7"
+    },
+    {
+      "id": 7742,
+      "png": "rp2264",
+      "reason": "not in Table6/7"
+    },
+    {
+      "id": 7743,
+      "png": "rp2265",
+      "reason": "not in Table6/7"
+    },
+    {
+      "id": 7744,
+      "png": "rp2266",
+      "reason": "not in Table6/7"
+    },
+    {
+      "id": 7746,
+      "png": "rp2268",
+      "reason": "not in Table6/7"
+    },
+    {
+      "id": 7747,
+      "png": "rp2269",
+      "reason": "not in Table6/7"
+    },
+    {
+      "id": 7748,
+      "png": "rp2270",
+      "reason": "not in Table6/7"
+    },
+    {
+      "id": 7749,
+      "png": "rp2271",
+      "reason": "not in Table6/7"
+    },
+    {
+      "id": 7750,
+      "png": "rp2272",
+      "reason": "not in Table6/7"
+    },
+    {
+      "id": 7751,
+      "png": "rp2273",
+      "reason": "not in Table6/7"
+    },
+    {
+      "id": 7752,
+      "png": "rp2274",
+      "reason": "not in Table6/7"
+    },
+    {
+      "id": 7753,
+      "png": "rp2275",
+      "reason": "not in Table6/7"
+    },
+    {
+      "id": 7754,
+      "png": "rp2276",
+      "reason": "not in Table6/7"
+    },
+    {
+      "id": 7755,
+      "png": "rp2277",
+      "reason": "not in Table6/7"
+    },
+    {
+      "id": 7756,
+      "png": "rp2278",
+      "reason": "not in Table6/7"
+    },
+    {
+      "id": 7757,
+      "png": "rp2279",
+      "reason": "not in Table6/7"
+    },
+    {
+      "id": 7758,
+      "png": "rp2280",
+      "reason": "not in Table6/7"
+    },
+    {
+      "id": 7759,
+      "png": "rp2281",
+      "reason": "not in Table6/7"
+    },
+    {
+      "id": 7760,
+      "png": "rp2282",
+      "reason": "not in Table6/7"
+    },
+    {
+      "id": 7761,
+      "png": "rp2283",
+      "reason": "not in Table6/7"
+    },
+    {
+      "id": 7762,
+      "png": "rp2284",
+      "reason": "not in Table6/7"
+    },
+    {
+      "id": 7763,
+      "png": "rp2285",
+      "reason": "not in Table6/7"
+    },
+    {
+      "id": 7764,
+      "png": "rp2286",
+      "reason": "not in Table6/7"
+    },
+    {
+      "id": 7765,
+      "png": "rp2287",
+      "reason": "not in Table6/7"
+    },
+    {
+      "id": 7766,
+      "png": "rp2288",
+      "reason": "not in Table6/7"
+    },
+    {
+      "id": 7767,
+      "png": "rp2289",
+      "reason": "not in Table6/7"
+    },
+    {
+      "id": 7768,
+      "png": "rp2290",
+      "reason": "not in Table6/7"
+    },
+    {
+      "id": 7769,
+      "png": "rp2291",
+      "reason": "not in Table6/7"
+    },
+    {
+      "id": 7770,
+      "png": "rp2292",
+      "reason": "not in Table6/7"
+    },
+    {
+      "id": 7771,
+      "png": "rp2293",
+      "reason": "not in Table6/7"
+    },
+    {
+      "id": 7772,
+      "png": "rp2294",
+      "reason": "not in Table6/7"
+    },
+    {
+      "id": 7773,
+      "png": "rp2295",
+      "reason": "not in Table6/7"
+    },
+    {
+      "id": 7774,
+      "png": "rp2296",
+      "reason": "not in Table6/7"
+    },
+    {
+      "id": 7775,
+      "png": "rp2297",
+      "reason": "not in Table6/7"
+    },
+    {
+      "id": 7776,
+      "png": "rp2298",
+      "reason": "not in Table6/7"
+    },
+    {
+      "id": 7777,
+      "png": "rp2299",
+      "reason": "not in Table6/7"
+    },
+    {
+      "id": 7778,
+      "png": "rp2300",
+      "reason": "not in Table6/7"
+    },
+    {
+      "id": 7779,
+      "png": "rp2301",
+      "reason": "not in Table6/7"
+    },
+    {
+      "id": 7780,
+      "png": "rp2302",
+      "reason": "not in Table6/7"
+    },
+    {
+      "id": 7781,
+      "png": "rp2303",
+      "reason": "not in Table6/7"
+    },
+    {
+      "id": 7782,
+      "png": "rp2304",
+      "reason": "not in Table6/7"
+    },
+    {
+      "id": 7783,
+      "png": "rp2305",
+      "reason": "not in Table6/7"
+    },
+    {
+      "id": 7784,
+      "png": "rp2306",
+      "reason": "not in Table6/7"
+    },
+    {
+      "id": 7785,
+      "png": "rp2307",
+      "reason": "not in Table6/7"
+    },
+    {
+      "id": 7786,
+      "png": "rp2308",
+      "reason": "not in Table6/7"
+    },
+    {
+      "id": 7787,
+      "png": "rp2309",
+      "reason": "not in Table6/7"
+    },
+    {
+      "id": 7788,
+      "png": "rp2310",
+      "reason": "not in Table6/7"
+    },
+    {
+      "id": 7789,
+      "png": "rp2311",
+      "reason": "not in Table6/7"
+    },
+    {
+      "id": 7790,
+      "png": "rp2312",
+      "reason": "not in Table6/7"
+    },
+    {
+      "id": 7791,
+      "png": "rp2313",
+      "reason": "not in Table6/7"
+    },
+    {
+      "id": 7792,
+      "png": "rp2314",
+      "reason": "not in Table6/7"
+    },
+    {
+      "id": 7793,
+      "png": "rp2315",
+      "reason": "not in Table6/7"
+    },
+    {
+      "id": 7794,
+      "png": "rp2316",
+      "reason": "not in Table6/7"
+    },
+    {
+      "id": 7795,
+      "png": "rp2317",
+      "reason": "not in Table6/7"
+    },
+    {
+      "id": 7796,
+      "png": "rp2318",
+      "reason": "not in Table6/7"
+    },
+    {
+      "id": 7797,
+      "png": "rp2319",
+      "reason": "not in Table6/7"
+    },
+    {
+      "id": 7798,
+      "png": "rp2320",
+      "reason": "not in Table6/7"
+    },
+    {
+      "id": 7799,
+      "png": "rp2321",
+      "reason": "not in Table6/7"
+    },
+    {
+      "id": 7800,
+      "png": "rp2322",
+      "reason": "not in Table6/7"
+    },
+    {
+      "id": 7801,
+      "png": "rp2323",
+      "reason": "not in Table6/7"
+    },
+    {
+      "id": 7802,
+      "png": "rp2324",
+      "reason": "not in Table6/7"
+    },
+    {
+      "id": 7803,
+      "png": "rp2325",
+      "reason": "not in Table6/7"
+    },
+    {
+      "id": 7804,
+      "png": "rp2326",
+      "reason": "not in Table6/7"
+    },
+    {
+      "id": 7805,
+      "png": "rp2327",
+      "reason": "not in Table6/7"
+    },
+    {
+      "id": 7806,
+      "png": "rp2328",
+      "reason": "not in Table6/7"
+    },
+    {
+      "id": 7807,
+      "png": "rp2329",
+      "reason": "not in Table6/7"
+    },
+    {
+      "id": 7808,
+      "png": "rp2330",
+      "reason": "not in Table6/7"
+    },
+    {
+      "id": 7809,
+      "png": "rp2331",
+      "reason": "not in Table6/7"
+    },
+    {
+      "id": 7810,
+      "png": "rp2332",
+      "reason": "not in Table6/7"
+    },
+    {
+      "id": 7811,
+      "png": "rp2333",
+      "reason": "not in Table6/7"
+    },
+    {
+      "id": 7812,
+      "png": "rp2334",
+      "reason": "not in Table6/7"
+    },
+    {
+      "id": 7813,
+      "png": "rp2335",
+      "reason": "not in Table6/7"
+    },
+    {
+      "id": 7814,
+      "png": "rp2336",
+      "reason": "not in Table6/7"
+    }
+  ]
+}
