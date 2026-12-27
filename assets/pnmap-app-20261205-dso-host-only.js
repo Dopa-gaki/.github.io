@@ -8099,6 +8099,7 @@ function updatePhoto(p,forceSurvey=false,skipShared=false){
  if(detailPhotoUnsubscribe){detailPhotoUnsubscribe();detailPhotoUnsubscribe=null}
  clearDetailPhotoWait();
  currentPN=p;showSurvey=forceSurvey;
+ pnGalacticFocusNotice();
  const mode=$('photoSurvey').value||'auto';
  const displayFailureKey=String(p.id)+'|'+mode+'|'+(forceSurvey?'survey':'default');
  const excludedDisplayURLs=pnDetailDisplayFailures.get(displayFailureKey);
@@ -9872,7 +9873,17 @@ $('dsoSearch').addEventListener('input',()=>{$('dsoFilterSearch').value=$('dsoSe
 for(const id of ['dsoSearch','dsoFilterSearch'])$(id).addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();dsoChooseSearchResult(dsoSearchResults(dsoFiltered())[0]);}});
 $('dsoCategory').addEventListener('change',()=>{$('dsoFilterCategory').value=$('dsoCategory').value;renderDSOList();schedule()});
 
+function pnGalacticFocusNotice(){
+ const msg=$('galacticFocusMessage');if(!msg)return;
+ const p=currentPN;
+ const inGalaxy=projectionMode==='3d';
+ const positioned=inGalaxy&&p&&distanceSample.some(x=>(x.id===p.id||x.hashMatchedAs===p.id)&&Number.isFinite(x.x)&&Number.isFinite(x.y)&&Number.isFinite(x.z));
+ const show=!!(inGalaxy&&p&&!positioned);
+ msg.hidden=!show;
+ msg.textContent=show?(lang==='ja'?'選択したPNは距離未登録のため3D上で位置を確定できません．天球モードでは中心に表示できます．':'The selected PN has no distance, so its 3D location is unknown. It can be centered in sky mode.'):'';
+}
 function updateProjectionUI(){
+  pnGalacticFocusNotice();
   for(const [id,on] of [['mode3D',projectionMode==='3d'],['modeSky',projectionMode==='sky'],['modeList',projectionMode==='list'],['modeDSO',projectionMode==='dso']]){$(id).classList.toggle('active',on);$(id).setAttribute('aria-pressed',String(on))}
   $('pnListPanel').hidden=projectionMode!=='list';
   $('dsoListPanel').hidden=projectionMode!=='dso';
@@ -9900,7 +9911,7 @@ function updateProjectionUI(){
     const d=distanceSample.find(x=>(x.id===p.id||x.hashMatchedAs===p.id) && Number.isFinite(x.x)&&Number.isFinite(x.y)&&Number.isFinite(x.z));
     galacticFocus=d?{x:d.x,y:d.y,z:d.z}:null;
     // The Galactic 3D model contains only distance-calibrated PN; unknown distances cannot be placed in 3D.
-    const msg=$('galacticFocusMessage');if(msg)msg.textContent=d?'':(lang==='ja'?'選択したPNは距離未登録のため3D上で位置を確定できません．天球モードでは中心に表示できます．':'The selected PN has no distance, so its 3D location is unknown. It can be centered in sky mode.');
+
     if(d){$('maxDist').value=Math.max(+$('maxDist').value,Math.min(d.d||0,+$('maxDist').max||100));}
   }
 }
