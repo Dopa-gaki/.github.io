@@ -625,7 +625,8 @@ function pnCompactImageLabel(candidate){
 }
 function formatPhotoAttribution(credit,candidate){
  const provider=candidate?.classicPortrait?String(credit||''):pnCompactProviderCredit({...candidate,credit});
- const label=pnCompactImageLabel(candidate);
+ const imageLabel=pnCompactImageLabel(candidate);
+ const label=/^(?:天体写真|Curated astrophotograph)$/i.test(imageLabel)?'':imageLabel;
  if(candidate?.classicPortrait&&/^Reduced/.test(String(candidate.modifications||'')))return [provider,label,lang==='ja'?'縮小・再圧縮画像':'Reduced preview'].filter(Boolean).join(' · ');
  return [...new Set([provider,label].filter(Boolean))].join(' · ');
 }
@@ -2587,12 +2588,16 @@ const fields=[[tr('detailAngular'),Number.isFinite(p.major)?arcLabel(p.major)+(N
   '<span class="coord-line">'+escapeHTML(sexagesimalDec(p.dec))+'</span>']];
 const eqrows=equipments.map((e,i)=>{const z=sizePixels(p,e);return '<tr data-setup="'+i+'"><td>'+escapeHTML(e.name)+'</td><td class="pixel-scale">'+prettyNumber(z.scale,3)+'″/px</td></tr>'}).join('');
 const simbadURL='https://simbad.cds.unistra.fr/simbad/sim-id?Ident='+encodeURIComponent('PN G'+p.id);
-const catalogAuditLinks='<p class="small" style="margin:7px 0 10px">'+(p.hashStatus?'<b>HASH '+hashStatusLabel[p.hashStatus]+' · ID '+p.hashId+'</b>'+(p.morph?' · Morph: '+escapeHTML(p.morph+p.morphSub):'')+'<br>':'')+
- (ACKER_1992_PAGES[p.id]?' · Strasbourg–ESO 1992: '+(lang==='ja'?'PDF '+ACKER_1992_PAGES[p.id]+'ページ':'PDF p. '+ACKER_1992_PAGES[p.id]):'')+
- ' · <a href="'+simbadURL+'" target="_blank" rel="noopener noreferrer">SIMBAD ↗</a> · '+
- '<a href="https://hashpn.space/" target="_blank" rel="noopener noreferrer">HASH PN ↗</a></p>';
-$('focus').innerHTML=(otherAliases.length?'<p class="pn-alias">'+(lang==='ja'?'別名：':'Other names: ')+escapeHTML(otherAliases.join(' / '))+'</p>':'')+catalogAuditLinks+
-'<dl class="pn-details-grid">'+fields.map(([k,v])=>'<div class="pn-field"><dt>'+escapeHTML(k)+'</dt><dd>'+v+'</dd></div>').join('')+'</dl>';
+const hashStatus=$('photoHashStatus');
+hashStatus.textContent=p.hashStatus?'HASH '+(hashStatusLabel[p.hashStatus]||p.hashStatus)+(p.hashId!=null?' · ID '+p.hashId:''):'';
+hashStatus.hidden=!hashStatus.textContent;
+const catalogAuditItems=[];
+if(p.morph)catalogAuditItems.push('Morph: '+escapeHTML(p.morph+(p.morphSub||'')));
+if(ACKER_1992_PAGES[p.id])catalogAuditItems.push('Strasbourg–ESO 1992: '+(lang==='ja'?'PDF '+ACKER_1992_PAGES[p.id]+'ページ':'PDF p. '+ACKER_1992_PAGES[p.id]));
+catalogAuditItems.push('<a href="'+simbadURL+'" target="_blank" rel="noopener noreferrer">SIMBAD ↗</a>','<a href="https://hashpn.space/" target="_blank" rel="noopener noreferrer">HASH PN ↗</a>');
+const catalogAuditLinks='<details class="small pn-catalog-details"><summary>'+(lang==='ja'?'カタログ詳細':'Catalogue details')+'</summary><div>'+catalogAuditItems.join(' · ')+'</div></details>';
+$('focus').innerHTML=(otherAliases.length?'<p class="pn-alias">'+(lang==='ja'?'別名：':'Other names: ')+escapeHTML(otherAliases.join(' / '))+'</p>':'')+
+'<dl class="pn-details-grid">'+fields.map(([k,v])=>'<div class="pn-field"><dt>'+escapeHTML(k)+'</dt><dd>'+v+'</dd></div>').join('')+'</dl>'+catalogAuditLinks;
 $('pnPixels').hidden=false;
 $('pnPixelResults').innerHTML=equipments.length?'<table class="pixel-table"><thead><tr><th style="width:62%">'+escapeHTML(tr('pixelName'))+'</th><th style="width:38%">'+escapeHTML(tr('pixelScale'))+'</th></tr></thead><tbody>'+eqrows+'</tbody></table>':'<p class="small">'+escapeHTML(tr('noEquipment'))+'</p>';
  
