@@ -1,0 +1,1196 @@
+{
+  "date": "2026-12-27",
+  "scope": "Other-survey exact cached images, renewed visual inspection; excludes prior fresh27, other-agent PS1/Halpha cohorts. No new network acquisitions.",
+  "baseAppBlob": "934ae907289cdc68deb2d02791ee886fc16d5fc8",
+  "priorAuditBlob": "9fbb7637b8152a7e7bba6717d01e326a94f7e44c",
+  "method": "Visually inspected full-image 150×150 and center 128×128 rescaled to 150×150; cached PNG decoded from prior JPEG, source URL and prior JPEG SHA exact match. Demotion means image unsuitable as primary representation, not physical nonexistence. Keep audit/fallback.",
+  "counts": {
+    "freshVisual": 61,
+    "demote": 39,
+    "unresolved": 22,
+    "oldExplicitReexamined": 24,
+    "oldAmbiguousReexamined": 37,
+    "unavailableOldExact": 79
+  },
+  "rows": [
+    {
+      "id": 7440,
+      "strict": true,
+      "path": "weakqa_root_300/7440.png",
+      "pngsha": "31e4acc69dd2a0f38199189b630d52b3e3de97eabaa820817ec4645e6f883711",
+      "major": null,
+      "fov": 0.016666666666666666,
+      "size": [
+        384,
+        384
+      ],
+      "source": "Legacy Surveys DR10 color",
+      "productionURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDESI-Legacy-Surveys%2FDR10%2Fcolor&width=384&height=384&projection=TAN&ra=81.08888&dec=-67.08788&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+      "originalJpegRecordedSHA256": "aea67d410edbaa6601b462f0f29903675ff4ef92e437f7ff3dfee987052cfcb1",
+      "priorQuality": "Legacy Surveys DR10 color covers the field but renders essentially red-only; the centered source is a compact red point indistinguishable from surrounding red stars, so nebular morphology/identity is not clear. DECaPS/PS1/VPHAS+/NSNS/IPHAS are blank (no coverage).",
+      "visualNote": "赤い点像が密集。中心点も周辺と同形。",
+      "decision": "demote_primary_stellar_field_no_distinct_PN"
+    },
+    {
+      "id": 7462,
+      "strict": false,
+      "path": "weakqa_root_300/7462.png",
+      "pngsha": "604cb144ba02a10ad9f1938c0afa3513946b8b6072489bde477e8d6988ee746d",
+      "major": null,
+      "fov": 0.016666666666666666,
+      "size": [
+        384,
+        384
+      ],
+      "source": "Legacy Surveys DR10 color",
+      "productionURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDESI-Legacy-Surveys%2FDR10%2Fcolor&width=384&height=384&projection=TAN&ra=77.52583&dec=-70.72641&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+      "originalJpegRecordedSHA256": "70097bcef73b9c8b503f2cd36595fb9bde83e2537a0c1d3aa8c78f5aeea9896f",
+      "priorQuality": "Legacy Surveys DR10 color covers the crowded field; only a faint small green smudge is present at the HASH coordinate, indistinguishable from surrounding stars, so morphology is not clear. DECaPS/PS1/VPHAS+/NSNS/IPHAS are blank (no coverage).",
+      "visualNote": "中心黄色点像、複数星の近接。正体は未判定。",
+      "decision": "unresolved_retain_pending_identification"
+    },
+    {
+      "id": 7578,
+      "strict": true,
+      "path": "weakqa_root_300/7578.png",
+      "pngsha": "90fece3a0aab9638a005f1c99478865cda910129c87242429910d0cf4254a8ed",
+      "major": null,
+      "fov": 0.016666666666666666,
+      "size": [
+        384,
+        384
+      ],
+      "source": "Legacy Surveys DR10 color",
+      "productionURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDESI-Legacy-Surveys%2FDR10%2Fcolor&width=384&height=384&projection=TAN&ra=77.9545&dec=-67.98952&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+      "originalJpegRecordedSHA256": "ff4a093f542bc56ea9cbe7ab86de2da714d2fb9fa2ed6b6c7085d203a104edf9",
+      "priorQuality": "Center zoom (25 arcsec) shows only faint point-like sources in a crowded red single-band-dominated field; no nebular disk. DECaPS/PS1/VPHAS+/NSNS/IPHAS cutouts are blank (no coverage at this LMC position).",
+      "visualNote": "中心付近は暗く点像のみ。",
+      "decision": "demote_primary_stellar_field_no_distinct_PN"
+    },
+    {
+      "id": 7579,
+      "strict": true,
+      "path": "weakqa_root_300/7579.png",
+      "pngsha": "4f6991093be74c250e713e9a34f7a9f145c3a6ce667010e6245012facfbc5f4e",
+      "major": null,
+      "fov": 0.016666666666666666,
+      "size": [
+        384,
+        384
+      ],
+      "source": "Legacy Surveys DR10 color",
+      "productionURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDESI-Legacy-Surveys%2FDR10%2Fcolor&width=384&height=384&projection=TAN&ra=79.69642&dec=-67.96102&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+      "originalJpegRecordedSHA256": "db2158c414021c20ddbb16a62468e587a0363ece0fe982ebff5d04999c458c2b",
+      "priorQuality": "Legacy DR10 (only covering survey) shows a crowded LMC field dominated by red single-band-like rendering; center is point-like/faint and blended with field stars, with no distinct centered nebular disk. DECaPS/PS1/VPHAS+/NSNS/IPHAS cutouts are blank.",
+      "visualNote": "中心近傍の赤い点像。明瞭な拡散成分なし。",
+      "decision": "demote_primary_stellar_field_no_distinct_PN"
+    },
+    {
+      "id": 7588,
+      "strict": false,
+      "path": "weakqa_root_300/7588.png",
+      "pngsha": "6393f82a6eca52f2d7771a88e3feecdd64365f503d8c7769d84c137d300224c2",
+      "major": null,
+      "fov": 0.016666666666666666,
+      "size": [
+        384,
+        384
+      ],
+      "source": "Legacy Surveys DR10 color",
+      "productionURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDESI-Legacy-Surveys%2FDR10%2Fcolor&width=384&height=384&projection=TAN&ra=79.87029&dec=-67.24069&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+      "originalJpegRecordedSHA256": "c8817c695824f82961ad5dd4324a68baefb4b1364eb5adcbcc1c0e5514009330",
+      "priorQuality": "Center zoom shows a faint elongated point source at center with a bright saturated star just east; no separable nebular morphology. DECaPS/PS1/VPHAS+/NSNS/IPHAS cutouts are blank (no coverage at this LMC position).",
+      "visualNote": "中心に独立光源も星雲もなく赤点像・背景むら。",
+      "decision": "demote_primary_stellar_field_no_distinct_PN"
+    },
+    {
+      "id": 7589,
+      "strict": true,
+      "path": "weakqa_root_300/7589.png",
+      "pngsha": "2152d6fbddea034aaac499b1731a8dbe978fbf75db353ddfa5a3949f4728fafe",
+      "major": null,
+      "fov": 0.016666666666666666,
+      "size": [
+        384,
+        384
+      ],
+      "source": "Legacy Surveys DR10 color",
+      "productionURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDESI-Legacy-Surveys%2FDR10%2Fcolor&width=384&height=384&projection=TAN&ra=79.88896&dec=-66.927&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+      "originalJpegRecordedSHA256": "5d142856edaee9402cf600a07c16c34bf4922242dd24600f265696dbc8fa2597",
+      "priorQuality": "Legacy DR10 (only covering survey) shows a crowded LMC field dominated by green single-band-like rendering; center is point-like/faint and blended with field stars, with no distinct centered nebular disk. DECaPS/PS1/VPHAS+/NSNS/IPHAS cutouts are blank.",
+      "visualNote": "近接した黄緑の点像群。星雲構造を分離不能。",
+      "decision": "demote_primary_stellar_field_no_distinct_PN"
+    },
+    {
+      "id": 7592,
+      "strict": false,
+      "path": "weakqa_root_300/7592.png",
+      "pngsha": "91a0f8e15ddabcf287e0c3acd49d7a78868ade2c4c3d138906345e3c72086e57",
+      "major": null,
+      "fov": 0.016666666666666666,
+      "size": [
+        384,
+        384
+      ],
+      "source": "Legacy Surveys DR10 color",
+      "productionURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDESI-Legacy-Surveys%2FDR10%2Fcolor&width=384&height=384&projection=TAN&ra=80.42421&dec=-66.992&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+      "originalJpegRecordedSHA256": "e43e7249d8714be0a0720cf37c70cfbbfbb4b2c1598b898c99f58f61dc97f768",
+      "priorQuality": "Center zoom shows a faint vertical smudge blended with field stars and a saturated artifact south; morphology not clear. DECaPS/PS1/VPHAS+/NSNS/IPHAS cutouts are blank (no coverage at this LMC position).",
+      "visualNote": "強い赤い光芒・画像欠損あり、中心PN形態なし。",
+      "decision": "demote_primary_stellar_field_no_distinct_PN"
+    },
+    {
+      "id": 7593,
+      "strict": true,
+      "path": "weakqa_root_300/7593.png",
+      "pngsha": "eaafe23dd794ab43dd26372ae769b03eb70b892faa9df2e846e5f79421a6affc",
+      "major": null,
+      "fov": 0.016666666666666666,
+      "size": [
+        384,
+        384
+      ],
+      "source": "Legacy Surveys DR10 color",
+      "productionURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDESI-Legacy-Surveys%2FDR10%2Fcolor&width=384&height=384&projection=TAN&ra=79.65504&dec=-66.94592&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+      "originalJpegRecordedSHA256": "4bcd3f0a9407f1a6b87f489e31aa8d10127c7f9d51fbd1b45173854492093e23",
+      "priorQuality": "Legacy DR10 (only covering survey) shows a crowded LMC field dominated by green single-band-like rendering; center is point-like/faint and blended with field stars, with no distinct centered nebular disk. DECaPS/PS1/VPHAS+/NSNS/IPHAS cutouts are blank.",
+      "visualNote": "中心近傍は黄緑の点像の重なり。独立構造なし。",
+      "decision": "demote_primary_stellar_field_no_distinct_PN"
+    },
+    {
+      "id": 7602,
+      "strict": true,
+      "path": "weakqa_root_300/7602.png",
+      "pngsha": "02e07cafc70986be2dd57340e2dc70cf3cfe575bd2857e22220970ccf76ca286",
+      "major": null,
+      "fov": 0.016666666666666666,
+      "size": [
+        384,
+        384
+      ],
+      "source": "Legacy Surveys DR10 color",
+      "productionURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDESI-Legacy-Surveys%2FDR10%2Fcolor&width=384&height=384&projection=TAN&ra=73.04746&dec=-70.21289&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+      "originalJpegRecordedSHA256": "34133b7272a7549e7f0bc9f78b75be98b3371ddeac9cb4611ba71b14099bb353",
+      "priorQuality": "Legacy DR10 (only covering survey) shows a crowded LMC field dominated by red single-band-like rendering; center is point-like/faint and blended with field stars, with no distinct centered nebular disk. DECaPS/PS1/VPHAS+/NSNS/IPHAS cutouts are blank.",
+      "visualNote": "赤い点像と背景むら。独立した中心天体なし。",
+      "decision": "demote_primary_stellar_field_no_distinct_PN"
+    },
+    {
+      "id": 7603,
+      "strict": true,
+      "path": "weakqa_root_300/7603.png",
+      "pngsha": "3448e1245f6c7b445423af3eb5c1b71dd7615ed4fb87e517ad6aa5935a516457",
+      "major": null,
+      "fov": 0.016666666666666666,
+      "size": [
+        384,
+        384
+      ],
+      "source": "Legacy Surveys DR10 color",
+      "productionURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDESI-Legacy-Surveys%2FDR10%2Fcolor&width=384&height=384&projection=TAN&ra=74.51346&dec=-70.41911&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+      "originalJpegRecordedSHA256": "2c27344964c10c5ffc793fc7a8515980e9a29f298adbc67ce6149441bdf3563a",
+      "priorQuality": "Legacy DR10 (only covering survey) shows a crowded LMC field dominated by red single-band-like rendering; center is point-like/faint and blended with field stars, with no distinct centered nebular disk. DECaPS/PS1/VPHAS+/NSNS/IPHAS cutouts are blank.",
+      "visualNote": "赤の点像群。中央は背景と同等。",
+      "decision": "demote_primary_stellar_field_no_distinct_PN"
+    },
+    {
+      "id": 7606,
+      "strict": false,
+      "path": "weakqa_root_300/7606.png",
+      "pngsha": "db6945b90c5d241da21d79eacb11c7de827a45cdf91c168f949f64f843e84bfd",
+      "major": null,
+      "fov": 0.016666666666666666,
+      "size": [
+        384,
+        384
+      ],
+      "source": "Legacy Surveys DR10 color",
+      "productionURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDESI-Legacy-Surveys%2FDR10%2Fcolor&width=384&height=384&projection=TAN&ra=76.37958&dec=-71.03503&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+      "originalJpegRecordedSHA256": "dfbd9bbf01ee0832412f903381b4a617a8e7ee4a425d61095ba28c592981e291",
+      "priorQuality": "Only near-true-color Legacy field in this batch; center zoom shows a tight group of blue/white point sources, no distinct nebular disk separable from stars. DECaPS/PS1/VPHAS+/NSNS/IPHAS cutouts are blank (no coverage at this LMC position).",
+      "visualNote": "青白の点像密集。中心独立構造なし。",
+      "decision": "demote_primary_stellar_field_no_distinct_PN"
+    },
+    {
+      "id": 7609,
+      "strict": true,
+      "path": "weakqa_root_300/7609.png",
+      "pngsha": "5f1fc60cf80f758d6ab70d9a09e87444aff1b66c940a22a440f2d7349b761488",
+      "major": null,
+      "fov": 0.016666666666666666,
+      "size": [
+        384,
+        384
+      ],
+      "source": "Legacy Surveys DR10 color",
+      "productionURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDESI-Legacy-Surveys%2FDR10%2Fcolor&width=384&height=384&projection=TAN&ra=73.47383&dec=-70.74875&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+      "originalJpegRecordedSHA256": "e797ff3cbdc8259833eff1528cd75e097b55dc565b25c4adc36cc7281325adad",
+      "priorQuality": "Legacy DR10 (only covering survey) shows a crowded LMC field dominated by red single-band-like rendering; center is point-like/faint and blended with field stars, with no distinct centered nebular disk. DECaPS/PS1/VPHAS+/NSNS/IPHAS cutouts are blank.",
+      "visualNote": "橙の点像密集。中心は周囲の点像と区別不能。",
+      "decision": "demote_primary_stellar_field_no_distinct_PN"
+    },
+    {
+      "id": 7610,
+      "strict": true,
+      "path": "weakqa_root_300/7610.png",
+      "pngsha": "fc3d2fa92ad6f5ae04f2904648945434efd62d18675d116b4d5ac689422171b0",
+      "major": null,
+      "fov": 0.016666666666666666,
+      "size": [
+        384,
+        384
+      ],
+      "source": "Legacy Surveys DR10 color",
+      "productionURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDESI-Legacy-Surveys%2FDR10%2Fcolor&width=384&height=384&projection=TAN&ra=75.39725&dec=-70.74463&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+      "originalJpegRecordedSHA256": "dcb94738dc2a5aefeacf188e845f4f8edba5dd8b2e9656254d3536e6f9431339",
+      "priorQuality": "Legacy DR10 (only covering survey) shows a crowded LMC field dominated by red single-band-like rendering; center is point-like/faint and blended with field stars, with no distinct centered nebular disk. DECaPS/PS1/VPHAS+/NSNS/IPHAS cutouts are blank.",
+      "visualNote": "赤の点像群と画像欠損。中心独立信号なし。",
+      "decision": "demote_primary_stellar_field_no_distinct_PN"
+    },
+    {
+      "id": 7612,
+      "strict": true,
+      "path": "weakqa_root_300/7612.png",
+      "pngsha": "797bee5691727c1657478a38eb5bf93fbb7c5c1595bc626e19dfddce27b43303",
+      "major": null,
+      "fov": 0.016666666666666666,
+      "size": [
+        384,
+        384
+      ],
+      "source": "Legacy Surveys DR10 color",
+      "productionURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDESI-Legacy-Surveys%2FDR10%2Fcolor&width=384&height=384&projection=TAN&ra=73.69504&dec=-70.31401&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+      "originalJpegRecordedSHA256": "a7730b67bd8c498a0e4fd09711321895d8599e0e3555649c7dac707af3b2bf87",
+      "priorQuality": "Legacy DR10 (only covering survey) shows a crowded LMC field dominated by red single-band-like rendering; center is point-like/faint and blended with field stars, with no distinct centered nebular disk. DECaPS/PS1/VPHAS+/NSNS/IPHAS cutouts are blank.",
+      "visualNote": "赤い星野と周辺欠損。中心星雲信号なし。",
+      "decision": "demote_primary_stellar_field_no_distinct_PN"
+    },
+    {
+      "id": 7627,
+      "strict": true,
+      "path": "weakqa_root_300/7627.png",
+      "pngsha": "3d2df4960bb4974a323efef307b4ece77d9126850d3a92a3de5b96b158234143",
+      "major": null,
+      "fov": 0.016666666666666666,
+      "size": [
+        384,
+        384
+      ],
+      "source": "Legacy Surveys DR10 color",
+      "productionURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDESI-Legacy-Surveys%2FDR10%2Fcolor&width=384&height=384&projection=TAN&ra=74.78779&dec=-69.84189&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+      "originalJpegRecordedSHA256": "4a276894e185eadc3cd1a29d86fb0f77305b9f05ff087304b19fd5c9e9f5e87e",
+      "priorQuality": "Legacy DR10 (only covering survey) shows a crowded LMC field dominated by red single-band-like rendering; center is point-like/faint and blended with field stars, with no distinct centered nebular disk. DECaPS/PS1/VPHAS+/NSNS/IPHAS cutouts are blank.",
+      "visualNote": "赤い点像の密集。中心拡散構造なし。",
+      "decision": "demote_primary_stellar_field_no_distinct_PN"
+    },
+    {
+      "id": 7629,
+      "strict": true,
+      "path": "weakqa_root_300/7629.png",
+      "pngsha": "adae642394978f01b073baf2d9e8ecd4eee50882d57e2027f933d4ab6ca06d4d",
+      "major": null,
+      "fov": 0.016666666666666666,
+      "size": [
+        384,
+        384
+      ],
+      "source": "Legacy Surveys DR10 color",
+      "productionURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDESI-Legacy-Surveys%2FDR10%2Fcolor&width=384&height=384&projection=TAN&ra=73.89475&dec=-70.03899&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+      "originalJpegRecordedSHA256": "ad660c9f4dac7a5dbd70bc3bac4543ed36bbc0dde4262b76dc0c5a928d7561cc",
+      "priorQuality": "Legacy DR10 (only covering survey) shows a crowded LMC field dominated by red single-band-like rendering; center is point-like/faint and blended with field stars, with no distinct centered nebular disk. DECaPS/PS1/VPHAS+/NSNS/IPHAS cutouts are blank.",
+      "visualNote": "赤の点像・欠損・背景。PN構造を分離不能。",
+      "decision": "demote_primary_stellar_field_no_distinct_PN"
+    },
+    {
+      "id": 7653,
+      "strict": true,
+      "path": "weakqa_root_300/7653.png",
+      "pngsha": "53da8dbe26be28bc77a4c7003c79197cf77b8a4b59c3dd72dc4b6a8491048a0a",
+      "major": null,
+      "fov": 0.016666666666666666,
+      "size": [
+        384,
+        384
+      ],
+      "source": "Legacy Surveys DR10 color",
+      "productionURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDESI-Legacy-Surveys%2FDR10%2Fcolor&width=384&height=384&projection=TAN&ra=73.43783&dec=-69.96633&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+      "originalJpegRecordedSHA256": "89bf496f18a1a296e5e9dd0fd6d24ac355a107acac963ed05ff182e68c7af536",
+      "priorQuality": "Legacy DR10 (only covering survey) shows a crowded LMC field dominated by red single-band-like rendering; center is point-like/faint and blended with field stars, with no distinct centered nebular disk. DECaPS/PS1/VPHAS+/NSNS/IPHAS cutouts are blank.",
+      "visualNote": "赤い点像と背景むら。中心PN構造なし。",
+      "decision": "demote_primary_stellar_field_no_distinct_PN"
+    },
+    {
+      "id": 7655,
+      "strict": false,
+      "path": "weakqa_root_300/7655.png",
+      "pngsha": "b7bb8be9bcd2fbe57016a2a8144672ab681b728269ea3689caa616b290898db4",
+      "major": null,
+      "fov": 0.016666666666666666,
+      "size": [
+        384,
+        384
+      ],
+      "source": "Legacy Surveys DR10 color",
+      "productionURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDESI-Legacy-Surveys%2FDR10%2Fcolor&width=384&height=384&projection=TAN&ra=75.79704&dec=-70.12901&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+      "originalJpegRecordedSHA256": "c544e86dcb402c2a76a8d73cb81573b926551e4458259d6ee07645c6d53a1608",
+      "priorQuality": "Center zoom shows a red blended clump of point sources at center; no clear disk/ring morphology. DECaPS/PS1/VPHAS+/NSNS/IPHAS cutouts are blank (no coverage at this LMC position).",
+      "visualNote": "中心赤点像の複合。星雲か星のブレンドか不明。",
+      "decision": "unresolved_retain_pending_identification"
+    },
+    {
+      "id": 7656,
+      "strict": true,
+      "path": "weakqa_root_300/7656.png",
+      "pngsha": "a423cd5ec994f89d67846595108fc6a83a4f82c6b4201cd772144fd8274de681",
+      "major": null,
+      "fov": 0.016666666666666666,
+      "size": [
+        384,
+        384
+      ],
+      "source": "Legacy Surveys DR10 color",
+      "productionURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDESI-Legacy-Surveys%2FDR10%2Fcolor&width=384&height=384&projection=TAN&ra=76.14613&dec=-70.10526&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+      "originalJpegRecordedSHA256": "3ba659b71876b335d3d455996bcd14996867f2c70b591d04b39be64727358adb",
+      "priorQuality": "Center zoom shows saturated red blended stellar clump; no separable nebular morphology. DECaPS/PS1/VPHAS+/NSNS/IPHAS cutouts are blank (no coverage at this LMC position).",
+      "visualNote": "背景むら、赤の点像、欠損。PN構造分離不能。",
+      "decision": "demote_primary_stellar_field_no_distinct_PN"
+    },
+    {
+      "id": 7662,
+      "strict": false,
+      "path": "weakqa_root_300/7662.png",
+      "pngsha": "e4e344b0e4449b5ab7fd00e91ab3f04470a2d77c66efc66ee54047261cf39503",
+      "major": null,
+      "fov": 0.016666666666666666,
+      "size": [
+        384,
+        384
+      ],
+      "source": "Legacy Surveys DR10 color",
+      "productionURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDESI-Legacy-Surveys%2FDR10%2Fcolor&width=384&height=384&projection=TAN&ra=73.91579&dec=-68.57231&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+      "originalJpegRecordedSHA256": "61df24bc58ebc333958650a2c7b2ee83aa60c318ad6fe36e6b487630df54d872",
+      "priorQuality": "Center zoom shows a faint elongated red smudge at center, but blended with field stars and not a clear disk; insufficient under relaxed criterion. DECaPS/PS1/VPHAS+/NSNS/IPHAS cutouts are blank (no coverage at this LMC position).",
+      "visualNote": "中心赤い弱い複合点像。ブレンドとの区別未確定。",
+      "decision": "unresolved_retain_pending_identification"
+    },
+    {
+      "id": 7663,
+      "strict": true,
+      "path": "weakqa_root_300/7663.png",
+      "pngsha": "0246418aff57a03083d132d074edd9023789e7cab1ebf9ccef93d201df91a019",
+      "major": null,
+      "fov": 0.016666666666666666,
+      "size": [
+        384,
+        384
+      ],
+      "source": "Legacy Surveys DR10 color",
+      "productionURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDESI-Legacy-Surveys%2FDR10%2Fcolor&width=384&height=384&projection=TAN&ra=74.15746&dec=-67.68183&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+      "originalJpegRecordedSHA256": "7f1f4bd4e7282d4fbf06f948aabfc53450cc74f9d78d08c9282f6650e74ffe6d",
+      "priorQuality": "Legacy DR10 (only covering survey) shows a crowded LMC field dominated by red single-band-like rendering; center is point-like/faint and blended with field stars, with no distinct centered nebular disk. DECaPS/PS1/VPHAS+/NSNS/IPHAS cutouts are blank.",
+      "visualNote": "赤点像・むらのみ。",
+      "decision": "demote_primary_stellar_field_no_distinct_PN"
+    },
+    {
+      "id": 7676,
+      "strict": true,
+      "path": "weakqa_root_300/7676.png",
+      "pngsha": "9cb7036f5864351e3cbbd661d18a613bf99b442dd2a2702ba8746677bc0332b9",
+      "major": null,
+      "fov": 0.016666666666666666,
+      "size": [
+        384,
+        384
+      ],
+      "source": "Legacy Surveys DR10 color",
+      "productionURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDESI-Legacy-Surveys%2FDR10%2Fcolor&width=384&height=384&projection=TAN&ra=75.28333&dec=-68.22711&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+      "originalJpegRecordedSHA256": "a36178b305e93f5e59c85c62141627f155d5f7037230789c5ec2d3aa827ee464",
+      "priorQuality": "Legacy DR10 (only covering survey) shows a crowded LMC field dominated by red single-band-like rendering; center is point-like/faint and blended with field stars, with no distinct centered nebular disk. DECaPS/PS1/VPHAS+/NSNS/IPHAS cutouts are blank.",
+      "visualNote": "赤点像の密集。中心独立構造なし。",
+      "decision": "demote_primary_stellar_field_no_distinct_PN"
+    },
+    {
+      "id": 7679,
+      "strict": false,
+      "path": "weakqa_root_300/7679.png",
+      "pngsha": "098746b1cd6ef5b8ad36129a484fc79802a32f89b253b4ce1f189345e311814e",
+      "major": null,
+      "fov": 0.016666666666666666,
+      "size": [
+        384,
+        384
+      ],
+      "source": "Legacy Surveys DR10 color",
+      "productionURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDESI-Legacy-Surveys%2FDR10%2Fcolor&width=384&height=384&projection=TAN&ra=74.61813&dec=-67.94617&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+      "originalJpegRecordedSHA256": "79f346c5180db447ed08482d9261b6e6f07fc866e02dc3b6e841f0879a7f323d",
+      "priorQuality": "Center zoom shows red point sources, brightest south of center; no centered nebular disk. DECaPS/PS1/VPHAS+/NSNS/IPHAS cutouts are blank (no coverage at this LMC position).",
+      "visualNote": "中心暗い。周囲赤点像だけ。",
+      "decision": "demote_primary_stellar_field_no_distinct_PN"
+    },
+    {
+      "id": 7680,
+      "strict": true,
+      "path": "weakqa_root_300/7680.png",
+      "pngsha": "ba4c0778f8d54006dc4442f815cd77a05b8c12bd7e314af4c7af26aa4d670bc6",
+      "major": null,
+      "fov": 0.016666666666666666,
+      "size": [
+        384,
+        384
+      ],
+      "source": "Legacy Surveys DR10 color",
+      "productionURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDESI-Legacy-Surveys%2FDR10%2Fcolor&width=384&height=384&projection=TAN&ra=74.74617&dec=-67.87832&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+      "originalJpegRecordedSHA256": "5c43204ccf2b885b0276fcee80fa303f346d5d2442308a43339610fc31a913eb",
+      "priorQuality": "Legacy DR10 (only covering survey) shows a crowded LMC field dominated by red single-band-like rendering; center is point-like/faint and blended with field stars, with no distinct centered nebular disk. DECaPS/PS1/VPHAS+/NSNS/IPHAS cutouts are blank.",
+      "visualNote": "赤点像群。中心は何ら区別できない。",
+      "decision": "demote_primary_stellar_field_no_distinct_PN"
+    },
+    {
+      "id": 7685,
+      "strict": true,
+      "path": "weakqa_root_300/7685.png",
+      "pngsha": "457b74d6e5d8be69ccb45c00a70350fe1f7544e6fc8378817ca10419a9ccf60f",
+      "major": null,
+      "fov": 0.016666666666666666,
+      "size": [
+        384,
+        384
+      ],
+      "source": "Legacy Surveys DR10 color",
+      "productionURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDESI-Legacy-Surveys%2FDR10%2Fcolor&width=384&height=384&projection=TAN&ra=74.08788&dec=-67.40625&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+      "originalJpegRecordedSHA256": "976ea3a26021969383d5eb38ce7f11c09bb106fe41bc2cd1bdda9f0aebf41d93",
+      "priorQuality": "Legacy DR10 (only covering survey) shows a crowded LMC field dominated by green single-band-like rendering; center is point-like/faint and blended with field stars, with no distinct centered nebular disk. DECaPS/PS1/VPHAS+/NSNS/IPHAS cutouts are blank.",
+      "visualNote": "黄緑点像群。中心の重なりは星像と同等。",
+      "decision": "demote_primary_stellar_field_no_distinct_PN"
+    },
+    {
+      "id": 7686,
+      "strict": true,
+      "path": "weakqa_root_300/7686.png",
+      "pngsha": "a19c2bfa1d885553212f892466162a28374d2fc86f68812925c08c08ad3317a3",
+      "major": null,
+      "fov": 0.016666666666666666,
+      "size": [
+        384,
+        384
+      ],
+      "source": "Legacy Surveys DR10 color",
+      "productionURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDESI-Legacy-Surveys%2FDR10%2Fcolor&width=384&height=384&projection=TAN&ra=74.82642&dec=-67.45108&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+      "originalJpegRecordedSHA256": "a295e5c2df589bcd056db27dcafaa72fbc07480e054481f4d3caa928c1ca4dc7",
+      "priorQuality": "Legacy DR10 (only covering survey) shows a crowded LMC field dominated by red single-band-like rendering; center is point-like/faint and blended with field stars, with no distinct centered nebular disk. DECaPS/PS1/VPHAS+/NSNS/IPHAS cutouts are blank.",
+      "visualNote": "赤点像群、中央暗い。",
+      "decision": "demote_primary_stellar_field_no_distinct_PN"
+    },
+    {
+      "id": 7695,
+      "strict": true,
+      "path": "weakqa_root_300/7695.png",
+      "pngsha": "06c3999980da5ff5678d23ce65705d0988ff43f828601372319547c8ad123d15",
+      "major": null,
+      "fov": 0.016666666666666666,
+      "size": [
+        384,
+        384
+      ],
+      "source": "Legacy Surveys DR10 color",
+      "productionURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDESI-Legacy-Surveys%2FDR10%2Fcolor&width=384&height=384&projection=TAN&ra=75.426&dec=-66.59899&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+      "originalJpegRecordedSHA256": "4214e4433be8a344ffcf682569c4bc89d8d71e4b4d11707f1c2c6dbd2c572df7",
+      "priorQuality": "Legacy DR10 (only covering survey) shows a crowded LMC field dominated by green single-band-like rendering; center is point-like/faint and blended with field stars, with no distinct centered nebular disk. DECaPS/PS1/VPHAS+/NSNS/IPHAS cutouts are blank.",
+      "visualNote": "緑点像群。独立した拡散構造なし。",
+      "decision": "demote_primary_stellar_field_no_distinct_PN"
+    },
+    {
+      "id": 7716,
+      "strict": false,
+      "path": "weakqa_root_300/7716.png",
+      "pngsha": "58db686cfac6ef6d2983263008238e5e9f46a1325764a0bede9e177c9b341862",
+      "major": null,
+      "fov": 0.016666666666666666,
+      "size": [
+        384,
+        384
+      ],
+      "source": "Legacy Surveys DR10 color",
+      "productionURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDESI-Legacy-Surveys%2FDR10%2Fcolor&width=384&height=384&projection=TAN&ra=72.555&dec=-69.56572&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+      "originalJpegRecordedSHA256": "fb60186ad869db0197f75142337284b0987e1f35d939c8d3ad822bd23194b14a",
+      "priorQuality": "Legacy Surveys DR10 color cutout has coverage at the HASH coordinate and was visually inspected (contact sheet and center zoom for candidates); in the crowded Magellanic Cloud field the centered signal is point-like/saturated or color-biased and nebular morphology is not clearly separable from stars, so it does not meet even the relaxed provisional criteria. DECaPS/PS1/VPHAS+/NSNS/IPHAS cutouts are blank (no coverage).",
+      "visualNote": "中心黄色の比較的大きな混合源。未同定。",
+      "decision": "unresolved_retain_pending_identification"
+    },
+    {
+      "id": 7722,
+      "strict": false,
+      "path": "weakqa_root_300/7722.png",
+      "pngsha": "399b84f1f7f469f29fe4aa12c9e2d6f53523a44b6a6a955f444c2a96f6671674",
+      "major": null,
+      "fov": 0.016666666666666666,
+      "size": [
+        384,
+        384
+      ],
+      "source": "Legacy Surveys DR10 color",
+      "productionURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDESI-Legacy-Surveys%2FDR10%2Fcolor&width=384&height=384&projection=TAN&ra=78.06567&dec=-66.38225&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+      "originalJpegRecordedSHA256": "d7c5f03bb88bd07dfc9ec33aab3d0feaffc2baace3928cdf87c7ce22fc25e673",
+      "priorQuality": "Legacy Surveys DR10 color cutout has coverage at the HASH coordinate and was visually inspected (contact sheet and center zoom for candidates); in the crowded Magellanic Cloud field the centered signal is point-like/saturated or color-biased and nebular morphology is not clearly separable from stars, so it does not meet even the relaxed provisional criteria. DECaPS/PS1/VPHAS+/NSNS/IPHAS cutouts are blank (no coverage).",
+      "visualNote": "中心緑色二重点像状。未同定。",
+      "decision": "unresolved_retain_pending_identification"
+    },
+    {
+      "id": 7742,
+      "strict": false,
+      "path": "weakqa_root_300/7742.png",
+      "pngsha": "369a68c85b183b66068dddeb55416f2fd89e1938851723b8c59f1a8cef1c0e27",
+      "major": null,
+      "fov": 0.016666666666666666,
+      "size": [
+        384,
+        384
+      ],
+      "source": "Legacy Surveys DR10 color",
+      "productionURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDESI-Legacy-Surveys%2FDR10%2Fcolor&width=384&height=384&projection=TAN&ra=71.84517&dec=-67.68856&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+      "originalJpegRecordedSHA256": "320e666c9660fd5a706f0a2e76ae02c4e837cb9fb4297a95329e75140c92f401",
+      "priorQuality": "Legacy Surveys DR10 color cutout has coverage at the HASH coordinate and was visually inspected (contact sheet and center zoom for candidates); in the crowded Magellanic Cloud field the centered signal is point-like/saturated or color-biased and nebular morphology is not clearly separable from stars, so it does not meet even the relaxed provisional criteria. DECaPS/PS1/VPHAS+/NSNS/IPHAS cutouts are blank (no coverage).",
+      "visualNote": "中心青色広がり、単一PNか未同定。",
+      "decision": "unresolved_retain_pending_identification"
+    },
+    {
+      "id": 7744,
+      "strict": false,
+      "path": "weakqa_root_300/7744.png",
+      "pngsha": "a357c961afeff123a81b81e6b4f7075b2e2c6219c1ad4d2970bdc822be01616c",
+      "major": null,
+      "fov": 0.016666666666666666,
+      "size": [
+        384,
+        384
+      ],
+      "source": "Legacy Surveys DR10 color",
+      "productionURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDESI-Legacy-Surveys%2FDR10%2Fcolor&width=384&height=384&projection=TAN&ra=72.73633&dec=-66.33125&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+      "originalJpegRecordedSHA256": "78b01dd2a30e7618f15186a3d17df32987efea775b840647d11aac2be6a9b1df",
+      "priorQuality": "Legacy Surveys DR10 color cutout has coverage at the HASH coordinate and was visually inspected (contact sheet and center zoom for candidates); in the crowded Magellanic Cloud field the centered signal is point-like/saturated or color-biased and nebular morphology is not clearly separable from stars, so it does not meet even the relaxed provisional criteria. DECaPS/PS1/VPHAS+/NSNS/IPHAS cutouts are blank (no coverage).",
+      "visualNote": "中心緑点像が接近。未同定。",
+      "decision": "unresolved_retain_pending_identification"
+    },
+    {
+      "id": 7747,
+      "strict": false,
+      "path": "weakqa_root_300/7747.png",
+      "pngsha": "d341fb4a71e9fa5e5a24bf5b25e52ed08b374266192a5d38dc32fe9e18b4b9fb",
+      "major": null,
+      "fov": 0.016666666666666666,
+      "size": [
+        384,
+        384
+      ],
+      "source": "Legacy Surveys DR10 color",
+      "productionURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDESI-Legacy-Surveys%2FDR10%2Fcolor&width=384&height=384&projection=TAN&ra=73.55363&dec=-72.77331&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+      "originalJpegRecordedSHA256": "0e37e2834d2327e2b62ce57cd25808e486016d54b0f37e32e7a44cde9a1a4ba1",
+      "priorQuality": "Legacy Surveys DR10 color cutout has coverage at the HASH coordinate and was visually inspected (contact sheet and center zoom for candidates); in the crowded Magellanic Cloud field the centered signal is point-like/saturated or color-biased and nebular morphology is not clearly separable from stars, so it does not meet even the relaxed provisional criteria. DECaPS/PS1/VPHAS+/NSNS/IPHAS cutouts are blank (no coverage).",
+      "visualNote": "中心緑点像群、未同定。",
+      "decision": "unresolved_retain_pending_identification"
+    },
+    {
+      "id": 7749,
+      "strict": false,
+      "path": "weakqa_root_300/7749.png",
+      "pngsha": "9b263c83d9d4feda68af98ec4d58fb1b0ebb191fe2da6f7087887ea9451c35bd",
+      "major": null,
+      "fov": 0.016666666666666666,
+      "size": [
+        384,
+        384
+      ],
+      "source": "Legacy Surveys DR10 color",
+      "productionURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDESI-Legacy-Surveys%2FDR10%2Fcolor&width=384&height=384&projection=TAN&ra=75.76367&dec=-65.38397&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+      "originalJpegRecordedSHA256": "e354c27d3066cad6ba5d68cd0af1601dc36c88e21aada5e4595c5a194dc86a28",
+      "priorQuality": "Legacy Surveys DR10 color cutout has coverage at the HASH coordinate and was visually inspected (contact sheet and center zoom for candidates); in the crowded Magellanic Cloud field the centered signal is point-like/saturated or color-biased and nebular morphology is not clearly separable from stars, so it does not meet even the relaxed provisional criteria. DECaPS/PS1/VPHAS+/NSNS/IPHAS cutouts are blank (no coverage).",
+      "visualNote": "中央緑色の比較的丸い源。PNか点像か不明。",
+      "decision": "unresolved_retain_pending_identification"
+    },
+    {
+      "id": 7751,
+      "strict": false,
+      "path": "weakqa_root_300/7751.png",
+      "pngsha": "a1898bec03341af011a60df22d3dcccb316ffe09da87cc59cdfd6d2af46a5640",
+      "major": null,
+      "fov": 0.016666666666666666,
+      "size": [
+        384,
+        384
+      ],
+      "source": "Legacy Surveys DR10 color",
+      "productionURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDESI-Legacy-Surveys%2FDR10%2Fcolor&width=384&height=384&projection=TAN&ra=76.58833&dec=-64.61764&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+      "originalJpegRecordedSHA256": "e2f442a37f7798ddac1ecc054bbfe5cc09224e21888888ce1ec68dab637a2435",
+      "priorQuality": "Legacy Surveys DR10 color cutout has coverage at the HASH coordinate and was visually inspected (contact sheet and center zoom for candidates); in the crowded Magellanic Cloud field the centered signal is point-like/saturated or color-biased and nebular morphology is not clearly separable from stars, so it does not meet even the relaxed provisional criteria. DECaPS/PS1/VPHAS+/NSNS/IPHAS cutouts are blank (no coverage).",
+      "visualNote": "中央緑の弱い源。未同定。",
+      "decision": "unresolved_retain_pending_identification"
+    },
+    {
+      "id": 7752,
+      "strict": false,
+      "path": "weakqa_root_300/7752.png",
+      "pngsha": "ad4c906ee5b256b973815b476682d4e9c0f79985244080a100586c8b8d814e23",
+      "major": null,
+      "fov": 0.016666666666666666,
+      "size": [
+        384,
+        384
+      ],
+      "source": "Legacy Surveys DR10 color",
+      "productionURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDESI-Legacy-Surveys%2FDR10%2Fcolor&width=384&height=384&projection=TAN&ra=76.763&dec=-65.72283&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+      "originalJpegRecordedSHA256": "a2824920888a506f6db0fe3c08a3e1b66dbe7500facba52015956955f656d3ea",
+      "priorQuality": "Legacy Surveys DR10 color cutout has coverage at the HASH coordinate and was visually inspected (contact sheet and center zoom for candidates); in the crowded Magellanic Cloud field the centered signal is point-like/saturated or color-biased and nebular morphology is not clearly separable from stars, so it does not meet even the relaxed provisional criteria. DECaPS/PS1/VPHAS+/NSNS/IPHAS cutouts are blank (no coverage).",
+      "visualNote": "中央緑色の丸い比較的大きな源。未同定。",
+      "decision": "unresolved_retain_pending_identification"
+    },
+    {
+      "id": 7753,
+      "strict": false,
+      "path": "weakqa_root_300/7753.png",
+      "pngsha": "bfbf34c2c772c3c48723916dc4b3d35b60e88364907e97fec7d1dd2142fb8c84",
+      "major": null,
+      "fov": 0.016666666666666666,
+      "size": [
+        384,
+        384
+      ],
+      "source": "Legacy Surveys DR10 color",
+      "productionURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDESI-Legacy-Surveys%2FDR10%2Fcolor&width=384&height=384&projection=TAN&ra=77.90813&dec=-65.71169&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+      "originalJpegRecordedSHA256": "d049a448e48063a692ccd252a4453af3e4816caa1c4af493837ed67bdbacfc79",
+      "priorQuality": "Legacy Surveys DR10 color cutout has coverage at the HASH coordinate and was visually inspected (contact sheet and center zoom for candidates); in the crowded Magellanic Cloud field the centered signal is point-like/saturated or color-biased and nebular morphology is not clearly separable from stars, so it does not meet even the relaxed provisional criteria. DECaPS/PS1/VPHAS+/NSNS/IPHAS cutouts are blank (no coverage).",
+      "visualNote": "中心緑色小源、周囲黄緑星。未同定。",
+      "decision": "unresolved_retain_pending_identification"
+    },
+    {
+      "id": 7755,
+      "strict": false,
+      "path": "weakqa_root_300/7755.png",
+      "pngsha": "0830a0fa6180b7674cee39a7acbaabd7be8536981bf5a51d0bd0dbd6bed75018",
+      "major": null,
+      "fov": 0.016666666666666666,
+      "size": [
+        384,
+        384
+      ],
+      "source": "Legacy Surveys DR10 color",
+      "productionURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDESI-Legacy-Surveys%2FDR10%2Fcolor&width=384&height=384&projection=TAN&ra=78.25421&dec=-65.25947&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+      "originalJpegRecordedSHA256": "7eac9b702ea9bb3316e147b105cff95922f6641d47917aaae5d353a7a072d9d0",
+      "priorQuality": "Legacy Surveys DR10 color cutout has coverage at the HASH coordinate and was visually inspected (contact sheet and center zoom for candidates); in the crowded Magellanic Cloud field the centered signal is point-like/saturated or color-biased and nebular morphology is not clearly separable from stars, so it does not meet even the relaxed provisional criteria. DECaPS/PS1/VPHAS+/NSNS/IPHAS cutouts are blank (no coverage).",
+      "visualNote": "中心青色点像・近接源。未同定。",
+      "decision": "unresolved_retain_pending_identification"
+    },
+    {
+      "id": 3041,
+      "strict": false,
+      "path": "weakqa_root_100/3041.png",
+      "pngsha": "5e473221d70475faed78718cdd2d609afa1d62a5e1ddc9489219c101bdec9271",
+      "major": 28,
+      "fov": 0.016666666666666666,
+      "size": [
+        384,
+        384
+      ],
+      "source": "DECaPS DR2 color",
+      "productionURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDECaPS%2FDR2%2Fcolor&width=384&height=384&projection=TAN&ra=259.88039&dec=-41.88586&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+      "originalJpegRecordedSHA256": "e497bd7de3bc17130e8394444cc9749b7a997e92e43aae362d908a530dc9a9fa",
+      "priorQuality": "Survey composite color (Legacy/DECaPS/PS1/VPHAS+) and narrowband (NSNS/IPHAS H-alpha) cutouts visually inspected via contact sheets; nebula morphology not clearly separable from star field/background, or no coverage. NSNS cutouts at this FOV are heavily pixelated and not used for morphology.",
+      "visualNote": "直径28秒角に見合う独立した星雲形態なし、強い星の密集。",
+      "decision": "demote_primary_stellar_field_no_distinct_PN"
+    },
+    {
+      "id": 2893,
+      "strict": false,
+      "path": "weakqa_root_100/2893.png",
+      "pngsha": "bf40bef1af1d1b5d55e3fcf24c1b54bbf86ab976957b1e8422d4a68345878508",
+      "major": 27,
+      "fov": 0.016666666666666666,
+      "size": [
+        384,
+        384
+      ],
+      "source": "DECaPS DR2 color",
+      "productionURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDECaPS%2FDR2%2Fcolor&width=384&height=384&projection=TAN&ra=228.49239&dec=-50.16774&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+      "originalJpegRecordedSHA256": "fc52ff107fcf06a26eb2c5e8712bdd6263638a20944b34cb6929e525229f3287",
+      "priorQuality": "Survey composite color (Legacy/DECaPS/PS1/VPHAS+) and narrowband (NSNS/IPHAS H-alpha) cutouts visually inspected via contact sheets; nebula morphology not clearly separable from star field/background, or no coverage. NSNS cutouts at this FOV are heavily pixelated and not used for morphology.",
+      "visualNote": "直径27秒角に対応する形態なし、中央は小さな星像群。",
+      "decision": "demote_primary_stellar_field_no_distinct_PN"
+    },
+    {
+      "id": 2581,
+      "strict": false,
+      "path": "weakqa_root_100/2581.png",
+      "pngsha": "f40d8b07d5f3681a6eb0dc14a7d9fdcbef8b3d0bc82aa6e7e7720f76c3523999",
+      "major": 26,
+      "fov": 0.016666666666666666,
+      "size": [
+        384,
+        384
+      ],
+      "source": "DECaPS DR2 color",
+      "productionURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDECaPS%2FDR2%2Fcolor&width=384&height=384&projection=TAN&ra=116.14204&dec=-35.89915&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+      "originalJpegRecordedSHA256": "1d0f4e95dce1fe74cb8ae9846f0784ab8cab01ab4d400ce01d08919a0d276389",
+      "priorQuality": "Survey composite color (Legacy/DECaPS/PS1/VPHAS+) and narrowband (NSNS/IPHAS H-alpha) cutouts visually inspected via contact sheets; nebula morphology not clearly separable from star field/background, or no coverage. NSNS cutouts at this FOV are heavily pixelated and not used for morphology.",
+      "visualNote": "中心は色ノイズ背景のみで26秒角PNの光なし。",
+      "decision": "demote_primary_stellar_field_no_distinct_PN"
+    },
+    {
+      "id": 23326,
+      "strict": false,
+      "path": "weakqa_root/23326.png",
+      "pngsha": "6595a3ca259e076922926ab5d7d151718f19a3d8c74fe2108dabb1c0a3e4a00b",
+      "major": 36,
+      "fov": 0.016666666666666666,
+      "size": [
+        384,
+        384
+      ],
+      "source": "DECaPS DR2 color",
+      "productionURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDECaPS%2FDR2%2Fcolor&width=384&height=384&projection=TAN&ra=263.13917&dec=-43.49472&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+      "originalJpegRecordedSHA256": "513ca9f03e3bd46f93c44aab00b9312ba7a753a37dadd589da73aef758059503",
+      "priorQuality": "Survey composite color (Legacy/DECaPS/PS1/VPHAS+) and narrowband (NSNS/IPHAS H-alpha) cutouts visually inspected via contact sheets; nebula morphology not clearly separable from star field/background, or no coverage. NSNS cutouts at this FOV are heavily pixelated and not used for morphology.",
+      "visualNote": "直径36秒角に対応する構造なし、星野のみ。",
+      "decision": "demote_primary_stellar_field_no_distinct_PN"
+    },
+    {
+      "id": 32269,
+      "strict": false,
+      "path": "weakqa_root_200/32269.png",
+      "pngsha": "cbb98a876ab8d68d83f92eee41ab5cd20c78b0fb2894578f8267b776dc4c8ce2",
+      "major": 12,
+      "fov": 0.016666666666666666,
+      "size": [
+        384,
+        384
+      ],
+      "source": "DECaPS DR2 color",
+      "productionURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDECaPS%2FDR2%2Fcolor&width=384&height=384&projection=TAN&ra=229.43954&dec=-61.94211&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+      "originalJpegRecordedSHA256": "fae565615ccc19e5c767dc2e862d21723a2b1ed03ac861280e6aa76d098b20b3",
+      "priorQuality": "Survey composite color (Legacy/DECaPS/PS1/VPHAS+) and narrowband (NSNS/IPHAS H-alpha) cutouts visually inspected via contact sheets; nebula morphology not clearly separable, off-center, saturated/artifact, or no coverage.",
+      "visualNote": "中心緑色背景の微弱な広がり、星雲確定不可。",
+      "decision": "unresolved_retain_pending_identification"
+    },
+    {
+      "id": 23324,
+      "strict": false,
+      "path": "weakqa_root_200/23324.png",
+      "pngsha": "aba47d9ee099eb7067b7c58417472729742577ccdfec4bdf8a0ee1df4d128e6d",
+      "major": 11,
+      "fov": 0.016666666666666666,
+      "size": [
+        384,
+        384
+      ],
+      "source": "DECaPS DR2 color",
+      "productionURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDECaPS%2FDR2%2Fcolor&width=384&height=384&projection=TAN&ra=265.825&dec=-45.47806&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+      "originalJpegRecordedSHA256": "187540aacf4b0cd1063891ef709439653c1d1b874df1cfb378781f3276341ee3",
+      "priorQuality": "DECaPS only coverage; center is crowded stars with at most a faint greenish tint, morphology not separable.",
+      "visualNote": "中央青色の拡散状源、PN同定未確定。",
+      "decision": "unresolved_retain_pending_identification"
+    },
+    {
+      "id": 2922,
+      "strict": true,
+      "path": "weakqa_root_200/2922.png",
+      "pngsha": "7ea334c89b71fa35b2123a18f51e3bd670c24051da8f1fed537e7d8982955c46",
+      "major": 10,
+      "fov": 0.016666666666666666,
+      "size": [
+        384,
+        384
+      ],
+      "source": "DECaPS DR2 color",
+      "productionURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDECaPS%2FDR2%2Fcolor&width=384&height=384&projection=TAN&ra=244.97851&dec=-56.63724&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+      "originalJpegRecordedSHA256": "a0f1e6bee523dd5af702d79bbd503985e15d2e479621154b9815f821e0bdb213",
+      "priorQuality": "DECaPS center is a compact teal stellar-like point; VPHAS+ covers only a corner (center blank). Morphology not separable from PSF.",
+      "visualNote": "10秒角予想域に星像群と背景むらのみ。",
+      "decision": "demote_primary_stellar_field_no_distinct_PN"
+    },
+    {
+      "id": 23379,
+      "strict": true,
+      "path": "weakqa_root_200/23379.png",
+      "pngsha": "937f8a75f06a41cce5cea7bb785f7799d7c1b8af52ef27f740ac1fb3751bded9",
+      "major": 9,
+      "fov": 0.016666666666666666,
+      "size": [
+        384,
+        384
+      ],
+      "source": "DECaPS DR2 color",
+      "productionURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDECaPS%2FDR2%2Fcolor&width=384&height=384&projection=TAN&ra=248.62625&dec=-39.31694&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+      "originalJpegRecordedSHA256": "f3d752930c5550e3c007d958bc16c1976502bd9e864ab1391bd1853f9d7c62de",
+      "priorQuality": "DECaPS center is a compact blue-white point beside a bright orange star; not clearly extended beyond stellar PSF, morphology not separable.",
+      "visualNote": "中央の青白い円形点像は星状で殻の判別なし。",
+      "decision": "demote_primary_stellar_field_no_distinct_PN"
+    },
+    {
+      "id": 3008,
+      "strict": false,
+      "path": "weakqa_root_200/3008.png",
+      "pngsha": "b198f06653ac49508acd344c88bdaf3a622ccc6161d0e639c5cb8ed699c6b08b",
+      "major": 8,
+      "fov": 0.016666666666666666,
+      "size": [
+        384,
+        384
+      ],
+      "source": "DECaPS DR2 color",
+      "productionURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDECaPS%2FDR2%2Fcolor&width=384&height=384&projection=TAN&ra=245.43253&dec=-40.67338&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+      "originalJpegRecordedSHA256": "441803bc7e50dc37d90127086c3f22d4c5b05955d96a906ae3199e7a63c762e2",
+      "priorQuality": "Survey composite color (Legacy/DECaPS/PS1/VPHAS+) and narrowband (NSNS/IPHAS H-alpha) cutouts visually inspected via contact sheets (plus enlarged center crops for borderline cases); nebula morphology not clearly separable, off-center, stellar/point-like, saturated/artifact, or no coverage.",
+      "visualNote": "中心白色の小源、恒星状だが8秒角PNの可能性保留。",
+      "decision": "unresolved_retain_pending_identification"
+    },
+    {
+      "id": 3015,
+      "strict": false,
+      "path": "weakqa_root_200/3015.png",
+      "pngsha": "bef019d7a5e5eafd902efda91f6881a762a7eee5459e6ea449e006b560d54bcb",
+      "major": 8,
+      "fov": 0.016666666666666666,
+      "size": [
+        384,
+        384
+      ],
+      "source": "DECaPS DR2 color",
+      "productionURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDECaPS%2FDR2%2Fcolor&width=384&height=384&projection=TAN&ra=256.60503&dec=-45.45112&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+      "originalJpegRecordedSHA256": "c72e07f1f1e778d0d4e50b77591702978e59cf41532ab6113cd4341c9f6cacab",
+      "priorQuality": "Survey composite color (Legacy/DECaPS/PS1/VPHAS+) and narrowband (NSNS/IPHAS H-alpha) cutouts visually inspected via contact sheets (plus enlarged center crops for borderline cases); nebula morphology not clearly separable, off-center, stellar/point-like, saturated/artifact, or no coverage.",
+      "visualNote": "中心の非円形黄色の広がりは実在源らしいが星雲同定未確定。",
+      "decision": "unresolved_retain_pending_identification"
+    },
+    {
+      "id": 2805,
+      "strict": false,
+      "path": "weakqa_root_200/2805.png",
+      "pngsha": "5b2d63a3d394f152e91f32cbfa0b2f3188388c44cc79bbc6dc0ef9a6ddb81243",
+      "major": 7,
+      "fov": 0.016666666666666666,
+      "size": [
+        384,
+        384
+      ],
+      "source": "DECaPS DR2 color",
+      "productionURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDECaPS%2FDR2%2Fcolor&width=384&height=384&projection=TAN&ra=209.95307&dec=-65.02485&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+      "originalJpegRecordedSHA256": "419b03b1eb9673513facfdadddfd37f11a72aebc8f032b665ebdeee1de999af6",
+      "priorQuality": "Survey composite color (Legacy/DECaPS/PS1/VPHAS+) and narrowband (NSNS/IPHAS H-alpha) cutouts visually inspected via contact sheets (plus enlarged center crops for borderline cases); nebula morphology not clearly separable, off-center, stellar/point-like, saturated/artifact, or no coverage.",
+      "visualNote": "中心青緑の複合光源、星雲または恒星ブレンド。",
+      "decision": "unresolved_retain_pending_identification"
+    },
+    {
+      "id": 3029,
+      "strict": false,
+      "path": "weakqa_root_200/3029.png",
+      "pngsha": "d2f426c62681a420f1645ee7fc458dd2e22f8052245ed42f18c028db74141ba2",
+      "major": 7,
+      "fov": 0.016666666666666666,
+      "size": [
+        384,
+        384
+      ],
+      "source": "DECaPS DR2 color",
+      "productionURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDECaPS%2FDR2%2Fcolor&width=384&height=384&projection=TAN&ra=259.47188&dec=-43.86605&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+      "originalJpegRecordedSHA256": "605d79e6a79085edbd5070b66ff3391b5bde634d38a38a892d3d6c32de036d15",
+      "priorQuality": "Survey composite color (Legacy/DECaPS/PS1/VPHAS+) and narrowband (NSNS/IPHAS H-alpha) cutouts visually inspected via contact sheets (plus enlarged center crops for borderline cases); nebula morphology not clearly separable, off-center, stellar/point-like, saturated/artifact, or no coverage.",
+      "visualNote": "中心橙白点像、7秒角PNか恒星か未判定。",
+      "decision": "unresolved_retain_pending_identification"
+    },
+    {
+      "id": 32352,
+      "strict": false,
+      "path": "weakqa_root_200/32352.png",
+      "pngsha": "3aef171b47375eb9a94aa22fff6b2625f8bf500abc9b7559a240c57f8df06bad",
+      "major": 6,
+      "fov": 0.016666666666666666,
+      "size": [
+        384,
+        384
+      ],
+      "source": "DECaPS DR2 color",
+      "productionURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDECaPS%2FDR2%2Fcolor&width=384&height=384&projection=TAN&ra=251.81417&dec=-50.24944&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+      "originalJpegRecordedSHA256": "07961d15ffdb8ef8fd853dcc54566a5370b69b2f673c17a619818f9cfc1e0cb3",
+      "priorQuality": "DECaPS only covering survey; center a faint teal smudge between field stars N and S. Morphology not clear.",
+      "visualNote": "中心は弱い星像、6秒角PNとの区別未確定。",
+      "decision": "unresolved_retain_pending_identification"
+    },
+    {
+      "id": 32496,
+      "strict": true,
+      "path": "weakqa_root_200/32496.png",
+      "pngsha": "447ef3c2347f0af96a2cd7c98c83c8e7fe1bb43e72fd6dd1a19d617043bf8e9f",
+      "major": 6,
+      "fov": 0.016666666666666666,
+      "size": [
+        384,
+        384
+      ],
+      "source": "DECaPS DR2 color",
+      "productionURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDECaPS%2FDR2%2Fcolor&width=384&height=384&projection=TAN&ra=170.89917&dec=-64.65708&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+      "originalJpegRecordedSHA256": "aaa8b10465f3218440efbf0af142fba74c39c3f66198aa62322fc85b9c3d4144",
+      "priorQuality": "DECaPS only covering survey; center a bright saturated white disk larger than the 6-arcsec circle, consistent with a bright star/blend (dedicated spectrum sheet notes nebulosity hidden by a star). Morphology not separable.",
+      "visualNote": "中央白い強い点像と隣接星。6秒角星雲として分離不能。",
+      "decision": "demote_primary_stellar_field_no_distinct_PN"
+    },
+    {
+      "id": 32900,
+      "strict": false,
+      "path": "weakqa_root_200/32900.png",
+      "pngsha": "2fe59011961e3435f5ca9ec01929ed64d475d26ec33b170d9ca3086537010243",
+      "major": 6,
+      "fov": 0.016666666666666666,
+      "size": [
+        384,
+        384
+      ],
+      "source": "Legacy Surveys DR10 color",
+      "productionURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDESI-Legacy-Surveys%2FDR10%2Fcolor&width=384&height=384&projection=TAN&ra=92.36078&dec=-68.65626&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+      "originalJpegRecordedSHA256": "a084f450a4a54cca232d8971814949f297135c2a3249c507ebe7f4be5ab9c6b7",
+      "priorQuality": "Legacy color (only covering survey) center is blended blue field stars; no distinct centered nebular disk.",
+      "visualNote": "中心青色の小拡散状源、同定未確定。",
+      "decision": "unresolved_retain_pending_identification"
+    },
+    {
+      "id": 34317,
+      "strict": false,
+      "path": "weakqa_root_400/34317.png",
+      "pngsha": "7226b7573995d68d008363f416ac9b3c1d44948a142e35c41fafff705f5d412a",
+      "major": 90,
+      "fov": 0.04,
+      "size": [
+        384,
+        384
+      ],
+      "source": "DECaPS DR2 color",
+      "productionURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDECaPS%2FDR2%2Fcolor&width=384&height=384&projection=TAN&ra=184.50621&dec=-53.76535&fov=0.04&coordsys=icrs&format=jpg",
+      "originalJpegRecordedSHA256": "48a95f8cedc7fdf19c988a62d7580a45eb496ecddf61f6f58f1595739960c49e",
+      "priorQuality": "Survey color (Legacy/DECaPS/PS1/VPHAS+) and narrowband (NSNS/IPHAS H-alpha) cutouts visually inspected via contact sheets; nebula morphology not clearly separable from star field/background in natural color.",
+      "visualNote": "90秒角想定の大きさに対応する形態なし、星野。",
+      "decision": "demote_primary_stellar_field_no_distinct_PN"
+    },
+    {
+      "id": 34282,
+      "strict": false,
+      "path": "weakqa_root_400/34282.png",
+      "pngsha": "8528d782bf128c540ba7ccb8db28916326a80786aeb1b795fb5efb295c811cf7",
+      "major": 75,
+      "fov": 0.03333333333333333,
+      "size": [
+        384,
+        384
+      ],
+      "source": "DECaPS DR2 color",
+      "productionURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDECaPS%2FDR2%2Fcolor&width=384&height=384&projection=TAN&ra=259.83917&dec=-45.35231&fov=0.03333333333333333&coordsys=icrs&format=jpg",
+      "originalJpegRecordedSHA256": "651ec26af9523c3c0be80aadf0dd7afc12d732662d3ea517b17a53845fcb5376",
+      "priorQuality": "Survey color (Legacy/DECaPS/PS1/VPHAS+) and narrowband (NSNS/IPHAS H-alpha) cutouts visually inspected via contact sheets; nebula morphology not clearly separable from star field/background in natural color, or no coverage.",
+      "visualNote": "75秒角想定の独立した形態なし、星野の密集。",
+      "decision": "demote_primary_stellar_field_no_distinct_PN"
+    },
+    {
+      "id": 33519,
+      "strict": false,
+      "path": "weakqa_root_400/33519.png",
+      "pngsha": "1398ee15c76a059ee43ea1a67b3896f3c7d88c14aea8562e050c06260d68c26b",
+      "major": 54,
+      "fov": 0.024,
+      "size": [
+        384,
+        384
+      ],
+      "source": "DECaPS DR2 color",
+      "productionURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDECaPS%2FDR2%2Fcolor&width=384&height=384&projection=TAN&ra=242.875&dec=-57.87722&fov=0.024&coordsys=icrs&format=jpg",
+      "originalJpegRecordedSHA256": "3e329d724da028f7118b00f49bf4d88e4c590e78b58155602369f33a837a557c",
+      "priorQuality": "Survey color (Legacy/DECaPS/PS1/VPHAS+) and narrowband (NSNS/IPHAS H-alpha) cutouts visually inspected via contact sheets; nebula morphology not clearly separable from star field/background in natural color, or no coverage. NSNS cutouts at this FOV are heavily pixelated.",
+      "visualNote": "54秒角の中心構造なし、点像のみ。",
+      "decision": "demote_primary_stellar_field_no_distinct_PN"
+    },
+    {
+      "id": 2827,
+      "strict": false,
+      "path": "weakqa_root_400/2827.png",
+      "pngsha": "28b2414f84d2740ae630f74c013566a1ddc8a8d32c31767ec37ef39f202e3bce",
+      "major": 38,
+      "fov": 0.01688888888888889,
+      "size": [
+        384,
+        384
+      ],
+      "source": "DECaPS DR2 color",
+      "productionURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDECaPS%2FDR2%2Fcolor&width=384&height=384&projection=TAN&ra=219.44947&dec=-63.93387&fov=0.01688888888888889&coordsys=icrs&format=jpg",
+      "originalJpegRecordedSHA256": "070e1e71fa54a6842f5d6087f8e6c8dda30d640688a90ffcd78baf45a87b8f4e",
+      "priorQuality": "Survey composite color (Legacy/DECaPS/PS1/VPHAS+) and narrowband (NSNS/IPHAS H-alpha) cutouts visually inspected via contact sheets; nebula morphology not clearly separable from star field/background, or no coverage. NSNS cutouts at this FOV are heavily pixelated and not used for morphology.",
+      "visualNote": "38秒角想定域は星像の密集、独立星雲光なし。",
+      "decision": "demote_primary_stellar_field_no_distinct_PN"
+    },
+    {
+      "id": 33892,
+      "strict": false,
+      "path": "weakqa_root_400/33892.png",
+      "pngsha": "a140d6c5e1574e106678be3d325b8faedf8aa4b35cc0c1d0115c1d26d8d09a14",
+      "major": 36,
+      "fov": 0.016666666666666666,
+      "size": [
+        384,
+        384
+      ],
+      "source": "DECaPS DR2 color",
+      "productionURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDECaPS%2FDR2%2Fcolor&width=384&height=384&projection=TAN&ra=202.12888&dec=-65.48522&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+      "originalJpegRecordedSHA256": "a367fb8a845e735897232090d79ac745ac069a39de9923daa51a4328606f9fe4",
+      "priorQuality": "Survey composite color (Legacy/DECaPS/PS1/VPHAS+) and narrowband (NSNS/IPHAS H-alpha) cutouts visually inspected via contact sheets; nebula morphology not clearly separable from star field/background, or no coverage. NSNS cutouts at this FOV are heavily pixelated and not used for morphology.",
+      "visualNote": "36秒角想定域は複数星像、独立構造なし。",
+      "decision": "demote_primary_stellar_field_no_distinct_PN"
+    },
+    {
+      "id": 3051,
+      "strict": false,
+      "path": "weakqa_root_400/3051.png",
+      "pngsha": "3aa466985970c9afbb4fff49528c00f31bf2f8a0faa0eba0f52b1341d369c0a3",
+      "major": 33,
+      "fov": 0.016666666666666666,
+      "size": [
+        384,
+        384
+      ],
+      "source": "DECaPS DR2 color",
+      "productionURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDECaPS%2FDR2%2Fcolor&width=384&height=384&projection=TAN&ra=252.86163&dec=-36.36006&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+      "originalJpegRecordedSHA256": "5e3a6ab6b1efa10045149a7399a90f22fe92ef3c0a840c7ec0ae90131cb59e08",
+      "priorQuality": "Survey composite color (Legacy/DECaPS/PS1/VPHAS+) and narrowband (NSNS/IPHAS H-alpha) cutouts visually inspected via contact sheets; nebula morphology not clearly separable from star field/background, or no coverage. NSNS cutouts at this FOV are heavily pixelated and not used for morphology.",
+      "visualNote": "33秒角想定に対応しない中央小星像群。",
+      "decision": "demote_primary_stellar_field_no_distinct_PN"
+    },
+    {
+      "id": 33860,
+      "strict": false,
+      "path": "weakqa_root_500/33860.png",
+      "pngsha": "0afa67486b1a194ef967480c881a179adb3c24de4f2c8c0fc114c40c5a203ff8",
+      "major": 6,
+      "fov": 0.016666666666666666,
+      "size": [
+        384,
+        384
+      ],
+      "source": "Legacy Surveys DR10 color",
+      "productionURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDESI-Legacy-Surveys%2FDR10%2Fcolor&width=384&height=384&projection=TAN&ra=18.37888&dec=-73.16167&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+      "originalJpegRecordedSHA256": "6b253274ce9ca00d4941235ab8acc7d4db3ff4ec2ec8e45d0171b567206adfb0",
+      "priorQuality": "Legacy color (only covering survey) center is blended field stars; no distinct centered nebular disk.",
+      "visualNote": "中心青い小源、6秒角PNか恒星か未確定。",
+      "decision": "unresolved_retain_pending_identification"
+    },
+    {
+      "id": 31920,
+      "strict": true,
+      "path": "weakqa_root_500/31920.png",
+      "pngsha": "b788652aa94472d40e43c89aa50eeef0196eabc3432ec67753e1c95ccdf1b8f5",
+      "major": null,
+      "fov": 0.016666666666666666,
+      "size": [
+        384,
+        384
+      ],
+      "source": "Legacy Surveys DR10 color",
+      "productionURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDESI-Legacy-Surveys%2FDR10%2Fcolor&width=384&height=384&projection=TAN&ra=84.1296&dec=-75.1178&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+      "originalJpegRecordedSHA256": "9c72d8efaad47821eb5896984b04d9d1eea598e0ea546aa6d72dab81038fb045",
+      "priorQuality": "Legacy Surveys DR10 color shows a blue point-like source blended with surrounding stars at the HASH coordinate; nebular morphology is not separable. Other surveys have no coverage.",
+      "visualNote": "中央青点像は周辺青星と同様でPN構造なし。",
+      "decision": "demote_primary_stellar_field_no_distinct_PN"
+    },
+    {
+      "id": 17492,
+      "strict": false,
+      "path": "weakqa_root_500/17492.png",
+      "pngsha": "77dbf2e4d908bb41114031d6cce7226dc5556840fe7e485531731b90609b5c19",
+      "major": 3000,
+      "fov": 1.3333333333333333,
+      "size": [
+        384,
+        384
+      ],
+      "source": "Legacy Surveys DR10 color",
+      "productionURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDESI-Legacy-Surveys%2FDR10%2Fcolor&width=384&height=384&projection=TAN&ra=113.72916&dec=-73.81111&fov=1.3333333333333333&coordsys=icrs&format=jpg",
+      "originalJpegRecordedSHA256": "d0c8d743d71750f93af0ebd666b5d231394546fc5daf8226871d9eae7cc7ddcf",
+      "priorQuality": "Covering survey(s): Legacy DR10. On contact-sheet inspection no clear centered shell or disk matching the listed 3000-arcsec major diameter is visible; the field shows stars/crowding and at most faint diffuse background.",
+      "visualNote": "1.333度全視野でも50分角の星雲構造なし、暗い星野。",
+      "decision": "demote_primary_stellar_field_no_distinct_PN"
+    }
+  ],
+  "cacheUnavailable": [
+    2822,
+    2803,
+    31968,
+    33637,
+    23354,
+    3058,
+    3043,
+    23376,
+    945,
+    4969,
+    7163,
+    7166,
+    7173,
+    7175,
+    7207,
+    7208,
+    7213,
+    7240,
+    7243,
+    7245,
+    7249,
+    7251,
+    7253,
+    7255,
+    7256,
+    7258,
+    7262,
+    7276,
+    7311,
+    7317,
+    7318,
+    7420,
+    7422,
+    7758,
+    7759,
+    7771,
+    7774,
+    7779,
+    7787,
+    7791,
+    7795,
+    7798,
+    7804,
+    7806,
+    2691,
+    32854,
+    2948,
+    33603,
+    3033,
+    2968,
+    2705,
+    2711,
+    23437,
+    17475,
+    2761,
+    11182,
+    33774,
+    33590,
+    23330,
+    32414,
+    32413,
+    23374,
+    33504,
+    33507,
+    33764,
+    33861,
+    31743,
+    5099,
+    5103,
+    5105,
+    5107,
+    5108,
+    5109,
+    5112,
+    5116,
+    5120,
+    5126,
+    5127,
+    15387
+  ]
+}
