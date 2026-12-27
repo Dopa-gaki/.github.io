@@ -502,7 +502,7 @@ function pnCompactProviderCredit(candidate){
  let raw=String(candidate?.credit||'').trim();
  const ja=lang==='ja';
  // Normalize recurring institutional credits (retain all actual attribution
- // parties, and keep the original credit in the caption tooltip).
+ // parties, and keep the original credit in the expandable details).
  const label=String(candidate?.label||'');
  const cds=/\bCDS\b|CNRS\/Unistra|CNRS\/Université/i.test(raw);
  const archive=cds?' / CDS (CNRS, Unistra)':'';
@@ -2650,10 +2650,10 @@ for(const select of document.querySelectorAll('#dsoSurvey_host')){const le=selec
 updateGPTConsult(currentPN);
 if(currentPN){
  renderPNInfo(currentPN);
- $('photoSwitch').textContent=showSurvey?tr('photoSwitchToFeature'):tr('photoSwitchToSurvey');$('photoSource').textContent=tr('photoOpen');
+ $('photoSwitch').textContent=showSurvey?tr('photoSwitchToFeature'):tr('photoSwitchToSurvey');
  const title=primaryPNName(currentPN);
  $('photoTitle').textContent=title+(title==='PN G'+currentPN.id?'':(lang==='ja'?'（PN G'+currentPN.id+'）':' (PN G'+currentPN.id+')'));
- const info=$('photoCredit');if(info.dataset.key){const ref={key:info.dataset.key,label:info.dataset.label||'',credit:info.dataset.credit,license:info.dataset.license,licenseURL:info.dataset.licenseURL,fov:info.dataset.fov,field:info.dataset.field,limited:info.dataset.limited==='true',verified:info.dataset.verified==='true',starField:info.dataset.starField==='true'};pnRenderPhotoCaption(ref);pnRenderPhotoRights(ref);}
+ const info=$('photoCredit');if(info.dataset.key){const ref={key:info.dataset.key,label:info.dataset.label||'',credit:info.dataset.credit,source:info.dataset.source,classicPortrait:info.dataset.classicPortrait==='true',license:info.dataset.license,licenseURL:info.dataset.licenseURL,fov:info.dataset.fov,field:info.dataset.field,limited:info.dataset.limited==='true',verified:info.dataset.verified==='true',starField:info.dataset.starField==='true'};pnRenderPhotoCaption(ref);pnRenderPhotoRights(ref);}
  else if(info.dataset.result){info.textContent=pnOverviewUnavailable(info.dataset.result);$('photoMessage').textContent=info.textContent;}
  else if($('photoImage').style.display==='none'&&$('pnDetailDecodedCanvas')?.style.display!=='block'){
   info.textContent=lang==='ja'?'全天サーベイから自動取得中…':'Fetching sky-survey images…';
@@ -7863,7 +7863,7 @@ function pnRenderPhotoRights(candidate){
  if(info.secondary){row.append(document.createTextNode(' / '));appendLicense(info.secondary);}
  // Do not duplicate the linked license with parenthetical condition labels.
  const terms=pnLicenseLinkURL(candidate.rightsSource||(candidate.dynamicRights?candidate.source:''));
- // Standard CC licenses already link to their terms; the source is shown below.
+ // Standard CC licenses already link to their terms; the source is linked in the caption.
  // Keep a genuinely separate provider policy link only for nonstandard licenses.
  const source=pnLicenseLinkURL(candidate.source||'');
  const standard=/creativecommons\.org\/(?:licenses|publicdomain)\//i.test(info.url||'');
@@ -7904,15 +7904,28 @@ function pnApplyPhotoFraming(element,candidate){
 }
 function pnRenderPhotoCaption(candidate){
  const caption=$('photoCredit');if(!caption)return;
- const text=pnOverviewCaption(candidate);
  const expanded=!!caption.querySelector('[aria-expanded="true"]');
- const legacy=pnLegacyCreditLink(candidate);
- if(legacy&&text.includes(legacy.textContent)){
-  const i=text.indexOf(legacy.textContent);
-  legacy.style.cssText='color:inherit;text-decoration:underline;overflow-wrap:anywhere';
-  caption.replaceChildren(document.createTextNode(text.slice(0,i)),legacy,document.createTextNode(text.slice(i+legacy.textContent.length)));
+ const text=pnOverviewCaption(candidate);
+ const provider=candidate.classicPortrait?String(candidate.credit||''):pnCompactProviderCredit(candidate);
+ const source=pnLicenseLinkURL(candidate.source||candidate.url);
+ caption.replaceChildren();
+ if(source&&text){
+  const link=document.createElement('a');
+  link.href=source;link.target='_blank';link.rel='noopener noreferrer';
+  link.textContent=provider&&text.startsWith(provider)?provider:text.split(' · ')[0];
+  link.style.cssText='color:#82cbf7;text-decoration:underline;text-underline-offset:2px;overflow-wrap:anywhere';
+  caption.append(link,text.slice(link.textContent.length));
  }else caption.textContent=text;
  pnAppendPhotoDetails(caption,candidate,expanded);
+ // Some archive pages differ from the required Legacy Surveys acknowledgement.
+ const legacy=pnLegacyCreditLink(candidate);
+ if(legacy&&legacy.href!==source){
+  const panel=caption.querySelector('#pnPhotoDetails')||caption;
+  legacy.style.cssText='color:inherit;text-decoration:underline;overflow-wrap:anywhere';
+  const raw=panel.textContent,i=raw.indexOf(legacy.textContent);
+  if(panel!==caption&&i>=0)panel.replaceChildren(raw.slice(0,i),legacy,raw.slice(i+legacy.textContent.length));
+  else panel.append(' · ',legacy);
+ }
 }
 function pnOverviewPixelsValid(image,candidate){
  if(!candidate.inspect){
@@ -8033,12 +8046,12 @@ function pnImageAttempt(candidate,ok){
  host.textContent=entries.map(([name,v])=>name+': '+v.success+'/'+(v.success+v.failed)).join(' · ');
 }
 function pnImageDiagInit(){
- const anchor=$('photoSource');if(!anchor)return;
+ const anchor=document.querySelector('.photo-caption .photo-links');if(!anchor)return;
  const d=document.createElement('details');d.id='pnImageDiag';d.className='small';
  // Retain the diagnostic counters, but do not display them to ordinary users.
  d.hidden=new URLSearchParams(location.search).get('debug')!=='1';
  d.innerHTML='<summary id="pnImageDiagLabel"></summary><div id="pnImageDiagResults">—</div>';
- anchor.insertAdjacentElement('afterend',d);
+ anchor.append(d);
  pnImageDiagLocalize();
 }
 function pnImageDiagLocalize(){const e=$('pnImageDiagLabel');if(e){e.textContent=lang==='ja'?'画像取得診断':'Image diagnostics';e.title=lang==='ja'?'この画面の成功／試行':'This session: success/attempts';}}
@@ -8084,7 +8097,6 @@ function updatePhoto(p,forceSurvey=false,skipShared=false){
  const priorCanvas=$('pnDetailDecodedCanvas');if(priorCanvas)priorCanvas.style.display='none';
  msg.style.display='block';msg.textContent=lang==='ja'?'観測画像を検索しています…':'Loading sky-survey imagery…';
  $('photoCredit').textContent=lang==='ja'?'全天サーベイから自動取得中…':'Fetching all-sky survey images…';
- $('photoSource').style.display='none';
  let launched=0,inflight=0,done=false,pollTimer=null,offlineInterrupted=false,invalidImage=false;
  function stopPolling(){if(pollTimer){clearInterval(pollTimer);pollTimer=null}}
  function failAll(){
@@ -8110,7 +8122,6 @@ function updatePhoto(p,forceSurvey=false,skipShared=false){
   const disconnected=offlineInterrupted||navigator.onLine===false;
   $('photoCredit').dataset.result=disconnected?'offline':status;
   $('photoCredit').textContent=disconnected?(lang==='ja'?'オフライン':'Offline'):pnOverviewUnavailable(status);
-  $('photoSource').style.display='none';
   msg.style.display='block';
   msg.textContent=pnOverviewUnavailable(disconnected?'offline':status);
  }
@@ -8147,14 +8158,13 @@ function updatePhoto(p,forceSurvey=false,skipShared=false){
   setPNOverviewAlt(p,candidate.starField);
   msg.style.display='none';
   $('photoCredit').dataset.key=candidate.key;$('photoCredit').dataset.label=candidate.label;$('photoCredit').dataset.credit=candidate.credit;
+  $('photoCredit').dataset.source=candidate.source||url;
+  $('photoCredit').dataset.classicPortrait=String(!!candidate.classicPortrait);
   $('photoCredit').dataset.license=candidate.license||'';$('photoCredit').dataset.licenseURL=candidate.licenseURL||'';
   $('photoCredit').dataset.fov=candidate.fov||'';$('photoCredit').dataset.field=candidate.field||'';
   $('photoCredit').dataset.verified=String(!!candidate.verified);$('photoCredit').dataset.limited=String(!!candidate.limited);
   $('photoCredit').dataset.starField=String(!!candidate.starField);
-  pnRenderPhotoCaption(candidate);pnRenderPhotoRights(candidate);
-  $('photoSource').href=candidate.source||url;
-  $('photoSource').style.display='inline-block';
-  $('photoSource').textContent=lang==='ja'?'画像の提供元':'Image source';
+  pnRenderPhotoCaption({...candidate,source:candidate.source||url});pnRenderPhotoRights(candidate);
   if(!fromShared&&mode==='auto'&&!forceSurvey)storePNSharedPhoto(p,candidate,url,loadedImage);
  }
  function launchOne(){
