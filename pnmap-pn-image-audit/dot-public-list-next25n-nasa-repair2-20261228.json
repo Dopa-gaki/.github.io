@@ -1,0 +1,64 @@
+{
+  "scope": "25n partial repairs for two inaccessible ESA CDN images; remaining 23 continue separately",
+  "date": "2026-12-28",
+  "reviewed": 2,
+  "counts": {
+    "improved": 2,
+    "starfield": 0,
+    "stable": 0,
+    "retain": 0
+  },
+  "changes": [
+    {
+      "hashId": 840,
+      "name": "NGC 3132",
+      "path": "assets/pnmap-review-20261228/HASH-840-nasa-stable.jpg",
+      "blob": "d7b6e5faf25b01db4f299968aaa9e1f80e94a51b",
+      "bytes": 310445,
+      "newSHA": "6c595bd208b06ce104c822606d35b1ac7918c39bd6f83c9b7ffc6c1086e55da8",
+      "oldURL": "https://cdn.esawebb.org/archives/images/screen/weic2207b.jpg",
+      "decision": "improved",
+      "visualReason": "Original ESA Webb CDN returned 403. Official NASA NIRCam image has detailed ring; same release subject and credited team. Preserved 1024×954 raster dimensions, JPEG encoded quality94 without crop/color change. Original SHA 9358264ee2f1eb61db9e019ff8d4c87e8197d8c14d4e907c3bdb7f2de612205c",
+      "release": {
+        "label": "JWST NIRCam · near infrared",
+        "credit": "NASA, ESA, CSA, STScI, and the Webb ERO Production Team · CC BY 4.0 · CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). · NASA official display PNG, JPEG encoded at original display dimensions; no cropping or color adjustment.",
+        "field": "2.42′ × 2.25′",
+        "source": "https://science.nasa.gov/asset/webb/southern-ring-nebula-nircam-image/",
+        "url": "assets/pnmap-review-20261228/HASH-840-nasa-stable.jpg",
+        "license": "CC BY 4.0",
+        "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseEvidenceURL": "https://esawebb.org/images/weic2207b/",
+        "originalImageURL": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/webb/science/2022/07/STScI-01G8GZQ3ZFJRD8YF8YZWMAXCE3.png?w=1024&h=954&fit=clip",
+        "reviewedSha256": "6c595bd208b06ce104c822606d35b1ac7918c39bd6f83c9b7ffc6c1086e55da8",
+        "representativeExcluded": false,
+        "starFieldFallback": false,
+        "rightsSource": "https://esawebb.org/copyright/"
+      }
+    },
+    {
+      "hashId": 826,
+      "name": "NGC 2818",
+      "path": "assets/pnmap-review-20261228/HASH-826-nasa-stable.jpg",
+      "blob": "1c6f8eb8c62768ff076bcce07be400f715a1a342",
+      "bytes": 57055,
+      "newSHA": "6dff1a4e6edf6551d24b66e5e1a4318fb841622b1654c0babf578000a792ee03",
+      "oldURL": "https://cdn.esahubble.org/archives/images/screen/ann0901a.jpg",
+      "decision": "improved",
+      "visualReason": "Original ESA Hubble CDN returned 403. Same Hubble Heritage release on official NASA page; visually clear blue-green central region and red lobes, 1023×578 image, original JPEG preserved.",
+      "release": {
+        "label": "Hubble WFPC2 · [N II] / Hα / [O III]",
+        "credit": "NASA, ESA and the Hubble Heritage Team (STScI/AURA) · CC BY 4.0 · License: https://creativecommons.org/licenses/by/4.0/ · NASA official unmodified display JPEG",
+        "source": "https://science.nasa.gov/asset/hubble/hubble-snaps-a-splendid-planetary-nebula/",
+        "url": "assets/pnmap-review-20261228/HASH-826-nasa-stable.jpg",
+        "license": "CC BY 4.0",
+        "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseEvidenceURL": "https://esahubble.org/images/ann0901a/",
+        "originalImageURL": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/hubble/releases/2009/01/STScI-01EVT5V1V7EW7ABZW9650F6W0T.tif?w=1024&h=578&fit=clip",
+        "reviewedSha256": "6dff1a4e6edf6551d24b66e5e1a4318fb841622b1654c0babf578000a792ee03",
+        "representativeExcluded": false,
+        "starFieldFallback": false,
+        "rightsSource": "https://esahubble.org/copyright/"
+      }
+    }
+  ]
+}
