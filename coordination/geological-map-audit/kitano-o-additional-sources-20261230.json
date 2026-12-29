@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-30",
+  "topic": "北ノ王鉱山追加公刊資料・原図照合",
+  "prior": "coordination/geological-map-audit/kitano-o-sinter-supplement-20261229.json",
+  "map_count_delta": 0,
+  "authors": {
+    "kirishimayama": {
+      "source": "https://www.gsj.jp/data/50KGM/PDF/GSJ_MAP_G050_15074_1957_D.pdf#page=64",
+      "page": "PDF64 英要旨p1",
+      "names": "Kōnosuke Sawamura & Kazunori Matsui",
+      "catalog": "https://gbank.gsj.jp/ld/resource/geolis/99905496.html"
+    },
+    "aoya_kurayoshi": {
+      "source": "https://www.gsj.jp/data/50KGM/PDF/GSJ_MAP_G050_12020_1961_D.pdf#page=86",
+      "page": "PDF86 英要旨p1 原画像目視",
+      "names": "Masarō Murayama & Atsushi Ozawa",
+      "catalog": "https://gbank.gsj.jp/ld/resource/geolis/99905220.html"
+    }
+  },
+  "additional_sources": [
+    {
+      "citation": "番場猛夫・斎藤正雄（1959）北海道生田原町北ノ王鉱山ほか2,3の金・銀鉱床調査報告. 地質調査所月報10(7),553–566.",
+      "url": "https://www.gsj.jp/data/bull-gsj/10-07_01.pdf",
+      "status": "全14PDF頁のテキスト逐次確認（OCR部分崩れあり）、PDF4–5の地質図と見取図を原画像目視。",
+      "findings": [
+        {
+          "page": "p555–556/PDF3–4",
+          "result": "北ノ王流紋岩の最上部の珪質流紋岩は層状・細粒の流紋岩質砂岩が強く珪化したものと解釈され、500–700mの山頂付近に少数露頭・多数転石。珪華と明記なし。第2図は北ノ王金山附近地形・地質図、珪質流紋岩単元はあるが珪華専用凡例なし。北ノ王1区は生田原市街東方約2kmの500m山頂。東栄新坑・昭栄坑500m、貫通坑・運搬坑460m。"
+        },
+        {
+          "page": "p557–558/PDF5–6",
+          "result": "沼ノ上地区は1区西約500m、標高400m山腹。鉱脈露頭は350–440m。第3図1区と第4図沼ノ上露天掘見取図は原画像確認。3区は沼ノ上南西、別称新露天、340m下部坑と450m上部坑。2区は1区東約1km、475m。いずれも鉱脈記録を珪華露頭と同一視しない。"
+        },
+        {
+          "page": "p564–565/PDF12–13",
+          "result": "上部は珪化・絹雲母化、中部は珪化・氷長石化、最下部は不変成として解釈。上部はcap rock。石英脈および母岩珪化は地表沈殿珪華ではない。"
+        }
+      ],
+      "inference": "2021小関ほかの中央部470m珪華記載は1959年沼ノ上主脈350–440mや1区の坑道と同一座標ではない。1940渡邊の沼ノ上露天掘縞状珪質植物化石塊も珪華の旧記載候補止まり。"
+    },
+    {
+      "citation": "Japan Gold Corp. (2018-05-07) Japan Gold Reports High-Grade Gold in Grab Samples from the Kitano-O Gold District, Ikutahara Project, North Hokkaido, Japan.",
+      "url": "https://www.newswire.ca/news-releases/japan-gold-reports-high-grade-gold-in-grab-samples-from-the-kitano-o-gold-district-ikutahara-project-north-hokkaido-japan-681915031.html",
+      "status": "本文・図キャプション再確認とCNW配信Fig2,Fig6の実画像目視（279×400及び400×236）。公式サイトの直接画像はHTTP403で追加取得せず。",
+      "fig2": "https://mma.prnewswire.com/media/687498/Japan_Gold_Corp__Japan_Gold_Reports_High_Grade_Gold_in_Grab_Samp.jpg",
+      "fig6": "https://mma.prnewswire.com/media/687502/Japan_Gold_Corp__Japan_Gold_Reports_High_Grade_Gold_in_Grab_Samp.jpg",
+      "result": "Fig2はKitano-o中央付近のピンクSinter outcropと黒星の珪華残片・転石を区別した地質図。Fig6露頭試料SAM02139、Hg1.9ppm、Sb93.4ppm、低金濃度。層状露頭の実写真。Fig7は珪華直下の旧採掘場由来の石英カルセドニー氷長石褐鉄鉱脈礫SAM02175で珪華試料ではない。配信資料の転載許可確認なし。縮小図から緯度経度を精密算出せず。"
+    }
+  ],
+  "unresolved": [
+    "三宅當時1938の原文未取得（異表記北之王を検索、二次書誌のみ）。",
+    "小関雅弥の学位論文原文は検索から発見できず、2020・2021要旨既確認。",
+    "2018公刊図は地表珪華の範囲を示すが高解像度図・正確な測点座標なし。"
+  ],
+  "recommendation": "珪華自体は1991転石、2018原位置露頭、2020/2021学会要旨により確実。1959地質図は旧鉱区照合の新根拠だが珪華確定資料として独立カウントしない。"
+}
