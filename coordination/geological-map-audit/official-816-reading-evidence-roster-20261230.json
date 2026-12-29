@@ -1,12 +1,13 @@
 {
-  "scope": "Official GSJ and HRO catalog, individual editions and common volumes; 743 1:50,000 +73 1:75,000 explanatory book records. Evidence index reconciles previous reports, not an independent reread of all previously completed books. Separate original map and unread image/table supplements tracked; ten 1:75,000 map-only sheets outside denominator.",
+  "scope": "Official catalog unique explanatory book editions; 743 at 1:50,000 and 73 at 1:75,000. Complete-text evidence index; map-only 10 outside denominator. Map original visual scope separate from text. Old rolling counts superseded; no duplicate editions.",
   "summary": {
     "five_books": 743,
     "seven_books": 73,
     "total": 816,
     "known_pending_body": 0,
-    "prior_count_not_used": true,
-    "original_map_only_excluded": 10
+    "original_map_only_excluded": 10,
+    "original_map_only_reviewed": 10,
+    "validation": "542 text audit files retrieved; two image basename entries are not text and were excluded. Earlier reports, full text and original page limitations remain visible; supplemental audits on 7.5k and selected 5k."
   },
   "five": [
     {
@@ -981,7 +982,8 @@
       "pdf": "https://www.gsj.jp/data/50KGM/PDF/GSJ_MAP_G050_02001_1963_D.pdf",
       "reading": "existing_audit_file_pointer",
       "evidence": [
-        "map-only-02001-02004-02007-02008-20261227.json"
+        "map-only-02001-02004-02007-02008-20261227.json",
+        "batch06-tokachidake-fukagawa-shikaribetsu.json"
       ],
       "prior_status_lines": [
         32,
@@ -1032,7 +1034,8 @@
       "pdf": "https://www.gsj.jp/data/50KGM/PDF/GSJ_MAP_G050_02004_1970_D.pdf",
       "reading": "existing_audit_file_pointer",
       "evidence": [
-        "map-only-02001-02004-02007-02008-20261227.json"
+        "map-only-02001-02004-02007-02008-20261227.json",
+        "batch09-mashuko-metou-teshikaga.json"
       ],
       "prior_status_lines": [
         41,
@@ -1081,7 +1084,8 @@
       "pdf": "https://www.gsj.jp/data/50KGM/PDF/GSJ_MAP_G050_02007_1965_D.pdf",
       "reading": "existing_audit_file_pointer",
       "evidence": [
-        "map-only-02001-02004-02007-02008-20261227.json"
+        "map-only-02001-02004-02007-02008-20261227.json",
+        "batch-shintoku-kamicharo-akan-otanosike-20261227.json"
       ],
       "prior_status_lines": [
         24,
@@ -1099,7 +1103,8 @@
       "pdf": "https://www.gsj.jp/data/50KGM/PDF/GSJ_MAP_G050_02008_1967_D.pdf",
       "reading": "existing_audit_file_pointer",
       "evidence": [
-        "map-only-02001-02004-02007-02008-20261227.json"
+        "map-only-02001-02004-02007-02008-20261227.json",
+        "batch09-mashuko-metou-teshikaga.json"
       ],
       "prior_status_lines": [
         41,
@@ -10953,7 +10958,8 @@
       "pdf": "https://www.gsj.jp/data/50KGM/PDF/GSJ_MAP_G050_14015_2006_D.pdf",
       "reading": "existing_audit_file_pointer",
       "evidence": [
-        "dot-14015-senzaki-partial-20261228.json"
+        "dot-14015-senzaki-partial-20261228.json",
+        "dot-senzaki-2006-complete.json"
       ],
       "prior_status_lines": [
         160,
@@ -12530,8 +12536,8 @@
       "map_catalog_year": "1966",
       "text_catalog_year": "1966",
       "source": "https://www.gsj.jp/data/75KGM/PDF/GSJ_MAP_G075_0123_1966_D.pdf",
-      "audit": "atami-1966-fulltext-20261227.md; full sequential OCR, original map completed, original images not all",
-      "state": "completed text+map; OCR quality caution"
+      "audit": "atami-1966-fulltext-20261227.md; full sequential OCR, original map completed, original images not all; 075-123-atami1966-ocr-supplement-20261230.json",
+      "state": "completed report + supplemental original-page review"
     },
     {
       "id": "124",
@@ -13021,46 +13027,73 @@
     }
   ],
   "map_only": [
-    [
-      "028",
-      "角館 / Kakunodate"
-    ],
-    [
-      "116",
-      "茂原 / Mobara"
-    ],
-    [
-      "193",
-      "御坊 / Gobo"
-    ],
-    [
-      "195",
-      "田辺 / Tanabe"
-    ],
-    [
-      "208",
-      "久世 / Kuze"
-    ],
-    [
-      "214",
-      "高梁 / Takahashi"
-    ],
-    [
-      "258",
-      "津和野 / Tsuwano"
-    ],
-    [
-      "291",
-      "島原 / Shimabara"
-    ],
-    [
-      "295",
-      "延岡 / Nobeoka"
-    ],
-    [
-      "298",
-      "口之津 / Kuchinotsu"
-    ]
+    {
+      "id": "028",
+      "title": "角館 / Kakunodate",
+      "status": "original_map_review_complete",
+      "audit": "75k-original-only-028-116-193-195-208-20261230.json"
+    },
+    {
+      "id": "116",
+      "title": "茂原 / Mobara",
+      "status": "original_map_review_complete",
+      "audit": "75k-original-only-028-116-193-195-208-20261230.json"
+    },
+    {
+      "id": "193",
+      "title": "御坊 / Gobo",
+      "status": "original_map_review_complete",
+      "audit": "75k-original-only-028-116-193-195-208-20261230.json"
+    },
+    {
+      "id": "195",
+      "title": "田辺 / Tanabe",
+      "status": "original_map_review_complete",
+      "audit": "75k-original-only-028-116-193-195-208-20261230.json"
+    },
+    {
+      "id": "208",
+      "title": "久世 / Kuze",
+      "status": "original_map_review_complete",
+      "audit": "75k-original-only-028-116-193-195-208-20261230.json"
+    },
+    {
+      "id": "214",
+      "title": "高梁 / Takahashi",
+      "status": "original_map_review_complete",
+      "audit": "075-map-only-214-258-291-295-298-20261230.md"
+    },
+    {
+      "id": "258",
+      "title": "津和野 / Tsuwano",
+      "status": "original_map_review_complete",
+      "audit": "075-map-only-214-258-291-295-298-20261230.md"
+    },
+    {
+      "id": "291",
+      "title": "島原 / Shimabara",
+      "status": "original_map_review_complete",
+      "audit": "075-map-only-214-258-291-295-298-20261230.md"
+    },
+    {
+      "id": "295",
+      "title": "延岡 / Nobeoka",
+      "status": "original_map_review_complete",
+      "audit": "075-map-only-214-258-291-295-298-20261230.md"
+    },
+    {
+      "id": "298",
+      "title": "口之津 / Kuchinotsu",
+      "status": "original_map_review_complete",
+      "audit": "075-map-only-214-258-291-295-298-20261230.md"
+    }
   ],
-  "quality_note": "Existing audit file pointers may require further validation for individual editions and completion scope. Original page/map review is not equivalent to full OCR/table reading. Final evidence QA ongoing."
+  "supplemental_audits": [
+    "03-09-partial-file-reconcile-20261230.json",
+    "03-09-or-evidence-reconcile-20261230.json",
+    "03-09-original-map-supplement-seven-20261230.json",
+    "10-20-file-evidence-reconcile-20261230.json",
+    "10037-14075-map-original-supplement-20261230.json",
+    "10037-14075-original-page-supplement-20261230.json"
+  ]
 }
