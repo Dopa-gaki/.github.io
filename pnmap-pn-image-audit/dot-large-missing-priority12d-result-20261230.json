@@ -1,0 +1,445 @@
+{
+  "date": "2026-12-30",
+  "scope": "12d fixed next large major >=300 arcsec, excluding prior 12/12b/12c, Fr and Abell; current main profiles checked. No main edit. Previous comparisons and restrictions not bypassed.",
+  "counts": {
+    "total": 12,
+    "adoptCandidate": 1,
+    "hold": 11,
+    "actualNewSHASSA": 8,
+    "actualNewWISE22": 2,
+    "oldStarFieldsVerified": 4,
+    "actualOriginalArticleImagePanels": 3
+  },
+  "rows": [
+    {
+      "hashId": 32288,
+      "name": "Dr 29",
+      "id": "051.5-01.7",
+      "major": 372,
+      "minor": null,
+      "ra": 293.19096,
+      "dec": 15.72016,
+      "category": "dynamic",
+      "url": null,
+      "label": null,
+      "oldSHA": null,
+      "decision": "hold dynamic",
+      "reason": "SHASSA fields 263: weak linear background, no isolated 6.2′ PN. Prior IPHAS artifacts and private deep imagery, no new licensed resolved signal.",
+      "sources": [
+        "https://planetarynebulae.net/EN/page_np.php?id=532",
+        "prior dot-large-b"
+      ],
+      "shassa": {
+        "id": 32288,
+        "field": "263",
+        "url": "https://amundsen.swarthmore.edu/SHASSA/Images/263.fl.fits.gz",
+        "rawGzSHA256": "001f4d126236ea275bf2f91d44ec8022b625d41becc6146092a3c4a3a61ca1b3",
+        "rawFITSSHA256": "8d1cce59174a6f54e84b5ef6c808bd619b1c1edd45a6182b6b56587825c0c7be",
+        "nativeSize": 21,
+        "validFraction": 1,
+        "stretch": [
+          -31,
+          91
+        ],
+        "fieldArcsec": 1000.44,
+        "centerPixel": [
+          301,
+          912
+        ],
+        "wcs": "TAN N up E left nearest neighbor"
+      },
+      "oldActualSHAConfirmed": false
+    },
+    {
+      "hashId": 4596,
+      "name": "Sand 3",
+      "id": "341.5+12.1",
+      "major": 360,
+      "minor": null,
+      "ra": 241.6186,
+      "dec": -35.75353,
+      "category": "starfield",
+      "url": "assets/pnmap-review-20261228/HASH-4596-DSS2-field.jpg",
+      "label": "Sand 3 · DSS2 color · provisional",
+      "oldSHA": "0f5280aba03b8b05ea2304d79b249e94fc1f2d9e6541243c4d3c8bdba5f6a816",
+      "decision": "adopt candidate",
+      "reason": "Gvaramadze et al. 2020 Fig1 directly inspected first panel 22µm, confirms near-circular 6′ halo around 1′ inner shell, northwest and southwest point sources match the new data, old DSS2 only stars. New WISE22 image identifies halo and central nebular emission. Not optical/natural color. Article: hydrogen-poor [WO1] central star and born-again PN interpretation; H-poor knots inside halo confirmed with SALT optical spectroscopy, optical outer halo not detected. HASH class unchanged.",
+      "sources": [
+        "https://doi.org/10.1093/mnras/stz3639",
+        "https://academic.oup.com/mnras/article/492/3/3316/5700312",
+        "https://skyview.gsfc.nasa.gov/current/help/faq.html",
+        "https://irsa.ipac.caltech.edu/docs/knowledgebase/general.html"
+      ],
+      "shassa": null,
+      "oldActualSHAConfirmed": true,
+      "candidate": {
+        "imageBlob": "91fe937f26e07810ba0c0de9ed835761c8166ac6",
+        "sha256": "b9fd38488c9148c9efb0f36969f521da9226ba1b29f2fce7ebe7557225bfd12f",
+        "rawFITSgzBlob": "c41374bd1e203e92017278957d058a4e1a387435",
+        "rawFITSSHA256": "57dace4c1d677b820ac8cc798aa8960d863697d1ff71e44128746ae8a2d17295",
+        "url": "https://skyview.gsfc.nasa.gov/current/cgi/runquery.pl?Position=241.6186%2C-35.75353&Survey=WISE+22&Coordinates=J2000&Projection=Tan&Size=0.18&Pixels=432&Return=FITS",
+        "path": "assets/pnmap-review-20261230/HASH-4596-WISE22.png",
+        "rawPath": "pnmap-pn-image-audit/HASH-4596-WISE22-original.fits.gz",
+        "source": "https://academic.oup.com/mnras/article/492/3/3316/5700312",
+        "license": "Public domain (WISE data)",
+        "licenseURL": "https://skyview.gsfc.nasa.gov/current/help/faq.html",
+        "credit": "WISE / NASA / UCLA / JPL-Caltech / IRSA-IPAC / NASA SkyView; WISE is a joint project of UCLA and JPL-Caltech, funded by NASA. Gvaramadze et al. 2020 MNRAS 492,3316 DOI 10.1093/mnras/stz3639 (identity and morphology).",
+        "label": "Sand 3 · WISE 22 µm",
+        "field": "10.8′ × 10.8′",
+        "size": [
+          432,
+          432
+        ],
+        "validFraction": 1,
+        "fovDeg": 0.18,
+        "wcs": "J2000 TAN, CDELT1=-0.00041666666666666664, CDELT2=+0.00041666666666666664 (1.5″/pixel), FITS row order reversed to north-up east-left",
+        "processing": "monochrome display from original floating-point FITS, asinh stretch 193.61 lower cutoff, 356.6689453125 un-clipped maximum, softening 0.20 in native intensity units; original FITS.gz retained. No fabricated pixels; old DSS2 field SHA verified; new infrared halo identifiable.",
+        "rightsEvidence": "SkyView FITS COMMENT Copyright states WISE data public domain with requested acknowledgement. This is a new observational rendering, not the copyrighted publication figure."
+      }
+    },
+    {
+      "hashId": 17569,
+      "name": "qparker-8",
+      "id": "316.6+01.0",
+      "major": 360,
+      "minor": null,
+      "ra": 220.07917,
+      "dec": -58.85833,
+      "category": "starfield",
+      "url": "assets/pnmap-review-20261228/HASH-17569-VPHAS-field.jpg",
+      "label": "qparker-8 · VPHAS+ DR4 color · provisional",
+      "oldSHA": "b8736212843ce0d638cc3a20f65037fb73b614d1465f767e411ee174bab15157",
+      "decision": "hold starfield",
+      "reason": "New SHASSA central broad bright patch on crowded diffuse background, no isolated shell or independent morphology confirmation; existing VPHAS starfield exact SHA verified. Candidate cannot be treated as PN portrait.",
+      "sources": [
+        "https://amundsen.swarthmore.edu/table_by_field.html"
+      ],
+      "shassa": {
+        "id": 17569,
+        "field": "557",
+        "url": "https://amundsen.swarthmore.edu/SHASSA/Images/557.fl.fits.gz",
+        "rawGzSHA256": "527559d198997446d53245a2f4e1b71af21764062bfb3c0f3e994d9adc2c022e",
+        "rawFITSSHA256": "e43d91765ff48ea472b442e75c8fac8598d21ce60cbf6dc2f4677bbee0a1964f",
+        "nativeSize": 21,
+        "validFraction": 1,
+        "stretch": [
+          263,
+          487
+        ],
+        "fieldArcsec": 1000.44,
+        "centerPixel": [
+          445,
+          220
+        ],
+        "wcs": "TAN N up E left nearest neighbor"
+      },
+      "oldActualSHAConfirmed": true
+    },
+    {
+      "hashId": 23344,
+      "name": "Kn 121",
+      "id": "058.8-16.9",
+      "major": 360,
+      "minor": 330,
+      "ra": 310.50792,
+      "dec": 13.85417,
+      "category": "dynamic",
+      "url": null,
+      "label": null,
+      "oldSHA": null,
+      "decision": "hold dynamic",
+      "reason": "New SHASSA image has offset strong irregular patch and no identifiable 6′ ellipse, independently WHTZ paper confirms elliptical morphology; Ogle2026 Table2 shock-tail supports dimensions, but image not in that paper. Prior NSNS Hα no clear image, KPNO poster/photo rights not established.",
+      "sources": [
+        "https://academic.oup.com/mnras/article/517/4/6183/6764736",
+        "https://doi.org/10.3847/1538-4357/ae733a"
+      ],
+      "shassa": {
+        "id": 23344,
+        "field": "265",
+        "url": "https://amundsen.swarthmore.edu/SHASSA/Images/265.fl.fits.gz",
+        "rawGzSHA256": "2a5503375a3a06cfab85f240c8e68f6219882343ca0ea20b3b882274582ba3ac",
+        "rawFITSSHA256": "4a99f631be8d191f3fe20906739918a4887676cd018f4df27f943bfc6e10163e",
+        "nativeSize": 21,
+        "validFraction": 1,
+        "stretch": [
+          -94,
+          161
+        ],
+        "fieldArcsec": 1000.44,
+        "centerPixel": [
+          505,
+          773
+        ],
+        "wcs": "TAN N up E left nearest neighbor"
+      },
+      "oldActualSHAConfirmed": false
+    },
+    {
+      "hashId": 15572,
+      "name": "Kn 63",
+      "id": "200.5-13.1",
+      "major": 352,
+      "minor": 302,
+      "ra": 85.52796,
+      "dec": 4.71742,
+      "category": "dynamic",
+      "url": null,
+      "label": null,
+      "oldSHA": null,
+      "decision": "hold dynamic",
+      "reason": "New SHASSA coarse patchy image lacks central 5.9′ shell; independent NASA SkyView WISE22 PD 432² true pixels shows diffuse cloud noise/diffuse structure, no definite centered shell. Ogle 2026 confirms 5.9′ shock morphology; original Goodhew dedicated OIII photograph rights not verified; conference WISE poster not reused.",
+      "sources": [
+        "https://doi.org/10.3847/1538-4357/ae733a",
+        "https://www.astroscu.unam.mx/apn6/PROCEEDINGS/Kronberger.pdf#page=16"
+      ],
+      "shassa": {
+        "id": 15572,
+        "field": "742",
+        "url": "https://amundsen.swarthmore.edu/SHASSA/Images/742.fl.fits.gz",
+        "rawGzSHA256": "797a2329dcb1f543284405e623cf9092592f832b63b566b00c00e0b72424b052",
+        "rawFITSSHA256": "a20df251012eef5e36849d8906e7578b028391dec6e26db5f23dc7e0fb7be6c8",
+        "nativeSize": 21,
+        "validFraction": 1,
+        "stretch": [
+          156,
+          236
+        ],
+        "fieldArcsec": 1000.44,
+        "centerPixel": [
+          525,
+          475
+        ],
+        "wcs": "TAN N up E left nearest neighbor"
+      },
+      "oldActualSHAConfirmed": false,
+      "wise22": {
+        "rawFITSSHA256": "8a625ff49574e5e4bef4022ab826d72391b2e3f2f7e3eaca616610135b1bd257",
+        "validFraction": 1,
+        "field": "10.8′",
+        "url": "https://skyview.gsfc.nasa.gov/current/cgi/runquery.pl?Position=85.52796%2C4.71742&Survey=WISE+22&Coordinates=J2000&Projection=Tan&Size=0.18&Pixels=432&Return=FITS",
+        "decision": "reject diffuse cloud/no definite shell"
+      }
+    },
+    {
+      "hashId": 31779,
+      "name": "Ou 7",
+      "id": "068.3+02.6",
+      "major": 342,
+      "minor": 192,
+      "ra": 298.18925,
+      "dec": 32.42667,
+      "category": "dynamic",
+      "url": null,
+      "label": null,
+      "oldSHA": null,
+      "decision": "hold dynamic",
+      "reason": "Original discovery catalog verifies OIII-dominant object and precise morphology, private N. Outters SHO has copyright and PN.net all rights reserved. Prior NSNS Hα does not show shell; declination outside SHASSA, no new independently licensed source found; no repeated old source retrieval.",
+      "sources": [
+        "https://planetarynebulae.net/EN/page_np.php?id=172",
+        "prior dot-large-b"
+      ],
+      "shassa": null,
+      "oldActualSHAConfirmed": false
+    },
+    {
+      "hashId": 33555,
+      "name": "StDr 162",
+      "id": "162.7+03.2",
+      "major": 342,
+      "minor": null,
+      "ra": 77.75821,
+      "dec": 45.04018,
+      "category": "starfield",
+      "url": "assets/pnmap-review-20261228/HASH-33555-PS1-field.jpg",
+      "label": "StDr 162 · Pan-STARRS1 DR1 color · provisional",
+      "oldSHA": "820be62850f1a34f713c134138813d4760d6317df48ec57365bd5723e7b55227",
+      "decision": "hold starfield",
+      "reason": "Old PS1 actual SHA matches, star field. Original PNnet explicitly credits IPHAS, 5.7′ possible PN; prior original IPHAS and NSNS H-alpha/OHS both unidentifiable, not repeated. Declination outside SHASSA. No new independent resolved image with clear reuse.",
+      "sources": [
+        "https://planetarynebulae.net/EN/page_np.php?id=1079",
+        "https://doi.org/10.1051/0004-6361/202659909"
+      ],
+      "shassa": null,
+      "oldActualSHAConfirmed": true
+    },
+    {
+      "hashId": 33847,
+      "name": "DeGaPe 81",
+      "id": "345.5+01.2",
+      "major": 330,
+      "minor": null,
+      "ra": 255.14213,
+      "dec": -40.13934,
+      "category": "dynamic",
+      "url": null,
+      "label": null,
+      "oldSHA": null,
+      "decision": "hold dynamic",
+      "reason": "New SHASSA dominated by nearby diffuse bright Hα source, no isolated 5.5′ ring. Prior ESO source insufficient. Discovery Thomas Petit 2024 shows very faint OIII feature east of IC4628 and 2SPOT spectroscopy confirmed true PN, dedicated APO/Capella images are copyright without reuse grant. No substitution.",
+      "sources": [
+        "https://planetarynebulae.net/FR/page_article.php?id=57",
+        "https://planetarynebulae.net/EN/page_np.php?id=1213"
+      ],
+      "shassa": {
+        "id": 33847,
+        "field": "087",
+        "url": "https://amundsen.swarthmore.edu/SHASSA/Images/087.fl.fits.gz",
+        "rawGzSHA256": "48733587cd09f08408ff1a93c95cd2f87e26e5c8ff0fc663d7a508a97a0b0a1e",
+        "rawFITSSHA256": "189eae4811d2ca0303d9ede1f6aea36c0ed206cab5ab20d7919ea6f7c27ee516",
+        "nativeSize": 21,
+        "validFraction": 1,
+        "stretch": [
+          639,
+          1360
+        ],
+        "fieldArcsec": 1000.44,
+        "centerPixel": [
+          848,
+          467
+        ],
+        "wcs": "TAN N up E left nearest neighbor"
+      },
+      "oldActualSHAConfirmed": false
+    },
+    {
+      "hashId": 2763,
+      "name": "PHR J1255-6251",
+      "id": "303.3+00.0",
+      "major": 315,
+      "minor": 180,
+      "ra": 193.82396,
+      "dec": -62.85056,
+      "category": "dynamic",
+      "url": null,
+      "label": null,
+      "oldSHA": null,
+      "decision": "hold dynamic",
+      "reason": "New SHASSA shows asymmetric diffuse background, no definite isolated 315×180″ PN. Kwok et al. 2008 ApJS174:453 §4.4 explicitly lists PNG303.3+00.0 as GLIMPSE nondetection; do not reattempt IRAC image or interpret other sources as target.",
+      "sources": [
+        "https://www.scifac.hku.hk/kwok/publication_reprint/glimpse.pdf#page=28",
+        "https://doi.org/10.1086/522623"
+      ],
+      "shassa": {
+        "id": 2763,
+        "field": "034",
+        "url": "https://amundsen.swarthmore.edu/SHASSA/Images/034.fl.fits.gz",
+        "rawGzSHA256": "40b0bf08a87be508a94e6f5a81a0c17dfa730df8ebbb5d87131aa6816efb3d14",
+        "rawFITSSHA256": "c85527592573ffb7f8fc63dccef2694ad859f69bf26859d2d02f72ea815ae73a",
+        "nativeSize": 21,
+        "validFraction": 1,
+        "stretch": [
+          382,
+          675
+        ],
+        "fieldArcsec": 1000.44,
+        "centerPixel": [
+          435,
+          263
+        ],
+        "wcs": "TAN N up E left nearest neighbor"
+      },
+      "oldActualSHAConfirmed": false
+    },
+    {
+      "hashId": 2815,
+      "name": "PHR J1408-6106",
+      "id": "312.1+00.3",
+      "major": 307,
+      "minor": 264,
+      "ra": 212.22158,
+      "dec": -61.10454,
+      "category": "dynamic",
+      "url": null,
+      "label": null,
+      "oldSHA": null,
+      "decision": "hold dynamic",
+      "reason": "New SHASSA central saturated-looking patch with irregular neighbor structures, insufficient for 307×264″ PN body. GLIMPSE Kwok et al.2008 p453 §4.4 explicitly lists PNG312.1+00.3 as nondetection, no IRAC source to adopt; complex Galactic emission and prior radio/maser references caution. HASH class unchanged.",
+      "sources": [
+        "https://www.scifac.hku.hk/kwok/publication_reprint/glimpse.pdf#page=28",
+        "https://doi.org/10.1086/522623"
+      ],
+      "shassa": {
+        "id": 2815,
+        "field": "035",
+        "url": "https://amundsen.swarthmore.edu/SHASSA/Images/035.fl.fits.gz",
+        "rawGzSHA256": "19106d3ed96e4dbe06c4759467285a0a452c7ae4a154a476a5cb3c5a739a61df",
+        "rawFITSSHA256": "1362e51c28e10ff2c3b33755709d829b328b50db39e5d76a63287b971cbc37b5",
+        "nativeSize": 21,
+        "validFraction": 1,
+        "stretch": [
+          560,
+          875
+        ],
+        "fieldArcsec": 1000.44,
+        "centerPixel": [
+          442,
+          400
+        ],
+        "wcs": "TAN N up E left nearest neighbor"
+      },
+      "oldActualSHAConfirmed": false
+    },
+    {
+      "hashId": 8331,
+      "name": "IPHASX J053650.8+245616",
+      "id": "182.3-03.7",
+      "major": 300,
+      "minor": 225,
+      "ra": 84.21179,
+      "dec": 24.93797,
+      "category": "dynamic",
+      "url": null,
+      "label": null,
+      "oldSHA": null,
+      "decision": "hold dynamic",
+      "reason": "Ritter et al. 2022 licensed CC BY4 arXiv version, Table1 HASH8331 300×225″ bipolar Likely, center confirmed. Table7 exact row optical and Hα/Sr direct image inspected: low contrast, plotted circle overlays and no isolated clearly identifiable nebula. Do not present as detected portrait. Outside SHASSA. Old IPHAS seam not repeated.",
+      "sources": [
+        "https://arxiv.org/html/2210.07581",
+        "https://arxiv.org/html/2210.07581v1/images/8331_r373333-2_iquotHaSr_int_combined_crop.png",
+        "https://arxiv.org/html/2210.07581v1/images/8331_r373333-2_iphas3colour_combined_crop.png",
+        "https://doi.org/10.1093/mnras/stac2896"
+      ],
+      "shassa": null,
+      "oldActualSHAConfirmed": false
+    },
+    {
+      "hashId": 23431,
+      "name": "Pa 156",
+      "id": "235.9+23.2",
+      "major": 300,
+      "minor": 300,
+      "ra": 134.21996,
+      "dec": -8.06506,
+      "category": "starfield",
+      "url": "assets/pnmap-review-20261228/HASH-23431-PS1-field.jpg",
+      "label": "Pa 156 · Pan-STARRS1 DR1 color · provisional",
+      "oldSHA": "04d0d15a26fe00ba598cb70f43bc4bd2c2c1606b396cf6d103390d7ea5f7ec65",
+      "decision": "hold starfield",
+      "reason": "Old PS1 image actual SHA matched and only field stars; new SHASSA field711 has off-centre bright region and central dark/weak spot, no 5′ isolated PN. No independent new licensed identifiable image.",
+      "sources": [
+        "https://amundsen.swarthmore.edu/table_by_field.html"
+      ],
+      "shassa": {
+        "id": 23431,
+        "field": "711",
+        "url": "https://amundsen.swarthmore.edu/SHASSA/Images/711.fl.fits.gz",
+        "rawGzSHA256": "5f7307af4a2ae38f77553146cccec58e69c1f45076f83c535983b94a1a0e8488",
+        "rawFITSSHA256": "a5661f2e668a7e272f2d6364de36bbb4eec84a5fed30ec76aa832d7e779fdf96",
+        "nativeSize": 21,
+        "validFraction": 1,
+        "stretch": [
+          -83,
+          80
+        ],
+        "fieldArcsec": 1000.44,
+        "centerPixel": [
+          625,
+          286
+        ],
+        "wcs": "TAN N up E left nearest neighbor"
+      },
+      "oldActualSHAConfirmed": true
+    }
+  ],
+  "rights": "SHASSA data noncommercial scientific/educational with author acknowledgment https://amundsen.swarthmore.edu/ack.html; no SHASSA images proposed. WISE data public domain NASA SkyView FITS copyright header and IRSA acknowledgement. Figure image cited for morphology only."
+}

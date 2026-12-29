@@ -1,0 +1,52 @@
+{
+  "date": "2026-12-30",
+  "scope": "Final 2 non-Abell non-Fr from original 62 major>=300″ nonrepresentative queue, excluding 12/12b/12c/12d. No production edits.",
+  "counts": {
+    "total": 2,
+    "adopt": 0,
+    "hold": 2,
+    "classificationCaution": 1
+  },
+  "rows": [
+    {
+      "hashId": 23437,
+      "name": "Pa 162",
+      "id": "313.7-37.1",
+      "major": 300,
+      "minor": 300,
+      "ra": 333.06333,
+      "dec": -76.43417,
+      "category": "starfield",
+      "url": "assets/pnmap-review-20261228/HASH-23437-DSS2-field.jpg",
+      "label": "Pa 162 · DSS2 color · star field",
+      "oldSHA": "b6fb5ef9a4be5e19888711eca201b8a96b5a64bd50a5828f0bab0c44ab3e020f",
+      "decision": "hold starfield; catalog classification caution",
+      "primaryEvidence": "Ortiz et al. 2026 MNRAS 550 stag1120 Table1 footnote & §4.2 explicitly reports HASH later classified Pa162 as photographic plate artefact; not included in paper discussion. Existing PNmap value is historical snapshot; no direct current HASH record retrieved, no change to catalog classification in image-only task.",
+      "source": [
+        "https://doi.org/10.1093/mnras/stag1120",
+        "https://oup.silverchair-cdn.com/article-minimal/8721378"
+      ],
+      "reason": "Do not look for PN portrait of a published plate artefact; hold existing labeled DSS2 starfield and flag parent for source-aware catalog QA. No new image obtained; no claim independently reclassifying HASH."
+    },
+    {
+      "hashId": 33562,
+      "name": "MoMiJi 1",
+      "id": "126.0-02.7",
+      "major": 300,
+      "minor": null,
+      "ra": 19.18608,
+      "dec": 60.01464,
+      "category": "dynamic",
+      "url": null,
+      "label": null,
+      "oldSHA": null,
+      "decision": "hold dynamic",
+      "source": [
+        "https://planetarynebulae.net/EN/page_np.php?id=1086",
+        "https://utkarshmishraimagi.wixsite.com/astrophotography/post/mohan-mishra-jimenez-1-newly-discovered-probable-planetary-nebula-in-cassiopea",
+        "pnmap-pn-image-audit/dot-large-b-20261226-2352.json"
+      ],
+      "reason": "Original discovery exact PN-G126.0−02.7 and 5′, only very faint H-alpha after >30h narrow-band imaging, near IC63. PNnet photo copyright Peter Goodhew, no new explicit permission or Commons/Flickr licensed substitute. Previous independent IPHAS H-alpha 400² had major tile boundary and no uniquely identifiable centered signal; not repeated. Declination +60° outside SHASSA. No new resolved image acquired."
+    }
+  ]
+}
