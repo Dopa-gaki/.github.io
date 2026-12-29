@@ -1,0 +1,2088 @@
+{
+  "scope": "Abell 20 subjects fixed batch2",
+  "method": "Current main snapshot at /root prior allocation, old images actually downloaded and visually examined. Astrobasics individual author/license + same original coordinate. No AstroBin, no AI. Crop at native pixels; orientation not guessed. 29 native TAN field; WCS header verified.",
+  "summary": {
+    "oldFetched": 17,
+    "oldFailed": 3,
+    "adopt": 7,
+    "keep": 13
+  },
+  "rows": [
+    {
+      "abell": 7,
+      "hashId": 753,
+      "png": "215.5-30.8",
+      "hashStatus": "T",
+      "ra": 75.78133,
+      "dec": -15.60634,
+      "diameter": [
+        790,
+        776
+      ],
+      "oldProfile": {
+        "fov": 0.39,
+        "size": 896,
+        "surveys": [
+          "release",
+          "nsns-ohs"
+        ],
+        "releases": [
+          {
+            "label": "Amateur · Hα / [O III] / RGB",
+            "credit": "Jerry Macon · CC BY 4.0",
+            "source": "https://commons.wikimedia.org/wiki/File:Abell_7_Planetary_Nebula.jpg",
+            "url": "https://upload.wikimedia.org/wikipedia/commons/archive/0/02/20260123212359%21Abell_7_Planetary_Nebula.jpg",
+            "license": "CC BY 4.0",
+            "licenseURL": "https://creativecommons.org/licenses/by/4.0",
+            "licenseEvidenceURL": "https://commons.wikimedia.org/wiki/File:Abell_7_Planetary_Nebula.jpg"
+          }
+        ]
+      },
+      "oldCheck": {
+        "abell": 7,
+        "url": "https://upload.wikimedia.org/wikipedia/commons/archive/0/02/20260123212359%21Abell_7_Planetary_Nebula.jpg",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      "candidate": {
+        "abell": 7,
+        "url": "https://astrobasics.de/wp-content/uploads/2022/07/A0007_PN_G215.5-30.8_PK_215-30.1_Planetarischer_Nebel.jpg",
+        "license_html": "<p><a href=\"https://telescopius.com/pictures/view/72011/Abell/7/planetary-nebula/by-petergoodhew\">petergoodhew</a>, <a href=\"https://creativecommons.org/licenses/by-nc-sa/4.0/\">CC BY-NC-SA 4.0</a></p>\n",
+        "source": "https://astrobasics.de/en/gallery/catalogs/abell/#object-10307",
+        "size": [
+          4154,
+          2745
+        ],
+        "sha": "f899382fb6d664998b357b9abb7738dcbbc9af91a7bcddd65302da8147777cc3"
+      },
+      "galleryMeta": {
+        "katalogbezeichnungen": "Abell 7, PN G215.5-30.8, PK 215-30.1",
+        "ra_koordinaten": "05h 03m 07.5s",
+        "dec_koordinaten": "-15° 36' 22.7''",
+        "bildskalierung": "0.534''/pixel",
+        "sichtfeldbreite": "36.971'",
+        "sichtfeldhoehe": "24.431'"
+      },
+      "authorUrl": "https://telescopius.com/pictures/view/72011/Abell/7/planetary-nebula/by-petergoodhew",
+      "decision": "replace_primary",
+      "reason": "旧Wikimedia 403。許諾明示Peter Goodhewの原画像、全13.2′外縁・赤青の内部を広い20.47′角に収めた。直接旧比較不可。",
+      "orientation": {
+        "status": "unverified",
+        "rotationDegrees": 0,
+        "flip": false,
+        "evidence": "No independent WCS/compass/fiducial solve of the adopted photographic original; no rotation or flip made."
+      },
+      "newAsset": {
+        "abell": 7,
+        "blob": "2ad7a4301085e4be1e2fe9dac5d58a0e13680b1f",
+        "from_file": "c7.img",
+        "source_size": [
+          4154,
+          2745
+        ],
+        "crop_bbox": [
+          927,
+          222,
+          3227,
+          2522
+        ],
+        "size": [
+          2300,
+          2300
+        ],
+        "new_sha256": "bcdf0e22f0d8c71285d06ee3bd1a68a0fa2f7dc8fb0be7fef47ef4e1bc4e6f8f",
+        "bytes": 498174,
+        "path": "assets/pnmap-abell-quality-20261229/HASH-753.jpg"
+      },
+      "identity": {
+        "galleryRA": 75.78125,
+        "galleryDec": -15.606305555555554,
+        "deltaArcsec": 0.30383698134486303,
+        "designations": "Abell 7, PN G215.5-30.8, PK 215-30.1",
+        "sourcePixelScale": 0.534
+      },
+      "release": {
+        "label": "Abell 7 · optical color",
+        "credit": "petergoodhew · CC BY-NC-SA 4.0 · cropped",
+        "source": "https://telescopius.com/pictures/view/72011/Abell/7/planetary-nebula/by-petergoodhew",
+        "url": "assets/pnmap-abell-quality-20261229/HASH-753.jpg",
+        "field": "20.47′ × 20.47′",
+        "license": "CC BY-NC-SA 4.0",
+        "licenseURL": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "rightsSource": "https://astrobasics.de/en/gallery/catalogs/abell/#object-10307",
+        "conditions": "Noncommercial use only; attribution and share-alike; cropped from original without resampling, JPEG encoded; same license applies to derivative.",
+        "originalImageURL": "https://astrobasics.de/wp-content/uploads/2022/07/A0007_PN_G215.5-30.8_PK_215-30.1_Planetarischer_Nebel.jpg",
+        "reviewedSha256": "bcdf0e22f0d8c71285d06ee3bd1a68a0fa2f7dc8fb0be7fef47ef4e1bc4e6f8f",
+        "representativeExcluded": false,
+        "starFieldFallback": false,
+        "morphologyReview": {
+          "date": "2026-12-29",
+          "decision": "representative",
+          "evidence": "dot-abell-batch2-20261229.json",
+          "visualReason": "旧Wikimedia 403。許諾明示Peter Goodhewの原画像、全13.2′外縁・赤青の内部を広い20.47′角に収めた。直接旧比較不可。"
+        }
+      },
+      "proposedProfile": {
+        "fov": 0.39,
+        "size": 896,
+        "surveys": [
+          "release",
+          "nsns-ohs"
+        ],
+        "releases": [
+          {
+            "label": "Abell 7 · optical color",
+            "credit": "petergoodhew · CC BY-NC-SA 4.0 · cropped",
+            "source": "https://telescopius.com/pictures/view/72011/Abell/7/planetary-nebula/by-petergoodhew",
+            "url": "assets/pnmap-abell-quality-20261229/HASH-753.jpg",
+            "field": "20.47′ × 20.47′",
+            "license": "CC BY-NC-SA 4.0",
+            "licenseURL": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+            "rightsSource": "https://astrobasics.de/en/gallery/catalogs/abell/#object-10307",
+            "conditions": "Noncommercial use only; attribution and share-alike; cropped from original without resampling, JPEG encoded; same license applies to derivative.",
+            "originalImageURL": "https://astrobasics.de/wp-content/uploads/2022/07/A0007_PN_G215.5-30.8_PK_215-30.1_Planetarischer_Nebel.jpg",
+            "reviewedSha256": "bcdf0e22f0d8c71285d06ee3bd1a68a0fa2f7dc8fb0be7fef47ef4e1bc4e6f8f",
+            "representativeExcluded": false,
+            "starFieldFallback": false,
+            "morphologyReview": {
+              "date": "2026-12-29",
+              "decision": "representative",
+              "evidence": "dot-abell-batch2-20261229.json",
+              "visualReason": "旧Wikimedia 403。許諾明示Peter Goodhewの原画像、全13.2′外縁・赤青の内部を広い20.47′角に収めた。直接旧比較不可。"
+            }
+          },
+          {
+            "label": "Amateur · Hα / [O III] / RGB",
+            "credit": "Jerry Macon · CC BY 4.0",
+            "source": "https://commons.wikimedia.org/wiki/File:Abell_7_Planetary_Nebula.jpg",
+            "url": "https://upload.wikimedia.org/wikipedia/commons/archive/0/02/20260123212359%21Abell_7_Planetary_Nebula.jpg",
+            "license": "CC BY 4.0",
+            "licenseURL": "https://creativecommons.org/licenses/by/4.0",
+            "licenseEvidenceURL": "https://commons.wikimedia.org/wiki/File:Abell_7_Planetary_Nebula.jpg"
+          }
+        ],
+        "limited": true
+      }
+    },
+    {
+      "abell": 21,
+      "hashId": 739,
+      "png": "205.1+14.2",
+      "hashStatus": "T",
+      "ra": 112.26128,
+      "dec": 13.24688,
+      "diameter": [
+        750,
+        515
+      ],
+      "oldProfile": {
+        "fov": 0.37,
+        "size": 896,
+        "surveys": [
+          "release",
+          "nsns-ha"
+        ],
+        "releases": [
+          {
+            "label": "Mayall 4m / Mosaic I · Hα / [O III]",
+            "credit": "T. A. Rector/University of Alaska Anchorage and H. Schweiker/NOIRLab/NSF/AURA and NOIRLab/NSF/AURA · CC BY 4.0 · License: https://creativecommons.org/licenses/by/4.0/",
+            "source": "https://www.astropix.org/image/noirlab/noaoann09008a",
+            "url": "https://www.astropix.org/archive/noirlab/noaoann09008a/noirlab_noaoann09008a_1024.jpg",
+            "field": "36.0′ × 35.9′",
+            "license": "CC BY 4.0",
+            "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+            "licenseEvidenceURL": "https://www.astropix.org/image/noirlab/noaoann09008a"
+          }
+        ]
+      },
+      "oldCheck": {
+        "abell": 21,
+        "url": "https://www.astropix.org/archive/noirlab/noaoann09008a/noirlab_noaoann09008a_1024.jpg",
+        "size": [
+          1024,
+          1021
+        ],
+        "sha": "122254f8bdba5d29d3d7b6f961ca2c7af4d6de9206770b8c54716332a3f3cbe5",
+        "credit": "T. A. Rector/University of Alaska Anchorage and H. Schweiker/NOIRLab/NSF/AURA and NOIRLab/NSF/AURA · CC BY 4.0 · License: https://creativecommons.org/licenses/by/4.0/",
+        "source": "https://www.astropix.org/image/noirlab/noaoann09008a"
+      },
+      "candidate": null,
+      "galleryMeta": {
+        "katalogbezeichnungen": "Abell 21, Sh2-274, YM 29, PN G205.1+14.2, PK 205+14.1",
+        "ra_koordinaten": "07h 29m 02.7s",
+        "dec_koordinaten": "+13° 14' 48.6''",
+        "bildskalierung": "1.696''/pixel",
+        "sichtfeldbreite": "54.261'",
+        "sichtfeldhoehe": "40.837'"
+      },
+      "authorUrl": "https://www.starhopper.eu/static/astrofoto/g2-8300/original/G2-8300-30.html",
+      "decision": "keep",
+      "reason": "既存NOIRLab色合成は弧と淡い外縁が十分確認できる。",
+      "orientation": {
+        "status": "unverified",
+        "rotationDegrees": 0,
+        "flip": false,
+        "evidence": "No independent WCS/compass/fiducial solve of the adopted photographic original; no rotation or flip made."
+      }
+    },
+    {
+      "abell": 24,
+      "hashId": 758,
+      "png": "217.1+14.7",
+      "hashStatus": "T",
+      "ra": 117.90658,
+      "dec": 3.00561,
+      "diameter": [
+        396,
+        360
+      ],
+      "oldProfile": {
+        "fov": 0.3135,
+        "size": 896,
+        "surveys": [
+          "release",
+          "panstarrs",
+          "dss-color",
+          "nsns-ohs"
+        ],
+        "releases": [
+          {
+            "label": "VLT FORS2 · B / V / R / Hα",
+            "credit": "ESO · CC BY 4.0 · License: https://creativecommons.org/licenses/by/4.0/",
+            "source": "https://www.eso.org/public/images/potw1927a/",
+            "url": "https://cdn.eso.org/images/screen/potw1927a.jpg",
+            "field": "7.26′ × 7.38′",
+            "license": "CC BY 4.0",
+            "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+            "licenseEvidenceURL": "https://www.eso.org/public/images/potw1927a/"
+          }
+        ]
+      },
+      "oldCheck": {
+        "abell": 24,
+        "url": "https://cdn.eso.org/images/screen/potw1927a.jpg",
+        "size": [
+          1280,
+          1301
+        ],
+        "sha": "61a961f6fcfafd654c5b1d566e68d7a62d70eb6afcbae00007b62c23cfb5e41b",
+        "credit": "ESO · CC BY 4.0 · License: https://creativecommons.org/licenses/by/4.0/",
+        "source": "https://www.eso.org/public/images/potw1927a/"
+      },
+      "candidate": null,
+      "galleryMeta": {
+        "katalogbezeichnungen": "Abell 24, PN G217.1+14.7, PK 217+14.1",
+        "ra_koordinaten": "07h 51m 37.6s",
+        "dec_koordinaten": "+03° 00' 21.1''",
+        "bildskalierung": "0.534''/pixel",
+        "sichtfeldbreite": "29.806'",
+        "sichtfeldhoehe": "18.904'"
+      },
+      "authorUrl": "https://telescopius.com/pictures/view/72006/Abell/24/planetary-nebula/by-petergoodhew?from=dso&dso_id=9447",
+      "decision": "keep",
+      "reason": "既存ESO明瞭な赤色殻・構造。",
+      "orientation": {
+        "status": "unverified",
+        "rotationDegrees": 0,
+        "flip": false,
+        "evidence": "No independent WCS/compass/fiducial solve of the adopted photographic original; no rotation or flip made."
+      }
+    },
+    {
+      "abell": 26,
+      "hashId": 804,
+      "png": "250.3+00.1",
+      "hashStatus": "T",
+      "ra": 122.25685,
+      "dec": -32.67359,
+      "diameter": [
+        37.5,
+        36.7
+      ],
+      "oldProfile": {
+        "size": 640,
+        "surveys": [
+          "release"
+        ],
+        "limited": true,
+        "releases": [
+          {
+            "label": "Abell 26 · VPHAS+ DR4 Hα · reviewed survey cutout · 640×640 · resolved oval shell; linear artifact outside nebula",
+            "credit": "VPHAS+ collaboration / ESO Science Archive Facility (DOI 10.18727/archive/65) · CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) · CDS / CNRS / Université de Strasbourg HiPS (ODbL 1.0; https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&fmt=html&get=record) · TAN cutout, no additional processing · JPEG quality 94 local encoding; original science cutout retained at source.",
+            "source": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&fmt=html&get=record",
+            "url": "assets/pnmap-review-20261229/HASH-804-remote-stable.jpg",
+            "field": "1.63′ × 1.63′",
+            "surveyGenerated": true,
+            "reviewedSha256": "e7e46f19a26b22e593626e8b67c1681e608c9a28a4e19b0ce2b2b26f789907e2",
+            "license": "CC BY 4.0",
+            "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+            "rightsSource": "https://archive.eso.org/cms/eso-data-access-policy.html",
+            "conditions": "Prior audit 7ccc5df and ESO official policy verified. Credit original provenance, link license, indicate changes; preserve FITS file headers if redistributing FITS. Do not confuse ODbL with original images.",
+            "secondaryLicense": "CDS HiPS ODbL 1.0 (data structure, separate from original image)",
+            "secondaryLicenseURL": "https://opendatacommons.org/licenses/odbl/1-0/",
+            "originalImageURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&width=640&height=640&projection=TAN&ra=122.2568500&dec=-32.6735900&fov=0.027083&coordsys=icrs&format=png",
+            "representativeExcluded": false,
+            "starFieldFallback": false
+          }
+        ],
+        "representativeExcluded": false,
+        "starFieldFallback": false,
+        "morphologyReview": {
+          "date": "2026-12-29",
+          "evidence": "pnmap-pn-image-audit/dot-public-list-visual25u-20261229.json",
+          "decision": "stable",
+          "reason": "Bright Hα shell, PS1 unavailable; streak outside shell only"
+        }
+      },
+      "oldCheck": {
+        "abell": 26,
+        "url": "https://dopa-gaki.github.io/.github.io/assets/pnmap-review-20261229/HASH-804-remote-stable.jpg",
+        "size": [
+          640,
+          640
+        ],
+        "sha": "e7e46f19a26b22e593626e8b67c1681e608c9a28a4e19b0ce2b2b26f789907e2",
+        "credit": "VPHAS+ collaboration / ESO Science Archive Facility (DOI 10.18727/archive/65) · CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) · CDS / CNRS / Université de Strasbourg HiPS (ODbL 1.0; https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&fmt=html&get=record) · TAN cutout, no additional processing · JPEG quality 94 local encoding; original science cutout retained at source.",
+        "source": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&fmt=html&get=record"
+      },
+      "candidate": null,
+      "galleryMeta": {
+        "katalogbezeichnungen": "Abell 26, PN G250.3+00.1, PK 250+00.1",
+        "ra_koordinaten": "08h 09m 01.6s",
+        "dec_koordinaten": "-32° 40' 24.9''",
+        "bildskalierung": "0.24''/pixel",
+        "sichtfeldbreite": "9.6''",
+        "sichtfeldhoehe": "7.2''"
+      },
+      "authorUrl": "http://www.wikisky.org/",
+      "decision": "keep",
+      "reason": "既存VPHAS Hαの輪郭・細部良好。画面端線状アーティファクトは対象外、別候補のWikiSky許諾未確証。",
+      "orientation": {
+        "status": "unverified",
+        "rotationDegrees": 0,
+        "flip": false,
+        "evidence": "No independent WCS/compass/fiducial solve of the adopted photographic original; no rotation or flip made."
+      }
+    },
+    {
+      "abell": 27,
+      "hashId": 808,
+      "png": "252.6+04.4",
+      "hashStatus": "T",
+      "ra": 127.96931,
+      "dec": -32.10241,
+      "diameter": [
+        51.3,
+        47.5
+      ],
+      "oldProfile": {
+        "fov": 0.03705,
+        "size": 896,
+        "surveys": [
+          "release",
+          "dss-color",
+          "panstarrs"
+        ],
+        "releases": [
+          {
+            "label": "Abell 27 · VPHAS+ DR4 color composite",
+            "credit": "VPHAS+ collaboration / ESO Science Archive Facility (DOI 10.18727/archive/65) · CC BY 4.0 · CDS / CNRS / Université de Strasbourg HiPS ODbL 1.0 · TAN cutout, no additional processing",
+            "source": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&fmt=html&get=record",
+            "url": "assets/pnmap-review-20261228/HASH-808-survey-repair.png",
+            "field": "133.4″ square",
+            "surveyGenerated": true,
+            "reviewedSha256": "665a257d86b7cdb1f0eb76a6a54dbfa02a3a4c67056b84054879d743fe884ea5",
+            "license": "CC BY 4.0",
+            "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+            "rightsSource": "https://archive.eso.org/cms/eso-data-access-policy.html",
+            "conditions": "Prior audit 7ccc5df and ESO official policy verified. Credit original provenance, link license, indicate changes; preserve FITS file headers if redistributing FITS. Do not confuse ODbL with original images.",
+            "secondaryLicense": "CDS HiPS ODbL 1.0 (data structure, separate from original image)",
+            "secondaryLicenseURL": "https://opendatacommons.org/licenses/odbl/1-0/",
+            "originalImageURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=384&height=384&projection=TAN&ra=127.96931&dec=-32.10241&fov=0.037050&coordsys=icrs&format=png",
+            "representativeExcluded": false,
+            "starFieldFallback": false
+          }
+        ],
+        "representativeExcluded": false,
+        "starFieldFallback": false,
+        "morphologyReview": {
+          "date": "2026-12-28",
+          "evidence": "dot-public-list-25o-audit-20261228.json",
+          "decision": "improved",
+          "reason": "Alternate VPHAS color resolves the centered red ring; original Commons thumbnail HTTP403."
+        }
+      },
+      "oldCheck": {
+        "abell": 27,
+        "url": "https://dopa-gaki.github.io/.github.io/assets/pnmap-review-20261228/HASH-808-survey-repair.png",
+        "size": [
+          384,
+          384
+        ],
+        "sha": "665a257d86b7cdb1f0eb76a6a54dbfa02a3a4c67056b84054879d743fe884ea5",
+        "credit": "VPHAS+ collaboration / ESO Science Archive Facility (DOI 10.18727/archive/65) · CC BY 4.0 · CDS / CNRS / Université de Strasbourg HiPS ODbL 1.0 · TAN cutout, no additional processing",
+        "source": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&fmt=html&get=record"
+      },
+      "candidate": {
+        "abell": 27,
+        "url": "https://astrobasics.de/wp-content/uploads/2022/07/A0027_PN_G252.604.4_PK_25204.1_K_1-1_Planetarischer_Nebel.jpg",
+        "license_html": "<p><a href=\"https://telescopius.com/pictures/view/94370/by-jerryyyyy?from=dso&dso_id=9477\">Jerryyyyy</a>, <a href=\"https://creativecommons.org/licenses/by-nc-sa/4.0/\">CC BY-NC-SA 4.0</a></p>\n",
+        "source": "https://astrobasics.de/en/gallery/catalogs/abell/#object-10327",
+        "size": [
+          500,
+          500
+        ],
+        "sha": "afbaab824e9d016baabd73a8c17dfac0ef4b1cbe3d9a44f6cd30c257fd249351"
+      },
+      "galleryMeta": {
+        "katalogbezeichnungen": "Abell 27, K 1-1, PN G252.6+04.4, PK 252+04.1",
+        "ra_koordinaten": "08h 31m 52.6s",
+        "dec_koordinaten": "-32° 06' 08.7''",
+        "bildskalierung": "1.223''/pixel",
+        "sichtfeldbreite": "10.192''",
+        "sichtfeldhoehe": "10.192''"
+      },
+      "authorUrl": "https://telescopius.com/pictures/view/94370/by-jerryyyyy?from=dso&dso_id=9477",
+      "decision": "keep",
+      "reason": "既存VPHASカラーで全殻と濃淡、候補は赤が明瞭だが元画素が小さい。現行維持。",
+      "orientation": {
+        "status": "unverified",
+        "rotationDegrees": 0,
+        "flip": false,
+        "evidence": "No independent WCS/compass/fiducial solve of the adopted photographic original; no rotation or flip made."
+      }
+    },
+    {
+      "abell": 28,
+      "hashId": 691,
+      "png": "158.8+37.1",
+      "hashStatus": "L",
+      "ra": 130.39819,
+      "dec": 58.23012,
+      "diameter": [
+        330,
+        316
+      ],
+      "oldProfile": {
+        "size": 640,
+        "surveys": [
+          "release"
+        ],
+        "limited": true,
+        "releases": [
+          {
+            "label": "Abell 28 · NSNS DR0.2 [O III]/Hα/[S II] OHS color · reviewed nebular morphology · 640×640 · Likely PN (provisional) · CC BY-NC-SA 4.0",
+            "credit": "NSNS DR0.2 (S. Ziegenbalg, simg.de), CC BY-NC-SA 4.0, via CDS HiPS · https://creativecommons.org/licenses/by-nc-sa/4.0/ · non-commercial use; unmodified cutout · Stefan Ziegenbalg / Northern Sky Narrowband Survey DR0.2 (NSNS); DOI 10.3847/2515-5172/ad9478",
+            "source": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+            "url": "assets/pnmap-review-20261228/HASH-691-NSNS.png",
+            "field": "14.30′ × 14.30′",
+            "surveyGenerated": true,
+            "reviewedSha256": "ba3fce6246d21a10a74abfd43d3fc88e23bf7257ce962a699ff90958fa881340",
+            "license": "CC BY-NC-SA 4.0",
+            "licenseURL": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+            "rightsSource": "https://www.simg.de/nebulae3/dr0_2/",
+            "conditions": "Prior C audit 259d12d official source confirmed. Noncommercial only, derivative maintained under same license, attribution/link/changes; do not extend site licensing to others. No additional restrictions.",
+            "originalImageURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=simg.de%2FP%2FNSNS%2FDR0_2%2Fohs8&width=640&height=640&projection=TAN&ra=130.3981900&dec=58.2301200&fov=0.238333&coordsys=icrs&format=png"
+          }
+        ]
+      },
+      "oldCheck": {
+        "abell": 28,
+        "url": "https://dopa-gaki.github.io/.github.io/assets/pnmap-review-20261228/HASH-691-NSNS.png",
+        "size": [
+          640,
+          640
+        ],
+        "sha": "ba3fce6246d21a10a74abfd43d3fc88e23bf7257ce962a699ff90958fa881340",
+        "credit": "NSNS DR0.2 (S. Ziegenbalg, simg.de), CC BY-NC-SA 4.0, via CDS HiPS · https://creativecommons.org/licenses/by-nc-sa/4.0/ · non-commercial use; unmodified cutout · Stefan Ziegenbalg / Northern Sky Narrowband Survey DR0.2 (NSNS); DOI 10.3847/2515-5172/ad9478",
+        "source": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+      },
+      "candidate": {
+        "abell": 28,
+        "url": "https://astrobasics.de/wp-content/uploads/2022/07/A0028_PN_G158.837.1_PK_15837.1_Planetarischer_Nebel.jpg",
+        "license_html": "<p><a href=\"https://telescopius.com/pictures/view/94338/by-jerryyyyy?from=dso&dso_id=9415\">Jerryyyyy</a>, <a href=\"https://creativecommons.org/licenses/by-nc-sa/4.0/\">CC BY-NC-SA 4.0</a></p>\n",
+        "source": "https://astrobasics.de/en/gallery/catalogs/abell/#object-10328",
+        "size": [
+          500,
+          500
+        ],
+        "sha": "9617936195a14319871b016779b5407bf31aad3f9e9c563f7c2483f2ac2807fb"
+      },
+      "galleryMeta": {
+        "katalogbezeichnungen": "Abell 28, PN G158.8+37.1, PK 158+37.1",
+        "ra_koordinaten": "08h 41m 35.6s",
+        "dec_koordinaten": "+58° 13' 48.4''",
+        "bildskalierung": "1.222''/pixel",
+        "sichtfeldbreite": "10.183'",
+        "sichtfeldhoehe": "10.183'"
+      },
+      "authorUrl": "https://telescopius.com/pictures/view/94338/by-jerryyyyy?from=dso&dso_id=9415",
+      "decision": "replace_primary",
+      "reason": "NSNSの低解像モザイク風偽色に対し、専用撮影で赤い広い不均一発光と外縁確認。500px全画像を保持。",
+      "orientation": {
+        "status": "unverified",
+        "rotationDegrees": 0,
+        "flip": false,
+        "evidence": "No independent WCS/compass/fiducial solve of the adopted photographic original; no rotation or flip made."
+      },
+      "newAsset": {
+        "abell": 28,
+        "blob": "c12b65e37ae246f8292aafccdaaf839ad15ad7bd",
+        "from_file": "c28.img",
+        "source_size": [
+          500,
+          500
+        ],
+        "crop_bbox": [
+          0,
+          0,
+          500,
+          500
+        ],
+        "size": [
+          500,
+          500
+        ],
+        "new_sha256": "b19e983e6760a0e9317209d7fe0078b7a666b931b1ad1d7f4594f44537ae71ff",
+        "bytes": 67647,
+        "path": "assets/pnmap-abell-quality-20261229/HASH-691.jpg"
+      },
+      "identity": {
+        "galleryRA": 130.39833333333334,
+        "galleryDec": 58.230111111111114,
+        "deltaArcsec": 0.27355670119347647,
+        "designations": "Abell 28, PN G158.8+37.1, PK 158+37.1",
+        "sourcePixelScale": 1.222
+      },
+      "release": {
+        "label": "Abell 28 · optical color",
+        "credit": "Jerryyyyy · CC BY-NC-SA 4.0 · JPEG encoded",
+        "source": "https://telescopius.com/pictures/view/94338/by-jerryyyyy?from=dso&dso_id=9415",
+        "url": "assets/pnmap-abell-quality-20261229/HASH-691.jpg",
+        "field": "10.18′ × 10.18′",
+        "license": "CC BY-NC-SA 4.0",
+        "licenseURL": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "rightsSource": "https://astrobasics.de/en/gallery/catalogs/abell/#object-10328",
+        "conditions": "Noncommercial use only; attribution and share-alike; whole image re-encoded JPEG; no crop/resampling.",
+        "originalImageURL": "https://astrobasics.de/wp-content/uploads/2022/07/A0028_PN_G158.837.1_PK_15837.1_Planetarischer_Nebel.jpg",
+        "reviewedSha256": "b19e983e6760a0e9317209d7fe0078b7a666b931b1ad1d7f4594f44537ae71ff",
+        "representativeExcluded": false,
+        "starFieldFallback": false,
+        "morphologyReview": {
+          "date": "2026-12-29",
+          "decision": "representative",
+          "evidence": "dot-abell-batch2-20261229.json",
+          "visualReason": "NSNSの低解像モザイク風偽色に対し、専用撮影で赤い広い不均一発光と外縁確認。500px全画像を保持。"
+        }
+      },
+      "proposedProfile": {
+        "size": 640,
+        "surveys": [
+          "release"
+        ],
+        "limited": true,
+        "releases": [
+          {
+            "label": "Abell 28 · optical color",
+            "credit": "Jerryyyyy · CC BY-NC-SA 4.0 · JPEG encoded",
+            "source": "https://telescopius.com/pictures/view/94338/by-jerryyyyy?from=dso&dso_id=9415",
+            "url": "assets/pnmap-abell-quality-20261229/HASH-691.jpg",
+            "field": "10.18′ × 10.18′",
+            "license": "CC BY-NC-SA 4.0",
+            "licenseURL": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+            "rightsSource": "https://astrobasics.de/en/gallery/catalogs/abell/#object-10328",
+            "conditions": "Noncommercial use only; attribution and share-alike; whole image re-encoded JPEG; no crop/resampling.",
+            "originalImageURL": "https://astrobasics.de/wp-content/uploads/2022/07/A0028_PN_G158.837.1_PK_15837.1_Planetarischer_Nebel.jpg",
+            "reviewedSha256": "b19e983e6760a0e9317209d7fe0078b7a666b931b1ad1d7f4594f44537ae71ff",
+            "representativeExcluded": false,
+            "starFieldFallback": false,
+            "morphologyReview": {
+              "date": "2026-12-29",
+              "decision": "representative",
+              "evidence": "dot-abell-batch2-20261229.json",
+              "visualReason": "NSNSの低解像モザイク風偽色に対し、専用撮影で赤い広い不均一発光と外縁確認。500px全画像を保持。"
+            }
+          },
+          {
+            "label": "Abell 28 · NSNS DR0.2 [O III]/Hα/[S II] OHS color · reviewed nebular morphology · 640×640 · Likely PN (provisional) · CC BY-NC-SA 4.0",
+            "credit": "NSNS DR0.2 (S. Ziegenbalg, simg.de), CC BY-NC-SA 4.0, via CDS HiPS · https://creativecommons.org/licenses/by-nc-sa/4.0/ · non-commercial use; unmodified cutout · Stefan Ziegenbalg / Northern Sky Narrowband Survey DR0.2 (NSNS); DOI 10.3847/2515-5172/ad9478",
+            "source": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+            "url": "assets/pnmap-review-20261228/HASH-691-NSNS.png",
+            "field": "14.30′ × 14.30′",
+            "surveyGenerated": true,
+            "reviewedSha256": "ba3fce6246d21a10a74abfd43d3fc88e23bf7257ce962a699ff90958fa881340",
+            "license": "CC BY-NC-SA 4.0",
+            "licenseURL": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+            "rightsSource": "https://www.simg.de/nebulae3/dr0_2/",
+            "conditions": "Prior C audit 259d12d official source confirmed. Noncommercial only, derivative maintained under same license, attribution/link/changes; do not extend site licensing to others. No additional restrictions.",
+            "originalImageURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=simg.de%2FP%2FNSNS%2FDR0_2%2Fohs8&width=640&height=640&projection=TAN&ra=130.3981900&dec=58.2301200&fov=0.238333&coordsys=icrs&format=png"
+          }
+        ]
+      }
+    },
+    {
+      "abell": 29,
+      "hashId": 798,
+      "png": "244.6+12.5",
+      "hashStatus": "T",
+      "ra": 130.07884,
+      "dec": -20.91007,
+      "diameter": [
+        455,
+        385
+      ],
+      "oldProfile": {
+        "fov": 0.36021,
+        "size": 896,
+        "surveys": [
+          "release",
+          "dss-red",
+          "panstarrs"
+        ],
+        "limited": true,
+        "releases": [
+          {
+            "label": "Abell 29 · Pan-STARRS1 stack i/r/g assigned RGB · 640×640",
+            "credit": "Pan-STARRS1 Surveys / PS1 Science Consortium / STScI MAST · public data use https://registry.opendata.aws/mast-panstarrs/ · original cutout rendering",
+            "source": "https://registry.opendata.aws/mast-panstarrs/",
+            "url": "https://ps1images.stsci.edu/cgi-bin/fitscut.cgi?ra=130.07884&dec=-20.91007&size=4732&output_size=640&format=jpg&red=%2Frings.v3.skycell%2F0826%2F071%2Frings.v3.skycell.0826.071.stk.i.unconv.fits&green=%2Frings.v3.skycell%2F0826%2F071%2Frings.v3.skycell.0826.071.stk.r.unconv.fits&blue=%2Frings.v3.skycell%2F0826%2F071%2Frings.v3.skycell.0826.071.stk.g.unconv.fits",
+            "field": "1183 arcsec square",
+            "surveyGenerated": true,
+            "reviewedSha256": "8ca231b900d990bb51f4b9189a561c1f52e1ab33f1a91f51d700324f4ac9e347",
+            "license": "STScI Pan-STARRS public data use/display permission",
+            "licenseURL": "https://registry.opendata.aws/mast-panstarrs/",
+            "rightsSource": "https://registry.opendata.aws/mast-panstarrs/",
+            "conditions": "Existing 709 and later audits confirmed explicit use/reproduce/public-display grant; royalty-free nonexclusive nontransferable grant should not be restated as unrestricted CC or sublicense. Link provider policy; source acknowledgment and no implication of endorsement."
+          }
+        ]
+      },
+      "oldCheck": {
+        "abell": 29,
+        "url": "https://ps1images.stsci.edu/cgi-bin/fitscut.cgi?ra=130.07884&dec=-20.91007&size=4732&output_size=640&format=jpg&red=%2Frings.v3.skycell%2F0826%2F071%2Frings.v3.skycell.0826.071.stk.i.unconv.fits&green=%2Frings.v3.skycell%2F0826%2F071%2Frings.v3.skycell.0826.071.stk.r.unconv.fits&blue=%2Frings.v3.skycell%2F0826%2F071%2Frings.v3.skycell.0826.071.stk.g.unconv.fits",
+        "size": [
+          640,
+          640
+        ],
+        "sha": "8ca231b900d990bb51f4b9189a561c1f52e1ab33f1a91f51d700324f4ac9e347",
+        "credit": "Pan-STARRS1 Surveys / PS1 Science Consortium / STScI MAST · public data use https://registry.opendata.aws/mast-panstarrs/ · original cutout rendering",
+        "source": "https://registry.opendata.aws/mast-panstarrs/"
+      },
+      "candidate": {
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=896&height=896&projection=TAN&ra=130.07884&dec=-20.91007&fov=0.25&coordsys=icrs&format=jpg",
+        "size": [
+          896,
+          896
+        ],
+        "sha": "edf9fc69c00ab998c15d0e7709dc59b4269f8988f4f9ee30f756ea5b75038dee",
+        "negative": "NSNS same field returned uniformly black; excluded"
+      },
+      "galleryMeta": {
+        "katalogbezeichnungen": "Abell 29, PN G244.5+12.5, PK 244+12.1",
+        "ra_koordinaten": "08h 40m 18.9s",
+        "dec_koordinaten": "-20° 54' 36.6''",
+        "bildskalierung": "1''/pixel",
+        "sichtfeldbreite": "40'",
+        "sichtfeldhoehe": "30'"
+      },
+      "authorUrl": "http://www.wikisky.org/",
+      "decision": "replace_primary",
+      "reason": "旧PS1単一skycellに上端白帯、NSNSは全黒。CDS PS1 HiPS全タイルTANで中心の緑色円弧、周辺欠損なし。飽和星周囲アーティファクトはあるが星雲は明瞭。",
+      "orientation": {
+        "status": "verified north-up/east-left",
+        "rotationDegrees": 0,
+        "flip": false,
+        "evidence": "CDS HiPS2FITS identical field format=fits header: CTYPE1 RA---TAN, CTYPE2 DEC--TAN; CDELT1=-0.0002790182998192 deg/px, CDELT2=+0.00027901829981921; no off-diagonal PC/CD, CRPIX1/2=448, CRVAL1/2=130.07884,-20.91007, RADESYS=ICRS. JPEG display uses standard FITS row inversion; native cutout no transformation."
+      },
+      "newAsset": {
+        "abell": 29,
+        "blob": "5733275f25505c7a2ab4e5f6e5ca7502e62c0a02",
+        "file": "c29ps1.jpg",
+        "size": [
+          896,
+          896
+        ],
+        "new_sha256": "edf9fc69c00ab998c15d0e7709dc59b4269f8988f4f9ee30f756ea5b75038dee",
+        "bytes": 135643,
+        "path": "assets/pnmap-abell-quality-20261229/HASH-798.jpg"
+      },
+      "identity": {
+        "centerFromHash": true,
+        "ra": 130.07884,
+        "dec": -20.91007,
+        "source": "CDS ICRS TAN direct cutout with 0.25deg field"
+      },
+      "release": {
+        "label": "Abell 29 · PS1 optical color",
+        "credit": "Pan-STARRS1 Surveys / PS1 Science Consortium / STScI MAST · CDS HiPS",
+        "source": "https://registry.opendata.aws/mast-panstarrs/",
+        "url": "assets/pnmap-abell-quality-20261229/HASH-798.jpg",
+        "field": "15′ × 15′",
+        "license": "STScI Pan-STARRS public data use/display permission",
+        "rightsSource": "https://registry.opendata.aws/mast-panstarrs/",
+        "conditions": "Public science data; original CDS HiPS TAN JPEG, unmodified. PS1 consortium and CDS credited.",
+        "originalImageURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=896&height=896&projection=TAN&ra=130.07884&dec=-20.91007&fov=0.25&coordsys=icrs&format=jpg",
+        "reviewedSha256": "edf9fc69c00ab998c15d0e7709dc59b4269f8988f4f9ee30f756ea5b75038dee",
+        "surveyGenerated": true,
+        "representativeExcluded": false,
+        "starFieldFallback": false,
+        "morphologyReview": {
+          "date": "2026-12-29",
+          "decision": "representative",
+          "evidence": "dot-abell-batch2-20261229.json",
+          "visualReason": "旧PS1単一skycellに上端白帯、NSNSは全黒。CDS PS1 HiPS全タイルTANで中心の緑色円弧、周辺欠損なし。飽和星周囲アーティファクトはあるが星雲は明瞭。"
+        },
+        "orientation": {
+          "status": "verified north-up/east-left",
+          "rotationDegrees": 0,
+          "flip": false,
+          "evidence": "CDS HiPS2FITS identical field format=fits header: CTYPE1 RA---TAN, CTYPE2 DEC--TAN; CDELT1=-0.0002790182998192 deg/px, CDELT2=+0.00027901829981921; no off-diagonal PC/CD, CRPIX1/2=448, CRVAL1/2=130.07884,-20.91007, RADESYS=ICRS. JPEG display uses standard FITS row inversion; native cutout no transformation."
+        }
+      },
+      "proposedProfile": {
+        "fov": 0.36021,
+        "size": 896,
+        "surveys": [
+          "release",
+          "dss-red",
+          "panstarrs"
+        ],
+        "limited": true,
+        "releases": [
+          {
+            "label": "Abell 29 · PS1 optical color",
+            "credit": "Pan-STARRS1 Surveys / PS1 Science Consortium / STScI MAST · CDS HiPS",
+            "source": "https://registry.opendata.aws/mast-panstarrs/",
+            "url": "assets/pnmap-abell-quality-20261229/HASH-798.jpg",
+            "field": "15′ × 15′",
+            "license": "STScI Pan-STARRS public data use/display permission",
+            "rightsSource": "https://registry.opendata.aws/mast-panstarrs/",
+            "conditions": "Public science data; original CDS HiPS TAN JPEG, unmodified. PS1 consortium and CDS credited.",
+            "originalImageURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-i-r-g&width=896&height=896&projection=TAN&ra=130.07884&dec=-20.91007&fov=0.25&coordsys=icrs&format=jpg",
+            "reviewedSha256": "edf9fc69c00ab998c15d0e7709dc59b4269f8988f4f9ee30f756ea5b75038dee",
+            "surveyGenerated": true,
+            "representativeExcluded": false,
+            "starFieldFallback": false,
+            "morphologyReview": {
+              "date": "2026-12-29",
+              "decision": "representative",
+              "evidence": "dot-abell-batch2-20261229.json",
+              "visualReason": "旧PS1単一skycellに上端白帯、NSNSは全黒。CDS PS1 HiPS全タイルTANで中心の緑色円弧、周辺欠損なし。飽和星周囲アーティファクトはあるが星雲は明瞭。"
+            }
+          },
+          {
+            "label": "Abell 29 · Pan-STARRS1 stack i/r/g assigned RGB · 640×640",
+            "credit": "Pan-STARRS1 Surveys / PS1 Science Consortium / STScI MAST · public data use https://registry.opendata.aws/mast-panstarrs/ · original cutout rendering",
+            "source": "https://registry.opendata.aws/mast-panstarrs/",
+            "url": "https://ps1images.stsci.edu/cgi-bin/fitscut.cgi?ra=130.07884&dec=-20.91007&size=4732&output_size=640&format=jpg&red=%2Frings.v3.skycell%2F0826%2F071%2Frings.v3.skycell.0826.071.stk.i.unconv.fits&green=%2Frings.v3.skycell%2F0826%2F071%2Frings.v3.skycell.0826.071.stk.r.unconv.fits&blue=%2Frings.v3.skycell%2F0826%2F071%2Frings.v3.skycell.0826.071.stk.g.unconv.fits",
+            "field": "1183 arcsec square",
+            "surveyGenerated": true,
+            "reviewedSha256": "8ca231b900d990bb51f4b9189a561c1f52e1ab33f1a91f51d700324f4ac9e347",
+            "license": "STScI Pan-STARRS public data use/display permission",
+            "licenseURL": "https://registry.opendata.aws/mast-panstarrs/",
+            "rightsSource": "https://registry.opendata.aws/mast-panstarrs/",
+            "conditions": "Existing 709 and later audits confirmed explicit use/reproduce/public-display grant; royalty-free nonexclusive nontransferable grant should not be restated as unrestricted CC or sublicense. Link provider policy; source acknowledgment and no implication of endorsement."
+          }
+        ]
+      }
+    },
+    {
+      "abell": 30,
+      "hashId": 742,
+      "png": "208.5+33.2",
+      "hashStatus": "T",
+      "ra": 131.72298,
+      "dec": 17.8793,
+      "diameter": [
+        127,
+        127
+      ],
+      "oldProfile": {
+        "fov": 0.1,
+        "size": 896,
+        "surveys": [
+          "release",
+          "legacy",
+          "nsns-ohs",
+          "panstarrs"
+        ],
+        "releases": [
+          {
+            "label": "KPNO Mayall 4m · Hα / [O III] / 610 nm continuum · optical false color · 796×796",
+            "credit": "William P. Blair / Kitt Peak National Observatory; color mix altered by Fabian RRRR · public domain (Commons PD-author) · unchanged rendition",
+            "source": "https://commons.wikimedia.org/wiki/File:Ab30_rgb3.jpg",
+            "url": "https://upload.wikimedia.org/wikipedia/commons/4/40/Ab30_rgb3.jpg",
+            "license": "Public domain",
+            "licenseURL": "https://commons.wikimedia.org/wiki/File:Ab30_rgb3.jpg",
+            "licenseEvidenceURL": "https://commons.wikimedia.org/wiki/File:Ab30_rgb3.jpg"
+          }
+        ]
+      },
+      "oldCheck": {
+        "abell": 30,
+        "url": "https://upload.wikimedia.org/wikipedia/commons/4/40/Ab30_rgb3.jpg",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      "candidate": {
+        "abell": 30,
+        "url": "https://astrobasics.de/wp-content/uploads/2022/07/A0030_PN_G208.533.2_PK_20833.1_Planetarischer_Nebel.jpg",
+        "license_html": "<p><a href=\"https://telescopius.com/pictures/view/94310/by-jerryyyyy?from=dso&dso_id=9439\">Jerryyyyy</a>, <a href=\"https://creativecommons.org/licenses/by-nc-sa/4.0/\">CC BY-NC-SA 4.0</a></p>\n",
+        "source": "https://astrobasics.de/en/gallery/catalogs/abell/#object-10330",
+        "size": [
+          500,
+          500
+        ],
+        "sha": "97c7cf8ea69935ce38fa915c64a7e8c135bab07101b9a60172a8f79361c91077"
+      },
+      "galleryMeta": {
+        "katalogbezeichnungen": "Abell 30, PN G208.5+33.2, PK 208+33.1",
+        "ra_koordinaten": "08h 46m 53.5s",
+        "dec_koordinaten": "+17° 52' 46.4''",
+        "bildskalierung": "1.221''/pixel",
+        "sichtfeldbreite": "10.175''",
+        "sichtfeldhoehe": "10.175''"
+      },
+      "authorUrl": "https://telescopius.com/pictures/view/94310/by-jerryyyyy?from=dso&dso_id=9439",
+      "decision": "replace_primary",
+      "reason": "旧Wikimedia 403。候補は全円形殻と内部の緑色発光核、赤青帯を同時に表示。直接旧比較不可。",
+      "orientation": {
+        "status": "unverified",
+        "rotationDegrees": 0,
+        "flip": false,
+        "evidence": "No independent WCS/compass/fiducial solve of the adopted photographic original; no rotation or flip made."
+      },
+      "newAsset": {
+        "abell": 30,
+        "blob": "cee336c5a3377416918d9510b073a0c9c66b9efb",
+        "from_file": "c30.img",
+        "source_size": [
+          500,
+          500
+        ],
+        "crop_bbox": [
+          110,
+          110,
+          390,
+          390
+        ],
+        "size": [
+          280,
+          280
+        ],
+        "new_sha256": "447b5aa6d72097607bbf788e2b03a9decc9e00bb50021adcbf4cc3936548deb0",
+        "bytes": 27500,
+        "path": "assets/pnmap-abell-quality-20261229/HASH-742.jpg"
+      },
+      "identity": {
+        "galleryRA": 131.7229166666667,
+        "galleryDec": 17.879555555555555,
+        "deltaArcsec": 0.9452429059786717,
+        "designations": "Abell 30, PN G208.5+33.2, PK 208+33.1",
+        "sourcePixelScale": 1.221
+      },
+      "release": {
+        "label": "Abell 30 · optical color",
+        "credit": "Jerryyyyy · CC BY-NC-SA 4.0 · cropped",
+        "source": "https://telescopius.com/pictures/view/94310/by-jerryyyyy?from=dso&dso_id=9439",
+        "url": "assets/pnmap-abell-quality-20261229/HASH-742.jpg",
+        "field": "5.70′ × 5.70′",
+        "license": "CC BY-NC-SA 4.0",
+        "licenseURL": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "rightsSource": "https://astrobasics.de/en/gallery/catalogs/abell/#object-10330",
+        "conditions": "Noncommercial use only; attribution and share-alike; cropped from original without resampling, JPEG encoded; same license applies to derivative.",
+        "originalImageURL": "https://astrobasics.de/wp-content/uploads/2022/07/A0030_PN_G208.533.2_PK_20833.1_Planetarischer_Nebel.jpg",
+        "reviewedSha256": "447b5aa6d72097607bbf788e2b03a9decc9e00bb50021adcbf4cc3936548deb0",
+        "representativeExcluded": false,
+        "starFieldFallback": false,
+        "morphologyReview": {
+          "date": "2026-12-29",
+          "decision": "representative",
+          "evidence": "dot-abell-batch2-20261229.json",
+          "visualReason": "旧Wikimedia 403。候補は全円形殻と内部の緑色発光核、赤青帯を同時に表示。直接旧比較不可。"
+        }
+      },
+      "proposedProfile": {
+        "fov": 0.1,
+        "size": 896,
+        "surveys": [
+          "release",
+          "legacy",
+          "nsns-ohs",
+          "panstarrs"
+        ],
+        "releases": [
+          {
+            "label": "Abell 30 · optical color",
+            "credit": "Jerryyyyy · CC BY-NC-SA 4.0 · cropped",
+            "source": "https://telescopius.com/pictures/view/94310/by-jerryyyyy?from=dso&dso_id=9439",
+            "url": "assets/pnmap-abell-quality-20261229/HASH-742.jpg",
+            "field": "5.70′ × 5.70′",
+            "license": "CC BY-NC-SA 4.0",
+            "licenseURL": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+            "rightsSource": "https://astrobasics.de/en/gallery/catalogs/abell/#object-10330",
+            "conditions": "Noncommercial use only; attribution and share-alike; cropped from original without resampling, JPEG encoded; same license applies to derivative.",
+            "originalImageURL": "https://astrobasics.de/wp-content/uploads/2022/07/A0030_PN_G208.533.2_PK_20833.1_Planetarischer_Nebel.jpg",
+            "reviewedSha256": "447b5aa6d72097607bbf788e2b03a9decc9e00bb50021adcbf4cc3936548deb0",
+            "representativeExcluded": false,
+            "starFieldFallback": false,
+            "morphologyReview": {
+              "date": "2026-12-29",
+              "decision": "representative",
+              "evidence": "dot-abell-batch2-20261229.json",
+              "visualReason": "旧Wikimedia 403。候補は全円形殻と内部の緑色発光核、赤青帯を同時に表示。直接旧比較不可。"
+            }
+          },
+          {
+            "label": "KPNO Mayall 4m · Hα / [O III] / 610 nm continuum · optical false color · 796×796",
+            "credit": "William P. Blair / Kitt Peak National Observatory; color mix altered by Fabian RRRR · public domain (Commons PD-author) · unchanged rendition",
+            "source": "https://commons.wikimedia.org/wiki/File:Ab30_rgb3.jpg",
+            "url": "https://upload.wikimedia.org/wikipedia/commons/4/40/Ab30_rgb3.jpg",
+            "license": "Public domain",
+            "licenseURL": "https://commons.wikimedia.org/wiki/File:Ab30_rgb3.jpg",
+            "licenseEvidenceURL": "https://commons.wikimedia.org/wiki/File:Ab30_rgb3.jpg"
+          }
+        ],
+        "limited": true
+      }
+    },
+    {
+      "abell": 31,
+      "hashId": 761,
+      "png": "219.1+31.2",
+      "hashStatus": "T",
+      "ra": 133.55482,
+      "dec": 8.89806,
+      "diameter": [
+        970,
+        890
+      ],
+      "oldProfile": {
+        "fov": 0.44,
+        "size": 896,
+        "surveys": [
+          "release",
+          "nsns-ha",
+          "nsns-ohs"
+        ],
+        "releases": [
+          {
+            "label": "Mayall 4m · Hα / [S II] / [O III]",
+            "credit": "T.A. Rector (University of Alaska Anchorage) and H. Schweiker (WIYN / NOIRLab / NSF / AURA) · CC BY 4.0",
+            "source": "https://commons.wikimedia.org/wiki/File:Sh2-290_-_Noao-sh2-290.jpg",
+            "url": "https://storage.noirlab.edu/media/archives/images/screen/noao-sh2-290.jpg",
+            "license": "CC BY 4.0",
+            "licenseURL": "https://creativecommons.org/licenses/by/4.0",
+            "licenseEvidenceURL": "https://commons.wikimedia.org/wiki/File:Sh2-290_-_Noao-sh2-290.jpg"
+          }
+        ]
+      },
+      "oldCheck": {
+        "abell": 31,
+        "url": "https://storage.noirlab.edu/media/archives/images/screen/noao-sh2-290.jpg",
+        "size": [
+          1280,
+          1319
+        ],
+        "sha": "d95d2135ae5f6d31454f82416117dd07837f2dc3805ffd3087108b37d47a5e7e",
+        "credit": "T.A. Rector (University of Alaska Anchorage) and H. Schweiker (WIYN / NOIRLab / NSF / AURA) · CC BY 4.0",
+        "source": "https://commons.wikimedia.org/wiki/File:Sh2-290_-_Noao-sh2-290.jpg"
+      },
+      "candidate": null,
+      "galleryMeta": {
+        "katalogbezeichnungen": "Abell 31, Sh2-290, PN G219.1+31.2, PK 219+31.1",
+        "ra_koordinaten": "08h 54m 13.2s",
+        "dec_koordinaten": "+08° 53' 53''",
+        "bildskalierung": "1.895''/pixel",
+        "sichtfeldbreite": "59.092'",
+        "sichtfeldhoehe": "42.859'"
+      },
+      "authorUrl": "https://telescopius.com/pictures/view/81507/deep_sky/Abell/31/planetary-nebula/by-q1960?from=dso&dso_id=9448",
+      "decision": "keep",
+      "reason": "既存NOIRLab、円弧と青い内部・赤い外縁判読良好。",
+      "orientation": {
+        "status": "unverified",
+        "rotationDegrees": 0,
+        "flip": false,
+        "evidence": "No independent WCS/compass/fiducial solve of the adopted photographic original; no rotation or flip made."
+      }
+    },
+    {
+      "abell": 33,
+      "hashId": 786,
+      "png": "238.0+34.8",
+      "hashStatus": "T",
+      "ra": 144.78799,
+      "dec": -2.80874,
+      "diameter": [
+        272,
+        268
+      ],
+      "oldProfile": {
+        "fov": 0.15,
+        "size": 896,
+        "surveys": [
+          "release",
+          "sdss",
+          "dss-color"
+        ],
+        "releases": [
+          {
+            "label": "VLT FORS2 · B / V / R / Hα / [O III]",
+            "credit": "ESO · CC BY 4.0 · CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+            "source": "https://eso.org/public/images/eso1412a/",
+            "url": "https://cdn.eso.org/images/screen/eso1412a.jpg",
+            "field": "7.22′ × 7.25′",
+            "license": "CC BY 4.0",
+            "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+            "licenseEvidenceURL": "https://eso.org/public/images/eso1412a/"
+          }
+        ]
+      },
+      "oldCheck": {
+        "abell": 33,
+        "url": "https://cdn.eso.org/images/screen/eso1412a.jpg",
+        "size": [
+          1280,
+          1285
+        ],
+        "sha": "c70c991c960514a1757005bddd5deb99a96a70a0392e8ac6ef2d3118120bfde0",
+        "credit": "ESO · CC BY 4.0 · CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/).",
+        "source": "https://eso.org/public/images/eso1412a/"
+      },
+      "candidate": null,
+      "galleryMeta": {
+        "katalogbezeichnungen": "Abell 33, PN G238.0+34.8, PK 238+34.1",
+        "ra_koordinaten": "09h 39m 09.1s",
+        "dec_koordinaten": "-02° 48' 30.5''",
+        "bildskalierung": "0.675''/pixel",
+        "sichtfeldbreite": "23.209'",
+        "sichtfeldhoehe": "20.025'"
+      },
+      "authorUrl": "https://telescopius.com/pictures/view/40719/deep_sky/Abell/33/planetary-nebula/by-boris_us5wu?from=dso&dso_id=9466",
+      "decision": "keep",
+      "reason": "既存ESO円形青色の殻、中心星や前景明るい星の位置関係明瞭。",
+      "orientation": {
+        "status": "unverified",
+        "rotationDegrees": 0,
+        "flip": false,
+        "evidence": "No independent WCS/compass/fiducial solve of the adopted photographic original; no rotation or flip made."
+      }
+    },
+    {
+      "abell": 34,
+      "hashId": 800,
+      "png": "248.7+29.5",
+      "hashStatus": "T",
+      "ra": 146.39714,
+      "dec": -13.171,
+      "diameter": [
+        290,
+        284
+      ],
+      "oldProfile": {
+        "size": 640,
+        "surveys": [
+          "release"
+        ],
+        "limited": true,
+        "releases": [
+          {
+            "label": "Abell 34 · Peter Goodhew",
+            "credit": "Peter Goodhew",
+            "source": "https://telescopius.com/pictures/view/84178/Abell/34/planetary-nebula/by-petergoodhew",
+            "url": "assets/pnmap-review-20261228/HASH-800-Goodhew-Abell34.jpg",
+            "originalImageURL": "https://astrobasics.de/wp-content/uploads/2022/07/A0034_PN_G248.729.5_PK-24829.1_Planetarischer_Nebel.jpg",
+            "rightsSource": "https://astrobasics.de/en/gallery/catalogs/abell/",
+            "license": "CC BY-NC-SA 4.0",
+            "licenseURL": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+            "conditions": "Non-commercial, attribution, share-alike. Original published gallery image unchanged; center zoom display only. Source author page https://www.imagingdeepspace.com/abell-34.",
+            "field": "33.126′ × 20.948′",
+            "reviewedSha256": "7133367b1a593c46048aa7b370a74eeebee199ed366d5b35ee0c6293cfdc0b69",
+            "representativeExcluded": false,
+            "starFieldFallback": false,
+            "addedAt": "2026-12-27T15:34:00Z",
+            "framing": {
+              "x": 50,
+              "y": 50,
+              "zoom": 2.8
+            }
+          }
+        ]
+      },
+      "oldCheck": {
+        "abell": 34,
+        "url": "https://dopa-gaki.github.io/.github.io/assets/pnmap-review-20261228/HASH-800-Goodhew-Abell34.jpg",
+        "size": [
+          3743,
+          2367
+        ],
+        "sha": "7133367b1a593c46048aa7b370a74eeebee199ed366d5b35ee0c6293cfdc0b69",
+        "credit": "Peter Goodhew",
+        "source": "https://telescopius.com/pictures/view/84178/Abell/34/planetary-nebula/by-petergoodhew"
+      },
+      "candidate": null,
+      "galleryMeta": {
+        "katalogbezeichnungen": "Abell 34, PN G248.7+29.5, PK 248+29.1",
+        "ra_koordinaten": "09h 45m35.3s",
+        "dec_koordinaten": "-13° 10' 15.8''",
+        "bildskalierung": "0.531''/pixel",
+        "sichtfeldbreite": "33.126'",
+        "sichtfeldhoehe": "20.948'"
+      },
+      "authorUrl": "https://telescopius.com/pictures/view/84178/Abell/34/planetary-nebula/by-petergoodhew",
+      "decision": "keep",
+      "reason": "既存Peter Goodhew高画質、既存framing 2.8が実表示を拡大しているため重複crop不要。",
+      "orientation": {
+        "status": "unverified",
+        "rotationDegrees": 0,
+        "flip": false,
+        "evidence": "No independent WCS/compass/fiducial solve of the adopted photographic original; no rotation or flip made."
+      }
+    },
+    {
+      "abell": 36,
+      "hashId": 988,
+      "png": "318.4+41.4",
+      "hashStatus": "T",
+      "ra": 205.17225,
+      "dec": -19.88203,
+      "diameter": [
+        450,
+        315
+      ],
+      "oldProfile": {
+        "fov": 0.325,
+        "size": 896,
+        "surveys": [
+          "release",
+          "legacy",
+          "dss-color"
+        ],
+        "releases": [
+          {
+            "label": "VLT FORS2 · B / V / R / Hα / [O III]",
+            "credit": "ESO · CC BY 4.0 · License: https://creativecommons.org/licenses/by/4.0/",
+            "source": "https://www.eso.org/public/images/eso1902a/",
+            "url": "https://cdn.eso.org/images/screen/eso1902a.jpg",
+            "field": "6.76′ × 7.36′",
+            "license": "CC BY 4.0",
+            "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+            "licenseEvidenceURL": "https://www.eso.org/public/images/eso1902a/"
+          }
+        ]
+      },
+      "oldCheck": {
+        "abell": 36,
+        "url": "https://cdn.eso.org/images/screen/eso1902a.jpg",
+        "size": [
+          1280,
+          1393
+        ],
+        "sha": "c3cb2baeba14bc05906adf0df6febcee2d70e219d1bdbd80b2885d2b5e916528",
+        "credit": "ESO · CC BY 4.0 · License: https://creativecommons.org/licenses/by/4.0/",
+        "source": "https://www.eso.org/public/images/eso1902a/"
+      },
+      "candidate": null,
+      "galleryMeta": {
+        "katalogbezeichnungen": "Abell 36, PN G318.4+41.4, PK 318+41.1",
+        "ra_koordinaten": "13h 40m 41.3s",
+        "dec_koordinaten": "-19° 52' 55.3''",
+        "bildskalierung": "0.237''/pixel",
+        "sichtfeldbreite": "17.365'",
+        "sichtfeldhoehe": "14.544'"
+      },
+      "authorUrl": "https://commons.wikimedia.org/wiki/File:Abell_36_planetary_nebula_in_Schulman_telescope.jpg",
+      "decision": "keep",
+      "reason": "既存ESO赤青フィラメント外縁、中央星・殻明瞭。",
+      "orientation": {
+        "status": "unverified",
+        "rotationDegrees": 0,
+        "flip": false,
+        "evidence": "No independent WCS/compass/fiducial solve of the adopted photographic original; no rotation or flip made."
+      }
+    },
+    {
+      "abell": 37,
+      "hashId": 1019,
+      "png": "326.7+42.2",
+      "hashStatus": "T",
+      "ra": 211.10776,
+      "dec": -17.22801,
+      "diameter": [
+        47,
+        47
+      ],
+      "oldProfile": {
+        "size": 896,
+        "surveys": [
+          "release"
+        ],
+        "limited": true,
+        "releases": [
+          {
+            "label": "IC 972 · 32-inch Schulman RC · RGB · 750×807",
+            "credit": "Adam Block/Mount Lemmon SkyCenter/Steward Observatory/University of Arizona · unchanged 750×807 rendition",
+            "source": "https://commons.wikimedia.org/wiki/File:Ic972s.jpg",
+            "license": "CC BY-SA 3.0 US",
+            "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0/us/",
+            "rightsSource": "https://commons.wikimedia.org/wiki/File:Ic972s.jpg",
+            "reviewedSha256": "13780ff9682507d9e719cf2f08a9b17e4853b26fe0208bf9ba833feaf1fdd513",
+            "field": "8.532′ × 9.18′",
+            "conditions": "Retain original credit, source and CC BY-SA 3.0 US link; only this 750×807 rendition is licensed; unchanged.",
+            "url": "assets/pnmap-quality-original-20261227/HASH-1019.jpg",
+            "addedAt": "2026-12-27T05:05:00Z"
+          },
+          {
+            "label": "OAN-SPM 1.5 m · RGB composite · Fig. 1 lower-right panel (display crop)",
+            "credit": "Federico Soto-Badilla et al. (2026), Preprints.org 202611.2780 v1, Fig. 1 lower-right RGB panel · CC BY 4.0 · cropped from user-provided display screenshot, not full-resolution original; no rescaling or color changes.",
+            "source": "https://www.preprints.org/manuscript/202611.2780",
+            "url": "assets/pnmap-quality-original-20261227/HASH-1019-Fig1-RGB-display-crop.png",
+            "license": "CC BY 4.0",
+            "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+            "licenseEvidenceURL": "https://www.preprints.org/manuscript/202611.2780",
+            "reviewedSha256": "74dd50ee75b7fe0bc435c147f8ea276866e9342b87d742c2bb9b80b34445e967",
+            "conditions": "Keep original article, figure, author and CC BY4.0 link; disclose exact display-panel crop.",
+            "addedAt": "2026-12-27T05:14:00Z"
+          }
+        ]
+      },
+      "oldCheck": {
+        "abell": 37,
+        "url": "https://dopa-gaki.github.io/.github.io/assets/pnmap-quality-original-20261227/HASH-1019.jpg",
+        "size": [
+          750,
+          807
+        ],
+        "sha": "13780ff9682507d9e719cf2f08a9b17e4853b26fe0208bf9ba833feaf1fdd513",
+        "credit": "Adam Block/Mount Lemmon SkyCenter/Steward Observatory/University of Arizona · unchanged 750×807 rendition",
+        "source": "https://commons.wikimedia.org/wiki/File:Ic972s.jpg"
+      },
+      "candidate": null,
+      "galleryMeta": {
+        "katalogbezeichnungen": "Abell 37, IC 972, PN G326.7+42.2, PK 326+42.1",
+        "ra_koordinaten": "14h 04m 25.9s",
+        "dec_koordinaten": "-17° 13' 40.6''",
+        "bildskalierung": "0.683''/pixel",
+        "sichtfeldbreite": "8.532'",
+        "sichtfeldhoehe": "9.18'"
+      },
+      "authorUrl": "https://commons.wikimedia.org/wiki/File:Ic972s.jpg",
+      "decision": "keep_with_framing_suggestion",
+      "reason": "既存Adam Blockカラー良好。既存RGBと論文RGB予備は変更せず、カード表示での中心zoom2.0を候補として提案（別名IC972、過去ユーザー指定色維持）。",
+      "orientation": {
+        "status": "unverified",
+        "rotationDegrees": 0,
+        "flip": false,
+        "evidence": "No independent WCS/compass/fiducial solve of the adopted photographic original; no rotation or flip made."
+      },
+      "framingSuggestion": {
+        "x": 50,
+        "y": 50,
+        "zoom": 2
+      }
+    },
+    {
+      "abell": 38,
+      "hashId": 1132,
+      "png": "346.9+12.4",
+      "hashStatus": "T",
+      "ra": 245.82924,
+      "dec": -31.74971,
+      "diameter": [
+        156,
+        95
+      ],
+      "oldProfile": {
+        "fov": 0.1,
+        "size": 896,
+        "surveys": [
+          "release",
+          "dss-color",
+          "panstarrs"
+        ],
+        "limited": true,
+        "releases": [
+          {
+            "label": "Abell 38 · ESO EFOSC2 Hα/V/[O III] · 808×582 full rendition",
+            "credit": "Solomon Hendrix / ESO EFOSC2 · Hα/V/[O III] color assignment by author · unchanged original rendition",
+            "source": "https://commons.wikimedia.org/wiki/File:Abell_38_-_Kohoutek_1-3.png",
+            "license": "CC BY 2.0 creator rendering",
+            "licenseURL": "https://creativecommons.org/licenses/by/2.0/",
+            "rightsSource": "https://www.flickr.com/photos/theantarcticsun/43821279070/",
+            "secondaryLicense": "ESO Science Archive observing data CC BY 4.0",
+            "secondaryLicenseURL": "https://archive.eso.org/cms/eso-data-access-policy.html",
+            "reviewedSha256": "02db4182994c4bf7197562e01d3bc5caf745038995476030a33483914212efc1",
+            "field": "4.165′ × 3′",
+            "conditions": "Credit creator and ESO original science data; link both rights sources; unchanged full rendition, replacement of formerly resized preview.",
+            "url": "assets/pnmap-quality-original-20261227/HASH-1132.png",
+            "addedAt": "2026-12-27T05:05:00Z"
+          }
+        ]
+      },
+      "oldCheck": {
+        "abell": 38,
+        "url": "https://dopa-gaki.github.io/.github.io/assets/pnmap-quality-original-20261227/HASH-1132.png",
+        "size": [
+          808,
+          582
+        ],
+        "sha": "02db4182994c4bf7197562e01d3bc5caf745038995476030a33483914212efc1",
+        "credit": "Solomon Hendrix / ESO EFOSC2 · Hα/V/[O III] color assignment by author · unchanged original rendition",
+        "source": "https://commons.wikimedia.org/wiki/File:Abell_38_-_Kohoutek_1-3.png"
+      },
+      "candidate": null,
+      "galleryMeta": {
+        "katalogbezeichnungen": "Abell 38, K 1-3, PN G346.9+12.4, PK 346+12.1",
+        "ra_koordinaten": "16h 23m 19s",
+        "dec_koordinaten": "-31° 44' 58.6''",
+        "bildskalierung": "0.309''/pixel",
+        "sichtfeldbreite": "4.165'",
+        "sichtfeldhoehe": "3'"
+      },
+      "authorUrl": "https://www.flickr.com/photos/theantarcticsun/43821279070/in/album-72157701441587681/",
+      "decision": "keep",
+      "reason": "既存EFOSC2カラー全殻、濃淡明瞭。",
+      "orientation": {
+        "status": "unverified",
+        "rotationDegrees": 0,
+        "flip": false,
+        "evidence": "No independent WCS/compass/fiducial solve of the adopted photographic original; no rotation or flip made."
+      }
+    },
+    {
+      "abell": 39,
+      "hashId": 432,
+      "png": "047.0+42.4",
+      "hashStatus": "T",
+      "ra": 246.89056,
+      "dec": 27.90929,
+      "diameter": [
+        162,
+        162
+      ],
+      "oldProfile": {
+        "fov": 0.085,
+        "size": 896,
+        "surveys": [
+          "release",
+          "legacy",
+          "panstarrs",
+          "dss-color"
+        ],
+        "releases": [
+          {
+            "label": "KPNO 0.5m · LRGB",
+            "credit": "KPNO/NOIRLab/NSF/AURA/Ken Hotelling and David Whigham/Flynn Haase · CC BY 4.0 · License: https://creativecommons.org/licenses/by/4.0/",
+            "source": "https://www.astropix.org/image/noirlab/noao-abell39hotelling",
+            "url": "https://www.astropix.org/archive/noirlab/noao-abell39hotelling/noirlab_noao-abell39hotelling_1024.jpg",
+            "field": "23.3′ × 15.5′",
+            "license": "CC BY 4.0",
+            "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+            "licenseEvidenceURL": "https://www.astropix.org/image/noirlab/noao-abell39hotelling"
+          }
+        ]
+      },
+      "oldCheck": {
+        "abell": 39,
+        "url": "https://www.astropix.org/archive/noirlab/noao-abell39hotelling/noirlab_noao-abell39hotelling_1024.jpg",
+        "size": [
+          1024,
+          683
+        ],
+        "sha": "4817ca20ac3cfdf519a78104c9f2e6f57f31c61adb0fd482c3ca7291fa44827b",
+        "credit": "KPNO/NOIRLab/NSF/AURA/Ken Hotelling and David Whigham/Flynn Haase · CC BY 4.0 · License: https://creativecommons.org/licenses/by/4.0/",
+        "source": "https://www.astropix.org/image/noirlab/noao-abell39hotelling"
+      },
+      "candidate": {
+        "abell": 39,
+        "url": "https://astrobasics.de/wp-content/uploads/2022/07/A0039_PN-G047.042.4_PK_04742.1_Planetarischer_Nebel.jpg",
+        "license_html": "<p><a href=\"https://commons.wikimedia.org/wiki/File:Abell39.jpg\">Adam Block</a>, <a href=\"https://creativecommons.org/licenses/by-sa/4.0\">CC BY-SA 4.0</a>, via Wikimedia Commons</p>\n",
+        "source": "https://astrobasics.de/en/gallery/catalogs/abell/#object-10339",
+        "size": [
+          2480,
+          2480
+        ],
+        "sha": "80fd42cfca703074890497b958f65cec07336c6d43ea3c10cfe0efec9488552b"
+      },
+      "galleryMeta": {
+        "katalogbezeichnungen": "Abell 39, PN G047.0+42.4, PK 047+42.1",
+        "ra_koordinaten": "16h 27m 33.7s",
+        "dec_koordinaten": "+27° 54' 33.5''",
+        "bildskalierung": "0.416''/pixel",
+        "sichtfeldbreite": "17.213'",
+        "sichtfeldhoehe": "17.213'"
+      },
+      "authorUrl": "https://commons.wikimedia.org/wiki/File:Abell39.jpg",
+      "decision": "replace_primary",
+      "reason": "現行NOIRLab広角の青い円殻に対し、Adam Block高解像2480px原画の青色周縁・内部が明瞭。Commonsの原画SHA1完全一致、VRT許諾確認。",
+      "orientation": {
+        "status": "unverified",
+        "rotationDegrees": 0,
+        "flip": false,
+        "evidence": "No independent WCS/compass/fiducial solve of the adopted photographic original; no rotation or flip made."
+      },
+      "newAsset": {
+        "abell": 39,
+        "blob": "34e64025c96cdf7997e8d523ecd97faeda44c059",
+        "from_file": "c39.img",
+        "source_size": [
+          2480,
+          2480
+        ],
+        "crop_bbox": [
+          740,
+          740,
+          1740,
+          1740
+        ],
+        "size": [
+          1000,
+          1000
+        ],
+        "new_sha256": "db483dd8dd52c3f9641be578adacb9b7bf8994ca947048ad6745b7178a18a4d8",
+        "bytes": 469462,
+        "path": "assets/pnmap-abell-quality-20261229/HASH-432.jpg"
+      },
+      "identity": {
+        "galleryRA": 246.89041666666665,
+        "galleryDec": 27.909305555555555,
+        "deltaArcsec": 0.4594097583736131,
+        "designations": "Abell 39, PN G047.0+42.4, PK 047+42.1",
+        "sourcePixelScale": 0.416,
+        "originalSHA1": "7aea8ad76e6cab60bf6acda7defbc27f847852ef (exact match Commons file, VRT approved)"
+      },
+      "release": {
+        "label": "Abell 39 · optical color",
+        "credit": "Adam Block · CC BY-SA 4.0 · cropped",
+        "source": "https://commons.wikimedia.org/wiki/File:Abell39.jpg",
+        "url": "assets/pnmap-abell-quality-20261229/HASH-432.jpg",
+        "field": "6.93′ × 6.93′",
+        "license": "CC BY-SA 4.0",
+        "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "rightsSource": "https://commons.wikimedia.org/wiki/File:Abell39.jpg",
+        "conditions": "Attribution and share-alike; cropped from original without resampling, JPEG encoded; same license applies to derivative.",
+        "originalImageURL": "https://astrobasics.de/wp-content/uploads/2022/07/A0039_PN-G047.042.4_PK_04742.1_Planetarischer_Nebel.jpg",
+        "reviewedSha256": "db483dd8dd52c3f9641be578adacb9b7bf8994ca947048ad6745b7178a18a4d8",
+        "representativeExcluded": false,
+        "starFieldFallback": false,
+        "morphologyReview": {
+          "date": "2026-12-29",
+          "decision": "representative",
+          "evidence": "dot-abell-batch2-20261229.json",
+          "visualReason": "現行NOIRLab広角の青い円殻に対し、Adam Block高解像2480px原画の青色周縁・内部が明瞭。Commonsの原画SHA1完全一致、VRT許諾確認。"
+        }
+      },
+      "proposedProfile": {
+        "fov": 0.085,
+        "size": 896,
+        "surveys": [
+          "release",
+          "legacy",
+          "panstarrs",
+          "dss-color"
+        ],
+        "releases": [
+          {
+            "label": "Abell 39 · optical color",
+            "credit": "Adam Block · CC BY-SA 4.0 · cropped",
+            "source": "https://commons.wikimedia.org/wiki/File:Abell39.jpg",
+            "url": "assets/pnmap-abell-quality-20261229/HASH-432.jpg",
+            "field": "6.93′ × 6.93′",
+            "license": "CC BY-SA 4.0",
+            "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "rightsSource": "https://commons.wikimedia.org/wiki/File:Abell39.jpg",
+            "conditions": "Attribution and share-alike; cropped from original without resampling, JPEG encoded; same license applies to derivative.",
+            "originalImageURL": "https://astrobasics.de/wp-content/uploads/2022/07/A0039_PN-G047.042.4_PK_04742.1_Planetarischer_Nebel.jpg",
+            "reviewedSha256": "db483dd8dd52c3f9641be578adacb9b7bf8994ca947048ad6745b7178a18a4d8",
+            "representativeExcluded": false,
+            "starFieldFallback": false,
+            "morphologyReview": {
+              "date": "2026-12-29",
+              "decision": "representative",
+              "evidence": "dot-abell-batch2-20261229.json",
+              "visualReason": "現行NOIRLab広角の青い円殻に対し、Adam Block高解像2480px原画の青色周縁・内部が明瞭。Commonsの原画SHA1完全一致、VRT許諾確認。"
+            }
+          },
+          {
+            "label": "KPNO 0.5m · LRGB",
+            "credit": "KPNO/NOIRLab/NSF/AURA/Ken Hotelling and David Whigham/Flynn Haase · CC BY 4.0 · License: https://creativecommons.org/licenses/by/4.0/",
+            "source": "https://www.astropix.org/image/noirlab/noao-abell39hotelling",
+            "url": "https://www.astropix.org/archive/noirlab/noao-abell39hotelling/noirlab_noao-abell39hotelling_1024.jpg",
+            "field": "23.3′ × 15.5′",
+            "license": "CC BY 4.0",
+            "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+            "licenseEvidenceURL": "https://www.astropix.org/image/noirlab/noao-abell39hotelling"
+          }
+        ],
+        "limited": true
+      }
+    },
+    {
+      "abell": 40,
+      "hashId": 1304,
+      "png": "359.1+15.1",
+      "hashStatus": "T",
+      "ra": 252.14373,
+      "dec": -21.01404,
+      "diameter": [
+        34.3,
+        30.4
+      ],
+      "oldProfile": {
+        "size": 640,
+        "surveys": [
+          "release"
+        ],
+        "limited": true,
+        "releases": [
+          {
+            "label": "Abell 40 · Pan-STARRS1 stack i/r/g assigned RGB · 640×640",
+            "credit": "Pan-STARRS1 Surveys / PS1 Science Consortium / STScI MAST · public data use https://registry.opendata.aws/mast-panstarrs/ · original cutout rendering",
+            "source": "https://registry.opendata.aws/mast-panstarrs/",
+            "url": "assets/pnmap-review-20261229/HASH-1304-remote-stable.jpg",
+            "field": "85.75 arcsec square",
+            "surveyGenerated": true,
+            "reviewedSha256": "f7738d5fd0ef387dd770f55ed8b089778d0d2598b740df2ec1edf6a4b5f5afaa",
+            "license": "STScI Pan-STARRS public data use/display permission",
+            "licenseURL": "https://registry.opendata.aws/mast-panstarrs/",
+            "rightsSource": "https://registry.opendata.aws/mast-panstarrs/",
+            "conditions": "Existing 709 and later audits confirmed explicit use/reproduce/public-display grant; royalty-free nonexclusive nontransferable grant should not be restated as unrestricted CC or sublicense. Link provider policy; source acknowledgment and no implication of endorsement.",
+            "originalImageURL": "https://ps1images.stsci.edu/cgi-bin/fitscut.cgi?ra=252.14373&dec=-21.01404&size=343&output_size=640&format=jpg&red=%2Frings.v3.skycell%2F0855%2F076%2Frings.v3.skycell.0855.076.stk.i.unconv.fits&green=%2Frings.v3.skycell%2F0855%2F076%2Frings.v3.skycell.0855.076.stk.r.unconv.fits&blue=%2Frings.v3.skycell%2F0855%2F076%2Frings.v3.skycell.0855.076.stk.g.unconv.fits",
+            "representativeExcluded": false,
+            "starFieldFallback": false
+          }
+        ],
+        "morphologyReview": {
+          "date": "2026-12-29",
+          "evidence": "pnmap-pn-image-audit/dot-public-list-visual25x-20261229.json",
+          "decision": "stable",
+          "reason": "Distinct blue circular shell"
+        }
+      },
+      "oldCheck": {
+        "abell": 40,
+        "url": "https://dopa-gaki.github.io/.github.io/assets/pnmap-review-20261229/HASH-1304-remote-stable.jpg",
+        "size": [
+          640,
+          640
+        ],
+        "sha": "f7738d5fd0ef387dd770f55ed8b089778d0d2598b740df2ec1edf6a4b5f5afaa",
+        "credit": "Pan-STARRS1 Surveys / PS1 Science Consortium / STScI MAST · public data use https://registry.opendata.aws/mast-panstarrs/ · original cutout rendering",
+        "source": "https://registry.opendata.aws/mast-panstarrs/"
+      },
+      "candidate": {
+        "abell": 40,
+        "url": "https://astrobasics.de/wp-content/uploads/2022/07/A0040_PN_G359.115.1_PK_35915.1_Planetarischer_Nebel.jpg",
+        "license_html": "<p><a href=\"https://telescopius.com/pictures/view/94401/by-jerryyyyy\">Jerryyyyy</a>, <a href=\"https://creativecommons.org/licenses/by-nc-sa/4.0/\">CC BY-NC-SA 4.0</a></p>\n",
+        "source": "https://astrobasics.de/en/gallery/catalogs/abell/#object-10340",
+        "size": [
+          500,
+          500
+        ],
+        "sha": "c93e17a97a7526a6978e5b95c0f8e54c62247d82ffcc56686362547f3339697a"
+      },
+      "galleryMeta": {
+        "katalogbezeichnungen": "Abell 40, PN G359.1+15.1, PK 359+15.1",
+        "ra_koordinaten": "16h 48m 34.5s",
+        "dec_koordinaten": "-21° 00' 50.7''",
+        "bildskalierung": "1.223''/pixel",
+        "sichtfeldbreite": "10.192''",
+        "sichtfeldhoehe": "10.192''"
+      },
+      "authorUrl": "https://telescopius.com/pictures/view/94401/by-jerryyyyy",
+      "decision": "keep",
+      "reason": "旧PS1で青い球殻と中央星、候補灰緑の小さな低解像塊で改善せず。",
+      "orientation": {
+        "status": "unverified",
+        "rotationDegrees": 0,
+        "flip": false,
+        "evidence": "No independent WCS/compass/fiducial solve of the adopted photographic original; no rotation or flip made."
+      }
+    },
+    {
+      "abell": 41,
+      "hashId": 222,
+      "png": "009.6+10.5",
+      "hashStatus": "T",
+      "ra": 262.25815,
+      "dec": -15.21811,
+      "diameter": [
+        20.2,
+        17.3
+      ],
+      "oldProfile": {
+        "fov": 0.03,
+        "size": 896,
+        "surveys": [
+          "release",
+          "dss-color",
+          "panstarrs"
+        ],
+        "limited": true,
+        "releases": [
+          {
+            "label": "ESO VLT/FORS2 · Hα/[O III] + synthetic green · 555×324, author 150% enlargement",
+            "source": "https://commons.wikimedia.org/wiki/File:Abell_41.png",
+            "url": "https://upload.wikimedia.org/wikipedia/commons/f/fd/Abell_41.png",
+            "credit": "Solomon Hendrix / ESO VLT · CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/) · unchanged",
+            "license": "CC BY 2.0",
+            "licenseURL": "https://creativecommons.org/licenses/by/2.0",
+            "licenseEvidenceURL": "https://commons.wikimedia.org/wiki/File:Abell_41.png"
+          }
+        ]
+      },
+      "oldCheck": {
+        "abell": 41,
+        "url": "https://upload.wikimedia.org/wikipedia/commons/f/fd/Abell_41.png",
+        "error": "HTTP Error 403: Forbidden"
+      },
+      "candidate": null,
+      "galleryMeta": {
+        "katalogbezeichnungen": "Abell 41, Sa 2-205, PN G009.6+10.5, PK 009+10.1, Hen 2-236",
+        "ra_koordinaten": "17h 29m 02s",
+        "dec_koordinaten": "-15° 13' 04.5''",
+        "bildskalierung": "0.21''/pixel",
+        "sichtfeldbreite": "8.4''",
+        "sichtfeldhoehe": "6.3''"
+      },
+      "authorUrl": "http://www.wikisky.org/",
+      "decision": "hold_fetch",
+      "reason": "既存Wikimedia 403、WikiSky権利未確証。別の良質・許諾確証画像なし。現行維持、取得不成立を明記。",
+      "orientation": {
+        "status": "unverified",
+        "rotationDegrees": 0,
+        "flip": false,
+        "evidence": "No independent WCS/compass/fiducial solve of the adopted photographic original; no rotation or flip made."
+      }
+    },
+    {
+      "abell": 42,
+      "hashId": 270,
+      "png": "016.0+13.5",
+      "hashStatus": "T",
+      "ra": 262.87112,
+      "dec": -8.31949,
+      "diameter": [
+        60,
+        60
+      ],
+      "oldProfile": {
+        "size": 640,
+        "surveys": [
+          "release"
+        ],
+        "limited": true,
+        "releases": [
+          {
+            "label": "Abell 42 · NSNS DR0.2 [O III] red / Hα green / [S II] blue · 640×640",
+            "credit": "NSNS DR0.2 (S. Ziegenbalg, simg.de), CC BY-NC-SA 4.0, via CDS HiPS · https://creativecommons.org/licenses/by-nc-sa/4.0/ · non-commercial use; unmodified cutout · DOI:10.3847/2515-5172/ad9478 · WHAM data used for background correction and intensity calibration · Stefan Ziegenbalg / Northern Sky Narrowband Survey DR0.2 (NSNS); DOI 10.3847/2515-5172/ad9478",
+            "source": "https://dc.g-vo.org/nsns/q/ohs8/info",
+            "url": "assets/pnmap-review-20261228/HASH-270-remote-stable.png",
+            "field": "2.60′ × 2.60′",
+            "surveyGenerated": true,
+            "reviewedSha256": "41245dd1116ef8022d25ef571d9ad7000b80a97b4aef41c21dece1238ee21536",
+            "license": "CC BY-NC-SA 4.0",
+            "licenseURL": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+            "rightsSource": "https://www.simg.de/nebulae3/dr0_2/",
+            "conditions": "Prior C audit 259d12d official source confirmed. Noncommercial only, derivative maintained under same license, attribution/link/changes; do not extend site licensing to others. No additional restrictions.",
+            "originalImageURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=simg.de%2FP%2FNSNS%2FDR0_2%2Fohs8&width=640&height=640&projection=TAN&ra=262.8711200&dec=-8.3194900&fov=0.043333&coordsys=icrs&format=png",
+            "representativeExcluded": false,
+            "starFieldFallback": false
+          }
+        ],
+        "representativeExcluded": false,
+        "starFieldFallback": false,
+        "morphologyReview": {
+          "date": "2026-12-28",
+          "decision": "stable",
+          "evidence": "pnmap-pn-image-audit/dot-public-list-next25k-audit-20261228.json",
+          "visualReason": "Strong roughly circular Hα/OHS structure; PS1 broadband shows only very faint blue patch."
+        }
+      },
+      "oldCheck": {
+        "abell": 42,
+        "url": "https://dopa-gaki.github.io/.github.io/assets/pnmap-review-20261228/HASH-270-remote-stable.png",
+        "size": [
+          640,
+          640
+        ],
+        "sha": "41245dd1116ef8022d25ef571d9ad7000b80a97b4aef41c21dece1238ee21536",
+        "credit": "NSNS DR0.2 (S. Ziegenbalg, simg.de), CC BY-NC-SA 4.0, via CDS HiPS · https://creativecommons.org/licenses/by-nc-sa/4.0/ · non-commercial use; unmodified cutout · DOI:10.3847/2515-5172/ad9478 · WHAM data used for background correction and intensity calibration · Stefan Ziegenbalg / Northern Sky Narrowband Survey DR0.2 (NSNS); DOI 10.3847/2515-5172/ad9478",
+        "source": "https://dc.g-vo.org/nsns/q/ohs8/info"
+      },
+      "candidate": {
+        "abell": 42,
+        "url": "https://astrobasics.de/wp-content/uploads/2022/07/A0042_PN_G016.013.5_PK_01613.1_Planetarischer_Nebel.jpg",
+        "license_html": "<p><a href=\"https://telescopius.com/pictures/view/94413/by-jerryyyyy?from=dso&dso_id=9227\">Jerryyyyy</a>, <a href=\"https://creativecommons.org/licenses/by-nc-sa/4.0/\">CC BY-NC-SA 4.0</a></p>\n",
+        "source": "https://astrobasics.de/en/gallery/catalogs/abell/#object-10342",
+        "size": [
+          500,
+          500
+        ],
+        "sha": "057a841a0deede78f94feb49b5c7aa3b175d5563c4f31a70975b44b9017db236"
+      },
+      "galleryMeta": {
+        "katalogbezeichnungen": "Abell 42, PN G016.0+13.5, PK 016+13.1",
+        "ra_koordinaten": "17h 31m 29.1s",
+        "dec_koordinaten": "-08° 19' 09.9''",
+        "bildskalierung": "1.222''/pixel",
+        "sichtfeldbreite": "10.183'",
+        "sichtfeldhoehe": "10.183'"
+      },
+      "authorUrl": "https://telescopius.com/pictures/view/94413/by-jerryyyyy?from=dso&dso_id=9227",
+      "decision": "replace_primary",
+      "reason": "旧NSNS飽和する橙色のぼけた円に対し候補灰緑色円と輪郭、シャープな周囲星。不鮮明だがノイズ色斑少なく判読改善。",
+      "orientation": {
+        "status": "unverified",
+        "rotationDegrees": 0,
+        "flip": false,
+        "evidence": "No independent WCS/compass/fiducial solve of the adopted photographic original; no rotation or flip made."
+      },
+      "newAsset": {
+        "abell": 42,
+        "blob": "9154a0176cefed3950786529b8f9d7f2679c0dd1",
+        "from_file": "c42.img",
+        "source_size": [
+          500,
+          500
+        ],
+        "crop_bbox": [
+          145,
+          145,
+          355,
+          355
+        ],
+        "size": [
+          210,
+          210
+        ],
+        "new_sha256": "20a666d1b65c117d75060353c07775758f897572c3fc1ba83b730a9612a9cad5",
+        "bytes": 16047,
+        "path": "assets/pnmap-abell-quality-20261229/HASH-270.jpg"
+      },
+      "identity": {
+        "galleryRA": 262.87125,
+        "galleryDec": -8.319416666666667,
+        "deltaArcsec": 0.5330426928043602,
+        "designations": "Abell 42, PN G016.0+13.5, PK 016+13.1",
+        "sourcePixelScale": 1.222
+      },
+      "release": {
+        "label": "Abell 42 · optical color",
+        "credit": "Jerryyyyy · CC BY-NC-SA 4.0 · cropped",
+        "source": "https://telescopius.com/pictures/view/94413/by-jerryyyyy?from=dso&dso_id=9227",
+        "url": "assets/pnmap-abell-quality-20261229/HASH-270.jpg",
+        "field": "4.28′ × 4.28′",
+        "license": "CC BY-NC-SA 4.0",
+        "licenseURL": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "rightsSource": "https://astrobasics.de/en/gallery/catalogs/abell/#object-10342",
+        "conditions": "Noncommercial use only; attribution and share-alike; cropped from original without resampling, JPEG encoded; same license applies to derivative.",
+        "originalImageURL": "https://astrobasics.de/wp-content/uploads/2022/07/A0042_PN_G016.013.5_PK_01613.1_Planetarischer_Nebel.jpg",
+        "reviewedSha256": "20a666d1b65c117d75060353c07775758f897572c3fc1ba83b730a9612a9cad5",
+        "representativeExcluded": false,
+        "starFieldFallback": false,
+        "morphologyReview": {
+          "date": "2026-12-29",
+          "decision": "representative",
+          "evidence": "dot-abell-batch2-20261229.json",
+          "visualReason": "旧NSNS飽和する橙色のぼけた円に対し候補灰緑色円と輪郭、シャープな周囲星。不鮮明だがノイズ色斑少なく判読改善。"
+        }
+      },
+      "proposedProfile": {
+        "size": 640,
+        "surveys": [
+          "release"
+        ],
+        "limited": true,
+        "releases": [
+          {
+            "label": "Abell 42 · optical color",
+            "credit": "Jerryyyyy · CC BY-NC-SA 4.0 · cropped",
+            "source": "https://telescopius.com/pictures/view/94413/by-jerryyyyy?from=dso&dso_id=9227",
+            "url": "assets/pnmap-abell-quality-20261229/HASH-270.jpg",
+            "field": "4.28′ × 4.28′",
+            "license": "CC BY-NC-SA 4.0",
+            "licenseURL": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+            "rightsSource": "https://astrobasics.de/en/gallery/catalogs/abell/#object-10342",
+            "conditions": "Noncommercial use only; attribution and share-alike; cropped from original without resampling, JPEG encoded; same license applies to derivative.",
+            "originalImageURL": "https://astrobasics.de/wp-content/uploads/2022/07/A0042_PN_G016.013.5_PK_01613.1_Planetarischer_Nebel.jpg",
+            "reviewedSha256": "20a666d1b65c117d75060353c07775758f897572c3fc1ba83b730a9612a9cad5",
+            "representativeExcluded": false,
+            "starFieldFallback": false,
+            "morphologyReview": {
+              "date": "2026-12-29",
+              "decision": "representative",
+              "evidence": "dot-abell-batch2-20261229.json",
+              "visualReason": "旧NSNS飽和する橙色のぼけた円に対し候補灰緑色円と輪郭、シャープな周囲星。不鮮明だがノイズ色斑少なく判読改善。"
+            }
+          },
+          {
+            "label": "Abell 42 · NSNS DR0.2 [O III] red / Hα green / [S II] blue · 640×640",
+            "credit": "NSNS DR0.2 (S. Ziegenbalg, simg.de), CC BY-NC-SA 4.0, via CDS HiPS · https://creativecommons.org/licenses/by-nc-sa/4.0/ · non-commercial use; unmodified cutout · DOI:10.3847/2515-5172/ad9478 · WHAM data used for background correction and intensity calibration · Stefan Ziegenbalg / Northern Sky Narrowband Survey DR0.2 (NSNS); DOI 10.3847/2515-5172/ad9478",
+            "source": "https://dc.g-vo.org/nsns/q/ohs8/info",
+            "url": "assets/pnmap-review-20261228/HASH-270-remote-stable.png",
+            "field": "2.60′ × 2.60′",
+            "surveyGenerated": true,
+            "reviewedSha256": "41245dd1116ef8022d25ef571d9ad7000b80a97b4aef41c21dece1238ee21536",
+            "license": "CC BY-NC-SA 4.0",
+            "licenseURL": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+            "rightsSource": "https://www.simg.de/nebulae3/dr0_2/",
+            "conditions": "Prior C audit 259d12d official source confirmed. Noncommercial only, derivative maintained under same license, attribution/link/changes; do not extend site licensing to others. No additional restrictions.",
+            "originalImageURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=simg.de%2FP%2FNSNS%2FDR0_2%2Fohs8&width=640&height=640&projection=TAN&ra=262.8711200&dec=-8.3194900&fov=0.043333&coordsys=icrs&format=png",
+            "representativeExcluded": false,
+            "starFieldFallback": false
+          }
+        ],
+        "representativeExcluded": false,
+        "starFieldFallback": false,
+        "morphologyReview": {
+          "date": "2026-12-28",
+          "decision": "stable",
+          "evidence": "pnmap-pn-image-audit/dot-public-list-next25k-audit-20261228.json",
+          "visualReason": "Strong roughly circular Hα/OHS structure; PS1 broadband shows only very faint blue patch."
+        }
+      }
+    },
+    {
+      "abell": 43,
+      "hashId": 383,
+      "png": "036.0+17.6",
+      "hashStatus": "T",
+      "ra": 268.38446,
+      "dec": 10.62326,
+      "diameter": [
+        80,
+        80
+      ],
+      "oldProfile": {
+        "fov": 0.05778,
+        "size": 896,
+        "surveys": [
+          "release",
+          "panstarrs",
+          "dss-color"
+        ],
+        "releases": [
+          {
+            "label": "KPNO · optical color",
+            "credit": "KPNO/NOIRLab/NSF/AURA/Ed Walendowski/Adam Block · CC BY 4.0 · License: https://creativecommons.org/licenses/by/4.0/",
+            "source": "https://www.astropix.org/image/noirlab/noao-abell43walendowski",
+            "url": "https://www.astropix.org/archive/noirlab/noao-abell43walendowski/noirlab_noao-abell43walendowski_1024.jpg",
+            "field": "9.4′ × 7.9′",
+            "license": "CC BY 4.0",
+            "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+            "licenseEvidenceURL": "https://www.astropix.org/image/noirlab/noao-abell43walendowski"
+          }
+        ]
+      },
+      "oldCheck": {
+        "abell": 43,
+        "url": "https://www.astropix.org/archive/noirlab/noao-abell43walendowski/noirlab_noao-abell43walendowski_1024.jpg",
+        "size": [
+          1024,
+          851
+        ],
+        "sha": "12adaed49f780255f1eddf2bdfc67f115180bcaf4929c9680295f1d9f42298e4",
+        "credit": "KPNO/NOIRLab/NSF/AURA/Ed Walendowski/Adam Block · CC BY 4.0 · License: https://creativecommons.org/licenses/by/4.0/",
+        "source": "https://www.astropix.org/image/noirlab/noao-abell43walendowski"
+      },
+      "candidate": {
+        "abell": 43,
+        "url": "https://astrobasics.de/wp-content/uploads/2022/07/A0043_PN_G036.017.6_PK_03617.1_Planetarischer_Nebel.jpg",
+        "license_html": "<p><a href=\"https://telescopius.com/pictures/view/61991/deep_sky/by-jerryyyyy?from=dso&dso_id=9278\">Jerryyyyy</a>, <a href=\"https://creativecommons.org/licenses/by-nc-sa/4.0/\">CC BY-NC-SA 4.0</a></p>\n",
+        "source": "https://astrobasics.de/en/gallery/catalogs/abell/#object-10343",
+        "size": [
+          500,
+          500
+        ],
+        "sha": "80ec4da11ec70a3fcbf7fd8bce82c9ae1588021b8a994405ce173de59f62b675"
+      },
+      "galleryMeta": {
+        "katalogbezeichnungen": "Abell 43, PN G036.0+17.6, PK 036+17.1",
+        "ra_koordinaten": "17h 53m 32.3s",
+        "dec_koordinaten": "+10° 37' 24.2''",
+        "bildskalierung": "1.22''/pixel",
+        "sichtfeldbreite": "10.167''",
+        "sichtfeldhoehe": "10.167''"
+      },
+      "authorUrl": "https://telescopius.com/pictures/view/61991/deep_sky/by-jerryyyyy?from=dso&dso_id=9278",
+      "decision": "replace_primary",
+      "reason": "旧KPNO原画像を中央350px角に切り出し、細い青緑ネットワークと全外縁が明瞭。候補専用写真は小さく元画素少なく現行採用。",
+      "orientation": {
+        "status": "unverified",
+        "rotationDegrees": 0,
+        "flip": false,
+        "evidence": "No independent WCS/compass/fiducial solve of the adopted photographic original; no rotation or flip made."
+      },
+      "newAsset": {
+        "abell": 43,
+        "blob": "ddc3a29dc1631dab46db1944341b7a7b6ce2dd40",
+        "file": "oldcrop43.jpg",
+        "size": [
+          350,
+          350
+        ],
+        "new_sha256": "9ae9e7d381cdb2899c02e0b84453b32514c9ae33dab5904a0e16112768e14456",
+        "bytes": 46648,
+        "path": "assets/pnmap-abell-quality-20261229/HASH-383.jpg"
+      },
+      "identity": {
+        "source": "https://www.astropix.org/image/noirlab/noao-abell43walendowski",
+        "existingImage": true,
+        "cropBBox": [
+          337,
+          250,
+          687,
+          600
+        ]
+      },
+      "release": {
+        "label": "Abell 43 · KPNO optical color",
+        "credit": "KPNO/NOIRLab/NSF/AURA/Ed Walendowski/Adam Block · CC BY 4.0 · License: https://creativecommons.org/licenses/by/4.0/ · center crop",
+        "source": "https://www.astropix.org/image/noirlab/noao-abell43walendowski",
+        "url": "assets/pnmap-abell-quality-20261229/HASH-383.jpg",
+        "field": "3.21′ × 3.25′",
+        "license": "CC BY 4.0",
+        "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseEvidenceURL": "https://www.astropix.org/image/noirlab/noao-abell43walendowski",
+        "originalImageURL": "https://www.astropix.org/archive/noirlab/noao-abell43walendowski/noirlab_noao-abell43walendowski_1024.jpg",
+        "reviewedSha256": "9ae9e7d381cdb2899c02e0b84453b32514c9ae33dab5904a0e16112768e14456",
+        "conditions": "CC BY 4.0; original KPNO/NOIRLab photographer attribution retained; central 350px crop without upsampling, JPEG encoded.",
+        "representativeExcluded": false,
+        "starFieldFallback": false,
+        "morphologyReview": {
+          "date": "2026-12-29",
+          "decision": "representative",
+          "evidence": "dot-abell-batch2-20261229.json",
+          "visualReason": "旧KPNO原画像を中央350px角に切り出し、細い青緑ネットワークと全外縁が明瞭。候補専用写真は小さく元画素少なく現行採用。"
+        }
+      },
+      "proposedProfile": {
+        "fov": 0.05778,
+        "size": 896,
+        "surveys": [
+          "release",
+          "panstarrs",
+          "dss-color"
+        ],
+        "releases": [
+          {
+            "label": "Abell 43 · KPNO optical color",
+            "credit": "KPNO/NOIRLab/NSF/AURA/Ed Walendowski/Adam Block · CC BY 4.0 · License: https://creativecommons.org/licenses/by/4.0/ · center crop",
+            "source": "https://www.astropix.org/image/noirlab/noao-abell43walendowski",
+            "url": "assets/pnmap-abell-quality-20261229/HASH-383.jpg",
+            "field": "3.21′ × 3.25′",
+            "license": "CC BY 4.0",
+            "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+            "licenseEvidenceURL": "https://www.astropix.org/image/noirlab/noao-abell43walendowski",
+            "originalImageURL": "https://www.astropix.org/archive/noirlab/noao-abell43walendowski/noirlab_noao-abell43walendowski_1024.jpg",
+            "reviewedSha256": "9ae9e7d381cdb2899c02e0b84453b32514c9ae33dab5904a0e16112768e14456",
+            "conditions": "CC BY 4.0; original KPNO/NOIRLab photographer attribution retained; central 350px crop without upsampling, JPEG encoded.",
+            "representativeExcluded": false,
+            "starFieldFallback": false,
+            "morphologyReview": {
+              "date": "2026-12-29",
+              "decision": "representative",
+              "evidence": "dot-abell-batch2-20261229.json",
+              "visualReason": "旧KPNO原画像を中央350px角に切り出し、細い青緑ネットワークと全外縁が明瞭。候補専用写真は小さく元画素少なく現行採用。"
+            }
+          },
+          {
+            "label": "KPNO · optical color",
+            "credit": "KPNO/NOIRLab/NSF/AURA/Ed Walendowski/Adam Block · CC BY 4.0 · License: https://creativecommons.org/licenses/by/4.0/",
+            "source": "https://www.astropix.org/image/noirlab/noao-abell43walendowski",
+            "url": "https://www.astropix.org/archive/noirlab/noao-abell43walendowski/noirlab_noao-abell43walendowski_1024.jpg",
+            "field": "9.4′ × 7.9′",
+            "license": "CC BY 4.0",
+            "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+            "licenseEvidenceURL": "https://www.astropix.org/image/noirlab/noao-abell43walendowski"
+          }
+        ],
+        "limited": true
+      }
+    },
+    {
+      "abell": 44,
+      "hashId": 268,
+      "png": "015.6-03.0",
+      "hashStatus": "T",
+      "ra": 277.545,
+      "dec": -16.7557,
+      "diameter": [
+        67,
+        47
+      ],
+      "oldProfile": {
+        "size": 640,
+        "surveys": [
+          "release"
+        ],
+        "limited": true,
+        "releases": [
+          {
+            "label": "Abell 44 · VPHAS+ DR4 Hα · reviewed survey cutout · 640×640 · mottled elliptical shell with bright knots",
+            "credit": "VPHAS+ collaboration / ESO Science Archive Facility (DOI 10.18727/archive/65) · CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) · CDS / CNRS / Université de Strasbourg HiPS (ODbL 1.0; https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&fmt=html&get=record) · TAN cutout, no additional processing",
+            "source": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&fmt=html&get=record",
+            "url": "assets/pnmap-review-20261228/HASH-268-remote-stable.png",
+            "field": "2.90′ × 2.90′",
+            "surveyGenerated": true,
+            "reviewedSha256": "f9ab07d56bbd35a047cfd6ebf5979ed33eebf93f3e0459fbdfa749c76a5e7de6",
+            "license": "CC BY 4.0",
+            "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+            "rightsSource": "https://archive.eso.org/cms/eso-data-access-policy.html",
+            "conditions": "Prior audit 7ccc5df and ESO official policy verified. Credit original provenance, link license, indicate changes; preserve FITS file headers if redistributing FITS. Do not confuse ODbL with original images.",
+            "secondaryLicense": "CDS HiPS ODbL 1.0 (data structure, separate from original image)",
+            "secondaryLicenseURL": "https://opendatacommons.org/licenses/odbl/1-0/",
+            "originalImageURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&width=640&height=640&projection=TAN&ra=277.5450000&dec=-16.7557000&fov=0.048389&coordsys=icrs&format=png",
+            "representativeExcluded": false,
+            "starFieldFallback": false
+          }
+        ],
+        "representativeExcluded": false,
+        "starFieldFallback": false,
+        "morphologyReview": {
+          "date": "2026-12-28",
+          "evidence": "visual inspection and alternate survey comparison",
+          "reason": "Central shell with mottled filaments and discrete rim."
+        }
+      },
+      "oldCheck": {
+        "abell": 44,
+        "url": "https://dopa-gaki.github.io/.github.io/assets/pnmap-review-20261228/HASH-268-remote-stable.png",
+        "size": [
+          640,
+          640
+        ],
+        "sha": "f9ab07d56bbd35a047cfd6ebf5979ed33eebf93f3e0459fbdfa749c76a5e7de6",
+        "credit": "VPHAS+ collaboration / ESO Science Archive Facility (DOI 10.18727/archive/65) · CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) · CDS / CNRS / Université de Strasbourg HiPS (ODbL 1.0; https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&fmt=html&get=record) · TAN cutout, no additional processing",
+        "source": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&fmt=html&get=record"
+      },
+      "candidate": {
+        "abell": 44,
+        "url": "https://astrobasics.de/wp-content/uploads/2022/07/A0044_PN_G015.6-03.0_PK_015-03.1_Planetarischer_Nebel.jpg",
+        "license_html": "<p><a href=\"https://telescopius.com/pictures/view/94435/by-jerryyyyy?from=dso&dso_id=9221\">Jerryyyyy</a>, <a href=\"https://creativecommons.org/licenses/by-nc-sa/4.0/\">CC BY-NC-SA 4.0</a></p>\n",
+        "source": "https://astrobasics.de/en/gallery/catalogs/abell/#object-10344",
+        "size": [
+          500,
+          500
+        ],
+        "sha": "8d1892d3aab927b13adc3e8cfb1e65e82e6356bc07e26040f43a7130e3c79a57"
+      },
+      "galleryMeta": {
+        "katalogbezeichnungen": "Abell 44, PN G015.6-03.0, PK 015-03.1",
+        "ra_koordinaten": "18h 30m 11.2s",
+        "dec_koordinaten": "-16° 45' 26.3''",
+        "bildskalierung": "1.222''/pixel",
+        "sichtfeldbreite": "10.183''",
+        "sichtfeldhoehe": "10.183''"
+      },
+      "authorUrl": "https://telescopius.com/pictures/view/94435/by-jerryyyyy?from=dso&dso_id=9221",
+      "decision": "keep",
+      "reason": "旧VPHAS Hαは環の細部・濃淡・外縁が明瞭。候補カラーはピンク色だが中心明るく低解像、現行維持。",
+      "orientation": {
+        "status": "unverified",
+        "rotationDegrees": 0,
+        "flip": false,
+        "evidence": "No independent WCS/compass/fiducial solve of the adopted photographic original; no rotation or flip made."
+      }
+    }
+  ]
+}
