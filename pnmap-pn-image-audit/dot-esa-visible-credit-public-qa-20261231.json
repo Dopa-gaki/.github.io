@@ -1,0 +1,194 @@
+{
+  "title": "ESA mandatory credit public UI and all candidate-form function QA",
+  "date": "2026-12-31",
+  "commit": "927ee829ef626c8a31df5f98edb71e7b1a591b59",
+  "publicBuild": {
+    "marker": true,
+    "node": 0,
+    "appGit": "7ff547cc84795a9d127fa7f9772559d3b84de470"
+  },
+  "actualPublicUI": {
+    "primaryESA": 60,
+    "featuredM76": 1,
+    "all61Correct": true,
+    "ids": [
+      23,
+      94,
+      123,
+      231,
+      301,
+      322,
+      325,
+      349,
+      378,
+      411,
+      483,
+      496,
+      509,
+      512,
+      542,
+      559,
+      561,
+      567,
+      568,
+      577,
+      595,
+      623,
+      629,
+      648,
+      671,
+      676,
+      724,
+      725,
+      730,
+      752,
+      755,
+      780,
+      796,
+      826,
+      858,
+      880,
+      912,
+      947,
+      955,
+      965,
+      990,
+      1004,
+      1035,
+      1046,
+      1052,
+      1058,
+      1080,
+      1094,
+      1221,
+      1309,
+      4120,
+      4428,
+      7216,
+      7244,
+      7583,
+      7616,
+      7706,
+      224,
+      840,
+      1097,
+      662
+    ],
+    "each": "Actual selected HASH correct, list image ready and loaded, one visible linked credit per list and detail, strings and URLs matched, detail disclosure closed by default, photoCredit contained field only.",
+    "nonESAPrimaryWithESASecondary": [
+      {
+        "id": 389,
+        "source": "https://upload.wikimedia.org/wikipedia/commons/a/af/NGC_6790.png",
+        "width": 657,
+        "ESAVisible": false
+      },
+      {
+        "id": 918,
+        "source": "NASA official non-ESA artwork primary",
+        "canvas": 1200,
+        "ESAVisible": false
+      }
+    ],
+    "switchTest": {
+      "id": 1097,
+      "from": "auto ESA/Webb",
+      "to": "DSS2 color: no ESA credit",
+      "back": "auto: one ESA credit; disclosure closed"
+    },
+    "legacyUnchanged": {
+      "id": 1245,
+      "listLegacy": 1,
+      "detailLegacy": true,
+      "ESA": 0
+    },
+    "openDetails": {
+      "id": 325,
+      "creditOutside": true,
+      "inside": "0.54′ × 0.55′; license CC BY 4.0 only"
+    },
+    "longCredit": {
+      "id": 411,
+      "listWidth": 542,
+      "listHeight": 34.78125,
+      "detailWidth": 304,
+      "detailHeight": 69.5625,
+      "detailScrollWidth": 304,
+      "screenshotVisuallyChecked": true
+    }
+  },
+  "allCandidateFunctionTests": {
+    "count": 72,
+    "list72": true,
+    "detail72": true,
+    "duplicateCleanup": true,
+    "normalSourceSwitchClears": true,
+    "scope": "Actual published credit functions run in isolated DOM mock, with exact per-release candidate data; not a claim of live UI for dormant fallback-only candidates. The existing production UI automatically chooses the first usable release and has no direct fallback image picker. Ten secondary releases plus M57 alternate featured artwork are verified mapping/function tests only; all currently user-visible primary ESA images verified live.",
+    "unselectable": [
+      {
+        "id": 389,
+        "i": 2,
+        "source": "https://esahubble.org/images/opo9738c19/"
+      },
+      {
+        "id": 918,
+        "i": 1,
+        "source": "https://esahubble.org/images/opo9738c12/"
+      },
+      {
+        "id": 1046,
+        "i": 1,
+        "source": "https://esahubble.org/images/heic2020c/"
+      },
+      {
+        "id": 7216,
+        "i": 1,
+        "source": "https://esahubble.org/images/opo0009h/"
+      },
+      {
+        "id": 7583,
+        "i": 1,
+        "source": "https://esahubble.org/images/opo0009g/"
+      },
+      {
+        "id": 7616,
+        "i": 1,
+        "source": "https://esahubble.org/images/opo0009e/"
+      },
+      {
+        "id": 7706,
+        "i": 1,
+        "source": "https://esahubble.org/images/opo0009c/"
+      },
+      {
+        "id": 224,
+        "i": 1,
+        "source": "https://esawebb.org/images/potm2510a/"
+      },
+      {
+        "id": 840,
+        "i": 1,
+        "source": "https://esawebb.org/images/southernring3/"
+      },
+      {
+        "id": 1097,
+        "i": 1,
+        "source": "https://esawebb.org/images/weic2514b/"
+      },
+      {
+        "id": 509,
+        "i": "featured",
+        "source": "https://esahubble.org/images/heic1310a/"
+      }
+    ]
+  },
+  "staticQA": {
+    "releaseMapping": 70,
+    "matched": 70,
+    "extra": 0,
+    "allProfilesUnchanged": 4139,
+    "uniqueOriginalWorks": 67,
+    "releaseAndFeaturedForms": 72,
+    "hashes": 63
+  },
+  "remaining": "Do not present hidden fallback images as live-observed. No actual photo bytes changed; no classification/filter changes. All image providers outside audited sources retain existing presentation."
+}
