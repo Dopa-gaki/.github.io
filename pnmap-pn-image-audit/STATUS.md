@@ -400,3 +400,6 @@ uedaさん『このカテゴリのはとりあえず採用したら？』『「�
 
 
 - 2026-12-31 audit117: final non-CDS five actual visual audit 5az, 3 exact local original stabilizations #1141/480/4732 + NASA official #468 first recorded SHA (unmodified JPEG bytes; source credit intact). #699 authored work CC BY2 confirmed but source raster comparison HTTP502, not republished. CDS not retried. Remaining 94 unstarted +7 earlier acquisition deferred (=101); 9 prior eligible unapplied, 11 morphology holds and 4 rights/author-file-identity holds recorded separately. Counts unchanged: 3711/428/553. Public QA pending.
+
+
+- 2026-12-31 audit118: CDS single-retry #2204 and six remaining prior failures all recovered exact SHA, seven original visual and three Hα comparisons. Nine previously visually confirmed on-disk originals re-used after exact SHA/length verification, no repeat visual. Limited 15 updates: 13 exact stabilization, 2 starfield reclassification retaining exact color raster (#2213/#2277). #2234 morphology held; earlier holds unchanged. Remaining fresh fixed 94; 12 morphology and 4 rights/file identity holds recorded separately. Counts 3709 representative /430 fixed starfield /553 dynamic. Public QA pending.
