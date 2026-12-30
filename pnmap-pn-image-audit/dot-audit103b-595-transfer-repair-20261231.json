@@ -1,0 +1,101 @@
+{
+  "date": "2026-12-31",
+  "parentCommit": "1416e4ae059bcad694758062df03cbce914cefa7",
+  "detected": "Public PNG SHA mismatch and visible upper-only image in real UI. 20/21 other public assets SHA verified.",
+  "failedSource": "assets/pnmap-review-20261231-dot25ak/HASH-595.png",
+  "failedPublicBytes": 2249408,
+  "expectedPNGBytes": 2662966,
+  "expectedPNGSHA": "7976fd920058882b9a2abe93bf34ba6b5ca98e921eaec1cfb82d1b0f1be9023c",
+  "replacement": {
+    "url": "https://assets.science.nasa.gov/content/dam/science/missions/hubble/nebulae/planetary/STScI-01EVT1FTT602TMEXW2YH96T2NF.png/jcr:content/renditions/2000x960.jpg",
+    "sha": "3f0e413a87fdd40d152c6d03d10c97995cdc9e72ccf38be7f36c2d750ebbc700",
+    "size": [
+      2000,
+      960
+    ],
+    "bytes": 249501,
+    "format": "JPEG",
+    "gitSha": "ecb4b626cafb20bce96b19f093545767566128e6",
+    "localPath": "assets/pnmap-review-20261231-dot25ak/HASH-595-nasa.jpg",
+    "source": "https://science.nasa.gov/asset/hubble/cats-eye-nebula/",
+    "license": "CC BY 4.0",
+    "rightsSource": "https://esahubble.org/copyright/",
+    "credit": "NASA, ESA, HEIC and the Hubble Heritage Team (STScI/AURA) · CC BY 4.0",
+    "verified": "Full image visibly inspected; source JPEG verified with PIL; decoded transport length equals source; Git SHA1 matches returned blob."
+  },
+  "rowOnly": 595,
+  "syntax": "V8 parse succeeded",
+  "old": {
+    "fov": 0.16,
+    "size": 896,
+    "surveys": [
+      "release",
+      "nsns-ha",
+      "nsns-ohs"
+    ],
+    "limitedSurveys": [
+      "nsns-ha",
+      "nsns-ohs"
+    ],
+    "releases": [
+      {
+        "label": "Hubble ACS · [O III] / Hα+[N II]",
+        "credit": "NASA, ESA, HEIC and the Hubble Heritage Team (STScI/AURA) · CC BY 4.0",
+        "source": "https://science.nasa.gov/asset/hubble/cats-eye-nebula/",
+        "url": "assets/pnmap-review-20261231-dot25ak/HASH-595.png",
+        "reviewedSha256": "7976fd920058882b9a2abe93bf34ba6b5ca98e921eaec1cfb82d1b0f1be9023c",
+        "license": "CC BY 4.0",
+        "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseEvidenceURL": "https://esahubble.org/images/heic0414a/",
+        "rightsSource": "https://esahubble.org/copyright/",
+        "conditions": "NASA official publication rendition, original NASA/ESA HST ACS image, unmodified download. ESA/Hubble CC BY4 credit; retain prior NOT wider 6.4′ image only in audit record (old CDN returned 403); Hubble central nebula and concentric rings visible, exact angular extent of NASA horizontal rendition not confirmed.",
+        "originalImageURL": "https://assets.science.nasa.gov/dynamicimage/assets/science/missions/hubble/nebulae/planetary/STScI-01EVT1FTT602TMEXW2YH96T2NF.png?fit=clip&h=960&w=2000"
+      }
+    ],
+    "ra": 269.64025,
+    "dec": 66.6334639,
+    "morphologyReview": {
+      "date": "2026-12-31",
+      "decision": "replacement_official_hubble_old_unavailable",
+      "evidence": "pnmap-pn-image-audit/dot-public-list-visual25ak-remote-20261231.json",
+      "reason": "Former Nordic Optical Telescope source 403, no old raster comparison. Public NASA HST ACS observation shows central PN and concentric shells; different artwork/crop, original wide field not falsely claimed preserved."
+    }
+  },
+  "new": {
+    "fov": 0.16,
+    "size": 896,
+    "surveys": [
+      "release",
+      "nsns-ha",
+      "nsns-ohs"
+    ],
+    "limitedSurveys": [
+      "nsns-ha",
+      "nsns-ohs"
+    ],
+    "releases": [
+      {
+        "label": "Hubble ACS · [O III] / Hα+[N II]",
+        "credit": "NASA, ESA, HEIC and the Hubble Heritage Team (STScI/AURA) · CC BY 4.0",
+        "source": "https://science.nasa.gov/asset/hubble/cats-eye-nebula/",
+        "url": "assets/pnmap-review-20261231-dot25ak/HASH-595-nasa.jpg",
+        "reviewedSha256": "3f0e413a87fdd40d152c6d03d10c97995cdc9e72ccf38be7f36c2d750ebbc700",
+        "license": "CC BY 4.0",
+        "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+        "licenseEvidenceURL": "https://esahubble.org/images/heic0414a/",
+        "rightsSource": "https://esahubble.org/copyright/",
+        "conditions": "NASA official 2000×960 JPEG rendition, original NASA/ESA HST ACS observation unchanged. ESA/Hubble CC BY4 credit; prior NOT 6.4′ wider image unavailable (403), retained in audit; exact angular field of NASA horizontal rendition not confirmed.",
+        "originalImageURL": "https://assets.science.nasa.gov/content/dam/science/missions/hubble/nebulae/planetary/STScI-01EVT1FTT602TMEXW2YH96T2NF.png/jcr:content/renditions/2000x960.jpg"
+      }
+    ],
+    "ra": 269.64025,
+    "dec": 66.6334639,
+    "morphologyReview": {
+      "date": "2026-12-31",
+      "decision": "replacement_official_hubble_old_unavailable",
+      "evidence": "pnmap-pn-image-audit/dot-public-list-visual25ak-remote-20261231.json",
+      "reason": "Former Nordic Optical Telescope source 403, no old raster comparison. Public NASA HST ACS observation shows central PN and concentric shells; different artwork/crop, original wide field not falsely claimed preserved."
+    }
+  },
+  "publicQA": "pending"
+}
