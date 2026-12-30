@@ -513,7 +513,7 @@ function pnCompactProviderCredit(candidate){
   return 'VPHAS+ collaboration / ESO Science Archive (DOI: 10.18727/archive/65)'+archive+(/\bMontage\b/i.test(raw)?' / Montage':'');
  }
  if(/Legacy Surveys \/ D\. Lang \(Perimeter Institute\)/.test(raw)){
-  return 'Legacy Surveys / D. Lang (Perimeter Institute)'+(/DECaPS|DECam Plane Survey/i.test(raw)?' / DECaPS collaboration':'')+(/NOIRLab/i.test(raw)?' / NOIRLab':'')+archive;
+  return 'Legacy Surveys / D. Lang (Perimeter Institute)'+(/DECaPS|DECam Plane Survey/i.test(raw)?' / DECaPS collaboration':'')+(/NOIRLab/i.test(raw)?' / NOIRLab':'')+(/\bNERSC\b/i.test(raw)?' / NERSC':'')+(/\bMeli thev\b/i.test(raw)?' / Meli thev':'')+archive;
  }
  if(/IPHAS collaboration|INT Photometric Hα Survey|IPHAS DR2/i.test(raw)&&(/\bIPHAS\b/i.test(label)||/^INT Photometric Hα Survey/i.test(raw))){
   return 'IPHAS / INT / ING / IAC / CASU, Cambridge (Barentsen et al. 2014)'+(/Drew et al\.\s*2005/i.test(raw)?' / Drew et al. 2005':'')+archive;

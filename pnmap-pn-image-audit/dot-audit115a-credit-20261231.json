@@ -1,0 +1,14 @@
+{
+  "title": "Audit115a source creator attribution retention",
+  "date": "2026-12-31",
+  "baseMain": "8cd28dbca682d78ef44c7c8335ef429582a2484a",
+  "reason": "IC4599 public UI displayed exact required Legacy credit, active Commons and CC BY4 links but generic compact formatter omitted Meli thev from the creator link. Preserve explicit Meli thev and NERSC in existing raw credits without altering exact required visible Legacy link.",
+  "changedFunction": "pnCompactProviderCredit",
+  "oldLine": "  return 'Legacy Surveys / D. Lang (Perimeter Institute)'+(/DECaPS|DECam Plane Survey/i.test(raw)?' / DECaPS collaboration':'')+(/NOIRLab/i.test(raw)?' / NOIRLab':'')+archive;",
+  "newLine": "  return 'Legacy Surveys / D. Lang (Perimeter Institute)'+(/DECaPS|DECam Plane Survey/i.test(raw)?' / DECaPS collaboration':'')+(/NOIRLab/i.test(raw)?' / NOIRLab':'')+(/\\bNERSC\\b/i.test(raw)?' / NERSC':'')+(/\\bMeli thev\\b/i.test(raw)?' / Meli thev':'')+archive;",
+  "existingLegacyCreditRecords": 520,
+  "containingMeli": 9,
+  "containingNERSC": 5,
+  "profilesChanged": 0,
+  "assetsChanged": 0
+}
