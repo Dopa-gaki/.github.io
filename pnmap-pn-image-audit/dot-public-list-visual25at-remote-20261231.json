@@ -1,0 +1,1874 @@
+{
+  "title": "PNmap 25at fixed external-source visual audit",
+  "date": "2026-12-31",
+  "baseMain": "6fe5e80e374c57ca2c98534f18b0c0f87af92e97",
+  "previousApplication": "5989c333759f569bfa2fe9f5fbc15b31a51357fa",
+  "scope": "25 unique existing external-primary portraits in descending size cohort. No dedicated Abell overlap. No production changes.",
+  "counts": {
+    "fixed": 25,
+    "originalsVisuallyInspected": 25,
+    "oldShaExact": 25,
+    "oldUnavailable": 0,
+    "comparisonFetched": 19,
+    "comparisonBlack": 3,
+    "dss2Checked": 14,
+    "candidates": 22,
+    "hold": 3,
+    "remaining": 224
+  },
+  "nextFixedCandidateIDs": [
+    1130,
+    2110,
+    199,
+    1060,
+    282,
+    211,
+    1140,
+    1328,
+    2062,
+    2126,
+    2163,
+    2209,
+    2210,
+    2253,
+    2256,
+    2360,
+    2366,
+    2423,
+    2425,
+    2563,
+    2864,
+    2889,
+    3098,
+    3118,
+    3163
+  ],
+  "records": [
+    {
+      "hashId": 3236,
+      "name": "PHR J1806-3416",
+      "ra": 271.697,
+      "dec": -34.2678,
+      "major": 20,
+      "minor": 17.5,
+      "profile": {
+        "size": 512,
+        "surveys": [
+          "release"
+        ],
+        "limited": true,
+        "releases": [
+          {
+            "label": "PHR J1806-3416 · DECaPS2 · reviewed broadband color · 512×512 · green arcs in crowded field",
+            "credit": "Legacy Surveys / D. Lang (Perimeter Institute) · CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) · DECaPS2 viewer rendering, unmodified",
+            "source": "https://www.legacysurvey.org/acknowledgment/",
+            "url": "https://www.legacysurvey.org/viewer/jpeg-cutout/?layer=decaps2&ra=271.6970000&dec=-34.2678000&pixscale=0.262000&size=512",
+            "field": "2.24′ × 2.24′",
+            "surveyGenerated": true,
+            "reviewedSha256": "434791b409b3f9961385503ca495bd847b4e3db004e67b5beead9e48aff7a4a6",
+            "license": "CC BY 4.0",
+            "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+            "rightsSource": "https://www.legacysurvey.org/acknowledgment/",
+            "conditions": "Official license explicitly covers DECaPS layers among own viewer products; active, unaltered exact attribution required for Legacy layers. Exact wording prudent to apply for DECaPS viewer-derived layers too, in addition to DECaPS/CDS; verify specific upstream HiPS credit as separate. Existing main credit fix covers releases but not dynamic candidate constructors."
+          }
+        ]
+      },
+      "oldURL": "https://www.legacysurvey.org/viewer/jpeg-cutout/?layer=decaps2&ra=271.6970000&dec=-34.2678000&pixscale=0.262000&size=512",
+      "oldSHA": "434791b409b3f9961385503ca495bd847b4e3db004e67b5beead9e48aff7a4a6",
+      "actual": {
+        "sha": "434791b409b3f9961385503ca495bd847b4e3db004e67b5beead9e48aff7a4a6",
+        "matches": true,
+        "bytes": 135782,
+        "size": [
+          512,
+          512
+        ]
+      },
+      "comparison": {
+        "id": 3236,
+        "ra": 271.697,
+        "dec": -34.2678,
+        "fov": 0.016666666666666666,
+        "hips": "CDS/P/VPHAS/DR4/Halpha",
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&width=640&height=640&projection=TAN&ra=271.697&dec=-34.2678&fov=0.016666666666666666&coordsys=icrs&format=png",
+        "sha": "60d64b346868a6c163e91dbe145d2c732676b6909aae9a56088a7340333922ad",
+        "bytes": 201668,
+        "size": [
+          640,
+          640
+        ],
+        "coverage": "nonblack",
+        "rightsSource": [
+          "https://archive.eso.org/cms/eso-data-access-policy.html",
+          "https://doi.org/10.18727/archive/65"
+        ]
+      },
+      "dss2Candidate": null,
+      "visualReason": "Direct DECaPS2 old green arcs in saturated crowded field; VPHAS Hα independent image clearly delineates broad circular shell and superposed stars, retain old authorized viewer color secondary.",
+      "depth": "Original raster retrieved and visually inspected; comparisons where registered.",
+      "decision": "improvement_candidate",
+      "productionChange": false
+    },
+    {
+      "hashId": 3266,
+      "name": "MPA J1731-2805",
+      "ra": 262.93039,
+      "dec": -28.09977,
+      "major": 20,
+      "minor": 20,
+      "profile": {
+        "fov": 0.016666666666666666,
+        "size": 384,
+        "surveys": [
+          "release"
+        ],
+        "limited": true,
+        "releases": [
+          {
+            "label": "MPA J1731-2805 · VPHAS+ DR4 color · provisional",
+            "credit": "VPHAS+ collaboration / ESO Science Archive Facility DOI 10.18727/archive/65, CC BY 4.0; CDS HiPS ODbL 1.0; TAN cutout. · VPHAS+ collaboration / ESO Science Archive Facility (DOI 10.18727/archive/65)",
+            "source": "https://doi.org/10.18727/archive/65",
+            "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=384&height=384&projection=TAN&ra=262.93039&dec=-28.09977&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+            "field": "1.00′ × 1.00′",
+            "license": "CC BY 4.0",
+            "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+            "reviewedSha256": "3365f79f3d4cb1c786cff8abfc4d67b95500fbd33bd715ef7eca71f3fa853607",
+            "surveyGenerated": true,
+            "addedAt": "2026-12-26T16:24:36.304Z",
+            "rightsSource": "https://archive.eso.org/cms/eso-data-access-policy.html",
+            "conditions": "Prior audit 7ccc5df and ESO official policy verified. Credit original provenance, link license, indicate changes; preserve FITS file headers if redistributing FITS. Do not confuse ODbL with original images.",
+            "secondaryLicense": "CDS HiPS ODbL 1.0 (data structure, separate from original image)",
+            "secondaryLicenseURL": "https://opendatacommons.org/licenses/odbl/1-0/"
+          }
+        ]
+      },
+      "oldURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=384&height=384&projection=TAN&ra=262.93039&dec=-28.09977&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+      "oldSHA": "3365f79f3d4cb1c786cff8abfc4d67b95500fbd33bd715ef7eca71f3fa853607",
+      "actual": {
+        "sha": "3365f79f3d4cb1c786cff8abfc4d67b95500fbd33bd715ef7eca71f3fa853607",
+        "matches": true,
+        "bytes": 25726,
+        "size": [
+          384,
+          384
+        ]
+      },
+      "comparison": {
+        "id": 3266,
+        "ra": 262.93039,
+        "dec": -28.09977,
+        "fov": 0.016666666666666666,
+        "hips": "CDS/P/VPHAS/DR4/Halpha",
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&width=640&height=640&projection=TAN&ra=262.93039&dec=-28.09977&fov=0.016666666666666666&coordsys=icrs&format=png",
+        "sha": "25d02ffed72b59565c01d13fed7656ff721849150c6af19111583f786512dfd8",
+        "bytes": 318338,
+        "size": [
+          640,
+          640
+        ],
+        "coverage": "nonblack",
+        "rightsSource": [
+          "https://archive.eso.org/cms/eso-data-access-policy.html",
+          "https://doi.org/10.18727/archive/65"
+        ]
+      },
+      "dss2Candidate": {
+        "id": 3266,
+        "ra": 262.93039,
+        "dec": -28.09977,
+        "hips": "CDS/P/DSS2/color",
+        "fov": 0.016666666666666666,
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=384&height=384&projection=TAN&ra=262.93039&dec=-28.09977&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+        "sha": "b2007c1a67987c61516e8cd227a4ea2dd82511acb02a6c80642c7ab3421d2c79",
+        "bytes": 11982,
+        "size": [
+          384,
+          384
+        ],
+        "coverage": "nonblack",
+        "rightsSource": "https://archive.stsci.edu/publishing/data-use",
+        "license": "DSS2 CC BY-NC-SA 4.0 science, educational, nonprofit; CDS HiPS structural ODbL separate."
+      },
+      "visualReason": "Original VPHAS and independent Hα both crowded stellar fields without resolved PN. DSS2 much blurrier; retain original reference field.",
+      "depth": "Original raster retrieved and visually inspected; comparisons where registered.",
+      "decision": "starfield_reclassification_candidate",
+      "productionChange": false,
+      "preferredStarfieldSource": "existing_original"
+    },
+    {
+      "hashId": 3282,
+      "name": "PPA J1753-3021",
+      "ra": 268.49751,
+      "dec": -30.36362,
+      "major": 20,
+      "minor": 19,
+      "profile": {
+        "size": 640,
+        "surveys": [
+          "release"
+        ],
+        "limited": true,
+        "releases": [
+          {
+            "label": "PPA J1753-3021 · VPHAS+ DR4 Hα/u/g/r/i color composite · faint incomplete red elliptical shell · 640×640",
+            "credit": "VPHAS+ collaboration / ESO Science Archive DOI 10.18727/archive/65 / CDS / CNRS / Université de Strasbourg / Montage · ESO CC BY 4.0; HiPS ODbL 1.0 (https://archive.eso.org/cms/eso-data-access-policy.html) · VPHAS+ collaboration / ESO Science Archive Facility (DOI 10.18727/archive/65)",
+            "source": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&fmt=html&get=record",
+            "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=640&height=640&projection=TAN&ra=268.4975100&dec=-30.3636200&fov=0.014444&coordsys=icrs&format=png",
+            "field": "0.87′ × 0.87′",
+            "surveyGenerated": true,
+            "reviewedSha256": "a6152b710beefc799c76fcbad98a2bf303983682af9ec88276daa4ad8ba0c7d6",
+            "license": "CC BY 4.0",
+            "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+            "rightsSource": "https://archive.eso.org/cms/eso-data-access-policy.html",
+            "conditions": "Prior audit 7ccc5df and ESO official policy verified. Credit original provenance, link license, indicate changes; preserve FITS file headers if redistributing FITS. Do not confuse ODbL with original images.",
+            "secondaryLicense": "CDS HiPS ODbL 1.0 (data structure, separate from original image)",
+            "secondaryLicenseURL": "https://opendatacommons.org/licenses/odbl/1-0/"
+          }
+        ]
+      },
+      "oldURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=640&height=640&projection=TAN&ra=268.4975100&dec=-30.3636200&fov=0.014444&coordsys=icrs&format=png",
+      "oldSHA": "a6152b710beefc799c76fcbad98a2bf303983682af9ec88276daa4ad8ba0c7d6",
+      "actual": {
+        "sha": "a6152b710beefc799c76fcbad98a2bf303983682af9ec88276daa4ad8ba0c7d6",
+        "matches": true,
+        "bytes": 710902,
+        "size": [
+          640,
+          640
+        ]
+      },
+      "comparison": {
+        "id": 3282,
+        "ra": 268.49751,
+        "dec": -30.36362,
+        "fov": 0.016666666666666666,
+        "hips": "CDS/P/VPHAS/DR4/Halpha",
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&width=640&height=640&projection=TAN&ra=268.49751&dec=-30.36362&fov=0.016666666666666666&coordsys=icrs&format=png",
+        "sha": "7da35467a3569a55576f25530812f57e17295cd391f8f75b17a7a2f717bcd98a",
+        "bytes": 254278,
+        "size": [
+          640,
+          640
+        ],
+        "coverage": "nonblack",
+        "rightsSource": [
+          "https://archive.eso.org/cms/eso-data-access-policy.html",
+          "https://doi.org/10.18727/archive/65"
+        ]
+      },
+      "dss2Candidate": null,
+      "visualReason": "Very faint red diagonal arc in color but Hα independent does not resolve matching morphology; retain pending confirmation rather than falsely classifying.",
+      "depth": "Original raster retrieved and visually inspected; comparisons where registered.",
+      "decision": "hold_identification_or_normal_coverage",
+      "productionChange": false
+    },
+    {
+      "hashId": 4244,
+      "name": "PTB 19",
+      "ra": 269.60841,
+      "dec": -14.4231,
+      "major": 20,
+      "minor": 17,
+      "profile": {
+        "size": 640,
+        "surveys": [
+          "release"
+        ],
+        "limited": true,
+        "releases": [
+          {
+            "label": "PTB 19 · VPHAS+ DR4 Hα · reviewed survey cutout · 640×640 · compact elongated emission; bright core",
+            "credit": "VPHAS+ collaboration / ESO Science Archive Facility (DOI 10.18727/archive/65) · CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) · CDS / CNRS / Université de Strasbourg HiPS (ODbL 1.0; https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&fmt=html&get=record) · TAN cutout, no additional processing",
+            "source": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&fmt=html&get=record",
+            "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&width=640&height=640&projection=TAN&ra=269.6084100&dec=-14.4231000&fov=0.014444&coordsys=icrs&format=png",
+            "field": "0.87′ × 0.87′",
+            "surveyGenerated": true,
+            "reviewedSha256": "4d0dc96c191d71a44fac6413cc887db2151447a8086060fa86a9feb247e022e2",
+            "license": "CC BY 4.0",
+            "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+            "rightsSource": "https://archive.eso.org/cms/eso-data-access-policy.html",
+            "conditions": "Prior audit 7ccc5df and ESO official policy verified. Credit original provenance, link license, indicate changes; preserve FITS file headers if redistributing FITS. Do not confuse ODbL with original images.",
+            "secondaryLicense": "CDS HiPS ODbL 1.0 (data structure, separate from original image)",
+            "secondaryLicenseURL": "https://opendatacommons.org/licenses/odbl/1-0/"
+          }
+        ]
+      },
+      "oldURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&width=640&height=640&projection=TAN&ra=269.6084100&dec=-14.4231000&fov=0.014444&coordsys=icrs&format=png",
+      "oldSHA": "4d0dc96c191d71a44fac6413cc887db2151447a8086060fa86a9feb247e022e2",
+      "actual": {
+        "sha": "4d0dc96c191d71a44fac6413cc887db2151447a8086060fa86a9feb247e022e2",
+        "matches": true,
+        "bytes": 260837,
+        "size": [
+          640,
+          640
+        ]
+      },
+      "comparison": null,
+      "dss2Candidate": null,
+      "visualReason": "Resolved compact elongated Hα nebula with bright core and outer extensions.",
+      "depth": "Original raster retrieved and visually inspected; comparisons where registered.",
+      "decision": "stabilize_same_bytes_candidate",
+      "productionChange": false
+    },
+    {
+      "hashId": 4295,
+      "name": "MPA1759-2719",
+      "ra": 269.98099,
+      "dec": -27.3214,
+      "major": 20,
+      "minor": 0,
+      "profile": {
+        "fov": 0.016666666666666666,
+        "size": 384,
+        "surveys": [
+          "release"
+        ],
+        "limited": true,
+        "releases": [
+          {
+            "label": "MPA1759-2719 · VPHAS+ DR4 color · provisional",
+            "credit": "VPHAS+ collaboration / ESO Science Archive Facility DOI 10.18727/archive/65, CC BY 4.0; CDS HiPS ODbL 1.0; TAN cutout. · VPHAS+ collaboration / ESO Science Archive Facility (DOI 10.18727/archive/65)",
+            "source": "https://doi.org/10.18727/archive/65",
+            "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=384&height=384&projection=TAN&ra=269.98099&dec=-27.3214&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+            "field": "1.00′ × 1.00′",
+            "license": "CC BY 4.0",
+            "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+            "reviewedSha256": "6ea13c9c4608a8bea2461e9dbcb40420f72bbcc90b046a5ab08e5fbeb9678a57",
+            "surveyGenerated": true,
+            "addedAt": "2026-12-26T16:24:36.304Z",
+            "rightsSource": "https://archive.eso.org/cms/eso-data-access-policy.html",
+            "conditions": "Prior audit 7ccc5df and ESO official policy verified. Credit original provenance, link license, indicate changes; preserve FITS file headers if redistributing FITS. Do not confuse ODbL with original images.",
+            "secondaryLicense": "CDS HiPS ODbL 1.0 (data structure, separate from original image)",
+            "secondaryLicenseURL": "https://opendatacommons.org/licenses/odbl/1-0/"
+          }
+        ]
+      },
+      "oldURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=384&height=384&projection=TAN&ra=269.98099&dec=-27.3214&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+      "oldSHA": "6ea13c9c4608a8bea2461e9dbcb40420f72bbcc90b046a5ab08e5fbeb9678a57",
+      "actual": {
+        "sha": "6ea13c9c4608a8bea2461e9dbcb40420f72bbcc90b046a5ab08e5fbeb9678a57",
+        "matches": true,
+        "bytes": 29290,
+        "size": [
+          384,
+          384
+        ]
+      },
+      "comparison": {
+        "id": 4295,
+        "ra": 269.98099,
+        "dec": -27.3214,
+        "fov": 0.016666666666666666,
+        "hips": "CDS/P/VPHAS/DR4/Halpha",
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&width=640&height=640&projection=TAN&ra=269.98099&dec=-27.3214&fov=0.016666666666666666&coordsys=icrs&format=png",
+        "sha": "09fddc02825ee161b3c2090531817437fefdb0b1f1ab2c4259e7dfec87bd9443",
+        "bytes": 279608,
+        "size": [
+          640,
+          640
+        ],
+        "coverage": "nonblack",
+        "rightsSource": [
+          "https://archive.eso.org/cms/eso-data-access-policy.html",
+          "https://doi.org/10.18727/archive/65"
+        ]
+      },
+      "dss2Candidate": {
+        "id": 4295,
+        "ra": 269.98099,
+        "dec": -27.3214,
+        "hips": "CDS/P/DSS2/color",
+        "fov": 0.016666666666666666,
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=384&height=384&projection=TAN&ra=269.98099&dec=-27.3214&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+        "sha": "98c2dee7f3aea3749fcf3f2299951423fe8a1552eba8463192f23527f44b20e8",
+        "bytes": 16396,
+        "size": [
+          384,
+          384
+        ],
+        "coverage": "nonblack",
+        "rightsSource": "https://archive.stsci.edu/publishing/data-use",
+        "license": "DSS2 CC BY-NC-SA 4.0 science, educational, nonprofit; CDS HiPS structural ODbL separate."
+      },
+      "visualReason": "Crowded VPHAS color and Hα lack distinctive localized nebula; DSS2 very coarse and saturated; original preferred.",
+      "depth": "Original raster retrieved and visually inspected; comparisons where registered.",
+      "decision": "starfield_reclassification_candidate",
+      "productionChange": false,
+      "preferredStarfieldSource": "existing_original"
+    },
+    {
+      "hashId": 5605,
+      "name": "MGE 005.5423-02.8069",
+      "ra": 272.26125,
+      "dec": -25.54806,
+      "major": 20,
+      "minor": null,
+      "profile": {
+        "size": 640,
+        "surveys": [
+          "release"
+        ],
+        "limited": true,
+        "releases": [
+          {
+            "label": "MGE 005.5423-02.8069 · VPHAS+ DR4 Hα/u/g/r/i color composite · red/pink nebular morphology · 640×640 · Possible PN (provisional)",
+            "credit": "VPHAS+ collaboration / ESO Science Archive DOI 10.18727/archive/65 / CDS / CNRS / Université de Strasbourg / Montage · ESO CC BY 4.0; HiPS ODbL 1.0 (https://archive.eso.org/cms/eso-data-access-policy.html) · VPHAS+ collaboration / ESO Science Archive Facility (DOI 10.18727/archive/65)",
+            "source": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&fmt=html&get=record",
+            "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=640&height=640&projection=TAN&ra=272.2612500&dec=-25.5480600&fov=0.016667&coordsys=icrs&format=png",
+            "field": "1.00′ × 1.00′",
+            "surveyGenerated": true,
+            "reviewedSha256": "37071e7c9df2102a89628c5362b4df57f6a5059434af08be91e9a32a0fc22fb7",
+            "license": "CC BY 4.0",
+            "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+            "rightsSource": "https://archive.eso.org/cms/eso-data-access-policy.html",
+            "conditions": "Prior audit 7ccc5df and ESO official policy verified. Credit original provenance, link license, indicate changes; preserve FITS file headers if redistributing FITS. Do not confuse ODbL with original images.",
+            "secondaryLicense": "CDS HiPS ODbL 1.0 (data structure, separate from original image)",
+            "secondaryLicenseURL": "https://opendatacommons.org/licenses/odbl/1-0/"
+          }
+        ]
+      },
+      "oldURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=640&height=640&projection=TAN&ra=272.2612500&dec=-25.5480600&fov=0.016667&coordsys=icrs&format=png",
+      "oldSHA": "37071e7c9df2102a89628c5362b4df57f6a5059434af08be91e9a32a0fc22fb7",
+      "actual": {
+        "sha": "37071e7c9df2102a89628c5362b4df57f6a5059434af08be91e9a32a0fc22fb7",
+        "matches": true,
+        "bytes": 731950,
+        "size": [
+          640,
+          640
+        ]
+      },
+      "comparison": null,
+      "dss2Candidate": null,
+      "visualReason": "Resolved small reddish circular emission around central star, clearly distinguishable from neighbors.",
+      "depth": "Original raster retrieved and visually inspected; comparisons where registered.",
+      "decision": "stabilize_same_bytes_candidate",
+      "productionChange": false
+    },
+    {
+      "hashId": 5825,
+      "name": "[GKF2010] MN33",
+      "ra": 238.22821,
+      "dec": -52.99639,
+      "major": 20,
+      "minor": null,
+      "profile": {
+        "fov": 0.016666666666666666,
+        "size": 384,
+        "surveys": [
+          "release"
+        ],
+        "limited": true,
+        "releases": [
+          {
+            "label": "[GKF2010] MN33 · VPHAS+ DR4 color · provisional",
+            "credit": "VPHAS+ collaboration / ESO Science Archive Facility DOI 10.18727/archive/65, CC BY 4.0; CDS HiPS ODbL 1.0; TAN cutout. · VPHAS+ collaboration / ESO Science Archive Facility (DOI 10.18727/archive/65)",
+            "source": "https://doi.org/10.18727/archive/65",
+            "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=384&height=384&projection=TAN&ra=238.22821&dec=-52.99639&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+            "field": "1.00′ × 1.00′",
+            "license": "CC BY 4.0",
+            "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+            "reviewedSha256": "32c00cb70669d438b15fed4a2d298c89df5645af5992759cbf94a629e48a8a4d",
+            "surveyGenerated": true,
+            "addedAt": "2026-12-26T16:57:01.107Z",
+            "rightsSource": "https://archive.eso.org/cms/eso-data-access-policy.html",
+            "conditions": "Prior audit 7ccc5df and ESO official policy verified. Credit original provenance, link license, indicate changes; preserve FITS file headers if redistributing FITS. Do not confuse ODbL with original images.",
+            "secondaryLicense": "CDS HiPS ODbL 1.0 (data structure, separate from original image)",
+            "secondaryLicenseURL": "https://opendatacommons.org/licenses/odbl/1-0/"
+          }
+        ]
+      },
+      "oldURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=384&height=384&projection=TAN&ra=238.22821&dec=-52.99639&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+      "oldSHA": "32c00cb70669d438b15fed4a2d298c89df5645af5992759cbf94a629e48a8a4d",
+      "actual": {
+        "sha": "32c00cb70669d438b15fed4a2d298c89df5645af5992759cbf94a629e48a8a4d",
+        "matches": true,
+        "bytes": 18177,
+        "size": [
+          384,
+          384
+        ]
+      },
+      "comparison": {
+        "id": 5825,
+        "ra": 238.22821,
+        "dec": -52.99639,
+        "fov": 0.016666666666666666,
+        "hips": "CDS/P/VPHAS/DR4/Halpha",
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&width=640&height=640&projection=TAN&ra=238.22821&dec=-52.99639&fov=0.016666666666666666&coordsys=icrs&format=png",
+        "sha": "1bf099a83b4c498f8c0c3423285009f1289d8b51f3dd386d4c9212f022d6c48c",
+        "bytes": 253336,
+        "size": [
+          640,
+          640
+        ],
+        "coverage": "nonblack",
+        "rightsSource": [
+          "https://archive.eso.org/cms/eso-data-access-policy.html",
+          "https://doi.org/10.18727/archive/65"
+        ]
+      },
+      "dss2Candidate": {
+        "id": 5825,
+        "ra": 238.22821,
+        "dec": -52.99639,
+        "hips": "CDS/P/DSS2/color",
+        "fov": 0.016666666666666666,
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=384&height=384&projection=TAN&ra=238.22821&dec=-52.99639&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+        "sha": "d2a9b069e118a6471e619c0bef4e58aa302ba3f888906b1d779ce70ec0f89dfd",
+        "bytes": 10051,
+        "size": [
+          384,
+          384
+        ],
+        "coverage": "nonblack",
+        "rightsSource": "https://archive.stsci.edu/publishing/data-use",
+        "license": "DSS2 CC BY-NC-SA 4.0 science, educational, nonprofit; CDS HiPS structural ODbL separate."
+      },
+      "visualReason": "Sparse red/blue VPHAS field with no PN; Hα likewise stars only. DSS2 blurred, preserve sharper original reference field.",
+      "depth": "Original raster retrieved and visually inspected; comparisons where registered.",
+      "decision": "starfield_reclassification_candidate",
+      "productionChange": false,
+      "preferredStarfieldSource": "existing_original"
+    },
+    {
+      "hashId": 5842,
+      "name": "[GKF2010] MN88",
+      "ra": 280.61417,
+      "dec": -3.94281,
+      "major": 20,
+      "minor": null,
+      "profile": {
+        "fov": 0.016666666666666666,
+        "size": 384,
+        "surveys": [
+          "release"
+        ],
+        "limited": true,
+        "releases": [
+          {
+            "label": "[GKF2010] MN88 · VPHAS+ DR4 color · provisional",
+            "credit": "VPHAS+ collaboration / ESO Science Archive Facility DOI 10.18727/archive/65, CC BY 4.0; CDS HiPS ODbL 1.0; TAN cutout. · VPHAS+ collaboration / ESO Science Archive Facility (DOI 10.18727/archive/65)",
+            "source": "https://doi.org/10.18727/archive/65",
+            "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=384&height=384&projection=TAN&ra=280.61417&dec=-3.94281&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+            "field": "1.00′ × 1.00′",
+            "license": "CC BY 4.0",
+            "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+            "reviewedSha256": "792df419dc526d9d7d06068c345b062230130c812ca8db1756de65ad36fb050b",
+            "surveyGenerated": true,
+            "addedAt": "2026-12-26T16:57:01.107Z",
+            "rightsSource": "https://archive.eso.org/cms/eso-data-access-policy.html",
+            "conditions": "Prior audit 7ccc5df and ESO official policy verified. Credit original provenance, link license, indicate changes; preserve FITS file headers if redistributing FITS. Do not confuse ODbL with original images.",
+            "secondaryLicense": "CDS HiPS ODbL 1.0 (data structure, separate from original image)",
+            "secondaryLicenseURL": "https://opendatacommons.org/licenses/odbl/1-0/"
+          }
+        ]
+      },
+      "oldURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=384&height=384&projection=TAN&ra=280.61417&dec=-3.94281&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+      "oldSHA": "792df419dc526d9d7d06068c345b062230130c812ca8db1756de65ad36fb050b",
+      "actual": {
+        "sha": "792df419dc526d9d7d06068c345b062230130c812ca8db1756de65ad36fb050b",
+        "matches": true,
+        "bytes": 22528,
+        "size": [
+          384,
+          384
+        ]
+      },
+      "comparison": {
+        "id": 5842,
+        "ra": 280.61417,
+        "dec": -3.94281,
+        "fov": 0.016666666666666666,
+        "hips": "CDS/P/VPHAS/DR4/Halpha",
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&width=640&height=640&projection=TAN&ra=280.61417&dec=-3.94281&fov=0.016666666666666666&coordsys=icrs&format=png",
+        "sha": "baa45eeba8efdff741c9cd81ac4c97d409098ab64e0e2a1d66d4420c41469995",
+        "bytes": 291379,
+        "size": [
+          640,
+          640
+        ],
+        "coverage": "nonblack",
+        "rightsSource": [
+          "https://archive.eso.org/cms/eso-data-access-policy.html",
+          "https://doi.org/10.18727/archive/65"
+        ]
+      },
+      "dss2Candidate": {
+        "id": 5842,
+        "ra": 280.61417,
+        "dec": -3.94281,
+        "hips": "CDS/P/DSS2/color",
+        "fov": 0.016666666666666666,
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=384&height=384&projection=TAN&ra=280.61417&dec=-3.94281&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+        "sha": "1349ddae6ad2acd790d394e0b7f53b78a4c054cb2fdaf9927790efde2d51e1d5",
+        "bytes": 12943,
+        "size": [
+          384,
+          384
+        ],
+        "coverage": "nonblack",
+        "rightsSource": "https://archive.stsci.edu/publishing/data-use",
+        "license": "DSS2 CC BY-NC-SA 4.0 science, educational, nonprofit; CDS HiPS structural ODbL separate."
+      },
+      "visualReason": "Bright narrow red streak away from center corresponds to white streak in Hα, likely detector artifact rather than nebula; normal DSS2 field avoids it.",
+      "depth": "Original raster retrieved and visually inspected; comparisons where registered.",
+      "decision": "starfield_reclassification_candidate",
+      "productionChange": false,
+      "preferredStarfieldSource": "dss2"
+    },
+    {
+      "hashId": 5847,
+      "name": "[GKF2010] MN104",
+      "ra": 287.19246,
+      "dec": 8.72472,
+      "major": 20,
+      "minor": 15,
+      "profile": {
+        "fov": 0.016666666666666666,
+        "size": 384,
+        "surveys": [
+          "release"
+        ],
+        "limited": true,
+        "releases": [
+          {
+            "label": "[GKF2010] MN104 · Pan-STARRS1 DR1 color · provisional",
+            "credit": "PS1 Science Consortium / STScI MAST; CDS / CNRS / Université de Strasbourg HiPS, public data display license, ODbL1.0 HiPS; rendered TAN cutout · Pan-STARRS1 Surveys / PS1 Science Consortium / STScI MAST",
+            "source": "https://registry.opendata.aws/mast-panstarrs/",
+            "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-z-zg-g&width=384&height=384&projection=TAN&ra=287.19246&dec=8.72472&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+            "field": "1.00′ × 1.00′",
+            "license": "STScI Pan-STARRS public data use/display permission",
+            "licenseURL": "https://registry.opendata.aws/mast-panstarrs/",
+            "reviewedSha256": "9fa7abec1662c9c01e81f82c21ef5f379e9e518b2c38c4a7b70b8056fbaa3865",
+            "surveyGenerated": true,
+            "addedAt": "2026-12-26T16:57:01.107Z",
+            "rightsSource": "https://registry.opendata.aws/mast-panstarrs/",
+            "conditions": "Existing 709 and later audits confirmed explicit use/reproduce/public-display grant; royalty-free nonexclusive nontransferable grant should not be restated as unrestricted CC or sublicense. Link provider policy; source acknowledgment and no implication of endorsement. HiPS data structure license separate.",
+            "secondaryLicense": "CDS HiPS ODbL 1.0 (data structure, separate from original image)",
+            "secondaryLicenseURL": "https://opendatacommons.org/licenses/odbl/1-0/"
+          }
+        ]
+      },
+      "oldURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-z-zg-g&width=384&height=384&projection=TAN&ra=287.19246&dec=8.72472&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+      "oldSHA": "9fa7abec1662c9c01e81f82c21ef5f379e9e518b2c38c4a7b70b8056fbaa3865",
+      "actual": {
+        "sha": "9fa7abec1662c9c01e81f82c21ef5f379e9e518b2c38c4a7b70b8056fbaa3865",
+        "matches": true,
+        "bytes": 28595,
+        "size": [
+          384,
+          384
+        ]
+      },
+      "comparison": {
+        "id": 5847,
+        "ra": 287.19246,
+        "dec": 8.72472,
+        "fov": 0.016666666666666666,
+        "hips": "CDS/P/IPHAS/DR2/Halpha",
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FIPHAS%2FDR2%2FHalpha&width=640&height=640&projection=TAN&ra=287.19246&dec=8.72472&fov=0.016666666666666666&coordsys=icrs&format=png",
+        "sha": "a8f3a7f521134d864a31682ed9fd02cb5d65b3c235ddd12c06a644b11f72f754",
+        "bytes": 484226,
+        "size": [
+          640,
+          640
+        ],
+        "coverage": "nonblack",
+        "rightsSource": [
+          "https://www.ing.iac.es/astronomy/archives.html",
+          "https://www.iphas.org/data.html"
+        ]
+      },
+      "dss2Candidate": {
+        "id": 5847,
+        "ra": 287.19246,
+        "dec": 8.72472,
+        "hips": "CDS/P/DSS2/color",
+        "fov": 0.016666666666666666,
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=384&height=384&projection=TAN&ra=287.19246&dec=8.72472&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+        "sha": "0d5bffec0c9c1507890534dfb75522264f7b0520f772e9c066b9c4e0af8a7998",
+        "bytes": 7578,
+        "size": [
+          384,
+          384
+        ],
+        "coverage": "nonblack",
+        "rightsSource": "https://archive.stsci.edu/publishing/data-use",
+        "license": "DSS2 CC BY-NC-SA 4.0 science, educational, nonprofit; CDS HiPS structural ODbL separate."
+      },
+      "visualReason": "No discernible PN in noisy PS1 and independent IPHAS Hα granular image; DSS2 dark/coarser with few stars, retain original PS1 as labeled starfield.",
+      "depth": "Original raster retrieved and visually inspected; comparisons where registered.",
+      "decision": "starfield_reclassification_candidate",
+      "productionChange": false,
+      "preferredStarfieldSource": "existing_original"
+    },
+    {
+      "hashId": 23361,
+      "name": "Kn 78",
+      "ra": 279.975,
+      "dec": -22.0525,
+      "major": 20,
+      "minor": 17,
+      "profile": {
+        "fov": 0.016666666666666666,
+        "size": 384,
+        "surveys": [
+          "release"
+        ],
+        "limited": true,
+        "releases": [
+          {
+            "label": "Kn 78 · Pan-STARRS1 DR1 color · provisional",
+            "credit": "PS1 Science Consortium / STScI MAST; CDS / CNRS / Université de Strasbourg HiPS, public data display license, ODbL1.0 HiPS; rendered TAN cutout · Pan-STARRS1 Surveys / PS1 Science Consortium / STScI MAST",
+            "source": "https://registry.opendata.aws/mast-panstarrs/",
+            "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-z-zg-g&width=384&height=384&projection=TAN&ra=279.975&dec=-22.0525&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+            "field": "1.00′ × 1.00′",
+            "license": "STScI Pan-STARRS public data use/display permission",
+            "licenseURL": "https://registry.opendata.aws/mast-panstarrs/",
+            "reviewedSha256": "8961c3e2fe946acc391f37250f4fd351bc4e363b10c3461222be81ae7b7b13d8",
+            "surveyGenerated": true,
+            "addedAt": "2026-12-26T16:57:01.107Z",
+            "rightsSource": "https://registry.opendata.aws/mast-panstarrs/",
+            "conditions": "Existing 709 and later audits confirmed explicit use/reproduce/public-display grant; royalty-free nonexclusive nontransferable grant should not be restated as unrestricted CC or sublicense. Link provider policy; source acknowledgment and no implication of endorsement. HiPS data structure license separate.",
+            "secondaryLicense": "CDS HiPS ODbL 1.0 (data structure, separate from original image)",
+            "secondaryLicenseURL": "https://opendatacommons.org/licenses/odbl/1-0/"
+          }
+        ]
+      },
+      "oldURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-z-zg-g&width=384&height=384&projection=TAN&ra=279.975&dec=-22.0525&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+      "oldSHA": "8961c3e2fe946acc391f37250f4fd351bc4e363b10c3461222be81ae7b7b13d8",
+      "actual": {
+        "sha": "8961c3e2fe946acc391f37250f4fd351bc4e363b10c3461222be81ae7b7b13d8",
+        "matches": true,
+        "bytes": 22001,
+        "size": [
+          384,
+          384
+        ]
+      },
+      "comparison": {
+        "id": 23361,
+        "ra": 279.975,
+        "dec": -22.0525,
+        "fov": 0.016666666666666666,
+        "hips": "CDS/P/VPHAS/DR4/Halpha",
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&width=640&height=640&projection=TAN&ra=279.975&dec=-22.0525&fov=0.016666666666666666&coordsys=icrs&format=png",
+        "sha": "259d41d8b6d862dd0a46974a56440902165e0ff51b7011d5a74a6f922d91b673",
+        "bytes": 1759,
+        "size": [
+          640,
+          640
+        ],
+        "coverage": "black",
+        "rightsSource": [
+          "https://archive.eso.org/cms/eso-data-access-policy.html",
+          "https://doi.org/10.18727/archive/65"
+        ]
+      },
+      "dss2Candidate": null,
+      "visualReason": "Small blue source amid crowded PS1 stars may be real emission but shape unresolved; Hα black not normal independent coverage. Hold.",
+      "depth": "Original raster retrieved and visually inspected; comparisons where registered.",
+      "decision": "hold_identification_or_normal_coverage",
+      "productionChange": false
+    },
+    {
+      "hashId": 32422,
+      "name": "Pa J1759.7-1943",
+      "ra": 269.94833,
+      "dec": -19.72847,
+      "major": 20,
+      "minor": null,
+      "profile": {
+        "fov": 0.016666666666666666,
+        "size": 384,
+        "surveys": [
+          "release"
+        ],
+        "limited": true,
+        "releases": [
+          {
+            "label": "Pa J1759.7-1943 · VPHAS+ DR4 color · provisional",
+            "credit": "VPHAS+ collaboration / ESO Science Archive Facility DOI 10.18727/archive/65, CC BY 4.0; CDS HiPS ODbL 1.0; TAN cutout. · VPHAS+ collaboration / ESO Science Archive Facility (DOI 10.18727/archive/65)",
+            "source": "https://doi.org/10.18727/archive/65",
+            "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=384&height=384&projection=TAN&ra=269.94833&dec=-19.72847&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+            "field": "1.00′ × 1.00′",
+            "license": "CC BY 4.0",
+            "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+            "reviewedSha256": "92a2610c7cc1d2670d374a3d8835a5eb046190bc2d8f62ae73f262efa0c18192",
+            "surveyGenerated": true,
+            "addedAt": "2026-12-26T16:57:01.107Z",
+            "rightsSource": "https://archive.eso.org/cms/eso-data-access-policy.html",
+            "conditions": "Prior audit 7ccc5df and ESO official policy verified. Credit original provenance, link license, indicate changes; preserve FITS file headers if redistributing FITS. Do not confuse ODbL with original images.",
+            "secondaryLicense": "CDS HiPS ODbL 1.0 (data structure, separate from original image)",
+            "secondaryLicenseURL": "https://opendatacommons.org/licenses/odbl/1-0/"
+          }
+        ]
+      },
+      "oldURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=384&height=384&projection=TAN&ra=269.94833&dec=-19.72847&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+      "oldSHA": "92a2610c7cc1d2670d374a3d8835a5eb046190bc2d8f62ae73f262efa0c18192",
+      "actual": {
+        "sha": "92a2610c7cc1d2670d374a3d8835a5eb046190bc2d8f62ae73f262efa0c18192",
+        "matches": true,
+        "bytes": 19226,
+        "size": [
+          384,
+          384
+        ]
+      },
+      "comparison": {
+        "id": 32422,
+        "ra": 269.94833,
+        "dec": -19.72847,
+        "fov": 0.016666666666666666,
+        "hips": "CDS/P/VPHAS/DR4/Halpha",
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&width=640&height=640&projection=TAN&ra=269.94833&dec=-19.72847&fov=0.016666666666666666&coordsys=icrs&format=png",
+        "sha": "1f17191d142de7fa7e2af3b8aeda473f3657eed9b9fc6ec9b8785598498ed147",
+        "bytes": 463801,
+        "size": [
+          640,
+          640
+        ],
+        "coverage": "nonblack",
+        "rightsSource": [
+          "https://archive.eso.org/cms/eso-data-access-policy.html",
+          "https://doi.org/10.18727/archive/65"
+        ]
+      },
+      "dss2Candidate": {
+        "id": 32422,
+        "ra": 269.94833,
+        "dec": -19.72847,
+        "hips": "CDS/P/DSS2/color",
+        "fov": 0.016666666666666666,
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=384&height=384&projection=TAN&ra=269.94833&dec=-19.72847&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+        "sha": "a12bbc6c6f7b5a24757e07ff7fbb857ed09e34e16f759ee70584597055fe5417",
+        "bytes": 7568,
+        "size": [
+          384,
+          384
+        ],
+        "coverage": "nonblack",
+        "rightsSource": "https://archive.stsci.edu/publishing/data-use",
+        "license": "DSS2 CC BY-NC-SA 4.0 science, educational, nonprofit; CDS HiPS structural ODbL separate."
+      },
+      "visualReason": "VPHAS color dark starfield; Hα grain/noise with isolated stars, no specific PN. DSS2 even darker/coarser; prefer original.",
+      "depth": "Original raster retrieved and visually inspected; comparisons where registered.",
+      "decision": "starfield_reclassification_candidate",
+      "productionChange": false,
+      "preferredStarfieldSource": "existing_original"
+    },
+    {
+      "hashId": 32428,
+      "name": "Pa J1815.7-2551",
+      "ra": 273.94833,
+      "dec": -25.85444,
+      "major": 20,
+      "minor": 20,
+      "profile": {
+        "fov": 0.016666666666666666,
+        "size": 384,
+        "surveys": [
+          "release"
+        ],
+        "limited": true,
+        "releases": [
+          {
+            "label": "Pa J1815.7-2551 · VPHAS+ DR4 color · provisional",
+            "credit": "VPHAS+ collaboration / ESO Science Archive Facility DOI 10.18727/archive/65, CC BY 4.0; CDS HiPS ODbL 1.0; TAN cutout. · VPHAS+ collaboration / ESO Science Archive Facility (DOI 10.18727/archive/65)",
+            "source": "https://doi.org/10.18727/archive/65",
+            "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=384&height=384&projection=TAN&ra=273.94833&dec=-25.85444&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+            "field": "1.00′ × 1.00′",
+            "license": "CC BY 4.0",
+            "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+            "reviewedSha256": "fc3970d21b3fd57111061ac85daaaca7c16c80b9b43c59b9492b9b36ddce6515",
+            "surveyGenerated": true,
+            "addedAt": "2026-12-26T16:57:01.107Z",
+            "rightsSource": "https://archive.eso.org/cms/eso-data-access-policy.html",
+            "conditions": "Prior audit 7ccc5df and ESO official policy verified. Credit original provenance, link license, indicate changes; preserve FITS file headers if redistributing FITS. Do not confuse ODbL with original images.",
+            "secondaryLicense": "CDS HiPS ODbL 1.0 (data structure, separate from original image)",
+            "secondaryLicenseURL": "https://opendatacommons.org/licenses/odbl/1-0/"
+          }
+        ]
+      },
+      "oldURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=384&height=384&projection=TAN&ra=273.94833&dec=-25.85444&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+      "oldSHA": "fc3970d21b3fd57111061ac85daaaca7c16c80b9b43c59b9492b9b36ddce6515",
+      "actual": {
+        "sha": "fc3970d21b3fd57111061ac85daaaca7c16c80b9b43c59b9492b9b36ddce6515",
+        "matches": true,
+        "bytes": 29316,
+        "size": [
+          384,
+          384
+        ]
+      },
+      "comparison": {
+        "id": 32428,
+        "ra": 273.94833,
+        "dec": -25.85444,
+        "fov": 0.016666666666666666,
+        "hips": "CDS/P/VPHAS/DR4/Halpha",
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&width=640&height=640&projection=TAN&ra=273.94833&dec=-25.85444&fov=0.016666666666666666&coordsys=icrs&format=png",
+        "sha": "c24395d4f23b4535a030b44fd287a6dc4caca96c79f0052e09527f08a6ca07c7",
+        "bytes": 266729,
+        "size": [
+          640,
+          640
+        ],
+        "coverage": "nonblack",
+        "rightsSource": [
+          "https://archive.eso.org/cms/eso-data-access-policy.html",
+          "https://doi.org/10.18727/archive/65"
+        ]
+      },
+      "dss2Candidate": {
+        "id": 32428,
+        "ra": 273.94833,
+        "dec": -25.85444,
+        "hips": "CDS/P/DSS2/color",
+        "fov": 0.016666666666666666,
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=384&height=384&projection=TAN&ra=273.94833&dec=-25.85444&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+        "sha": "ec27365e923a188e0ae77e7ccded56751be8c0f88b942f730ad3c8234c4a2694",
+        "bytes": 16730,
+        "size": [
+          384,
+          384
+        ],
+        "coverage": "nonblack",
+        "rightsSource": "https://archive.stsci.edu/publishing/data-use",
+        "license": "DSS2 CC BY-NC-SA 4.0 science, educational, nonprofit; CDS HiPS structural ODbL separate."
+      },
+      "visualReason": "Dense VPHAS field with no individual nebular morphology; Hα stars only; DSS2 noisy and blurred, preserve original.",
+      "depth": "Original raster retrieved and visually inspected; comparisons where registered.",
+      "decision": "starfield_reclassification_candidate",
+      "productionChange": false,
+      "preferredStarfieldSource": "existing_original"
+    },
+    {
+      "hashId": 32440,
+      "name": "Pa J1828.6-0457",
+      "ra": 277.1715,
+      "dec": -4.95992,
+      "major": 20,
+      "minor": 20,
+      "profile": {
+        "fov": 0.016666666666666666,
+        "size": 384,
+        "surveys": [
+          "release"
+        ],
+        "limited": true,
+        "releases": [
+          {
+            "label": "Pa J1828.6-0457 · VPHAS+ DR4 color · provisional",
+            "credit": "VPHAS+ collaboration / ESO Science Archive Facility DOI 10.18727/archive/65, CC BY 4.0; CDS HiPS ODbL 1.0; TAN cutout. · VPHAS+ collaboration / ESO Science Archive Facility (DOI 10.18727/archive/65)",
+            "source": "https://doi.org/10.18727/archive/65",
+            "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=384&height=384&projection=TAN&ra=277.1715&dec=-4.95992&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+            "field": "1.00′ × 1.00′",
+            "license": "CC BY 4.0",
+            "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+            "reviewedSha256": "a8421a6cf2de9b7a1e83dc29ff4a80226777fe73a6c6127fbb67bcee7f0ae9dc",
+            "surveyGenerated": true,
+            "addedAt": "2026-12-26T16:57:01.107Z",
+            "rightsSource": "https://archive.eso.org/cms/eso-data-access-policy.html",
+            "conditions": "Prior audit 7ccc5df and ESO official policy verified. Credit original provenance, link license, indicate changes; preserve FITS file headers if redistributing FITS. Do not confuse ODbL with original images.",
+            "secondaryLicense": "CDS HiPS ODbL 1.0 (data structure, separate from original image)",
+            "secondaryLicenseURL": "https://opendatacommons.org/licenses/odbl/1-0/"
+          }
+        ]
+      },
+      "oldURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=384&height=384&projection=TAN&ra=277.1715&dec=-4.95992&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+      "oldSHA": "a8421a6cf2de9b7a1e83dc29ff4a80226777fe73a6c6127fbb67bcee7f0ae9dc",
+      "actual": {
+        "sha": "a8421a6cf2de9b7a1e83dc29ff4a80226777fe73a6c6127fbb67bcee7f0ae9dc",
+        "matches": true,
+        "bytes": 20077,
+        "size": [
+          384,
+          384
+        ]
+      },
+      "comparison": {
+        "id": 32440,
+        "ra": 277.1715,
+        "dec": -4.95992,
+        "fov": 0.016666666666666666,
+        "hips": "CDS/P/VPHAS/DR4/Halpha",
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&width=640&height=640&projection=TAN&ra=277.1715&dec=-4.95992&fov=0.016666666666666666&coordsys=icrs&format=png",
+        "sha": "e588a1248445f4d7b82fc63ba52b3903c8facd489869ffa51c9c63a0541296a0",
+        "bytes": 474970,
+        "size": [
+          640,
+          640
+        ],
+        "coverage": "nonblack",
+        "rightsSource": [
+          "https://archive.eso.org/cms/eso-data-access-policy.html",
+          "https://doi.org/10.18727/archive/65"
+        ]
+      },
+      "dss2Candidate": {
+        "id": 32440,
+        "ra": 277.1715,
+        "dec": -4.95992,
+        "hips": "CDS/P/DSS2/color",
+        "fov": 0.016666666666666666,
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=384&height=384&projection=TAN&ra=277.1715&dec=-4.95992&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+        "sha": "25bac92bf210308c959f8905aca41963541756ad98128ec84703aeda9a27f43f",
+        "bytes": 9901,
+        "size": [
+          384,
+          384
+        ],
+        "coverage": "nonblack",
+        "rightsSource": "https://archive.stsci.edu/publishing/data-use",
+        "license": "DSS2 CC BY-NC-SA 4.0 science, educational, nonprofit; CDS HiPS structural ODbL separate."
+      },
+      "visualReason": "Sparse VPHAS stars and weak remote red speck; Hα granular background no recognizable nebula. Normal DSS2 coarse but avoids distracting isolated red feature.",
+      "depth": "Original raster retrieved and visually inspected; comparisons where registered.",
+      "decision": "starfield_reclassification_candidate",
+      "productionChange": false,
+      "preferredStarfieldSource": "dss2"
+    },
+    {
+      "hashId": 32441,
+      "name": "Pa J1829.5-0424",
+      "ra": 277.39875,
+      "dec": -4.41344,
+      "major": 20,
+      "minor": 20,
+      "profile": {
+        "fov": 0.016666666666666666,
+        "size": 384,
+        "surveys": [
+          "release"
+        ],
+        "limited": true,
+        "releases": [
+          {
+            "label": "Pa J1829.5-0424 · VPHAS+ DR4 color · provisional",
+            "credit": "VPHAS+ collaboration / ESO Science Archive Facility DOI 10.18727/archive/65, CC BY 4.0; CDS HiPS ODbL 1.0; TAN cutout. · VPHAS+ collaboration / ESO Science Archive Facility (DOI 10.18727/archive/65)",
+            "source": "https://doi.org/10.18727/archive/65",
+            "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=384&height=384&projection=TAN&ra=277.39875&dec=-4.41344&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+            "field": "1.00′ × 1.00′",
+            "license": "CC BY 4.0",
+            "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+            "reviewedSha256": "56c87872594d86fbc81cddd4ca6d9403d7fba6c8db4b16a3200bfdcd7cfcd2ae",
+            "surveyGenerated": true,
+            "addedAt": "2026-12-26T16:57:01.107Z",
+            "rightsSource": "https://archive.eso.org/cms/eso-data-access-policy.html",
+            "conditions": "Prior audit 7ccc5df and ESO official policy verified. Credit original provenance, link license, indicate changes; preserve FITS file headers if redistributing FITS. Do not confuse ODbL with original images.",
+            "secondaryLicense": "CDS HiPS ODbL 1.0 (data structure, separate from original image)",
+            "secondaryLicenseURL": "https://opendatacommons.org/licenses/odbl/1-0/"
+          }
+        ]
+      },
+      "oldURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=384&height=384&projection=TAN&ra=277.39875&dec=-4.41344&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+      "oldSHA": "56c87872594d86fbc81cddd4ca6d9403d7fba6c8db4b16a3200bfdcd7cfcd2ae",
+      "actual": {
+        "sha": "56c87872594d86fbc81cddd4ca6d9403d7fba6c8db4b16a3200bfdcd7cfcd2ae",
+        "matches": true,
+        "bytes": 19613,
+        "size": [
+          384,
+          384
+        ]
+      },
+      "comparison": {
+        "id": 32441,
+        "ra": 277.39875,
+        "dec": -4.41344,
+        "fov": 0.016666666666666666,
+        "hips": "CDS/P/VPHAS/DR4/Halpha",
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&width=640&height=640&projection=TAN&ra=277.39875&dec=-4.41344&fov=0.016666666666666666&coordsys=icrs&format=png",
+        "sha": "d303a2e342e039e8f0e8b224d4f795dd9e0d6cba302d283f50224725f3c9b3d6",
+        "bytes": 507097,
+        "size": [
+          640,
+          640
+        ],
+        "coverage": "nonblack",
+        "rightsSource": [
+          "https://archive.eso.org/cms/eso-data-access-policy.html",
+          "https://doi.org/10.18727/archive/65"
+        ]
+      },
+      "dss2Candidate": {
+        "id": 32441,
+        "ra": 277.39875,
+        "dec": -4.41344,
+        "hips": "CDS/P/DSS2/color",
+        "fov": 0.016666666666666666,
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=384&height=384&projection=TAN&ra=277.39875&dec=-4.41344&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+        "sha": "4986054e77e1268a7e45161c124170d7804a5baa7f4af005eec9a95e57c7863b",
+        "bytes": 8883,
+        "size": [
+          384,
+          384
+        ],
+        "coverage": "nonblack",
+        "rightsSource": "https://archive.stsci.edu/publishing/data-use",
+        "license": "DSS2 CC BY-NC-SA 4.0 science, educational, nonprofit; CDS HiPS structural ODbL separate."
+      },
+      "visualReason": "Isolated thin red streak appears as white streak in Hα, off-center and without PN morphology; DSS2 normal field lacks false feature.",
+      "depth": "Original raster retrieved and visually inspected; comparisons where registered.",
+      "decision": "starfield_reclassification_candidate",
+      "productionChange": false,
+      "preferredStarfieldSource": "dss2"
+    },
+    {
+      "hashId": 32719,
+      "name": "Kn J1719.5-2734",
+      "ra": 259.89542,
+      "dec": -27.57917,
+      "major": 20,
+      "minor": 20,
+      "profile": {
+        "fov": 0.016666666666666666,
+        "size": 384,
+        "surveys": [
+          "release"
+        ],
+        "limited": true,
+        "releases": [
+          {
+            "label": "Kn J1719.5-2734 · VPHAS+ DR4 color · provisional",
+            "credit": "VPHAS+ collaboration / ESO Science Archive Facility DOI 10.18727/archive/65, CC BY 4.0; CDS HiPS ODbL 1.0; TAN cutout. · VPHAS+ collaboration / ESO Science Archive Facility (DOI 10.18727/archive/65)",
+            "source": "https://doi.org/10.18727/archive/65",
+            "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=384&height=384&projection=TAN&ra=259.89542&dec=-27.57917&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+            "field": "1.00′ × 1.00′",
+            "license": "CC BY 4.0",
+            "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+            "reviewedSha256": "912f99d5da077ef620995d594383485bb3bf2476f42003f71ed3d03ce691995d",
+            "surveyGenerated": true,
+            "addedAt": "2026-12-26T16:57:01.107Z",
+            "rightsSource": "https://archive.eso.org/cms/eso-data-access-policy.html",
+            "conditions": "Prior audit 7ccc5df and ESO official policy verified. Credit original provenance, link license, indicate changes; preserve FITS file headers if redistributing FITS. Do not confuse ODbL with original images.",
+            "secondaryLicense": "CDS HiPS ODbL 1.0 (data structure, separate from original image)",
+            "secondaryLicenseURL": "https://opendatacommons.org/licenses/odbl/1-0/"
+          }
+        ]
+      },
+      "oldURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=384&height=384&projection=TAN&ra=259.89542&dec=-27.57917&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+      "oldSHA": "912f99d5da077ef620995d594383485bb3bf2476f42003f71ed3d03ce691995d",
+      "actual": {
+        "sha": "912f99d5da077ef620995d594383485bb3bf2476f42003f71ed3d03ce691995d",
+        "matches": true,
+        "bytes": 21893,
+        "size": [
+          384,
+          384
+        ]
+      },
+      "comparison": {
+        "id": 32719,
+        "ra": 259.89542,
+        "dec": -27.57917,
+        "fov": 0.016666666666666666,
+        "hips": "CDS/P/VPHAS/DR4/Halpha",
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&width=640&height=640&projection=TAN&ra=259.89542&dec=-27.57917&fov=0.016666666666666666&coordsys=icrs&format=png",
+        "sha": "2cbc445055ee589581b743b6f5f0d9e4161348814751d8f71cde9c1796c5754e",
+        "bytes": 318599,
+        "size": [
+          640,
+          640
+        ],
+        "coverage": "nonblack",
+        "rightsSource": [
+          "https://archive.eso.org/cms/eso-data-access-policy.html",
+          "https://doi.org/10.18727/archive/65"
+        ]
+      },
+      "dss2Candidate": {
+        "id": 32719,
+        "ra": 259.89542,
+        "dec": -27.57917,
+        "hips": "CDS/P/DSS2/color",
+        "fov": 0.016666666666666666,
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=384&height=384&projection=TAN&ra=259.89542&dec=-27.57917&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+        "sha": "7cba023f579510b3e63f55288450c9f166384afa71773952268d3da8142066a9",
+        "bytes": 13129,
+        "size": [
+          384,
+          384
+        ],
+        "coverage": "nonblack",
+        "rightsSource": "https://archive.stsci.edu/publishing/data-use",
+        "license": "DSS2 CC BY-NC-SA 4.0 science, educational, nonprofit; CDS HiPS structural ODbL separate."
+      },
+      "visualReason": "Crowded VPHAS contains magenta streak/spot at right, Hα compact isolated bright feature displaced, no matching nebular structure. DSS2 normal field avoids misleading color artifact.",
+      "depth": "Original raster retrieved and visually inspected; comparisons where registered.",
+      "decision": "starfield_reclassification_candidate",
+      "productionChange": false,
+      "preferredStarfieldSource": "dss2"
+    },
+    {
+      "hashId": 32721,
+      "name": "Kn J1722.5-2822",
+      "ra": 260.63458,
+      "dec": -28.36972,
+      "major": 20,
+      "minor": 20,
+      "profile": {
+        "fov": 0.016666666666666666,
+        "size": 384,
+        "surveys": [
+          "release"
+        ],
+        "limited": true,
+        "releases": [
+          {
+            "label": "Kn J1722.5-2822 · VPHAS+ DR4 color · provisional",
+            "credit": "VPHAS+ collaboration / ESO Science Archive Facility DOI 10.18727/archive/65, CC BY 4.0; CDS HiPS ODbL 1.0; TAN cutout. · VPHAS+ collaboration / ESO Science Archive Facility (DOI 10.18727/archive/65)",
+            "source": "https://doi.org/10.18727/archive/65",
+            "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=384&height=384&projection=TAN&ra=260.63458&dec=-28.36972&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+            "field": "1.00′ × 1.00′",
+            "license": "CC BY 4.0",
+            "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+            "reviewedSha256": "09cb0193aed9a3453babaee623910a3d3f45b433e477264a33bf92a81708df04",
+            "surveyGenerated": true,
+            "addedAt": "2026-12-26T16:57:01.107Z",
+            "rightsSource": "https://archive.eso.org/cms/eso-data-access-policy.html",
+            "conditions": "Prior audit 7ccc5df and ESO official policy verified. Credit original provenance, link license, indicate changes; preserve FITS file headers if redistributing FITS. Do not confuse ODbL with original images.",
+            "secondaryLicense": "CDS HiPS ODbL 1.0 (data structure, separate from original image)",
+            "secondaryLicenseURL": "https://opendatacommons.org/licenses/odbl/1-0/"
+          }
+        ]
+      },
+      "oldURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=384&height=384&projection=TAN&ra=260.63458&dec=-28.36972&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+      "oldSHA": "09cb0193aed9a3453babaee623910a3d3f45b433e477264a33bf92a81708df04",
+      "actual": {
+        "sha": "09cb0193aed9a3453babaee623910a3d3f45b433e477264a33bf92a81708df04",
+        "matches": true,
+        "bytes": 21697,
+        "size": [
+          384,
+          384
+        ]
+      },
+      "comparison": {
+        "id": 32721,
+        "ra": 260.63458,
+        "dec": -28.36972,
+        "fov": 0.016666666666666666,
+        "hips": "CDS/P/VPHAS/DR4/Halpha",
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&width=640&height=640&projection=TAN&ra=260.63458&dec=-28.36972&fov=0.016666666666666666&coordsys=icrs&format=png",
+        "sha": "3e8346c3301d4b9cecfbbfbead00e2f701d55492141dc1751c0adb1c374e1d70",
+        "bytes": 308092,
+        "size": [
+          640,
+          640
+        ],
+        "coverage": "nonblack",
+        "rightsSource": [
+          "https://archive.eso.org/cms/eso-data-access-policy.html",
+          "https://doi.org/10.18727/archive/65"
+        ]
+      },
+      "dss2Candidate": {
+        "id": 32721,
+        "ra": 260.63458,
+        "dec": -28.36972,
+        "hips": "CDS/P/DSS2/color",
+        "fov": 0.016666666666666666,
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=384&height=384&projection=TAN&ra=260.63458&dec=-28.36972&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+        "sha": "3dfec6c4e693260bc2a68a48726258bc2ef1379664b1635c4d17acbfae874ec1",
+        "bytes": 11187,
+        "size": [
+          384,
+          384
+        ],
+        "coverage": "nonblack",
+        "rightsSource": "https://archive.stsci.edu/publishing/data-use",
+        "license": "DSS2 CC BY-NC-SA 4.0 science, educational, nonprofit; CDS HiPS structural ODbL separate."
+      },
+      "visualReason": "VPHAS and Hα crowded stars with no recognizable nebula; DSS2 coarser orange; original reference field preferred.",
+      "depth": "Original raster retrieved and visually inspected; comparisons where registered.",
+      "decision": "starfield_reclassification_candidate",
+      "productionChange": false,
+      "preferredStarfieldSource": "existing_original"
+    },
+    {
+      "hashId": 32724,
+      "name": "Kn J1729.1-2443",
+      "ra": 262.28583,
+      "dec": -24.71972,
+      "major": 20,
+      "minor": 20,
+      "profile": {
+        "fov": 0.016666666666666666,
+        "size": 384,
+        "surveys": [
+          "release"
+        ],
+        "limited": true,
+        "releases": [
+          {
+            "label": "Kn J1729.1-2443 · VPHAS+ DR4 color · provisional",
+            "credit": "VPHAS+ collaboration / ESO Science Archive Facility DOI 10.18727/archive/65, CC BY 4.0; CDS HiPS ODbL 1.0; TAN cutout. · VPHAS+ collaboration / ESO Science Archive Facility (DOI 10.18727/archive/65)",
+            "source": "https://doi.org/10.18727/archive/65",
+            "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=384&height=384&projection=TAN&ra=262.28583&dec=-24.71972&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+            "field": "1.00′ × 1.00′",
+            "license": "CC BY 4.0",
+            "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+            "reviewedSha256": "cd95e1223af34fa997c7ce415f426c78dd22494829973326d921d6abe1c5c691",
+            "surveyGenerated": true,
+            "addedAt": "2026-12-26T16:37:07.448Z",
+            "rightsSource": "https://archive.eso.org/cms/eso-data-access-policy.html",
+            "conditions": "Prior audit 7ccc5df and ESO official policy verified. Credit original provenance, link license, indicate changes; preserve FITS file headers if redistributing FITS. Do not confuse ODbL with original images.",
+            "secondaryLicense": "CDS HiPS ODbL 1.0 (data structure, separate from original image)",
+            "secondaryLicenseURL": "https://opendatacommons.org/licenses/odbl/1-0/"
+          }
+        ]
+      },
+      "oldURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=384&height=384&projection=TAN&ra=262.28583&dec=-24.71972&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+      "oldSHA": "cd95e1223af34fa997c7ce415f426c78dd22494829973326d921d6abe1c5c691",
+      "actual": {
+        "sha": "cd95e1223af34fa997c7ce415f426c78dd22494829973326d921d6abe1c5c691",
+        "matches": true,
+        "bytes": 23733,
+        "size": [
+          384,
+          384
+        ]
+      },
+      "comparison": {
+        "id": 32724,
+        "ra": 262.28583,
+        "dec": -24.71972,
+        "fov": 0.016666666666666666,
+        "hips": "CDS/P/VPHAS/DR4/Halpha",
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&width=640&height=640&projection=TAN&ra=262.28583&dec=-24.71972&fov=0.016666666666666666&coordsys=icrs&format=png",
+        "sha": "9a596757f6dd7deda8dbe9f7b161d7e4820e027f8147f7837b95d74dc15a8a21",
+        "bytes": 324997,
+        "size": [
+          640,
+          640
+        ],
+        "coverage": "nonblack",
+        "rightsSource": [
+          "https://archive.eso.org/cms/eso-data-access-policy.html",
+          "https://doi.org/10.18727/archive/65"
+        ]
+      },
+      "dss2Candidate": {
+        "id": 32724,
+        "ra": 262.28583,
+        "dec": -24.71972,
+        "hips": "CDS/P/DSS2/color",
+        "fov": 0.016666666666666666,
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=384&height=384&projection=TAN&ra=262.28583&dec=-24.71972&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+        "sha": "5e05c049ab62364408bcb770815c1761b3b51bc654621d8efb7fff148cf7497e",
+        "bytes": 12193,
+        "size": [
+          384,
+          384
+        ],
+        "coverage": "nonblack",
+        "rightsSource": "https://archive.stsci.edu/publishing/data-use",
+        "license": "DSS2 CC BY-NC-SA 4.0 science, educational, nonprofit; CDS HiPS structural ODbL separate."
+      },
+      "visualReason": "No identifiable PN morphology in VPHAS color or Hα; DSS2 blurred and lower resolution; preserve original field.",
+      "depth": "Original raster retrieved and visually inspected; comparisons where registered.",
+      "decision": "starfield_reclassification_candidate",
+      "productionChange": false,
+      "preferredStarfieldSource": "existing_original"
+    },
+    {
+      "hashId": 1042,
+      "name": "Wray 16-189",
+      "ra": 237.83271,
+      "dec": -48.43544,
+      "major": 20,
+      "minor": 11,
+      "profile": {
+        "size": 512,
+        "surveys": [
+          "release"
+        ],
+        "limited": true,
+        "releases": [
+          {
+            "label": "Wray 16-189 · DECaPS2 · reviewed broadband color · 512×512 · blue irregular compact shell",
+            "credit": "Legacy Surveys / D. Lang (Perimeter Institute) · CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) · DECaPS2 viewer rendering, unmodified",
+            "source": "https://www.legacysurvey.org/acknowledgment/",
+            "url": "https://www.legacysurvey.org/viewer/jpeg-cutout/?layer=decaps2&ra=237.8327100&dec=-48.4354400&pixscale=0.262000&size=512",
+            "field": "2.24′ × 2.24′",
+            "surveyGenerated": true,
+            "reviewedSha256": "f75049157c89c690b064cd5e0744fda58fceb681b18a09fa13ba99e7f8aff46a",
+            "license": "CC BY 4.0",
+            "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+            "rightsSource": "https://www.legacysurvey.org/acknowledgment/",
+            "conditions": "Official license explicitly covers DECaPS layers among own viewer products; active, unaltered exact attribution required for Legacy layers. Exact wording prudent to apply for DECaPS viewer-derived layers too, in addition to DECaPS/CDS; verify specific upstream HiPS credit as separate. Existing main credit fix covers releases but not dynamic candidate constructors."
+          }
+        ]
+      },
+      "oldURL": "https://www.legacysurvey.org/viewer/jpeg-cutout/?layer=decaps2&ra=237.8327100&dec=-48.4354400&pixscale=0.262000&size=512",
+      "oldSHA": "f75049157c89c690b064cd5e0744fda58fceb681b18a09fa13ba99e7f8aff46a",
+      "actual": {
+        "sha": "f75049157c89c690b064cd5e0744fda58fceb681b18a09fa13ba99e7f8aff46a",
+        "matches": true,
+        "bytes": 158684,
+        "size": [
+          512,
+          512
+        ]
+      },
+      "comparison": null,
+      "dss2Candidate": null,
+      "visualReason": "Resolved bright blue knot-like compact nebula clearly distinct from surrounding heavily crowded stars.",
+      "depth": "Original raster retrieved and visually inspected; comparisons where registered.",
+      "decision": "stabilize_same_bytes_candidate",
+      "productionChange": false
+    },
+    {
+      "hashId": 238,
+      "name": "SB 17",
+      "ra": 280.08304,
+      "dec": -22.90814,
+      "major": 19.8,
+      "minor": 19.2,
+      "profile": {
+        "fov": 0.016666666666666666,
+        "size": 384,
+        "surveys": [
+          "release"
+        ],
+        "limited": true,
+        "releases": [
+          {
+            "label": "SB 17 · Pan-STARRS1 DR1 color · provisional",
+            "credit": "PS1 Science Consortium / STScI MAST; CDS / CNRS / Université de Strasbourg HiPS, public data display license, ODbL1.0 HiPS; rendered TAN cutout · Pan-STARRS1 Surveys / PS1 Science Consortium / STScI MAST",
+            "source": "https://registry.opendata.aws/mast-panstarrs/",
+            "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-z-zg-g&width=384&height=384&projection=TAN&ra=280.08304&dec=-22.90814&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+            "field": "1.00′ × 1.00′",
+            "license": "STScI Pan-STARRS public data use/display permission",
+            "licenseURL": "https://registry.opendata.aws/mast-panstarrs/",
+            "reviewedSha256": "06d8b7dda964c31f6ba0d9bda9e6de8b6d27d29715b07a074a6d5eb146851fe3",
+            "surveyGenerated": true,
+            "addedAt": "2026-12-26T16:37:07.448Z",
+            "rightsSource": "https://registry.opendata.aws/mast-panstarrs/",
+            "conditions": "Existing 709 and later audits confirmed explicit use/reproduce/public-display grant; royalty-free nonexclusive nontransferable grant should not be restated as unrestricted CC or sublicense. Link provider policy; source acknowledgment and no implication of endorsement. HiPS data structure license separate.",
+            "secondaryLicense": "CDS HiPS ODbL 1.0 (data structure, separate from original image)",
+            "secondaryLicenseURL": "https://opendatacommons.org/licenses/odbl/1-0/"
+          }
+        ]
+      },
+      "oldURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-z-zg-g&width=384&height=384&projection=TAN&ra=280.08304&dec=-22.90814&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+      "oldSHA": "06d8b7dda964c31f6ba0d9bda9e6de8b6d27d29715b07a074a6d5eb146851fe3",
+      "actual": {
+        "sha": "06d8b7dda964c31f6ba0d9bda9e6de8b6d27d29715b07a074a6d5eb146851fe3",
+        "matches": true,
+        "bytes": 22074,
+        "size": [
+          384,
+          384
+        ]
+      },
+      "comparison": {
+        "id": 238,
+        "ra": 280.08304,
+        "dec": -22.90814,
+        "fov": 0.016666666666666666,
+        "hips": "CDS/P/VPHAS/DR4/Halpha",
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&width=640&height=640&projection=TAN&ra=280.08304&dec=-22.90814&fov=0.016666666666666666&coordsys=icrs&format=png",
+        "sha": "259d41d8b6d862dd0a46974a56440902165e0ff51b7011d5a74a6f922d91b673",
+        "bytes": 1759,
+        "size": [
+          640,
+          640
+        ],
+        "coverage": "black",
+        "rightsSource": [
+          "https://archive.eso.org/cms/eso-data-access-policy.html",
+          "https://doi.org/10.18727/archive/65"
+        ]
+      },
+      "dss2Candidate": {
+        "id": 238,
+        "ra": 280.08304,
+        "dec": -22.90814,
+        "hips": "CDS/P/DSS2/color",
+        "fov": 0.016666666666666666,
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=384&height=384&projection=TAN&ra=280.08304&dec=-22.90814&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+        "sha": "23ace643002e6bc807fff8e8553b0515a3954bfd5eac2c4ade05e746057487b2",
+        "bytes": 14442,
+        "size": [
+          384,
+          384
+        ],
+        "coverage": "nonblack",
+        "rightsSource": "https://archive.stsci.edu/publishing/data-use",
+        "license": "DSS2 CC BY-NC-SA 4.0 science, educational, nonprofit; CDS HiPS structural ODbL separate."
+      },
+      "visualReason": "PS1 central orange source may be unresolved nebula or stellar PSF, Hα black and DSS2 blurred point sources do not resolve this; hold.",
+      "depth": "Original raster retrieved and visually inspected; comparisons where registered.",
+      "decision": "hold_identification_or_normal_coverage",
+      "productionChange": false
+    },
+    {
+      "hashId": 363,
+      "name": "K 3-4",
+      "ra": 277.75095,
+      "dec": 2.42426,
+      "major": 19.7,
+      "minor": null,
+      "profile": {
+        "size": 640,
+        "surveys": [
+          "release"
+        ],
+        "limited": true,
+        "releases": [
+          {
+            "label": "K 3-4 · Pan-STARRS1 stack i/r/g assigned RGB · 640×640",
+            "credit": "Pan-STARRS1 Surveys / PS1 Science Consortium / STScI MAST · public data use https://registry.opendata.aws/mast-panstarrs/ · original cutout rendering",
+            "source": "https://registry.opendata.aws/mast-panstarrs/",
+            "url": "https://ps1images.stsci.edu/cgi-bin/fitscut.cgi?ra=277.75095&dec=2.42426&size=240&output_size=640&format=jpg&red=%2Frings.v3.skycell%2F1391%2F060%2Frings.v3.skycell.1391.060.stk.i.unconv.fits&green=%2Frings.v3.skycell%2F1391%2F060%2Frings.v3.skycell.1391.060.stk.r.unconv.fits&blue=%2Frings.v3.skycell%2F1391%2F060%2Frings.v3.skycell.1391.060.stk.g.unconv.fits",
+            "field": "60 arcsec square",
+            "surveyGenerated": true,
+            "reviewedSha256": "4fa7a753918826d7aa91e3f323b04635f322a439db0c630d1a8a365efc105b3b",
+            "license": "STScI Pan-STARRS public data use/display permission",
+            "licenseURL": "https://registry.opendata.aws/mast-panstarrs/",
+            "rightsSource": "https://registry.opendata.aws/mast-panstarrs/",
+            "conditions": "Existing 709 and later audits confirmed explicit use/reproduce/public-display grant; royalty-free nonexclusive nontransferable grant should not be restated as unrestricted CC or sublicense. Link provider policy; source acknowledgment and no implication of endorsement."
+          }
+        ]
+      },
+      "oldURL": "https://ps1images.stsci.edu/cgi-bin/fitscut.cgi?ra=277.75095&dec=2.42426&size=240&output_size=640&format=jpg&red=%2Frings.v3.skycell%2F1391%2F060%2Frings.v3.skycell.1391.060.stk.i.unconv.fits&green=%2Frings.v3.skycell%2F1391%2F060%2Frings.v3.skycell.1391.060.stk.r.unconv.fits&blue=%2Frings.v3.skycell%2F1391%2F060%2Frings.v3.skycell.1391.060.stk.g.unconv.fits",
+      "oldSHA": "4fa7a753918826d7aa91e3f323b04635f322a439db0c630d1a8a365efc105b3b",
+      "actual": {
+        "sha": "4fa7a753918826d7aa91e3f323b04635f322a439db0c630d1a8a365efc105b3b",
+        "matches": true,
+        "bytes": 68667,
+        "size": [
+          640,
+          640
+        ]
+      },
+      "comparison": null,
+      "dss2Candidate": null,
+      "visualReason": "Bright oval green and cyan resolved shell with faint extended emission; recognizable distinct PN.",
+      "depth": "Original raster retrieved and visually inspected; comparisons where registered.",
+      "decision": "stabilize_same_bytes_candidate",
+      "productionChange": false
+    },
+    {
+      "hashId": 3162,
+      "name": "PPA J1747-3435",
+      "ra": 266.78467,
+      "dec": -34.59528,
+      "major": 19.5,
+      "minor": 15.4,
+      "profile": {
+        "fov": 0.016666666666666666,
+        "size": 384,
+        "surveys": [
+          "release"
+        ],
+        "limited": true,
+        "releases": [
+          {
+            "label": "PPA J1747-3435 · VPHAS+ DR4 color · provisional",
+            "credit": "VPHAS+ collaboration / ESO Science Archive Facility DOI 10.18727/archive/65, CC BY 4.0; CDS HiPS ODbL 1.0; TAN cutout. · VPHAS+ collaboration / ESO Science Archive Facility (DOI 10.18727/archive/65)",
+            "source": "https://doi.org/10.18727/archive/65",
+            "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=384&height=384&projection=TAN&ra=266.78467&dec=-34.59528&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+            "field": "1.00′ × 1.00′",
+            "license": "CC BY 4.0",
+            "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+            "reviewedSha256": "10114ccc50cbb6940584714d9b0bfd26a4182e752efbe5b021797e2b0743e42d",
+            "surveyGenerated": true,
+            "addedAt": "2026-12-26T16:24:36.304Z",
+            "rightsSource": "https://archive.eso.org/cms/eso-data-access-policy.html",
+            "conditions": "Prior audit 7ccc5df and ESO official policy verified. Credit original provenance, link license, indicate changes; preserve FITS file headers if redistributing FITS. Do not confuse ODbL with original images.",
+            "secondaryLicense": "CDS HiPS ODbL 1.0 (data structure, separate from original image)",
+            "secondaryLicenseURL": "https://opendatacommons.org/licenses/odbl/1-0/"
+          }
+        ]
+      },
+      "oldURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=384&height=384&projection=TAN&ra=266.78467&dec=-34.59528&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+      "oldSHA": "10114ccc50cbb6940584714d9b0bfd26a4182e752efbe5b021797e2b0743e42d",
+      "actual": {
+        "sha": "10114ccc50cbb6940584714d9b0bfd26a4182e752efbe5b021797e2b0743e42d",
+        "matches": true,
+        "bytes": 28560,
+        "size": [
+          384,
+          384
+        ]
+      },
+      "comparison": {
+        "id": 3162,
+        "ra": 266.78467,
+        "dec": -34.59528,
+        "fov": 0.016666666666666666,
+        "hips": "CDS/P/VPHAS/DR4/Halpha",
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&width=640&height=640&projection=TAN&ra=266.78467&dec=-34.59528&fov=0.016666666666666666&coordsys=icrs&format=png",
+        "sha": "3a365ca9d4915bd63044d1531014cd0f0f3cc6a89f48acffcbdc730996059c8d",
+        "bytes": 299469,
+        "size": [
+          640,
+          640
+        ],
+        "coverage": "nonblack",
+        "rightsSource": [
+          "https://archive.eso.org/cms/eso-data-access-policy.html",
+          "https://doi.org/10.18727/archive/65"
+        ]
+      },
+      "dss2Candidate": {
+        "id": 3162,
+        "ra": 266.78467,
+        "dec": -34.59528,
+        "hips": "CDS/P/DSS2/color",
+        "fov": 0.016666666666666666,
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=384&height=384&projection=TAN&ra=266.78467&dec=-34.59528&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+        "sha": "6a3b484de10d54fcf67202710f577cdced6e8d7673593353a1745fa84f652dc3",
+        "bytes": 15890,
+        "size": [
+          384,
+          384
+        ],
+        "coverage": "nonblack",
+        "rightsSource": "https://archive.stsci.edu/publishing/data-use",
+        "license": "DSS2 CC BY-NC-SA 4.0 science, educational, nonprofit; CDS HiPS structural ODbL separate."
+      },
+      "visualReason": "VPHAS color crowded field; Hα stars only and DSS2 strongly orange saturated; retain exact sharper VPHAS as field.",
+      "depth": "Original raster retrieved and visually inspected; comparisons where registered.",
+      "decision": "starfield_reclassification_candidate",
+      "productionChange": false,
+      "preferredStarfieldSource": "existing_original"
+    },
+    {
+      "hashId": 3169,
+      "name": "PHR J1754-3515",
+      "ra": 268.57248,
+      "dec": -35.26085,
+      "major": 19.5,
+      "minor": 18.7,
+      "profile": {
+        "size": 640,
+        "surveys": [
+          "release"
+        ],
+        "limited": true,
+        "releases": [
+          {
+            "label": "PHR J1754-3515 · VPHAS+ DR4 Hα/u/g/r/i color composite · red/pink nebular morphology · 640×640",
+            "credit": "VPHAS+ collaboration / ESO Science Archive DOI 10.18727/archive/65 / CDS / CNRS / Université de Strasbourg / Montage · ESO CC BY 4.0; HiPS ODbL 1.0 (https://archive.eso.org/cms/eso-data-access-policy.html) · VPHAS+ collaboration / ESO Science Archive Facility (DOI 10.18727/archive/65)",
+            "source": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&fmt=html&get=record",
+            "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=640&height=640&projection=TAN&ra=268.5724800&dec=-35.2608500&fov=0.016667&coordsys=icrs&format=png",
+            "field": "1.00′ × 1.00′",
+            "surveyGenerated": true,
+            "reviewedSha256": "5623205c876dce2e81cee0351f7769a7725c8acf55f493077da7f5cc2e31a0ca",
+            "license": "CC BY 4.0",
+            "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+            "rightsSource": "https://archive.eso.org/cms/eso-data-access-policy.html",
+            "conditions": "Prior audit 7ccc5df and ESO official policy verified. Credit original provenance, link license, indicate changes; preserve FITS file headers if redistributing FITS. Do not confuse ODbL with original images.",
+            "secondaryLicense": "CDS HiPS ODbL 1.0 (data structure, separate from original image)",
+            "secondaryLicenseURL": "https://opendatacommons.org/licenses/odbl/1-0/"
+          }
+        ]
+      },
+      "oldURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=640&height=640&projection=TAN&ra=268.5724800&dec=-35.2608500&fov=0.016667&coordsys=icrs&format=png",
+      "oldSHA": "5623205c876dce2e81cee0351f7769a7725c8acf55f493077da7f5cc2e31a0ca",
+      "actual": {
+        "sha": "5623205c876dce2e81cee0351f7769a7725c8acf55f493077da7f5cc2e31a0ca",
+        "matches": true,
+        "bytes": 739453,
+        "size": [
+          640,
+          640
+        ]
+      },
+      "comparison": null,
+      "dss2Candidate": null,
+      "visualReason": "Distinct irregular bright red nebular shell surrounded by stars.",
+      "depth": "Original raster retrieved and visually inspected; comparisons where registered.",
+      "decision": "stabilize_same_bytes_candidate",
+      "productionChange": false
+    },
+    {
+      "hashId": 4233,
+      "name": "K 6-34",
+      "ra": 268.6715,
+      "dec": -31.52894,
+      "major": 19.5,
+      "minor": null,
+      "profile": {
+        "size": 640,
+        "surveys": [
+          "release"
+        ],
+        "limited": true,
+        "releases": [
+          {
+            "label": "K 6-34 · VPHAS+ DR4 Hα · reviewed survey cutout · 640×640 · irregular resolved shell; crowded field",
+            "credit": "VPHAS+ collaboration / ESO Science Archive Facility (DOI 10.18727/archive/65) · CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) · CDS / CNRS / Université de Strasbourg HiPS (ODbL 1.0; https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&fmt=html&get=record) · TAN cutout, no additional processing",
+            "source": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&fmt=html&get=record",
+            "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&width=640&height=640&projection=TAN&ra=268.6715000&dec=-31.5289400&fov=0.014083&coordsys=icrs&format=png",
+            "field": "0.85′ × 0.85′",
+            "surveyGenerated": true,
+            "reviewedSha256": "30b018ad233a535be206265c73d0373cef1f4c959cb3caea49cd6c7186eee29d",
+            "license": "CC BY 4.0",
+            "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+            "rightsSource": "https://archive.eso.org/cms/eso-data-access-policy.html",
+            "conditions": "Prior audit 7ccc5df and ESO official policy verified. Credit original provenance, link license, indicate changes; preserve FITS file headers if redistributing FITS. Do not confuse ODbL with original images.",
+            "secondaryLicense": "CDS HiPS ODbL 1.0 (data structure, separate from original image)",
+            "secondaryLicenseURL": "https://opendatacommons.org/licenses/odbl/1-0/"
+          }
+        ]
+      },
+      "oldURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&width=640&height=640&projection=TAN&ra=268.6715000&dec=-31.5289400&fov=0.014083&coordsys=icrs&format=png",
+      "oldSHA": "30b018ad233a535be206265c73d0373cef1f4c959cb3caea49cd6c7186eee29d",
+      "actual": {
+        "sha": "30b018ad233a535be206265c73d0373cef1f4c959cb3caea49cd6c7186eee29d",
+        "matches": true,
+        "bytes": 236076,
+        "size": [
+          640,
+          640
+        ]
+      },
+      "comparison": null,
+      "dss2Candidate": null,
+      "visualReason": "Clear resolved irregular Hα shell with bright rims, superposed stars.",
+      "depth": "Original raster retrieved and visually inspected; comparisons where registered.",
+      "decision": "stabilize_same_bytes_candidate",
+      "productionChange": false
+    },
+    {
+      "hashId": 4410,
+      "name": "ETHOS 1",
+      "ra": 289.13101,
+      "dec": 36.1633,
+      "major": 19.5,
+      "minor": 19,
+      "profile": {
+        "size": 640,
+        "surveys": [
+          "release"
+        ],
+        "limited": true,
+        "releases": [
+          {
+            "label": "ETHOS 1 · Pan-STARRS1 stack i/r/g assigned RGB · 640×640",
+            "credit": "Pan-STARRS1 Surveys / PS1 Science Consortium / STScI MAST · public data use https://registry.opendata.aws/mast-panstarrs/ · original cutout rendering",
+            "source": "https://registry.opendata.aws/mast-panstarrs/",
+            "url": "https://ps1images.stsci.edu/cgi-bin/fitscut.cgi?ra=289.13101&dec=36.1633&size=240&output_size=640&format=jpg&red=%2Frings.v3.skycell%2F2143%2F006%2Frings.v3.skycell.2143.006.stk.i.unconv.fits&green=%2Frings.v3.skycell%2F2143%2F006%2Frings.v3.skycell.2143.006.stk.r.unconv.fits&blue=%2Frings.v3.skycell%2F2143%2F006%2Frings.v3.skycell.2143.006.stk.g.unconv.fits",
+            "field": "60 arcsec square",
+            "surveyGenerated": true,
+            "reviewedSha256": "481f2101146beb705a992949eb0a735c15bc873cc5e9dd3bde4886d3c658557b",
+            "license": "STScI Pan-STARRS public data use/display permission",
+            "licenseURL": "https://registry.opendata.aws/mast-panstarrs/",
+            "rightsSource": "https://registry.opendata.aws/mast-panstarrs/",
+            "conditions": "Existing 709 and later audits confirmed explicit use/reproduce/public-display grant; royalty-free nonexclusive nontransferable grant should not be restated as unrestricted CC or sublicense. Link provider policy; source acknowledgment and no implication of endorsement."
+          }
+        ]
+      },
+      "oldURL": "https://ps1images.stsci.edu/cgi-bin/fitscut.cgi?ra=289.13101&dec=36.1633&size=240&output_size=640&format=jpg&red=%2Frings.v3.skycell%2F2143%2F006%2Frings.v3.skycell.2143.006.stk.i.unconv.fits&green=%2Frings.v3.skycell%2F2143%2F006%2Frings.v3.skycell.2143.006.stk.r.unconv.fits&blue=%2Frings.v3.skycell%2F2143%2F006%2Frings.v3.skycell.2143.006.stk.g.unconv.fits",
+      "oldSHA": "481f2101146beb705a992949eb0a735c15bc873cc5e9dd3bde4886d3c658557b",
+      "actual": {
+        "sha": "481f2101146beb705a992949eb0a735c15bc873cc5e9dd3bde4886d3c658557b",
+        "matches": true,
+        "bytes": 57012,
+        "size": [
+          640,
+          640
+        ]
+      },
+      "comparison": {
+        "id": 4410,
+        "ra": 289.13101,
+        "dec": 36.1633,
+        "fov": 0.016666666666666666,
+        "hips": "CDS/P/IPHAS/DR2/Halpha",
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FIPHAS%2FDR2%2FHalpha&width=640&height=640&projection=TAN&ra=289.13101&dec=36.1633&fov=0.016666666666666666&coordsys=icrs&format=png",
+        "sha": "259d41d8b6d862dd0a46974a56440902165e0ff51b7011d5a74a6f922d91b673",
+        "bytes": 1759,
+        "size": [
+          640,
+          640
+        ],
+        "coverage": "black",
+        "rightsSource": [
+          "https://www.ing.iac.es/astronomy/archives.html",
+          "https://www.iphas.org/data.html"
+        ]
+      },
+      "dss2Candidate": null,
+      "visualReason": "PS1 clearly resolves blue circular envelope and faint opposed jet-like extensions; Hα comparison black, not useful; preserve original morphology.",
+      "depth": "Original raster retrieved and visually inspected; comparisons where registered.",
+      "decision": "stabilize_same_bytes_candidate",
+      "productionChange": false
+    },
+    {
+      "hashId": 23334,
+      "name": "Kn 111",
+      "ra": 262.095,
+      "dec": -25.79111,
+      "major": 19.5,
+      "minor": null,
+      "profile": {
+        "size": 640,
+        "surveys": [
+          "release"
+        ],
+        "limited": true,
+        "releases": [
+          {
+            "label": "Kn 111 · VPHAS+ DR4 Hα/u/g/r/i color composite · red/pink nebular morphology · 640×640",
+            "credit": "VPHAS+ collaboration / ESO Science Archive DOI 10.18727/archive/65 / CDS / CNRS / Université de Strasbourg / Montage · ESO CC BY 4.0; HiPS ODbL 1.0 (https://archive.eso.org/cms/eso-data-access-policy.html) · VPHAS+ collaboration / ESO Science Archive Facility (DOI 10.18727/archive/65)",
+            "source": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&fmt=html&get=record",
+            "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=640&height=640&projection=TAN&ra=262.0950000&dec=-25.7911100&fov=0.016667&coordsys=icrs&format=png",
+            "field": "1.00′ × 1.00′",
+            "surveyGenerated": true,
+            "reviewedSha256": "16db24d3bdb66a01c7039e372801c64b281acd661dabcb38bdde98198c21c863",
+            "license": "CC BY 4.0",
+            "licenseURL": "https://creativecommons.org/licenses/by/4.0/",
+            "rightsSource": "https://archive.eso.org/cms/eso-data-access-policy.html",
+            "conditions": "Prior audit 7ccc5df and ESO official policy verified. Credit original provenance, link license, indicate changes; preserve FITS file headers if redistributing FITS. Do not confuse ODbL with original images.",
+            "secondaryLicense": "CDS HiPS ODbL 1.0 (data structure, separate from original image)",
+            "secondaryLicenseURL": "https://opendatacommons.org/licenses/odbl/1-0/"
+          }
+        ]
+      },
+      "oldURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=640&height=640&projection=TAN&ra=262.0950000&dec=-25.7911100&fov=0.016667&coordsys=icrs&format=png",
+      "oldSHA": "16db24d3bdb66a01c7039e372801c64b281acd661dabcb38bdde98198c21c863",
+      "actual": {
+        "sha": "16db24d3bdb66a01c7039e372801c64b281acd661dabcb38bdde98198c21c863",
+        "matches": true,
+        "bytes": 692637,
+        "size": [
+          640,
+          640
+        ]
+      },
+      "comparison": {
+        "id": 23334,
+        "ra": 262.095,
+        "dec": -25.79111,
+        "fov": 0.016666666666666666,
+        "hips": "CDS/P/VPHAS/DR4/Halpha",
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&width=640&height=640&projection=TAN&ra=262.095&dec=-25.79111&fov=0.016666666666666666&coordsys=icrs&format=png",
+        "sha": "d3063b9190af800c6182eda807093b1716eddd86c770963ab95105acd1268bec",
+        "bytes": 342128,
+        "size": [
+          640,
+          640
+        ],
+        "coverage": "nonblack",
+        "rightsSource": [
+          "https://archive.eso.org/cms/eso-data-access-policy.html",
+          "https://doi.org/10.18727/archive/65"
+        ]
+      },
+      "dss2Candidate": null,
+      "visualReason": "Localized diffuse red knot distinct from stars; Hα shows concordant broader diffuse emission at matching center, preserve color.",
+      "depth": "Original raster retrieved and visually inspected; comparisons where registered.",
+      "decision": "stabilize_same_bytes_candidate",
+      "productionChange": false
+    }
+  ]
+}
