@@ -1,0 +1,377 @@
+{
+  "title": "audit113 deferred retrieval one subsequent serial retry after independently confirmed CDS recovery",
+  "date": "2026-12-31",
+  "baseMain": "0cf1d066d410a8d36297d9ef719d2338b2640dff",
+  "counts": {
+    "previousFailed": 10,
+    "retried": 10,
+    "shaExact": 10,
+    "actualVisuallyReviewed": 10,
+    "productionChanges": 0,
+    "readyForSeparateApplication": 10
+  },
+  "records": [
+    {
+      "id": 211,
+      "priorEvidence": [
+        {
+          "id": 211,
+          "k": "old",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=640&height=640&projection=TAN&ra=266.5402500&dec=-18.6584200&fov=0.016667&coordsys=icrs&format=png",
+          "sha": "e16d5938d1ef3e69762c543832ad68ced326a1d4906c8787a3a1102d491869db",
+          "error": "The read operation timed out"
+        }
+      ],
+      "oneTimeRetry": {
+        "id": 211,
+        "k": "old",
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=640&height=640&projection=TAN&ra=266.5402500&dec=-18.6584200&fov=0.016667&coordsys=icrs&format=png",
+        "sha": "e16d5938d1ef3e69762c543832ad68ced326a1d4906c8787a3a1102d491869db",
+        "priorError": "The read operation timed out",
+        "actual": "e16d5938d1ef3e69762c543832ad68ced326a1d4906c8787a3a1102d491869db",
+        "bytes": 730194,
+        "size": [
+          640,
+          640
+        ],
+        "match": true
+      },
+      "visualReason": "Bright red round shell with clear central mottling.",
+      "decision": "stabilize_same_bytes_candidate",
+      "rightsSource": "https://archive.eso.org/cms/eso-data-access-policy.html",
+      "candidateReady": true,
+      "publicationStatus": "not applied; separate production QA required"
+    },
+    {
+      "id": 1328,
+      "priorEvidence": [
+        {
+          "id": 1328,
+          "k": "old",
+          "url": "https://www.legacysurvey.org/viewer/jpeg-cutout/?layer=decaps2&ra=261.3482900&dec=-26.1980600&pixscale=0.262000&size=512",
+          "sha": "4c7eb1696af780a7eeedfc0448c04df76a3598cd6968b6debf24750ef4575822",
+          "actual": "4c7eb1696af780a7eeedfc0448c04df76a3598cd6968b6debf24750ef4575822",
+          "bytes": 155095,
+          "size": [
+            512,
+            512
+          ],
+          "git": "441259887cca3a74a88b60aed1b5d3f698767e9c"
+        },
+        {
+          "id": 1328,
+          "k": "alt",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&width=640&height=640&projection=TAN&ra=261.34829&dec=-26.19806&fov=0.016666666666666666&coordsys=icrs&format=png",
+          "sha": "fef6ef6fa758093d35904d810fbc7b4a75e712a85af3f2ac047865442662a38a",
+          "error": "The read operation timed out"
+        }
+      ],
+      "oneTimeRetry": {
+        "id": 1328,
+        "k": "alt",
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&width=640&height=640&projection=TAN&ra=261.34829&dec=-26.19806&fov=0.016666666666666666&coordsys=icrs&format=png",
+        "sha": "fef6ef6fa758093d35904d810fbc7b4a75e712a85af3f2ac047865442662a38a",
+        "priorError": "The read operation timed out",
+        "actual": "fef6ef6fa758093d35904d810fbc7b4a75e712a85af3f2ac047865442662a38a",
+        "bytes": 317147,
+        "size": [
+          640,
+          640
+        ],
+        "match": true
+      },
+      "visualReason": "Crowded saturated DECaPS green feature; Hα clearly resolves distinctive curved elongated structure amid sparse stars. Retain old licensed direct DECaPS color secondary.",
+      "decision": "improvement_candidate",
+      "rightsSource": "https://archive.eso.org/cms/eso-data-access-policy.html",
+      "candidateReady": true,
+      "publicationStatus": "not applied; separate production QA required"
+    },
+    {
+      "id": 2126,
+      "priorEvidence": [
+        {
+          "id": 2126,
+          "k": "old",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=640&height=640&projection=TAN&ra=270.3845400&dec=-28.5291700&fov=0.016667&coordsys=icrs&format=png",
+          "sha": "44a9d48ef28025febcf95b587032703eec87e37a5ad6b9c471c64c3baef94335",
+          "error": "The read operation timed out"
+        }
+      ],
+      "oneTimeRetry": {
+        "id": 2126,
+        "k": "old",
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=640&height=640&projection=TAN&ra=270.3845400&dec=-28.5291700&fov=0.016667&coordsys=icrs&format=png",
+        "sha": "44a9d48ef28025febcf95b587032703eec87e37a5ad6b9c471c64c3baef94335",
+        "priorError": "The read operation timed out",
+        "actual": "44a9d48ef28025febcf95b587032703eec87e37a5ad6b9c471c64c3baef94335",
+        "bytes": 719187,
+        "size": [
+          640,
+          640
+        ],
+        "match": true
+      },
+      "visualReason": "Clear diffuse red circular irregular nebula distinct from superposed stars.",
+      "decision": "stabilize_same_bytes_candidate",
+      "rightsSource": "https://archive.eso.org/cms/eso-data-access-policy.html",
+      "candidateReady": true,
+      "publicationStatus": "not applied; separate production QA required"
+    },
+    {
+      "id": 2210,
+      "priorEvidence": [
+        {
+          "id": 2210,
+          "k": "old",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&width=640&height=640&projection=TAN&ra=271.3595500&dec=-26.8174800&fov=0.013722&coordsys=icrs&format=png",
+          "sha": "1eb2aa5c8953dbd9dbbb0ee5b767e1f046fecf2372a840f0e2dd7ad773b58655",
+          "error": "The read operation timed out"
+        },
+        {
+          "id": 2210,
+          "k": "alt",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=640&height=640&projection=TAN&ra=271.35955&dec=-26.81748&fov=0.016666666666666666&coordsys=icrs&format=png",
+          "sha": "89d0700d1c2ae978a92a03e569a2603173a825704c450921c06436d8a3157648",
+          "actual": "89d0700d1c2ae978a92a03e569a2603173a825704c450921c06436d8a3157648",
+          "bytes": 732598,
+          "size": [
+            640,
+            640
+          ],
+          "git": "399be527fa1b427cf6d9828f95db6b2bdfcf8cce"
+        }
+      ],
+      "oneTimeRetry": {
+        "id": 2210,
+        "k": "old",
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&width=640&height=640&projection=TAN&ra=271.3595500&dec=-26.8174800&fov=0.013722&coordsys=icrs&format=png",
+        "sha": "1eb2aa5c8953dbd9dbbb0ee5b767e1f046fecf2372a840f0e2dd7ad773b58655",
+        "priorError": "The read operation timed out",
+        "actual": "1eb2aa5c8953dbd9dbbb0ee5b767e1f046fecf2372a840f0e2dd7ad773b58655",
+        "bytes": 224177,
+        "size": [
+          640,
+          640
+        ],
+        "match": true
+      },
+      "visualReason": "Old Hα shows low-contrast elongated emission; VPHAS color sharply reveals same red east-west elongated arc amid crowded stars. Preserve old Hα secondary.",
+      "decision": "improvement_candidate",
+      "rightsSource": "https://archive.eso.org/cms/eso-data-access-policy.html",
+      "candidateReady": true,
+      "publicationStatus": "not applied; separate production QA required"
+    },
+    {
+      "id": 2256,
+      "priorEvidence": [
+        {
+          "id": 2256,
+          "k": "old",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=640&height=640&projection=TAN&ra=266.2770800&dec=-21.6992000&fov=0.016667&coordsys=icrs&format=png",
+          "sha": "58fe4ceb94ac8e202f67b8e1f92109bcacf2bf17e9393bcd853b145cc5e0a2fb",
+          "error": "The read operation timed out"
+        }
+      ],
+      "oneTimeRetry": {
+        "id": 2256,
+        "k": "old",
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=640&height=640&projection=TAN&ra=266.2770800&dec=-21.6992000&fov=0.016667&coordsys=icrs&format=png",
+        "sha": "58fe4ceb94ac8e202f67b8e1f92109bcacf2bf17e9393bcd853b145cc5e0a2fb",
+        "priorError": "The read operation timed out",
+        "actual": "58fe4ceb94ac8e202f67b8e1f92109bcacf2bf17e9393bcd853b145cc5e0a2fb",
+        "bytes": 749850,
+        "size": [
+          640,
+          640
+        ],
+        "match": true
+      },
+      "visualReason": "Resolved red two-lobed irregular compact nebula.",
+      "decision": "stabilize_same_bytes_candidate",
+      "rightsSource": "https://archive.eso.org/cms/eso-data-access-policy.html",
+      "candidateReady": true,
+      "publicationStatus": "not applied; separate production QA required"
+    },
+    {
+      "id": 2360,
+      "priorEvidence": [
+        {
+          "id": 2360,
+          "k": "old",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&width=640&height=640&projection=TAN&ra=270.6595400&dec=-14.7008100&fov=0.013722&coordsys=icrs&format=png",
+          "sha": "9f83752a237ca68046b422da764542f488b354f577e3ef3091f3b5d452395ad2",
+          "error": "The read operation timed out"
+        }
+      ],
+      "oneTimeRetry": {
+        "id": 2360,
+        "k": "old",
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&width=640&height=640&projection=TAN&ra=270.6595400&dec=-14.7008100&fov=0.013722&coordsys=icrs&format=png",
+        "sha": "9f83752a237ca68046b422da764542f488b354f577e3ef3091f3b5d452395ad2",
+        "priorError": "The read operation timed out",
+        "actual": "9f83752a237ca68046b422da764542f488b354f577e3ef3091f3b5d452395ad2",
+        "bytes": 298188,
+        "size": [
+          640,
+          640
+        ],
+        "match": true
+      },
+      "visualReason": "Clearly resolved broad round Hα shell with bright center and projected stars.",
+      "decision": "stabilize_same_bytes_candidate",
+      "rightsSource": "https://archive.eso.org/cms/eso-data-access-policy.html",
+      "candidateReady": true,
+      "publicationStatus": "not applied; separate production QA required"
+    },
+    {
+      "id": 2425,
+      "priorEvidence": [
+        {
+          "id": 2425,
+          "k": "old",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&width=640&height=640&projection=TAN&ra=282.1362800&dec=-9.2005300&fov=0.013722&coordsys=icrs&format=png",
+          "sha": "33eb43ed2839748cd0a79e8d4597d6915f6d67d4c45d42543c7582deec5eff44",
+          "error": "The read operation timed out"
+        }
+      ],
+      "oneTimeRetry": {
+        "id": 2425,
+        "k": "old",
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&width=640&height=640&projection=TAN&ra=282.1362800&dec=-9.2005300&fov=0.013722&coordsys=icrs&format=png",
+        "sha": "33eb43ed2839748cd0a79e8d4597d6915f6d67d4c45d42543c7582deec5eff44",
+        "priorError": "The read operation timed out",
+        "actual": "33eb43ed2839748cd0a79e8d4597d6915f6d67d4c45d42543c7582deec5eff44",
+        "bytes": 238289,
+        "size": [
+          640,
+          640
+        ],
+        "match": true
+      },
+      "visualReason": "Resolved irregular two-lobed Hα nebula amid sparse stars.",
+      "decision": "stabilize_same_bytes_candidate",
+      "rightsSource": "https://archive.eso.org/cms/eso-data-access-policy.html",
+      "candidateReady": true,
+      "publicationStatus": "not applied; separate production QA required"
+    },
+    {
+      "id": 2889,
+      "priorEvidence": [
+        {
+          "id": 2889,
+          "k": "old",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&width=640&height=640&projection=TAN&ra=234.8949600&dec=-57.4506400&fov=0.013722&coordsys=icrs&format=png",
+          "sha": "84a3743317734ccb548b079ade002a119bf06472e80eb571acd55ac9f7009fb1",
+          "error": "The read operation timed out"
+        }
+      ],
+      "oneTimeRetry": {
+        "id": 2889,
+        "k": "old",
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&width=640&height=640&projection=TAN&ra=234.8949600&dec=-57.4506400&fov=0.013722&coordsys=icrs&format=png",
+        "sha": "84a3743317734ccb548b079ade002a119bf06472e80eb571acd55ac9f7009fb1",
+        "priorError": "The read operation timed out",
+        "actual": "84a3743317734ccb548b079ade002a119bf06472e80eb571acd55ac9f7009fb1",
+        "bytes": 305743,
+        "size": [
+          640,
+          640
+        ],
+        "match": true
+      },
+      "visualReason": "Distinct oval Hα ring around bright central star.",
+      "decision": "stabilize_same_bytes_candidate",
+      "rightsSource": "https://archive.eso.org/cms/eso-data-access-policy.html",
+      "candidateReady": true,
+      "publicationStatus": "not applied; separate production QA required"
+    },
+    {
+      "id": 3118,
+      "priorEvidence": [
+        {
+          "id": 3118,
+          "k": "old",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2Fcolor&width=384&height=384&projection=TAN&ra=256.499&dec=-30.6641&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+          "sha": "5d055d379772501bdd92ba65c4a0064a90989eb26502dd893e3e0b8cd8896a2a",
+          "actual": "5d055d379772501bdd92ba65c4a0064a90989eb26502dd893e3e0b8cd8896a2a",
+          "bytes": 20961,
+          "size": [
+            384,
+            384
+          ],
+          "git": "751badbd3d6be296e08160db796ba9ac5d047ab3"
+        },
+        {
+          "id": 3118,
+          "k": "alt",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&width=640&height=640&projection=TAN&ra=256.499&dec=-30.6641&fov=0.016666666666666666&coordsys=icrs&format=png",
+          "sha": "5e54faf1c8f1d79471eff5095d6722755f075c873c0d111186ccd0c242b10567",
+          "error": "The read operation timed out"
+        },
+        {
+          "id": 3118,
+          "k": "dss",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=384&height=384&projection=TAN&ra=256.499&dec=-30.6641&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+          "sha": "3b5ca5ac105ba96068363d26ca1f84acef02c10aa0294ec97c6e809734dba3d3",
+          "actual": "3b5ca5ac105ba96068363d26ca1f84acef02c10aa0294ec97c6e809734dba3d3",
+          "bytes": 10931,
+          "size": [
+            384,
+            384
+          ],
+          "git": "9fdf22ce48487a09b0742fb6a24330c8b5854f91"
+        }
+      ],
+      "oneTimeRetry": {
+        "id": 3118,
+        "k": "alt",
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&width=640&height=640&projection=TAN&ra=256.499&dec=-30.6641&fov=0.016666666666666666&coordsys=icrs&format=png",
+        "sha": "5e54faf1c8f1d79471eff5095d6722755f075c873c0d111186ccd0c242b10567",
+        "priorError": "The read operation timed out",
+        "actual": "5e54faf1c8f1d79471eff5095d6722755f075c873c0d111186ccd0c242b10567",
+        "bytes": 334994,
+        "size": [
+          640,
+          640
+        ],
+        "match": true
+      },
+      "visualReason": "VPHAS sparse star field with no distinctly resolved PN; Hα granular stellar field, DSS2 coarse dark orange; preserve sharper original.",
+      "decision": "starfield_reclassification_candidate",
+      "rightsSource": "https://archive.eso.org/cms/eso-data-access-policy.html",
+      "candidateReady": true,
+      "publicationStatus": "not applied; separate production QA required"
+    },
+    {
+      "id": 3163,
+      "priorEvidence": [
+        {
+          "id": 3163,
+          "k": "old",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&width=640&height=640&projection=TAN&ra=267.7370900&dec=-35.0128000&fov=0.013722&coordsys=icrs&format=png",
+          "sha": "895f60a3fd1f193b7b8aa03704d17f0b40dbf619739c23db555491aab4201b4f",
+          "error": "The read operation timed out"
+        }
+      ],
+      "oneTimeRetry": {
+        "id": 3163,
+        "k": "old",
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&width=640&height=640&projection=TAN&ra=267.7370900&dec=-35.0128000&fov=0.013722&coordsys=icrs&format=png",
+        "sha": "895f60a3fd1f193b7b8aa03704d17f0b40dbf619739c23db555491aab4201b4f",
+        "priorError": "The read operation timed out",
+        "actual": "895f60a3fd1f193b7b8aa03704d17f0b40dbf619739c23db555491aab4201b4f",
+        "bytes": 240049,
+        "size": [
+          640,
+          640
+        ],
+        "match": true
+      },
+      "visualReason": "Low-contrast but coherent round Hα shell around projected stars and brighter rim.",
+      "decision": "stabilize_same_bytes_candidate",
+      "rightsSource": "https://archive.eso.org/cms/eso-data-access-policy.html",
+      "candidateReady": true,
+      "publicationStatus": "not applied; separate production QA required"
+    }
+  ]
+}
