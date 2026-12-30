@@ -403,3 +403,6 @@ uedaさん『このカテゴリのはとりあえず採用したら？』『「�
 
 
 - 2026-12-31 audit118: CDS single-retry #2204 and six remaining prior failures all recovered exact SHA, seven original visual and three Hα comparisons. Nine previously visually confirmed on-disk originals re-used after exact SHA/length verification, no repeat visual. Limited 15 updates: 13 exact stabilization, 2 starfield reclassification retaining exact color raster (#2213/#2277). #2234 morphology held; earlier holds unchanged. Remaining fresh fixed 94; 12 morphology and 4 rights/file identity holds recorded separately. Counts 3709 representative /430 fixed starfield /553 dynamic. Public QA pending.
+
+
+- 2026-12-31 audit119: fixed 25ba all 25 exact SHA + visual, comparisons 10 (five black uncovered not adopted). 21 limited updates: 17 same-image local stabilization, #2888 official DECaPS2 substitute (old CDS-derived uncertain raster not republished), #23330 DSS2 starfield, two original starfields #23450/#23611. Four morphology holds unchanged. Remaining fresh fixed 69, separate 16 morphology and four rights/file identity holds. New count 3706 /433 /553. Public QA pending. SNmap-only concurrent main changes preserved.
