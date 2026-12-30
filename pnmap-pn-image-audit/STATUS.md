@@ -388,3 +388,5 @@ uedaさん『このカテゴリのはとりあえず採用したら？』『「�
 - 12/31 audit113: 25au候補24中14のみ限定適用（同一10、#1130作者Judy Schmidt CC BY2・F658N/F555W/F502N訂正・北上維持1、#1140 VPHASカラー改善1＋旧Hα第二保持、星野2 #2110/#199）。CDS再取得10候補タイムアウト保留、再試行せず（211/1328/2126/2210/2256/2360/2425/2889/3118/3163）、既保留2163未変更。24/34独立再取得SHA一致・実目視、15ファイル復号長/Git SHA1一致、14行限定構文正常、ESA可視帰属不変。代表3727＋固定星野412＋動的553予定、公開QA待ち。
 
 - 2026-12-31 audit113b: Ten previously timed-out 25au images recovered exactly on a single serial retry (audit d371947c). Limited application: 7 exact local stabilization, 2 Hα/color improvements (#1328/#2210) with original assets kept, 1 original starfield (#3118), 12 assets verified Git SHA and source SHA. #2163 remains held. 25av remains separately staged. Public verification pending.
+
+- 2026-12-31 audit114: fixed 25av audit 0cf1d066: 24 confirmed limited updates, including 12 exact stabilizations, 3 author/official originals, 2 Hα improvements with original color kept, 7 starfield reclassifications retaining verified existing raster. #2146 held. 26/26 independent re-fetch SHA and visual inspection, local asset Git SHA verified. 174 fixed roster not started. Public QA pending.
