@@ -1,0 +1,751 @@
+{
+  "title": "Audit115 and minimal Legacy contributor fix 115a public QA",
+  "date": "2026-12-31",
+  "applicationCommit": "8cd28dbca682d78ef44c7c8335ef429582a2484a",
+  "workflowRun": 52858114657,
+  "workflowConclusion": "success",
+  "publicAppGit": "b0322095980924f88e7488b473eb195ef9f66138",
+  "appGitExpected": "b0322095980924f88e7488b473eb195ef9f66138",
+  "syntax": "node --check exit 0",
+  "assets": [
+    {
+      "id": 2779,
+      "k": "old",
+      "path": "assets/pnmap-review-20261231-dot25aw/HASH-2779.jpg",
+      "sha": "114eb2c267d6185d61f4b84c34175c7463fc5a3f0fd7eb52975b19480ca7f1c3",
+      "bytes": 156114,
+      "git": "4d0fe8597e6b844f4c2eabf398dedb0b3efdb44f",
+      "publicSHA": "114eb2c267d6185d61f4b84c34175c7463fc5a3f0fd7eb52975b19480ca7f1c3",
+      "publicBytes": 156114,
+      "match": true
+    },
+    {
+      "id": 2935,
+      "k": "old",
+      "path": "assets/pnmap-review-20261231-dot25aw/HASH-2935.jpg",
+      "sha": "dc092a4b87938a22aa9726f938b50294b6e803f6b27578fe929f8f81bd2f7682",
+      "bytes": 154584,
+      "git": "bdf1c3198c6f940f044447d928379fa4c780c1e2",
+      "publicSHA": "dc092a4b87938a22aa9726f938b50294b6e803f6b27578fe929f8f81bd2f7682",
+      "publicBytes": 154584,
+      "match": true
+    },
+    {
+      "id": 2296,
+      "k": "old",
+      "path": "assets/pnmap-review-20261231-dot25aw/HASH-2296.png",
+      "sha": "d61331e4121febac59aec3e7eab353f3286a4519806944d5cde072e9676f502e",
+      "bytes": 232628,
+      "git": "2859ed10f1d85c956904d6f38386764fa91ca7d5",
+      "publicSHA": "d61331e4121febac59aec3e7eab353f3286a4519806944d5cde072e9676f502e",
+      "publicBytes": 232628,
+      "match": true
+    },
+    {
+      "id": 2854,
+      "k": "old",
+      "path": "assets/pnmap-review-20261231-dot25aw/HASH-2854.png",
+      "sha": "7fb546e76d59fe028641a26ce93a6f9c44bdd88f3a17051c8a1d4c15c446d7ad",
+      "bytes": 317232,
+      "git": "ec5fb2b07b1135c075469606f6b8d06601cc7135",
+      "publicSHA": "7fb546e76d59fe028641a26ce93a6f9c44bdd88f3a17051c8a1d4c15c446d7ad",
+      "publicBytes": 317232,
+      "match": true
+    },
+    {
+      "id": 2435,
+      "k": "old",
+      "path": "assets/pnmap-review-20261231-dot25aw/HASH-2435.png",
+      "sha": "19885519f4bd008eabae584c6c87007a60d18a41a3f282a9f0f156e29b20381a",
+      "bytes": 554060,
+      "git": "d965c59bf48df14395c5a7980ca4e53313b56a92",
+      "publicSHA": "19885519f4bd008eabae584c6c87007a60d18a41a3f282a9f0f156e29b20381a",
+      "publicBytes": 554060,
+      "match": true
+    },
+    {
+      "id": 2976,
+      "k": "old",
+      "path": "assets/pnmap-review-20261231-dot25aw/HASH-2976.jpg",
+      "sha": "76c10d32459d903db9b06e7a4fbe6c9d997f99b41788f6d5ac36579180b489b8",
+      "bytes": 158779,
+      "git": "acfe6783f64c5018ae2403f5ba2f9aac42ad0676",
+      "publicSHA": "76c10d32459d903db9b06e7a4fbe6c9d997f99b41788f6d5ac36579180b489b8",
+      "publicBytes": 158779,
+      "match": true
+    },
+    {
+      "id": 2939,
+      "k": "old",
+      "path": "assets/pnmap-review-20261231-dot25aw/HASH-2939.png",
+      "sha": "a009ed87a4ca9743f2cb5b4c5718a60e6a44328e7d22a87d396afdf9ca1138a4",
+      "bytes": 228291,
+      "git": "9832ac500b80d640bd12e5b24e6502d5b91dbc4f",
+      "publicSHA": "a009ed87a4ca9743f2cb5b4c5718a60e6a44328e7d22a87d396afdf9ca1138a4",
+      "publicBytes": 228291,
+      "match": true
+    },
+    {
+      "id": 3005,
+      "k": "old",
+      "path": "assets/pnmap-review-20261231-dot25aw/HASH-3005.png",
+      "sha": "b0f2398e7e20030e0431d60e6e20c0d041cdb92009ca5b7bc00f61d5a7118a79",
+      "bytes": 285467,
+      "git": "10367c1082bf3fb566da7e3cfc1954ed79fdbe93",
+      "publicSHA": "b0f2398e7e20030e0431d60e6e20c0d041cdb92009ca5b7bc00f61d5a7118a79",
+      "publicBytes": 285467,
+      "match": true
+    },
+    {
+      "id": 3106,
+      "k": "old",
+      "path": "assets/pnmap-review-20261231-dot25aw/HASH-3106.png",
+      "sha": "2c92013e82ea9511be3d00f3bc57cc38d19ce5e9b8d7d9e222506441e5439220",
+      "bytes": 318923,
+      "git": "baabe560d09f1d8755f8a0ca0a86fe114d5886a9",
+      "publicSHA": "2c92013e82ea9511be3d00f3bc57cc38d19ce5e9b8d7d9e222506441e5439220",
+      "publicBytes": 318923,
+      "match": true
+    },
+    {
+      "id": 3093,
+      "k": "old",
+      "path": "assets/pnmap-review-20261231-dot25aw/HASH-3093.png",
+      "sha": "3c488476db5110283018b65a0c92ade62353c9b977f8c5df932265aaf72b0fd5",
+      "bytes": 241616,
+      "git": "98196378cec3a1a7a5c981d7cb613f121d399744",
+      "publicSHA": "3c488476db5110283018b65a0c92ade62353c9b977f8c5df932265aaf72b0fd5",
+      "publicBytes": 241616,
+      "match": true
+    },
+    {
+      "id": 3267,
+      "k": "old",
+      "path": "assets/pnmap-review-20261231-dot25aw/HASH-3267.jpg",
+      "sha": "897c403cba8f9f23b6683f725318036fff6f0a9de49652be62f8f66cd44ec2c3",
+      "bytes": 25465,
+      "git": "9e361af5b4daba37f72603e135415bdee177a4e9",
+      "publicSHA": "897c403cba8f9f23b6683f725318036fff6f0a9de49652be62f8f66cd44ec2c3",
+      "publicBytes": 25465,
+      "match": true
+    },
+    {
+      "id": 4239,
+      "k": "dss",
+      "path": "assets/pnmap-review-20261231-dot25aw/HASH-4239.jpg",
+      "sha": "4ec75c6a4defa1aedbdbf59ffba68c6316121dc61fc077d6db5d18643cffc8bd",
+      "bytes": 7740,
+      "git": "4ca024bdad200c6d266b88520720078d50d5b96c",
+      "publicSHA": "4ec75c6a4defa1aedbdbf59ffba68c6316121dc61fc077d6db5d18643cffc8bd",
+      "publicBytes": 7740,
+      "match": true
+    },
+    {
+      "id": 5467,
+      "k": "old",
+      "path": "assets/pnmap-review-20261231-dot25aw/HASH-5467-original.png",
+      "sha": "1d51285a977e355da7930392c7091d31e6a22512a635ce0ef0ea37a216d3a12f",
+      "bytes": 171578,
+      "git": "562578a2b581e8f2eb3dd23ee15cd1ee892915a5",
+      "publicSHA": "1d51285a977e355da7930392c7091d31e6a22512a635ce0ef0ea37a216d3a12f",
+      "publicBytes": 171578,
+      "match": true
+    },
+    {
+      "id": 3221,
+      "k": "old",
+      "path": "assets/pnmap-review-20261231-dot25aw/HASH-3221-original.jpg",
+      "sha": "c5c0ae0fc668878461528679c359328e4322fcaff60de77d1cb3d3b61de7ab77",
+      "bytes": 164854,
+      "git": "6010f94dfe1a81ad44c251295a539ecafcb6777d",
+      "publicSHA": "c5c0ae0fc668878461528679c359328e4322fcaff60de77d1cb3d3b61de7ab77",
+      "publicBytes": 164854,
+      "match": true
+    },
+    {
+      "id": 3221,
+      "k": "alt",
+      "path": "assets/pnmap-review-20261231-dot25aw/HASH-3221.png",
+      "sha": "8fd04243f4e4a3a9053b0cddea21dc8b8b20eb46c83f98ddb23fcab8b06f30cb",
+      "bytes": 323371,
+      "git": "34f5ac2971b598fdc3a549d03267eb8b74a14c7b",
+      "publicSHA": "8fd04243f4e4a3a9053b0cddea21dc8b8b20eb46c83f98ddb23fcab8b06f30cb",
+      "publicBytes": 323371,
+      "match": true
+    },
+    {
+      "id": 31874,
+      "k": "old",
+      "path": "assets/pnmap-review-20261231-dot25aw/HASH-31874.jpg",
+      "sha": "797ced7984b4e7ec2e51244308923627e3f6703a057bb1120e7341d2518ace35",
+      "bytes": 29462,
+      "git": "85ab8aa34d09c67607ac37b5e121af946a2512bd",
+      "publicSHA": "797ced7984b4e7ec2e51244308923627e3f6703a057bb1120e7341d2518ace35",
+      "publicBytes": 29462,
+      "match": true
+    },
+    {
+      "id": 23399,
+      "k": "old",
+      "path": "assets/pnmap-review-20261231-dot25aw/HASH-23399.jpg",
+      "sha": "a479aa0db49005ef5d2b8cc0d8c70d46eadc675520de76bd2ffff69a3215c4b5",
+      "bytes": 21951,
+      "git": "a7e92d3e5b68108856690a8d9e72517fff9eb9b6",
+      "publicSHA": "a479aa0db49005ef5d2b8cc0d8c70d46eadc675520de76bd2ffff69a3215c4b5",
+      "publicBytes": 21951,
+      "match": true
+    },
+    {
+      "id": 23454,
+      "k": "old",
+      "path": "assets/pnmap-review-20261231-dot25aw/HASH-23454.jpg",
+      "sha": "ab3715227ff748bf37c27d1af2caaaa29c4ca73057a56f56ecbf04ee8db75986",
+      "bytes": 21272,
+      "git": "81626009ff54c338eadf3d50523736214e30d470",
+      "publicSHA": "ab3715227ff748bf37c27d1af2caaaa29c4ca73057a56f56ecbf04ee8db75986",
+      "publicBytes": 21272,
+      "match": true
+    },
+    {
+      "id": 31987,
+      "k": "old",
+      "path": "assets/pnmap-review-20261231-dot25aw/HASH-31987.jpg",
+      "sha": "df737a12b7cf3973440d80c5a5759536f1d9b0b2dd13e4a35b527f5e4dca0590",
+      "bytes": 160475,
+      "git": "2353f03d3993e43cb5effc737365be5ff8c4f4c4",
+      "publicSHA": "df737a12b7cf3973440d80c5a5759536f1d9b0b2dd13e4a35b527f5e4dca0590",
+      "publicBytes": 160475,
+      "match": true
+    },
+    {
+      "id": 5467,
+      "k": "alt",
+      "path": "assets/pnmap-review-20261231-dot25aw/HASH-5467.png",
+      "sha": "b5aef0d692b56064d7bdc14891d9434d15beffd8f008e524daacc0e784225bf7",
+      "bytes": 678441,
+      "git": "a370d3076598f8d9675ca2a299a8e92cb3583b05",
+      "publicSHA": "b5aef0d692b56064d7bdc14891d9434d15beffd8f008e524daacc0e784225bf7",
+      "publicBytes": 678441,
+      "match": true
+    },
+    {
+      "id": 32602,
+      "k": "old",
+      "path": "assets/pnmap-review-20261231-dot25aw/HASH-32602.jpg",
+      "sha": "c7d1f04acd16a97d127dbc02b9c2d14170be8fa9f8dceec2cd951405c8dc1b31",
+      "bytes": 26695,
+      "git": "a5aedb11e4dcfc5256809599f28e511973ee4b0f",
+      "publicSHA": "c7d1f04acd16a97d127dbc02b9c2d14170be8fa9f8dceec2cd951405c8dc1b31",
+      "publicBytes": 26695,
+      "match": true
+    },
+    {
+      "id": 34323,
+      "k": "old",
+      "path": "assets/pnmap-review-20261231-dot25aw/HASH-34323.jpg",
+      "sha": "ac6c7837e018c62d3b9cd2580f26682556295ae77e304491ec3cc772bed40fa1",
+      "bytes": 29481,
+      "git": "1191b3b90f032bda2e2c7b5288f4f662fc106d0e",
+      "publicSHA": "ac6c7837e018c62d3b9cd2580f26682556295ae77e304491ec3cc772bed40fa1",
+      "publicBytes": 29481,
+      "match": true
+    },
+    {
+      "id": 309,
+      "k": "old",
+      "path": "assets/pnmap-review-20261231-dot25aw/HASH-309.jpg",
+      "sha": "971cea9c1a8e2e6610a2e2f9d6afdaef1b1435e60b3576ca6bbb4d7ebe72c240",
+      "bytes": 33476,
+      "git": "88245b1469d0b941b1debe696bcaeba0bab3f4e0",
+      "publicSHA": "971cea9c1a8e2e6610a2e2f9d6afdaef1b1435e60b3576ca6bbb4d7ebe72c240",
+      "publicBytes": 33476,
+      "match": true
+    },
+    {
+      "id": 34312,
+      "k": "old",
+      "path": "assets/pnmap-review-20261231-dot25aw/HASH-34312.jpg",
+      "sha": "2e9d542b2b00cdd74c2384b173c7cd1b6c53afe55ce424222ddb49d7f867166e",
+      "bytes": 28940,
+      "git": "66e4f9819f23b980674efb70a9deef0d09edf74f",
+      "publicSHA": "2e9d542b2b00cdd74c2384b173c7cd1b6c53afe55ce424222ddb49d7f867166e",
+      "publicBytes": 28940,
+      "match": true
+    },
+    {
+      "id": 33590,
+      "k": "dss",
+      "path": "assets/pnmap-review-20261231-dot25aw/HASH-33590.jpg",
+      "sha": "93672825c4ed3223626c26cfb772c0010e85cc1b930b3595580e8076fcbe4cbc",
+      "bytes": 12955,
+      "git": "2517d2e1f305a50abc336730479265cfd2a269e4",
+      "publicSHA": "93672825c4ed3223626c26cfb772c0010e85cc1b930b3595580e8076fcbe4cbc",
+      "publicBytes": 12955,
+      "match": true
+    },
+    {
+      "id": 1081,
+      "k": "old",
+      "path": "assets/pnmap-review-20261231-dot25aw/HASH-1081.jpg",
+      "sha": "ab28cb4bf2093de1789b2d93e9109fcd836fd630d7699d1dc92a5015ba36df1b",
+      "bytes": 83481,
+      "git": "e9c1492fd237023683907d55a7caab886e3530e6",
+      "publicSHA": "ab28cb4bf2093de1789b2d93e9109fcd836fd630d7699d1dc92a5015ba36df1b",
+      "publicBytes": 83481,
+      "match": true
+    }
+  ],
+  "ui": [
+    {
+      "id": 2296,
+      "name": "PHR J1747-1957",
+      "listDisplayed": true,
+      "detailDisplayed": true,
+      "detailVerifiedId": 2296,
+      "listAndDetailDimensions": [
+        640,
+        640
+      ],
+      "starfield": false,
+      "registeredFilterResults": null
+    },
+    {
+      "id": 2435,
+      "name": "PHR J1826-0435",
+      "listDisplayed": true,
+      "detailDisplayed": true,
+      "detailVerifiedId": 2435,
+      "listAndDetailDimensions": [
+        640,
+        640
+      ],
+      "starfield": false,
+      "registeredFilterResults": null
+    },
+    {
+      "id": 2779,
+      "name": "PHR J1324-6448",
+      "listDisplayed": true,
+      "detailDisplayed": true,
+      "detailVerifiedId": 2779,
+      "listAndDetailDimensions": [
+        512,
+        512
+      ],
+      "starfield": false,
+      "registeredFilterResults": null
+    },
+    {
+      "id": 2854,
+      "name": "PHR J1504-6113",
+      "listDisplayed": true,
+      "detailDisplayed": true,
+      "detailVerifiedId": 2854,
+      "listAndDetailDimensions": [
+        640,
+        640
+      ],
+      "starfield": false,
+      "registeredFilterResults": null
+    },
+    {
+      "id": 2935,
+      "name": "PHR J1548-4903",
+      "listDisplayed": true,
+      "detailDisplayed": true,
+      "detailVerifiedId": 2935,
+      "listAndDetailDimensions": [
+        512,
+        512
+      ],
+      "starfield": false,
+      "registeredFilterResults": null
+    },
+    {
+      "id": 2939,
+      "name": "Wray 17-75",
+      "listDisplayed": true,
+      "detailDisplayed": true,
+      "detailVerifiedId": 2939,
+      "listAndDetailDimensions": [
+        640,
+        640
+      ],
+      "starfield": false,
+      "registeredFilterResults": null
+    },
+    {
+      "id": 2976,
+      "name": "MPA J1700-5136",
+      "listDisplayed": true,
+      "detailDisplayed": true,
+      "detailVerifiedId": 2976,
+      "listAndDetailDimensions": [
+        512,
+        512
+      ],
+      "starfield": false,
+      "registeredFilterResults": null
+    },
+    {
+      "id": 3005,
+      "name": "PM 1-112",
+      "listDisplayed": true,
+      "detailDisplayed": true,
+      "detailVerifiedId": 3005,
+      "listAndDetailDimensions": [
+        640,
+        640
+      ],
+      "starfield": false,
+      "registeredFilterResults": null
+    },
+    {
+      "id": 3093,
+      "name": "PHR J1736-3659",
+      "listDisplayed": true,
+      "detailDisplayed": true,
+      "detailVerifiedId": 3093,
+      "listAndDetailDimensions": [
+        640,
+        640
+      ],
+      "starfield": false,
+      "registeredFilterResults": null
+    },
+    {
+      "id": 3106,
+      "name": "MPA J1729-3513",
+      "listDisplayed": true,
+      "detailDisplayed": true,
+      "detailVerifiedId": 3106,
+      "listAndDetailDimensions": [
+        640,
+        640
+      ],
+      "starfield": false,
+      "registeredFilterResults": null
+    },
+    {
+      "id": 3221,
+      "name": "Terz N 5",
+      "listDisplayed": true,
+      "detailDisplayed": true,
+      "detailVerifiedId": 3221,
+      "listAndDetailDimensions": [
+        640,
+        640
+      ],
+      "starfield": false,
+      "registeredFilterResults": null
+    },
+    {
+      "id": 3267,
+      "name": "MPA J1732-2806",
+      "listDisplayed": true,
+      "detailDisplayed": true,
+      "detailVerifiedId": 3267,
+      "listAndDetailDimensions": [
+        384,
+        384
+      ],
+      "starfield": true,
+      "registeredFilterResults": 0
+    },
+    {
+      "id": 4239,
+      "name": "JaSt 2-18",
+      "listDisplayed": true,
+      "detailDisplayed": true,
+      "detailVerifiedId": 4239,
+      "listAndDetailDimensions": [
+        384,
+        384
+      ],
+      "starfield": true,
+      "registeredFilterResults": 0
+    },
+    {
+      "id": 5467,
+      "name": "PBOZ 33",
+      "listDisplayed": true,
+      "detailDisplayed": true,
+      "detailVerifiedId": 5467,
+      "listAndDetailDimensions": [
+        640,
+        640
+      ],
+      "starfield": false,
+      "registeredFilterResults": null
+    },
+    {
+      "id": 23399,
+      "name": "Pa 124",
+      "listDisplayed": true,
+      "detailDisplayed": true,
+      "detailVerifiedId": 23399,
+      "listAndDetailDimensions": [
+        400,
+        400
+      ],
+      "starfield": false,
+      "registeredFilterResults": null
+    },
+    {
+      "id": 23454,
+      "name": "Pa 50",
+      "listDisplayed": true,
+      "detailDisplayed": true,
+      "detailVerifiedId": 23454,
+      "listAndDetailDimensions": [
+        384,
+        384
+      ],
+      "starfield": true,
+      "registeredFilterResults": 0
+    },
+    {
+      "id": 31874,
+      "name": "SP 1757-3103",
+      "listDisplayed": true,
+      "detailDisplayed": true,
+      "detailVerifiedId": 31874,
+      "listAndDetailDimensions": [
+        384,
+        384
+      ],
+      "starfield": true,
+      "registeredFilterResults": 0
+    },
+    {
+      "id": 31987,
+      "name": "LDu 44",
+      "listDisplayed": true,
+      "detailDisplayed": true,
+      "detailVerifiedId": 31987,
+      "listAndDetailDimensions": [
+        512,
+        512
+      ],
+      "starfield": false,
+      "registeredFilterResults": null
+    },
+    {
+      "id": 32602,
+      "name": "StDr 53",
+      "listDisplayed": true,
+      "detailDisplayed": true,
+      "detailVerifiedId": 32602,
+      "listAndDetailDimensions": [
+        384,
+        384
+      ],
+      "starfield": true,
+      "registeredFilterResults": 0
+    },
+    {
+      "id": 33590,
+      "name": "StDrLuLDu 1",
+      "listDisplayed": true,
+      "detailDisplayed": true,
+      "detailVerifiedId": 33590,
+      "listAndDetailDimensions": [
+        384,
+        384
+      ],
+      "starfield": true,
+      "registeredFilterResults": 0
+    },
+    {
+      "id": 34312,
+      "name": "Ek 14",
+      "listDisplayed": true,
+      "detailDisplayed": true,
+      "detailVerifiedId": 34312,
+      "listAndDetailDimensions": [
+        384,
+        384
+      ],
+      "starfield": true,
+      "registeredFilterResults": 0
+    },
+    {
+      "id": 34323,
+      "name": "Ek 16",
+      "listDisplayed": true,
+      "detailDisplayed": true,
+      "detailVerifiedId": 34323,
+      "listAndDetailDimensions": [
+        384,
+        384
+      ],
+      "starfield": true,
+      "registeredFilterResults": 0
+    },
+    {
+      "id": 309,
+      "name": "MaC 1-13",
+      "listDisplayed": true,
+      "detailDisplayed": true,
+      "detailVerifiedId": 309,
+      "listAndDetailDimensions": [
+        480,
+        480
+      ],
+      "starfield": false,
+      "registeredFilterResults": null
+    },
+    {
+      "id": 1081,
+      "name": "IC 4599",
+      "listDisplayed": true,
+      "detailDisplayed": true,
+      "detailVerifiedId": 1081,
+      "listAndDetailDimensions": [
+        400,
+        400
+      ],
+      "starfield": false,
+      "registeredFilterResults": null
+    }
+  ],
+  "counts": {
+    "representative": 3711,
+    "starfield": 428,
+    "dynamic": 553,
+    "total": 4692
+  },
+  "legacyVerified": [
+    {
+      "id": 2779,
+      "credit": "Legacy Surveys / D. Lang (Perimeter Institute)",
+      "href": "https://www.legacysurvey.org/acknowledgment/",
+      "list": true,
+      "detail": true
+    },
+    {
+      "id": 2935,
+      "credit": "Legacy Surveys / D. Lang (Perimeter Institute)",
+      "href": "https://www.legacysurvey.org/acknowledgment/",
+      "list": true,
+      "detail": true
+    },
+    {
+      "id": 2976,
+      "credit": "Legacy Surveys / D. Lang (Perimeter Institute)",
+      "href": "https://www.legacysurvey.org/acknowledgment/",
+      "list": true,
+      "detail": true
+    },
+    {
+      "id": 31987,
+      "credit": "Legacy Surveys / D. Lang (Perimeter Institute)",
+      "href": "https://www.legacysurvey.org/acknowledgment/",
+      "list": true,
+      "detail": true
+    },
+    {
+      "id": 1081,
+      "credit": "Legacy Surveys / D. Lang (Perimeter Institute)",
+      "href": "https://www.legacysurvey.org/acknowledgment/",
+      "list": true,
+      "detail": true
+    }
+  ],
+  "creditFix": {
+    "commit": "852d960d8078d11f316da6a256bde94013b85e0a",
+    "deployedFromAuditOnlyIdenticalCode": "567ccf316a3c166812899f2a9ff1fdd5411cd319",
+    "workflowRun": 52859127030,
+    "workflowConclusion": "success",
+    "publicAppGit": "10973d595a2effedfe5cd0c75820ee337a372be0",
+    "appGitExpected": "10973d595a2effedfe5cd0c75820ee337a372be0",
+    "nodeSyntax": "exit 0",
+    "verifiedVisiblePrimaryCredits": [
+      {
+        "id": 1081,
+        "source": "https://commons.wikimedia.org/wiki/File:IC_4599_decaps_dr2.jpg",
+        "text": "DECaPS collaboration / Meli thev · DECaPS DR2 · g/r/z color",
+        "license": "CC BY 4.0",
+        "sourceVisible": true,
+        "legacyCreditVisible": "Legacy Surveys / D. Lang (Perimeter Institute)",
+        "legacyLink": "https://www.legacysurvey.org/acknowledgment/"
+      },
+      {
+        "id": 124,
+        "source": "https://commons.wikimedia.org/wiki/File:IC_4673_decaps_dr2.jpg",
+        "text": "DECaPS collaboration / Meli thev · DECaPS DR2 · g/r/z color",
+        "license": "CC BY 4.0",
+        "sourceVisible": true,
+        "legacyCreditVisible": "Legacy Surveys / D. Lang (Perimeter Institute)",
+        "legacyLink": "https://www.legacysurvey.org/acknowledgment/"
+      },
+      {
+        "id": 704,
+        "source": "https://commons.wikimedia.org/wiki/File:NGC_2242_legacy_dr10.jpg",
+        "text": "NERSC / Meli thev · Legacy Surveys · g/r/z color",
+        "license": "CC BY-SA 4.0",
+        "sourceVisible": true,
+        "legacyCreditVisible": "Legacy Surveys / D. Lang (Perimeter Institute)",
+        "legacyLink": "https://www.legacysurvey.org/acknowledgment/"
+      },
+      {
+        "id": 878,
+        "source": "https://commons.wikimedia.org/wiki/File:IC_2553_decaps_dr2.jpg",
+        "text": "DECaPS collaboration / Meli thev · DECaPS DR2 · r/i/z color · compact purple nebula; limited spatial detail",
+        "license": "CC BY 4.0",
+        "sourceVisible": true,
+        "legacyCreditVisible": "Legacy Surveys / D. Lang (Perimeter Institute)",
+        "legacyLink": "https://www.legacysurvey.org/acknowledgment/"
+      },
+      {
+        "id": 923,
+        "source": "https://commons.wikimedia.org/wiki/File:NGC_4071_legacy_dr10.jpg",
+        "text": "DECaPS collaboration / NERSC / Meli thev · DECaPS · g/r/z color · dense stellar field",
+        "license": "CC BY-SA 4.0",
+        "sourceVisible": true,
+        "legacyCreditVisible": "Legacy Surveys / D. Lang (Perimeter Institute)",
+        "legacyLink": "https://www.legacysurvey.org/acknowledgment/"
+      },
+      {
+        "id": 983,
+        "source": "https://commons.wikimedia.org/wiki/File:NGC_5844_DECaPS_DR2.jpg",
+        "text": "DECaPS collaboration / NERSC / Meli thev · DECaPS DR2 · g/r/i · detector artifacts",
+        "license": "CC BY 4.0",
+        "sourceVisible": true,
+        "legacyCreditVisible": "Legacy Surveys / D. Lang (Perimeter Institute)",
+        "legacyLink": "https://www.legacysurvey.org/acknowledgment/"
+      },
+      {
+        "id": 1061,
+        "source": "https://commons.wikimedia.org/wiki/File:IC_4642_decaps_dr2.jpg",
+        "text": "DECaPS collaboration / Meli thev · DECaPS DR2 · g/r/z color · blue shell and central star visible",
+        "license": "CC BY 4.0",
+        "sourceVisible": true,
+        "legacyCreditVisible": "Legacy Surveys / D. Lang (Perimeter Institute)",
+        "legacyLink": "https://www.legacysurvey.org/acknowledgment/"
+      },
+      {
+        "id": 1267,
+        "source": "https://commons.wikimedia.org/wiki/File:IC_1297_legacy_dr10.jpg",
+        "text": "Meli thev · Legacy Surveys DR10 · g/r/z color · field-star artifacts",
+        "license": "CC BY 4.0",
+        "sourceVisible": true,
+        "legacyCreditVisible": "Legacy Surveys / D. Lang (Perimeter Institute)",
+        "legacyLink": "https://www.legacysurvey.org/acknowledgment/"
+      }
+    ],
+    "secondaryOnly": {
+      "id": 553,
+      "name": "NGC 6742",
+      "status": "backup release is not exposed as selectable in public auto UI; exact existing source/credit metadata preserved and shared formatting fix applies when fallback is rendered. Not claimed as live verified."
+    },
+    "esaRegression": {
+      "id": 325,
+      "credit": "ESA/Hubble & NASA; Acknowledgement: Judy Schmidt (geckzilla.com)",
+      "href": "https://esahubble.org/images/potw1531a/",
+      "disclosureClosedOnObjectSwitch": true
+    },
+    "profileAndAssetsUnchanged": true
+  },
+  "result": "24/24 actual list and detail; 26/26 published asset lengths/SHA exact; eight starfields excluded; IC4599 contributor and exact Legacy visible credit restored, eight accessible creator-source primary links verified, one fallback-only release not live selectable; #23356 unchanged."
+}
