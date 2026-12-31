@@ -1,0 +1,82 @@
+{
+  "date": "2027-01-01 JST",
+  "baseCommit": "7ece3896693493f5cdefa0c09c735d9586871aa4",
+  "decisions": [
+    {
+      "hashId": 1023,
+      "name": "Hen 2-118",
+      "hashStatus": "T",
+      "diameterArcsec": [
+        1.3,
+        1.3
+      ],
+      "prior": "Legacy DR11 central rectangle artifact; HST blank; six surveyed fields no coverage. Prior audit 33fd9df.",
+      "new": {
+        "image": "assets/pnmap-review-20270101/HASH-1023-SkyMapper-DR4.jpg",
+        "source": "https://doi.org/10.25914/5M47-S621",
+        "originalImageURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FSkymapper%2FDR4%2Fcolor&width=480&height=480&projection=TAN&ra=226.557140776&dec=-42.999027689&fov=0.0125&coordsys=icrs&format=jpg",
+        "actualHttp": 200,
+        "mime": "image/jpeg",
+        "size": [
+          480,
+          480
+        ],
+        "sha256": "80f235b4ed3a35e0e86e4700481960a4aa020d576c5f3d76e436d6af287e118c",
+        "fieldArcsec": 45,
+        "northUp": true,
+        "eastLeft": true,
+        "centerRaDec": [
+          226.557140776,
+          -42.999027689
+        ],
+        "imageLightCentroidApproxPercent": [
+          49.7,
+          50.5
+        ],
+        "license": "CC BY 4.0",
+        "licenseEvidence": "https://api.datacite.org/dois/10.25914/5M47-S621",
+        "separateHiPSLicense": "ODbL 1.0"
+      },
+      "identity": [
+        {
+          "source": "https://simbad.idia.ac.za/simbad/sim-id?Ident=%403488777&Name=WRAY+16-165&submit=submit",
+          "finding": "Gaia DR3 6004438325045425664; position 15:06:13.713786 -42:59:56.499681; HASH discrepancy ~0.19 arcsec; integrated V~13.2."
+        },
+        {
+          "source": "https://www.eso.org/sci/libraries/historicaldocuments/Strasbourg-ESO_catalogue/Strasbourg-ESO_Catalogue_of_Galactical_Planetary_Nebulae_Part_II.pdf#page=622",
+          "finding": "He 2-118, 1985 ESO lines normalized Hbeta=100: [OIII]5007=1190, Halpha=315, [NII]6584=36; central-star V18.7 (quality D), B>18.2. Integrated and central-star magnitudes differ ~5.5 mag, supporting nebular dominance while epochs and magnitude quality may differ."
+        },
+        {
+          "source": "https://outters.fr/wp-content/uploads/2015/12/Frew_thesis_2008_final.pdf#page=107",
+          "finding": "SHASSA84 independently measured Halpha log flux -11.17±0.04; [NII]/Halpha .10."
+        },
+        {
+          "source": "https://academic.oup.com/mnras/article/351/3/935/1053286",
+          "finding": "2004 optical H recombination and OIII line spectroscopy; Te(OIII)=13400±300K."
+        }
+      ],
+      "visualDecision": "Unresolved optical PN point source is distinct blue-white at expected position. Bright core clips some channels but no central block/obscuring artifact; shell shape not resolved. No marker because visually distinct.",
+      "decision": "representative; no marker"
+    },
+    {
+      "hashId": 4475,
+      "name": "JaSt 67",
+      "hashStatus": "T",
+      "diameterArcsec": [
+        1.7,
+        1.7
+      ],
+      "oldImageRetained": true,
+      "originalSha256": "0963fcb22bfc92d1db8eef134a2a0b4b602d995f3c31e8213a82ca7ff3655c58",
+      "priorReviewer": "author_trace",
+      "visualDecision": "Actual existing VPHAS DR4, 384px, SHA matches; no discernible optical source at target. Independent radio/optical coordinates do not prove detection in this image.",
+      "positionEvidence": "https://www.aanda.org/articles/aa/pdf/2001/26/aa10598.pdf",
+      "decision": "star field; excluded from registered image filter; no marker"
+    }
+  ],
+  "validation": {
+    "appScope": "two profile literals only; original JaSt67 image and metadata preserved; no other profile or code change",
+    "syntax": "V8 new Function parses",
+    "cacheBuster": "20270101-compact-1023-4475"
+  }
+}
