@@ -409,3 +409,6 @@ uedaさん『このカテゴリのはとりあえず採用したら？』『「�
 
 
 - 2026-12-31 audit120: 25bb 25/25 exact original SHA and visual, 10 comparisons (one no coverage black, IPHAS strip artifact not adopted); 21 limited exact-original updates, 17 same-image stabilization + starfields #31923/#8519/#2117/#3107. Three morphology holds #2188/#2243/#2733, one rights and image hold #3019 (official viewer saturated/color seam and Halpha no coverage). Remaining fresh 44; separate 19 morphology and five rights/file identity holds. Count 3702 representative /437 fixed starfield /553 dynamic. Public QA pending.
+
+
+- 2026-12-31 audit121: 25bc original visual/SHA 25/25, 12 comparisons including two black no coverage, one strip artifact. 22 updates (14 same-image stability, seven exact-original starfield #4446/#5384/#23461/#31899/#33355/#4287/#2070, #2169 official Legacy DECaPS2 replaces older CDS uncertain-raster image). Three morphology holds #3288/#10946/#32730. Fixed fresh tail 19, morphology holds 22 and rights/file identity holds 5 separately. Counts 3695 representative /444 fixed starfield /553 dynamic. Public QA pending.
