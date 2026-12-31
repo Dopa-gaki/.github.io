@@ -1,0 +1,109 @@
+{
+  "date": "2027-01-01 JST",
+  "baseCommit": "713d06ea649d417185a331f2eeeb5d47b21fca82",
+  "decisions": [
+    {
+      "hashId": 229,
+      "name": "IC 4732",
+      "hashStatus": "T",
+      "diameterArcsec": [
+        1.4,
+        1.4
+      ],
+      "prior": "Muse rights3 501605e, no official released individual image or explicit CC figure. Unresolved optical rendering now corroborated by precise position, optical spectroscopy, and photometry.",
+      "new": {
+        "image": "assets/pnmap-review-20270101/HASH-229-SkyMapper-DR4.jpg",
+        "source": "https://doi.org/10.25914/5M47-S621",
+        "originalImageURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FSkymapper%2FDR4%2Fcolor&width=480&height=480&projection=TAN&ra=278.477641951&dec=-22.644828518&fov=0.0125&coordsys=icrs&format=jpg",
+        "actualHttp": 200,
+        "mime": "image/jpeg",
+        "size": [
+          480,
+          480
+        ],
+        "sha256": "c8bedc204fd26422a79aab566445e5f887f8eeb2fc97902e430247265c03ac43",
+        "fieldArcsec": 45,
+        "northUp": true,
+        "eastLeft": true,
+        "centerRaDec": [
+          278.477641951,
+          -22.644828518
+        ],
+        "imageLightCentroidApproxPercent": [
+          49.5,
+          49.5
+        ],
+        "license": "CC BY 4.0",
+        "licenseEvidence": "https://api.datacite.org/dois/10.25914/5M47-S621",
+        "separateHiPSLicense": "ODbL 1.0"
+      },
+      "identity": [
+        {
+          "source": "https://simbad.idia.ac.za/simbad/sim-id?Ident=%402521756&Name=IC+4732&submit=submit",
+          "finding": "Gaia DR3 4077927519021635328; optical position 18:33:54.634068 -22:38:41.382665, G15.171327, B~12.5 (uncertain V? E), radio 1.82×1.71 arcsec (2021MNRAS.503.2887B)."
+        },
+        {
+          "source": "https://www.eso.org/sci/libraries/historicaldocuments/Strasbourg-ESO_catalogue/Strasbourg-ESO_Catalogue_of_Galactical_Planetary_Nebulae_Part_II.pdf#page=100",
+          "finding": "ESO 1989 May 28 spectrum Hbeta=100, [OIII]495.9=501, Hbeta log flux -11.54±0.03; CSPN B>16.5, V>16.2. Difference to integrated B~12.5 supports nebular contribution (different epochs/quality; not exact photometric decomposition)."
+        }
+      ],
+      "visualDecision": "Unresolved bright blue-white point at verified position; core white but no rectangular red/yellow artifact, distinct from surrounding yellow-white stars. No marker.",
+      "decision": "representative; no marker"
+    },
+    {
+      "hashId": 10396,
+      "name": "IRAS 23545+6441",
+      "hashStatus": "P",
+      "oldImageRetained": true,
+      "imageURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-z-zg-g&width=384&height=384&projection=TAN&ra=359.25067&dec=64.95697&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+      "originalSha256": "24b823ece3c58b932e9caeeadae3b3999697f3de31063f3750f4fa97a722a689",
+      "reviewedBy": "author_trace",
+      "visualDecision": "Ordinary yellow/orange stellar point indistinguishable from other stars; no secure optical PN signal.",
+      "independentEvidence": "New candidate MNRAS527,1481; DOI10.1093/mnras/stad2863, no optical source independently identified.",
+      "decision": "star field; exclude from registered image filter; no marker"
+    },
+    {
+      "hashId": 15375,
+      "name": "GLMP 879",
+      "hashStatus": "L",
+      "oldImageRetained": true,
+      "imageURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-z-zg-g&width=384&height=384&projection=TAN&ra=287.37561&dec=9.0404&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+      "originalSha256": "c604ab948e4174d6cdab2926c577a58dfbf9fd7406a227c8f015b2491f26789d",
+      "reviewedBy": "author_trace",
+      "visualDecision": "Ordinary yellow/orange stellar point indistinguishable from other stars; no secure optical PN signal.",
+      "independentEvidence": "CLU faint Halpha/LOFAR non-detection; no individual optical image identification.",
+      "decision": "star field; exclude from registered image filter; no marker"
+    },
+    {
+      "hashId": 15376,
+      "name": "IRAS 19104+0849",
+      "hashStatus": "P",
+      "oldImageRetained": true,
+      "imageURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-z-zg-g&width=384&height=384&projection=TAN&ra=288.20541&dec=8.9136&fov=0.016666666666666666&coordsys=icrs&format=jpg",
+      "originalSha256": "e2b08457e27bd3a58a2544607dd1860e94689396fd356c6237738a7bcbeae74e",
+      "reviewedBy": "author_trace",
+      "visualDecision": "Ordinary yellow/orange stellar point indistinguishable from other stars; no secure optical PN signal.",
+      "independentEvidence": "MNRAS480,2423 radio/2MASS correspondence; not an optical-image identification.",
+      "decision": "star field; exclude from registered image filter; no marker"
+    }
+  ],
+  "unpublishedCandidateHolds": [
+    {
+      "hashId": 190,
+      "name": "Wray 16-423",
+      "evidence": "Zijlstra et al. 2006 MNRAS 369,875 Table1 and section3; HST GO-9356 visit01 WFPC2/PC, PUBLIC, F656N obsid207706788; [OIII] F502N obsid207706794; continuum F547M obsid207706798. Official MAST Caiom Filtered returned all HST exposures. Products endpoint timed out once; no calibrated science pixels yet.",
+      "decision": "hold, no marker"
+    },
+    {
+      "hashId": 82,
+      "name": "H 1-54",
+      "evidence": "Hsia et al. 2014 ApJ 787:25 Table1 publicly documented HST GO-8345 visit41 F656N; four paired lobes/3 arcsec halo. MAST official PUBLIC hst_8345_41_wfpc2_pc_f656n_u5hh41 size not fetched; no calibrated pixels; article figure not reused.",
+      "decision": "hold, no marker"
+    }
+  ],
+  "validation": {
+    "appScope": "four target profile literals only; all three prior PS1 images retained",
+    "syntax": "V8 new Function parses",
+    "cacheBuster": "20270101-compact-229-starfield3"
+  }
+}
