@@ -7973,7 +7973,7 @@ function pnShowPointMarker(element,candidate){
   const small=frame.classList.contains('ranked-thumbnail'),gap=Math.max(small?4:8,Math.min(d.width,d.height)*(m.clearanceFraction??.035));
   const outer=gap+(small?5:8),size=outer*2;
   marker.setAttribute('width',String(size));marker.setAttribute('height',String(size));marker.setAttribute('viewBox',[-outer,-outer,size,size].join(' '));
-  path.setAttribute('d','M '+(-outer)+' 0 H '+(-gap)+' M '+gap+' 0 H '+outer+' M 0 '+(-outer)+' V '+(-gap)+' M 0 '+gap+' V '+outer);
+  path.setAttribute('d','M '+gap+' 0 H '+outer+' M 0 '+(-outer)+' V '+(-gap));
   marker.style.left=x+'px';marker.style.top=y+'px';marker.style.display='block';
  }
  const observer=typeof ResizeObserver==='undefined'?null:new ResizeObserver(position);
