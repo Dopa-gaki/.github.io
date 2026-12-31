@@ -1099,6 +1099,74 @@ input[type="reset"]:disabled, [role="button"][aria-disabled="true"] { cursor:not
 #dsoConditionsScroll>select#dsoFilterCatalog{box-sizing:border-box;width:100%;max-width:100%;min-height:38px}
 #dsoConditionsScroll .dso-extra-filters{margin-top:11px}
 </style>
+
+<style id="pn-responsive-window">
+/* Compact desktop windows retain all panels instead of forcing a fixed desktop width. */
+@media(max-width:950px){
+ body[data-pn-layout="desktop"]{min-width:0!important;max-width:100%;width:100%;overflow-x:visible;box-sizing:border-box}
+ body[data-pn-layout="desktop"] header .headline{flex-wrap:wrap;gap:7px 10px}
+ body[data-pn-layout="desktop"] header h1{max-width:100%;overflow-wrap:anywhere}
+ body[data-pn-layout="desktop"] main{grid-template-columns:minmax(0,1fr);padding:8px;gap:12px;min-width:0}
+ body[data-pn-layout="desktop"] aside#pnMobilePanels{position:static;display:flex;height:auto;min-height:0;max-height:none;overflow:visible;min-width:0;width:auto}
+ body[data-pn-layout="desktop"] aside#pnMobilePanels .pn-scroll-frame{height:auto!important;max-height:none;min-width:0;overflow:visible}
+ body[data-pn-layout="desktop"] .pn-device-toggle{position:static;inset:auto;box-shadow:none;margin:0}
+ body[data-pn-layout="desktop"] #plot{height:clamp(360px,68vh,620px);min-height:360px}
+ body[data-pn-layout="desktop"] #pnMobilePanels.dso-active{height:auto;max-height:none;overflow:visible}
+ body[data-pn-layout="desktop"] #dsoInspector,body[data-pn-layout="desktop"] #dsoConditionsScroll{height:auto;max-height:none;overflow:visible}
+}
+@media(max-width:650px){
+body[data-pn-layout="desktop"] header .headline{gap:7px 10px;align-items:center}
+body[data-pn-layout="desktop"] header h1{font-size:clamp(17px,4.6vw,21px);line-height:1.3;margin:0 0 3px;max-width:100%}
+body[data-pn-layout="desktop"] .pn-device-toggle,body[data-pn-layout="desktop"] .lang-buttons{gap:3px;padding:3px}
+body[data-pn-layout="desktop"] .pn-device-toggle button,body[data-pn-layout="desktop"] .lang-buttons button{min-height:38px;font-size:clamp(11px,2.8vw,13px);padding:6px 9px;white-space:nowrap}
+body[data-pn-layout="desktop"] main{padding:5px 7px 13px}
+body[data-pn-layout="desktop"] #chartpanel{display:flex!important;flex-direction:column;align-items:stretch;position:relative;overflow:visible;isolation:isolate;min-width:0;height:auto!important}
+body[data-pn-layout="desktop"] #chartpanel .projection-toggle{position:static!important;inset:auto!important;transform:none!important;order:-10;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;width:auto!important;max-width:none!important;margin:7px 7px 6px;padding:4px;box-sizing:border-box;z-index:10;align-self:stretch}
+body[data-pn-layout="desktop"] #chartpanel .projection-toggle button{min-width:0!important;min-height:40px;padding:6px 2px!important;font-size:clamp(11px,2.7vw,13px)!important;line-height:1.15;white-space:normal;overflow-wrap:anywhere}
+body[data-pn-layout="desktop"] #plot{order:0;position:static;display:block;width:100%!important;height:clamp(325px,50svh,505px)!important;min-height:325px!important;max-height:505px!important;flex:0 0 auto;box-sizing:border-box;touch-action:none}
+body[data-pn-layout="desktop"] #chartpanel .ribbon{display:none!important}
+/* Legend and plot controls are compact, accessible strips below the canvas. */
+body[data-pn-layout="desktop"] #chartpanel #galacticClassLegend,
+body[data-pn-layout="desktop"] #chartpanel #hashStatusPanel,
+body[data-pn-layout="desktop"] #chartpanel #dsoClassLegend{
+ position:static!important;inset:auto!important;top:auto!important;bottom:auto!important;left:auto!important;right:auto!important;
+ order:1;align-self:stretch;width:auto!important;max-width:none!important;height:auto!important;min-height:0!important;max-height:none!important;
+ margin:7px 7px 0;padding:7px 9px;box-sizing:border-box;box-shadow:none;z-index:auto;overflow:visible;
+}
+body[data-pn-layout="desktop"] #chartpanel .hash-status-panel:not([hidden]){display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));align-items:center;gap:3px 9px}
+body[data-pn-layout="desktop"] #chartpanel .hash-status-panel .hash-panel-title{grid-column:1/-1;display:flex;gap:8px;align-items:center;justify-content:space-between;margin:0;font-size:12px}
+body[data-pn-layout="desktop"] #chartpanel .hash-status-panel label{display:flex;min-width:0;gap:4px;align-items:center;font-size:11px;line-height:1.35;margin:0;padding:4px 0;white-space:normal}
+body[data-pn-layout="desktop"] #chartpanel .hash-status-panel label input{flex:0 0 auto;margin:0 2px 0 0}
+body[data-pn-layout="desktop"] #chartpanel .hash-status-panel label b{margin-left:auto;padding-left:3px}
+body[data-pn-layout="desktop"] #chartpanel .point-style-panel{
+ position:static!important;inset:auto!important;top:auto!important;bottom:auto!important;left:auto!important;right:auto!important;
+ order:2;display:grid!important;grid-template-columns:minmax(0,.85fr) minmax(0,1.2fr);gap:8px;align-items:center;
+ width:auto!important;max-width:none!important;min-width:0;height:auto!important;margin:7px 7px 0;padding:8px 9px;box-sizing:border-box;box-shadow:none;z-index:auto;
+}
+body[data-pn-layout="desktop"] #chartpanel .point-style-panel[hidden]{display:none!important}
+body[data-pn-layout="desktop"] #chartpanel .point-style-panel label{margin:0;font-size:12px;line-height:1.3}
+body[data-pn-layout="desktop"] #chartpanel .point-style-panel select{min-width:0;width:100%;min-height:38px;font-size:13px;padding:6px 7px}
+body[data-pn-layout="desktop"] #chartpanel .galaxy-control-panel{
+ position:static!important;inset:auto!important;top:auto!important;bottom:auto!important;left:auto!important;right:auto!important;
+ order:3;align-self:stretch;width:auto!important;max-width:none!important;min-width:0;
+ max-height:min(47svh,345px)!important;height:auto!important;margin:7px 7px 8px;padding:7px 9px;overflow:auto;box-sizing:border-box;box-shadow:none;z-index:auto;
+}
+body[data-pn-layout="desktop"] #chartpanel .galaxy-control-panel summary{font-size:12px;padding:2px 0;min-height:26px;display:list-item}
+body[data-pn-layout="desktop"] #chartpanel .galaxy-control-panel .options{gap:6px;margin:7px 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+body[data-pn-layout="desktop"] #chartpanel .galaxy-control-panel .options button{min-width:0;white-space:normal!important;overflow-wrap:anywhere;font-size:11px;line-height:1.35;min-height:38px;padding:6px 7px}
+body[data-pn-layout="desktop"] #chartpanel .galaxy-control-panel .options button:nth-child(3):last-child{grid-column:1/-1}
+body[data-pn-layout="desktop"] #chartpanel .galaxy-control-panel .check{margin:7px 0 3px}
+body[data-pn-layout="desktop"] #chartpanel .sky-layer-panel{position:static!important;inset:auto!important;order:4;align-self:stretch;width:auto!important;max-width:none!important;margin:7px 7px 8px;z-index:auto}
+body[data-pn-layout="desktop"] #chartpanel .sky-view-panel{position:static!important;inset:auto!important;order:5;align-self:stretch;width:auto!important;max-width:none!important;margin:0 7px 7px;z-index:auto}
+body[data-pn-layout="desktop"] #chartpanel .sky-layer-panel[hidden],body[data-pn-layout="desktop"] #chartpanel .sky-view-panel[hidden]{display:none!important}
+body[data-pn-layout="desktop"] #chartpanel .pn-list-panel{top:60px!important;bottom:auto!important;left:0!important;right:0!important;height:calc(100% - 60px)!important;max-height:none!important;z-index:7}
+body[data-pn-layout="desktop"] #chartpanel.dso-map-active .dso-list-panel{top:60px!important;bottom:auto!important;max-height:calc(100% - 65px)!important}
+ body[data-pn-layout="desktop"] #chartpanel .pn-list-panel{padding:8px 8px 16px}
+ body[data-pn-layout="desktop"] .rank-head{flex-wrap:wrap}
+ body[data-pn-layout="desktop"] .rank-head select{min-width:0;max-width:100%}
+}
+.ranked-row:focus-visible{outline:2px solid #8bc9ff;outline-offset:-2px}
+</style>
 </head><body>
 <style id="pnmap-share-style">
 /* One accessible menu for real web share intents; URL copy is a separate primary action. */
@@ -1188,7 +1256,7 @@ body[data-pn-layout="mobile"] .headline>.pnmap-share>#pnmapShareButton{
 <div class="ribbon" data-i18n="ribbon">太陽系中心 · 843天体 · オフライン3D</div>
 <div aria-label="マップ表示モード" class="projection-toggle" role="group"><button aria-pressed="false" data-i18n="modeSky" id="modeSky" type="button">天球モード</button><button aria-pressed="true" class="active" data-i18n="mode3D" id="mode3D" type="button">銀河系モード</button><button aria-pressed="false" data-i18n="modeList" id="modeList" type="button">一覧モード</button><button aria-pressed="false" data-i18n="modeDSO" id="modeDSO" type="button">DSOモード</button></div>
 <div aria-label="点の明度・サイズ / Point brightness and size" class="point-style-panel" id="pointStylePanel" role="group"><label data-i18n="brightnessTitle" for="bright">点の明度・サイズ</label><select id="bright"><option data-i18n="brightSurface" value="surface">平均Hβ表面輝度</option><option data-i18n="brightDiameter" value="diameter">視直径</option><option data-i18n="brightAltitude" value="altitude">南中高度</option><option data-i18n="brightUniform" value="uniform">一律</option></select></div>
-<div aria-label="天球の視点" class="sky-view-panel" hidden="" id="skyViewPanel" role="group"><button aria-pressed="true" class="active" id="skyViewOutside" type="button">外側から</button><button aria-pressed="false" id="skyViewInside" type="button">内側から</button></div>
+<div aria-label="天球の視点" class="sky-view-panel" hidden="" id="skyViewPanel" role="group"><button aria-pressed="true" class="active" id="skyViewInside" type="button">内側から</button><button aria-pressed="false" id="skyViewOutside" type="button">外側から</button></div>
 <div class="sky-layer-panel" hidden="" id="skyLayerPanel"><label><input checked="" id="showConstLines" type="checkbox"/><span data-i18n="constLines">星座線</span></label><label><input checked="" id="showConstBounds" type="checkbox"/><span data-i18n="constBounds">星座境界</span></label><label><input checked="" id="showConstNames" type="checkbox"/><span data-i18n="constNames">星座名</span></label></div>
 <span class="sky-data-status" hidden="" id="skyDataStatus"></span>
 <button class="sky-retry" hidden="" id="skyRetry" title="Stellarium Modernの星座線を再取得 / Reload Stellarium Modern lines" type="button">星座データ再取得</button>
@@ -1205,7 +1273,7 @@ body[data-pn-layout="mobile"] .headline>.pnmap-share>#pnmapShareButton{
 </input></div>
 <button aria-expanded="false" class="dso-fold-button" hidden="" style="display:none!important" id="dsoFoldButton" type="button">▼ <span data-i18n="dsoShowList">天体一覧を開く</span></button><div aria-live="polite" class="dso-rows" hidden="" id="dsoRows"></div><p class="dso-coverage" id="dsoMapCoverage"></p>
 </div>
-<div aria-label="惑星状星雲の全件一覧" class="pn-list-panel" hidden="" id="pnListPanel" role="region">
+<div aria-label="惑星状星雲の全件一覧" class="pn-list-panel" hidden="" id="pnListPanel" role="region" tabindex="0" aria-keyshortcuts="ArrowUp ArrowDown ArrowLeft ArrowRight">
 <div class="largest pn-list-largest"><div class="rank-head"><select aria-label="惑星状星雲の並べ替え" id="rankSort"><option data-i18n="rankDiameter" value="diameter">視直径が大きい順</option><option data-i18n="rankImageAdded" value="imageAdded">画像追加が新しい順</option><option data-i18n="rankBrightness" value="brightness">Hβ表面輝度が高い順</option><option data-i18n="rankAltitude" value="altitude">南中高度が高い順</option><option data-i18n="rankNewmoon" value="newmoon">次の新月期が近い順</option><option value="tonight">指定日の撮影機会（概算）</option><option data-i18n="rankName" value="name">名前順</option></select><button aria-pressed="false" id="rankRecommend" type="button">おすすめ</button><button aria-pressed="false" id="rankRegistered" type="button" title="専用代表画像が登録されたPNのみ表示">画像登録済み</button></div><div class="pn-rank-night-summary" id="pnRankNightSummary" hidden><span id="pnRankNightDate"></span><button type="button" id="pnRankNightEdit">日付を変更</button></div><p class="rank-hover-help" hidden="" id="rankHoverHelp"></p><div class="rank-selected-filtered" hidden="" id="rankSelectedFiltered" role="status"></div><div aria-live="polite" class="pn-list-rows" id="ranked"></div><div aria-live="polite" class="pn-rank-load" id="rankLoadStatus" role="status"></div></div>
 </div>
 <details class="galaxy-control-panel" id="galaxyControls" open=""><summary aria-label="銀河系の表示操作 / Galactic controls" id="galaxyControlLabel"><span class="sr-only">銀河系の操作</span><span aria-hidden="true" class="galaxy-summary-icon">表示設定</span></summary><div class="galaxy-control-body"><div class="options"><button data-i18n="zoomClose" id="close" type="button">太陽系中心から ±0.5 kpc</button><button data-i18n="zoomNear" id="near" type="button">太陽系中心から ±4 kpc</button><button data-i18n="zoomWide" id="wide" type="button">銀河中心を含む ±12 kpc</button></div>
@@ -1657,4 +1725,39 @@ body[data-pn-layout="mobile"] .headline>.pnmap-share>#pnmapShareButton{
  });
 })();
 </script>
+<script id="pn-ui-navigation">(()=>{
+ const panel=document.getElementById('pnListPanel'),host=document.getElementById('ranked');
+ // Initialize via the existing mode action; it updates both state and UI.
+ document.getElementById('skyViewInside')?.click();
+ if(!panel||!host)return;
+ document.addEventListener('keydown',event=>{
+  if(event.defaultPrevented||event.isComposing||event.ctrlKey||event.metaKey||event.altKey||event.shiftKey||panel.hidden||!panel.getClientRects().length)return;
+  const direction={ArrowUp:-1,ArrowLeft:-1,ArrowDown:1,ArrowRight:1}[event.key];
+  if(!direction)return;
+  const target=event.target;
+  if(target?.closest?.('input,textarea,select,button,a,summary,[contenteditable]:not([contenteditable="false"]),[role="textbox"],[role="combobox"],[role="slider"],[role="menu"],[role="dialog"]'))return;
+  if(document.querySelector('dialog[open]')||[...document.querySelectorAll('[aria-modal="true"]')].some(el=>el.getClientRects().length&&!el.closest('[hidden]')))return;
+  if(target!==document.body&&target!==document.documentElement&&target!==panel&&target!==host&&target?.id!=='plot'&&!target?.closest?.('.ranked-row'))return;
+  const rows=()=>[...host.querySelectorAll('.ranked-row')];
+  const current=target?.closest?.('.ranked-row')||host.querySelector('.ranked-row[aria-pressed="true"]')||host.querySelector('.ranked-row.active');
+  let next=current?(direction>0?current.nextElementSibling:current.previousElementSibling):rows()[0];
+  if(current&&!next){
+   // Load another existing lazy-list page without rebuilding the rank order.
+   const oldTop=panel.scrollTop;
+   panel.scrollTop=direction>0?panel.scrollHeight:0;
+   panel.dispatchEvent(new Event('scroll'));
+   next=direction>0?current.nextElementSibling:current.previousElementSibling;
+   if(!next)panel.scrollTop=oldTop;
+  }
+  if(!next||!next.classList.contains('ranked-row'))return;
+  event.preventDefault();
+  next.focus({preventScroll:true});
+  next.click();
+  const rect=next.getBoundingClientRect(),pr=panel.getBoundingClientRect();
+  const heading=panel.querySelector('.rank-head');
+  const top=Math.max(pr.top,heading?.getBoundingClientRect().bottom||pr.top);
+  if(rect.top<top)panel.scrollTop-=top-rect.top+5;
+  if(rect.bottom>pr.bottom)panel.scrollTop+=rect.bottom-pr.bottom+5;
+ });
+})();</script>
 </body></html>
