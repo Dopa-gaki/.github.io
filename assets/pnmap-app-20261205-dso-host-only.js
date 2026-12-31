@@ -7931,12 +7931,17 @@ function pnPhotoDisclosure(caption){
  title.append(button);
 }
 function pnApplyPhotoFraming(element,candidate){
- // Use the same anchor for the contained image and the zoom so that
- // letterboxing does not displace the nebula on wider or narrower panels.
- const crop=candidate.framing,anchor=crop?crop.x+'% '+crop.y+'%':'';
+ // The object-position anchor identifies the same fractional point in both
+ // the image and its containing box, including any letterboxing.
+ // Scale about that anchor, then move that point to the exact box center.
+ // Only individually reviewed framing coordinates are used.
+ const crop=candidate.framing;
+ const x=Number(crop?.x),y=Number(crop?.y),zoom=Number(crop?.zoom);
+ const valid=!!crop&&Number.isFinite(x)&&Number.isFinite(y)&&Number.isFinite(zoom)&&x>=0&&x<=100&&y>=0&&y<=100&&zoom>=1;
+ const anchor=valid?x+'% '+y+'%':'';
  element.style.objectPosition=anchor;
  element.style.transformOrigin=anchor;
- element.style.transform=crop?'scale('+crop.zoom+')':'';
+ element.style.transform=valid?'translate('+(50-x)+'%, '+(50-y)+'%) scale('+zoom+')':'';
 }
 function pnRenderPhotoCaption(candidate){
  const caption=$('photoCredit');if(!caption)return;
