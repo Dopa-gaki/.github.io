@@ -1,0 +1,33 @@
+{
+  "date": "2027-01-01T22:14:56.530Z",
+  "id": 918,
+  "name": "NGC 3195",
+  "old": {
+    "id": 918,
+    "sha": "efaf0466571718b2aa468ea460b66f6122b89df5cd4432cf9911ff4a4accb818",
+    "match": true,
+    "blob": "37040fc74b0f58bca50c1219633ea3481ff83d16"
+  },
+  "oldVisual": "actual 1200×1218 HST original itself cropped bottom and right; not display crop issue",
+  "alternatives": [
+    {
+      "source": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FSkymapper%2FDR4%2Fcolor&width=640&height=640&projection=TAN&ra=152.33683&dec=-80.85842&fov=0.028&coordsys=icrs&format=png",
+      "actual": {
+        "header": "200 688196 dc84ecab40b593c030ef6e84990eb96068068d3c82a8256e7999691cfba45bc8",
+        "dim": "(640, 640)"
+      },
+      "visual": "full outer elliptical shell and center, but strong black speckle and saturation-like turquoise photometric rendering",
+      "decision": "secondary candidate only, search better optical provenance for primary"
+    },
+    {
+      "source": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FDSS2%2Fcolor&width=640&height=640&projection=TAN&ra=152.33683&dec=-80.85842&fov=0.028&coordsys=icrs&format=png",
+      "actual": {
+        "header": "200 297754 d908feb656762d465d3adac28998cc5e1dfddfd6eb46db396e6880c4482b81ce",
+        "dim": "(640, 640)"
+      },
+      "visual": "full outline but saturated white disk, no internal detail",
+      "decision": "reject"
+    }
+  ],
+  "official": "https://esahubble.org/images/opo9738c12/ official Hubble gallery same cut type"
+}
