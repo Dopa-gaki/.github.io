@@ -8006,11 +8006,38 @@ function pnReviewedDisplayRotation(candidate){
  }
  return null;
 }
+// Adapt only the selected PN's detail viewport to the image's natural aspect.
+// Individually reviewed zoom/crop parameters keep the already validated viewport;
+// other images fill a source-shaped frame without stretching or clipping.
+function pnPhotoDisplayAspect(w,h,angle=0){
+ if(!(w>0&&h>0))return null;
+ const rad=angle*Math.PI/180,c=Math.abs(Math.cos(rad)),s=Math.abs(Math.sin(rad));
+ return (w*c+h*s)/(w*s+h*c);
+}
+function pnResetDetailPhotoWindow(frame){
+ if(!frame)return;
+ frame.classList.remove('pn-photo-adaptive');
+ frame.style.removeProperty('--pn-photo-aspect');
+}
+function pnFitDetailPhotoWindow(candidate,source){
+ const frame=$('photoImage')?.parentElement;
+ if(!frame)return;
+ const zoom=Number(candidate?.framing?.zoom);
+ // A reviewed zoom is a deliberate viewport crop, not an unwanted letterbox.
+ if(!candidate?.starField&&Number.isFinite(zoom)&&zoom>1){pnResetDetailPhotoWindow(frame);return;}
+ const w=source?.naturalWidth||source?.width||0,h=source?.naturalHeight||source?.height||0;
+ const rotation=pnReviewedDisplayRotation(candidate);
+ const ratio=pnPhotoDisplayAspect(w,h,rotation?.angle||0);
+ if(!Number.isFinite(ratio)||ratio<=0){pnResetDetailPhotoWindow(frame);return;}
+ frame.style.setProperty('--pn-photo-aspect',String(ratio));
+ frame.classList.add('pn-photo-adaptive');
+}
 function pnApplyPhotoFraming(element,candidate){
  const rotation=pnReviewedDisplayRotation(candidate);
+ const reviewedFraming=candidate.starField?null:candidate.framing;
  if(rotation){
-  if(rotation.preserveFraming&&candidate.framing){
-   const x=Number(candidate.framing.x),y=Number(candidate.framing.y),zoom=Number(candidate.framing.zoom);
+  if(rotation.preserveFraming&&reviewedFraming){
+   const x=Number(reviewedFraming.x),y=Number(reviewedFraming.y),zoom=Number(reviewedFraming.zoom);
    if(Number.isFinite(x)&&Number.isFinite(y)&&Number.isFinite(zoom)&&x>=0&&x<=100&&y>=0&&y<=100&&zoom>=1){
     const anchor=x+'% '+y+'%';element.style.objectPosition=anchor;element.style.transformOrigin=anchor;
     element.style.transform='translate('+(50-x)+'%, '+(50-y)+'%) rotate('+rotation.angle+'deg) scale('+zoom+')';return;
@@ -8024,7 +8051,7 @@ function pnApplyPhotoFraming(element,candidate){
   if(w>0&&h>0&&nw>0&&nh>0){
    const base=Math.min(w/nw,h/nh),iw=nw*base,ih=nh*base;
    const rad=rotation.angle*Math.PI/180,c=Math.abs(Math.cos(rad)),s=Math.abs(Math.sin(rad));
-   fit=.995*Math.min(1,w/(c*iw+s*ih),h/(s*iw+c*ih));
+   fit=.995*Math.min(element.parentElement?.classList.contains('pn-photo-adaptive')?Infinity:1,w/(c*iw+s*ih),h/(s*iw+c*ih));
   }
   element.style.transform='rotate('+rotation.angle+'deg) scale('+fit+')';
   return;
@@ -8033,7 +8060,7 @@ function pnApplyPhotoFraming(element,candidate){
  // the image and its containing box, including any letterboxing.
  // Scale about that anchor, then move that point to the exact box center.
  // Only individually reviewed framing coordinates are used.
- const crop=candidate.framing;
+ const crop=reviewedFraming;
  const x=Number(crop?.x),y=Number(crop?.y),zoom=Number(crop?.zoom);
  const valid=!!crop&&Number.isFinite(x)&&Number.isFinite(y)&&Number.isFinite(zoom)&&x>=0&&x<=100&&y>=0&&y<=100&&zoom>=1;
  const anchor=valid?x+'% '+y+'%':'';
@@ -8240,7 +8267,7 @@ function updatePhoto(p,forceSurvey=false,skipShared=false){
  if($('pnPhotoDetails'))$('pnPhotoDetails').hidden=true;
  $('pnVisibleLegacyCredit')?.remove();
  $('pnVisibleESACredit')?.remove();
- const img=$('photoImage'),msg=$('photoMessage');pnClearPointMarker(img.parentElement);img.onerror=null;delete $('photoCredit').dataset.key;delete $('photoCredit').dataset.result;delete $('photoCredit').dataset.starField;pnRenderPhotoRights(null);
+ const img=$('photoImage'),msg=$('photoMessage');pnClearPointMarker(img.parentElement);img.onerror=null;img.onload=null;pnResetDetailPhotoWindow(img.parentElement);delete $('photoCredit').dataset.key;delete $('photoCredit').dataset.result;delete $('photoCredit').dataset.starField;pnRenderPhotoRights(null);
  const curated=(!pnOverviewProfile(p)||pnPreferClassicColor(p))&&featuredImages[p.id];
  $('photoSwitch').style.display=curated&&mode==='auto'?'inline-block':'none';
  $('photoSwitch').textContent=forceSurvey?tr('photoSwitchToFeature'):tr('photoSwitchToSurvey');
@@ -8305,9 +8332,22 @@ function updatePhoto(p,forceSurvey=false,skipShared=false){
    failed.add(url);
    updatePhoto(p,forceSurvey);
   };
-  pnApplyPhotoFraming(reused?pnDetailCanvas():img,candidate);
-  if(!reused){img.src=url;img.style.display='block';}
-  pnShowPointMarker(reused?pnDetailCanvas():img,candidate);
+  const displayElement=reused?pnDetailCanvas():img;
+  const dimensions=reused?displayElement:(loadedImage?.naturalWidth>1?loadedImage:null);
+  if(dimensions)pnFitDetailPhotoWindow(candidate,dimensions);
+  else pnResetDetailPhotoWindow(img.parentElement);
+  if(!reused){
+   img.onload=()=>{
+    if(seq!==photoSeq)return;img.onload=null;
+    pnFitDetailPhotoWindow(candidate,img);
+    pnApplyPhotoFraming(img,candidate);
+    pnShowPointMarker(img,candidate);
+   };
+   img.style.display='block';
+  }
+  pnApplyPhotoFraming(displayElement,candidate);
+  if(!reused)img.src=url;
+  pnShowPointMarker(displayElement,candidate);
   setPNOverviewAlt(p,candidate.starField);
   msg.style.display='none';
   $('photoCredit').dataset.key=candidate.key;$('photoCredit').dataset.label=candidate.label;$('photoCredit').dataset.credit=candidate.credit;

@@ -1,0 +1,14 @@
+{
+  "date": "2027-01-02",
+  "user": "Detail photo should use window as fully as possible, avoid unnecessary top/bottom bands across images.",
+  "screenshot": "Landscape nebula source rendered in a taller window with dark bands above/below.",
+  "scope": "PN detail (not fixed-size ranking thumbnails or DSO layout). Use natural or verified rotated bounding-frame aspect; responsive max-height, no distortion or automatic cover crop. Reviewed zooms retain original validated display viewport. On decoded/reused or visible img load, fit; reset on change. Allow rotated-contain scaling up to full safe bounds only in adaptive frame.",
+  "tests": [
+    "JS compilation",
+    "aspect math for landscape, portrait and 90/45-degree rotation",
+    "exact old framing retained for zoom>1",
+    "public actual QA pending",
+    "Mock starfield with previous zoom3 clears all crop transform; portrait retains zoom3"
+  ],
+  "starField": "For both ranking thumbnail and detailed photo, candidate.starField disables any reviewed crop/zoom; native full field is contained, verified rotation may rotate but fit entire field. No artificial crop on star fields."
+}
