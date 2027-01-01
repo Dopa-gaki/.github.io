@@ -1,0 +1,51 @@
+{
+  "checkedUTC": "2027-01-01T19:34:24.739Z",
+  "items": [
+    {
+      "id": 2691,
+      "name": "PHR J1136-5235",
+      "status": "Likely",
+      "old": "DECaPS DR2 color; dense stars and weak green central irregular glow, no secure shell. Prior SHA8cfb7b4b714083789826108cb936b1ad1bcd2fb725d36fa39d73ef6ac882fba1",
+      "primary": "https://academic.oup.com/mnras/article-pdf/431/1/2/18750435/sts393.pdf#page=31",
+      "identity": "PN G291.4+08.5 RA11:35:60.0 Dec−52:35:33; integrated Hα log −11.47±0.08, aperture3.1′",
+      "candidate": {
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FSHASSA%2FFL&width=640&height=640&projection=TAN&ra=173.99995&dec=-52.59244&fov=0.1666667&coordsys=icrs&format=jpg",
+        "sha256": "59eafba5038224c9c5eba7e571a152cbecbbc9b1c5b3d233d7361a2fd070dd9c",
+        "dimensions": [
+          640,
+          640
+        ],
+        "field": "10′ square",
+        "actual": "Bright broad central Hα glow with strong adjacent positive and negative stellar subtraction residues; not confident matching 268×205″ elliptical body, only evidence of emission."
+      },
+      "decision": "Hold representative decision; starfield-like downgrade candidate pending stronger morphology. Don't add marker."
+    },
+    {
+      "id": 874,
+      "name": "DS 1",
+      "status": "True",
+      "old": "AllWISE IR faint red diffuse area around central source; real IR but low contrast",
+      "primary": "https://academic.oup.com/mnras/article-pdf/431/1/2/18750435/sts393.pdf#page=31",
+      "identity": "PN G283.9+09.7 RA10:54:40.6 Dec−48:47:03, log Hα −10.50±0.04, aperture6.4′; HASH354×315″",
+      "candidate": {
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FSHASSA%2FFL&width=640&height=640&projection=TAN&ra=163.66905&dec=-48.78412&fov=0.25&coordsys=icrs&format=jpg",
+        "sha256": "ceea854f50a86357bfd651e2dfe27ba80395fd1a64f3fa6097051972be85b358",
+        "dimensions": [
+          640,
+          640
+        ],
+        "field": "15′ square",
+        "actual": "Broad bright centrally located Hα body about 5–6′, separate star residue to left, visibly much higher contrast than IR; coarse native approx48″/px."
+      },
+      "primaryMorphology": "https://research-management.mq.edu.au/ws/portalfiles/portal/62425027/Publisher%20version%20%28open%20access%29.pdf#page=10 Miszalski et al. 2009 Fig11 7×7′ SHS/SSS color, north up/east left, two northern low ionisation structures; original published figure rights unverified, not reused.",
+      "decision": "Recommend actual Hα survey image as optical representative, preserve original AllWISE as secondary, note coarse orientation/scale and cannot resolve northern details; no markup or cropping."
+    }
+  ],
+  "license": {
+    "source": "https://amundsen.swarthmore.edu/ack.html",
+    "text": "Scientific/educational use with acknowledgment; commercial reuse needs permission, copyright Las Cumbres Observatory, Inc.",
+    "credit": "The Southern H-Alpha Sky Survey Atlas (SHASSA), which is supported by the National Science Foundation; Gaustad, McCullough, Rosing & Van Buren (2001), PASP113,1326–1348 DOI10.1086/323969; CDS/CNRS/Unistra HiPS ODbL1.0 separate.",
+    "registry": "https://alasky.cds.unistra.fr/MocServer/query?ID=CDS%2FP%2FSHASSA%2FFL&fmt=html&get=record"
+  },
+  "noMainChanges": true
+}
