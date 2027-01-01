@@ -1,0 +1,111 @@
+{
+  "checkedUTC": "2027-01-01T19:22:12.887Z",
+  "cohort": "latest-review-large-61-80-20270102.json",
+  "noMainChanges": true,
+  "items": [
+    {
+      "id": 2711,
+      "name": "PHR J1137-6548",
+      "status": "P",
+      "original": {
+        "source": "DECaPS DR2 color",
+        "sha256": "995f68a6e6e8f25e311040531591e6a53302c7b1656489011543fd39a0f95e06",
+        "visual": "central bright blue star and crowded stellar field, no securely discernible PN morphology"
+      },
+      "primary": "https://academic.oup.com/mnras/article-pdf/431/1/2/18750435/sts393.pdf#page=31",
+      "candidates": [
+        {
+          "source": "VPHAS+ DR4 Hα",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&width=640&height=640&projection=TAN&ra=174.26583&dec=-65.79833&fov=0.16&coordsys=icrs&format=jpg",
+          "sha256": "6ae56197c78c46cc078a1912a2785f355ed1908897ef15db656ecffd02387855",
+          "status": 200,
+          "visual": "all-white blank; rejected"
+        },
+        {
+          "source": "MASH catalog table",
+          "url": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=V%2F127A%2Fmash1&Name=PHR%2A1137%2A&-out.all=1&-out.max=20",
+          "status": "301 redirect loop; no repeat"
+        },
+        {
+          "source": "SHASSA FL continuum-subtracted Hα",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FSHASSA%2FFL&width=640&height=640&projection=TAN&ra=174.26583&dec=-65.79833&fov=0.2&coordsys=icrs&format=jpg",
+          "sha256": "8ea456b5734098ce8d59d37f2430be427dfcc7f42a44c4a98f3f145cc82ac8cb",
+          "status": 200,
+          "dim": [
+            640,
+            640
+          ],
+          "fieldArcmin": 12,
+          "visual": "bright resolved extended central diffuse H-alpha region about 5 arcmin with neighboring point-like residuals, consistent with catalog 322x309 arcsec and published high H-alpha flux. Native approximate 48 arcsec resolution; coarse, no resolved detail nor claim PN certain.",
+          "rights": "Scientific and educational use with acknowledgment; noncommercial; The Southern H-Alpha Sky Survey Atlas (SHASSA), supported by NSF; © Las Cumbres Observatory, Inc.; Gaustad et al. 2001 PASP113,1326; CDS/CNRS/Université de Strasbourg HiPS ODbL1.0 separate; https://amundsen.swarthmore.edu/SHASSA/"
+        }
+      ],
+      "recommendation": "Replace broadband starfield as representative with genuine center-aligned SHASSA Hα if parent accepts coarse quality; make provisional Possible/low resolution clear."
+    },
+    {
+      "id": 2573,
+      "name": "FP J0821-2755",
+      "status": "T",
+      "original": {
+        "source": "PS1",
+        "sha256": "38d8bfedccd902f25d099e5efbd7c18da59a2570e20af911a3ce4db8897bb31e",
+        "visual": "14.23' starfield, no body discernible"
+      },
+      "primary": "https://simbad.harvard.edu/simbad/sim-id?Ident=PN+G247.8%2B04.9&Name=PN+G247.8%2B04.9&Radius=submit%3Dsubmit",
+      "candidates": [
+        {
+          "source": "NSNS DR0.2 Hα",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=simg.de%2FP%2FNSNS%2FDR0_2%2Fhalpha&width=640&height=640&projection=TAN&ra=125.32628&dec=-27.92663&fov=0.15&coordsys=icrs&format=jpg",
+          "sha256": "58eeea7b4208aa9e8158f84f38ec920237d557a2da90a3fa9d40fec1b809e84a",
+          "status": 200,
+          "visual": "blank white; no repeat"
+        },
+        {
+          "source": "VPHAS+ DR4 Hα",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&width=640&height=640&projection=TAN&ra=125.32628&dec=-27.92663&fov=0.15&coordsys=icrs&format=jpg",
+          "sha256": "a095fefc4a839815dfdefcdb42f767279d5e80c94b668cf239a8fbdd5d2a3d9f",
+          "status": 200,
+          "dim": [
+            640,
+            640
+          ],
+          "fieldArcmin": 9,
+          "visual": "very faint curved diffuse arcs surrounding center, roughly 4–5 arcmin across; plausible corresponding nebula but morphology/classification disputed. SIMBAD main type SNR, old MASH PN, HASH T remains. Not definitive PN portrait.",
+          "rights": "ESO data archive CC BY4.0, VPHAS+ DR4 ESO Science Archive DOI10.18727/archive/65; CDS HiPS ODbL1.0 separately; no pixel alteration."
+        }
+      ],
+      "recommendation": "Downgrade current PS1 starfield; VPHAS faint arcs are authentic possible SNR nebula context, but no unambiguous PN morphology. Preserve HASH class and source, mark as starfield/nonrepresentative until conflict resolved; no marker."
+    },
+    {
+      "id": 3034,
+      "name": "BMP J1651-3930",
+      "status": "T",
+      "original": {
+        "source": "DECaPS2",
+        "sha256": "901348c78decd68d33f452a634ee5bb6639183ffb2dd8353b2e6611fecf8bb31",
+        "visual": "dense orange foreground stars and weak central green diffuse glow, no secure matching resolved shell"
+      },
+      "primary": "https://iopscience.iop.org/article/10.3847/1538-4357/ab3797",
+      "candidates": [
+        {
+          "source": "VPHAS+ Hα JPG",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&width=640&height=640&projection=TAN&ra=252.922&dec=-39.50758&fov=0.15&coordsys=icrs&format=jpg",
+          "sha256": "88bc6828e489b16eb6ac6a32cc71da353419c3dfbbfd1b9ffd3dbd7a7f08eadc",
+          "status": 200,
+          "dim": [
+            640,
+            640
+          ],
+          "visual": "only upper half recoverable from truncated terminal-preview output; upper half mostly stars; full image not verified, no repeated identical URL"
+        },
+        {
+          "source": "VPHAS+ DR4 science FITS distinct format",
+          "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FVPHAS%2FDR4%2FHalpha&width=640&height=640&projection=TAN&ra=252.922&dec=-39.50758&fov=0.15&coordsys=icrs&format=fits",
+          "status": 503,
+          "visual": "not available; no retry"
+        }
+      ],
+      "recommendation": "Current broadband image does not securely show target, downgrade to nonrepresentative/starfield per user criterion; legal primary image remains unresolved; no marker / HASH classification unchanged."
+    }
+  ]
+}
