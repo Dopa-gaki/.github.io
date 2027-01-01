@@ -1,0 +1,53 @@
+{
+  "group": 33,
+  "checkedUTC": "2027-01-01T22:39:00.297Z",
+  "rows": [
+    {
+      "id": 996,
+      "decision": "HOLD current color; HST archive combined preview worse",
+      "primary": "https://iopscience.iop.org/article/10.1086/317123/pdf#page=2",
+      "HLAquery": "https://hla.stsci.edu/cgi-bin/hlaSIAP.cgi?POS=224.97301,-54.302&SIZE=0.004&FORMAT=image/fits",
+      "HLAmetadata": {
+        "HTTP": 200,
+        "dataset": "hst_08345_71_wfpc2_f656n_wf",
+        "target": "PK321+03D1",
+        "program": 8345,
+        "PI": "Sahai",
+        "filter": "F656N",
+        "date": "1999-09-20",
+        "exposures": 6,
+        "totalSeconds": 1120
+      },
+      "candidate": "https://hla.stsci.edu/cgi-bin/fitscut.cgi?red=hst_08345_71_wfpc2_f656n_wf&RA=224.97301&DEC=-54.302&size=512&format=jpeg&autoscale=99.5&output_size=512",
+      "candidateSHA256": "67508d8fd752d2fb9551472477e88f0b727a214ee846fb5df86219fce76737dc",
+      "candidateBytes": 19449,
+      "actualImage": [
+        512,
+        512
+      ],
+      "reason": "Saturated center and large white no-data WFPC2 margins; cannot improve current. FITS cutout attempted once HTTP400. No paper figure reused.",
+      "fitsAttempt": "https://hla.stsci.edu/cgi-bin/fitscut.cgi?red=hst_08345_71_wfpc2_f656n_wf&RA=224.97301&DEC=-54.302&size=512&format=fits"
+    },
+    {
+      "id": 626,
+      "decision": "retain existing",
+      "reason": "Current NSNS OHS optical narrowband pseudocolor, not IR; prior catalog-confirmed shell corroborated with PS1; earlier Wikimedia failure not repeated.",
+      "release": {
+        "label": "K 1-20 · NSNS DR0.2 OHS",
+        "credit": "NSNS DR0.2 (S. Ziegenbalg, simg.de), CC BY-NC-SA 4.0, via CDS HiPS · https://creativecommons.org/licenses/by-nc-sa/4.0/ · non-commercial use; unmodified cutout · DOI:10.3847/2515-5172/ad9478 · WHAM data used for background correction and intensity calibration · Stefan Ziegenbalg / Northern Sky Narrowband Survey DR0.2 (NSNS); DOI 10.3847/2515-5172/ad9478",
+        "source": "https://dc.g-vo.org/nsns/q/ohs8/info",
+        "url": "assets/pnmap-review-20261229/HASH-626-survey-improved.png",
+        "field": "85.8″ square",
+        "surveyGenerated": true,
+        "reviewedSha256": "f42b9390d724822ff00fe34164f2a875ef723ea9b5fddb252a714030af15c9d8",
+        "license": "CC BY-NC-SA 4.0",
+        "licenseURL": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "rightsSource": "https://www.simg.de/nebulae3/dr0_2/",
+        "conditions": "Prior C audit 259d12d official source confirmed. Noncommercial only, derivative maintained under same license, attribution/link/changes; do not extend site licensing to others. No additional restrictions.",
+        "originalImageURL": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=simg.de%2FP%2FNSNS%2FDR0_2%2Fohs8&width=384&height=384&projection=TAN&ra=354.79517&dec=48.20808&fov=0.023833&coordsys=icrs&format=png",
+        "representativeExcluded": false,
+        "starFieldFallback": false
+      }
+    }
+  ]
+}
