@@ -1,0 +1,13 @@
+{
+  "date": "2027-01-02",
+  "reason": "User clarified image window size must be constant across selections. Revert only adaptive detail viewport. Keep original responsive fixed 245px desktop, 270px <=950px, 230px mobile and full-width frame, existing per-portrait zoom, no stretching/inferred crop, starfield always unzoomed contain in detail/list; verified rotation fits entire frame. When aspect ratio differs, necessary letterbox may remain. Preserve earlier Kn61/13 framing and DSO recovery.",
+  "tests": [
+    "JS syntax",
+    "starfield mock with prior zoom3 resets to contain without crop",
+    "Kn61 retains x52.1/y39.3 zoom1.6 CW22.04",
+    "fixed CSS heights verified",
+    "no dynamic adaptive window"
+  ],
+  "previous": "5995273cb30ffdb6166e5ca77ced990c1411d407",
+  "token": "20270102-fixed-photo-window-starfields"
+}
