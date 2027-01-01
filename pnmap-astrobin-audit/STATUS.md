@@ -1193,3 +1193,9 @@
 - 旧HASH/Acker/SIMBAD/通称・調査済み追加別名＋典拠で確認したカタログ略称の展開を全件に対応。H 2-13＝Haro 3-13（同番号を単に置換しない）。RP2006原表と座標を照合。正式別名未確認は無理に生成しない。右枠は表記重複を整理、検索欄ではあり得る表記を保持。
 - オフライン検証：4,692件、2,518監査済みURL完全一致、2,174件はANY/全文対象・全把握別名を含む（SMC J番号は修飾付き）、距離標本の監査済み旧識別子17件一致。画像データ変更なし。実検索・アクセスなし。詳細 `astrobin-all-alias-or-fallback-20261227.json`。
 - 次回対象：なし（ユーザーが一旦終了を希望）。未最適化2,174件はORフォールバックで利用可能、個別検索の最適性は未保証。将来別名追加時には通常検索で新規作例も対象。自動再試験は停止継続。
+
+
+## 2027-01-02 00:30 JST — strict revalidation (dots, audit-only branch)
+- Latest strict checkpoint 324/4692 at 00:00. Assigned #677 LTNF 1, offline positive-QA indices 45–47; cloud browser recovered, no overlapping work or new Muse AstroBin allocation. Native name-only ANY/TD off search once; 5 results, same 5 prior IDs and author target titles, four blue nebula thumbnails and one faint author-identified image; retain current six-name/PNG variants. Audit `strict-actual-LTNF1-20270102-0030.json` db0b60da. No main changes.
+- Offline `strict-offline-positive-qa-b016-20270102.json` 1e3395a9: Maa 2 #33571 (5→5 same true IDs, author explicit, current expanded matches) +1 strict; Sl 4 #33597 (0→4) and Br 15 #33887 (0→9) legacy F title-only, insufficient field/physical exclusion, hold. No new AstroBin access for offline work.
+- Now strict 326/4692, remaining 4366; offline 48/50, indices48–49 next. Online next #776 SaSt 2-3: check original zero evidence then one rational distinct search; no re-search of #677. Existing main publication settings unchanged. Browser output showed normal public view; no sign-in changes. Continue low load, stop on explicit denial.
