@@ -1227,3 +1227,7 @@
 
 ## 2027-01-02 02:07 JST — distinct-proof audit completed
 - Last three indices 9–11: Pa 37 #23442 recorded 19→22 terms both explicit zero, current exact +1. StDr 33 #32582 prior broad discoverer name 2 (1T, 1F Azure different coordinate/PNG) vs qualified 13 terms 1T, current exact +1. StDr92 #32870 15→17 terms same four IDs (3 known target, 1 uncertain author mismatch); current15 vs recommended17, HOLD change recommendation, no publication change. `strict-offline-distinct-qa-b004-20270102.json` d7fb773f, parent exact readback. Total strict339/4692 remaining4353. Distinct-proof 12/12 audited (recognition distinct from hold), next optional offline queue needs_original_evidence first three only if original records usable; don't duplicate earlier checks. No new site requests in this offline batch.
+
+
+## 2027-01-02 02:10 JST — verified five-minute target-start cadence
+- #1258 Th3-1 start 02:10:35.523 JST; explicit native Any/TD-off submit before02:10:41.875 after02:10:45.106; result checked02:10:47.604 explicit zero. Old nine terms explicit zero, new three terms explicit zero, keep broader current. Single deliberate search/no intermediate ALL. `strict-actual-Th3-1-20270102-0210.json` 09a0dba6 verified. #1115 target started 02:05:28, difference 307.523s (5m7.523s); submit-before difference 264.009s, the user explicitly clarified cadence applies to target disposition, not individual search. Actual times reported. strict340/4692 remaining4352. Next #1297 earliest 02:15:35.523, same worker, no parallel.
