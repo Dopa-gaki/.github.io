@@ -1,0 +1,39 @@
+{
+  "date": "2027-01-01T22:23:22.763Z",
+  "id": 577,
+  "name": "NGC 7026",
+  "oldSource": "https://cdn.esahubble.org/archives/images/large/potw1222a.jpg",
+  "originalActual": {
+    "header": "200 166445 6e12230e347d7810afb6a45885ac9c5b5b7b4ade4c165e2fab0f74305655093f",
+    "dim": "(677, 630)",
+    "avm": "b'<rdf:Description rdf:about=\"\"\\n    xmlns:xmpRights=\"http://ns.adobe.com/xap/1.0/rights/\"\\n    xmlns:photoshop=\"http://ns.adobe.com/photoshop/1.0/\"\\n    xmlns:avm=\"http://www.communicatingastronomy.org/avm/1.0/\"\\n    xmlns:dc=\"http://purl.org/dc/elements/1.1/\"\\n    xmlns:Iptc4xmpCore=\"http://iptc.org/std/Iptc4xmpCore/1.0/xmlns/\"\\n   xmpRights:Marked=\"False\"\\n   photoshop:Credit=\"ESA/Hubble &amp; NASA Acknowledgement: Linda Morgan-O\\'Connor\"\\n   photoshop:DateCreated=\"2012-05-28T10:00:00\"\\n   photoshop:Source=\"ESA/Hubble\"\\n   avm:ResourceURL=\"http://www.spacetelescope.org/static/archives/images/original/potw1222a.tif\"\\n   avm:ResourceID=\"potw1222a\"\\n   avm:Type=\"Observation\"\\n   avm:MetadataDate=\"2019-10-07T11:40:31.762493\"\\n   avm:PublisherID=\"esahubble\"\\n   avm:Publisher=\"ESA/Hubble\"\\n   avm:ReferenceURL=\"https://www.spacetelescope.org/images/potw1222a/\"\\n   avm:MetadataVersion=\"1.1\"\\n   avm:ID=\"potw1222a\"\\n   avm:Spatial.CoordsystemProjection=\"TAN\"\\n   avm:Spatial.Equinox=\"J2000\"\\n   avm:Spatial.Quality=\"Full\"\\n   avm:Spatial.CoordinateFrame=\"ICRS\"\\n   avm:Spatial.Rotation=\"286.51999999999992\">'"
+  },
+  "official": "https://esahubble.org/images/potw1222a/",
+  "orientation": {
+    "northCW": 73.48,
+    "correctionCCW": 73.48,
+    "eastLeft": "not independently confirmed: AVM header confirms rotation286.52, scale not extracted",
+    "decision": "retain full current frame only, no immediate rotation without parity proof"
+  },
+  "oldVisual": "actual source itself clips faint bipolar lobes left/right, current UI not causing crop. Source FoV0.56×0.52 arcmin, HASH39 arcsec exceeds source dimension.",
+  "alternatives": [
+    {
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-z-zg-g&width=640&height=640&projection=TAN&ra=316.57738&dec=47.85186&fov=0.028&coordsys=icrs&format=png",
+      "actual": {
+        "header": "200 734190 bd57c56b615cdb513ad601ccb55d2ddcb2f3388374b8f922056e2b4ca4140063",
+        "dim": "(640, 640)"
+      },
+      "visual": "full blue bipolar lobes visible but nearby star large dark core artifact and saturated appearance, not superior"
+    },
+    {
+      "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FIPHAS%2FDR2%2FHalpha&width=640&height=640&projection=TAN&ra=316.57738&dec=47.85186&fov=0.028&coordsys=icrs&format=png",
+      "actual": {
+        "header": "200 32604 856dde4ffb1d80600742fdfe852eb5a5cc38e7f8245f6522c001b9f9e0d9cf11",
+        "dim": "(640, 640)"
+      },
+      "visual": "full bipolar upper and lower faint lobes, inner bright pair, only neighboring foreground diffraction star, less background artifact than PS1; monochromatic Hα; inner white core bright but outer science structure clear",
+      "recommendation": "candidate preferred if prioritizing full-shell morphology, current HST color as secondary sharp inner detail. Full nebular bounding estimate [.32,.26,.65,.77], use geometry conservative ×1.35 only if full edge remains."
+    }
+  ],
+  "rights": "IPHAS DR2 / INT WFC Survey Programme / ING / IPHAS collaboration / CASU; Drew et al. 2005; Barentsen et al. 2014; ING original scientific data public domain after proprietary period https://www.ing.iac.es/astronomy/observing/data_ownership.html ; CDS HiPS ODbL separate. Existing prior official rights audit 52dcd83 and 9df8d5e. HST ESA/Hubble NASA acknowledgment Linda Morgan-O’Connor CC BY4.0."
+}
