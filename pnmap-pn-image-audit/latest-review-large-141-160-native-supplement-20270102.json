@@ -1,0 +1,93 @@
+{
+  "checkedUTC": "2027-01-01T20:02:44.601Z",
+  "supplementTo": "29daf651a429c328b61f6ac89929b417420bca9f",
+  "rows": [
+    {
+      "hashId": 32594,
+      "name": "StDr 45",
+      "url": "assets/pnmap-review-20261225-dot41/HASH-32594.jpg",
+      "sha256": "1322c99f94ec028b9d794abc53ceae0525ec52ed979ce6ba0614bbb9b2745e82",
+      "native": [
+        1618,
+        1080
+      ],
+      "source": "https://telescopius.com/pictures/view/72027/by-petergoodhew",
+      "license": "CC BY-NC-SA 4.0",
+      "nativeROI": [
+        404,
+        216,
+        1213,
+        864
+      ],
+      "bbox": [
+        0.43,
+        0.4,
+        0.57,
+        0.6
+      ],
+      "center": [
+        0.5,
+        0.5
+      ],
+      "zoom": 4,
+      "visual": "full faint red ring, ~111×115 native pixels; safe enlargement and no image alteration"
+    },
+    {
+      "hashId": 493,
+      "name": "Abell 72",
+      "source": "https://commons.wikimedia.org/wiki/File:Abell_72_2025-08-25.png",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/3/3d/Abell_72_2025-08-25.png",
+      "license": "CC BY 4.0",
+      "decoded": [
+        1600,
+        1066
+      ],
+      "nativeSha": null,
+      "originalFetch": "HTTP403 one permitted attempt, no retry",
+      "estimatedBbox": [
+        0.43,
+        0.36,
+        0.57,
+        0.64
+      ],
+      "decision": "HOLD exact SHA; live screenshot shows compact clear ring, likely safe candidate after byte match"
+    },
+    {
+      "hashId": 32284,
+      "name": "Dr 25",
+      "classification": "Possible",
+      "source": "https://planetarynebulae.net/FR/page_np.php?id=509",
+      "PN_G": "094.4+10.4",
+      "catalogCoordinate": "20:36:51.53 +58:27:57.33",
+      "diameterArcmin": 2.6,
+      "discovery": "MDW Halpha",
+      "publication": "L’astronomie March 2020 vol134 no136 p60; 2021 spectrum record",
+      "currentRepresentative": {
+        "source": "https://registry.opendata.aws/mast-panstarrs/",
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=CDS%2FP%2FPanSTARRS%2FDR1%2Fcolor-z-zg-g&width=384&height=384&projection=TAN&ra=309.21471&dec=58.46592&fov=0.06933333333333334&coordsys=icrs&format=jpg",
+        "reviewedSha256": "35e77077f3717da6540af1ee9e56b4d9113b83e839b53b1df0c9a9953d7ee483",
+        "visual": "bright clipped black-core star above frame center, no identifiable diameter2.6' nebular body"
+      },
+      "discoveryImage": {
+        "url": "https://planetarynebulae.net/images/Dr_25_image.png",
+        "sha256": "c002329e93c4bf9a29692e2a1dc6439096e16a5ac2d98993fb13779eec9ca1ef",
+        "native": [
+          800,
+          800
+        ],
+        "visual": "MDW monochrome annotated target position with red lines, weak diffuse emission, distinct starfield",
+        "rights": "copyright, no direct republishing permission; evidence only"
+      },
+      "alternate": {
+        "url": "https://alasky.cds.unistra.fr/hips-image-services/hips2fits?hips=simg.de%2FP%2FNSNS%2FDR0_2%2Fohs8&width=640&height=640&projection=TAN&ra=309.21471&dec=58.46592&fov=0.1&coordsys=icrs&format=png",
+        "sha256": "88576fabff48146811efef89e5c3a2573d5550d3af93421a4f8ba67ed17c31ac",
+        "native": [
+          640,
+          640
+        ],
+        "visual": "saturated bright star above center and weak red patch, no confidently distinct 2.6' object"
+      },
+      "decision": "current PS1 starfield, no qualifying replacement; representativeExcluded/starfield fallback, preserve HASH classification; no indicator requiring confirmed nebular position"
+    }
+  ]
+}
