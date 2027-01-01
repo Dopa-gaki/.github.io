@@ -1231,3 +1231,8 @@
 
 ## 2027-01-02 02:10 JST — verified five-minute target-start cadence
 - #1258 Th3-1 start 02:10:35.523 JST; explicit native Any/TD-off submit before02:10:41.875 after02:10:45.106; result checked02:10:47.604 explicit zero. Old nine terms explicit zero, new three terms explicit zero, keep broader current. Single deliberate search/no intermediate ALL. `strict-actual-Th3-1-20270102-0210.json` 09a0dba6 verified. #1115 target started 02:05:28, difference 307.523s (5m7.523s); submit-before difference 264.009s, the user explicitly clarified cadence applies to target disposition, not individual search. Actual times reported. strict340/4692 remaining4352. Next #1297 earliest 02:15:35.523, same worker, no parallel.
+
+
+## 2027-01-02 02:16–21 JST — sequential five-minute target comparison
+- #1297 H 1-44 start02:15:46.676 (311.153s after Th3-1 start), submit-before02:15:55.306, click complete02:15:58.422, final zero02:16:01.016. Old24 terms zero/new2 terms zero, current broader exact retained. Single normal search, no intermediate ALL. `strict-actual-H1-44-20270102-0216.json` b2b3f995 readback match +1. User informed query selected and AstroBin zero results, not proof no photos anywhere.
+- #1299 JaSt9 start02:21:00.597 (313.921s after H1-44), before submit02:21:10.194 after02:21:13.396, final zero02:21:15.831, prior submit gap314.888s. Old17 terms zero/new primary3 zero, same broader current, no intermediate ALL. `strict-actual-JaSt9-20270102-0221.json` 1ecda58b readback match +1. Strict342/4692 remaining4350. Next #1335 after02:26:00.597 (planned02:26:14), then interleave positive target #1057 or similar verified-uncompared target rather than only zeros. Preserve actual cadence, scope and low load; one image/search worker.
