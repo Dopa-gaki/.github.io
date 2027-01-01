@@ -10396,7 +10396,9 @@ function renderTop10List(subset){
   const displayName=p=>rankRecommendEnabled?(featured.get(p.id)?.name||primaryPNName(p)):primaryPNName(p);
   const nameCollator=new Intl.Collator('en',{numeric:true,sensitivity:'base'});
   const diameterRank=rankMode==='diameter'||rankMode==='diameterAsc';
-  const measure=p=>diameterRank?(Number.isFinite(p.theta)&&p.theta>0?p.theta:NaN):rankMode==='tonight'?nightScores.get(p.id)?.score:rankMode==='brightness'?logHbetaSurfaceBrightness(p):rankMode==='altitude'?transitAltitude(p):rankMode==='newmoon'?moonOffsetMonths(p):p.theta;
+  // Use the same catalogued major axis as the detail panel and diameter filter.
+  const rankDiameter=p=>Number.isFinite(p.major)&&p.major>0?p.major:Number.isFinite(p.theta)&&p.theta>0?2*p.theta:NaN;
+  const measure=p=>diameterRank?rankDiameter(p):rankMode==='tonight'?nightScores.get(p.id)?.score:rankMode==='brightness'?logHbetaSurfaceBrightness(p):rankMode==='altitude'?transitAltitude(p):rankMode==='newmoon'?moonOffsetMonths(p):p.theta;
   const added=rankMode==='imageAdded'?new Map(ranked.map(p=>[p.id,pnImageAdded(p)])):null;
   ranked.sort((a,b)=>{
    if(added)return added.get(b.id)-added.get(a.id)||nameCollator.compare(displayName(a),displayName(b))||String(a.id).localeCompare(String(b.id));
@@ -10425,7 +10427,7 @@ function renderTop10List(subset){
       ? '本体撮影の難易度：'+(difficultyJa[f.difficulty]||f.difficulty)+'．'+f.reasonJa
       : 'Main-nebula imaging: '+f.difficulty+'. '+f.reasonEn;
    }
-    if(diameterRank)return Number.isFinite(p.theta)&&p.theta>0?arcLabel(2*p.theta):'';
+    if(diameterRank){const diameter=rankDiameter(p);return Number.isFinite(diameter)?arcLabel(diameter):'';}
    return rankMode==='name'?'':rankMode==='brightness'?logHbetaSurfaceBrightness(p).toFixed(2):rankMode==='altitude'?transitAltitude(p).toFixed(1)+'°':rankMode==='newmoon'?(nextSuitableNewMoon(p)?datePrint(nextSuitableNewMoon(p).ms):'—'):'';
   };
   // Keep actual qualifying hours prominent. The altitude-adjusted figure is
