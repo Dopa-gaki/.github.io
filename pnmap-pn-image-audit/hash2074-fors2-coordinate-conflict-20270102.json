@@ -1,0 +1,126 @@
+{
+  "checkedUTC": "2027-01-01T20:19:25.451Z",
+  "hashId": 2074,
+  "neighborHashId": 30,
+  "decision": "HOLD_NO_ADOPTION_COORDINATE_CONFLICT",
+  "HASH": {
+    "target": {
+      "name": "MPA J1759-3007",
+      "png": "000.5-03.1a",
+      "ra": 269.85496,
+      "dec": -30.12172,
+      "diameterArcsec": 66,
+      "classification": "P"
+    },
+    "neighbor": {
+      "name": "KFL 1",
+      "png": "000.5-03.1",
+      "ra": 269.81494,
+      "dec": -30.04643,
+      "diameterArcsec": 8,
+      "classification": "T"
+    }
+  },
+  "primary": {
+    "paper": "https://oup.silverchair-cdn.com/article-minimal/5055627",
+    "section": "4.2.4, Fig1, Table A1",
+    "note": "Wesson et al 2018 FORS2 Hα 1 arcmin figure panels with blue spectroscopic slit overlays; Table A1 MPA1759 spectra MJD56770.377, .392. No figure reuse permission confirmed; no direct adoption.",
+    "otherCatalog": "https://www.drdjones.net/bcspn/",
+    "otherCatalogCoordinate": "17:59:25.2 -30:07:18 (consistent HASH2074)"
+  },
+  "TAP": {
+    "service": "https://archive.eso.org/tap_obs/sync",
+    "schema": "dbo.raw",
+    "query": "SELECT TOP 80 dp_id,object,target,dp_cat,dp_type,dp_tech,ra,dec,mjd_obs,exposure,filter_path,origfile,release_date,access_estsize,access_url FROM dbo.raw WHERE prog_id='093.D-0038(A)' AND mjd_obs BETWEEN 56770.30 AND 56770.42 ORDER BY mjd_obs",
+    "matchingRows": [
+      "FORS2.2014-04-23T08:59:28.181,MPA1759,MPA1759,ACQUISITION,SKY,IMAGE,269.82217194,-30.0464,56770.37463171,29.997,H_Alpha,FORS2_ACQ113.12.CHIP2.fits,2015-04-23T11:16:22.117Z,2314,https://dataportal.eso.org/dataPortal/file/FORS2.2014-04-23T08:59:28.181",
+      "FORS2.2014-04-23T08:59:28.180,MPA1759,MPA1759,ACQUISITION,SKY,IMAGE,269.82217194,-30.0464,56770.37463171,29.997,H_Alpha,FORS2_ACQ113.12.CHIP1.fits,2015-04-23T11:16:22.117Z,2444,https://dataportal.eso.org/dataPortal/file/FORS2.2014-04-23T08:59:28.180",
+      "FORS2.2014-04-23T09:01:57.663,MPA1759,MPA1759,ACQUISITION,SLIT,IMAGE,269.82243388,-30.04693,56770.37636183,10.001,H_Alpha,FORS2_SLIT113.8.CHIP2.fits,2015-04-23T11:16:22.117Z,1134,https://dataportal.eso.org/dataPortal/file/FORS2.2014-04-23T09:01:57.663",
+      "FORS2.2014-04-23T09:01:57.662,MPA1759,MPA1759,ACQUISITION,SLIT,IMAGE,269.82243388,-30.04693,56770.37636183,10.001,H_Alpha,FORS2_SLIT113.8.CHIP1.fits,2015-04-23T11:16:22.117Z,1098,https://dataportal.eso.org/dataPortal/file/FORS2.2014-04-23T09:01:57.662",
+      "FORS2.2014-04-23T09:03:49.313,MPA1759,MPA1759,SCIENCE,SKY,SPECTRUM,269.82240388,-30.0636,56770.37765407,1199.938,,FORS2_LSS113.12.CHIP2.fits,2015-04-23T11:31:35.460Z,2307,https://dataportal.eso.org/dataPortal/file/FORS2.2014-04-23T09:03:49.313",
+      "FORS2.2014-04-23T09:03:49.312,MPA1759,MPA1759,SCIENCE,SKY,SPECTRUM,269.82240388,-30.0636,56770.37765407,1199.938,,FORS2_LSS113.12.CHIP1.fits,2015-04-23T11:31:35.460Z,2398,https://dataportal.eso.org/dataPortal/file/FORS2.2014-04-23T09:03:49.312",
+      "FORS2.2014-04-23T09:25:22.243,MPA1759,MPA1759,SCIENCE,SKY,SPECTRUM,269.82240388,-30.0636,56770.39261854,119.99,GG435,FORS2_LSS113.13.CHIP2.fits,2015-04-23T11:46:38.403Z,1826,https://dataportal.eso.org/dataPortal/file/FORS2.2014-04-23T09:25:22.243",
+      "FORS2.2014-04-23T09:25:22.242,MPA1759,MPA1759,SCIENCE,SKY,SPECTRUM,269.82240388,-30.0636,56770.39261854,119.99,GG435,FORS2_LSS113.13.CHIP1.fits,2015-04-23T11:46:38.403Z,1924,https://dataportal.eso.org/dataPortal/file/FORS2.2014-04-23T09:25:22.242"
+    ]
+  },
+  "raw": [
+    {
+      "dp_id": "FORS2.2014-04-23T08:59:28.180",
+      "url": "https://dataportal.eso.org/dataPortal/file/FORS2.2014-04-23T08:59:28.180",
+      "sha256": "4d8533ff46f07f788dfc9357a325fc25ac15216429e22baad99bac4763a8f5f4",
+      "bytes": 2444747,
+      "format": "Unix compress .Z",
+      "headerURL": "https://archive.eso.org/hdr?DpId=FORS2.2014-04-23T08:59:28.180",
+      "dims": [
+        2048,
+        1034
+      ],
+      "crval": [
+        269.8222,
+        -30.0464
+      ],
+      "crpix": [
+        1021.7,
+        118.6
+      ],
+      "cd": [
+        [
+          -0.00006999857,
+          0
+        ],
+        [
+          0,
+          0.00006999857
+        ]
+      ],
+      "KFL1pixel": [
+        1111.47898827,
+        118.16857183
+      ],
+      "MPApixel": [
+        616.88949134,
+        -957.48067888
+      ]
+    },
+    {
+      "dp_id": "FORS2.2014-04-23T08:59:28.181",
+      "url": "https://dataportal.eso.org/dataPortal/file/FORS2.2014-04-23T08:59:28.181",
+      "sha256": "1b8389cc18d546abc74996a3bbbd191065600726e6794b8f022eaa4b9e62e947",
+      "bytes": 2314857,
+      "format": "Unix compress .Z",
+      "headerURL": "https://archive.eso.org/hdr?DpId=FORS2.2014-04-23T08:59:28.181",
+      "dims": [
+        2048,
+        1034
+      ],
+      "crval": [
+        269.8222,
+        -30.0464
+      ],
+      "crpix": [
+        1022.5,
+        1157.6
+      ],
+      "cd": [
+        [
+          -0.00006999849,
+          -1.011327e-7
+        ],
+        [
+          -1.011327e-7,
+          0.00006999849
+        ]
+      ],
+      "KFL1pixel": [
+        1112.27952679,
+        1157.29828336
+      ],
+      "MPApixel": [
+        619.24457639,
+        80.9354743
+      ]
+    }
+  ],
+  "headerTarget": "OBJECT and OBS TARG NAME MPA1759, TEL TARG ALPHA=175915.600 DELTA=-300247.000 J2000 (matches KFL1 rather than HASH2074), H_Alpha 29.997s, release 2015-04-23. Each compressed original acquired once, no pixel rendering; headers independently obtained from official service.",
+  "inference": "Chip1 target center is near KFL1; chip2 contains HASH2074 center but 66 arcsec diameter (132px radius at0.252 arcsec/px) extends outside bottom edge. Cannot safely use either one as full HASH2074 representative. Paper naming and catalogue identity discrepant; do not relabel HASH or adopt image."
+}
