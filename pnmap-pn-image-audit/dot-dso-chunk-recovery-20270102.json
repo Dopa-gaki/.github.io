@@ -1,0 +1,13 @@
+{
+  "date": "2027-01-02",
+  "cause": "Published dsoIndividualEmbedded text 5,004,682 instead of 5,424,682; exact missing #06 420000 chars; all 13 same Git blobs, index token only. Syntax failure blocked Galactic PN startup. No asset-content changes, ledger loaded chunk identities, reconstruct one/two missing chunks only once, expected length and JSON array validation, explicit DSO warning and no false counts on failure, PN UI continues.",
+  "tests": [
+    "JS syntax passed",
+    "Synthetic middle missing chunk recovered exactly",
+    "Failed fetch rejects, handled via empty DSO with explicit warning",
+    "Existing complete data parsed without network retry",
+    "Actual complete 13 chunk data length 5,424,682 / 5,498 records, exact JSON value equality when simulating #06 missing and restoring only #06"
+  ],
+  "oldToken": "20270102-priority-portrait-framing",
+  "newToken": "20270102-dso-chunk-recovery"
+}

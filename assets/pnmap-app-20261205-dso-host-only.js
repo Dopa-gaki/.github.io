@@ -1,5 +1,5 @@
 
-(()=>{'use strict';
+(async()=>{'use strict';
 const distanceSample=JSON.parse(document.getElementById('embedded').textContent).map(p=>({...p,x:p.x-8.122}));
 const all=[...distanceSample],$=id=>document.getElementById(id);
 const distanceIndex=new Map(distanceSample.map(p=>[p.id,p]));
@@ -8793,7 +8793,42 @@ function linkedPNForDSO(dso){
  return null;
 }
 // Individual PN identifiers are source-scoped: e.g. PN1 in NGC 185 is not PN1 in NGC 6822.
-const dsoResearch=JSON.parse($('dsoIndividualEmbedded').textContent);
+// Individual DSO source is split into thirteen fixed, sequential scripts.
+// A failed chunk must not prevent the separate Galactic PN UI from initializing.
+const PN_DSO_RESEARCH_LENGTHS=[420000,420000,420000,420000,420000,420000,420000,420000,420000,420000,420000,420000,384682];
+function pnDsoResearchParse(raw,lengths){
+ if(raw.length!==lengths.reduce((a,b)=>a+b,0))throw new Error('Incomplete DSO individual data');
+ const value=JSON.parse(raw);if(!Array.isArray(value))throw new Error('Invalid DSO individual data');return value;
+}
+async function pnDsoResearchRecover(raw,received,lengths,readChunk){
+ if(!Array.isArray(received)||received.length!==new Set(received).size||received.some((v,i)=>!Number.isInteger(v)||v<1||v>lengths.length||(i>0&&received[i-1]>=v)))throw new Error('Missing DSO chunk ledger');
+ const present=new Set(received),missing=lengths.map((_,i)=>i+1).filter(i=>!present.has(i));
+ if(!missing.length||missing.length>2||raw.length!==received.reduce((n,i)=>n+lengths[i-1],0))throw new Error('Unexpected DSO chunk assembly');
+ const recovered=new Map(await Promise.all(missing.map(async i=>[i,await readChunk(i,lengths[i-1])])));
+ let offset=0;const pieces=lengths.map((size,j)=>{const i=j+1;if(present.has(i)){const part=raw.slice(offset,offset+size);offset+=size;return part;}const part=recovered.get(i);if(typeof part!=='string'||part.length!==size)throw new Error('Wrong DSO chunk length');return part;});
+ return pnDsoResearchParse(pieces.join(''),lengths);
+}
+async function pnDsoReadMissingChunk(i,expectedLength){
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),6500);
+ try{
+  const path='assets/pnmap-dsoIndividualEmbedded-'+String(i).padStart(2,'0')+'.js';
+  const response=await fetch(path,{cache:'no-cache',signal:controller.signal});if(!response.ok)throw new Error('DSO source '+response.status);
+  const code=await response.text();
+  const prefix='(function(){const e=document.getElementById("dsoIndividualEmbedded");if(e)e.textContent+=',suffix=';})();';
+  const clean=code.trim();
+  if(!clean.startsWith(prefix)||!clean.endsWith(suffix))throw new Error('Unexpected DSO source format');
+  const piece=JSON.parse(clean.slice(prefix.length,-suffix.length));
+  if(typeof piece!=='string'||piece.length!==expectedLength)throw new Error('Incorrect DSO source size');return piece;
+ }finally{clearTimeout(timer);}
+}
+let dsoResearchUnavailable=false,dsoResearch;
+const pnDsoRaw=$('dsoIndividualEmbedded')?.textContent||'';
+try{dsoResearch=pnDsoResearchParse(pnDsoRaw,PN_DSO_RESEARCH_LENGTHS);}
+catch(err){
+ try{dsoResearch=await pnDsoResearchRecover(pnDsoRaw,window.__pnDsoLoadedChunks||[],PN_DSO_RESEARCH_LENGTHS,pnDsoReadMissingChunk);console.info('PNmap recovered missing DSO data');}
+ catch(recoveryErr){dsoResearch=[];dsoResearchUnavailable=true;console.warn('DSO individual data unavailable; Galactic PN mode remains usable',recoveryErr);}
+}
+function pnDsoCatalogLoadNotice(){return lang==='ja'?'銀河・星団内の個別PNデータを読み込めませんでした．銀河系内PNの一覧は利用できます．このページを再読込すると再試行できます．':'Individual DSO PN data could not be loaded. Galactic PN mode remains available. Reload the page to retry.';}
 // DSO metadata quality screening (syntactic checks only, NOT literature review).
 function pnDsoAuditRows(){
  const found=new Set();
@@ -8810,6 +8845,7 @@ function pnDsoAuditRows(){
 }
 function pnDsoAuditInit(){
  const anchor=$('dsoAdditionalFilters');if(!anchor)return;
+ if(dsoResearchUnavailable){const warn=document.createElement('div');warn.id='pnDsoLoadWarning';warn.className='small';warn.setAttribute('role','status');warn.style.cssText='margin:6px;color:#ffce81;line-height:1.4';warn.textContent=pnDsoCatalogLoadNotice();$('dsoListPanel')?.querySelector('.dso-panel-header')?.after(warn);const filter=$('dsoFilterPNStatus');if(filter)filter.disabled=true;return;}
  const rows=pnDsoAuditRows(),flagged=rows.filter(r=>r.position!=='parseable'||r.link!=='https link'||r.duplicate);
  const b=document.createElement('button');b.type='button';b.id='pnDsoAuditDownload';
  b.className='small';b.style.margin='7px 0';b.textContent=lang==='ja'?'DSO書誌・座標の点検CSV':'DSO provenance/coordinate audit CSV';
@@ -8824,7 +8860,7 @@ function pnDsoAuditInit(){
  const note=document.createElement('span');note.id='pnDsoAuditStatus';note.className='small';note.textContent=' '+rows.length.toLocaleString()+' · '+(lang==='ja'?'要確認':'review')+' '+flagged.length.toLocaleString();
  anchor.insertAdjacentElement('afterend',note);anchor.insertAdjacentElement('afterend',b);
 }
-function pnDsoAuditLocalize(){const b=$('pnDsoAuditDownload'),n=$('pnDsoAuditStatus');if(!b||!n)return;b.textContent=lang==='ja'?'DSO書誌・座標の点検CSV':'DSO provenance/coordinate audit CSV';const rows=pnDsoAuditRows();n.textContent=' '+rows.length.toLocaleString()+' · '+(lang==='ja'?'要確認':'review')+' '+rows.filter(r=>r.position!=='parseable'||r.link!=='https link'||r.duplicate).length.toLocaleString();}
+function pnDsoAuditLocalize(){const warn=$('pnDsoLoadWarning');if(warn)warn.textContent=pnDsoCatalogLoadNotice();const b=$('pnDsoAuditDownload'),n=$('pnDsoAuditStatus');if(!b||!n)return;b.textContent=lang==='ja'?'DSO書誌・座標の点検CSV':'DSO provenance/coordinate audit CSV';const rows=pnDsoAuditRows();n.textContent=' '+rows.length.toLocaleString()+' · '+(lang==='ja'?'要確認':'review')+' '+rows.filter(r=>r.position!=='parseable'||r.link!=='https link'||r.duplicate).length.toLocaleString();}
 
 const dsoExtraNotes=JSON.parse($('dsoNotesEmbedded').textContent);
 const dsoRepresentativeCenters=JSON.parse($('dsoMapEmbedded').textContent);
@@ -9018,7 +9054,7 @@ function dsoPublicNote(value){
 function dsoRenderPNInfo(p){
  const pn=dsoSelectedRecord(p),match=dsoPNMatch(pn),c=dsoPNCoords(pn);
  const box=$('dsoPNInfo');if(!box)return;
- if(!pn){box.textContent=dsoT('dsoNoIndividual');return;}
+ if(!pn){box.textContent=dsoResearchUnavailable?pnDsoCatalogLoadNotice():dsoT('dsoNoIndividual');return;}
  const safeURL=String(pn.url||'').startsWith('https://')?pn.url:'';
  const displayedMetrics=lang==='en'?(pn.metricsEn||{}):(pn.metrics||{});
  const primary=Object.entries(displayedMetrics).filter(([k])=>/m₅₀₀₇|m5007|λ5007等級/.test(k));
