@@ -1,0 +1,70 @@
+{
+  "time": "2027-01-02 05:05 JST",
+  "baseCommit": "ad6a75cffec261abecbc5fb5ea09a1fe392d0b74",
+  "previousPublishedQA": "4212bcee1fa54ea9ecbde5d51178fc4b4128f854",
+  "desktopPrevious22": "All 22 public details actual images confirmed; one list stale and 680×230 forced layout stale mode.",
+  "changes": [
+    "Move list ready and detail display before binding; reframe on element layout size via ResizeObserver, load, RAF and window resize; unobserve removed rank images.",
+    "Preserve star fields full contain; only exact reviewed safe fill applies.",
+    "Add 7 source-specific safe fill candidates from previous stage plus StDr45 native exact 1618×1080.",
+    "Dr25 current PS1 field does not resolve PN; mark star field, exclude registered, preserve original and attribution."
+  ],
+  "newRows": [
+    {
+      "id": 390,
+      "desktop": 1.4,
+      "dx": -3.4300000000000157,
+      "dy": -3.4300000000000157
+    },
+    {
+      "id": 551,
+      "desktop": 1.5,
+      "dx": -25.725000000000012,
+      "dy": -16.537499999999966
+    },
+    {
+      "id": 871,
+      "desktop": 1.35,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "id": 8525,
+      "desktop": 1.4,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "id": 2404,
+      "desktop": 1.4,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "id": 2420,
+      "desktop": 1.4,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "id": 606,
+      "desktop": 4,
+      "mobile": 4,
+      "dx": 0,
+      "dy": 0
+    },
+    {
+      "id": 32594,
+      "desktop": 4.2,
+      "sourceAudit": "ca69853b8be56a45839af86e61432425f5e028a7"
+    }
+  ],
+  "Dr25": "ca69853b8be56a45839af86e61432425f5e028a7",
+  "geometryTest": {
+    "NGC6807": "desktop reviewed-fill 1.866808; wide680×230 fallback to 1.5 with flag cleared; desktop return re-applies 1.866808",
+    "StDr45": "desktop 4.2 and 680×230 4.2; star field reset transform and mode; unbind success",
+    "existing22": "spec unchanged",
+    "javascriptSyntax": "passed"
+  },
+  "publicQA": "pending after deployment"
+}
